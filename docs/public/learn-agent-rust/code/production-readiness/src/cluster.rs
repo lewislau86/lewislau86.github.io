@@ -26,7 +26,7 @@ impl Cluster {
                 .or_else(|_| std::env::var("P01_PG_BIN"))
                 .map_err(|_| "set P04_PG_BIN to the directory with initdb, pg_ctl and postgres")?,
         );
-        let dir = tempfile::Builder::new().prefix("p01-pg-").tempdir()?;
+        let dir = tempfile::Builder::new().prefix("p04-pg-").tempdir()?;
         // 先占一个空闲端口再放开；启动时用它
         let port = TcpListener::bind("127.0.0.1:0")?.local_addr()?.port();
         let cluster = Self { dir, bin, port };
@@ -104,7 +104,7 @@ impl Cluster {
     /// 每个场景一个新数据库。
     pub async fn create_database(&self, name: &str) -> Result<String> {
         let admin = sqlx::postgres::PgPool::connect(&self.url("postgres")).await?;
-        // 库名由本程序生成（s0、s1……），不来自外部输入
+        // 库名由本程序生成（d0、c0、r0……），不来自外部输入
         sqlx::query(sqlx::AssertSqlSafe(format!("CREATE DATABASE {name}")))
             .execute(&admin)
             .await?;

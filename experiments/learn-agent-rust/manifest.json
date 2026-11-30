@@ -1172,7 +1172,7 @@
         "R19"
       ],
       "binary": "mcp-tools",
-      "run_scope": "本章正常路径演示"
+      "run_scope": "全部场景摘要与一条详细轨迹"
     },
     {
       "id": "R20",
@@ -1218,7 +1218,7 @@
         "R20"
       ],
       "binary": "integrated-agent",
-      "run_scope": "本章正常路径演示"
+      "run_scope": "全部场景摘要与一条详细轨迹"
     },
     {
       "id": "P01",
@@ -1254,7 +1254,7 @@
         "P01"
       ],
       "binary": "postgres-checkpoints",
-      "run_scope": "完整本地 Python 套件"
+      "run_scope": "全部场景摘要与一条详细轨迹"
     },
     {
       "id": "P02",
@@ -1289,7 +1289,7 @@
         "P02"
       ],
       "binary": "side-effect-reliability",
-      "run_scope": "本章正常路径演示"
+      "run_scope": "全部场景摘要与一条详细轨迹"
     },
     {
       "id": "P03",
@@ -1325,7 +1325,7 @@
         "P03"
       ],
       "binary": "model-evaluation",
-      "run_scope": "完整本地 Python 套件"
+      "run_scope": "全部场景摘要与一条详细轨迹"
     },
     {
       "id": "P04",
@@ -1361,7 +1361,7 @@
         "P04"
       ],
       "binary": "production-readiness",
-      "run_scope": "完整本地 Python 套件"
+      "run_scope": "全部场景摘要与一条详细轨迹"
     },
     {
       "id": "P05",
@@ -1397,7 +1397,7 @@
         "P05"
       ],
       "binary": "workflow-and-goal-control",
-      "run_scope": "完整本地 Python 套件"
+      "run_scope": "全部场景摘要与一条详细轨迹"
     },
     {
       "id": "P06",
@@ -1434,7 +1434,7 @@
         "P06"
       ],
       "binary": "agent-rsi",
-      "run_scope": "三种策略发布/拒绝/回滚演示"
+      "run_scope": "全部场景摘要与一条详细轨迹"
     }
   ]
 }

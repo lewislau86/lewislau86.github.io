@@ -21,7 +21,7 @@ python3 run.py test R01
 python3 run.py run R20 --keep ./my-results
 ```
 
-本书正在逐章迁移到 ADK-Rust 3.0（发布候选版，尚未上 crates.io）。表中标 ADK-Rust 3.0 的章节，先运行一次
+本书各章都基于 ADK-Rust 3.0（发布候选版，尚未上 crates.io）。运行任何一章之前，先运行一次
 `python3 run.py fetch-adk`，把固定提交的源码取到 chapters/adk-rust/（需要 Git 与 GitHub 访问）。
 迁移前的旧版实验（graph-flow 与 langchain-rust）见网站仓库的 git 标签 learn-agent-rust-v1。
 
@@ -40,7 +40,7 @@ python3 run.py test --all --skip-postgres
 ```
 
 首次获取 Rust 工具链和 Cargo 依赖需要网络；zip 不附带第三方 crate 或编译器。
-P01、P04 需要 PostgreSQL 18 服务端全套工具，以普通 Unix 用户运行；不使用现有数据库。工具不在 PATH 时设置：
+P01、P04 需要 PostgreSQL 服务端工具（任意较新的主版本），以普通 Unix 用户运行；程序自建临时集群，不使用现有数据库。工具不在 PATH 时设置：
 
 ```sh
 # 改成自己的安装路径；Linux 常见 /usr/lib/postgresql/18/bin
@@ -86,20 +86,20 @@ python3 run.py test P04
 | R16 | [第 29 章 · 团队协作协议（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/team-protocols) | [chapters/team-protocols](chapters/team-protocols/README.md) | 本章正常路径演示 |
 | R17 | [第 30 章 · 自主任务领取（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/autonomous-workers) | [chapters/autonomous-workers](chapters/autonomous-workers/README.md) | 多步持久状态演示 |
 | R18 | [第 31 章 · 工作区隔离（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/worktree-isolation) | [chapters/worktree-isolation](chapters/worktree-isolation/README.md) | 本章正常路径演示 |
-| R19 | [第 32 章 · MCP 外部工具（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/mcp-tools) | [chapters/mcp-tools](chapters/mcp-tools/README.md) | 本章正常路径演示 |
-| R20 | [第 33 章 · 完整 Agent 集成（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/integrated-agent) | [chapters/integrated-agent](chapters/integrated-agent/README.md) | 本章正常路径演示 |
-| P01 | [专题 1 · PostgreSQL 检查点（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/postgres-checkpoints) | [chapters/postgres-checkpoints](chapters/postgres-checkpoints/README.md) | 完整本地 Python 套件 |
-| P02 | [专题 2 · 外部操作的可靠性（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/side-effect-reliability) | [chapters/side-effect-reliability](chapters/side-effect-reliability/README.md) | 本章正常路径演示 |
-| P03 | [专题 3 · 模型协议与质量评估（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/model-evaluation) | [chapters/model-evaluation](chapters/model-evaluation/README.md) | 完整本地 Python 套件 |
-| P04 | [专题 4 · 生产准入与演练（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/production-readiness) | [chapters/production-readiness](chapters/production-readiness/README.md) | 完整本地 Python 套件 |
-| P05 | [专题 5 · 固定工作流与目标控制（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/workflow-and-goal-control) | [chapters/workflow-and-goal-control](chapters/workflow-and-goal-control/README.md) | 完整本地 Python 套件 |
-| P06 | [专题 6 · Agent RSI 与受控自我改进（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/agent-rsi) | [chapters/agent-rsi](chapters/agent-rsi/README.md) | 三种策略发布/拒绝/回滚演示 |
+| R19 | [第 32 章 · MCP 外部工具（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/mcp-tools) | [chapters/mcp-tools](chapters/mcp-tools/README.md) | 全部场景摘要与一条详细轨迹 |
+| R20 | [第 33 章 · 完整 Agent 集成（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/integrated-agent) | [chapters/integrated-agent](chapters/integrated-agent/README.md) | 全部场景摘要与一条详细轨迹 |
+| P01 | [专题 1 · PostgreSQL 检查点（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/postgres-checkpoints) | [chapters/postgres-checkpoints](chapters/postgres-checkpoints/README.md) | 全部场景摘要与一条详细轨迹 |
+| P02 | [专题 2 · 外部操作的可靠性（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/side-effect-reliability) | [chapters/side-effect-reliability](chapters/side-effect-reliability/README.md) | 全部场景摘要与一条详细轨迹 |
+| P03 | [专题 3 · 模型协议与质量评估（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/model-evaluation) | [chapters/model-evaluation](chapters/model-evaluation/README.md) | 全部场景摘要与一条详细轨迹 |
+| P04 | [专题 4 · 生产准入与演练（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/production-readiness) | [chapters/production-readiness](chapters/production-readiness/README.md) | 全部场景摘要与一条详细轨迹 |
+| P05 | [专题 5 · 固定工作流与目标控制（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/workflow-and-goal-control) | [chapters/workflow-and-goal-control](chapters/workflow-and-goal-control/README.md) | 全部场景摘要与一条详细轨迹 |
+| P06 | [专题 6 · Agent RSI 与受控自我改进（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/agent-rsi) | [chapters/agent-rsi](chapters/agent-rsi/README.md) | 全部场景摘要与一条详细轨迹 |
 
 ## 检查证据与范围
 
 发布前逐章原验证器：40/40 通过，记录见 [audit.json](audit.json)。
 原验证器检查正文引用、故障场景、实际产物及章节下载包；本代码库的 `test --all` 检查 Rust 测试、格式、Clippy 与运行表中的演示。两种检查分别记录。
-P01/P03/P04/P05 的统一入口运行章节 lab.py 完整本地套件；其余章节的更多故障场景见各章 README 和源码。
+各章的统一入口运行本章的全部场景摘要与一条详细轨迹；更多故障场景见各章 README 和源码。
 各章 outputs/ 与 evidence.json 是发布时的记录，包含源码摘要与实验边界。时延、PID、平台路径等现场值不能逐字比较。
 默认入口只调用确定性模型/输入夹具；P03 真实启动本地 HTTP，R19/R20 真实运行 stdio 子进程，数据库和文件效果按章实测。
 P03 的可选 live 命令需要读者自行配置模型服务；统一入口和自动检查始终使用 fixture，不读取模型凭据。

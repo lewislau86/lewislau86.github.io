@@ -56,12 +56,12 @@
     "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
     "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
     "src/cluster.rs": "918d9501a7cd323576e083042325c80b264a7bef06a4e87cc6b8a5cdea2540de",
-    "src/main.rs": "cf2edd73ff7005abaef79ba9e000c39f5c37ec7dabd7031e216f19bbe413bc47",
+    "src/main.rs": "07a2a78c7d329d0d964640a5d6c25e4ece85b5c0b6a8d9a7eede705ccaa60a8c",
     "src/stores.rs": "ddb54249b804f672291d6036e5eaf06b594592e7953fb93859a21372f402af25",
     "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
     "tests/conformance.rs": "94bc28d8a9bfc6954f546782d64b49c06bcc33e47f7029f342d0ffded6b197b2"
   },
-  "archive_sha256": "c15c1d703483dd096038eb2e70e14b9b514cd71587e0c7f9aae13218c31be04a",
+  "archive_sha256": "f64a6874b23b60eecd8c7ebcf37d77ba208268651bbae8326a248c6bdb1fcf42",
   "rust_tests_passed": 3,
   "repeated_identical_runs": 2,
   "scenarios": [

@@ -84,25 +84,35 @@ impl Outbox {
 
     // region before-send
     /// 发送之前：先提交 `unknown` 和次数加一。之后无论在哪里退出，重启都看到“结果不明”。
+    /// 检查和写入是同一条带条件的 UPDATE：两个进程同时发送，也不会越过次数和期限。
     pub async fn before_send(
         &self,
         operation_id: &str,
         now: i64,
     ) -> Result<std::result::Result<(), String>> {
-        let row = self.row(operation_id).await?.ok_or("no such intent")?;
-        if row.attempts >= MAX_ATTEMPTS {
-            return Ok(Err("retry_budget".into()));
-        }
-        if now >= row.safe_until {
-            return Ok(Err("send_window_closed".into()));
-        }
-        sqlx::query(
-            "UPDATE outbox SET state = 'unknown', attempts = attempts + 1 WHERE operation_id = ?1",
+        let claimed = sqlx::query(
+            "UPDATE outbox SET state = 'unknown', attempts = attempts + 1 \
+             WHERE operation_id = ?1 AND state IN ('pending', 'unknown') \
+             AND attempts < ?2 AND ?3 < safe_until",
         )
         .bind(operation_id)
+        .bind(MAX_ATTEMPTS)
+        .bind(now)
         .execute(&self.pool)
-        .await?;
-        Ok(Ok(()))
+        .await?
+        .rows_affected();
+        if claimed == 1 {
+            return Ok(Ok(()));
+        }
+        // 没有更新：读出这一行，说明是哪个条件不满足
+        let row = self.row(operation_id).await?.ok_or("no such intent")?;
+        Ok(Err(if row.attempts >= MAX_ATTEMPTS {
+            "retry_budget".into()
+        } else if now >= row.safe_until {
+            "send_window_closed".into()
+        } else {
+            format!("already_{}", row.state)
+        }))
     }
     // endregion before-send
 

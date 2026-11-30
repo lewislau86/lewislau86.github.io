@@ -29,8 +29,8 @@ python3 run.py test R01
 python3 run.py run R20 --keep ./my-results
 ```
 
-::: info 迁移到 ADK-Rust 3.0
-全书正在逐章迁移到 ADK-Rust 3.0（发布候选版，尚未发布到 crates.io）。下文标“ADK-Rust 3.0”的章节，先在代码库根目录运行一次 `python3 run.py fetch-adk`，把固定提交的源码取到 `chapters/adk-rust/`（需要 Git 与 GitHub 访问）。迁移前的旧版实验（graph-flow 与 langchain-rust）不再维护，可从网站仓库的 git 标签 [`learn-agent-rust-v1`](https://github.com/lewislau86/lewislau86.github.io/tree/learn-agent-rust-v1/experiments/learn-agent-rust) 取得。
+::: info 基于 ADK-Rust 3.0
+全书各章都基于 ADK-Rust 3.0（发布候选版，尚未发布到 crates.io）。运行任何一章之前，先在代码库根目录运行一次 `python3 run.py fetch-adk`，把固定提交的源码取到 `chapters/adk-rust/`（需要 Git 与 GitHub 访问）。迁移前的旧版实验（graph-flow 与 langchain-rust）不再维护，可从网站仓库的 git 标签 [`learn-agent-rust-v1`](https://github.com/lewislau86/lewislau86.github.io/tree/learn-agent-rust-v1/experiments/learn-agent-rust) 取得。
 :::
 
 `run` 编译并执行本页对应的演示；`test` 增加 Rust 测试、格式检查和 Cargo 工程的 Clippy。程序在临时目录运行，`--keep` 保存运行产物。每章也可进入 `chapters/<主题>/`，按 README 单独操作。
@@ -43,7 +43,7 @@ python3 run.py test --all
 python3 run.py test --all --offline
 ```
 
-首次构建需要网络下载依赖。P01、P04 另需 PostgreSQL 18 服务端工具，脚本以普通用户创建并清理专用临时集群；工具不在 PATH 时设置 `P01_PG_BIN` 和 `P04_PG_BIN`。没有数据库环境时可显式加 `--skip-postgres`，结果会列出跳过项。
+首次构建需要网络下载依赖。P01、P04 另需 PostgreSQL 服务端工具（任意较新的主版本），程序以普通用户创建并清理专用临时集群；工具不在 PATH 时设置 `P01_PG_BIN` 和 `P04_PG_BIN`。没有数据库环境时可显式加 `--skip-postgres`，结果会列出跳过项。
 
 ## 按章找到实验
 
@@ -375,7 +375,7 @@ python3 run.py test --all --offline
 
 [阅读本章](./mcp-tools.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/mcp-tools)
 
-目录：`chapters/mcp-tools/`；运行：`python3 run.py run R19`。本章正常路径演示。
+目录：`chapters/mcp-tools/`；运行：`python3 run.py run R19`。全部场景摘要与一条详细轨迹。
 
 原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
@@ -385,7 +385,7 @@ python3 run.py test --all --offline
 
 [阅读本章](./integrated-agent.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/integrated-agent)
 
-目录：`chapters/integrated-agent/`；运行：`python3 run.py run R20`。本章正常路径演示。
+目录：`chapters/integrated-agent/`；运行：`python3 run.py run R20`。全部场景摘要与一条详细轨迹。
 
 原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
@@ -395,7 +395,7 @@ python3 run.py test --all --offline
 
 [阅读本章](./postgres-checkpoints.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/postgres-checkpoints)
 
-目录：`chapters/postgres-checkpoints/`；运行：`python3 run.py run P01`。完整本地 Python 套件；需要 PostgreSQL 18。
+目录：`chapters/postgres-checkpoints/`；运行：`python3 run.py run P01`。全部场景摘要与一条详细轨迹；需要 PostgreSQL 服务端工具。
 
 原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
@@ -405,7 +405,7 @@ python3 run.py test --all --offline
 
 [阅读本章](./side-effect-reliability.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/side-effect-reliability)
 
-目录：`chapters/side-effect-reliability/`；运行：`python3 run.py run P02`。本章正常路径演示。
+目录：`chapters/side-effect-reliability/`；运行：`python3 run.py run P02`。全部场景摘要与一条详细轨迹。
 
 原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
@@ -415,7 +415,7 @@ python3 run.py test --all --offline
 
 [阅读本章](./model-evaluation.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/model-evaluation)
 
-目录：`chapters/model-evaluation/`；运行：`python3 run.py run P03`。完整本地 Python 套件。
+目录：`chapters/model-evaluation/`；运行：`python3 run.py run P03`。全部场景摘要与一条详细轨迹。
 
 原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
@@ -425,7 +425,7 @@ python3 run.py test --all --offline
 
 [阅读本章](./production-readiness.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/production-readiness)
 
-目录：`chapters/production-readiness/`；运行：`python3 run.py run P04`。完整本地 Python 套件；需要 PostgreSQL 18。
+目录：`chapters/production-readiness/`；运行：`python3 run.py run P04`。全部场景摘要与一条详细轨迹；需要 PostgreSQL 服务端工具。
 
 原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
@@ -435,7 +435,7 @@ python3 run.py test --all --offline
 
 [阅读本章](./workflow-and-goal-control.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/workflow-and-goal-control)
 
-目录：`chapters/workflow-and-goal-control/`；运行：`python3 run.py run P05`。完整本地 Python 套件。
+目录：`chapters/workflow-and-goal-control/`；运行：`python3 run.py run P05`。全部场景摘要与一条详细轨迹。
 
 原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
@@ -445,7 +445,7 @@ python3 run.py test --all --offline
 
 [阅读本章](./agent-rsi.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/agent-rsi)
 
-目录：`chapters/agent-rsi/`；运行：`python3 run.py run P06`。三种策略发布/拒绝/回滚演示。
+目录：`chapters/agent-rsi/`；运行：`python3 run.py run P06`。全部场景摘要与一条详细轨迹。
 
 原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
@@ -453,7 +453,7 @@ python3 run.py test --all --offline
 
 逐章原验证器 40/40 通过。<a href="/learn-agent-rust/experiment-audit.json" download>下载全书检查记录</a>，内含检查日期、逐章退出码、工具环境和源码摘要。
 
-这些原验证器检查各章正常与故障场景、正文引用输出和已有章节包。统一代码库的 `test --all` 另行检查格式、Rust 测试、Clippy 和本页列出的演示；P01、P03、P04、P05 会执行各章 Python 完整本地套件。
+这些原验证器检查各章正常与故障场景、正文引用输出和已有章节包。统一代码库的 `test --all` 另行检查格式、Rust 测试、Clippy 和本页列出的演示；P01、P04 需要 PostgreSQL 服务端工具。
 
 模型响应与审批使用固定夹具；HTTP、stdio、文件、SQLite、PostgreSQL 与 Git 操作是否真实执行，以各章 evidence.json 的范围为准。P03 可选外部模型请求未纳入默认命令，协议通过和模型质量分别记录。时延、进程号与平台路径属于当次观测。
 

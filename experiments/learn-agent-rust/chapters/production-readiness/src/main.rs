@@ -238,7 +238,7 @@ async fn step(args: &[String]) -> Result<()> {
                 }
             }
             if let Some(log) = log {
-                // 正常结束时签一个检查点，之前的记录都能离线验证
+                // 每个回合结束后（包括以错误结束的回合）签一个检查点，之前的记录都能离线验证
                 log.checkpoint().await?;
             }
             if failed.is_some() {

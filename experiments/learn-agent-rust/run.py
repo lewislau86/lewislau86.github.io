@@ -42,7 +42,7 @@ def doctor():
     for lesson in ("P01", "P04"):
         configured = os.environ.get(lesson + "_PG_BIN")
         binary = Path(configured) / "postgres" if configured else shutil.which("postgres")
-        print("{} PostgreSQL 18: {}".format(lesson, binary or "MISSING (needed only for P01/P04)"))
+        print("{} PostgreSQL: {}".format(lesson, binary or "MISSING (needed only for P01/P04)"))
     adk = "present" if (ADK_SOURCE / "adk-core" / "Cargo.toml").is_file() else "MISSING (run: python3 run.py fetch-adk)"
     print("ADK-Rust 3.0 source for adk3 chapters: {} ({})".format(adk, ADK_SOURCE))
     print("Install: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy")
@@ -77,6 +77,11 @@ def run_lesson(lesson, action, offline, keep):
         target = ROOT / ".cache" / "target"
         env = dict(os.environ, RUSTUP_TOOLCHAIN="1.99.1", CARGO_TARGET_DIR=str(target),
                    CARGO_BUILD_JOBS=os.environ.get("CARGO_BUILD_JOBS", "4"))
+        if lesson["requires_postgres"] and not env.get(lesson["id"] + "_PG_BIN"):
+            # P01 / P04 自建临时集群，需要服务端工具所在的目录；没有设时取 PATH 里 postgres 的真实目录
+            found = shutil.which("postgres")
+            if found:
+                env[lesson["id"] + "_PG_BIN"] = str(Path(os.path.realpath(found)).parent)
         flags = ["--locked"] + (["--offline"] if offline else [])
         executable_suffix = ".exe" if os.name == "nt" else ""
         if lesson["kind"] == "cargo":
@@ -86,7 +91,7 @@ def run_lesson(lesson, action, offline, keep):
                 command(["cargo", "clippy"] + flags + ["--all-targets", "--", "-D", "warnings"], project, env)
             command(["cargo", "build"] + flags, project, env)
             binary = target / "debug" / (lesson["binary"] + executable_suffix)
-            # ADK-Rust 3.0 子工程（例如专题 2 的 adk/）：各自带 .cargo/config.toml，在自己的目录里检查与构建
+            # 章节目录下的 ADK-Rust 3.0 子工程：各自带 .cargo/config.toml，在自己的目录里检查与构建
             for config in sorted(project.glob("*/.cargo/config.toml")):
                 sub = config.parent.parent
                 if action == "test":
@@ -129,7 +134,7 @@ def main():
     if args.action == "list":
         for row in lessons:
             chapter = "第 {} 章".format(row['chapter']) if 'chapter' in row else "专题 {}".format(int(row['id'][1:]))
-            print("{}  {:30} {} · {}{}{}".format(row["id"], row["slug"], chapter, row["title"], " [PostgreSQL 18]" if row["requires_postgres"] else "", " [ADK-Rust 3.0]" if row.get("stack") == "adk3" else ""))
+            print("{}  {:30} {} · {}{}{}".format(row["id"], row["slug"], chapter, row["title"], " [PostgreSQL]" if row["requires_postgres"] else "", " [ADK-Rust 3.0]" if row.get("stack") == "adk3" else ""))
         return
     if args.action == "doctor":
         doctor()

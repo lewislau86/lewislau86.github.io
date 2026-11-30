@@ -30,7 +30,7 @@ def arrow(points, color="#64748b"):
 
 
 def runtime_architecture():
-    # ADK-Rust 3.0 版（2026-11 迁移）；全书迁移期间，尚未迁移的章节仍按旧版两库实现
+    # ADK-Rust 3.0 版（2026-11 迁移）
     body = text(480, 38, "Rust Agent 的目标架构：ADK-Rust 3.0 的各部分怎样连接", 24, bold=True)
     body += '<rect x="24" y="68" width="624" height="608" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-dasharray="7 5"/>'
     body += text(336, 98, "一个 Rust 进程 · 一个 Tokio runtime", 17, "#2563eb", True)

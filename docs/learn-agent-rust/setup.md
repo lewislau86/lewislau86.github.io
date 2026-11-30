@@ -15,7 +15,7 @@ next:
 [课程总览](./index.md) · [学习路径](./learning-path.md) · [下一篇：课程架构](./architecture.md)
 
 ::: info 正在迁移到 ADK-Rust 3.0
-全书实验正在逐章从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）。已迁移的章节在课程地图和目录里标注“实验基于 ADK-Rust 3.0”，目前是第 0–31 章与[专题 2](./side-effect-reliability.md)；其余章节仍是旧版实验。已迁移章节的准备步骤见[第 4 节](#install-adk)，尚未迁移章节的两库安装步骤见第 5 节。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得。
+全书实验已经从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）：第 0–33 章与专题 1–6 都基于它。准备步骤见[第 4 节](#install-adk)。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得，两库的安装说明见[第 5 节](#install-frameworks)。
 :::
 
 ::: tip 本章学习目标
@@ -46,10 +46,9 @@ next:
 | Rust、Cargo、rustfmt、Clippy | 现在 | 编译、运行、格式化与静态检查。 |
 | 系统 C 编译工具与链接器 | 现在 | 链接可执行程序，支持需要编译本地代码的依赖。 |
 | Git、终端和文本编辑器 | 现在 | 阅读源码、记录修改并执行命令。 |
-| ADK-Rust 3.0 源码 | 运行已迁移章节前，按本页[第 4 节](#install-adk)准备 | 已迁移章节通过 path patch 使用固定提交的源码。 |
-| `graph-flow`、`langchain-rust` | 运行尚未迁移的章节前，按本页第 5 节准备 | 旧版章节通过 Cargo 获取并编译固定依赖。 |
+| ADK-Rust 3.0 源码 | 运行任何章节前，按本页[第 4 节](#install-adk)准备一次 | 各章通过 path patch 使用固定提交的源码。 |
 | 支持工具调用的模型服务与凭据 | 真实模型实验前 | 在脚本模型实验通过后，验证请求、响应和工具协议。 |
-| PostgreSQL 18 服务端工具 | [P01 检查点实验](./postgres-checkpoints.md)前 | 在专用临时集群验证保存与跨进程恢复。 |
+| PostgreSQL 服务端工具（任意较新的主版本） | [专题 1](./postgres-checkpoints.md)、[专题 4](./production-readiness.md)前 | 程序自建专用临时集群，验证保存、恢复与演练。 |
 
 基础学习路线按 CPU 环境设计。本页自检只运行标准库程序，无需 GPU、模型密钥或数据库。首次安装 Rust 和后续首次获取 Cargo 依赖需要网络；运行时不请求模型，与安装阶段是否联网是两个条件。
 
@@ -136,7 +135,7 @@ Environment check passed: Rust + Cargo + rustfmt + Clippy.
 
 这里的通过条件是程序输出符合预期，并且格式检查与 Clippy 均成功退出。失败时脚本会停在具体命令处，可按下节的排查表处理。
 
-## 4. 已迁移章节：准备 ADK-Rust 3.0 源码 {#install-adk}
+## 4. 准备 ADK-Rust 3.0 源码 {#install-adk}
 
 已迁移的章节使用 ADK-Rust 3.0。它还没有发布到 crates.io，所以每个章节工程里带一个 `.cargo/config.toml`，用 path patch 把 `adk-core`、`adk-agent` 等依赖指向**章节目录旁边**的 `adk-rust/` 源码。所有章节用同一个固定提交，登记在网站仓库的 `scripts/learn-agent-rust-adk.json`。
 
@@ -165,127 +164,16 @@ cargo 只读取当前目录及上级目录里的 `.cargo/config.toml`，所以 `
 
 编译时会看到 adk-core 的 3 条 `fetch_update` 弃用警告：上游固定 Rust 1.95.0，课程用 1.99.1。它们不影响运行，也不影响章节代码的 `clippy -D warnings`。3.0.0 正式发布到 crates.io 后，各章会删除 `.cargo/config.toml`，改用正式版本，届时不再需要这一步。
 
-## 5. 尚未迁移的章节：安装 graph-flow 与 langchain-rust {#install-frameworks}
+## 5. 旧版两库（迁移前的课程） {#install-frameworks}
 
-基础自检通过后，接下来把架构图中的两个库接进一个实际工程。这里的“安装”是**把库声明为项目依赖，由 Cargo 下载并编译**。`cargo install` 用于安装命令行可执行程序；本课程通过 `Cargo.toml` 使用这两个库。
+迁移前（git 标签 `learn-agent-rust-v1`），各章用 `graph-flow`（图节点、路由、会话）与 `langchain-rust`（模型接口、消息与工具调用）实现，两库按固定 Git revision 写在每章的 `Cargo.toml` 里，由 Cargo 下载并编译：
 
-| 库 | 在课程里负责什么 | 课程固定来源 | Rust 中的引用名 |
-| --- | --- | --- | --- |
-| `graph-flow` | 图节点、路由、会话与执行状态 | `a-agmon/rs-graph-llm`，revision `9bbca193f20a8c4ba23289621549ecb3d35fee64`；锁文件记录版本 `0.8.1` | `graph_flow` |
-| `langchain-rust` | 模型接口、消息与工具调用数据 | `Abraxas-365/langchain-rust`，revision `5fc3f5aca4380da48829f95d6e2fd0217b1f2013`；锁文件记录版本 `8.0.0` | `langchain_rust` |
+| 库 | 固定来源 |
+| --- | --- |
+| `graph-flow` | `a-agmon/rs-graph-llm`，revision `9bbca193f20a8c4ba23289621549ecb3d35fee64` |
+| `langchain-rust` | `Abraxas-365/langchain-rust`，revision `5fc3f5aca4380da48829f95d6e2fd0217b1f2013` |
 
-这些是当前课程工程验证过的源码版本。依赖名中的连字符在 Rust `use` 路径里写成下划线；版本核对以课程文件为准。
-
-### 5.1 下载并解压课程工程
-
-推荐先使用 <a href="/learn-agent-rust/tools-and-graph.zip" download>R02 章节工程 tools-and-graph.zip</a>。它已经包含源码、`Cargo.toml`、`Cargo.lock`、`rust-toolchain.toml` 和 README，无需提前克隆两个上游仓库。
-
-macOS、Linux 与 WSL 可以在自己选定的学习目录执行以下命令。解压目标应是一个尚未存在的 `tools-and-graph` 目录：
-
-```sh
-curl -fL https://lewislau86.github.io/learn-agent-rust/tools-and-graph.zip -o tools-and-graph.zip
-unzip tools-and-graph.zip
-cd tools-and-graph
-```
-
-Windows 原生环境可通过上面的下载链接保存 zip，使用资源管理器“全部解压”，再在包含 `Cargo.toml` 的 `tools-and-graph` 目录打开 PowerShell。后续 Cargo 命令在各平台相同。若刚更新了本站而线上下载包尚未部署，先等待 Pages 发布完成。
-
-如果已经克隆网站源码，直接进入仓库中的 `docs/public/learn-agent-rust/code/tools-and-graph/`，不必再下载一份。
-
-### 5.2 选择工程固定的 Rust 工具链
-
-在工程目录执行：
-
-```sh
-rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
-rustup show active-toolchain
-rustc --version
-```
-
-本工程的工具链文件如下，直接引用下载包对应的原文件：
-
-<<< @/public/learn-agent-rust/code/tools-and-graph/rust-toolchain.toml
-
-在没有环境变量或显式命令覆盖时，进入这个目录，rustup 会按该文件选择 `1.99.1`。若仍显示 `stable` 或其他版本，先检查是否设置过 `RUSTUP_TOOLCHAIN`；也可用 `cargo +1.99.1 …` 为单条命令明确选择工具链。本页先前的 `RUSTUP_TOOLCHAIN=stable bash check-environment.sh` 只对那次脚本调用生效。
-
-### 5.3 获取两个库及其传递依赖
-
-仍在同一个工程根目录执行：
-
-```sh
-cargo fetch --locked
-cargo build --locked
-```
-
-`cargo fetch --locked` 按现有锁文件获取 Git 源码和 registry 依赖；`cargo build --locked` 将它们和课程程序一起编译。首次执行需要网络与磁盘空间，终端可能长时间显示依赖下载或编译进度。两条命令均以退出码 0 结束，才完成“依赖已取得并可编译”的验收。
-
-工程中的依赖声明直接引用这里的唯一来源：
-
-<<< @/public/learn-agent-rust/code/tools-and-graph/Cargo.toml
-
-读这份文件时注意三件事：
-
-- `git` 指向源码仓库，`rev` 固定具体提交；Cargo 会在仓库中找到对应 crate，`graph-flow` 位于上游工作区的子目录。
-- 两库都设置 `default-features = false`。课程按当前实验所需能力接入，暂时关闭默认 feature；数据库能力在后续实验单独启用和验证。
-- `tokio`、`serde` 等依赖服务于课程程序。`Cargo.toml` 声明依赖要求，随包提供的 `Cargo.lock` 固定完整解析结果；复现时保留锁文件并使用 `--locked`。
-
-Cargo 通常把下载的 registry 与 Git 源码缓存在 `~/.cargo/`，编译产物放在工程的 `target/`；配置了 `CARGO_HOME` 或 `CARGO_TARGET_DIR` 时位置会改变。读者无需手工把库复制进工程。
-
-### 5.4 核对版本，再运行一次两库集成
-
-先检查依赖树，确认当前工程实际使用的是哪两个库：
-
-```sh
-cargo tree --locked -i graph-flow
-cargo tree --locked -i langchain-rust
-```
-
-输出应分别包含表中记录的 `graph-flow v0.8.1`、`langchain-rust v8.0.0`，Git 来源的提交缩写分别为 `9bbca193`、`5fc3f5ac`。如果显示其他来源或版本，先核对是否进入了下载包的工程目录，以及是否保留了原始 `Cargo.toml` 与 `Cargo.lock`。
-
-然后运行实际调用两库的课程程序与测试：
-
-```sh
-cargo run --locked
-cargo test --locked
-```
-
-默认运行会比较显式循环和 `graph-flow` 图执行的结果。以下是该工程验证脚本保存的完整输出；每种场景的 `equal=true` 表示两种实现的状态一致，正常场景还应出现从 README 读取的启动命令：
-
-<<< @/public/learn-agent-rust/outputs/r02-summary.txt
-
-这里的脚本模型实现了 `langchain-rust` 的模型接口，图版通过 `graph-flow` 实际调度节点。它使用程序自建的临时文件，无需 API Key、GPU 或 PostgreSQL。失败场景中的 `tool_error` 等停止原因是刻意触发的实验结果，具体含义在[第 2 章](./tools-and-graph.md)展开。
-
-依赖和工具链已完整下载后，可以验证离线重跑：
-
-```sh
-cargo run --locked --offline
-```
-
-基础自检通过、两库编译通过、两库集成运行通过分别记录；以上步骤完成后，才可认为本机已准备好 R02 的课程环境。
-
-第 5–7 章的三个[图编排独立工程](./graph-orchestration.md)已迁移到 ADK-Rust 3.0 的 adk-graph，按[第 4 节](#install-adk)准备源码后运行；其中恢复章编译 SQLite，需要本页的 C 编译工具，不需要数据库服务。
-
-第 8–15 章（会话内清单、子任务、技能加载、RAG、联网搜索、上下文压缩、跨会话记忆、系统提示词组装）的工程都已迁移到 ADK-Rust 3.0，按[第 4 节](#install-adk)准备源码后运行，下载链接和场景见各章。第 14 章编译自带的 SQLite 源码，需要本页的 C 编译工具，不需要数据库服务。
-
-第 16–23 章（设计模式）的工程也都已迁移到 ADK-Rust 3.0，同样按[第 4 节](#install-adk)准备源码后运行。第 22 章编译 SQLite（会话与审批记录），需要 C 编译工具；第 23 章另带 Python 标准库写的 `live_fixture.py` 与 `model_compare.py`，接真实服务时才需要配置 OPENAI_BASE_URL、OPENAI_MODEL、OPENAI_API_KEY。
-
-第 24–31 章（错误恢复、持久化任务、后台任务、定时调度、Agent 团队、团队协作协议、自主任务领取、工作区隔离）的工程也都已迁移到 ADK-Rust 3.0，按[第 4 节](#install-adk)准备源码后运行。第 25、27、30 章编译 SQLite（运行队列、调度、会话、动作账本、租约），需要 C 编译工具，不需要数据库服务；第 26–27、30 章带进 adk-server，第一次编译较慢。第 30 章的工作者场景会另起子进程、用真实时钟，全部跑完约 10 秒。第 31 章需要本机有 git，只在临时目录里建专用仓库；它用到的 adk-devtools 在 ADK-Rust 3.0 里是 Beta。
-
-专题 2 提供独立的<a href="/learn-agent-rust/side-effect-reliability.zip" download>外部操作可靠性工程</a>。进入 `side-effect-reliability` 目录，执行 `cargo fetch --locked`、`cargo run --locked` 和 `cargo test --locked`。它固定 Rust 1.99.1，使用随工程编译的 SQLite，需要本机 C 编译工具链；无需安装数据库服务或配置 API Key。默认演示仅操作自建临时目录，独立客户端与 provider 进程通过本机 CLI JSON 通信；详细故障实验见[专题 2](./side-effect-reliability.md)。
-
-### 5.5 自己新建项目时，怎样添加这两个库？
-
-这一节用于想从空项目开始练习的读者。已完成上面课程工程安装的读者可直接进入下一节。在一个新的学习目录执行：
-
-```sh
-cargo +1.99.1 new --edition 2024 agent-lab
-cd agent-lab
-cargo +1.99.1 add graph-flow --git https://github.com/a-agmon/rs-graph-llm.git --rev 9bbca193f20a8c4ba23289621549ecb3d35fee64 --no-default-features
-cargo +1.99.1 add langchain-rust --git https://github.com/Abraxas-365/langchain-rust.git --rev 5fc3f5aca4380da48829f95d6e2fd0217b1f2013 --no-default-features
-cargo +1.99.1 build --locked
-```
-
-`cargo add` 将依赖写入新项目的 `Cargo.toml` 并解析依赖。此时新项目仍只有 Cargo 生成的 Hello World；还需要按 R02 接入模型、工具和图节点。新项目生成的传递依赖锁定结果可能与课程包不同，完整复现课程实验时使用原包及其 `Cargo.lock`，后续引入模型服务或数据库 feature 时再核对新增依赖。
+想对照旧版时，取出那个标签（例如 `git worktree add ../lar-v1 learn-agent-rust-v1`），进入对应章节目录按它的 README 运行。现在的课程不需要安装这两个库。
 
 ## 6. 模型与数据库按实验阶段配置
 
@@ -302,7 +190,7 @@ cargo +1.99.1 build --locked
 
 `.env` 是否自动加载由应用代码决定。课程工程提供 `.env.example` 后，再复制并填写本地配置；密钥放在本地配置或进程环境中，公开输出只保留脱敏结果。
 
-PostgreSQL 的版本、连接串和初始化步骤将在数据库实验中一起给出。内存运行、脚本模型通过、真实模型通过和数据库恢复通过分别记录。
+PostgreSQL 不要求某个主版本：专题 1、4 的程序用 `P01_PG_BIN` / `P04_PG_BIN` 指向的服务端工具自建临时集群，不使用现有数据库。内存运行、脚本模型通过、真实模型通过和数据库恢复通过分别记录。
 
 ## 7. 常见安装问题
 
@@ -326,7 +214,7 @@ PostgreSQL 的版本、连接串和初始化步骤将在数据库实验中一起
 
 ## 本章结论
 
-现在应能完成两层验收：基础工具链可运行标准库程序；课程工程可按锁文件获取并编译 `graph-flow`、`langchain-rust`，运行两库集成用例。之后再按章节引入真实模型和存储，每增加一层都保留自己的验证结果。
+现在应能完成两层验收：基础工具链可运行标准库程序；取好 ADK-Rust 源码后，章节工程可按锁文件离线编译并运行。之后再按章节引入真实模型和存储，每增加一层都保留自己的验证结果。
 
 ## 检查理解
 
@@ -346,11 +234,11 @@ PostgreSQL 的版本、连接串和初始化步骤将在数据库实验中一起
 
    </details>
 
-3. 为什么添加 `graph-flow` 和 `langchain-rust` 使用 `cargo add` 或 `Cargo.toml`，而不使用 `cargo install`？
+3. 为什么章节工程旁边要放一份 ADK-Rust 源码，而不是从 crates.io 下载？
 
    <details><summary>参考答案</summary>
 
-   这里需要的是供 Rust 程序引用的库依赖。`cargo add` 修改项目依赖声明，构建时 Cargo 下载并编译这些库；`cargo install` 用于安装可执行程序。复现本课程时，直接使用原始工程与锁文件。
+   ADK-Rust 3.0 还没有发布到 crates.io，各章用 `.cargo/config.toml` 的 path patch 指向固定提交的源码；锁文件不记录源码路径，所以放在旁边就能 `--locked` 编译。正式发布以后改用 crates.io 版本。
 
    </details>
 
@@ -371,12 +259,6 @@ PostgreSQL 的版本、连接串和初始化步骤将在数据库实验中一起
 - [Cargo：cargo new](https://doc.rust-lang.org/cargo/commands/cargo-new.html) 与 [cargo run](https://doc.rust-lang.org/cargo/commands/cargo-run.html)
 - [Cargo：声明 Git 依赖](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#specifying-dependencies-from-git-repositories)、[cargo add](https://doc.rust-lang.org/cargo/commands/cargo-add.html) 与 [cargo fetch](https://doc.rust-lang.org/cargo/commands/cargo-fetch.html)
 - [Cargo：cargo install](https://doc.rust-lang.org/cargo/commands/cargo-install.html)：用于安装可执行程序。
-- [graph-flow 固定源码](https://github.com/a-agmon/rs-graph-llm/tree/9bbca193f20a8c4ba23289621549ecb3d35fee64/graph-flow) 与 [langchain-rust 固定源码](https://github.com/Abraxas-365/langchain-rust/tree/5fc3f5aca4380da48829f95d6e2fd0217b1f2013)
+- [ADK-Rust 固定源码](https://github.com/zavora-ai/adk-rust/tree/98515241133d24f7e41f8fd272649035416a142f)
 
 下一篇：[课程架构与框架分工](./architecture.md)，把运行环境放回模型、工具与状态的数据流中。
-
-## Agent RSI 专题的独立环境 {#rsi-lab}
-
-[专题 6](./agent-rsi.md)已迁移到 ADK-Rust 3.0，和其他章节一样：解压<a href="/learn-agent-rust/agent-rsi.zip" download>agent-rsi.zip</a>，用 `fetch-adk-rust.py` 取一次源码，再 `cargo run --locked`。不需要模型密钥或数据库。
-
-下载包实现的是有界策略搜索、固定验收与发布回滚；递归元改进属于后续研究边界。课程基线与最新一手资料的差异统一记录在[技术跟踪](./technology-radar.md)，不要为了追随版本号直接改动所有学习包。

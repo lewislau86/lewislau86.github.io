@@ -23,7 +23,7 @@ pageClass: learn-agent-rust-course
 :::
 
 ::: info 正在迁移到 ADK-Rust 3.0
-全书实验正在逐章从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）。本页按 ADK-Rust 3.0 描述分工；已迁移的章节在课程地图和目录里标注“实验基于 ADK-Rust 3.0”，其余章节仍是旧版实验，旧版的两库分工见本页末尾。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得。
+全书实验已经从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）。本页按 ADK-Rust 3.0 描述分工；旧版的两库分工见本页末尾。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得。
 :::
 
 ## 1. 从读取 README 的任务出发
@@ -149,7 +149,7 @@ pageClass: learn-agent-rust-course
 
 ## 旧版的两库分工
 
-迁移前（git 标签 `learn-agent-rust-v1`），`langchain-rust` 负责消息、模型接口与工具适配，`graph-flow` 负责节点、Context、路由与 Session 推进；循环由应用自己写成 `ModelTurn`、`ExecuteTools` 两个图节点。尚未迁移的章节仍按这套分工实现，迁移后各章以 ADK-Rust 的对应部分替换。
+迁移前（git 标签 `learn-agent-rust-v1`），`langchain-rust` 负责消息、模型接口与工具适配，`graph-flow` 负责节点、Context、路由与 Session 推进；循环由应用自己写成 `ModelTurn`、`ExecuteTools` 两个图节点。旧版各章按这套分工实现，迁移后各章以 ADK-Rust 的对应部分替换。
 
 ## 参考资料与原图 {#reference-assets}
 

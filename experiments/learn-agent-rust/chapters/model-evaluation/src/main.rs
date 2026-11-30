@@ -190,7 +190,7 @@ fn run_config(budget: Option<RunBudget>) -> RunConfig {
 // endregion client
 
 // region guard
-/// 应用自己补的检查，包在模型客户端外面：
+/// 应用自己补的检查，包在模型客户端外面（它把整个回答收齐再交出，流式输出也会变成一次性的）：
 /// 一次调用（含框架的重试）有总期限；被截断、被过滤的回答当作失败；对不上的用量记为未知。
 struct Guarded {
     inner: Arc<dyn Llm>,
@@ -472,7 +472,7 @@ fn test_file() -> Result<TestFile> {
     ))?)
 }
 
-/// 严格的判分：工具轨迹必须完全一致（参数也一致），回答必须和期望逐字相同（只折叠空白）。
+/// 严格的判分：工具轨迹必须完全一致（参数也一致），回答必须和期望逐字相同（只折叠空白、不分大小写）。
 fn strict() -> EvaluationCriteria {
     EvaluationCriteria {
         tool_trajectory_score: Some(1.0),
@@ -550,15 +550,17 @@ fn field_judge(report: &EvaluationReport) -> usize {
         .results
         .iter()
         .filter(|result| {
-            result.turn_results.iter().all(|turn| {
-                let parse = |text: &Option<String>| {
-                    text.as_deref()
-                        .and_then(|t| serde_json::from_str::<Value>(t).ok())
-                };
-                let (actual, expected) =
-                    (parse(&turn.actual_response), parse(&turn.expected_response));
-                actual.is_some() && actual == expected
-            })
+            // 出错的用例没有轮次记录，必须算作不通过
+            !result.turn_results.is_empty()
+                && result.turn_results.iter().all(|turn| {
+                    let parse = |text: &Option<String>| {
+                        text.as_deref()
+                            .and_then(|t| serde_json::from_str::<Value>(t).ok())
+                    };
+                    let (actual, expected) =
+                        (parse(&turn.actual_response), parse(&turn.expected_response));
+                    actual.is_some() && actual == expected
+                })
         })
         .count()
 }

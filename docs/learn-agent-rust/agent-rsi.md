@@ -100,7 +100,7 @@ prev:
 <<< @/public/learn-agent-rust/code/agent-rsi/src/main.rs#promotion-gate
 
 1. **结构检查在判分之前。** 父修订对不上（提案是对着旧版本写的）、改了评分器、要更多权限、成本不对、额度用完，都直接拒绝，一次判分都不花。
-2. **判分扣额度。** 被拒绝的候选也扣一次：判分已经花了资源，反馈也可能被下一次利用；不扣，系统就可以反复免费试探验证集。
+2. **判分扣额度。** 进入判分的候选，即使随后被拒，也扣一次（结构检查拒掉的不扣）：判分已经花了资源，反馈也可能被下一次利用；不扣，系统就可以反复免费试探验证集。
 3. **总分。** 开发集不退步，验证集严格提高。
 4. **逐题。** 用 `BaselineStore::check_regressions` 把候选的逐题分数和当前发布版本的基线比较：原来答对的题，一道都不能变错。通过以后，新版本的逐题分数存成下一轮的基线。
 
@@ -132,11 +132,11 @@ NoNegative 开发 3/4、验证 3/4，按总分它比基线（2/4、1/4）好得�
 
 <<< @/public/learn-agent-rust/code/agent-rsi/src/main.rs#release
 
-发布用 `create_new` 写出不可覆盖的修订文件，再用 rename 替换 `CURRENT`。运行时通过 `CURRENT` 重新读取策略，审计用的就是实际读出来的版本。
+发布用 `create_new` 写出修订文件（已存在就失败，不会被覆盖写入），再用 rename 替换 `CURRENT`。运行时通过 `CURRENT` 重新读取策略，审计用的就是实际读出来的版本。
 
 <<< @/public/learn-agent-rust/outputs/p06-rollback.txt
 
-回滚场景先照常发布 Robust，再注入一条运行告警，`CURRENT` 指回修订 0。回滚意味着回到已知版本，不意味着分数一定更高：测试集如实回到 2/6。指针回到指定版本说明回退动作成功，2/6 说明该版本的能力有限，两件事都要记录。
+回滚场景先照常发布 Robust，再注入一条运行告警，`CURRENT` 指回修订 0。回滚意味着回到已知版本，不意味着分数一定更高：测试集如实回到 2/6。指针回到指定版本说明回退动作成功，2/6 说明该版本的能力有限，两件事都要记录。回滚只换了指针；若要在回滚后继续搜索，基线（`baseline.json`）和当前版本也要一并退回，否则后续候选会对着 Robust 的基线判回归。
 
 告警是受信任的测试程序注入的，并非模型自动发现缺陷。rename 只用于单进程本地指针替换，本实验没有验证 fsync 断电耐久性、并发发布或真实流量切换。恢复旧代码也不会撤销已经发出的外部业务动作；这部分仍遵循[专题 2](./side-effect-reliability.md) 的对账合同。
 
@@ -160,7 +160,7 @@ cargo run --locked
 
 前八行是晋升门的场景：`decisions` 是每个候选的决定，`deployed` 是最后 `CURRENT` 指向的策略，`test` 是测试集审计，`evaluations` 是候选判分次数，`remaining` 是剩下的搜索额度。最后两行是对照。
 
-**PromptOptimizer 只看一个评估集。** adk-eval 的 `PromptOptimizer` 让一个优化模型反复改写 Agent 的指令：在评估集上打分，分数更高就保留，到目标分数（默认 0.9）就停，把最好的指令写进文件。
+**PromptOptimizer 只看一个评估集。** adk-eval 的 `PromptOptimizer` 让一个优化模型反复改写 Agent 的指令：在评估集上打分，分数更高就保留，到目标分数（默认 0.9）或用完 `max_iterations`（默认 5，本章设 3）就停，把最好的指令写进文件。每个用例的分数是各判分项的平均。
 
 <<< @/public/learn-agent-rust/code/agent-rsi/src/main.rs#optimizer
 
@@ -168,7 +168,7 @@ cargo run --locked
 
 替身优化模型依次提出 Trim、Memorize、Robust。给它开发集，Trim 把分数从 0.50 提到 0.75，Memorize 到 1.00，达到目标，停下；Robust 根本没轮到。选中的 Memorize 在验证集上只有 1/4。优化器没有错：它忠实地在给它的那个评估集上爬坡。只有一个评估集时，“开发集满分”和“学会了规则”分不开；它的输出应该当成一个候选，再交给本章的晋升门。
 
-**显著性当发布门。** `ab-gate` 用 `AbComparator` 在验证集上比较 Robust 和 Baseline：Robust 三胜一平，p=0.181，不显著。四道题的 Wilcoxon 检验永远比不出“显著”（[专题 3 第 7 节](./model-evaluation.md#ab-compare)）。把“显著更好”设成发布条件，本章的任何改进都发布不了；把它去掉，又只剩总分。题集太小时，显著性检验不能替代逐题的回归检查和人的判断。
+**显著性当发布门。** `ab-gate` 用 `AbComparator` 在验证集上比较 Robust 和 Baseline：Robust 三胜一平，p=0.181，不显著。在默认的显著性水平 0.05 下，四道题的 Wilcoxon 检验永远比不出“显著”（[专题 3 第 7 节](./model-evaluation.md#ab-compare)）。只拿 A/B 当门，要么因为不显著什么都发不出去，要么去掉显著性后只剩均值比较；本章的门靠的是逐题基线和人的判断。题集太小时，显著性检验不能替代逐题的回归检查和人的判断。
 
 ### 全部场景的实际结果
 
@@ -297,7 +297,7 @@ python3 scripts/verify-agent-capstone-adk.py --lesson P06 --check
 
    <details><summary>参考答案</summary>
 
-   判分已经消耗资源，反馈也可以被用于下一次选择。不扣会允许无限试探验证集，掩盖改进的真实成本。本例只对候选判分计数，完整系统还要记录其他消耗。
+   进入判分的候选已经消耗了资源，反馈也可以被用于下一次选择（结构检查拒掉的不扣）。不扣会允许无限试探验证集，掩盖改进的真实成本。本例只对候选判分计数，完整系统还要记录其他消耗。
 
    </details>
 

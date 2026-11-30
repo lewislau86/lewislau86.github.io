@@ -292,8 +292,9 @@ def p02_checks(outputs):
     require("refused: idempotency_conflict" in outputs["p02-provider-conflict.txt"], "the provider refuses a changed request")
     require(outputs["p02-concurrent-provider.txt"].count("[provider] T-1 for review-42") == 4,
             "four concurrent applies get the same ticket")
-    require('"reason":"retry_budget"' in outputs["p02-retry-budget.txt"], "the fourth attempt is not sent")
-    require('"reason":"send_window_closed"' in outputs["p02-expired-client-stop.txt"], "the client stops after its window")
+    require("(app.outbox.not_sent): retry_budget" in outputs["p02-retry-budget.txt"], "the fourth attempt is not sent")
+    require("(app.outbox.not_sent): send_window_closed" in outputs["p02-expired-client-stop.txt"],
+            "the client stops after its window")
     require("[provider] T-2 for review-42" in outputs["p02-expired-key-unsafe.txt"], "an expired key creates a second ticket")
     require("ambiguous (2 tickets)" in outputs["p02-ambiguous.txt"], "two tickets for one identity stay unknown")
 

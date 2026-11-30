@@ -25,7 +25,7 @@ next:
 :::
 
 ::: info 本章已迁移到 ADK-Rust 3.0
-旧版用同步的 postgres 驱动自己写了一套应用层演练：固定身份的租户授权与审批、格式 1 / 2 的会话迁移与读者兼容矩阵、容量准入、readiness、租约 fencing、备份恢复，24 个场景由 Python 驱动，可从 git 标签 `learn-agent-rust-v1` 取得。新版的第一部分换成 ADK-Rust 自带的止损与留痕机制（`GovernanceControl`、`AuditTrail`、adk-auth 的签名审计日志）；第二部分按 D-15 保留 PostgreSQL 演练，迁移、启动时的版本检查与备份恢复对着 ADK 的表做。[对应表](#old-scenarios)列出了场景的变化。
+旧版用同步的 postgres 驱动自己写了一套应用层演练：固定身份的租户授权与审批、格式 1 / 2 的会话迁移与读者兼容矩阵、容量准入、readiness、租约 fencing、备份恢复，24 个场景由 Python 驱动，可从 git 标签 `learn-agent-rust-v1` 取得。新版的第一部分换成 ADK-Rust 自带的止损与留痕机制（`GovernanceControl`、`AuditTrail`、adk-auth 的签名审计日志）；第二部分保留 PostgreSQL 演练，迁移、启动时的版本检查与备份恢复对着 ADK 的表做。[对应表](#old-scenarios)列出了场景的变化。
 :::
 
 助手已经能重启续跑，工具重试也不会重复产生业务结果。现在业务方要把它开放出去，并在周五升级程序。上线评审会问几个问题：出了事，能不能一个命令让所有实例都停下？停的时候正在跑的工具怎么办？谁做了什么，有没有记录、记录能不能被改？升级以后旧程序还在跑会怎样？备份真的能恢复吗，恢复以后少了什么？
@@ -69,7 +69,7 @@ cargo run --locked
 
 <<< @/public/learn-agent-rust/outputs/p04-kill-switch.txt
 
-`kill-switch`：冻结之前的回合正常完成；冻结期间的回合在第一次模型调用之前就被拒（`governance.frozen`），一次文件都没读；解冻以后照常。
+`kill-switch`：冻结之前的回合正常完成；冻结期间的回合一开始就被拒（第一次模型调用之前，`governance.frozen`），一次文件都没读；解冻以后照常。
 
 ### 工具正在跑的时候按下急停
 
@@ -79,7 +79,7 @@ cargo run --locked
 
 ### 控制面失联
 
-`control-plane-lost` 在工具停在半路时把控制面的数据库立即停掉，等 800 毫秒再让工具返回。镜像超过 `max_staleness`（这里 500 毫秒，默认 30 秒）读不到开关状态，`check` 就**失败即关闭**：下一次模型调用被拒（`governance.stale`）。控制面恢复以后，新的回合照常运行。
+`control-plane-lost` 在工具停在半路时把控制面的数据库立即停掉，等 800 毫秒再让工具返回（轨迹里主控的 `[lab]` 行印在子进程输出之前，因为子进程的输出要等它结束才收集；实际顺序是工具先开始、数据库后停）。镜像超过 `max_staleness`（这里 500 毫秒，默认 30 秒）读不到开关状态，`check` 就**失败即关闭**：下一次模型调用被拒（`governance.stale`）。控制面恢复以后，新的回合照常运行。
 
 这是一个取舍：控制面一抖动，所有实例都会停。`fail_open: true` 可以改成“读不到就照常跑”，代价是失联期间按下的急停不起作用。默认关闭是因为急停最需要的时候，往往正是系统不正常的时候。
 
@@ -87,24 +87,24 @@ cargo run --locked
 
 <<< @/public/learn-agent-rust/code/production-readiness/src/main.rs#audit
 
-运行配置挂上 `AuditTrail` 以后，受控路径上的每一次工具调用都会先写一条“决定”记录（允许、拒绝、等待批准），急停的冻结与解冻、恢复时结果不明的调用也会记录。`AuditFailureMode` 决定写不进去时怎么办：
+运行配置挂上 `AuditTrail` 以后，受控路径上的每一次工具调用都会先写一条“决定”记录（允许、拒绝、等待批准），恢复时结果不明的调用也会记录。急停的冻结与解冻要另外用 `GovernanceControl::attach_audit` 把同一条审计链挂到控制对象上才会记录，而且是在后台写、不按 `Block` 阻塞（要等记录写下再生效，用 `freeze_recorded` / `unfreeze_recorded`）；本章没有挂，冻结只在控制面里留下状态。`AuditFailureMode` 决定写不进去时怎么办：
 
 | 场景 | 模式 | 结果 |
 | --- | --- | --- |
-| `audit-block` 第一回合 | `Block`（默认） | 工具调用被拒（`audit.record_failed`），文件没有读 |
+| `audit-block` 第一回合 | `Block`（默认） | 工具调用被拒（`audit.record_failed`），文件没有读，整个回合以错误结束（退出码 3） |
 | `audit-block` 第二回合 | `Warn` | 记一条警告，工具照常执行 |
 
 `Block` 的意思是“没有记录的动作不发生”。对读文件这种动作也许过严，对付款、发邮件则正好；两者可以用不同的运行配置分开。
 
 ### 签名审计日志
 
-adk-auth 的 `AuditLog` 是一份签名的、Merkle 哈希链接的日志：每条记录的哈希接在前一条后面，检查点用 Ed25519 签名。记录存在数据面的 `PostgresAuditLogStore` 里；进程正常结束时签一个检查点，之前的记录都能离线验证。
+adk-auth 的 `AuditLog` 是一份签名的、Merkle 哈希链接的日志：每条记录的哈希接在前一条后面，检查点用 Ed25519 签名。记录存在数据面的 `PostgresAuditLogStore` 里；本程序在每个回合结束后（包括以错误结束的回合）调用 `checkpoint()` 签一个检查点，之前的记录都能离线验证。
 
 <<< @/public/learn-agent-rust/outputs/p04-audit-verify.txt
 
-`audit-verify` 跑两个回合，导出日志、用受信任的公钥验证：2 条记录都在签名范围内，验证通过。然后直接在数据库里把第一条记录里的 `read_file` 改成 `send_mail`，再验证：叶子哈希对不上、哈希链断了、根哈希和签名的检查点对不上，验证失败。能改数据库的人改得了记录，但改不了签名；验证要用不在数据库里的公钥。
+`audit-verify` 跑两个回合，导出日志、用受信任的公钥验证：2 条记录都在签名范围内，验证通过。然后直接在数据库里把第一条记录里的 `read_file` 改成 `send_mail`，再验证：叶子哈希对不上、哈希链断了、根哈希和签名的检查点对不上，验证失败。能改数据库的人改得了记录，但伪造不了签名；验证要用不在数据库里的公钥。
 
-签名只覆盖到最后一个检查点；之后的记录（报告里的 `unsigned_tail`）被删掉是发现不了的，直到下一个检查点或外部锚点（`CheckpointAnchor`，比如一个只能追加的文件或时间戳服务）覆盖它们。私钥应放在 KMS / HSM 里，本章固定种子只为复现。
+这个验证只对着数据库里的内容做，所以有两个它发现不了的删除。一是最后一个检查点之后、还没签名的记录（验证报告里有 `unsigned_tail` 字段，本章没有打印）被删掉。二是把最新的检查点连同它覆盖的记录一起删掉：剩下的是一条更短、但每一处都签名正确的日志。要发现这两种删除，必须把检查点同时写到数据库之外（外部锚点 `CheckpointAnchor`，比如一个只能追加的文件或时间戳服务），验证时和数据库里的最新检查点对比。私钥应放在 KMS / HSM 里，本章固定种子只为复现。
 
 ## 4. 升级：旧程序遇到新表结构
 
@@ -112,13 +112,13 @@ adk-auth 的 `AuditLog` 是一份签名的、Merkle 哈希链接的日志：每�
 
 ADK 的每个 PostgreSQL 存储都在注册表里记着已应用的迁移版本。`schema-ahead` 模拟“新版程序已经把会话表升到了 99 版”，再启动本章这一版：`migrate()` 发现数据库比自己知道的更新，拒绝启动（`schema version mismatch: database is at v99 but code only knows up to v3`）。
 
-这个保护只在启动时调用 `migrate()` 才生效；读写路径本身不检查版本。所以每个实例启动时都应先调用它，失败就不接流量。它也说明了回退的方向性：升级成功以后，直接换回旧二进制是起不来的；要么继续用能读新格式的版本，要么另写并演练反向迁移。
+这个保护只在启动时调用 `migrate()` 才生效；读写路径本身不检查版本。所以每个实例启动时都应先调用它，失败就不接流量。它也说明了回退的方向性：如果新版的升级在注册表里写下了旧版不认识的迁移版本，直接换回旧二进制就起不来；要么继续用能读新格式的版本，要么另写并演练反向迁移。
 
 ### 应用自己的迁移
 
 <<< @/public/learn-agent-rust/code/production-readiness/src/main.rs#app-migration
 
-`app-migration` 把应用自己的一张表从格式 1 升到格式 2：加一列、回填、记版本，放在一个事务里。第一次在提交之前注入错误：事务丢弃，PostgreSQL 连同 `ALTER TABLE` 一起回滚，格式仍是 1、两行数据都在、没有新列。去掉故障再跑一次升到格式 2；再跑一次发现已经是 2，不重复修改。
+`app-migration` 把应用自己的一张表从格式 1 升到格式 2：加一列、回填、记版本，放在一个事务里。第一次在提交之前注入错误：程序捕获这个错误、报告“迁移失败”后正常退出（所以 `failed_exit=0`，失败看的是输出和表的状态），事务丢弃，PostgreSQL 连同 `ALTER TABLE` 一起回滚，格式仍是 1、两行数据都在、没有新列。去掉故障再跑一次升到格式 2；再跑一次发现已经是 2，不重复修改。
 
 PostgreSQL 的 DDL 可以放进事务回滚，这是它的特点，不是所有数据库都这样。大表上的 DDL 会长时间持锁，不停机的升级要分成“扩展兼容读写 → 回填 → 切换 → 退役旧写者”几步，各自演练；本章没有做。
 
@@ -163,11 +163,12 @@ PostgreSQL 的 DDL 可以放进事务回滚，这是它的特点，不是所有�
 | 旧版（应用层演练） | 新版（ADK-Rust） | 变化 |
 | --- | --- | --- |
 | `untrusted-identity`、`tenant-isolation`、`approval-role`、`approval-tenant`、`approval-revision`、`approval-once` | （无） | 身份、权限与审批见[第 3 章](./permissions.md)、[第 22 章](./human-in-the-loop.md)；本章不再演示。 |
-| `old-session`、`new-reader-old-session`、`old-reader-rejected`、`future-version` | `schema-ahead` | 版本检查由 ADK 的迁移注册表在启动时做。 |
+| `old-reader-rejected`、`future-version` | `schema-ahead` | 版本检查由 ADK 的迁移注册表在启动时做。 |
+| `old-session`、`new-reader-old-session` | （无） | 新版程序遇到旧表结构时，`migrate()` 向前升级；本章没有单独演示。 |
 | `migration-unsupported`、`migration-rollback`、`migration-forward`、`migration-replay` | `app-migration` | 应用自己的表；失败回滚、成功、重复都在一个场景里。 |
 | `readiness-gates`、`load-burst`、`duplicate-admission`、`drain-and-finish` | `kill-switch`、`freeze-mid-run`、`control-plane-lost` | 停止接单换成框架的跨进程急停；容量准入见[第 25 章](./task-system.md)的运行队列。 |
 | `worker-death-takeover`、`stale-worker-fenced` | （无） | 租约与纪元见[第 30 章](./autonomous-workers.md)。 |
-| `database-outage` | `control-plane-lost` | 控制面失联时失败即关闭。 |
+| `database-outage` | `control-plane-lost` | 只演示了控制面失联时失败即关闭；数据面数据库在一轮中途停掉见[专题 1](./postgres-checkpoints.md)的 `restart-mid-turn`。 |
 | `backup-snapshot`、`restore-separate-cluster`、`corrupt-backup` | `backup-restore`、`corrupt-backup` | 恢复的是 ADK 的会话与审计表。 |
 | （无） | `audit-block`、`audit-verify` | 新增：审计写不进去时拒绝动作；签名日志的篡改检测。 |
 | 24 个场景，Python 驱动 | 9 个场景、3 项测试 | 主控就是本程序自己。 |
@@ -189,7 +190,7 @@ python3 scripts/verify-agent-capstone-adk.py --lesson P04 --check
 | 冻结候选版本 | `Cargo.lock`、固定的 ADK 提交、启动时的表结构版本检查。 | 部署镜像与配置摘要、模型与工具协议标识（专题 3）、数据规模与拓扑。 |
 | 准入前核对 | 迁移失败整体回滚；旧程序拒绝新表结构。 | 真实认证与权限、停机或在线升级方案、反向迁移或继续前进的决定。 |
 | 运行中止损 | 急停在下一次模型调用前生效；控制面失联失败即关闭。 | 谁有权按下急停、怎样通知、正在跑的外部动作怎样对账（专题 2）。 |
-| 留痕 | 审计写不进去时拒绝动作；签名日志能发现篡改。 | 私钥保管、外部锚点、审计保留期与查阅权限。 |
+| 留痕 | 审计写不进去时拒绝动作；签名日志能发现对已签名记录的修改。 | 私钥保管、外部锚点、审计保留期与查阅权限。 |
 | 故障与恢复 | 恢复到另一个集群，报告备份之后缺失的提交。 | 持续备份、完整 RTO / RPO、外部业务结果的对账、流量切换。 |
 
 没有运行的项要明确写“未验证”，不能把总状态改成绿色来消除它们。
@@ -228,7 +229,7 @@ python3 scripts/verify-agent-capstone-adk.py --lesson P04 --check
 ::: warning 常见误区
 - **以为急停会打断正在执行的工具。** 它在下一次模型或工具调用前生效；已经开始的动作会做完。
 - **以为控制面失联时急停照常起作用。** 默认失败即关闭，所有实例都停；改成失败即开放，失联期间的急停就无效。
-- **以为审计记录在数据库里就不能改。** 能改数据库的人改得了记录；签名和外部锚点让修改能被发现。
+- **以为审计记录在数据库里就不能改。** 能改数据库的人改得了记录；签名让修改能被发现，删除最新的检查点和记录要靠外部锚点才能发现。
 - **以为表结构版本在每次读写时都检查。** 只在启动时调用 `migrate()` 才检查。
 - **以为恢复成功就是没有丢数据。** 备份之后的提交缺失；外部业务结果也不会随数据库回滚。
 :::
@@ -285,7 +286,7 @@ python3 scripts/verify-agent-capstone-adk.py --lesson P04 --check
 
    <details><summary>参考答案</summary>
 
-   不能。旧二进制启动时 `migrate()` 发现数据库比自己知道的更新，拒绝启动。要么继续用能读新格式的版本，要么另写并演练反向迁移。
+   如果升级在迁移注册表里写下了旧版不认识的版本，就不能：旧二进制启动时 `migrate()` 发现数据库比自己知道的更新，拒绝启动。要么继续用能读新格式的版本，要么另写并演练反向迁移。升级没有改动 ADK 的表结构时，旧二进制仍能启动，但它是否读得懂应用自己的新格式，要另外检查。
 
    </details>
 

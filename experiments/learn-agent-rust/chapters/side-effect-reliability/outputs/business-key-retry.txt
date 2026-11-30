@@ -11,6 +11,6 @@ $ [t=1] step run --key business  (exit 0)
   [assistant] text    "工单已提交。"
   [assistant] final
   [app] checkpoint: 1 completed
-$ [t=9] step inspect  (exit 0)
+$ [t=1] step inspect  (exit 0)
   tickets=1 applies=2 queries=0 outbox=[completed:2:T-1]
 business-key-retry: exits=[82] recovered=outcome_unknown tickets=1 applies=2 queries=0 outbox=[completed:2:T-1]

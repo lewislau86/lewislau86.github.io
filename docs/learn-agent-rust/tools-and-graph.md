@@ -25,7 +25,7 @@ next:
 :::
 
 ::: info 本章已迁移到 ADK-Rust 3.0
-本章实验基于 ADK-Rust 3.0 的发布候选版本。全书正在逐章迁移，尚未迁移的章节仍使用旧版实验（graph-flow 与 langchain-rust），课程地图会标出每章的版本。旧版本章可从 git 标签 `learn-agent-rust-v1` 取得。
+本章实验基于 ADK-Rust 3.0 的发布候选版本，全书各章都已迁移。旧版本章可从 git 标签 `learn-agent-rust-v1` 取得。
 :::
 
 前面从“读取 README，告诉我如何启动项目”认识了一次工具往返。现在把要求稍微改一下：

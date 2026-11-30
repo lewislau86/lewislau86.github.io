@@ -69,6 +69,16 @@ struct Options {
     keyed_provider: bool,
 }
 
+/// 没有执行成功的结果：用“拒绝”类别，模型看得到原因，账本记成失败而不是成功。
+fn refused(code: &'static str, reason: impl Into<String>) -> adk_core::AdkError {
+    adk_core::AdkError::new(
+        adk_core::ErrorComponent::Tool,
+        adk_core::ErrorCategory::Conflict,
+        code,
+        reason,
+    )
+}
+
 // region tool
 /// 创建工单的工具，显式声明为非幂等：框架不重试它，配置了账本时执行前后各记一笔。
 fn create_ticket(o: &Options, outbox: Arc<Outbox>, provider: Arc<Provider>) -> FunctionTool {
@@ -82,15 +92,16 @@ fn create_ticket(o: &Options, outbox: Arc<Outbox>, provider: Arc<Provider>) -> F
             let title = args["title"].as_str().unwrap_or_default().to_string();
             let operation = if business {
                 // 业务身份：意图准备时定下的操作 ID，每次重试都用它
+                // 没发出去要返回工具错误：返回 Ok 会被账本记成“已成功”
                 let Some(intent) = outbox.open_intent(&title).await.map_err(fail)? else {
-                    return Ok(json!({ "sent": false, "reason": "no_prepared_intent" }));
+                    return Err(refused("app.outbox.not_sent", "no_prepared_intent"));
                 };
                 if let Err(reason) = outbox
                     .before_send(&intent.operation_id, now)
                     .await
                     .map_err(fail)?
                 {
-                    return Ok(json!({ "sent": false, "reason": reason }));
+                    return Err(refused("app.outbox.not_sent", reason));
                 }
                 intent.operation_id
             } else {
@@ -116,11 +127,12 @@ fn create_ticket(o: &Options, outbox: Arc<Outbox>, provider: Arc<Provider>) -> F
             {
                 Ok(receipt) => {
                     if business && let Err(reason) = outbox.ack(&receipt).await.map_err(fail)? {
-                        return Ok(json!({ "sent": true, "reason": reason }));
+                        // 已经发出、回执却对不上：同样不能当成功记账
+                        return Err(refused("app.outbox.sent_unverified", reason));
                     }
                     Ok(serde_json::to_value(receipt).unwrap_or_default())
                 }
-                Err(refusal) => Err(adk_core::AdkError::tool(refusal)),
+                Err(refusal) => Err(refused("provider.refused", refusal)),
             }
         }
     };
@@ -312,6 +324,8 @@ struct Lab {
     dir: PathBuf,
     lines: Vec<String>,
     exits: Vec<i32>,
+    /// 到目前为止用过的最大逻辑时刻；最后的检查在它上面进行
+    tick: i64,
 }
 
 impl Lab {
@@ -328,6 +342,7 @@ impl Lab {
 
     /// 起一个子进程跑一步，等它结束，把输出记进轨迹。
     fn step(&mut self, tick: i64, args: &[&str]) -> Result<String> {
+        self.tick = self.tick.max(tick);
         let out = self.command(tick, args)?.output()?;
         let code = out.status.code().unwrap_or(-1);
         let text = String::from_utf8_lossy(&out.stdout).trim_end().to_string();
@@ -344,6 +359,7 @@ impl Lab {
 
     /// 几个子进程同时跑同一步；按输出排序记录（谁先谁后由调度决定）。
     fn parallel(&mut self, n: usize, tick: i64, args: &[&str]) -> Result<()> {
+        self.tick = self.tick.max(tick);
         let children: Vec<_> = (0..n)
             .map(|_| self.command(tick, args).and_then(|mut c| Ok(c.spawn()?)))
             .collect::<Result<_>>()?;
@@ -379,6 +395,7 @@ async fn scenario(name: &str) -> Result<(Vec<String>, String)> {
         dir: dir.path().to_path_buf(),
         lines: Vec::new(),
         exits: Vec::new(),
+        tick: 0,
     };
     let mut recovery = String::from("-");
     match name {
@@ -481,7 +498,7 @@ async fn scenario(name: &str) -> Result<(Vec<String>, String)> {
         }
         other => return Err(format!("unknown scenario {other}").into()),
     }
-    let inspect = lab.step(9, &["inspect"])?;
+    let inspect = lab.step(lab.tick, &["inspect"])?;
     let field = |key: &str| {
         inspect
             .split_whitespace()

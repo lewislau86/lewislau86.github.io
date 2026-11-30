@@ -170,6 +170,7 @@ fn per_case(reports: &[&EvaluationReport]) -> HashMap<String, HashMap<String, f6
                 .scores
                 .get("response_similarity")
                 .copied()
+                // 没有分数的用例记成 0：保存进基线时就分不出“缺失”和“答错”了
                 .unwrap_or(0.0);
             cases.insert(result.eval_id.clone(), score);
         }
@@ -403,7 +404,15 @@ impl Llm for ScriptedOptimizer {
         _request: LlmRequest,
         _stream: bool,
     ) -> adk_core::Result<LlmResponseStream> {
-        let next = self.proposals.lock().unwrap().remove(0);
+        // 脚本用完就报错（而不是越界 panic）：调大 max_iterations 时要同时多准备几条提议
+        let mut proposals = self.proposals.lock().unwrap();
+        if proposals.is_empty() {
+            return Err(adk_core::AdkError::model(
+                "the scripted optimizer has no more proposals",
+            ));
+        }
+        let next = proposals.remove(0);
+        drop(proposals);
         let mut response = LlmResponse::new(Content::new("model").with_text(next));
         response.finish_reason = Some(FinishReason::Stop);
         response.turn_complete = true;

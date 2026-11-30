@@ -23,7 +23,7 @@ pageClass: learn-agent-rust-course
 先按“一个具体问题 → 预测 → 观察轨迹 → 破坏条件 → 迁移思考”阅读一章。看到程序成功，再问：成功的是消息协议、实际文件、恢复行为，还是用户目标？这条追问贯穿全书。
 
 ::: info 正在迁移到 ADK-Rust 3.0
-全书实验正在逐章从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）。已迁移的章节在课程地图和目录里标注“实验基于 ADK-Rust 3.0”，目前是第 0–31 章与[专题 2](./side-effect-reliability.md)；其余章节仍是旧版实验，下文对两库的描述适用于尚未迁移的章节。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得。
+全书实验已经从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交，尚未发布到 crates.io）：第 0–33 章与专题 1–6 都基于它，各章开头的“本章已迁移”说明列出了与旧版场景的对应。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得。
 :::
 
 ## 从一个工作区助手开始
@@ -32,7 +32,7 @@ pageClass: learn-agent-rust-course
 
 任务随后扩展为：“根据当前项目资料制作升级报告，保留来源，发布前等待批准。”助手先需要明确工作方法、查找证据和管理历史；任务变长以后，才需要跨进程状态、后台执行和团队协作。每章围绕一个新增问题，增加一个可观察与验证的机制。
 
-主线原先使用 `langchain-rust + graph-flow`，正在逐章迁移到 ADK-Rust 3.0（见上方说明）。先写出显式循环，看清消息和工具如何往返，再将循环映射为图节点。模型提出行动请求，应用检查权限、预算和执行结果，运行时记录推进位置。
+主线原先使用 `langchain-rust + graph-flow`，现在基于 ADK-Rust 3.0（见上方说明）。先写出显式循环，看清消息和工具如何往返，再将循环映射为图节点。模型提出行动请求，应用检查权限、预算和执行结果，运行时记录推进位置。
 
 ## 学完能解释什么
 
@@ -219,12 +219,15 @@ pageClass: learn-agent-rust-course
 | R17 自主任务领取 | 已验证 8 个场景（各连跑两次一致）与 5 个 Rust 测试（含 1 个起子进程的集成测试） | [正文与独立工程](./autonomous-workers.md)：多个工作者子进程各跑一个 DurableWorker，共用 SQLite 运行队列、会话与动作账本；真实时钟与 2 秒租约，LeaseStore 与写入端纪元。 |
 | R18 工作区隔离 | 已验证 12 个场景（各连跑两次一致）与 4 个 Rust 测试 | [正文与独立工程](./worktree-isolation.md)：应用的 worktree 管理器（真实 git）加 ADK-Rust 3.0 adk-devtools（Beta）的 DevToolset 与 LeaseStore；规则模型。 |
 | R19 MCP 外部工具 | 已验证 17 个场景（各连跑两次一致）与 4 个 Rust 测试（含 1 个起子进程的集成测试） | [正文与独立工程](./mcp-tools.md)：ADK-Rust 3.0 adk-tool 的 McpToolset（rmcp 3.10），三种握手模式、发现上限、注解与审批、关闭回收；本程序自己当 stdio 服务器，规则模型。 |
-| R20 完整 Agent 集成 | 已验证 18 个场景、10 个 Rust 测试及下载包离线复验 | [正文与独立工程](./integrated-agent.md)，真实两库循环、MCP 子进程、SQLite 与 Git；脚本父子模型，目标验收、写后错误与终态回滚分别核对。 |
+| R20 完整 Agent 集成 | 已验证 10 个场景（各连跑两次一致）与 3 个 Rust 测试 | [正文与独立工程](./integrated-agent.md)：Runner 组装运行队列、MCP 工具集、共用预算的审查子 Agent、要批准且查纪元的写入、SQLite 会话与动作账本；应用负责 worktree、验收与终态；规则模型。 |
 | P03 模型协议与质量评估 | 已验证 33 个场景（各连跑两次一致）与 4 个 Rust 测试；真实服务未运行 | [正文与独立工程](./model-evaluation.md)：ADK-Rust 3.0 的 DeepSeekClient 经真实本机 HTTP 连到夹具，框架接住与放过的故障、应用补的检查；adk-eval 判分、重复运行与 A/B；费用保持未知。 |
 | R06 子任务与上下文 | 已验证 15 个场景（各连跑两次一致）与 7 个 Rust 测试 | [正文与独立工程](./subagents.md)：ADK-Rust 3.0 的 AgentTool 与 transfer_to_agent，共用运行预算与取消；规则模型，真实文件读取；进程隔离另验。 |
 | R09 跨会话事实记忆 | 已验证 14 个场景（各连跑两次一致）与 6 个 Rust 测试 | [正文与独立工程](./memory.md)：ADK-Rust 3.0 的 SQLite 记忆服务、现成的检索与预加载工具；每一步是独立子进程，规则模型；并发写入与语义检索另验。 |
 | R14 定时调度 | 已验证 14 个场景（各连跑两次一致）、4 个 Rust 测试与 5 个独立进程的记录 | [正文与独立工程](./scheduling.md)：ADK-Rust 3.0 的 SQLite 调度存储与 DurableScheduler，具名时区与夏令时、错过触发的策略；只入队，不执行。 |
-| 会话恢复与业务可靠性 | 独立实验已有证据，完整生产接线另验 | [P01 检查点](./postgres-checkpoints.md)、[P02 业务幂等](./side-effect-reliability.md)与[P04 准入演练](./production-readiness.md)分别说明运行环境。 |
+| P01 PostgreSQL 检查点 | 已验证 11 个场景（各连跑两次一致）、3 个 Rust 测试与 37 项上游一致性测试 | [正文与独立工程](./postgres-checkpoints.md)：ADK-Rust 3.0 的五个 PostgreSQL 存储共用一个连接池，自建临时集群，每步一个子进程，进程退出与 immediate stop 真实发生。 |
+| P02 外部操作的可靠性 | 已验证 15 个场景（各连跑两次一致）与 3 个 Rust 测试 | [正文与独立工程](./side-effect-reliability.md)：动作账本管同一次调用，应用的 Outbox 与对账管同一件事；两个 SQLite 文件，每步一个子进程。 |
+| P04 生产准入与演练 | 已验证 9 个场景（各连跑两次一致）与 3 个 Rust 测试 | [正文与独立工程](./production-readiness.md)：跨进程急停、审计 Block 与签名日志的篡改检测、表结构版本检查、迁移回滚、备份恢复；两个临时 PostgreSQL 集群。 |
+| P05 固定工作流与目标控制 | 已验证 12 个场景（各连跑两次一致）与 4 个 Rust 测试 | [正文与独立工程](./workflow-and-goal-control.md)：外层应用步骤加 LoopAgent，累计额度；对照 adk-harness（Beta）目标引擎。 |
 | 章节学习包 | 各章分别提供源码、输出与 zip | 按各章说明解压运行；[全书审查](./course-review.md)区分资源覆盖检查与运行验证。 |
 | P06 Agent RSI | 已验证 10 个场景（各连跑两次一致）与 4 个 Rust 测试 | [正文与独立工程](./agent-rsi.md)：候选策略是 ADK-Rust 3.0 的 Agent，adk-eval 判分与逐题基线，应用的晋升门、发布与回滚；对照 PromptOptimizer 与 AbComparator；递归元改进另验。 |
 

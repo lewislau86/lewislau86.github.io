@@ -251,7 +251,7 @@ SPEC = {
         ("子 Agent 当工具", "adk-tool/src/agent_tool.rs", ("grep", r"^pub struct AgentTool \{"),
          "子 Agent 在新会话里运行，只回传最终回答；运行配置（含预算计数器）一起带进去"),
         ("MCP 工具集", "adk-tool/src/mcp/toolset.rs", "struct McpToolset",
-         "把 MCP 服务器的工具变成 Agent 的工具；注解为只读的才会被重试"),
+         "把 MCP 服务器的工具变成 Agent 的工具；把 readOnlyHint 等注解映射成工具效果，重试由 Agent 的重试预算决定"),
         ("写后失败扣下结果", "adk-core/src/tool_response.rs", ("grep", r"ran, but its after-tool pipeline failed"),
          "工具已经执行，结果被扣下，并提醒模型不要为这个请求再调用它"),
         ("恢复只找没有结果的调用", "adk-runner/src/runner.rs", ("grep", r"^    fn observe\(&mut self, event: &Event\)"),

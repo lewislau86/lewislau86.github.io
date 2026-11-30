@@ -58,7 +58,7 @@ cargo run --locked
 
 <<< @/public/learn-agent-rust/outputs/p02-summary.txt
 
-`exits` 是这个场景里非正常退出的子进程的退出码（81 发送前、82 服务提交后、76 工具返回后），`recovered` 是框架恢复时给没有结果的调用的回答，`tickets` 是服务里实际有几张工单，`applies` 是服务提交了几次创建请求，`queries` 是对账查询了几次，`outbox` 是应用 Outbox 每一行的状态、发送次数和回执里的工单号。
+`exits` 是这个场景里非正常退出的子进程的退出码（81 发送前、82 服务提交后、76 工具返回后），`recovered` 是框架恢复时给没有结果的调用的回答，`tickets` 是服务里实际有几张工单，`applies` 是服务处理了几次创建请求（包括按键去重、直接返回旧回执的那些），`queries` 是对账查询了几次，`outbox` 是应用 Outbox 每一行的状态、发送次数和回执里的工单号。
 
 两个持久化世界：
 
@@ -75,14 +75,14 @@ cargo run --locked
 
 工具拿什么当“操作身份”交给工单服务去重，有两种取法：
 
-- **框架的幂等键**（`ctx.idempotency_key()`）：由应用、用户、会话、本次运行、调用 ID 组成，标识的是“这一次调用”。
+- **框架的幂等键**（`ctx.idempotency_key()`）：由应用、用户、会话、本次运行的 ID（invocation_id）、调用 ID 组成，标识的是“这一次调用”。
 - **业务身份**：应用在用户确认要建工单时生成操作 ID（这里是 `review-42`），和意图一起保存在 Outbox 里；之后不管经历几次模型调用、几次运行、几次进程重启，都用它。
 
 <<< @/public/learn-agent-rust/outputs/p02-call-key-retry.txt
 
 `call-key-retry`：服务提交后进程退出（82），恢复得到 `outcome_unknown`；用户再说一次“请创建工单”，新的一轮运行里模型又请求创建。调用 ID 两次都是 `scripted_tc_0_0`，但运行 ID 变了，框架给出一个新的幂等键（轨迹里遮成了 `call-xxxxxxxx`，它每次实验都不同），服务也看到一个新的操作身份，于是建了第二张工单 T-2。账本没有错：它管的就是“同一次调用”，这是一次新调用。
 
-`business-key-retry` 只改一处：工具用 Outbox 里的 `review-42`。同样的退出、同样的重发，服务按身份认出这是同一件事，返回原来的回执 T-1：`applies=2`（服务收到并提交了两次请求），`tickets=1`（只有一张工单）。
+`business-key-retry` 只改一处：工具用 Outbox 里的 `review-42`。同样的退出、同样的重发，服务按身份认出这是同一件事，返回原来的回执 T-1：`applies=2`（服务处理了两次请求，第二次按键认出、返回旧回执），`tickets=1`（只有一张工单）。
 
 **去重依赖的身份必须跨重试稳定。** 这件事框架替不了你：它不知道“这次调用”和“上次那次”是不是用户的同一个意图。
 
@@ -90,7 +90,7 @@ cargo run --locked
 
 <<< @/public/learn-agent-rust/code/side-effect-reliability/src/provider.rs#provider-transaction
 
-`BEGIN IMMEDIATE` 一开始就拿写锁，并发的同键请求排队：第二个进事务时，第一个已经把键、工单和回执一起提交了。`concurrent-provider` 让四个进程同时用同一个身份创建，四个都拿到 T-1，只有一张工单。如果改成“先查一次键不存在、再各自去建”，就会两个都建。
+`BEGIN IMMEDIATE` 一开始就拿写锁，并发的同键请求排队：第二个进事务时，第一个已经把键、工单和回执一起提交了。`concurrent-provider` 让四个进程同时用同一个身份创建，四个都拿到 T-1，只有一张工单。如果改成“先查一次键不存在、再各自去建”，就会两个都建。（这两个服务端场景用 `step apply` 直接向服务发请求，不经过 Agent，模拟的是另一个客户端。）
 
 同一身份换了内容（`provider-conflict`：标题改成“审查 Go 超时处理”），服务返回 `idempotency_conflict`，不建也不覆盖。摘要覆盖操作身份和标题；身份认证仍属于真实服务的授权层。
 
@@ -102,7 +102,7 @@ cargo run --locked
 
 <<< @/public/learn-agent-rust/code/side-effect-reliability/src/outbox.rs#before-send
 
-发送之前，先把状态写成 `unknown`、次数加一，并且提交。之后不管在哪里退出，重启都看到“结果不明”。它会把“其实还没发出去”的也算成不明（`before-send` 就是这样），这是有意的：把分不开的窗口合并成一个能统一处理的状态。
+发送之前，先把状态写成 `unknown`、次数加一，并且提交。次数和期限的检查与这次写入是同一条带条件的 `UPDATE`，看 `rows_affected` 是否为 1；两个进程同时发送，也不会一起越过上限。之后不管在哪里退出，重启都看到“结果不明”。它会把“其实还没发出去”的也算成不明（`before-send` 就是这样），这是有意的：把分不开的窗口合并成一个能统一处理的状态。
 
 <<< @/public/learn-agent-rust/code/side-effect-reliability/src/outbox.rs#ack
 
@@ -112,7 +112,7 @@ cargo run --locked
 
 | 场景 | 退出的时刻 | 框架恢复时回答 | 应用的 Outbox | 接下来 |
 | --- | --- | --- | --- | --- |
-| `before-send` | `unknown` 已提交，请求没发（81） | `outcome_unknown` | `unknown` | 对账查不到；服务按键去重、还在期限内，用原身份重发 |
+| `before-send` | `unknown` 已提交，请求没发（81） | `outcome_unknown` | `unknown` | 对账查不到；服务按键去重、还在期限内，主控决定用原身份重发 |
 | `reconcile` | 服务已提交，回执没回来（82） | `outcome_unknown` | `unknown` | 对账查到 T-1，保存回执，不重发 |
 | `after-tool` | 回执已核对保存，结果没写进会话（76） | `already_succeeded` | `acked` | 本地已有回执，直接完成，不查询 |
 
@@ -131,17 +131,19 @@ cargo run --locked
 | 场景 | 情况 | 结果 |
 | --- | --- | --- |
 | `before-send` | 查不到；服务按键去重，键还在保留期内 | 用原身份重发，`tickets=1` |
-| `retry-budget` | 已经发了 3 次（都在发送前退出） | 第 4 次工具不发：`retry_budget`，保持 `unknown` |
-| `expired-client-stop` | 超过发送期限（第 150 时刻） | 工具不发：`send_window_closed`；对账仍按业务记录查回 T-1 |
+| `retry-budget` | 已经尝试 3 次（每次都在发送前退出，一次也没发出） | 第 4 次工具不发，返回工具错误 `retry_budget`，保持 `unknown` |
+| `expired-client-stop` | 超过发送期限（第 150 时刻） | 工具不发，返回工具错误 `send_window_closed`；对账仍按业务记录查回 T-1 |
 | `expired-key-unsafe` | 服务已经清掉了键（保留 100 个时刻），同一身份再发 | 服务当成新请求，`tickets=2` |
 | `no-key-empty` | 服务不按键去重，查不到 | 保持 `unknown`，不自动重发 |
 | `ambiguous` | 服务不按键去重，两次提交都丢了回执 | 查到两张：`ambiguous`，保持 `unknown` |
 
-`expired-key-unsafe` 是反例：服务的键有保留期，过期以后“同一个身份”不再受保护。所以客户端的发送期限要短于服务的键保留期（这里都从准备意图算起，100 个时刻），过了期限就只对账、不重发。
+`expired-key-unsafe` 是反例：服务的键有保留期，过期以后“同一个身份”不再受保护。所以客户端的发送期限要短于服务的键保留期，过了期限就只对账、不重发。两个时钟的起点不同：发送期限从准备意图算起（100 个时刻），键的保留期从服务第一次处理这个键算起（同样 100 个时刻）；服务处理一定晚于准备，所以客户端的期限总是先到。真实服务的保留期要以对方文档为准，并留出时钟误差的余量。
 
-`no-key-empty` 值得先猜：实验作者知道请求根本没发出去，恢复代码却仍然不重发。恢复者只看得到持久化的 `unknown` 和一次空查询；在真实网络里，旧请求可能还在路上，一次空查询不能证明它永远不会到达。没有服务端的去重保证，空查询就不足以授权重发，要交给人。
+`no-key-empty` 值得先猜：实验作者知道请求根本没发出去，恢复流程却仍然不重发。恢复者只看得到持久化的 `unknown` 和一次空查询；在真实网络里，旧请求可能还在路上，一次空查询不能证明它永远不会到达。没有服务端的去重保证，空查询就不足以授权重发，要交给人。
 
-`retry-budget` 还有一个细节：工具返回“没发”（`retry_budget`）以后，脚本模型照样说“工单已提交”。模型的话不是证据，工单有没有建，要看服务和 Outbox。
+注意，本章里“查不到之后重发还是停下”是主控（也就是恢复流程）按表格做的决定，代码没有替它强制：`before-send` 里是主控在对账后再跑一次 `run`，`no-key-empty` 里主控不跑。工具里强制的只有次数和期限。真实系统里这个决定要写进恢复流程本身，按服务有没有去重、键是否在保留期内来分支。
+
+`retry-budget` 还有一个细节：没发出去时工具返回的是**错误**，不是 `Ok({"sent": false})`。工具声明为非幂等，返回 `Ok` 会被账本记成“已成功”，以后恢复时框架就会回答 `already_succeeded`；返回错误，账本记的是失败。错误用“拒绝”类别（`Conflict`），所以模型看得到原因。即使这样，脚本模型照样说“工单已提交”。模型的话不是证据，工单有没有建，要看服务和 Outbox。
 
 ![左边是两个持久化世界：agent.sqlite 里有框架的会话事件和动作账本、应用的 Outbox，provider.sqlite 里是工单服务的工单、键和调用记录，两边没有一个事务能同时覆盖；右边是重发的判断：框架的幂等键每轮运行都变，重发建了第二张工单，业务身份跨重试稳定，服务认出同一件事；对账查到唯一结果就完成，查不到且服务按键去重、在期限内才重发，键过期、服务不去重、查到多张都要停下。](/learn-agent-rust/figures/p02-two-worlds.svg)
 
@@ -187,7 +189,8 @@ cargo run --locked
 | `new-operation-id`、`tenant-scope` | （无） | 新身份就是新意图；租户作用域本章不再演示。 |
 | `retry-budget`、`expired-key-unsafe`、`expired-client-stop` | 同名场景 | 发送次数与期限在工具里检查。 |
 | `expired-reconcile` | `expired-client-stop` | 合并：期满不发，对账查回。 |
-| `no-key-reconcile`、`no-key-empty`、`ambiguous-reconcile` | `no-key-empty`、`ambiguous` | — |
+| `no-key-reconcile` | （无） | 服务不去重、对账查到唯一一张，与 `reconcile` 相同。 |
+| `no-key-empty`、`ambiguous-reconcile` | `no-key-empty`、`ambiguous` | — |
 | `incomplete-query`、`query-unavailable` | （无） | 查询失败时保持 `unknown`，与查不到同样处理；本章不再注入。 |
 | `receipt-mismatch` | 单元测试 | 对不上的回执不保存。 |
 | `clock-regression` | （无） | 逻辑时刻由主控给出，不再演示时钟回退。 |

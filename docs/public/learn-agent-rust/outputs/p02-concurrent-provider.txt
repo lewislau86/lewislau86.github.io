@@ -5,6 +5,6 @@ $ [t=0] 4 processes at once: step apply
   (exit 0) [provider] T-1 for review-42
   (exit 0) [provider] T-1 for review-42
   (exit 0) [provider] T-1 for review-42
-$ [t=9] step inspect  (exit 0)
+$ [t=0] step inspect  (exit 0)
   tickets=1 applies=4 queries=0 outbox=[]
 concurrent-provider: exits=[] recovered=- tickets=1 applies=4 queries=0 outbox=[]

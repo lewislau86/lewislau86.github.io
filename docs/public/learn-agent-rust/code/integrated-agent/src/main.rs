@@ -318,6 +318,8 @@ fn write_report(run: &Run, store: Arc<SqliteRunStore>) -> FunctionTool {
                         m,
                     )
                 };
+                // 写之前续一次租约：失败说明这个工作者已经不再持有任务。
+                // 心跳成功时返回的 bool（是否有人请求取消）本章不处理，取消见第 26 章。
                 if store
                     .heartbeat(&run_id, epoch, Duration::from_secs(30))
                     .await
@@ -428,6 +430,7 @@ async fn assemble(
             false_finish: run.scenario == "false-finish",
         }))
         .toolset(workspace)
+        // AgentTool 默认把子 Agent 的失败包成带 error 字段的普通结果（ReturnErrorObject）
         .tool(Arc::new(AgentTool::new(Arc::new(reviewer))))
         .tool(Arc::new(write_report(run, store)))
         .tool_timeout(Duration::from_secs(1))
@@ -807,7 +810,7 @@ async fn scenario(name: &str) -> Result<(Vec<String>, String)> {
             .map_or_else(|e| e.clone(), |_| "passed".into())
     ));
     if name == "terminal-save-failed" {
-        // 注入：终态提交失败（这里用一个过期的纪元提交）
+        // 注入：终态提交失败（这里用一个对不上的纪元提交：比实际的大 1）
         epoch += 1;
     }
     let outcome = match &verdict {

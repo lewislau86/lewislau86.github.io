@@ -118,7 +118,7 @@ def main_readme(lessons, report):
         "```sh", "rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy",
         "python3 run.py list", "python3 run.py doctor", "python3 run.py integrity",
         "python3 run.py run R01", "python3 run.py test R01", "python3 run.py run R20 --keep ./my-results", "```", "",
-        "本书正在逐章迁移到 ADK-Rust 3.0（发布候选版，尚未上 crates.io）。表中标 ADK-Rust 3.0 的章节，先运行一次",
+        "本书各章都基于 ADK-Rust 3.0（发布候选版，尚未上 crates.io）。运行任何一章之前，先运行一次",
         "`python3 run.py fetch-adk`，把固定提交的源码取到 chapters/adk-rust/（需要 Git 与 GitHub 访问）。",
         "迁移前的旧版实验（graph-flow 与 langchain-rust）见网站仓库的 git 标签 learn-agent-rust-v1。", "",
         "`run` 编译并运行表中的演示；`test` 还运行格式检查、Rust 测试和 Cargo 工程的 Clippy。",
@@ -128,7 +128,7 @@ def main_readme(lessons, report):
         "python3 run.py test --all --offline", "# 未安装 PostgreSQL 时明确跳过两章，汇总会列出 skipped：",
         "python3 run.py test --all --skip-postgres", "```", "",
         "首次获取 Rust 工具链和 Cargo 依赖需要网络；zip 不附带第三方 crate 或编译器。",
-        "P01、P04 需要 PostgreSQL 18 服务端全套工具，以普通 Unix 用户运行；不使用现有数据库。工具不在 PATH 时设置：", "",
+        "P01、P04 需要 PostgreSQL 服务端工具（任意较新的主版本），以普通 Unix 用户运行；程序自建临时集群，不使用现有数据库。工具不在 PATH 时设置：", "",
         "```sh", "# 改成自己的安装路径；Linux 常见 /usr/lib/postgresql/18/bin",
         "export P01_PG_BIN=/opt/homebrew/opt/postgresql@18/bin", "export P04_PG_BIN=$P01_PG_BIN", "python3 run.py test P01", "python3 run.py test P04", "```", "",
         "## 章节对应", "", "| 编号 | 教程 | 实验目录 | 统一入口运行内容 |", "| --- | --- | --- | --- |"]
@@ -138,7 +138,7 @@ def main_readme(lessons, report):
     lines.extend(["", "## 检查证据与范围", "", "发布前逐章原验证器：{}/{} 通过，记录见 [audit.json](audit.json)。".format(
         sum(row["exit_code"] == 0 for row in report["lessons"]), len(lessons)),
         "原验证器检查正文引用、故障场景、实际产物及章节下载包；本代码库的 `test --all` 检查 Rust 测试、格式、Clippy 与运行表中的演示。两种检查分别记录。",
-        "P01/P03/P04/P05 的统一入口运行章节 lab.py 完整本地套件；其余章节的更多故障场景见各章 README 和源码。",
+        "各章的统一入口运行本章的全部场景摘要与一条详细轨迹；更多故障场景见各章 README 和源码。",
         "各章 outputs/ 与 evidence.json 是发布时的记录，包含源码摘要与实验边界。时延、PID、平台路径等现场值不能逐字比较。",
         "默认入口只调用确定性模型/输入夹具；P03 真实启动本地 HTTP，R19/R20 真实运行 stdio 子进程，数据库和文件效果按章实测。",
         "P03 的可选 live 命令需要读者自行配置模型服务；统一入口和自动检查始终使用 fixture，不读取模型凭据。",
@@ -159,19 +159,19 @@ def render_page(lessons, report):
         '<a href="/learn-agent-rust/learn-agent-rust-experiments.zip" download>下载全书实验代码库（zip）</a> · [在 GitHub 浏览代码库](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust)', "",
         "## 下载后先跑一章", "", "按[环境准备](./setup.md)安装 Rust 1.99.1、rustfmt、Clippy、Git 和 C 编译工具；统一入口需要 Python 3.9+ 标准库。建议使用 macOS、Linux 或 WSL。", "",
         "解压后进入 `learn-agent-rust-experiments` 目录：", "", "```sh", "python3 run.py list", "python3 run.py doctor", "python3 run.py integrity", "python3 run.py run R01", "python3 run.py test R01", "python3 run.py run R20 --keep ./my-results", "```", "",
-        "::: info 迁移到 ADK-Rust 3.0", "全书正在逐章迁移到 ADK-Rust 3.0（发布候选版，尚未发布到 crates.io）。下文标“ADK-Rust 3.0”的章节，先在代码库根目录运行一次 `python3 run.py fetch-adk`，把固定提交的源码取到 `chapters/adk-rust/`（需要 Git 与 GitHub 访问）。迁移前的旧版实验（graph-flow 与 langchain-rust）不再维护，可从网站仓库的 git 标签 [`learn-agent-rust-v1`](https://github.com/lewislau86/lewislau86.github.io/tree/learn-agent-rust-v1/experiments/learn-agent-rust) 取得。", ":::", "",
+        "::: info 基于 ADK-Rust 3.0", "全书各章都基于 ADK-Rust 3.0（发布候选版，尚未发布到 crates.io）。运行任何一章之前，先在代码库根目录运行一次 `python3 run.py fetch-adk`，把固定提交的源码取到 `chapters/adk-rust/`（需要 Git 与 GitHub 访问）。迁移前的旧版实验（graph-flow 与 langchain-rust）不再维护，可从网站仓库的 git 标签 [`learn-agent-rust-v1`](https://github.com/lewislau86/lewislau86.github.io/tree/learn-agent-rust-v1/experiments/learn-agent-rust) 取得。", ":::", "",
         "`run` 编译并执行本页对应的演示；`test` 增加 Rust 测试、格式检查和 Cargo 工程的 Clippy。程序在临时目录运行，`--keep` 保存运行产物。每章也可进入 `chapters/<主题>/`，按 README 单独操作。", "",
         "## 全书重跑", "", "```sh", "python3 run.py test --all", "# 工具链和依赖已缓存后，可检查离线运行：", "python3 run.py test --all --offline", "```", "",
-        "首次构建需要网络下载依赖。P01、P04 另需 PostgreSQL 18 服务端工具，脚本以普通用户创建并清理专用临时集群；工具不在 PATH 时设置 `P01_PG_BIN` 和 `P04_PG_BIN`。没有数据库环境时可显式加 `--skip-postgres`，结果会列出跳过项。", "",
+        "首次构建需要网络下载依赖。P01、P04 另需 PostgreSQL 服务端工具（任意较新的主版本），程序以普通用户创建并清理专用临时集群；工具不在 PATH 时设置 `P01_PG_BIN` 和 `P04_PG_BIN`。没有数据库环境时可显式加 `--skip-postgres`，结果会列出跳过项。", "",
         "## 按章找到实验", "", "目录名与文章主题名一致。主线按章号阅读；R/G/K/D/P 是稳定实验标识，用于命令与证据定位。例如 RAG 是第 11 章，仍运行 `python3 run.py run K01`。", ""]
     for row in lessons:
         lines.extend(["### {} {{#{}}}".format(chapter_label(row), row["slug"]), "",
             *(["实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。", ""] if row.get("stack") == "adk3" else []),
             "[阅读本章](./{}.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/{})".format(row["slug"], row["slug"]), "",
-            "目录：`chapters/{}/`；运行：`python3 run.py run {}`。{}{}".format(row["slug"], row["id"], row["run_scope"], "；需要 PostgreSQL 18。" if row["requires_postgres"] else "。"), "",
+            "目录：`chapters/{}/`；运行：`python3 run.py run {}`。{}{}".format(row["slug"], row["id"], row["run_scope"], "；需要 PostgreSQL 服务端工具。" if row["requires_postgres"] else "。"), "",
             "原章节验证器：`{}`。".format(row["verifier"]), ""])
     lines.extend(["## 发布前检查记录", "", "逐章原验证器 {}/{} 通过。<a href=\"/learn-agent-rust/experiment-audit.json\" download>下载全书检查记录</a>，内含检查日期、逐章退出码、工具环境和源码摘要。".format(sum(r["exit_code"] == 0 for r in report["lessons"]),len(lessons)), "",
-        "这些原验证器检查各章正常与故障场景、正文引用输出和已有章节包。统一代码库的 `test --all` 另行检查格式、Rust 测试、Clippy 和本页列出的演示；P01、P03、P04、P05 会执行各章 Python 完整本地套件。", "",
+        "这些原验证器检查各章正常与故障场景、正文引用输出和已有章节包。统一代码库的 `test --all` 另行检查格式、Rust 测试、Clippy 和本页列出的演示；P01、P04 需要 PostgreSQL 服务端工具。", "",
         "模型响应与审批使用固定夹具；HTTP、stdio、文件、SQLite、PostgreSQL 与 Git 操作是否真实执行，以各章 evidence.json 的范围为准。P03 可选外部模型请求未纳入默认命令，协议通过和模型质量分别记录。时延、进程号与平台路径属于当次观测。", "",
         "## 维护唯一来源", "", "`experiments/learn-agent-rust/` 和 zip 均由 `scripts/package-agent-experiments.py` 生成；修改实验时先改网站 `docs/public/learn-agent-rust/code/` 的源码，更新章节验证产物，再运行全书检查与打包。`--check` 会拒绝缺章、源码与章节包不一致、检查证据过期或生成目录漂移。", ""])
     return "\n".join(lines).encode()
@@ -192,7 +192,7 @@ def build():
         if row["kind"] == "cargo":
             row["binary"] = re.search(r'^name\s*=\s*"([^"]+)"', chapter["Cargo.toml"].decode(), re.M)[1]
         graph_scope = {'G01': '4 组路由、修复额度、超步上限与建图探针演示', 'G02': '跨进程暂停、检查点与按节点名恢复的对照演示', 'G03': '5 组并行、失败、子图与超时演示'}
-        row["run_scope"] = graph_scope[row['id']] if row['id'] in graph_scope else "完整本地 Python 套件" if row["id"] in {"P01", "P03", "P04", "P05"} else "跨进程写入与召回演示" if row["id"] == "R09" else "多步持久状态演示" if row["id"] in {"R12", "R14", "R17"} else "三种策略发布/拒绝/回滚演示" if row["id"] == "P06" else "16 个检索、证据与 Agent 引用场景" if row["id"] == "K01" else "本章正常路径演示"
+        row["run_scope"] = graph_scope[row['id']] if row['id'] in graph_scope else "全部场景摘要与一条详细轨迹" if row["id"].startswith("P") or row["id"] in {"R19", "R20"} else "跨进程写入与召回演示" if row["id"] == "R09" else "多步持久状态演示" if row["id"] in {"R12", "R14", "R17"} else "16 个检索、证据与 Agent 引用场景" if row["id"] == "K01" else "本章正常路径演示"
         if row['id'].startswith('D') and row.get('stack') == 'adk3':
             # 已迁移到 ADK-Rust 3.0 的章节：场景数取自章节验证器写下的证据
             evidence = json.loads((ROOT / ('scripts/data/learn-agent-rust/' + row['id'].lower() + '-results.json')).read_text())

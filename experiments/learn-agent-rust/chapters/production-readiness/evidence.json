@@ -52,11 +52,11 @@
     "fetch-adk-rust.py": "6db0e5a1a1031c19bf79148eb4169380688ba206d9072afafb7a77a91fcb8743",
     "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
     "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
-    "src/cluster.rs": "ce020ffb081207d5f310e392983e2dcf6e05dc15c256647d0c74c3d4efa7b5a6",
-    "src/main.rs": "ce4890e4d63f7e02cb6673921b293e9214f69331fef260cdab5434caf2cda002",
+    "src/cluster.rs": "2c691cb868a23c7b6598e475be59d4f77d2fdbc4e161b1b20899cc53c61d9646",
+    "src/main.rs": "14367b86599a26e3fac6a3e003fb04c77452b35e20b08bbb06b127088a475c17",
     "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae"
   },
-  "archive_sha256": "e5dfd2699bc35ac449bd05e30fe292f2ac7d87c4a8862490638c9e6641c04f4c",
+  "archive_sha256": "4680f5a13bd4c5c2f07089d007c41bb708856a5189dfd47969a9b1949eb45876",
   "rust_tests_passed": 3,
   "repeated_identical_runs": 2,
   "scenarios": [

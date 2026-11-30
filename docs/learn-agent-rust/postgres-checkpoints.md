@@ -75,7 +75,7 @@ Agent 有两个工具：`read_file` 读练习目录里的文件，声明为只�
 
 <<< @/public/learn-agent-rust/outputs/p01-turn-resume.txt
 
-第一轮之后会话里有 6 个事件：用户消息、读文件的调用、它的结果、记交付的调用、它的结果、最后的回答。每个事件一产生就写进数据库，不等这一轮结束。第二轮由**另一个进程**运行：它从数据库读回这 6 个事件，交给模型的请求里带着上一轮的 2 个工具结果，于是模型不用重读文件就能回答。
+第一轮之后会话里有 6 个事件：用户消息、读文件的调用、它的结果、记交付的调用、它的结果、最后的回答。每个事件一产生就写进数据库，不等这一轮结束。第二轮由**另一个进程**运行：它从数据库读回这 6 个事件，交给模型的请求里带着上一轮的 2 个工具结果，于是模型不用重读文件就能回答。（这里的模型是脚本：请求里已经有工具结果，它就直接回答。真实模型同样看得到这些结果，但会不会再读一次由它自己决定。）
 
 所以“恢复”在这里不是把旧进程的内存搬回来，而是新进程按事件重建对话。只要事件在，下一轮就能接着说；反过来，没写进数据库的东西（比如工具在内存里算了一半的中间结果），新进程看不到。
 
@@ -85,18 +85,19 @@ Agent 有两个工具：`read_file` 读练习目录里的文件，声明为只�
 
 <<< @/public/learn-agent-rust/outputs/p01-crash-in-tool.txt
 
-| 场景 | 退出的时刻 | 会话里 | audit.log | 恢复时框架的回答 |
-| --- | --- | --- | --- | --- |
-| `crash-before-tool` | 工具开始之前（退出码 74） | 有调用、没有结果 | 0 行 | `outcome_unknown` |
-| `crash-in-tool` | 工具写完文件、还没返回（75） | 有调用、没有结果 | 1 行 | `outcome_unknown` |
-| `crash-after-tool` | 工具返回、账本记下结果，结果还没写进会话（76） | 有调用、没有结果 | 1 行 | `already_succeeded` |
+| 场景 | 退出的时刻 | 会话里 | 动作账本 | audit.log | 恢复时框架的回答 |
+| --- | --- | --- | --- | --- | --- |
+| `crash-before-tool` | 工具开始之前（退出码 74） | 有调用、没有结果 | 没有这一行 | 0 行 | `outcome_unknown` |
+| `crash-in-tool` | 工具写完文件、还没返回（75） | 有调用、没有结果 | 已开始、没有结果 | 1 行 | `outcome_unknown` |
+| `crash-after-tool` | 工具返回、账本记下结果，结果还没写进会话（76） | 有调用、没有结果 | 已完成（带摘要） | 1 行 | `already_succeeded` |
 
 三种情况会话里都是同一个样子：一个调用，没有结果。新进程不会接着把这一轮跑完；应用先调用 `recover_unanswered_calls`，框架按动作账本给每个没有结果的调用补一个回答，**不执行任何工具**：
 
 - 账本里有完成记录：`already_succeeded`，只带结果的摘要（digest），不带结果本身。
+- 账本里记的是失败：`already_failed`（本章没有演示）。
 - 账本里只有“开始”，或者什么都没有：`outcome_unknown`，“可能已经生效，再调用之前先核对”。
 
-`crash-before-tool` 和 `crash-in-tool` 对框架来说分不开：一个什么都没做，一个已经把文件写了，两者都只留下“开始了、没有结束”。要分开它们，只能去问外部效果本身（这里是数一数 `audit.log` 的行数）。这正是[专题 2](./side-effect-reliability.md)的题目：给外部操作一个业务身份，恢复时去对方那里查。
+`crash-before-tool` 在账本里什么也没留下，`crash-in-tool` 留下一条“已开始、没有结果”；两者账本不同，但框架对“没有结果”一律回答 `outcome_unknown`。而且即使有“已开始”，也说明不了工具做到了哪一步：这里一个什么都没做，一个已经把文件写了。要分开它们，只能去问外部效果本身（这里是数一数 `audit.log` 的行数）。这正是[专题 2](./side-effect-reliability.md)的题目：给外部操作一个业务身份，恢复时去对方那里查。
 
 补上回答以后会话里不再有悬空的调用，下一轮可以照常开始；模型看到 `outcome_unknown`，要不要再调用、调用前怎样核对，由应用的提示词和工具设计决定。
 
@@ -104,7 +105,7 @@ Agent 有两个工具：`read_file` 读练习目录里的文件，声明为只�
 
 <<< @/public/learn-agent-rust/outputs/p01-restart-mid-turn.txt
 
-`restart-mid-turn` 让 `append_audit` 写完文件后停住，这时主控把数据库立即停掉，再让工具返回。框架要把结果写进会话，连不上数据库，这一轮以错误结束（退出码 3）。数据库重启以后，会话停在“有调用、没有结果”，账本里没有完成记录，恢复得到 `outcome_unknown`；文件里已经有那一行。和进程退出是同一个窗口：外部效果和数据库提交不在一个事务里，任何一边都可能先发生。
+`restart-mid-turn` 让 `append_audit` 写完文件后停住，这时主控把数据库立即停掉，再让工具返回。框架要把结果写进会话，连不上数据库，这一轮以错误结束（退出码 3）。数据库重启以后，会话停在“有调用、没有结果”，账本里没有完成记录（工具返回后框架记账本完成也连不上数据库，这个错误只写进日志），恢复得到 `outcome_unknown`；文件里已经有那一行。和进程退出是同一个窗口：外部效果和数据库提交不在一个事务里，任何一边都可能先发生。
 
 连接池设了 2 秒的获取超时（`acquire_timeout`）；不设时默认等 30 秒，进程要卡很久才报错。
 
@@ -124,7 +125,8 @@ Agent 有两个工具：`read_file` 读练习目录里的文件，声明为只�
 
 注意被拒的那一方在 approve 节点里已经运行过一次。节点在保存之前运行，冲突是在保存时才发现的；如果节点本身有外部效果，冲突并不能撤销它。
 
-**换了一版图。** `graph-version` 用改名后的第二版图恢复第一版留下的检查点。框架不检查“保存检查点的图”和“恢复它的图”是不是同一版（第 6 章演示过不检查时会发生什么），所以宿主先读检查点里记的 `graph_version`，不一致就不运行任何节点：
+**换了一版图。** `graph-version` 用改名后的第二版图恢复第一版留下的检查点。框架不检查“保存检查点的图”和“恢复它的图”是不是同一版（第 6 章演示过不检查时会发生什么），所以宿主在每次保存时把版本写进状态里的 `graph_version` 通道（这是宿主自己的约定，不是框架字段），恢复前先读它，不一致就不运行任何节点。代码里的 `strict_resume` 是另一件事：回答只能按暂停 ID 给出，按节点名或已经回答过的 ID 给出的回答在任何节点运行之前被拒（`ResumeRejected`），它不检查图的版本：
+
 
 <<< @/public/learn-agent-rust/code/postgres-checkpoints/src/main.rs#steps
 
@@ -134,7 +136,7 @@ Agent 有两个工具：`read_file` 读练习目录里的文件，声明为只�
 
 <<< @/public/learn-agent-rust/outputs/p01-claim-race.txt
 
-恰好一个拿到。认领用 `FOR UPDATE … SKIP LOCKED`：一个事务锁住这一行，其他事务跳过它，看到的是“没有可认领的任务”，而不是排队等锁。认领以后的心跳、租约过期与接管、纪元检查，见[第 25 章](./task-system.md)与[第 30 章](./autonomous-workers.md)；那里用的是 SQLite 版本，接口和语义一样。
+恰好一个拿到。认领用 `FOR UPDATE … SKIP LOCKED`：一个事务锁住这一行，其他事务跳过它，看到的是“没有可认领的任务”，而不是排队等锁。认领以后的心跳、租约过期与接管、纪元检查，见[第 25 章](./task-system.md)与[第 30 章](./autonomous-workers.md)。那里用的是 SQLite 版本，接口相同，并发方式不同：SQLite 没有 `SKIP LOCKED`，认领用 `BEGIN IMMEDIATE` 写事务，几个认领者排队一个一个进去，结果同样是只有一个拿到。
 
 ## 6. 数据库进程退出以后
 
@@ -142,11 +144,11 @@ Agent 有两个工具：`read_file` 读练习目录里的文件，声明为只�
 
 `db-restart` 先跑完一轮对话、让图停在暂停，然后对数据库 `pg_ctl stop -m immediate`：服务进程不做检查点就退出，重启时按 WAL（预写日志）恢复。重启前后会话都是 6 个事件，图的暂停照常回答、跑完。已经提交的事务都在。
 
-临时集群保持 fsync、`full_page_writes` 与 `synchronous_commit` 的默认值（开），所以“提交了就在”在这里成立。关掉 `synchronous_commit` 时，最近提交的事务在崩溃后可能丢失；持久化的承诺最终取决于数据库与存储的配置，见 [PostgreSQL 的异步提交说明](https://www.postgresql.org/docs/current/wal-async-commit.html)。
+临时集群保持 fsync、`full_page_writes` 与 `synchronous_commit` 的默认值（开）。要注意 immediate stop 只是让服务进程不做检查点就退出，操作系统还在，已经交给内核的写入不会丢；它验证的是 WAL 恢复，不验证 fsync 是否真的落盘。断电或内核崩溃要在虚拟机或专门的故障注入环境里测。关掉 `synchronous_commit` 时，最近提交的事务在崩溃后可能丢失；持久化的承诺最终取决于数据库与存储的配置，见 [PostgreSQL 的异步提交说明](https://www.postgresql.org/docs/current/wal-async-commit.html)。
 
 ## 7. 上游的一致性测试
 
-ADK-Rust 给每种持久化存储都写了一套一致性测试（conformance suite）：每次打开都是新连接池，就像重启后的进程或另一个进程，检查记录能否跨重启留下、两个句柄会不会重复认领或重复执行。本章用宏把其中四套接到临时集群上：
+ADK-Rust 给动作账本、租约、运行队列、图检查点这几类持久化存储写了一套一致性测试（conformance suite），会话服务不在其中。测试每次打开存储都用新的句柄；本章的接法让每个句柄各开一个新连接池，就像重启后的进程或另一个进程，检查记录能否跨重启留下、两个句柄会不会重复认领或重复执行。本章用宏把其中四套接到临时集群上：
 
 <<< @/public/learn-agent-rust/code/postgres-checkpoints/tests/conformance.rs
 
@@ -187,7 +189,8 @@ P01_PG_BIN=… cargo run --locked -- with-cluster cargo test --locked -- --ignor
 | `normal`、`tool-granularity`、`resume-next-tool` | `turn-resume` | 每个事件一产生就写进会话；新进程按事件重建对话。 |
 | `batch-granularity`、`batch-first-tool-window` | （无） | 保存粒度由框架决定（每个事件一次），本章不再对比。 |
 | `external-effect-window`、`tool-result-window` | `crash-in-tool`、`crash-after-tool` | 旧版进入应用自己的 reconcile 状态；新版由 `recover_unanswered_calls` 按账本回答。 |
-| `model-reply-window`、`tool-failure` | `crash-before-tool` | 新增：工具没开始也得到 `outcome_unknown`。 |
+| `model-reply-window` | `crash-before-tool` | 工具没开始，账本里没有这一行，也得到 `outcome_unknown`。 |
+| `tool-failure` | （无） | 工具返回错误时账本记失败，恢复会回答 `already_failed`；本章没有演示。 |
 | `save-failure`、`server-crash-uncommitted` | `restart-mid-turn` | 数据库在一轮中途停掉，结果写不进会话。 |
 | `revision-conflict`、`race-three`、`lock-and-reader` | `graph-conflict`、`claim-race` | 并发写由检查点的版本与唯一约束、队列的 `SKIP LOCKED` 处理。 |
 | `exit-before-commit`、`exit-after-commit`、`save-identity` | （无） | 保存事务在框架内部，本章不再从外面切开它；提交后丢失确认的重试见专题 2。 |
@@ -264,7 +267,7 @@ python3 scripts/verify-agent-capstone-adk.py --lesson P01 --check
 
 ## 本章结论
 
-把运行状态放进 PostgreSQL 以后，框架在每个事件产生时写会话，在非幂等工具前后写账本，在图的每一步写检查点；新进程按这些记录重建对话，按账本回答没有结果的调用，不重复执行工具。退出发生在工具前还是工具中，数据库分不出来，只能去查外部效果本身。并发写由检查点的版本、队列的 `SKIP LOCKED` 和建表的咨询锁处理；已提交的事务在 immediate stop 之后仍在。
+把运行状态放进 PostgreSQL 以后，框架在每个事件产生时写会话，在非幂等工具前后写账本，在图的每一步写检查点；新进程按这些记录重建对话，按账本回答没有结果的调用，不重复执行工具。退出发生在工具前还是工具中，账本里的痕迹不同，框架的回答却一样，都是 `outcome_unknown`；要知道外部效果有没有发生，只能去查它本身。并发写由检查点的版本、队列的 `SKIP LOCKED` 和建表的咨询锁处理；已提交的事务在 immediate stop 之后仍在。
 
 ## 检查理解
 
@@ -280,7 +283,7 @@ python3 scripts/verify-agent-capstone-adk.py --lesson P01 --check
 
    <details><summary>参考答案</summary>
 
-   两者在数据库里都只留下“有调用、没有结果”，账本里也没有完成记录。框架看不到外部效果，只能回答 `outcome_unknown`；要分开它们，得去查 `audit.log` 或外部服务本身。
+   两者在会话里都是“有调用、没有结果”，账本里都没有完成记录（一个没有这一行，一个只有“已开始”）。框架看不到外部效果，只能回答 `outcome_unknown`；要分开它们，得去查 `audit.log` 或外部服务本身。
 
    </details>
 
@@ -304,7 +307,7 @@ python3 scripts/verify-agent-capstone-adk.py --lesson P01 --check
 
    <details><summary>参考答案</summary>
 
-   每个事件在写入时已经提交；PostgreSQL 按 WAL 恢复所有已提交的事务。前提是同步提交和 fsync 保持打开。
+   每个事件在写入时已经提交；PostgreSQL 重启时按 WAL 恢复所有已提交的事务。immediate stop 时操作系统还在，所以这个场景不考验 fsync；断电时“提交了就在”还要求同步提交和 fsync 保持打开、存储如实报告落盘。
 
    </details>
 

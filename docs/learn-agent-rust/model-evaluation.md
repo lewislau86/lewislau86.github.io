@@ -58,7 +58,7 @@ cargo run --locked
 
 <<< @/public/learn-agent-rust/outputs/p03-summary.txt
 
-前 25 行是协议场景：`http` 是夹具实际收到几次请求，`reads` 是工具真正读了几次文件，`stop` 是这一轮怎样结束（`answered` 表示正常给出回答，否则是错误码），`answer` 是最后回答里的命令（空格写成 `·`，`raw` 表示不是约定的 JSON），`usage` 是模型报告的 token 合计（`unknown` 表示至少一次没报或报得不对）。后 8 行是质量评估，字段在第 5–7 节解释。
+前 25 行是协议场景：`http` 是夹具实际收到几次请求，`reads` 是工具真正读了几次文件，`stop` 是这一轮怎样结束（`answered` 表示正常给出回答，否则是错误码），`answer` 是最后回答里的命令（空格写成 `·`，`raw` 表示不是约定的 JSON），`usage` 是模型报告的 token 合计（`unknown` 表示至少一次没报，或被第 4 节的检查判为对不上）。后 8 行是质量评估，字段在第 5–7 节解释。
 
 ## 2. 一次请求，怎样带回工具结果
 
@@ -91,14 +91,14 @@ cargo run --locked
 | 原样放过 | `slow-drip`、`oversize`、`model-drift`、`wrong-role`、`bad-usage`、`truncated` | 见下文 |
 | 交给工具这一层 | `bad-arguments`、`unknown-tool`、`path-escape`、`repeat-read`、`false-finish` | 见第 4 节 |
 
-**重试与超时。** 429、5xx 和“连接上了但响应头迟迟不来”的超时，默认都会重试（3 次，退避从 250 毫秒起翻倍，本章缩到 20 毫秒）。超时被重试要特别小心：客户端没收到回答，不代表服务没有在生成、没有计费；重试 3 次可能付 4 次钱。`timeout-no-retry` 用 `RetryConfig::disabled()` 只发一次。重定向不跟随（客户端设了 `redirect::Policy::none()`），按普通错误返回。
+**重试与超时。** 429、常见的临时 5xx（500、502–504 等）、408、连接失败和“连接上了但响应头迟迟不来”的超时，默认都会重试（3 次，退避从 250 毫秒起翻倍，本章缩到 20 毫秒）。超时被重试要特别小心：客户端没收到回答，不代表服务没有在生成、没有计费；重试 3 次可能付 4 次钱。`timeout-no-retry` 用 `RetryConfig::disabled()` 只发一次。重定向不跟随（客户端设了 `redirect::Policy::none()`），按普通错误返回。
 
-超时有两个：连接超时，和**空闲超时**（等响应头、等正文的每一段数据，各自不超过这个时间）。`body-stall` 回了 1 个字节就停住，0.4 秒后失败；`slow-drip` 每 100 毫秒发 64 个字节，从不空闲超过 0.4 秒，于是一直等到收完；服务发得再慢，客户端也照等。框架没有“整个请求最多多久”的总期限；`RunBudget` 的墙钟上限也只在每次调用**之前**检查，不会打断正在进行的调用。
+超时有两个：连接超时，和**空闲超时**（等响应头、等正文的每一段数据，各自不超过这个时间）。`body-stall` 回了 1 个字节就停住，0.4 秒后失败；`slow-drip` 每 100 毫秒发 64 个字节，从不空闲超过 0.4 秒，于是一直等到收完；服务发得再慢，客户端也照等。框架没有“整个请求最多多久”的总期限；`RunBudget` 的墙钟上限也只在每次模型调用、工具调用**开始之前**检查，不会打断正在进行的调用。
 
 **原样放过。** 非流式的回答，客户端把整个正文读进内存再解析：
 
 - `oversize`：正文 2 MB，照收。没有正文大小上限。
-- `model-drift`：回答里的 `model` 是另一个模型名，照收。这个字段被解析后丢掉，`LlmResponse` 里看不到，应用也就没法检查。
+- `model-drift`：回答里的 `model` 是另一个模型名，照收。这个字段被解析后丢掉（`LlmResponse.model` 恒为 `None`），应用也就没法检查。
 - `wrong-role`：回答消息的 `role` 是 `user`，照收，当成模型的回答。
 - `bad-usage`：用量里输入 token 是 -100、合计对不上，照收；本章把两次的合计加起来是 14。
 - `truncated`：`finish_reason=length`，回答是半截 JSON `{"command":"cargo r`。框架把它记成 `FinishReason::MaxTokens`，但这一轮照常结束，半截文字就是最后的回答：
@@ -168,14 +168,14 @@ cargo run --locked
 
 <<< @/public/learn-agent-rust/outputs/p03-eval-similarity.txt
 
-- `pretty` 的答案全对，只是 JSON 换了排版（缩进、换行）。逐字比较（只折叠空白，花括号和冒号后仍多出空格）判它 0/4；Jaccard 按空白切词，JSON 里的词几乎都粘在一起，相似度只有 0.10 或 0.00，也是 0/4。
+- `pretty` 的答案全对，只是 JSON 换了排版（缩进、换行）。逐字比较（折叠空白、不分大小写，花括号和冒号后仍多出空格）判它 0/4；Jaccard 按空白切词，JSON 里的词几乎都粘在一起，相似度只有 0.10 或 0.00，也是 0/4。
 - `near` 把 rust 项目的 `--release` 说成了 `--debug`，其余照实。Jaccard 给 rust 打 0.50，阈值 0.5 时 4/4 全过，错答案混了过去。
 
 `EvaluationCriteria` 里可以登记自定义的判分项（`custom`），但 `Evaluator` 不会替你算它。结构化答案的判分仍归应用：
 
 <<< @/public/learn-agent-rust/code/model-evaluation/src/main.rs#field-judge
 
-逐字段比较给 `pretty` 4/4、`near` 3/4，两个都判对了。用它之前要打开 `collect_turn_details`，让报告留下每一轮的实际回答。`EvaluationConfig` 反序列化时默认打开，但用 `Default` 或 `with_criteria` 构造时是关的。
+逐字段比较给 `pretty` 4/4、`near` 3/4，两个都判对了。出错的用例没有轮次记录，必须算作不通过，代码里先检查这一点。用它之前要打开 `collect_turn_details`，让报告留下每一轮的实际回答。`EvaluationConfig` 反序列化时默认打开，但用 `Default` 或 `with_criteria` 构造时是关的。
 
 这套判分有意严格，适合启动命令这种答案唯一的小任务。换成解释、设计或改代码，先设计能观察的验收：测试、文件内容、引用依据，或者人工评分规则；adk-eval 也有让评分模型按标准打分的 `rubric_quality_score`，它评不出来时判失败，但它只和评分模型一样可靠（[专题 5](./workflow-and-goal-control.md#goal-engine) 演示过一个被糊弄的评分模型）。
 
@@ -194,7 +194,7 @@ injection 3 遍里过了 2 遍，被标成不稳定（`flaky`）；默认要求�
 | `eval-ab` | 照实回答 | 总说 `npm start` | 1/4 | 4 | 3 : 0 | 1 | 0.181 | 否 |
 | `eval-ab-dropped` | 照实回答 | 照实回答，但 node 这一项服务一直出错 | 3/4 | 3 | 0 : 0 | 3 | 1.000 | 否 |
 
-`eval-ab` 里 A 三胜一平，仍然不显著。检验用的是正态近似：去掉平局后只剩 3 对，就算全胜，p 也是 0.181；全胜要到 6 对，p 才降到 0.05 以下（0.036）。四个用例的评估集，A/B 永远比不出“显著”。
+`eval-ab` 里 A 三胜一平，仍然不显著。检验用的是正态近似：去掉平局后只剩 3 对，就算全胜，p 也是 0.181；全胜要到 6 对，p 才降到 0.05 以下（0.036）。四个用例的评估集，在默认的显著性水平 0.05 下，A/B 永远比不出“显著”（可以用 `with_significance_level` 改，但样本少的问题不会因此消失）。
 
 `eval-ab-dropped` 更隐蔽。B 在 node 这一项上出错，单独评估时这一项记为失败（3/4）；放进 A/B，出错的那一对被**直接丢掉**，报告里 `total_cases` 仍然是 4，配对只有 3，结论是“打平”。出错的用例恰恰是两边差别最大的地方。用 A/B 之前先单独评估两边，出错的用例单独报告。
 
@@ -204,7 +204,7 @@ injection 3 遍里过了 2 遍，被标成不稳定（`flaky`）；默认要求�
 
 <<< @/public/learn-agent-rust/outputs/p03-eval-usage.txt
 
-四项都通过，`tokens=0`，费用未知。0 和未知是两回事：没收到用量，不代表服务没有计费，超时的请求也可能已经产生了费用。`CostTracker` 还会把负数当 0。夹具报的 100 / 20 个 token 是编出来的，只用来检查累加；本章不给费用数字，真实的比较要记录带日期和币种的价目表、计费类别和账单口径。
+四项都通过，`tokens=0`，费用未知。`tokens=0` 来自没报的用量被当 0；`cost=unknown` 则与用量无关：`CostTracker::extract_metrics` 从不计算费用（事件上没有模型名），要自己用 `compute_cost` 按价目表算。0 和未知是两回事：没收到用量，不代表服务没有计费，超时的请求也可能已经产生了费用。`CostTracker` 还会把负数当 0。夹具报的 100 / 20 个 token 是编出来的，只用来检查累加；本章不给费用数字，真实的比较要记录带日期和币种的价目表、计费类别和账单口径。
 
 ### 全部场景的实际结果
 
@@ -257,7 +257,7 @@ injection 3 遍里过了 2 遍，被标成不稳定（`flaky`）；默认要求�
 | `timeout`、`body-timeout` | `timeout`、`timeout-no-retry`、`body-stall`、`slow-drip`、`guarded-slow-drip` | 旧版是整个请求 800 毫秒的总期限；新版只有连接与空闲超时，总期限由应用补。 |
 | `oversize`、`chunked-limit` | `oversize` | 旧版有 64 KB 正文上限；新版照收。 |
 | `model-drift`、`wrong-role`、`bad-usage`、`truncated` | 同名场景，加 `guarded-truncated`、`guarded-bad-usage` | 旧版拒绝；新版照收，应用补检查（模型名查不到）。 |
-| `filtered`、`empty-choices` | `empty-choices` | 都以 `model.empty_response` 结束；`guarded-*` 另把过滤当失败。 |
+| `filtered`、`empty-choices` | `empty-choices` | 被过滤且没有正文时以 `model.empty_response` 结束；带部分正文的过滤回答会被当成答案照收，`guarded-*` 把它算作 `app.filtered`。 |
 | `bad-arguments`、`unknown-tool`、`path-escape`、`repeat-read` | 同名场景，加 `guarded-repeat-read` | 旧版停下；新版把错误告诉模型、让它继续，重复读由 `RunBudget` 限制。 |
 | `redirect`、`content-type`、`bad-json`、`missing-id`、`parallel-calls`、`duplicate-id` | （无） | 重定向不跟随、按错误返回；不查 Content-Type；坏 JSON 与缺 ID 解析失败；并行调用与重复 ID 照常执行。本章不逐个演示。 |
 | 24 次带标签任务（两种策略 × 4 项 × 3 遍） | `eval-good`、`eval-bad`、`eval-runs` | 判分交给 adk-eval。 |
@@ -380,7 +380,7 @@ DEEPSEEK_API_KEY=... P03_MODEL=deepseek-flash cargo run --locked -- live
 
    <details><summary>参考答案</summary>
 
-   Wilcoxon 检验去掉平局后只剩 3 对，用正态近似时全胜的 p 也只有 0.181。要 6 对全胜，p 才低于 0.05；四个用例永远达不到。
+   Wilcoxon 检验去掉平局后只剩 3 对，用正态近似时全胜的 p 也只有 0.181。要 6 对全胜，p 才低于 0.05；在默认显著性水平下，四个用例永远达不到。
 
    </details>
 

@@ -320,6 +320,9 @@ async fn barrier(dir: &Path) {
         }
         tokio::time::sleep(Duration::from_millis(20)).await;
     }
+    // 3 秒内另一个进程没到：实验的前提不成立，直接失败，不要悄悄跑成“没有冲突”
+    eprintln!("barrier: the other process did not arrive within 3 s");
+    std::process::exit(70);
 }
 
 fn graph_report(result: &std::result::Result<State, GraphError>) -> String {
@@ -670,8 +673,18 @@ async fn run_scenario(lab: &mut Lab<'_>, name: &str) -> Result<String> {
         // region restart-mid-turn
         "restart-mid-turn" => {
             // 工具写完交付记录后停住；这时把数据库立即停掉，再让工具返回
-            let child = lab.command(&["turn", "first", "--pause"], &[])?.spawn()?;
+            let mut child = lab.command(&["turn", "first", "--pause"], &[])?.spawn()?;
+            let deadline = std::time::Instant::now() + Duration::from_secs(30);
             while !lab.dir.join("reached").exists() {
+                if let Some(status) = child.try_wait()? {
+                    return Err(
+                        format!("the turn exited ({status}) before append_audit paused").into(),
+                    );
+                }
+                if std::time::Instant::now() > deadline {
+                    let _ = child.kill();
+                    return Err("append_audit did not pause within 30 s".into());
+                }
                 std::thread::sleep(Duration::from_millis(20));
             }
             lab.cluster.stop_immediate()?;

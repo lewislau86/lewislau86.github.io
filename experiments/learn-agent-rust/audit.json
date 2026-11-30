@@ -730,7 +730,7 @@
       "slug": "mcp-tools",
       "verifier": "scripts/verify-agent-capstone-adk.py",
       "exit_code": 0,
-      "elapsed_seconds": 75.1,
+      "elapsed_seconds": 79.1,
       "summary": "R19: 17 scenarios x2 identical, 4 Rust tests, fmt, Clippy; artifacts checked",
       "inputs_sha256": {
         "code/.cargo/config.toml": "edba27a6f686a1bb770b3affd70cd7bdee95e0079f56faefeebc748a4b1897aa",
@@ -742,18 +742,18 @@
         "code/src/main.rs": "1a3d7e512835e53d62c6f0ccc9223f522f27439e93857576208b53fb24cee241",
         "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
         "code/tests/scenarios.rs": "e44bd33602b5fe094ee5dac7cc9bd807ba9ffcd55e9daf0436ffff47e8790643",
-        "scripts/verify-agent-capstone-adk.py": "f5cdcdf0b681df4ccb904cf19a5edc634516c5b0c077e51cc6a3f43a00a76e47",
+        "scripts/verify-agent-capstone-adk.py": "40b84cbffad3b133900137369bd01f598e2b84afc4732cd45ae6bdbe9d3a21db",
         "scripts/data/learn-agent-rust/r19-results.json": "76df94871dbe0db514957f8a659bf4bc1cdc82f841b889f30eb24da5de0909bf",
         "archive/mcp-tools.zip": "2f863953a11f3173604a5893560514a70a0400eb0d376975de908537f2ee2289"
       },
-      "checked_at": "2026-11-30T03:00:33+00:00"
+      "checked_at": "2026-11-30T04:35:58+00:00"
     },
     {
       "id": "R20",
       "slug": "integrated-agent",
       "verifier": "scripts/verify-agent-capstone-adk.py",
       "exit_code": 0,
-      "elapsed_seconds": 26.7,
+      "elapsed_seconds": 42.6,
       "summary": "R20: 10 scenarios x2 identical, 3 Rust tests, fmt, Clippy; artifacts checked",
       "inputs_sha256": {
         "code/.cargo/config.toml": "edba27a6f686a1bb770b3affd70cd7bdee95e0079f56faefeebc748a4b1897aa",
@@ -762,20 +762,20 @@
         "code/Cargo.toml": "3a55a97add72f50d346b5020d45e4a8712bd0147e02319600a5c2d9b12f75f3d",
         "code/README.md": "230145838f0d45cce55e38820bd1e6348b63b0a900b397d4939a1f697e8530fa",
         "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
-        "code/src/main.rs": "af5a1322c0d7bf6d0783ab526e1f00600a2664fcda6363c8fc14a538d03cd5f0",
+        "code/src/main.rs": "409a2e0cefd9d2cf3210baa69d2ac71cec3cc4af453d686f7a1bc4004ed9edc6",
         "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
-        "scripts/verify-agent-capstone-adk.py": "f5cdcdf0b681df4ccb904cf19a5edc634516c5b0c077e51cc6a3f43a00a76e47",
-        "scripts/data/learn-agent-rust/r20-results.json": "697eae814716c4cccb7085ee72bd84ed9663442762a64ffe293ed5bef39dea87",
-        "archive/integrated-agent.zip": "3f2a323c7763808bd29d01d1f98e879cf053b616091cd9752e499240caba5d4c"
+        "scripts/verify-agent-capstone-adk.py": "40b84cbffad3b133900137369bd01f598e2b84afc4732cd45ae6bdbe9d3a21db",
+        "scripts/data/learn-agent-rust/r20-results.json": "b05d9b80ee0f4973252cf80f6a46bcc5363d4a0e07c3aa4334a39b3affff70f9",
+        "archive/integrated-agent.zip": "9bc8ca1fc5ecbacddc61d529e70b5f69450a02cf68da1a347f9442e573b58f01"
       },
-      "checked_at": "2026-11-30T03:10:50+00:00"
+      "checked_at": "2026-11-30T04:31:07+00:00"
     },
     {
       "id": "P01",
       "slug": "postgres-checkpoints",
       "verifier": "scripts/verify-agent-capstone-adk.py",
       "exit_code": 0,
-      "elapsed_seconds": 80.6,
+      "elapsed_seconds": 80.1,
       "summary": "P01: 11 scenarios x2 identical, 3 Rust tests, fmt, Clippy; artifacts checked",
       "inputs_sha256": {
         "code/.cargo/config.toml": "3dd23dcd8dff6cb98445033f581e85a52d59c271183e53a8380983065903d08d",
@@ -785,22 +785,22 @@
         "code/README.md": "77d85ead5470a096df6ad7fe9a81dcff55a28f0afc02336d6b26661e0c2c3cb0",
         "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
         "code/src/cluster.rs": "918d9501a7cd323576e083042325c80b264a7bef06a4e87cc6b8a5cdea2540de",
-        "code/src/main.rs": "cf2edd73ff7005abaef79ba9e000c39f5c37ec7dabd7031e216f19bbe413bc47",
+        "code/src/main.rs": "07a2a78c7d329d0d964640a5d6c25e4ece85b5c0b6a8d9a7eede705ccaa60a8c",
         "code/src/stores.rs": "ddb54249b804f672291d6036e5eaf06b594592e7953fb93859a21372f402af25",
         "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
         "code/tests/conformance.rs": "94bc28d8a9bfc6954f546782d64b49c06bcc33e47f7029f342d0ffded6b197b2",
-        "scripts/verify-agent-capstone-adk.py": "f5cdcdf0b681df4ccb904cf19a5edc634516c5b0c077e51cc6a3f43a00a76e47",
-        "scripts/data/learn-agent-rust/p01-results.json": "70d92f7af237f075cab4ad7b8a6670eab0f5298ee3e91b256cf858a304c208d8",
-        "archive/postgres-checkpoints.zip": "c15c1d703483dd096038eb2e70e14b9b514cd71587e0c7f9aae13218c31be04a"
+        "scripts/verify-agent-capstone-adk.py": "40b84cbffad3b133900137369bd01f598e2b84afc4732cd45ae6bdbe9d3a21db",
+        "scripts/data/learn-agent-rust/p01-results.json": "0979755e18303737f620aa660845071d8a7bfc85adc2b3d1be6eeb718ba969f8",
+        "archive/postgres-checkpoints.zip": "f64a6874b23b60eecd8c7ebcf37d77ba208268651bbae8326a248c6bdb1fcf42"
       },
-      "checked_at": "2026-11-30T03:07:16+00:00"
+      "checked_at": "2026-11-30T04:32:27+00:00"
     },
     {
       "id": "P02",
       "slug": "side-effect-reliability",
       "verifier": "scripts/verify-agent-capstone-adk.py",
       "exit_code": 0,
-      "elapsed_seconds": 30.3,
+      "elapsed_seconds": 30.8,
       "summary": "P02: 15 scenarios x2 identical, 3 Rust tests, fmt, Clippy; artifacts checked",
       "inputs_sha256": {
         "code/.cargo/config.toml": "b1a1de68e110da7a7a7b8587925ce5c88e608bf2724ccc62001d675aa7bf500e",
@@ -809,23 +809,23 @@
         "code/Cargo.toml": "702b263a88c16f1ae5ce228ca1a21b680fd6fce896b271f0e850523bfa8ba6b3",
         "code/README.md": "37b67e4e3c53def3b38e3a360a20596b8f59c46a422d8fe46103969719f95ba1",
         "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
-        "code/src/main.rs": "d1fbfbc1153d8d61e9c574f9216e0f0d7ee8aed3bd5f0095ea5f9728972b373e",
-        "code/src/outbox.rs": "cc288a300120b5e9324707d6ee8d148a32f612ab3374dff99cd55172b05733a2",
+        "code/src/main.rs": "eea413fa5c7bf281b097f9022d7b72ade93dbd83c22292c12d0b8bfe6107fa92",
+        "code/src/outbox.rs": "9bfe8726b5c4893952b56ab59d76b7dfa6cd021bc04fa18edcda2ac1633b23f3",
         "code/src/provider.rs": "e4b16ddea96fe65bd7e446d8d9d1813b253c20f07d51019154933cb2fc4d95b8",
         "code/src/stores.rs": "23f04b1c0bacdda69cf41a1f5796c6627bd6f83e303593db90ed8aa1c77ad419",
         "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
-        "scripts/verify-agent-capstone-adk.py": "f5cdcdf0b681df4ccb904cf19a5edc634516c5b0c077e51cc6a3f43a00a76e47",
-        "scripts/data/learn-agent-rust/p02-results.json": "2f50b316b21b375b582be6c8154e560e42785ea19667102c78723ead468b2003",
-        "archive/side-effect-reliability.zip": "0c2878c4c514a9399446f59f4d2f0598d86398d3fc54bb1c20dd887c069ace80"
+        "scripts/verify-agent-capstone-adk.py": "40b84cbffad3b133900137369bd01f598e2b84afc4732cd45ae6bdbe9d3a21db",
+        "scripts/data/learn-agent-rust/p02-results.json": "d13ec5b8c16ae763c6b040e47a1b1e2255d0f699e31f54dc3b91b3bfa193a68e",
+        "archive/side-effect-reliability.zip": "356cba37ebdf17a06ea3ccbc7fb21e50277bfc9c16e2f2d028c62e932dc4be32"
       },
-      "checked_at": "2026-11-30T03:07:47+00:00"
+      "checked_at": "2026-11-30T04:25:08+00:00"
     },
     {
       "id": "P03",
       "slug": "model-evaluation",
       "verifier": "scripts/verify-agent-capstone-adk.py",
       "exit_code": 0,
-      "elapsed_seconds": 53.1,
+      "elapsed_seconds": 55.2,
       "summary": "P03: 33 scenarios x2 identical, 4 Rust tests, fmt, Clippy; artifacts checked",
       "inputs_sha256": {
         "code/.cargo/config.toml": "4e394a3008daa44ae4eb1f660750297eb8220c3f5c37b2ec7b5ca96e4ccad271",
@@ -835,21 +835,21 @@
         "code/README.md": "4f763d58ea8ae7582e7a25db0c91c28c099c9411e6bf06f69dad0c3efc65b149",
         "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
         "code/src/fixture.rs": "69a505fbd4c3c393649395445180c793b6862b1329b4af4c6372fa93a62a39b7",
-        "code/src/main.rs": "a951f0c25f7a2904eb9b2eb9f7e9d3062f3cd8f8780ca0bc68eb8eb751da5b47",
+        "code/src/main.rs": "13b40c5edcaad10babab2b65d43ad6d7b0da3f4097f3cdd63e363d7271cae95c",
         "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
         "code/startup-v1.test.json": "4df3542d387a8c141da9d10c0bbabcf7dc64f7dbe276269a7ff4911a7f1406b9",
-        "scripts/verify-agent-capstone-adk.py": "f5cdcdf0b681df4ccb904cf19a5edc634516c5b0c077e51cc6a3f43a00a76e47",
-        "scripts/data/learn-agent-rust/p03-results.json": "8759fe6ede36ca2f3d1344b45f87993311b5a7213743f09aa2fabc6f7090e603",
-        "archive/model-evaluation.zip": "ea79fc3c9a60fea5c1ad87c51660ee540aafd49ba2c80edbfb4a5d14f2c022fe"
+        "scripts/verify-agent-capstone-adk.py": "40b84cbffad3b133900137369bd01f598e2b84afc4732cd45ae6bdbe9d3a21db",
+        "scripts/data/learn-agent-rust/p03-results.json": "b061db2550f9bb849655ec6bf92ae4505bfc605bbb56bdf4368b9884e104e340",
+        "archive/model-evaluation.zip": "c9016fabfc6e142fbcb33738b7f6e0dc5ebc982976fce70313df0a44b26adbb8"
       },
-      "checked_at": "2026-11-30T03:01:26+00:00"
+      "checked_at": "2026-11-30T04:28:25+00:00"
     },
     {
       "id": "P04",
       "slug": "production-readiness",
       "verifier": "scripts/verify-agent-capstone-adk.py",
       "exit_code": 0,
-      "elapsed_seconds": 67.4,
+      "elapsed_seconds": 80.0,
       "summary": "P04: 9 scenarios x2 identical, 3 Rust tests, fmt, Clippy; artifacts checked",
       "inputs_sha256": {
         "code/.cargo/config.toml": "44b94217dfd834fa39132bc672c9b0a29e1d336a50d3af2c4b1d710ab96d7b93",
@@ -858,21 +858,21 @@
         "code/Cargo.toml": "5d9f3c2a9b93559f4181976bfb10bd91ee7672dae022295bec3ec0b34a2b54fa",
         "code/README.md": "bfd7b8fa52b234d654220be2ca006d6698ae8b74ba6bbad24a8714685be1ebdd",
         "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
-        "code/src/cluster.rs": "ce020ffb081207d5f310e392983e2dcf6e05dc15c256647d0c74c3d4efa7b5a6",
-        "code/src/main.rs": "ce4890e4d63f7e02cb6673921b293e9214f69331fef260cdab5434caf2cda002",
+        "code/src/cluster.rs": "2c691cb868a23c7b6598e475be59d4f77d2fdbc4e161b1b20899cc53c61d9646",
+        "code/src/main.rs": "14367b86599a26e3fac6a3e003fb04c77452b35e20b08bbb06b127088a475c17",
         "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
-        "scripts/verify-agent-capstone-adk.py": "f5cdcdf0b681df4ccb904cf19a5edc634516c5b0c077e51cc6a3f43a00a76e47",
-        "scripts/data/learn-agent-rust/p04-results.json": "577a109e5c381ae38a2ddff8b349f0fe6d06b19ac7188d75bd183f0ed275e796",
-        "archive/production-readiness.zip": "e5dfd2699bc35ac449bd05e30fe292f2ac7d87c4a8862490638c9e6641c04f4c"
+        "scripts/verify-agent-capstone-adk.py": "40b84cbffad3b133900137369bd01f598e2b84afc4732cd45ae6bdbe9d3a21db",
+        "scripts/data/learn-agent-rust/p04-results.json": "d32d62219079e195eb8099babc91432fcf03a56768625ebfa5fdf18d3a5e40a5",
+        "archive/production-readiness.zip": "4680f5a13bd4c5c2f07089d007c41bb708856a5189dfd47969a9b1949eb45876"
       },
-      "checked_at": "2026-11-30T03:10:23+00:00"
+      "checked_at": "2026-11-30T04:34:39+00:00"
     },
     {
       "id": "P05",
       "slug": "workflow-and-goal-control",
       "verifier": "scripts/verify-agent-capstone-adk.py",
       "exit_code": 0,
-      "elapsed_seconds": 28.1,
+      "elapsed_seconds": 29.7,
       "summary": "P05: 12 scenarios x2 identical, 4 Rust tests, fmt, Clippy; artifacts checked",
       "inputs_sha256": {
         "code/.cargo/config.toml": "4c70349efd1dc6dfb35586161ae212e10b5e1a81317ef82d1296e1cffb25cfc9",
@@ -883,18 +883,18 @@
         "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
         "code/src/main.rs": "c7ccab225275a244513396b8ee746e29cc36f39d6a2d1c0da4c16aefd5a2e2f8",
         "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
-        "scripts/verify-agent-capstone-adk.py": "f5cdcdf0b681df4ccb904cf19a5edc634516c5b0c077e51cc6a3f43a00a76e47",
+        "scripts/verify-agent-capstone-adk.py": "40b84cbffad3b133900137369bd01f598e2b84afc4732cd45ae6bdbe9d3a21db",
         "scripts/data/learn-agent-rust/p05-results.json": "b16f33380bd1d84a4ccf1060117c74ebbd9c3086c2eced07bb4bb2980065db04",
         "archive/workflow-and-goal-control.zip": "83502dcd841878ae42ab9f030efc01591763c354f3ee2df2e163872701daf336"
       },
-      "checked_at": "2026-11-30T03:03:10+00:00"
+      "checked_at": "2026-11-30T04:36:42+00:00"
     },
     {
       "id": "P06",
       "slug": "agent-rsi",
       "verifier": "scripts/verify-agent-capstone-adk.py",
       "exit_code": 0,
-      "elapsed_seconds": 22.0,
+      "elapsed_seconds": 22.4,
       "summary": "P06: 10 scenarios x2 identical, 4 Rust tests, fmt, Clippy; artifacts checked",
       "inputs_sha256": {
         "code/.cargo/config.toml": "1868181415ea85bf4dc3ce9065ab7a0667e0a7fbda891a1534e33b24696b2a53",
@@ -906,13 +906,13 @@
         "code/evals/test.test.json": "5fa2e417eb901cd8db9f703b1f6e097f2123028e9d05429218a712390859a909",
         "code/evals/val.test.json": "b534b0fe09890e6a8a007061f7b0cf81553f5c3a275274294dd1036e2212f593",
         "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
-        "code/src/main.rs": "806e3ddbcdc0c44b7e96155d0f681498898e18a986244b1850f2995bd4bf7920",
+        "code/src/main.rs": "de0fa0ac97a15ab0021c74aa9a1e5d77a67050d09146e08370e0d9db48053e14",
         "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
-        "scripts/verify-agent-capstone-adk.py": "f5cdcdf0b681df4ccb904cf19a5edc634516c5b0c077e51cc6a3f43a00a76e47",
-        "scripts/data/learn-agent-rust/p06-results.json": "f8c722bef6e65a6e9f7a6c89a3f7d090b7434905f6b820e104fa0c9e9e60ba06",
-        "archive/agent-rsi.zip": "07c5d3ea1ea77e214adf6a799da6151cd7b5bb678ce8ffe9826ada585f9dd080"
+        "scripts/verify-agent-capstone-adk.py": "40b84cbffad3b133900137369bd01f598e2b84afc4732cd45ae6bdbe9d3a21db",
+        "scripts/data/learn-agent-rust/p06-results.json": "04ce13bdcd48ea292c4f587870ca4c0b7569ef23b2031bc96a1719db48aa129d",
+        "archive/agent-rsi.zip": "2353e43d972a109702b912c5268a8c3dc50c64ca27b7f9f14b3c46aad98845a1"
       },
-      "checked_at": "2026-11-30T03:03:32+00:00"
+      "checked_at": "2026-11-30T04:28:47+00:00"
     }
   ]
 }

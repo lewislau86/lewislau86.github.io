@@ -44,10 +44,10 @@
     "fetch-adk-rust.py": "6db0e5a1a1031c19bf79148eb4169380688ba206d9072afafb7a77a91fcb8743",
     "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
     "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
-    "src/main.rs": "af5a1322c0d7bf6d0783ab526e1f00600a2664fcda6363c8fc14a538d03cd5f0",
+    "src/main.rs": "409a2e0cefd9d2cf3210baa69d2ac71cec3cc4af453d686f7a1bc4004ed9edc6",
     "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae"
   },
-  "archive_sha256": "3f2a323c7763808bd29d01d1f98e879cf053b616091cd9752e499240caba5d4c",
+  "archive_sha256": "9bc8ca1fc5ecbacddc61d529e70b5f69450a02cf68da1a347f9442e573b58f01",
   "rust_tests_passed": 3,
   "repeated_identical_runs": 2,
   "scenarios": [

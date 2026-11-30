@@ -6,7 +6,7 @@
 > **怎样维护本文件：** 每完成一项工作，更新第 9 节状态表；每做出一个取舍，追加到第 10 节决策记录；每次查阅上游，更新第 2 节基线并在第 11 节记一笔。不要删除旧决策，改判时写新条目并注明替代了哪一条。
 
 - 创建日期：2026-11-27
-- 当前阶段：阶段 5 完成（6.5 节）。已迁移：第 0–31 章（R00–R18、G01–G03、K01、K02、D01–D08）与专题 2（P02，按 D-10 在阶段 6 整章重写）；全书代码库已重新打包（`package-agent-experiments.py --check` 通过）。阶段 6 进行中（计划见 6.6 节）
+- 当前阶段：阶段 6 完成（6.7 节）。全书 40 章（第 0–33 章与专题 1–6）都已迁移到 ADK-Rust 3.0 RC；全书代码库已重新打包（`package-agent-experiments.py --check` 通过）。下一步是阶段 7（X01–X06）或阶段 8（3.0.0 正式版发布后切换）。阶段 6 的八章都已审查并修正（六章的审查在限流解除后补跑，见 6.7 节）。
 - 上游基线：adk-rust `main` @ `98515241133d24f7e41f8fd272649035416a142f`（2026-11-26，workspace 版本 3.0.0，未发布）；唯一登记处是 `scripts/learn-agent-rust-adk.json`
 
 ---
@@ -95,7 +95,7 @@
 | G03 | 7 | graph-parallel-subgraphs | graph-flow | 多入边自动延迟汇合、`DeferredNodeConfig{min_predecessors}`、`run_node_with`（类似 `Send`）、`with_max_concurrency`、`SubgraphNode`（编译期通道检查）、节点重试与超时 | 旧版“父子持久恢复未实现”的边界需重新验证 | Stable | 2 |
 | R05 | 8 | todo-planning | serde + tempfile | 主线：会话 state（`EventActions.state_delta`）+ 自定义清单工具；对照：harness todos | 清单写入 state 的可见性与恢复 | Stable（对照 Beta） | 3 |
 | R06 | 9 | subagents | 标准库 | `sub_agent` + `transfer_to_agent`、`AgentTool`（独立上下文）、`allows_transfer_to_parent/peers`、共享 `RunBudget` | 区分“交接控制权”与“当工具调用” | Stable | 3 |
-| R07 | 完成（12 → 15：stale/budget/oversize/missing/version-two 改为 changed 快照、truncated、broken-skill；新增 two-skills、resource×3、auto-inject） | 完成（adk-skill SkillToolset + ToolRegistry + SkillInjector 对照） | 完成（15 场景 × 2 次一致、8 测试，结果表写回正文） | 完成（已审查并修正） | 完成（3 张） | 完成（`adk3`、CI） |
+| R07 | 10 | skill-loading | 两库 + serde_yaml | `adk-skill`：`load_skill_index`、`select_skills`、`SkillInjector`、`SkillToolset`（list / load / load_resource 渐进披露） | 显式启用 `skills` feature；宿主执行权仍单独授权 | Stable | 3 |
 | K01 | 11 | retrieval-augmented-generation | 标准库 | `adk-rag`（切块、embedding、向量检索、rerank） | 离线需要确定性 embedder：阶段 3 先验证能否注入自定义 embedder 与内存后端（D-8）；BM25 基线可作为对照保留 | Stable | 3 |
 | K02 | 12 | web-search | （新章） | adk-harness 的 `web_search` + 应用实现的 `SearchProvider`；对照 adk-tool 的 `WebSearchTool`（Anthropic）、`GoogleSearchTool`（Gemini）与原生搜索 | 按 D-11 新增：离线假后端进验证器；`live` 子命令换成 SearXNG / DeepSeek 后端走同一条受管路径，不进验证 | Beta（adk-harness） | 3+ |
 | R08 | 13 | context-compaction | 两库 | `EventsCompactionConfig`（调用间）、`IntraCompactionConfig`（调用内，3.0 默认开）、`RunConfig::history_max_events`；摘要器改为应用自写的 `FactSummarizer`（实现 `BaseEventsSummarizer`，核对事实清单），不用 `LlmEventSummarizer` | 实际做法见 6.3 节；规则模型代替 `ScriptedLlm` | Stable | 3 |
@@ -387,7 +387,7 @@ R11–R18 全部迁移上线（按 5.1 的顺序 R11 → R12 → R13 → R14 →
 16. 挂起的委派审批记在那一轮起点的执行身份下，第二轮从成员开始时恢复被拒、决定作废，新调用又要再批（R16，应用用不支持转交的外壳 Agent 绕开）。
 17. 关系的 `timeoutMs` 文档写“Per-attempt”，实际经 `timeout_override` 由调用方对整次委派计时，超时答 `outcome_unknown`，`retryThenFallback` 不接手（R16）。
 18. adk-tool `mcp/mod.rs` 文档说 `Auto` 只在 `METHOD_NOT_FOUND` 时回退、探测没有超时，与 rmcp 3.10 的实际行为不符（R19）。
-19. 要批准的调用先在会话里留一条“等待批准”的占位结果，与调用 ID 配对；批准后恢复执行时进程退出，`recover_unanswered_calls`（`InFlightCalls::observe` 把任何配对的回答都算已回答）看不到它，动作账本里的开始记录也不被查，恢复补 0 个调用（R20，应用靠对账产物绕开）。
+19. 要批准的调用先在会话里留一条“等待批准”的占位结果，与调用 ID 配对；批准后恢复执行时进程退出，`recover_unanswered_calls`（`InFlightCalls::observe` 把任何配对的回答都算已回答）看不到它，动作账本里的开始记录也不被查，恢复补 0 个调用（R20，应用靠对账产物绕开）。审查补充：同一模块 `history.rs` 第 386–392 行的 `held_tool_calls` 却把这种占位当成“仍在等待批准”，下一次运行会再次请求批准、批准后再执行一次；两处对同一占位的判断不一致。
 
 **其他：** `index.md`、`setup.md`、`graph-orchestration.md` 的迁移范围改为第 0–31 章，`setup.md` 新增第 24–31 章的准备说明，总览页实践状态表更新 R11–R18；`course-conventions.md` 的 R11–R18 段落改写。沙盒里 VitePress 构建内存不足（Node OOM），站点构建要在 Mac 上跑；`check-doc-snippets.mjs` 只报“未跟踪文件”，需要先 `git add`。
 
@@ -417,6 +417,29 @@ R19 同时完成 MCP 2026-07-28 迁移，更新 `technology-radar.md` 第 2 节�
 **顺序：** R19 → P05 → P03 → P06 → P01 → P02 → P04 → R20。
 
 **风险：** adk-server、mcp-server、signed-audit（aws-lc）、telemetry 会让冷编译变慢；同一进程只能初始化一次 telemetry 订阅者；暂停的 Tokio 时钟下 sqlx 连接池会超时（R13），涉及 SQL 存储的场景用 `ManualClock`；`BaselineStore` 的时间戳、adk-eval 的 HashMap 顺序要在证据里规整；PostgreSQL 的表名固定、不带 schema，每个场景用独立数据库。
+
+#### 6.7 阶段 6 的执行记录（2026-11-29 ~ 30）
+
+R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线（按 6.6 的顺序），共用验证器 `scripts/verify-agent-capstone-adk.py`（最后一次修改后八章 `verify-agent-experiments.py --lesson` 全部重跑 PASS）、配图脚本 `scripts/learn-agent-rust-capstone-adk-figures.py`（每章一张数据图，P06 另有一张概念图）、CI `check-agent-capstone.yml`。旧验证器 `verify-agent-mcp.py`、`verify-agent-goals.py`、`verify-agent-evaluation.py`、`verify-agent-rsi.py`、`verify-agent-checkpoints.py`、`verify-agent-effects.py`、`verify-agent-effects-adk.py`、`verify-agent-production.py`、`verify-agent-integration.py` 与对应的配图脚本、CI 工作流删除；课程审查的 review 图与覆盖检查拆到 `check-agent-course-review.yml`（`--lesson review`）。
+
+| 章节 | 旧场景 → 新场景 | 测试 |
+| --- | --- | --- |
+| R19 MCP 外部工具 | 25 → 17 | 4（含 1 个起子进程的集成测试） |
+| P05 固定工作流与目标控制 | 22 → 12 | 4 |
+| P03 模型协议与质量评估 | 27 + 24 次任务 → 33 | 4 |
+| P06 Agent RSI | 7 类 × 9 次 → 10 | 4 |
+| P01 PostgreSQL 检查点 | 25 → 11（+ 37 项上游一致性测试） | 3 |
+| P02 外部操作的可靠性 | 29 + 6 → 15（按 D-10 整章重写） | 3 |
+| P04 生产准入与演练 | 24 → 9（按 D-15 保留 PG 演练） | 3 |
+| R20 完整 Agent 集成 | 18 → 10 | 3 |
+
+**与 6.6 计划的偏离：** P03 用 `DeepSeekClient`（旧版真实端点就是 DeepSeek，且只依赖 reqwest），不用 `OpenAIClient::compatible`；P01 / P04 由程序自己建临时集群，CI 改用 runner 预装的 PostgreSQL（D-16 的执行时调整）；P02 的 `stores.rs` 与 P01 同形而不是同一份双后端文件；R20 没有接入 K01 的 RAG、技能、记忆、清单与插件。
+
+**跨课程影响：** TinyLLM 第 44 章的 Python 移植依赖旧版 P03 的 `lab.py` 与 `cases.json`，两者冻结到 `scripts/data/tinyllm/p03-v1/`，`verify-tinyllm-agent-port.py` 改读那里，第 44 章正文改指 git 标签 `learn-agent-rust-v1`。
+
+**其他：** `index.md`、`setup.md`、`graph-orchestration.md`、`architecture.md`、`tools-and-graph.md`、`knowledge-and-capabilities.md` 的迁移状态改为“全书已迁移”，`setup.md` 第 5 节改成旧版两库的简短说明；总览页实践状态表补齐 R19、R20、P01–P06；统一代码库的 `run.py` 在没有 `P01_PG_BIN` / `P04_PG_BIN` 时取 PATH 里 postgres 的目录，README 去掉 lab.py 与 PostgreSQL 18 的说法。新增上游问题 #18、#19。沙盒 /sessions 只有约 10 GB，阶段中写满过两次，每章验证后要删 `~/.cache/lar/learn-agent-*-target`。
+
+**审查（2026-11-30 补跑）：** P03、P06、P01、P02、P04、R20 六章的审查子代理起初遇 API 限流（429），限流解除后补跑，按发现逐章修正后重跑验证器、配图、源码参考与审计，八章（连同因验证器改动而重审的 R19、P05）`verify-agent-experiments.py` 全部 PASS，全书代码库重新打包并 `--check` 通过（887 个文件），P02 的下载包离线检查通过。主要修正：P03 精确匹配不分大小写、`usage=unknown`、墙钟只在调用前检查、可重试错误集合、α=0.05 的说明，字段评审要求非空轮次；P06 预算只按已评估的候选扣、PromptOptimizer 的停止条件，替身优化器出错不再 panic；P01 动作账本一列（工具前退出没有账本行、工具中退出只有“已开始”）、SQLite 认领用 `BEGIN IMMEDIATE` 排队、immediate stop 不考验 fsync、`strict_resume` 的真实含义，栅栏超时直接失败、等待暂停加期限；P02 `before_send` 改成一条带条件的 `UPDATE`，没发出去时工具返回“拒绝”类错误（返回 `Ok` 会被账本记成成功），最后的检查用场景里最大的时刻，键保留期从服务第一次处理算起，重发是主控的决定；P04 冻结要 `attach_audit` 才记审计、删掉最新检查点及其记录要靠外部锚点才能发现、每个回合结束都签检查点、`failed_exit=0` 的含义、回退结论改成有条件；R20 只读重试来自父 Agent 的 `tool_timeout` 与 `default_retry_budget`（`McpToolset` 只映射注解）、终态注入用的是对不上的纪元（+1）、审查者第 2 次模型调用是整次运行的第 4 次、批准占位下次运行再批准会再执行一次，旧场景对应表补齐。
 
 ### 阶段 7 · 第十一部分新章（X01–X06）
 
@@ -469,7 +492,7 @@ R19 同时完成 MCP 2026-07-28 迁移，更新 `technology-radar.md` 第 2 节�
 | G03 | 完成（5 场景，失败场景新增“恢复只重跑失败节点”） | 完成 | 完成（5 场景 × 2 次一致、5 测试） | 完成（已审查并修正） | 完成 | 完成（`adk3`、CI） |
 | R05 | 完成（20 → 24：新增 template-only、next-run、same-batch-naive / same-batch；invalid-json 改为 wrong-type） | 完成（会话状态 + before_model 回调 + PlanLlm） | 完成（24 场景 × 2 次一致、8 测试） | 完成（已审查并修正） | 完成（3 张） | 完成（`adk3`、CI） |
 | R06 | 完成（16 → 15：child-tool-budget、gate-closed 删除；新增 transfer；见正文对应表） | 完成（AgentTool + Delegate 契约 + transfer，单文件 rustc 改为 Cargo 工程） | 完成（15 场景 × 2 次一致、7 测试，结果表写回正文） | 完成（已审查并修正） | 完成（3 张，取消生命周期图换成交接对照图） | 完成（`adk3`、CI） |
-| R07 | 完成（12 → 14：stale/budget/oversize/missing/version-two 改为 changed 快照、truncated、broken-skill；新增 resource×3、auto-inject） | 完成（adk-skill SkillToolset + ToolRegistry + SkillInjector 对照） | 完成（14 场景 × 2 次一致、7 测试，结果表写回正文） | 完成（待审查） | 完成（3 张） | 完成（`adk3`、CI） |
+| R07 | 完成（12 → 15：stale/budget/oversize/missing/version-two 改为 changed 快照、truncated、broken-skill；新增 two-skills、resource×3、auto-inject） | 完成（adk-skill SkillToolset + ToolRegistry + SkillInjector 对照） | 完成（15 场景 × 2 次一致、8 测试，结果表写回正文） | 完成（已审查并修正） | 完成（3 张） | 完成（`adk3`、CI） |
 | K01 | 完成（11 → 16：新增 zero-score、swap-embedder、collision、agent-cited / agent-uncited） | 完成（adk-rag，自写切块器与词袋 embedder） | 完成（16 场景 × 2 次一致、9 测试） | 完成（已审查并修正） | 完成（2 张） | 完成（`adk3`、CI） |
 | K02 | 完成（新章，10 场景：allowlisted、needs-approval、denied、read-only、screening、secret-query、domain-filter、provider-error、empty、invented-citation） | 完成（adk-harness 受管 web_search + 离线 `FakeSearch` + 规则审批人；`live` 子命令可接 SearXNG / DeepSeek） | 完成（10 场景 × 2 次一致、6 测试，结果表写回正文） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI、全书章号顺延） |
 | R08 | 完成（17 → 10：归档、占位、硬预算类场景删除；新增 intra、omit-unchecked、not-smaller） | 完成（运行间/运行内压缩 + FactSummarizer + history_max_events） | 完成（10 场景 × 2 次一致、5 测试，结果表写回正文） | 完成（已审查并修正） | 完成（3 张，消息分组图删除） | 完成（`adk3`、CI） |
@@ -492,20 +515,20 @@ R19 同时完成 MCP 2026-07-28 迁移，更新 `technology-radar.md` 第 2 节�
 | R17 | 完成（25 → 8：自写队列、输入校验、存储损坏类删除；新增 kill-takeover、stall-fenced、三个 LeaseStore 场景） | 完成（多个 DurableWorker 子进程共用 SQLite 运行队列/会话/账本，真实时钟 2 秒租约；SqliteLeaseStore + 写入端纪元检查） | 完成（8 场景 × 2 次一致、5 测试含 1 个起子进程的集成测试、6 个独立进程的 disk 记录） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
 | R18 | 完成（19 → 12：写入线程、重复绑定类删除；新增越界、符号链接、只读、过期编辑、过期续租） | 完成（应用 worktree 管理器 + 真实 git；DevToolset Beta；LeaseStore + ToolPolicy） | 完成（12 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI，原来没有工作流） |
 | R19 | 完成（25 → 17：自写适配器类删除；新增三种握手与回退、注解与自称只读的写、关闭回收） | 完成（McpToolset + rmcp 3.10 服务端，本程序自己当 stdio 服务器） | 完成（17 场景 × 2 次一致、4 测试含 1 个起子进程的集成测试；共用 `verify-agent-capstone-adk.py`） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI `check-agent-capstone.yml`；技术跟踪页第 1、2 节更新） |
-| R20 | 完成（18 → 10：上下文预算、来源校验、调用 ID、模型错误、取消类删除，指向前章；新增篡改的外部数据、批准后中途退出） | 完成（Runner 组装 SqliteRunStore、McpToolset、审查 AgentTool、RunBudget、ToolPolicy + 审批、SQLite 会话与账本；应用管 worktree、验收、终态） | 完成（10 场景 × 2 次一致、3 测试） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（1 张，旧 3 张删除；上游参考图保留） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`） |
-| P01 | 完成（25 → 11 + 37 项上游一致性测试：自写快照、保存身份、格式校验类删除；新增并发建表、工具前退出、一轮中途停库、三工作者认领） | 完成（五个 ADK PostgreSQL 存储共用一个池；程序自建临时集群，每步一个子进程） | 完成（11 场景 × 2 次一致、3 单元测试、37 项一致性测试对着临时集群） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（1 张） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`，`P01_PG_BIN` 取 runner 预装版本） |
-| P02 | 完成（按 D-10 整章重写：29 + 6 → 15；本地事务中间切开、租户、查询故障、时钟回退类删除） | 完成（一个工程：Runner + 非幂等工具 + SQLite 会话 / 账本；应用 Outbox；SQLite 工单服务；每步一个子进程） | 完成（15 场景 × 2 次一致、3 测试） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（1 张，旧 4 张删除） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`；`adk/` 子工程与两个旧验证器删除） |
-| P03 | 完成（27 + 24 → 33：重定向、Content-Type、缺 ID、并行、重复 ID、时延类删除；新增重试与总期限、应用检查层、成本上限、相似度、A/B、用量记 0） | 完成（DeepSeekClient 非流式 + 同进程 Rust 夹具；adk-eval Evaluator / AbComparator / CostTracker） | 完成（33 场景 × 2 次一致、4 测试） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（1 张） | 完成（`adk3`、CI `check-agent-capstone.yml`；TinyLLM 第 44 章改指旧版，旧 `lab.py` / `cases.json` 冻结到 `scripts/data/tinyllm/p03-v1/`） |
-| P04 | 完成（24 → 9：授权与审批、容量准入、租约 fencing 指向第 3 / 22 / 25 / 30 章；新增急停三场景、审计 Block / 签名篡改检测；按 D-15 保留 PG 演练） | 完成（GovernanceControl 镜像 + PostgresGovernanceStateStore；AuditTrail + adk-auth 签名日志；两个临时集群） | 完成（9 场景 × 2 次一致、3 测试） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（1 张，旧 3 张删除） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`） |
+| R20 | 完成（18 → 10：上下文预算、来源校验、调用 ID、模型错误、取消类删除，指向前章；新增篡改的外部数据、批准后中途退出） | 完成（Runner 组装 SqliteRunStore、McpToolset、审查 AgentTool、RunBudget、ToolPolicy + 审批、SQLite 会话与账本；应用管 worktree、验收、终态） | 完成（10 场景 × 2 次一致、3 测试） | 完成（已审查并修正） | 完成（1 张，旧 3 张删除；上游参考图保留） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`） |
+| P01 | 完成（25 → 11 + 37 项上游一致性测试：自写快照、保存身份、格式校验类删除；新增并发建表、工具前退出、一轮中途停库、三工作者认领） | 完成（五个 ADK PostgreSQL 存储共用一个池；程序自建临时集群，每步一个子进程） | 完成（11 场景 × 2 次一致、3 单元测试、37 项一致性测试对着临时集群） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`，`P01_PG_BIN` 取 runner 预装版本） |
+| P02 | 完成（按 D-10 整章重写：29 + 6 → 15；本地事务中间切开、租户、查询故障、时钟回退类删除） | 完成（一个工程：Runner + 非幂等工具 + SQLite 会话 / 账本；应用 Outbox；SQLite 工单服务；每步一个子进程） | 完成（15 场景 × 2 次一致、3 测试） | 完成（已审查并修正） | 完成（1 张，旧 4 张删除） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`；`adk/` 子工程与两个旧验证器删除） |
+| P03 | 完成（27 + 24 → 33：重定向、Content-Type、缺 ID、并行、重复 ID、时延类删除；新增重试与总期限、应用检查层、成本上限、相似度、A/B、用量记 0） | 完成（DeepSeekClient 非流式 + 同进程 Rust 夹具；adk-eval Evaluator / AbComparator / CostTracker） | 完成（33 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI `check-agent-capstone.yml`；TinyLLM 第 44 章改指旧版，旧 `lab.py` / `cases.json` 冻结到 `scripts/data/tinyllm/p03-v1/`） |
+| P04 | 完成（24 → 9：授权与审批、容量准入、租约 fencing 指向第 3 / 22 / 25 / 30 章；新增急停三场景、审计 Block / 签名篡改检测；按 D-15 保留 PG 演练） | 完成（GovernanceControl 镜像 + PostgresGovernanceStateStore；AuditTrail + adk-auth 签名日志；两个临时集群） | 完成（9 场景 × 2 次一致、3 测试） | 完成（已审查并修正） | 完成（1 张，旧 3 张删除） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`） |
 | P05 | 完成（22 → 12：工具、模型失败与取消类删除，指向第 24、26 章；新增 continue-budget 与三个目标引擎对照） | 完成（外层应用步骤 + LoopAgent（执行者 + 验收者）+ RunBudget；对照 adk-harness Beta 的 UntilCheckAgent） | 完成（12 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI `check-agent-capstone.yml`） |
-| P06 | 完成（7 类 × 9 次 → 10：顺序种子删除；新增逐题回归、PromptOptimizer 过拟合、显著性当发布门） | 完成（CustomAgent 候选 + adk-eval Evaluator / BaselineStore / PromptOptimizer / AbComparator；晋升门、修订文件、CURRENT 指针为应用代码） | 完成（10 场景 × 2 次一致、4 测试） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（2 张：概念图迁入新脚本、1 张数据图） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`；课程审查 CI 拆为 `check-agent-course-review.yml`，review 图改用 `--lesson review`） |
+| P06 | 完成（7 类 × 9 次 → 10：顺序种子删除；新增逐题回归、PromptOptimizer 过拟合、显著性当发布门） | 完成（CustomAgent 候选 + adk-eval Evaluator / BaselineStore / PromptOptimizer / AbComparator；晋升门、修订文件、CURRENT 指针为应用代码） | 完成（10 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（2 张：概念图迁入新脚本、1 张数据图） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`；课程审查 CI 拆为 `check-agent-course-review.yml`，review 图改用 `--lesson review`） |
 | X01 | 不适用 | — | — | — | — | — |
 | X02 | 不适用 | — | — | — | — | — |
 | X03 | 不适用 | — | — | — | — | — |
 | X04 | 不适用 | — | — | — | — | — |
 | X05 | 不适用 | — | — | — | — | — |
 | X06 | 不适用 | — | — | — | — | — |
-| 导读与总览页 | 不适用 | 不适用 | 不适用 | — | — | — |
+| 导读与总览页 | 不适用 | 不适用 | 不适用 | 进行中（`index`、`architecture`、`setup`、`graph-orchestration`、`tools-and-graph`、`knowledge-and-capabilities`、第五部分导读已改为“全书已迁移”；`course-review`、`learning-path`、`experiments`、`technology-radar` 与 AGENTS.md 的课程描述、旧字样清理留到阶段 9） | 不适用 | 进行中（总览页实践状态表已补齐 40 章） |
 | 切换 3.0.0 正式版 | 不适用 | — | — | — | 不适用 | — |
 
 ## 10. 决策记录
@@ -578,6 +601,8 @@ R19 同时完成 MCP 2026-07-28 迁移，更新 `technology-radar.md` 第 2 节�
 - **2026-11-29** P02 按 D-10 整章重写上线：`create_ticket` 显式 `ToolEffect::NonIdempotent`，业务身份放在应用的 Outbox（与会话同一个 SQLite 文件），工单服务是另一个 SQLite 文件，`BEGIN IMMEDIATE` 里查键、建工单、存回执（sqlx `pool.begin_with`）。事实：框架幂等键含随机运行 ID，轨迹里遮成 `x`；四个进程同时首次打开同一个 SQLite 文件会偶发失败（切 WAL 要独占），并发场景先由一个进程建表；`stores.rs` 与 P01 同形，P01 是 PostgreSQL 版，不做同一份文件的双后端（避免一章同时编译两套 sqlx 驱动）。
 - **2026-11-30** P04 迁移上线：数据面 / 控制面两个临时集群。事实：`GovernanceControl::mirrored`（`GovernanceMirrorConfig` 是 non_exhaustive，用 `with_poll_interval` / `with_max_staleness`）在每次模型与工具调用前检查，冻结不打断正在跑的工具；控制面读不到超过 `max_staleness` 返回 `governance.stale`（默认失败即关闭）；`AuditTrail` 挂在 `RunConfig::audit`，受控路径对每次工具调用写 `Allowed` 决定，`Block` 下写不进去返回 `audit.record_failed`；`AuditTrail` / `AuditFailureMode` 在 `adk_core::audit_log`，不在根；adk-auth `signed-audit`：`Ed25519Signer::from_seed`、`verifier_key().parse::<NoteVerifier>()`、`AuditLog::checkpoint()` 签检查点，改一条记录报 ChainBroken / LeafHashMismatch / RootMismatch；会话迁移注册表 `_adk_session_migrations` 有更高版本时 `migrate()` 报 `schema version mismatch`，读写路径本身不查。
 - **2026-11-30** R20 迁移上线：一个任务走完 SqliteRunStore 入队（幂等键两次只一个）与认领 → git worktree → Runner（McpToolset 自服务、`AgentTool` 审查者共用 `RunBudget`、`write_report` 非幂等 + `ToolPolicy` 批准 + 心跳查纪元、SQLite 会话与账本）→ 应用验收 → `finish`。事实：`AgentTool` 子 Agent 的预算错误作为工具结果交回父 Agent，父 Agent 下一次调用同样被拦；写后检查失败时框架扣下结果（`result_withheld`，“不要为这个请求再调用它”）；丢了租约的工作者 `heartbeat` 与 `finish` 都返回 `run_store.stale_epoch`；新增上游问题 #19（批准占位让恢复看不到中途退出的调用）。偏离 6.6 计划：没有接入 K01 的 RAG、技能、记忆、清单与插件，本章只选能在一个任务里讲清接缝的部件；`RunRecord` 的 ID 字段是 `run_id`，`RunOutcome::Failed` 用 `backoff`。磁盘：/sessions 只有约 10 GB，`~/.cache/lar/dev` 涨到 3.4 GB 时写满，需随时清理。
+- **2026-11-30** 阶段 6 完成（6.7 节）：R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线并审查修正，审计逐章 PASS，全书 40 章都是 `adk3`，代码库重新打包并 `--check` 通过。事实补充：tool 错误用 `AdkError::tool` 时模型只看到 `tool.internal (tool.legacy)`，要让模型看到原因得用“拒绝”类别（`InvalidInput` / `Forbidden` / `NotFound` / `Unsupported` / `Conflict` / `ResourceExhausted`）；非幂等工具返回 `Ok` 会被账本记成成功；`ExecutionConfig::strict_resume` 只要求按暂停 ID 回答，不检查图版本；`DurableRunStore::heartbeat` 返回 `bool`（是否请求取消）。
+- **2026-11-30** 更新第 9 节进度表：R07 行改为实际状态（15 场景、8 测试、已审查并修正；此前这一行被误写进第 4 节章节表，第 4 节的 R07 行已恢复）；“导读与总览页”改为进行中，余下页面留到阶段 9。
 
 ## 12. 资料来源
 

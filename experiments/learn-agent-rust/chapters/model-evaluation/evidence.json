@@ -53,11 +53,11 @@
     "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
     "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
     "src/fixture.rs": "69a505fbd4c3c393649395445180c793b6862b1329b4af4c6372fa93a62a39b7",
-    "src/main.rs": "a951f0c25f7a2904eb9b2eb9f7e9d3062f3cd8f8780ca0bc68eb8eb751da5b47",
+    "src/main.rs": "13b40c5edcaad10babab2b65d43ad6d7b0da3f4097f3cdd63e363d7271cae95c",
     "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
     "startup-v1.test.json": "4df3542d387a8c141da9d10c0bbabcf7dc64f7dbe276269a7ff4911a7f1406b9"
   },
-  "archive_sha256": "ea79fc3c9a60fea5c1ad87c51660ee540aafd49ba2c80edbfb4a5d14f2c022fe",
+  "archive_sha256": "c9016fabfc6e142fbcb33738b7f6e0dc5ebc982976fce70313df0a44b26adbb8",
   "rust_tests_passed": 4,
   "repeated_identical_runs": 2,
   "scenarios": [

@@ -2,6 +2,6 @@ $ [t=0] step apply  (exit 0)
   [provider] T-1 for review-42
 $ [t=1] step apply 审查 Go 超时处理  (exit 0)
   [provider] refused: idempotency_conflict
-$ [t=9] step inspect  (exit 0)
+$ [t=1] step inspect  (exit 0)
   tickets=1 applies=2 queries=0 outbox=[]
 provider-conflict: exits=[] recovered=- tickets=1 applies=2 queries=0 outbox=[]

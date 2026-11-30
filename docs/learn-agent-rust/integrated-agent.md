@@ -95,11 +95,11 @@ cargo run --locked
 
 ## 4. 预算共用，私有的只是上下文
 
-`model-budget` 给整次运行 3 次模型调用：父 Agent 读文件（1）、请审查（2）、审查者读文件（3），审查者的第 4 次调用在发出之前被拦下。审查者的错误作为工具结果交回父 Agent（`agent.resource_exhausted (budget.model_calls)`），父 Agent 的下一次模型调用同样被拦，整轮以 `budget.model_calls` 结束。
+`model-budget` 给整次运行 3 次模型调用：父 Agent 读文件（1）、请审查（2）、审查者读文件（3），审查者的第 2 次模型调用（整次运行的第 4 次）在发出之前被拦下。审查者的错误作为工具结果交回父 Agent（`agent.resource_exhausted (budget.model_calls)`）；轨迹里这条结果的 `status=ok`，因为 `AgentTool` 默认把子 Agent 的失败包成一个带 `error` 字段的普通结果（`ReturnErrorObject`），而不是工具错误。父 Agent 的下一次模型调用同样被拦，整轮以 `budget.model_calls` 结束。
 
 审查者有自己的指令和历史，但花的是同一份预算：`AgentTool` 把运行配置连同预算计数器一起带进子 Agent。“上下文私有”和“资源独立”是两回事。
 
-`mcp-retry` 让 MCP 服务器第一次调用拖 1.5 秒，超过 1 秒的工具超时；工具注解为只读，框架重试一次，服务器一共收到 2 次调用，任务正常完成。
+`mcp-retry` 让 MCP 服务器第一次调用拖 1.5 秒，超过父 Agent 的工具超时（`tool_timeout`，1 秒）；父 Agent 配了默认重试预算（`default_retry_budget`，最多重试 2 次），而这个工具在 MCP 里注解为只读（`readOnlyHint`），`McpToolset` 把它映射成 `ToolEffect::ReadOnly`，所以超时后可以重试。第二次按时返回，服务器一共收到 2 次调用，任务正常完成。超时与重试都是 `LlmAgent` 的设置，`McpToolset` 只负责把注解映射成效果。
 
 ## 5. 写了，却不算完成
 
@@ -111,13 +111,13 @@ cargo run --locked
 | `post-write-failure` | 文件写好了，写后的检查失败，框架扣下结果（`result_withheld`） | 有 | 不过 | 失败 |
 | `stale-owner` | 租约过期，worker-b 接手；worker-a 不知道，写之前心跳失败（`app.stale_owner`） | 没有 | 不过 | 仍在运行（worker-b 持有），worker-a 的终态提交被拒 |
 | `false-finish` | 模型一上来就说“完成了” | 没有 | 不过 | 失败 |
-| `terminal-save-failed` | 一切都对，终态提交失败（注入：用过期的纪元提交） | 有 | 通过 | 仍在运行 |
+| `terminal-save-failed` | 一切都对，终态提交失败（注入：用对不上的纪元提交，比实际的大 1） | 有 | 通过 | 仍在运行 |
 
 <<< @/public/learn-agent-rust/code/integrated-agent/src/main.rs#acceptance
 
 几个细节：
 
-- `stale-owner` 和 `post-write-failure` 里，替身模型都回答“报告已经写好”。模型的话不是证据：它看到工具结果就往下说，验收只看文件和回执。
+- `approval-denied`、`stale-owner` 和 `post-write-failure` 里，替身模型都回答“报告已经写好”。模型的话不是证据：它看到工具结果就往下说，验收只看文件和回执。
 - `post-write-failure` 的文件确实写了。框架在写后的检查失败时把结果扣下，并告诉模型“不要为这个请求再调用它”，避免重复写；文件不会因为检查失败而消失，应用要决定怎么处理它。
 - `terminal-save-failed` 说明验收和终态是两件事：报告对了、验收也过了，但运行队列里的任务还是“运行中”。之后接手的工作者会看到一个已有报告的任务，要先对账再决定，不能从头重跑。
 
@@ -157,9 +157,12 @@ cargo run --locked
 | `normal` | `normal` | 循环、工具调度、审批、子 Agent 交给 `Runner` 与 `LlmAgent`。 |
 | `read-retry` | `mcp-retry` | 只读工具的超时由框架重试。 |
 | `approval-denied`、`pre-hook` | `approval-denied` | 批准走 `ToolPolicy` 与审批存储。 |
-| `post-hook`、`write-unknown` | `post-write-failure`、`crash-in-write` | 写后失败由框架扣下结果；写入中途退出由应用对账。 |
-| `model-budget`、`tool-budget` | `model-budget` | 预算交给 `RunBudget`，审查者共用。 |
-| `review-failed`、`knowledge-injection` | `tampered-source` | 外部数据被篡改，独立审查拦住。 |
+| `post-hook` | `post-write-failure` | 写后失败由框架扣下结果。 |
+| `write-unknown` | `crash-in-write` | 旧版写入中途退出后任务记为失败；新版由应用对账，文件逐字对得上就验收通过、提交完成。 |
+| `model-budget` | `model-budget` | 预算交给 `RunBudget`，审查者共用。 |
+| `tool-budget` | （无） | `RunBudget` 也能限制工具调用次数；本章没有演示。 |
+| `review-failed` | `tampered-source` | 外部数据被篡改，独立审查拦住。 |
+| `knowledge-injection` | （无） | 旧版让记忆里的恶意文字把脚本模型带去写工作区以外的路径，由宿主的批准边界拒绝；本章不再演示。写入边界见[第 3 章](./permissions.md)，外部内容里的间接提示注入见[网络搜索](./web-search.md)。 |
 | `false-finish` | `false-finish` | — |
 | `stale-owner` | `stale-owner` | 归属由运行队列的租约与纪元决定。 |
 | `terminal-save-failed` | `terminal-save-failed` | 终态在运行队列里提交。 |
@@ -189,7 +192,7 @@ python3 scripts/verify-agent-capstone-adk.py --lesson R20 --check
 | --- | --- |
 | 运行队列：同一幂等键只入一次，认领带租约与纪元。 | 写之前确认自己仍持有任务；终态提交前完成验收。 |
 | `Runner` 组装：会话、账本、策略、审批存储、工具集、子 Agent。 | 选哪些部件、怎样配置；批准人的规则。 |
-| MCP 工具集：连接、发现、注解映射、超时与只读重试。 | 不信外部数据：用独立来源审查。 |
+| MCP 工具集：连接、发现、注解映射；`LlmAgent` 的工具超时与只读工具的重试。 | 不信外部数据：用独立来源审查。 |
 | `AgentTool`：子 Agent 的私有上下文，共用预算。 | 审查要独立于被审查者的数据来源。 |
 | 写后失败时扣下结果，提醒模型不要重复调用。 | 文件已经在了，怎样处理它。 |
 | `recover_unanswered_calls`：补没有结果的调用。 | 批准占位之后中途退出的调用，它看不到：要应用对账。 |
@@ -205,7 +208,7 @@ python3 scripts/verify-agent-capstone-adk.py --lesson R20 --check
 | --- | --- | --- |
 | 运行队列 | [`adk-session/src/run_store.rs` 第 806 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-session/src/run_store.rs#L806) | 幂等入队、认领时纪元加一、心跳与终态都要带纪元 |
 | 子 Agent 当工具 | [`adk-tool/src/agent_tool.rs` 第 371 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-tool/src/agent_tool.rs#L371) | 子 Agent 在新会话里运行，只回传最终回答；运行配置（含预算计数器）一起带进去 |
-| MCP 工具集 | [`adk-tool/src/mcp/toolset.rs` · `McpToolset`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-tool/src/mcp/toolset.rs#L599-L633) | 把 MCP 服务器的工具变成 Agent 的工具；注解为只读的才会被重试 |
+| MCP 工具集 | [`adk-tool/src/mcp/toolset.rs` · `McpToolset`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-tool/src/mcp/toolset.rs#L599-L633) | 把 MCP 服务器的工具变成 Agent 的工具；把 readOnlyHint 等注解映射成工具效果，重试由 Agent 的重试预算决定 |
 | 写后失败扣下结果 | [`adk-core/src/tool_response.rs` 第 414 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-core/src/tool_response.rs#L414) | 工具已经执行，结果被扣下，并提醒模型不要为这个请求再调用它 |
 | 恢复只找没有结果的调用 | [`adk-runner/src/runner.rs` 第 67 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-runner/src/runner.rs#L67) | 任何一条配对的回答（包括等待批准的占位）都算已回答 |
 
@@ -229,7 +232,7 @@ python3 scripts/verify-agent-capstone-adk.py --lesson R20 --check
 
 <details><summary>推演与应用</summary>
 
-因为每个模块只按自己的合同工作，合同之间的空档没人覆盖。本章的 `crash-in-write` 就是一例：批准把调用配上了占位结果，恢复只找没有结果的调用，于是中途退出的写对框架来说“不存在”，重跑就可能再写一次。沿写入成功、结果保存、终态提交逐段注入故障，核对原预算、操作身份与实际产物。
+因为每个模块只按自己的合同工作，合同之间的空档没人覆盖。本章的 `crash-in-write` 就是一例：批准把调用配上了占位结果，恢复只找没有结果的调用，于是中途退出的写对框架来说“不存在”；下一次运行仍把这个调用看成等待批准，再批准一次，它就会再执行一次。沿写入成功、结果保存、终态提交逐段注入故障，核对原预算、操作身份与实际产物。
 
 集成验收应沿用户目标跨模块追踪，而不是把模块通过率相加。
 
@@ -257,7 +260,7 @@ python3 scripts/verify-agent-capstone-adk.py --lesson R20 --check
 
    <details><summary>参考答案</summary>
 
-   父子共用一份 `RunBudget`。审查者的第 4 次调用被拦，错误交回父 Agent；父 Agent 的下一次模型调用也超过上限，同样被拦。
+   父子共用一份 `RunBudget`。审查者的第 2 次模型调用（整次运行的第 4 次）被拦，错误交回父 Agent；父 Agent 的下一次模型调用也超过上限，同样被拦。
 
    </details>
 

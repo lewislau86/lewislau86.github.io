@@ -4,6 +4,6 @@ $ [t=150] step expire  (exit 0)
   [provider] keys removed: 1
 $ [t=151] step apply  (exit 0)
   [provider] T-2 for review-42
-$ [t=9] step inspect  (exit 0)
+$ [t=151] step inspect  (exit 0)
   tickets=2 applies=2 queries=0 outbox=[]
 expired-key-unsafe: exits=[] recovered=- tickets=2 applies=2 queries=0 outbox=[]

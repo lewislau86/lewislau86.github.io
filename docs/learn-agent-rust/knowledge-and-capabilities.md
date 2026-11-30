@@ -47,7 +47,7 @@ next:
 | RAG | adk-rag：切块、向量、检索，`RagTool` 交给模型 | 工具结果，带来源 | [第 11 章](./retrieval-augmented-generation.md) |
 | Memory | adk-memory：`MemoryService`（本课程用 SQLite 后端），应用自己的读写工具 | 工具结果；也可以在请求前预加载进系统消息 | [第 14 章](./memory.md) |
 | 联网搜索 | adk-harness 的受管 `web_search`，后端由应用提供；或服务商在模型内部执行的搜索 | 工具结果，包在不可信内容块里 | [第 12 章](./web-search.md) |
-| MCP | adk-tool 的 `mcp` 特性（尚未迁移，第 32 章仍用旧版实现） | 远端工具的结果 | [第 32 章](./mcp-tools.md) |
+| MCP | adk-tool 的 `mcp` 特性（`McpToolset`） | 远端工具的结果 | [第 32 章](./mcp-tools.md) |
 
 它们最后怎样排进同一次请求，见[第 15 章：系统提示词组装](./system-prompts.md)。
 
