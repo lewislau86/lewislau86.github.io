@@ -1,41 +1,44 @@
-# R17 自主任务领取实验
+# R17 · 自主任务领取（ADK-Rust 3.0）
 
-Rust 2024，rusqlite 0.37.0（bundled SQLite）、serde、serde_json；依赖由 Cargo.lock 固定。首次编译需下载依赖和本机 C 编译器。无模型密钥、无网络服务。
+教程：https://lewislau86.github.io/learn-agent-rust/autonomous-workers
 
-```sh
-cargo test --locked
-cargo run --locked -- tasks.db '{"op":"init"}'
-cargo run --locked -- tasks.db '{"op":"add","id":"report","title":"整理日报","max_claims":3}'
-cargo run --locked -- tasks.db '{"op":"claim","owner":"worker-a","now":100,"ttl":10}'
-cargo run --locked -- tasks.db '{"op":"renew","id":"report","owner":"worker-a","token":1,"now":105,"ttl":10}'
-cargo run --locked -- tasks.db '{"op":"claim","owner":"worker-b","now":115,"ttl":10}'
-cargo run --locked -- tasks.db '{"op":"complete","id":"report","owner":"worker-a","token":1,"now":116,"result":"旧结果"}'
-cargo run --locked -- tasks.db '{"op":"complete","id":"report","owner":"worker-b","token":2,"now":116,"result":"已核对"}'
-cargo run --locked -- tasks.db '{"op":"show"}'
-```
+几个工作者进程从同一个 SQLite 运行队列里领取“扫描并写报告”的运行，各自用 adk-server 的 `DurableWorker`
+交给 Agent 执行。运行队列（`SqliteRunStore`）、会话（`SqliteSessionService`）和动作账本（`SqliteActionLedger`）
+放在同一个 SQLite 文件里，所有进程共用。工作者场景里，程序另起子进程（`worker DIR NAME MODE`）当工作者，
+用真实时钟和 2 秒的租约：四个进程抢一个运行、心跳续租、进程被 SIGKILL、进程卡住以后醒来。
 
-倒数第三条故意返回 `lease_rejected` / 退出码 1。`now` 是秒级逻辑时间夹具；省略或传 null 时，在获得写事务后读取主机 UTC Unix 秒。真实时钟模式需使用新的数据库，避免混用时间轴。有效租约为 `now < lease_until`，相等时允许接管。成功的 timed 命令（包括 empty）保存 last_now，拒绝回拨；失败命令回滚全部修改。
+租约场景用 adk-core 的 `LeaseStore`（`SqliteLeaseStore`，时间由 `--at` 注入）给应用自己的资源（一份报告）加租约，
+写报告的一端记下见过的最大纪元，拒绝比它小的写入。
 
-`claim` 自动选择按 ID 排序的第一个 pending 或过期 running 任务。没有依赖图、模型、常驻循环、通知或权限认证；owner 由可信调用方传入。任务身份不删除、不复用，token 对每个任务单调增加。每个任务最多领取 1–8 次，最多保存 32 条。耗尽后保留现场，由调用方对账；不自动标成功或无限重试。
+模型是按规则回复的替身；扫描工具写真实文件。
 
-## 本地业务副作用重放
-
-在另一套全新文件上运行：
+## 准备 ADK-Rust 源码
 
 ```sh
-cargo run --locked -- replay.db '{"op":"init"}'
-cargo run --locked -- replay.db '{"op":"add","id":"report","title":"整理日报","max_claims":3}'
-cargo run --locked -- replay.db '{"op":"work","owner":"worker-a","now":100,"ttl":10,"ledger":"business.db","dedupe":false}' --exit-after-effect
-cargo run --locked -- replay.db '{"op":"work","owner":"worker-b","now":110,"ttl":10,"ledger":"business.db","dedupe":false}'
-cargo run --locked -- business.db '{"op":"effects"}'
+python3 fetch-adk-rust.py ../adk-rust     # 需要 git 与 GitHub 访问；不行时加 --method cdn
 ```
 
-第一次 worker 提交业务动作后以 75 退出，任务未完成；第二次接管后再次投递，业务数据库 calls 与 reports 都是 2 行。换全新文件，两次都使用 `dedupe:true`，calls 仍为 2 行、reports 为 1 行。该模式的业务服务在自己的事务里以 `report:<task_id>` 记录去重键和报告。一次实验固定一个模式，混用模式不在协议内。业务库没有校验租约，也没有网络，不能据此宣称分布式外部工具只执行一次。
+下面的命令都要在本目录里运行（cargo 只读取当前目录及上级目录的 `.cargo/config.toml`）。SQLite 随依赖编译，第一次编译需要 C 编译器；adk-server 带 axum 等依赖，第一次编译较慢。
 
-## 故障开关与证据
+## 运行
 
-`--gate` 在尝试写事务前输出 ready，等待 stdin 一个字节；`--hold` 在更新后、提交前输出 updated_uncommitted，等待一个字节。验证器用管道和检查点组织真实进程竞争。`--exit-before-commit`/`--exit-after-commit` 分别以 73/74 退出；`--fail-before-commit` 正常返回错误并回滚。这些开关用于教学故障注入。
+```sh
+cargo run --locked                         # 全部 8 个场景的摘要（工作者场景要等租约过期，约 10 秒）
+cargo run --locked -- stall-fenced         # 某个场景的完整轨迹
+cargo run --locked -- lease demo a acquire --at 0      # 租约的一步，每条命令一个进程
+cargo run --locked -- lease demo b acquire --at 31
+cargo run --locked -- lease demo a renew --at 33
+cargo test --locked                        # 含一个集成测试：真的起子进程
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+```
 
-outputs/ 保存验证器生成的 CLI 记录（键排序、数据库路径归一化），race 输出为核对后的摘要；evidence.json 保存源码摘要、12 个 Rust 测试及每个场景证据。网站仓库运行 `python3 scripts/verify-agent-workers.py --check`，会独立解压此 zip、重新编译并复验全部场景。
+`rust-toolchain.toml` 固定 Rust 1.99.1；`Cargo.lock` 固定全部依赖。
+编译时会看到 adk-core 的 3 条 `fetch_update` 弃用警告（上游固定 1.95.0），不影响本章代码的检查。
 
-教程正文以 https://lewislau86.github.io/learn-agent-rust/autonomous-workers.html 为准。
+## 实验边界
+
+- 几个进程在同一台机器上共用一个 SQLite 文件；多台机器、网络分区、共享存储没有演示。
+- 工作者场景用真实时钟：租约 2 秒，等待都留了余量。机器特别慢时有两处可能不稳：`renewal` 的心跳赶不上（续租每 2/3 秒一次），`kill-takeover` 里杀掉 worker-a 以后马上起的 worker-b 要在租约过期前（约 2 秒内）完成启动和第一次认领。
+- “卡住”是工具里同步等待一个文件，整个进程（包括心跳）都停住；“杀掉”是 SIGKILL。
+- 报告写入端的纪元检查是本章应用自己写的（`write_report`），框架不替外部资源做这件事。

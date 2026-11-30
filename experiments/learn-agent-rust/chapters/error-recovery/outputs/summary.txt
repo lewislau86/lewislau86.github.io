@@ -1,0 +1,14 @@
+normal: executions=1 results=[read_file:ok] stop=completed
+transient: executions=3 results=[read_file:ok] stop=completed
+attempt-limit: executions=3 results=[read_file:failed(tool.unavailable)] stop=completed
+missing-file: executions=1 results=[read_file:failed(tool.file_not_found)] stop=completed
+retry-after: executions=2 results=[read_file:ok] stop=completed waited_retry_after=no
+timeout-retry: executions=2 results=[read_file:ok] stop=completed
+non-idempotent: executions=2 results=[read_file:ok,append_log:failed(tool.unavailable)] stop=completed log_lines=0
+timeout-unknown: executions=2 results=[read_file:ok,append_log:outcome_unknown(tool.timeout)] stop=completed log_lines=1
+circuit-breaker: executions=4 results=[read_file:failed(tool.file_not_found),read_file:failed(tool.file_not_found),read_file:not_run,next_run,read_file:failed(tool.file_not_found),read_file:failed(tool.file_not_found),read_file:not_run] stop=completed
+budget: executions=2 results=[read_file:ok] stop=completed
+model-unavailable: executions=0 results=[] stop=error:model.unavailable primary_calls=1 backup_calls=0
+model-fallback: executions=1 results=[read_file:ok] stop=completed primary_calls=2 backup_calls=2
+refusal: executions=0 results=[] stop=error:model.refusal
+empty-answer: executions=0 results=[] stop=error:model.empty_response

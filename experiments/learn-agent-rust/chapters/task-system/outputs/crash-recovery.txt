@@ -1,0 +1,17 @@
+--- init scan
+[board] scan:pending
+--- advance
+[advance] enqueue scan: created
+[board] scan:queued
+--- work --crash
+[work] claimed scan attempt=1 epoch=1
+[work] process exits before finishing
+--- work --at 10
+[work] nothing claimable
+--- work --at 31 --hold
+[work] claimed scan attempt=2 epoch=2
+[work] still working (has not finished yet)
+[late] old worker (epoch 1) finishes while epoch 2 runs: run_store.stale_epoch
+[work] epoch 2 finishes scan: completed
+[board] scan:done
+crash-recovery: board=[scan:done] runs=[scan:completed@2] outputs=1 late_finish=run_store.stale_epoch

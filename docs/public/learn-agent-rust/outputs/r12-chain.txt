@@ -1,0 +1,19 @@
+--- init scan;report:scan
+[board] scan:pending,report:pending
+--- advance
+[advance] enqueue scan: created
+[board] scan:queued,report:pending
+--- advance
+[board] scan:queued,report:pending
+--- work
+[work] claimed scan attempt=1 epoch=1
+[work] finished scan: completed
+--- advance
+[advance] enqueue report: created
+[board] scan:done,report:queued
+--- work
+[work] claimed report attempt=1 epoch=1
+[work] finished report: completed
+--- advance
+[board] scan:done,report:done
+chain: board=[scan:done,report:done] runs=[report:completed@1,scan:completed@1] outputs=2

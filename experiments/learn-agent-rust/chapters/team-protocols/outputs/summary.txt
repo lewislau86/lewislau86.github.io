@@ -1,0 +1,14 @@
+approval-required: core_runs=1 approval=approve requests=[] written=no
+approval-denied: core_runs=0 approval=deny requests=[] written=no
+approval-from-lead: core_runs=0 approval=approve requests=[] written=no
+retry-fallback: core_runs=2 approval=- requests=[] written=no
+timeout: core_runs=1 approval=- requests=[] written=no
+circuit-breaker: core_runs=2 approval=- requests=[] written=no
+protocol: core_runs=2 approval=- requests=[req-1:used] written=yes
+unapproved: core_runs=2 approval=- requests=[req-1:pending] written=no
+wrong-responder: core_runs=2 approval=- requests=[req-1:pending] written=no
+duplicate-response: core_runs=2 approval=- requests=[req-1:used] written=yes
+changed-plan: core_runs=3 approval=- requests=[req-1:approved,req-2:pending] written=no
+expired: core_runs=2 approval=- requests=[req-1:approved] written=no
+replay-write: core_runs=3 approval=- requests=[req-1:used] written=yes
+mailbox-full: core_runs=2 approval=- requests=[req-1:pending] written=no

@@ -1,219 +1,141 @@
 {
-  "scope": "R13 native threads and local file I/O; controlled permits; process-local manager; no model or framework integration",
-  "source_sha256": "c0ecaee2712b68e1c60630456932f17703284ed08495bb56b0194b3fe77ab718",
-  "readme_sha256": "f2d69504efeb4ce247930d5010f49b431f670450223316332d07935f066c3558",
-  "environment": {
-    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
-    "platform": "macOS-27.2-arm64-arm-64bit"
+  "scope": "R13 on ADK-Rust 3.0 RC: adk-server background DurableWorker (run_next, spawn/WorkerHandle with wake, heartbeat_now, shutdown, abort; max_concurrent_runs, lease 30 s, RetryBackoff::none) running an LlmAgent through its Runner from an InMemoryRunStore with a ManualClock; request_cancel; crash resume with InMemoryActionLedger (outcome_unknown); rule-based model, real report files, paused Tokio clock",
+  "adk_rust": {
+    "repository": "https://github.com/zavora-ai/adk-rust",
+    "rev": "98515241133d24f7e41f8fd272649035416a142f",
+    "rev_date": "2026-11-26",
+    "version": "3.0.0",
+    "release_status": "release candidate, not on crates.io"
   },
-  "limits": {
-    "active": 2,
-    "history": 4,
-    "notification_buffer": 1,
-    "chunks_per_job": 3
+  "adk_dependencies": {
+    "adk-agent": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-core": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-runner": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-server": {
+      "default_features": false,
+      "features": [
+        "background"
+      ]
+    },
+    "adk-session": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-tool": {
+      "default_features": false,
+      "features": []
+    }
   },
-  "regression_tests": [
-    "bounded_notification_overflow_keeps_queryable_state",
-    "cancel_after_partial_write_removes_partial_and_joins",
-    "cancellation_before_last_permit_wins",
-    "drop_waits_before_workspace_is_removed",
-    "existing_workspace_is_preserved",
-    "failure_and_panic_cleanup_and_release_capacity",
-    "history_and_results_are_bounded_and_ids_never_reused",
-    "poll_collects_completed_worker_once",
-    "publication_wins_before_poll_and_cannot_be_cancelled",
-    "repeated_cancel_does_not_create_another_result",
-    "shutdown_wakes_all_joins_and_refuses_more_work",
-    "start_returns_while_two_workers_are_waiting"
-  ],
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "source_sha256": {
+    ".cargo/config.toml": "adb113e8c682368e28c48365ce52d4305a42669572478adfcc49b126302f5c44",
+    ".gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+    "Cargo.lock": "52e94effbe8eac052799007631d2ab660208152cf7631e49584096d126793d9e",
+    "Cargo.toml": "93e7d544c1f76895ba8996ffcc75ba95b5bf5edf172488e57597f031bcde917c",
+    "README.md": "ce91f5295271b26463911dcabb4abc95559c54d45d139aaf450fced5127e98c9",
+    "fetch-adk-rust.py": "6db0e5a1a1031c19bf79148eb4169380688ba206d9072afafb7a77a91fcb8743",
+    "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
+    "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+    "src/main.rs": "4747c1c1df4e286eb8db4a86d298341a556af50955c1560e06caa3b2dc6b989c",
+    "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae"
+  },
+  "archive_sha256": "29ca794f3da492d6ed1529dce4dfb49c4f4d6efcc87dfa37cf75ab0e04fdf21c",
+  "rust_tests_passed": 4,
+  "repeated_identical_runs": 2,
   "scenarios": [
     {
-      "name": "normal",
-      "started": 1,
-      "joined": 1,
-      "peak": 1,
-      "active": 0,
-      "records": 1,
-      "dropped_notices": 0,
-      "partial_files": 0,
-      "result_files": 1,
-      "published_ids": [
-        1
-      ],
-      "stdout_sha256": "7d656ba44e66b806aa4751402ceb1ec04ff30daae6ad9b6a5e07fe07fdc8ebeb"
+      "name": "submit-and-poll",
+      "runs": "[completed@1:完成]",
+      "model_calls": "2",
+      "scans_started": "1",
+      "scans_finished": "1"
     },
     {
-      "name": "cancel",
-      "started": 1,
-      "joined": 1,
-      "peak": 1,
-      "active": 0,
-      "records": 1,
-      "dropped_notices": 0,
-      "partial_files": 0,
-      "result_files": 0,
-      "published_ids": [],
-      "stdout_sha256": "8b33aa5396046ccbf7891ae0a1f6f5f917e088321f60810ea9edef25a4a60dd7"
+      "name": "cancel-queued",
+      "runs": "[cancelled@0:-]",
+      "model_calls": "0",
+      "scans_started": "0",
+      "scans_finished": "0"
     },
     {
-      "name": "cancel-before-work",
-      "started": 1,
-      "joined": 1,
-      "peak": 1,
-      "active": 0,
-      "records": 1,
-      "dropped_notices": 0,
-      "partial_files": 0,
-      "result_files": 0,
-      "published_ids": [],
-      "stdout_sha256": "187eeb3a95c09917fb3c4127f7db767ec951c0ba0c6510eb0c2f46a6cb07067b"
+      "name": "cancel-running",
+      "runs": "[cancelled@1:-]",
+      "model_calls": "1",
+      "scans_started": "1",
+      "scans_finished": "0"
     },
     {
       "name": "late-cancel",
-      "started": 1,
-      "joined": 1,
-      "peak": 1,
-      "active": 0,
-      "records": 1,
-      "dropped_notices": 0,
-      "partial_files": 0,
-      "result_files": 1,
-      "published_ids": [
-        1
-      ],
-      "stdout_sha256": "ba95ae24829057272e72630c8ce3ac7a01918800708cf3da270cad196e04c47e"
-    },
-    {
-      "name": "repeat-cancel",
-      "started": 1,
-      "joined": 1,
-      "peak": 1,
-      "active": 0,
-      "records": 1,
-      "dropped_notices": 0,
-      "partial_files": 0,
-      "result_files": 0,
-      "published_ids": [],
-      "stdout_sha256": "943347d5786605883d13a9cb71c2daf7b295441da068a5ae1e329636e248972a"
+      "runs": "[completed@1:完成]",
+      "model_calls": "2",
+      "scans_started": "1",
+      "scans_finished": "1"
     },
     {
       "name": "capacity",
-      "started": 3,
-      "joined": 3,
-      "peak": 2,
-      "active": 0,
-      "records": 3,
-      "dropped_notices": 2,
-      "partial_files": 0,
-      "result_files": 1,
-      "published_ids": [
-        1
-      ],
-      "stdout_sha256": "4f310c26e94b0fe266d92f0dec3f9441d594fa63f87ad94840f443ecec3649db"
+      "runs": "[completed@1:完成,completed@1:完成,completed@1:完成]",
+      "model_calls": "6",
+      "scans_started": "3",
+      "scans_finished": "3",
+      "peak": "2"
     },
     {
-      "name": "failure",
-      "started": 1,
-      "joined": 1,
-      "peak": 1,
-      "active": 0,
-      "records": 1,
-      "dropped_notices": 0,
-      "partial_files": 0,
-      "result_files": 0,
-      "published_ids": [],
-      "stdout_sha256": "9a47d9e295347b01c0728ef6e721f5e36a47efa0bf43e82198f62b87ddeaa0d3"
+      "name": "tool-failure",
+      "runs": "[completed@1:扫描失败]",
+      "model_calls": "2",
+      "scans_started": "0",
+      "scans_finished": "0"
     },
     {
-      "name": "panic",
-      "started": 1,
-      "joined": 1,
-      "peak": 1,
-      "active": 0,
-      "records": 1,
-      "dropped_notices": 0,
-      "partial_files": 0,
-      "result_files": 0,
-      "published_ids": [],
-      "stdout_sha256": "4d478873ae64e9049d51484a535fcdd564cbc745ff52a0d3a6f8e7dd1a1fa73f"
-    },
-    {
-      "name": "notifications",
-      "started": 2,
-      "joined": 2,
-      "peak": 2,
-      "active": 0,
-      "records": 2,
-      "dropped_notices": 1,
-      "partial_files": 0,
-      "result_files": 2,
-      "published_ids": [
-        1,
-        2
-      ],
-      "stdout_sha256": "e2f7367164b8f4cf7bccdf6698923eb7276d28ca114f36cc431752722e73bb79"
-    },
-    {
-      "name": "unknown",
-      "started": 0,
-      "joined": 0,
-      "peak": 0,
-      "active": 0,
-      "records": 0,
-      "dropped_notices": 0,
-      "partial_files": 0,
-      "result_files": 0,
-      "published_ids": [],
-      "stdout_sha256": "802dfa5d5d2eb8ef0037a64801fa2933788a46741f13dfdfca25957fe82820fb"
+      "name": "model-retry",
+      "runs": "[completed@2:完成]",
+      "model_calls": "3",
+      "scans_started": "1",
+      "scans_finished": "1"
     },
     {
       "name": "shutdown",
-      "started": 2,
-      "joined": 2,
-      "peak": 2,
-      "active": 0,
-      "records": 2,
-      "dropped_notices": 1,
-      "partial_files": 0,
-      "result_files": 0,
-      "published_ids": [],
-      "stdout_sha256": "798d196ee06721be0adfb4f17465cd499bc5f8242366d6c92495596faa6f12c0"
+      "runs": "[completed@1:完成,queued@0:-]",
+      "model_calls": "2",
+      "scans_started": "1",
+      "scans_finished": "1"
     },
     {
-      "name": "drop",
-      "published_ids": [],
-      "stdout_sha256": "04bc34b7a92285afba994ea5fa89eb2bf59f5a9618b57ed02f58d13c1356e6a8"
+      "name": "crash-resume",
+      "runs": "[completed@2:结果不确定]",
+      "model_calls": "2",
+      "scans_started": "1",
+      "scans_finished": "0"
     },
     {
-      "name": "history",
-      "started": 6,
-      "joined": 6,
-      "peak": 1,
-      "active": 0,
-      "records": 4,
-      "dropped_notices": 0,
-      "partial_files": 0,
-      "result_files": 4,
-      "published_ids": [
-        3,
-        4,
-        5,
-        6
-      ],
-      "stdout_sha256": "ca2ecd4a8f5c8ed3f2581c1b7c76f918784868ad1f0152a3ca28dac63fd7b64a"
-    },
-    {
-      "name": "closed",
-      "started": 0,
-      "joined": 0,
-      "peak": 0,
-      "active": 0,
-      "records": 0,
-      "dropped_notices": 0,
-      "partial_files": 0,
-      "result_files": 0,
-      "published_ids": [],
-      "stdout_sha256": "b9644deec7761c4bf4640e9f5dba71a5bab3cca71e3e1b5144e89ddb0d736682"
+      "name": "unknown-run",
+      "runs": "[]",
+      "model_calls": "0",
+      "scans_started": "0",
+      "scans_finished": "0"
     }
-  ]
+  ],
+  "outputs_sha256": {
+    "r13-cancel-queued.txt": "b7aba433629c82abbc81e2e4ed07409cc1ac02e76a16e16165f9d517f34b1aa5",
+    "r13-cancel-running.txt": "70467261d9d59122477a628465c2372b165883e9f7baf2c6ffa586381289b1af",
+    "r13-capacity.txt": "a8fe22aa726695013c44d7662282da7c33ea5349b444af173cd9b178e42e6907",
+    "r13-crash-resume.txt": "ffdf55d704a00117e467ac6bbd2921dfb860ef3a906729d7bad9f2e5177affca",
+    "r13-late-cancel.txt": "b04d7949512abba2655a3496f44aee65479cbef40ff853fc7cb67b50be14870d",
+    "r13-model-retry.txt": "bccc31ebf72d3e6204f0333ab1d6f7edba01c77e9d7a5f6e4aef37352cbb8469",
+    "r13-shutdown.txt": "cadc9f21bfe3482d13157c33d86672688e9e2e87c3f51b6c105294e4d4374117",
+    "r13-submit-and-poll.txt": "43c0bf40e72c5cfecacb5e63c69dbbc2468fb0164b7243fa8f6114d144b37098",
+    "r13-summary.txt": "04284dae7db43065e37f6157f687eeff687b82c1da5ae85621473af0d3ff2bb3",
+    "r13-tool-failure.txt": "031278b55494b9bc7171e3b7f7232720d55422db4f2aee8a61a5d454e0fbaf66",
+    "r13-unknown-run.txt": "a16df4677f7280f2ee03cbd45655fbf26514bcdae463ad3588200c4b1fe4a216"
+  }
 }

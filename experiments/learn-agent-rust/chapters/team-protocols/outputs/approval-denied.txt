@@ -1,0 +1,11 @@
+--- turn: 修复 src/lib.rs 的 values[0]
+[lead] call    id=lead-t1-1 core {"request":"看一下 src/lib.rs"}
+[lead] result  id=lead-t1-1 core status=held {"error":"Tool 'core' requires confirmation","status":"confirmation_pending"}
+[lead] held    core id=lead-t1-1
+[lead] text    "Tool confirmation required for 'core'. Provide approve/deny decision to continue."
+[approver] pending: core {"request":"看一下 src/lib.rs"}
+[approver] decide: deny
+--- turn: 审批已处理，请继续
+[lead] result  id=lead-t1-1 core status=refused {"error":"Tool 'core' was not run; the approver declined it: 先别动 core"}
+[lead] text    "lead：core=refused"
+approval-denied: core_runs=0 approval=deny requests=[] written=no

@@ -1,0 +1,18 @@
+$ cargo run --locked -- lease DIR a acquire --at 0
+--- a acquire @0s
+granted epoch=1
+$ cargo run --locked -- lease DIR b acquire --at 10
+--- b acquire @10s
+refused: held by a epoch=1
+$ cargo run --locked -- lease DIR b acquire --at 31
+--- b acquire @31s
+granted epoch=2
+$ cargo run --locked -- lease DIR b write --at 32
+--- b write @32s
+accepted: report written at epoch 2
+$ cargo run --locked -- lease DIR a renew --at 33
+--- a renew @33s
+refused: lease.stale_epoch
+$ cargo run --locked -- lease DIR a write --at 33
+--- a write @33s
+rejected: epoch 1 < 2 already written

@@ -1,6 +1,6 @@
 ---
 title: "第 25 章：持久化任务系统"
-description: "用稳定任务 ID、依赖校验、合法状态迁移与整板快照，验证跨进程恢复和保存失败的边界。"
+description: "把业务任务板和 ADK-Rust 3.0 的持久化运行队列分开：任务板管依赖，运行队列管幂等入队、同一资源一次一个、重试、取消和崩溃后的接管；每条命令一个进程，验证进程退出以后还能接着做。"
 pageClass: learn-agent-rust-course
 prev:
   text: 第 24 章 · 错误分类与恢复
@@ -12,25 +12,27 @@ next:
 
 # 第 25 章：持久化任务系统
 
-[课程总览](./index.md) · [上一章：错误分类与恢复](./error-recovery.md) · [下一章：后台任务](./background-tasks.md)
+[课程总览](./index.md) · [上一章](./error-recovery.md) · [学习路径](./learning-path.md#r12) · [下一章](./background-tasks.md)
 
 ::: tip 本章学习目标
-- 区分会话清单、业务任务与图执行节点，为任务建立稳定身份和依赖。
-- 用合法状态迁移、整板版本和尝试序号，拒绝过期或矛盾的更新。
-- 从新进程读取任务，并验证保存失败、异常退出与损坏快照的处理。
+- 分清三样东西：业务任务（要做的事和它们的依赖）、durable run（一次可以被认领执行的运行）、图节点（一次运行内部的步骤）。
+- 用 ADK-Rust 的运行队列 `DurableRunStore` 承载运行：幂等入队、同一资源一次一个、可重试的失败、取消、认领与租约。
+- 验证进程退出以后的恢复：入队已提交而任务板没保存、认领以后进程退出、旧的工作者醒来再写结果。
 
-**前置：** [第 8 章：可见的任务清单](./todo-planning.md)、[第 24 章：错误分类与恢复](./error-recovery.md)；Rust 的枚举、所有权、`Result` 与文件操作。
+**前置：** [第 8 章：可见的任务清单](./todo-planning.md)、[第 24 章：错误分类与恢复](./error-recovery.md)。
 
-**实践方式：** 下载[独立 Cargo 学习包](/learn-agent-rust/task-system-lab.zip)，使用 Rust 1.99.1。依赖 `serde` 与 `serde_json`，版本由 `Cargo.lock` 固定。首次获取工具链与依赖需要网络；运行无需模型密钥或数据库。
+**实践方式：** 下载<a href="/learn-agent-rust/task-system.zip" download>完整 task-system.zip</a>，按[第 1 节](#hands-on)取一次 ADK-Rust 源码后运行；无需模型密钥，SQLite 随工程编译（需要 C 编译工具）。
 :::
 
-工作区助手要整理一份启动指南：先读项目说明，再核对启动命令，最后整理指南。第 8 章的清单能展示这三个步骤，但终端一关，内存中的进度就消失了。第二天重新打开，助手应该从哪里继续？
+::: info 本章已迁移到 ADK-Rust 3.0
+旧版用 serde 自己写任务板文件：稳定 ID、依赖校验、状态迁移、整板修订号、文件锁、写临时文件再改名、损坏文件的拒绝，并用暂停与杀进程验证保存边界，可从 git 标签 `learn-agent-rust-v1` 取得。新版把“能不能开始、谁在做、做到第几次”交给 ADK-Rust 的 `SqliteRunStore`，任务板只保留依赖这一层业务规则。[对应表](#old-scenarios)列出了场景的变化。
+:::
 
-把清单保存成 JSON 是第一步。接下来还要回答：前置任务没完成，能不能直接写指南？旧进程的结果晚到了，会不会覆盖新的尝试？保存返回错误时，磁盘上究竟是旧状态还是新状态？
+工作区助手要做两件事：先扫描代码库（scan），再根据扫描结果写升级报告（report）。第 8 章的清单能把它们列出来，但终端一关，进度就没了。第二天重新打开，从哪里继续？
 
-本章建立一个小型任务板。**恢复的依据是经过校验并成功保存的任务记录；遇到执行结果不明，先核对再决定。**
+把清单存成文件是第一步。接下来的问题更难：同一个任务被提交了两次，会不会做两遍？两个任务都要改同一个代码库，能不能同时做？做到一半进程退出了，这个任务算谁的？过了很久那个进程又醒过来，它写回的结果还算不算数？
 
-先预测：任务已经保存为 `running`，进程随后退出。新进程读到它时，应该自动改回 `pending` 吗？读完第 7 节，再检查这个选择会不会重复执行外部动作。
+这一章把状态分成两层：**业务任务板**记录要做什么、谁依赖谁；**运行队列**记录每一次可以开始的运行、它的状态、尝试次数和租约。依赖是业务规则，归应用；“同一件事不做两遍、同一时刻只有一个执行者”是运行队列的职责，交给 ADK-Rust。
 
 <LearnAgentRustMap active="task-system" />
 
@@ -40,238 +42,190 @@ next:
 
 <!-- experiment-library:end -->
 
-## 1. 先确定我们保存的是什么
-
-| 对象 | 表达的问题 | 生命周期与边界 |
-| --- | --- | --- |
-| 第 8 章会话清单 | 当前助手准备做哪些步骤？ | 本次运行的可见计划。 |
-| 本章业务任务 | 哪件工作已完成，依赖谁，尝试过几次？ | 稳定 ID 与磁盘状态跨进程保留。 |
-| 图执行节点 | 运行时现在调用哪个处理函数？ | 同一节点可以处理不同业务任务。 |
-| 完整运行检查点 | 消息、预算、待处理调用和恢复位置是什么？ | 需要额外设计保存契约，不能只保存任务板。 |
-
-一个 `readme` 任务可以经历多轮模型和工具调用；一个 `ExecuteTools` 节点也可以服务很多业务任务。不要把任务 ID、工具 `call_id` 和图节点名混用。
-
-::: info 源码与实验范围
-全文 Rust 片段直接导入[完整 Cargo 源码](https://github.com/lewislau86/lewislau86.github.io/tree/master/docs/public/learn-agent-rust/code/task-system)；[下载工程与证据](/learn-agent-rust/task-system-lab.zip)。工程包含 `main.rs`、`tasks.rs`、`storage.rs`、测试与锁文件。
-
-这是**任务元数据实验**。CLI 的可信调用者提交完成结果或失败原因，程序不会执行任务标题中的命令。磁盘读写、独立进程、竞争锁和终止子进程是真实操作；没有连接模型、`graph-flow`、任务 worker 或数据库。
+::: info 本章实验状态
+`SqliteRunStore` 的入队、认领、租约、结束、取消与纪元检查都是 ADK-Rust 的真实实现，数据在临时目录的 SQLite 文件里。任务板是本章应用自己的 JSON 文件。时间由命令行注入（`--at 秒`，一个 `ManualClock`），所以租约是否过期、退避是否到期在任何机器上都一样。任务体只是写一个文件；把运行交给 Agent 执行是[第 26 章](./background-tasks.md)的内容。
 :::
 
-## 2. 跑起来：关闭进程，任务仍然在
+## 1. 先运行：十四个场景 {#hands-on}
 
-解压后进入 `task-system-lab`。以下命令适用于 macOS/Linux shell，`demo` 是新建的专用数据目录；再次运行同一组命令请换一个新目录。`init` 不会覆盖现有快照。
+下载并解压工程，先取一次 ADK-Rust 源码再运行：
 
 ```sh
-cargo test --locked
-cargo run --locked -- demo init
-cargo run --locked -- demo apply 0 '{"op":"add","id":"readme","title":"读取项目说明","depends_on":[],"max_attempts":2}'
-cargo run --locked -- demo apply 1 '{"op":"add","id":"guide","title":"整理启动指南","depends_on":["readme"],"max_attempts":2}'
-cargo run --locked -- demo apply 2 '{"op":"start","id":"readme"}'
-cargo run --locked -- demo show
-cargo run --locked -- demo apply 3 '{"op":"complete","id":"readme","attempt":1,"result":"已核对启动命令 cargo run"}'
+cd task-system
+python3 fetch-adk-rust.py ../adk-rust    # 需要 git 与 GitHub 访问；不行时加 --method cdn
+cargo run --locked
 ```
 
-每条 `cargo run` 都启动新进程。`show` 仍读到 `readme` 正在运行，说明状态来自磁盘。最后一条命令是调用者报告结果；字符串中出现 `cargo run`，并不表示实验执行过项目启动命令。
+编译时会看到 adk-core 的 3 条弃用警告（上游固定 Rust 1.95.0，本课程用 1.99.1），不影响运行和检查。
 
-`apply` 后的数字是你刚读到的整板 `revision`。上面依次使用 `0`、`1`、`2`、`3`；成功修改后递增，单纯 `show` 不递增。CLI 标准输出为 JSON，包含 `board`、`ready` 与 `reconcile`；发生错误时输出错误 JSON 并以状态码 `1` 退出。
+<<< @/public/learn-agent-rust/outputs/r12-summary.txt
 
-验证器另建三个任务 `readme → check → guide`，每次操作也用独立进程。下面是**从真实 JSON 字段整理的摘要**，不是 CLI 原始标准输出；`#1` 表示累计尝试一次，`-` 表示空列表。原始响应保存在下载包的 `evidence.json` 中。后文所有实验输出采用同一口径。
+`board` 是任务板上每个任务的业务状态（`pending` 未入队、`queued` 已入队、`done` / `failed` / `cancelled` 已结束；`[]` 表示没有任务板：`duplicate-submit` 直接提交、不建任务板，`cycle` 的任务板在初始化时被拒绝），`runs` 是运行队列里每个任务的运行，按任务名排列，写成“状态@尝试次数”，`outputs` 是实际写出的产物文件数，`late_finish` 是崩溃前的工作者醒来后用旧纪元结束运行的结果。
 
-<<< @/public/learn-agent-rust/outputs/r12-new-process-chain.txt
+## 2. 两层状态
 
-观察两个时刻：`readme` 开始后 `ready=-`；它完成后 `ready=check`。仅仅结束启动命令的进程，既不会完成业务任务，也不会解锁后继。
-
-![实际三任务链在 revision 3 时只有 readme 可运行，完成前置任务后才逐个解锁。](/learn-agent-rust/figures/r12-task-dependencies.svg)
-
-箭头表示执行先后，任务内部 `depends_on` 保存前置 ID。图下的版本与可运行列表取自实验实际响应；增加任务时的版本变化也算整板更新。
-
-## 3. 给任务一个稳定身份和受控状态
-
-<<< @/public/learn-agent-rust/code/task-system/src/tasks.rs#model
-
-`id` 表示同一件业务工作，重试时沿用；`title` 供人阅读，不用来匹配任务。任务板中 ID 唯一，本例不提供删除与 ID 复用入口。
-
-三个数字有不同职责：
-
-| 字段 | 范围 | 用途 |
+| | 业务任务板（应用） | 运行队列（`SqliteRunStore`） |
 | --- | --- | --- |
-| `schema` | 存储格式 | 当前仅接受 `1`，未知版本停止加载。 |
-| `revision` | 整张任务板 | 防止拿旧视图提交更新，包括依赖修改。 |
-| `attempts` | 单个业务任务 | 每次开始递增，结果中的 `attempt` 必须与当前值一致。 |
+| 记录什么 | 任务 ID、依赖、业务状态 | 每次运行的输入、状态、尝试次数、租约、纪元、结果 |
+| 谁来检查 | 应用：依赖必须存在、不能有环 | 框架：幂等键、并发键、租约、纪元 |
+| 本章存在哪里 | `tasks.json`，写临时文件再改名 | `runs.db`（SQLite） |
 
-`max_attempts` 包含第一次尝试。`retry` 只把失败任务重新放回待运行状态，不减少次数，也不抹掉最近失败。`Completed` 是终态，本章不提供重新打开已完成任务的操作。
+还有第三样东西不要混进来：工具调用 ID（第 2 章）标识模型发出的一次工具调用，和任务 ID、运行 ID 都不是一回事。
 
-本例刻意设小上限：最多 32 个任务，每个最多 8 条依赖，尝试上限为 1–5；ID 最多 40 字节，标题最多 160 字节，结果与错误最多 512 字节。字符串长度按 UTF-8 **字节**计算。这些是实验边界，避免小示例变成无界存储。
+<<< @/public/learn-agent-rust/code/task-system/src/main.rs#board
 
-## 4. 先校验整个依赖图，再接受修改
+任务板只管业务：`cycle` 里 a 依赖 b、b 依赖 a，任务板在初始化时就拒绝（`cycle:a+b`），运行队列一个运行都没有。运行队列不知道任务之间的依赖，它只看到一个个运行。
 
-只检查“依赖都已完成”还不够。如果 `a` 等待 `b`、`b` 又等待 `a`，它们可能永远等下去。
+任务板文件本身的保护在本章很简单：写临时文件再改名，没有文件锁，也没有修订号比对。两个推进同时进行会丢掉一次更新，但任务板的大部分内容都能从运行队列重新同步出来；文件损坏时读取直接报错退出，不会当成一个空任务板。旧版对这一层做了完整的锁、修订号和杀进程验证，需要时可以参考。
 
-本章用 DFS 维护两个集合：`visiting` 表示当前递归路径，`done` 表示已完整检查的节点。再次遇到 `visiting` 中的 ID，就发现了环；遇到 `done` 可直接返回。自依赖也会被同一规则拒绝。
+每个可以开始的任务对应一个运行：
 
-<<< @/public/learn-agent-rust/code/task-system/src/tasks.rs#graph
+<<< @/public/learn-agent-rust/code/task-system/src/main.rs#store
 
-同一次 `validate` 还检查任务 ID、重复依赖、缺失前置、计数范围、结果与状态是否相容，以及最多一个 `Running`。**从磁盘加载也执行同一套校验。** 有效 JSON 只能证明语法能解析，不能证明它代表合法任务板。
+幂等键是 `task:{任务 ID}`；同一个代码库的任务共用并发键 `repo:demo`；最多尝试 2 次。`target`（`task_worker`）是执行它的 Agent 的名字，本章由命令自己执行，第 26 章交给后台工作者。
 
-依赖只能在首次开始前修改；开始过一次，即使失败后重新进入 `Pending`，依赖仍冻结。这样，已经执行过的尝试不会被悄悄换成另一项前提不同的工作。
+## 3. 推进：先同步，再入队
 
-<<< @/public/learn-agent-rust/outputs/r12-dependency-cycle.txt
+<<< @/public/learn-agent-rust/code/task-system/src/main.rs#advance
 
-上述更新试图形成环，返回 `dependency_cycle`。验证器还逐字节比较拒绝前后的正式快照，确认失败没有改动磁盘；同样覆盖缺失依赖、自环与重复 ID。
+`advance` 每次先读运行队列，把已经结束的运行同步回任务板，再给依赖都完成的任务入队。`chain` 里 report 依赖 scan：第一次推进只入队 scan，scan 完成以后的推进才入队 report。任务板上的 `queued` 只表示“已入队”，`done` 要等运行真的完成。
 
-## 5. 把更新做成一次完整事务
+**入队以后、存任务板以前进程退出（`advance-crash`）。** 运行已经提交进队列，任务板还停在 `pending`。下一次推进先从队列同步，任务板变成 `queued`，不会再入队一次。任务板丢了一次保存，从运行队列恢复了过来。
 
-合法迁移如下：
+**同一件事提交两次（`duplicate-submit`）。** 比如同一个 webhook 被投递了两次，两次都直接入队 scan：第一次新建运行，第二次返回已有的运行（`existing(queued)`），队列里只有一个运行。`redo-after-done` 更进一步：scan 已经完成，再提交一次，入队返回 `existing(completed)`，不会重做。
 
-| 操作 | 起点 → 终点 | 额外条件 |
+幂等键在运行被清理（`prune`）之前一直有效。要“重新做一次”，得用新的键，这是一个明确的业务决定，而不是重试。
+
+## 4. 同一个代码库，一次一个
+
+scan 和 lint 都要改同一个代码库，用同一个并发键。冲突时怎么办由 `OnConflict` 决定：
+
+| 场景 | 策略 | 结果 |
 | --- | --- | --- |
-| `start` | Pending → Running | 前置全部完成、执行位置空闲、次数未用尽；先增加次数。 |
-| `complete` | Running → Completed | 提交的 `attempt` 匹配，结果非空。 |
-| `fail` | Running → Failed | 提交的 `attempt` 匹配，失败原因非空。 |
-| `retry` | Failed → Pending | 仍有尝试额度，保留已有次数与失败信息。 |
+| `same-repo-enqueue` | `Enqueue`（默认） | 两个都入队，按入队顺序一个一个来：scan 在运行时，lint 认领不到 |
+| `same-repo-reject` | `Reject` | lint 入队被拒（`rejected`），任务板上仍是 `pending` |
+| `same-repo-interrupt` | `Interrupt` | lint 入队时取消排在前面、还没开始的 scan，lint 排上队 |
 
-`Board::propose` 检查当前版本后，克隆出候选板，在候选上修改并重新校验。任何一步失败，都不会改变原板。
+`Interrupt` 对已经在运行的旧运行只是“请求取消”，要等它的下一次心跳看到。它适合“新请求取代旧请求”的场景，比如用户改了主意、同一个对话里发了新消息；本场景把它用在两个互不相干的任务上，正好看到代价：scan 被永久取消，它的幂等键也指向一个已取消的运行。`Reject` 适合“同一时刻只能有一个，后来的请稍后再试”。
 
-<<< @/public/learn-agent-rust/code/task-system/src/tasks.rs#transition
+## 5. 认领、失败与取消
 
-例如，你看到 `revision=5`，别人已经把任务板改到 `6`。即使你修改另一项任务，也必须重新加载、重新判断后提交。这里采用整板版本，宁可让无关任务产生一次冲突，也不实现复杂的局部合并。
+<<< @/public/learn-agent-rust/code/task-system/src/main.rs#work
 
-版本正确仍不代表结果属于当前尝试。第 1 次失败后开始了第 2 次，旧 worker 的第 1 次完成通知即使带着最新板版本，也会因 `attempt_conflict` 被拒绝。尝试序号用于拒绝过期结果，不能代替执行者认证或外部操作幂等键。
+工作者 `claim` 一个运行，得到一个纪元（epoch）和 30 秒的租约，执行任务体，再用这个纪元 `finish`：
 
-存储入口把读取、候选计算、保存与应答串起来：
+- **`retry`**：第一次尝试失败、标为可重试，10 秒后才能再认领。第 5 秒去认领，认领不到；第 10 秒认领到第 2 次尝试，成功。
+- **`attempts-exhausted`**：两次都失败，用完 `max_attempts`，运行以 `failed@2` 结束。`max_attempts` 也把接管算在内：`recovery-exhausted` 里两次认领都没做完，第三次去认领时，运行直接以 “attempts exhausted: the lease of attempt 2 of 2 expired” 失败。
+- **`fatal`**：失败标为不可重试，第一次就以 `failed@1` 结束。
+- **`cancel-queued`**：还在排队时请求取消，运行直接变成 `cancelled`，之后认领不到。
 
-<<< @/public/learn-agent-rust/code/task-system/src/storage.rs#transaction
+退避的等待时间由结束运行的人给出；ADK-Rust 另有 `RetryBackoff`，按尝试次数算带抖动的指数退避，调用方传入服务端的 `Retry-After` 时至少等够它，但不超过上限（默认 10 分钟）。
 
-将来接入真实工具时，应先确认 `start` 已保存，再派发外部工作。若保存结果不明，先重读核对；不能看到一个错误就直接派发或再开始一次。
+## 6. 进程在半路退出
 
-## 6. 一次保存，哪里是边界？
+<<< @/public/learn-agent-rust/outputs/r12-crash-recovery.txt
 
-专用数据目录里有三个角色：
+`crash-recovery` 的工作者认领 scan 后没有结束就“退出”了。运行留在 `running`，租约 30 秒：
 
-| 文件 | 职责 |
-| --- | --- |
-| `tasks.json` | 唯一正式快照，保存整张板。 |
-| `.tasks.lock` | 持久存在的锁文件，持锁状态由操作系统管理。 |
-| `.tasks.pending` | 本次更新写入的新候选，通过独占新建避免覆盖遗留候选。 |
+1. 第 10 秒另一个工作者来认领，认领不到。租约没到期，框架不知道原来的工作者是不是还在做。
+2. 租约在第 30 秒到期，第 31 秒新的工作者认领到第 2 次尝试、纪元 2，开始做。
+3. 第 40 秒，新的工作者还没做完，原来的工作者醒过来，用纪元 1 结束运行，被拒绝：`run_store.stale_epoch`。之后纪元 2 正常完成。
 
-### 文件锁先保护读—改—写
+第 3 步是关键：如果旧工作者的写入还算数，同一个运行就会有两个结果。每次认领纪元加一，所有写入都带纪元，旧纪元一律拒绝，这样“谁有资格写运行记录”就由运行队列说了算。这个机制叫栅栏（fencing），[第 30 章](./autonomous-workers.md)会用多个真实的工作者进程再验证一遍。
 
-<<< @/public/learn-agent-rust/code/task-system/src/storage.rs#lock
+栅栏只保护运行记录，不保护任务体已经做出的事。原来的工作者在退出前也许已经写了一半文件、发了一封邮件，接管以后任务体会再做一次。所以任务体本身要能安全地重做（幂等），或者先核对再做，这就是第 24 章“结果未知”和[专题 2](./side-effect-reliability.md) 的问题。
 
-所有命令，包括 `show`，都先尝试取得同一个文件的排他锁。`Storage` 保管文件句柄直到命令结束，因此另一进程不能插进事务中间。竞争时立即返回 `store_busy`，没有忙等循环。API 的锁语义见 [File::try_lock](https://doc.rust-lang.org/std/fs/struct.File.html#method.try_lock)。
+场景里的“退出”发生在同一个进程里。验证脚本另外用独立进程逐条运行 `disk` 子命令，其中两条在指定位置调用 `process::exit(9)` 退出（不是被杀，但同样没有机会收尾）：一条在入队以后、存任务板以前，一条在认领以后、结束以前：
 
-锁文件本身一直存在。**不要通过删除 `.tasks.lock` 解锁。** 实验在持锁子进程被终止并回收后，用新进程重新取得锁。文件存在不代表锁被占用；替换文件可能让不同进程锁住不同对象。
+<<< @/public/learn-agent-rust/outputs/r12-disk.txt
 
-锁仅串行化合作 CLI 的元数据事务。一个 `start` 命令退出后，操作系统锁释放，但保存的 `Running` 仍占用业务执行位置。本章没有租约、owner、心跳、多执行者领取或分布式锁，可信目录检查也不是对抗恶意文件竞争的安全沙箱。
+每条命令都是新进程，状态只在临时目录的 `tasks.json` 和 `runs.db` 里。两次退出以后，scan 在租约过期后被重新认领（第 2 次尝试），report 随后入队、完成。
 
-### 先写新快照，再替换正式快照
+![左边是业务任务板：任务、依赖与环检查，推进时先从运行队列同步再入队；右边是运行队列：幂等键、并发键、认领与租约、可重试失败、取消，以及租约过期后的接管与旧纪元被拒。](/learn-agent-rust/figures/r12-two-layers.svg)
 
-<<< @/public/learn-agent-rust/code/task-system/src/storage.rs#save
+左边是应用的任务板，右边是框架的运行队列；底部是本章场景的实际结果。
 
-保存顺序为：验证候选 → 序列化 → 独占新建临时文件 → 完整写入并 `sync_all` → 同目录 `rename` → Unix 下同步父目录 → 返回成功。`Pending` 的析构只清理本次成功创建的候选，不删除操作前已有的文件。
-
-[File::sync_all](https://doc.rust-lang.org/std/fs/struct.File.html#method.sync_all)用于请求同步文件内容和元数据；[`rename`](https://doc.rust-lang.org/std/fs/fn.rename.html)替换目标路径，并有文件系统与平台条件。这里固定同一目录、同一文件系统，整板快照让依赖和状态随同一次替换更新。它没有让外部业务写入与任务板成为同一个事务。
-
-![在 rename 前后分别终止进程，正式快照的版本、状态与遗留候选不同。](/learn-agent-rust/figures/r12-save-boundary.svg)
-
-图中两个实验都等待子进程发出指定检查点，再执行终止并等待回收。左侧停在替换前，右侧停在文件替换与目录同步后；图里的版本与次数来自随后新进程的读取。
-
-### 返回错误不一定表示没有保存
-
-替换前注入普通返回错误，旧快照保留，析构清理本次临时文件。替换后、目录同步前注入错误，返回 `durability_unknown`，且 `committed=true`：
-
-<<< @/public/learn-agent-rust/outputs/r12-save-after-rename.txt
-
-此处的 `committed` 专指**已经越过 rename 边界**。新进程实际读到新版本，但这个字段不能证明物理断电后仍保留。调用者应重读、核对任务及尝试序号，而不是用旧版本重放。
-
-替换前强制终止进程时，析构不会执行，候选会遗留：
-
-<<< @/public/learn-agent-rust/outputs/r12-crash-before-rename.txt
-
-新进程可以读取正式快照，但继续写入会返回 `pending_unavailable`。程序不会自行选择候选覆盖正式文件。验证器只在自己的隔离目录中，确认子进程已回收、正式快照有效且候选版本符合预期后，移除该未提交候选并重试。实际系统需要受控的维护流程，不能把“启动时删掉临时文件”当作恢复策略。
-
-## 7. 重启之后，Running 应该怎么办？
-
-查询逻辑主动区分“可以开始”和“需要核对”：
-
-<<< @/public/learn-agent-rust/code/task-system/src/tasks.rs#queries
-
-`ready` 只包含前置完成、次数可用的待运行任务；板上有一个 `Running` 时，整个列表为空。`reconcile` 列出正在运行的任务 ID。即使原进程已退出，也不能据此判断业务效果是否发生。
-
-![重启保留 Running 与已用次数，核对失败后显式 retry 才能开始下一次尝试。](/learn-agent-rust/figures/r12-restart-state.svg)
-
-这是 `running-restart` 的实际路径：已保存的 `Running#1` 被新进程原样读出，直接 `start` 被拒绝；可信调用者核对后报告失败，再显式 `retry`，下一次开始成为 `Running#2`。
-
-<<< @/public/learn-agent-rust/outputs/r12-running-restart.txt
-
-真实接入时应分别处理：确认外部操作已完成，提交匹配尝试的 `complete`；确认失败且允许重试，记录 `fail` 后再决定 `retry`；仍不确定，继续保留待核对状态。若旧执行者仍可能运行，必须先停止或隔离它，不能仅靠修改任务板阻止它产生外部效果。
-
-恢复后次数不会清零。`max_attempts=2` 的任务两次失败后，再次 `retry` 返回 `attempt_limit`。这里持久化的是**业务任务开始次数**；第 24 章的模型调用总账、工具内部重试、累计等待与截止时间没有自动纳入本板。完整运行恢复还需要这些状态各自的持久化契约。
-
-## 8. 损坏记录不能悄悄变成空板
-
-<<< @/public/learn-agent-rust/code/task-system/src/storage.rs#load
-
-加载最多读取 65,537 字节，用多出的一个字节判断是否超过 65,536 字节上限；随后严格解析字段并调用 `validate`。缺文件、未知 schema、非法状态、坏依赖图、未知字段和超长内容都有明确错误。
-
-`init` 是独立操作，不会因为读取失败而自动创建空板。验证器对损坏场景保存原始字节，并确认失败后文件没有被“修复”或覆盖。记录异常时，应保留证据并进行显式恢复或迁移。
-
-## 9. 用进程与文件验证承诺
-
-本章完成 **26 个场景和 14 个 Rust 测试**。每轮场景共启动 **119 次独立 CLI 进程**；随后实际解压最终学习包，重新编译，再完整执行同一组场景。正常响应与正式快照逐项比对；拒绝操作前后比较文件字节；异常退出测试使用同步检查点、终止与回收，避免靠固定等待时间猜测进度。
+### 全部场景的实际结果
 
 <!-- r12-results:start -->
 
-| 场景 | 独立进程 | 验证结果 |
-| --- | --- | --- |
-| `new-process-chain` | 15 | `completed=3` |
-| `dependency-blocked` | 4 | `dependency_incomplete` |
-| `dependency-cycle` | 5 | `dependency_cycle` |
-| `self-cycle` | 3 | `dependency_cycle` |
-| `missing-dependency` | 3 | `dependency_missing` |
-| `duplicate-id` | 3 | `duplicate_id` |
-| `illegal-transition` | 3 | `illegal_transition` |
-| `stale-revision` | 3 | `revision_conflict` |
-| `stale-attempt` | 7 | `attempt_conflict` |
-| `retry-budget` | 8 | `attempt_limit` |
-| `single-executor` | 7 | `single_running` |
-| `running-restart` | 8 | `explicit_recovery_attempt=2` |
-| `save-before-rename` | 5 | `old_snapshot_preserved` |
-| `save-after-rename` | 5 | `new_snapshot_visible` |
-| `crash-before-rename` | 7 | `kill_before_commit` |
-| `crash-after-commit` | 5 | `kill_after_commit` |
-| `corrupt-json` | 3 | `corrupt_store` |
-| `unknown-schema` | 3 | `schema_version` |
-| `invalid-state` | 3 | `invalid_state` |
-| `corrupt-cycle` | 3 | `dependency_cycle` |
-| `unknown-field` | 3 | `corrupt_store` |
-| `size-limit` | 3 | `size_limit` |
-| `pending-file` | 3 | `pending_preserved` |
-| `invalid-store-file` | 3 | `invalid_store_file` |
-| `invalid-request` | 3 | `invalid_request` |
-| `missing-store` | 1 | `store_missing` |
+| 场景 | 任务板 | 运行（状态@尝试） | 产物文件 | 旧纪元结束 |
+| --- | --- | --- | --- | --- |
+| `chain` | `[scan:done,report:done]` | `[report:completed@1,scan:completed@1]` | `2` | — |
+| `advance-crash` | `[scan:queued]` | `[scan:queued@0]` | `0` | — |
+| `duplicate-submit` | `[]` | `[scan:queued@0]` | `0` | — |
+| `cycle` | `[]` | `[]` | `0` | — |
+| `same-repo-enqueue` | `[scan:queued,lint:queued]` | `[lint:queued@0,scan:running@1]` | `0` | — |
+| `same-repo-reject` | `[scan:queued,lint:pending]` | `[scan:queued@0]` | `0` | — |
+| `same-repo-interrupt` | `[scan:cancelled,lint:queued]` | `[lint:queued@0,scan:cancelled@0]` | `0` | — |
+| `retry` | `[scan:done]` | `[scan:completed@2]` | `1` | — |
+| `attempts-exhausted` | `[scan:failed]` | `[scan:failed@2]` | `0` | — |
+| `fatal` | `[scan:failed]` | `[scan:failed@1]` | `0` | — |
+| `cancel-queued` | `[scan:cancelled]` | `[scan:cancelled@0]` | `0` | — |
+| `crash-recovery` | `[scan:done]` | `[scan:completed@2]` | `1` | `run_store.stale_epoch` |
+| `recovery-exhausted` | `[scan:failed]` | `[scan:failed@2]` | `0` | — |
+| `redo-after-done` | `[scan:done]` | `[scan:completed@1]` | `1` | — |
 
 <!-- r12-results:end -->
 
-表中 `committed` 与快照内容分别核对；原始响应、最终快照摘要及文件 SHA-256 见学习包的 `evidence.json`。正文输出和三张自制图均由同一份证据生成。
+### 与旧版场景的对应 {#old-scenarios}
 
-在网站仓库复验：
+| 旧版（serde 任务板） | 新版（ADK-Rust） | 变化 |
+| --- | --- | --- |
+| `new-process-chain` | `chain`、`r12-disk.txt` | 依赖仍由任务板检查，运行由运行队列承载。 |
+| `dependency-blocked`、`dependency-cycle`、`self-cycle`、`missing-dependency`、`duplicate-id` | `chain`、`cycle` | 依赖与环仍是应用规则，只演示环。 |
+| `illegal-transition`、`stale-attempt`、`single-executor` | `same-repo-*`、`crash-recovery` | 状态迁移、尝试次数、一次一个由运行队列负责；旧执行者的写入由纪元拒绝。 |
+| `retry-budget` | `retry`、`attempts-exhausted`、`fatal`、`recovery-exhausted` | `max_attempts` 与可重试失败；接管也算一次尝试。 |
+| `running-restart` | `crash-recovery`、`r12-disk.txt` | 旧版重启后读到 `running` 要先显式核对；新版租约过期后自动接管，任务体的重复效果仍要自己处理。 |
+| `crash-before-rename`、`crash-after-commit` | `advance-crash`（不同的边界） | 旧版验证改名前后的保存边界；新版验证“入队已提交、任务板没保存”，由同步修复。 |
+| `stale-revision`、`save-before/after-rename`、`corrupt-json`、`unknown-schema`、`invalid-state`、`corrupt-cycle`、`unknown-field`、`size-limit`、`pending-file`、`invalid-store-file`、`invalid-request`、`missing-store` | （无） | 任务板文件的修订号比对、锁与损坏处理不再演示（第 2 节）；运行队列的存储由 SQLite 与框架负责。 |
+| （无） | `duplicate-submit`、`redo-after-done`、`cancel-queued` | 幂等入队与取消。 |
+| 26 个场景、14 项测试 | 14 个场景、4 项测试，另有多进程记录 | — |
+
+验证脚本把工程打包后在临时目录解压，在旁边放好 ADK-Rust 源码，运行格式、Clippy、4 项 Rust 测试和离线构建；摘要和 12 条详细轨迹各连跑两次必须逐字节相同，`disk` 记录由独立进程生成，并把结果表写回正文。维护者在网站仓库根目录执行：
 
 ```sh
-python3 scripts/verify-agent-tasks.py --check
+python3 scripts/fetch-adk-rust.py .cache/adk-rust    # 只需一次；或设 ADK_RUST_SRC
+python3 scripts/verify-agent-longrun-adk.py --lesson R12
 python3 scripts/generate-learn-agent-rust-figures.py --lesson R12
-python3 scripts/sync-learn-agent-rust-course.py --check
-npm run docs:build
+python3 scripts/verify-agent-longrun-adk.py --lesson R12 --check
 ```
 
-本地结果来自 macOS arm64 和 Rust 1.99.1；仓库增加 Ubuntu CI 配置，远端执行结果以实际运行记录为准。尚未实测 Windows、网络文件系统、磁盘真实写满或物理断电。故障注入验证控制流与可见快照，不能替代这些环境的耐久性实验，也不能证明完整 Agent 会话恢复或外部动作恰好执行一次。
+## 框架替你做了什么、没做什么
+
+| 框架做了 | 仍归应用 |
+| --- | --- |
+| 幂等入队：同一个键只有一个运行，直到被清理。 | 选幂等键：什么算“同一件事”；要重做时换新键。 |
+| 并发键 + `OnConflict`：同一资源一次一个、拒绝或打断。 | 决定哪些任务共用一个并发键。 |
+| 认领、租约、纪元：租约过期才能接管，旧纪元写入被拒。 | 租约时长；执行中按时心跳（第 26 章由工作者自动做）；任务体被重做时的副作用。 |
+| 可重试失败、`max_attempts`、取消。 | 判断一次失败是否可重试、退避多久。 |
+| 运行记录存在 SQLite，进程退出不丢。 | 业务任务、依赖与环检查；任务板的保存与从队列同步。 |
+
+<!-- adk-refs:start -->
+
+## 在 ADK-Rust 源码里
+
+本章的运行队列、幂等入队、并发键、认领与纪元，在 ADK-Rust 里分布在这几处：
+
+| 本章内容 | 源码位置 | 对照要点 |
+| --- | --- | --- |
+| 运行的生命周期 | [`adk-core/src/run_store.rs` · `DurableRunStore`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-core/src/run_store.rs#L738-L826) | 入队、认领、心跳、等待、唤醒、结束、取消；文件开头的表格列出每一步状态、尝试次数和纪元怎样变化 |
+| 要入队的运行 | [`adk-core/src/run_store.rs` · `NewRun`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-core/src/run_store.rs#L189-L225) | 幂等键在同一队列里唯一，清理前重复入队返回已有运行；并发键让同一资源一次一个；`max_attempts` 默认 3 |
+| 并发键冲突时 | [`adk-core/src/run_store.rs` · `OnConflict`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-core/src/run_store.rs#L163-L171) | `Reject` 拒绝、`Enqueue` 排队（默认）、`Interrupt` 取消前面的再排队 |
+| 认领与接管 | [`adk-core/src/run_store.rs` 第 750 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-core/src/run_store.rs#L750) | 认领最早可认领的运行：排队中且到期、等待已结束、或租约过期的运行中（接管）；每次认领纪元加一 |
+| 旧纪元被拒 | [`adk-session/src/run_store.rs` 第 11 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-session/src/run_store.rs#L11) | 工作者的写入都带纪元条件，没有行被改动就是 `run_store.stale_epoch`；SQLite 用 `BEGIN IMMEDIATE` 保证只有一个认领者 |
+| 重试的退避 | [`adk-core/src/run_store.rs` · `RetryBackoff`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-core/src/run_store.rs#L587-L594) | 按尝试次数指数退避并带抖动，至少等够错误里带的 `Retry-After` |
+
+源码固定在 ADK-Rust `98515241133d`（3.0.0，2026-11-26，尚未发布到 crates.io）。本节由 `scripts/learn-agent-rust-adk-refs.py` 生成。
+
+<!-- adk-refs:end -->
 
 ::: warning 常见误区
-- **保存 JSON 就能恢复整个 Agent。** 本章只保存业务任务板；消息、审批、模型上下文和预算需要各自的恢复契约。
-- **进程退出就把 Running 改回 Pending。** 外部动作可能已完成；先核对，再显式记录结果或失败。
-- **有文件锁就有任务领取。** 锁保护一条 CLI 事务；跨命令的执行位置由持久状态约束，多执行者还需 ownership 与租约。
-- **保存返回错误就安全重试。** 替换后错误可能已留下新快照，必须重读核对。
-- **清理临时文件就是修复数据。** 遗留候选和损坏正式文件都需要保留与受控检查，不能自动当成新空板。
+- **把业务任务和运行当成一回事。** 依赖关系只在任务板上；一个运行可以有几次尝试（重试、接管），清理后或换了键，一个任务才可能有几个运行。
+- **入队就算完成。** `queued` 只表示有了运行，`done` 要等运行真的完成。
+- **用“任务板上是 pending”判断要不要入队。** 任务板可能少存了一次，先从运行队列同步。
+- **重启后看到 `running` 就再派一个工作者。** 租约没过期就认领不到；过期以后接管，旧工作者的写入会被纪元拒绝，但它做过的事不会被撤销。
+- **想重做一个已完成的任务，就再入队一次。** 幂等键会返回原来的运行；重做要用新键。
 :::
 
 <!-- transfer-thinking:start -->
@@ -282,7 +236,7 @@ npm run docs:build
 
 <details><summary>推演与应用</summary>
 
-记录存在不代表旧进程已失去写权；要结合所有者、租约和代次，拒绝旧执行者继续提交。
+不应该。运行队列里的 running 带着租约：租约没过期，说明原来的工作者可能还在做，别人认领不到；过期以后接管，纪元加一，原来的工作者再写结果会被拒（run_store.stale_epoch）。
 
 持久化让状态活得更久，也使过期状态的处理成为协议的一部分。
 
@@ -294,71 +248,54 @@ npm run docs:build
 
 ## 本章结论
 
-稳定 ID 让同一任务跨进程保持身份，依赖校验阻止无效执行顺序，状态迁移约束每一步是否合法。整板版本拒绝旧视图，尝试序号拒绝旧结果，保存顺序明确了什么时候可以应答。
-
-恢复时，我们重新读取经过校验的正式快照，并保留已用次数。对于 `Running` 与保存结果不明的情形，任务板提供的是核对入口；下一章再为实际后台执行建立句柄、取消和回收机制。
+持久化任务系统要分两层：业务任务板记录要做什么、谁依赖谁，由应用检查；运行队列记录每一次运行，由 ADK-Rust 的 `DurableRunStore` 负责幂等入队、同一资源一次一个、可重试失败、取消、认领与租约。进程在半路退出时，运行留在队列里，租约过期后由新的认领接管，纪元保证旧执行者的结果不再算数。任务板少存了一次，可以从运行队列同步回来；反过来，运行队列不知道依赖，入队的时机仍由应用决定。
 
 ## 检查理解
 
-### 1. 工具调用 ID、业务任务 ID 和图节点名能共用一个字符串吗？
+1. 业务任务、durable run、图节点有什么不同？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-它们代表不同身份：业务任务跨多轮与多次尝试存在；工具调用 ID 配对一次请求与结果；图节点名指向处理逻辑。应该分别保存，必要时建立显式关联。
+   业务任务是要做的事，带依赖，由应用保存；durable run 是一次可以被认领执行的运行，带状态、尝试次数和租约，一次运行可以有几次尝试；图节点是一次运行内部的步骤（第 5–7 章）。
 
-</details>
+   </details>
 
-### 2. 有文件锁，为什么还检查 revision？
+2. `advance-crash` 里任务板没保存，为什么下一次推进没有把 scan 再入队一次？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-锁只保护当前命令的读—改—写。调用者做决定时看到的板可能已经过期；`revision` 检查这次意图是否仍基于当前视图，拒绝后要求重新加载与判断。
+   推进先从运行队列同步：scan 已有运行，任务板改成 `queued`，就不在“可以入队”的列表里了。即使再入队，幂等键也会返回已有的运行。
 
-</details>
+   </details>
 
-### 3. 重启读到 Running#1，能直接标为 Pending 并重试吗？
+3. `same-repo-enqueue` 里 lint 已经入队，为什么认领不到？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-不能仅根据进程退出这样做。外部效果可能已经产生，旧执行者也可能仍存在。先核对并控制执行者，再显式报告完成或失败；只有失败且允许重试、额度足够时，才重新开始，并保留次数。
+   lint 和 scan 共用并发键 `repo:demo`，按入队顺序一个一个来。scan 还在运行，排在它后面的 lint 不能被认领。
 
-</details>
+   </details>
 
-### 4. rename 已完成，随后返回 durability_unknown，应该怎么处理？
+4. `crash-recovery` 里第 10 秒为什么认领不到，第 31 秒为什么可以？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-将其视为越过替换边界、耐久性未确认。重新读取正式快照，核对版本、任务和尝试；不能假设没有保存，更不能直接重放业务动作。新进程看见新状态也不能证明物理断电耐久性。
+   第一次认领拿到 30 秒的租约，第 30 秒到期。租约没过期时，框架不知道原来的工作者是否还在做，不交给别人；过期以后才能接管，新的认领纪元加一，也算一次尝试。
 
-</details>
+   </details>
 
-### 5. 为什么不在 JSON 解析失败时返回 Board::empty？
+5. 旧工作者醒来写回的结果为什么被拒绝？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-解析失败可能意味着损坏或格式升级。返回空板会隐藏问题，并可能在下次保存时覆盖原始证据。应明确报错、保留文件，由显式恢复或迁移处理。
+   它带的是纪元 1，运行已经在纪元 2 被别人认领、正在做。所有写入都要带当前纪元，旧纪元一律得到 `run_store.stale_epoch`，同一个运行不会有两个结果。
 
-</details>
+   </details>
 
 ## 参考资料
 
-- [完整 Rust 工程与实验记录](/learn-agent-rust/task-system-lab.zip)：任务模型、存储、测试、输出与证据。
-- [Rust File::try_lock](https://doc.rust-lang.org/std/fs/struct.File.html#method.try_lock)、[File::sync_all](https://doc.rust-lang.org/std/fs/struct.File.html#method.sync_all)、[std::fs::rename](https://doc.rust-lang.org/std/fs/fn.rename.html)：文件锁、同步与替换的 API 契约。
-- [参考课程 S12：Task System](https://learn.shareai.run/zh/s12/)：关注稳定身份、依赖与跨会话任务；本章 Rust 实验采用整板快照，并额外验证环、版本与保存边界。
-- [课程架构与参考资料说明](./architecture.md#reference-assets)、[PostgreSQL 检查点专题](./postgres-checkpoints.md)、[外部操作可靠性专题](./side-effect-reliability.md)：后两项已有独立恢复与业务效果实验，与本章的完整接线仍需单独验收。
+- [Martin Kleppmann：How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)：租约与栅栏令牌。
+- [AWS：Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)：幂等键的作用与保留期。
+- [ADK-Rust 固定源码](https://github.com/zavora-ai/adk-rust/tree/98515241133d24f7e41f8fd272649035416a142f)：`DurableRunStore` 与 `SqliteRunStore` 的实现。
 
-<details><summary>对照参考课程原图</summary>
-
-以下图片原样保留自参考课程，展示其 Python/Claude 教学实现；接口、编号与统计沿用原图。它们不代表本章 Rust 工程的验证结果。
-
-![参考课程用文件任务板组织任务身份、依赖与状态。](/learn-agent-rust/figures/upstream/r12-task-system-overview.svg)
-
-图源：[参考章节](https://learn.shareai.run/zh/s12/) · [原图](https://learn.shareai.run/course-assets/s12_task_system/task-system-overview.svg)。
-
-![参考课程的任务依赖图。](/learn-agent-rust/figures/upstream/r12-task-dag.svg)
-
-图源：[参考章节](https://learn.shareai.run/zh/s12/) · [原图](https://learn.shareai.run/course-assets/s12_task_system/task-dag.svg)。来源版本和许可见[参考资料说明](./architecture.md#reference-assets)。
-
-</details>
-
-下一章：[第 26 章：后台任务](./background-tasks.md)。为耗时工作建立可查询、可取消、可回收的执行生命周期，并区分持久业务身份与本次执行句柄。
+下一章是[第 26 章：后台任务](./background-tasks.md)：让后台工作者认领这些运行、交给 Agent 执行，并且可以查询和取消。

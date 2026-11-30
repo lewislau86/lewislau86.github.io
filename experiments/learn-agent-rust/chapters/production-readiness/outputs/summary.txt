@@ -1,0 +1,9 @@
+kill-switch: runs=[ok,refused(governance.frozen),ok] reads=2
+freeze-mid-run: run=refused(governance.frozen) reads=1
+control-plane-lost: run=refused(governance.stale) then=ok reads=2
+audit-block: block=refused(audit.record_failed) reads_after_block=0 warn=ok reads=1
+audit-verify: records=2 clean_valid=true tampered_valid=false
+schema-ahead: old_build_exit=4
+app-migration: failed_exit=0 after_failure=[format=1,rows=2,status_column=0] after=[format=2,rows=2,status_column=1]
+backup-restore: s1=4_events s2=missing audit_valid=true
+corrupt-backup: restore=failed tables_in_target=0

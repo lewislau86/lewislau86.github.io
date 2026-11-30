@@ -1,0 +1,17 @@
+$ [t=0] step prepare  (exit 0)
+  [app] intent review-42 saved: 审查 Rust 超时处理
+$ [t=0] step run --provider none --fault after-commit  (exit 82)
+  [assistant] call    id=scripted_tc_0_0 create_ticket {"title":"审查 Rust 超时处理"}
+$ [t=0] step recover  (exit 0)
+  [recover] create_ticket -> outcome_unknown
+  recovered=1
+$ [t=1] step run --provider none --fault after-commit  (exit 82)
+  [assistant] call    id=scripted_tc_0_0 create_ticket {"title":"审查 Rust 超时处理"}
+$ [t=1] step recover  (exit 0)
+  [recover] create_ticket -> outcome_unknown
+  recovered=1
+$ [t=2] step reconcile  (exit 0)
+  [reconcile] review-42: ambiguous (2 tickets)
+$ [t=9] step inspect  (exit 0)
+  tickets=2 applies=2 queries=1 outbox=[unknown:2:-]
+ambiguous: exits=[82,82] recovered=outcome_unknown tickets=2 applies=2 queries=1 outbox=[unknown:2:-]

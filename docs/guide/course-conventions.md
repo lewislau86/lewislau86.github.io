@@ -45,37 +45,39 @@ R09 跨会话记忆基于 ADK-Rust 3.0，使用 `python3 scripts/verify-agent-me
 
 R10 系统提示词组装基于 ADK-Rust 3.0，使用 `python3 scripts/verify-agent-prompts.py` 生成 13 个场景的摘要与轨迹、证据与独立工程包，并把结果表写回正文；`--check` 在解压目录重跑 6 项 Rust 测试、Clippy 与两次逐字节一致的场景。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R10`。规则模型记录每一次收到的完整请求，结论来自这些记录；前缀指纹是本章自己的 SHA-256，没有调用服务商的前缀缓存。
 
-R11 错误恢复实验使用 `python3 scripts/verify-agent-recovery.py` 生成 21 个场景输出、证据与标准库独立学习包；`--check` 重跑 13 个 Rust 测试、核对正文结果表与实际文件，并解压下载包重跑全部场景。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R11` 刷新。故障与时间由程序注入，文件操作真实；恢复只在同一进程内转移原状态并复用累计账本。
+第六、七部分（R11–R18）逐章迁移到 ADK-Rust 3.0，共用 `python3 scripts/verify-agent-longrun-adk.py --lesson Rxx`（做法同 D01–D08：打包、解压、旁置 ADK-Rust 源码，格式、Clippy、Rust 测试，摘要与详细轨迹各连跑两次逐字节一致，结果表写回正文；多进程与杀进程检查登记在 `LESSONS` 的 `extra=`）。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson Rxx`（`learn-agent-rust-longrun-adk-figures.py`）。R11 的故障由工具按场景注入，文件操作真实，时间是暂停的 Tokio 时钟；尚未迁移的章节仍按下文各自的验证器。
 
 R08 上下文压缩基于 ADK-Rust 3.0，使用 `python3 scripts/verify-agent-compaction.py` 生成 10 个场景的摘要与轨迹、证据与独立工程包，并把结果表写回正文；`--check` 在解压目录重跑 5 项 Rust 测试、Clippy 与两次逐字节一致的场景。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R08`。压缩由框架执行（运行之间、运行之内、只装入最近事件），摘要器由应用自写并核对事实清单；token 为框架估算，模型为规则模型。
 
-R12 持久化任务系统使用 `python3 scripts/verify-agent-tasks.py` 生成 26 个场景输出、独立 Cargo 学习包与源码校验记录；`--check` 重跑 14 个 Rust 测试、Clippy 和每轮 119 次独立 CLI 进程，并解压最终下载包重新编译、复验全部场景。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R12`。实验使用真实本地文件与检查点终止子进程，验证任务元数据、依赖与保存边界；不执行任务标题、不恢复完整 Agent，也不证明物理断电耐久性。
+R12 持久化任务系统由 `verify-agent-longrun-adk.py --lesson R12` 检查：业务任务板是应用的 JSON 文件，运行由 `SqliteRunStore` 承载，时间用命令行注入的 `ManualClock`；额外的 `disk` 记录由独立进程逐条生成，其中两条故意在半路退出（退出码 9）。
 
-R13 后台任务使用 `python3 scripts/verify-agent-background.py` 生成 14 个场景输出、线程与文件证据及独立标准库学习包；`--check` 重跑 12 个 Rust 测试、核对正文计数和实际产物，并解压最终包重新编译、复验全部场景。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R13`。检查点由条件变量控制，线程与文件操作真实；记录仅在本进程内，未接入模型、框架或持久化恢复。
+R13 后台任务由 `verify-agent-longrun-adk.py --lesson R13` 检查：adk-server 的 `DurableWorker` 从内存运行队列认领运行、交给 Agent 执行；暂停的 Tokio 时钟加注入的 `ManualClock`，扫描工具写真实文件；崩溃接管用动作账本把没结果的写操作答成 `outcome_unknown`。
 
-R14 定时调度使用 `python3 scripts/verify-agent-scheduling.py` 生成独立 Cargo 工程下载包、27 个场景输出与证据；`--check` 运行 10 个 Rust 测试、Clippy、独立进程和退出点实验，并解压最终包重新编译、复验全部场景。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R14`。实验验证具名时区的每日规则、SQLite 中任务与游标的原子保存、补触发与去重；固定时间测试和两次真实时钟轮询分别记录，尚未接入 Agent 消费者、外部动作或长期守护服务。
+R14 定时调度由 `verify-agent-longrun-adk.py --lesson R14` 检查：调度存在 adk-session 的 `SqliteScheduleStore`，adk-server 的 `DurableScheduler` 用注入的 `ManualClock` tick，把运行入队到同一个 SQLite 文件里的 `SqliteRunStore`；场景里每一步都重新打开存储，额外的 `disk` 记录由独立进程逐条生成，其中一条在入队后、推进前故意退出（退出码 9）。只入队，不执行。
 
-R15 Agent 团队使用 `python3 scripts/verify-agent-teams.py` 生成两库独立工程下载包、22 个场景输出与源码证据；`--check` 复核 Rust 测试、Clippy、私有历史、邮箱回执、共享预算、取消与句柄回收，并独立解压最终包离线运行。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R15`。实验使用单进程 Tokio 并发任务与脚本模型，不代表跨进程消息恢复或真实模型协作质量通过。
+R15 Agent 团队由 `verify-agent-longrun-adk.py --lesson R15` 检查：adk-agent 的 `TeamSpec`（`team-tools` 特性）与 `BlackboardSpec`，三个成员都是 `LlmAgent`，模型是规则替身，一个进程。轨迹里 `[成员 sees]` 一行列出队友第一次被调用时请求里的消息；`write-scope` 记录上游问题（转发事件把队友的状态写进 lead 的会话），`write-scope-guarded` 用应用自己的插件绕开。
 
-R16 团队协作协议使用 `python3 scripts/verify-agent-protocols.py` 生成独立 Cargo 下载工程、28 个场景输出与源码证据；`--check` 重跑 15 项 Rust 测试、Clippy，核对关联身份、原计划写入、逻辑期限、背压回滚及关闭回收，再解压最终包离线复验全部场景。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R16`。实验运行单进程 Tokio 任务与真实临时文件，采用固定协议输入和注入 tick，真实接收超时另验；未接入模型、两库、持久化消息或外部身份认证。
+R16 团队协作协议由 `verify-agent-longrun-adk.py --lesson R16` 检查：委派边的审批、重试与备用、超时、熔断是 adk-agent `TeamSpec` 的真实实现（审批用 `InMemoryApprovalStore`，用一个外壳 Agent 让每一轮从团队的根开始）；计划请求、邮箱、回复与写入点检查是本章应用自己写的协议，身份取自 `ToolContext::agent_name`。模型是规则替身，暂停的 Tokio 时钟，协议时间由程序注入。
 
-R19 MCP 外部工具使用 `python3 scripts/verify-agent-mcp.py` 生成独立 Cargo 下载工程、25 个场景输出、线协议与文件证据；`--check` 复核 8 个 Rust 测试、Clippy、每轮 26 个真实直属服务进程的回收，并解压最终包离线重新编译、复验全部场景。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R19`。固定 `rmcp 3.9.0` 与 MCP `2025-11-25`，真实 stdio 与文件效果，调用和批准由固定脚本提供；真实模型、框架、HTTP 与任意服务沙箱另验。
+R19 MCP 外部工具由 `python3 scripts/verify-agent-capstone-adk.py --lesson R19` 检查（第八至十部分共用这个验证器，做法同 `verify-agent-longrun-adk.py`）：MCP 服务器就是实验程序自己（`--mcp-server 模式`，用 rmcp 写成），客户端是 adk-tool 的 `McpToolset`，每个场景另起真实的 stdio 子进程；超时与重试用真实时钟，轨迹不打印进程号。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R19`（或 `--lesson capstone`）。
 
-P02 外部操作可靠性使用 `python3 scripts/verify-agent-effects.py` 生成独立 Rust 学习包、29 个场景输出与源码记录；`--check` 重跑 11 项 Rust 测试、Clippy、独立客户端和服务进程、退出点、SQL 核对及最终下载包全场景。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson P02`。实验验证两份本地 SQLite 的业务意图、幂等、Outbox 和对账，不代表 HTTP、完整 Agent、PostgreSQL 集成或物理断电恢复通过。
+P02 外部操作的可靠性由 `verify-agent-capstone-adk.py --lesson P02` 检查：整章一个 ADK-Rust 工程（D-10），`create_ticket` 是 `Runner` 执行的非幂等工具，会话与动作账本在 agent.sqlite（`SqliteSessionService` / `SqliteActionLedger`），应用的 Outbox 也在那里，工单服务在 provider.sqlite；每一步一个子进程，时间是 `P02_TICK` 逻辑时刻。框架幂等键含随机运行 ID，轨迹里由它算出的操作 ID 和摘要遮成 `x`。旧版第 1–8 节的业务协议实验与 `adk/` 子工程可从 git 标签 `learn-agent-rust-v1` 取得。
 
-P01 PostgreSQL 检查点使用 `python3 scripts/verify-agent-checkpoints.py` 生成独立 Cargo 学习包、25 个真实 PostgreSQL 场景输出与源码证据；`--check` 运行 10 个 Rust 测试、Clippy、每轮 108 个独立 Rust CLI 进程，并解压最终包重新编译复验。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson P01`。需要 PostgreSQL 18 服务端工具，验证器自动创建与清理专用临时集群；验证快照、修订冲突、保存身份、工具边界与数据库进程恢复，未接入框架 Storage 或真实模型。
+P01 PostgreSQL 检查点由 `verify-agent-capstone-adk.py --lesson P01` 检查：程序用 `P01_PG_BIN` 里的 `initdb` / `pg_ctl` 自建临时集群（只监听 127.0.0.1 的空闲端口），每个场景一个新数据库，每一步一个子进程；验证器另用 `with-cluster` 跑 37 项上游一致性测试。不锁 PostgreSQL 主版本，版本只打印在验证日志里，不写进受检的证据文件；CI 用 runner 预装的服务端工具（`/usr/lib/postgresql/*/bin` 里最新的一个）。
 
-R20 完整 Agent 集成使用 `python3 scripts/verify-agent-integration.py` 生成两库独立下载工程、18 个场景输出与证据；`--check` 复核 10 个 Rust 测试、Clippy、实际 SQLite、Git 工作区、文件、消息配对、归档、MCP 协议与 PID 回收，并独立解压最终包离线编译、复验全部场景。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R20`。父子采用脚本模型，集成固定任务、单审查者与单工具服务的最小契约；写后错误和终态保存失败分别核对，事件事后落盘，跨进程恢复与真实 provider 另验。
+R20 完整 Agent 集成由 `verify-agent-capstone-adk.py --lesson R20` 检查：一个工程，主控建 git 仓库与 worktree、入队与认领，每次运行是本程序的子进程；MCP 服务器是本程序的 `--mcp-server` 模式（rmcp 固定 `=3.10.0`），需要 git。
 
-R17 自主任务领取使用 `python3 scripts/verify-agent-workers.py` 生成独立 Cargo 下载工程、25 个场景输出与源码证据；`--check` 重跑 12 个 Rust 测试、Clippy、每轮 169 个独立 CLI 进程，并实际解压最终包离线编译、复验全部场景。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson R17`。实验验证本机 SQLite 中的原子领取、续租、过期接管、旧代次拒写与独立业务库重放；时间边界采用固定夹具，真实时钟另验，没有集成依赖图、团队邮箱、模型或多机服务。
+R17 自主任务领取由 `verify-agent-longrun-adk.py --lesson R17` 检查：工作者场景里程序另起几个子进程，各跑一个 `DurableWorker`，共用一个 SQLite 文件里的运行队列、会话与动作账本；用真实时钟和 2 秒租约，杀进程用 SIGKILL，卡进程用同步等待。租约场景用 `SqliteLeaseStore` 加注入的 `ManualClock`，额外的 `disk` 记录每一步一个进程。摘要与轨迹只打印与先后无关的结果，连跑两次逐字节相同。
 
-P04 生产准入与演练使用 `python3 scripts/verify-agent-production.py` 生成独立 Cargo 学习包、24 个真实 PostgreSQL 场景输出与来源摘要；`--check` 运行 4 个 Rust 测试、Clippy、每轮 62 个独立 Rust CLI 进程，并解压最终下载包重新编译复验。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson P04`。需要 PostgreSQL 18 服务端工具（含 pg_dump/pg_restore），演练自动创建与清理两个隔离集群；验证 fixture 授权、迁移回滚、容量边界、死亡接管、旧执行者拒写与逻辑备份恢复。时延只报告当次口径，不作为跨平台快照比较；未验证真实认证、模型质量、长期吞吐、远程副作用或完整事故 RTO/RPO。
+R18 工作区隔离由 `verify-agent-longrun-adk.py --lesson R18` 检查：worktree 管理器是应用代码，调用真实 git（隔离的空配置、固定提交时间，只在临时目录里建专用仓库）；每项任务的 Agent 用 adk-devtools 的 `DevToolset`（Beta），bash 关闭；租约用 `InMemoryLeaseStore` 加注入的 `ManualClock`，在工具策略里核对。需要本机有 git。
 
-P03 模型协议与质量评估使用 `python3 scripts/verify-agent-evaluation.py` 生成两库独立学习包、27 个协议 / 宿主场景和 24 次带标签任务的输出与证据；`--check` 重跑 10 个 Rust 测试、Clippy、每轮 80 个真实本地 HTTP 请求、消息配对、独立判分与文件核对，再独立解压最终包离线编译复验。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson P03`。夹具响应确定性生成，三次重复只检验复现性；时延快照保留实际样本但不作逐字重现要求，真实服务与费用另验。
+P04 生产准入与演练由 `verify-agent-capstone-adk.py --lesson P04` 检查：程序用 `P04_PG_BIN`（没有设时用 `P01_PG_BIN`）自建两个临时集群（数据面、控制面），每一步一个子进程；签名审计用固定种子的 Ed25519 密钥以便复现。按 D-15 保留 PostgreSQL 演练（启动时的表结构版本检查、应用迁移回滚、备份恢复），需要 `pg_dump` / `pg_restore`。
 
-P05 固定工作流与目标控制使用 `python3 scripts/verify-agent-goals.py` 生成独立 Cargo 学习包、22 个控制场景输出与来源摘要；`--check` 重跑 11 个 Rust 测试、Clippy、每轮 24 个独立 CLI 进程（含 2 个拒绝检查），并解压最终下载包离线重新编译、复验。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson P05`。实验验证单进程固定流程、真实文件独立验收、反馈修复、共享累计预算、停滞上限与交接记录；执行者采用确定性脚本，取消标记在调用前注入，真实 provider、两库接线、跨进程恢复与外部副作用另验。
+P03 模型协议与质量评估由 `verify-agent-capstone-adk.py --lesson P03` 检查：模型客户端是 adk-model 的 `DeepSeekClient`（feature `deepseek`，非流式），经真实本机 HTTP 连到同进程的 Rust 夹具（`src/fixture.rs`）；评估用 adk-eval（feature `statistics`）与评估集 `startup-v1.test.json`。超时场景用真实时钟（连接 0.5 秒、空闲 0.4 秒），全部场景约 5 秒。`live` 子命令连真实 DeepSeek 服务，验证器不运行。TinyLLM 第 44 章的 Python 移植按旧版 P03 写成，旧版的 `lab.py` 与 `cases.json` 冻结在 `scripts/data/tinyllm/p03-v1/`，由 `verify-tinyllm-agent-port.py` 使用。
 
-P06 Agent RSI 使用 `python3 scripts/verify-agent-rsi.py` 生成有限策略实验的九次运行、来源摘要与标准库学习包；`--check` 重跑 4 项 Rust 测试、Clippy、两个 CLI 拒绝路径，并解压最终包独立复验。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson P06`，同时生成全书审查示意图。题目全部公开，验证集用于选择；它验证有界门控与本地发布，不代表递归元改进或泛化通过。
+P05 固定工作流与目标控制由 `verify-agent-capstone-adk.py --lesson P05` 检查：外层固定步骤是应用代码，执行循环是 `LoopAgent`（执行者 `LlmAgent` + 验收者 `CustomAgent`），预算用 `RunBudget` 加应用的累计额度；对照场景用 adk-harness（Beta，`default-features = false, features = ["runner"]`）的 `UntilCheckAgent`，`until` 命令经 `HostLauncher` 真的运行（需要 `sh` 与 `grep`）。目标状态的镜像带时间戳，轨迹里不打印。
+
+P06 Agent RSI 由 `verify-agent-capstone-adk.py --lesson P06` 检查：候选策略是 `CustomAgent`，判分用 adk-eval（feature `statistics`）与 `evals/` 下的三个 `.test.json`，逐题回归用 `BaselineStore`；晋升门、修订文件与 `CURRENT` 指针是应用代码。概念图 `p06-improvement-levels.svg` 与数据图都由 `learn-agent-rust-capstone-adk-figures.py` 生成；课程审查的 `review-*.svg` 改由 `generate-learn-agent-rust-figures.py --lesson review` 生成（CI `check-agent-course-review.yml`）。
 
 全书教学覆盖表用 `python3 scripts/review-learn-agent-rust.py` 更新，`--check` 检查章结构、配图 / 片段入口、折叠格式及逐章迁移题；这些检查不运行历史章节实验。迁移题作者数据在 `scripts/data/learn-agent-rust/review-prompts.json`，修改相应内容时两处同步。技术更新记录一手资料、查阅日期、版本和未验收边界，见课程技术跟踪页。
 
@@ -259,7 +261,7 @@ python3 scripts/check-agent-experiment-download.py      # 解压最终 zip，重
 npm run docs:build
 ```
 
-原验证器负责各章正常与故障场景、正文输出及章节包；独立包 `run.py test --all` 负责格式、Rust 测试、Clippy 和清单登记的演示，其中 P01/P03/P04/P05 调用完整 Python 本地套件。两者范围分别报告。P01/P04 需要 PostgreSQL 18 工具，显式跳过时记录 skipped，不能称为全章通过；P03 默认只用本地 fixture，真实 provider 调用另外验收。
+原验证器负责各章正常与故障场景、正文输出及章节包；独立包 `run.py test --all` 负责格式、Rust 测试、Clippy 和清单登记的演示，均由各章 Rust 程序自己驱动。两者范围分别报告。P01/P04 需要 PostgreSQL 服务端工具，显式跳过时记录 skipped，不能称为全章通过；P03 默认只用本地 fixture，真实 provider 调用另外验收。
 
 ### 对照实验的写法
 

@@ -6,7 +6,7 @@
 > **怎样维护本文件：** 每完成一项工作，更新第 9 节状态表；每做出一个取舍，追加到第 10 节决策记录；每次查阅上游，更新第 2 节基线并在第 11 节记一笔。不要删除旧决策，改判时写新条目并注明替代了哪一条。
 
 - 创建日期：2026-11-27
-- 当前阶段：阶段 4 完成（6.4 节）。已迁移：第 0–23 章（R00–R10、G01–G03、K01、K02、D01–D08）与专题 2（P02，按 D-10 在阶段 6 整章重写）；全书代码库已重新打包（`package-agent-experiments.py --check` 通过）。下一步：阶段 5（R11–R18）
+- 当前阶段：阶段 5 完成（6.5 节）。已迁移：第 0–31 章（R00–R18、G01–G03、K01、K02、D01–D08）与专题 2（P02，按 D-10 在阶段 6 整章重写）；全书代码库已重新打包（`package-agent-experiments.py --check` 通过）。阶段 6 进行中（计划见 6.6 节）
 - 上游基线：adk-rust `main` @ `98515241133d24f7e41f8fd272649035416a142f`（2026-11-26，workspace 版本 3.0.0，未发布）；唯一登记处是 `scripts/learn-agent-rust-adk.json`
 
 ---
@@ -334,11 +334,89 @@ D01–D08 全部迁移上线。八章共用新验证器 `scripts/verify-agent-pa
 
 R18 依赖 Beta 的 devtools，放在本阶段最后。
 
+#### 5.1 计划（2026-11-28 制定）
+
+**现状。** 八章里只有 R15 用 graph-flow + langchain-rust；其余七章只用标准库、serde、rusqlite、chrono、Tokio，**都没有接过任何 Agent 框架**。所以本阶段多数章节不是“换框架”，而是第一次把应用自建的机制换成 ADK-Rust 的持久化运行设施，同时保留框架不管的应用契约。旧实验场景很多（R11 21、R12 26、R13 14、R14 27、R15 22、R16 28、R17 25、R18 19），按“框架接管的删、应用契约留下、框架新行为补”重排。
+
+**3.0 里对应的设施（已在固定源码核实）：**
+
+| 设施 | 位置 | 说明 |
+| --- | --- | --- |
+| `ErrorCategory`、`is_retryable`、`RetryBudget`、`LlmAgentBuilder::default_retry_budget` / `circuit_breaker_threshold`、`outcome_unknown`、`RunBudget` | adk-core、adk-agent | 分类自带“可否重试”；`ResourceExhausted`、`Conflict` 明确不可原样重试；退避带随机抖动 |
+| `DurableRunStore`（`NewRun` 幂等键、并发键、`OnConflict::{Reject, Enqueue, Interrupt}`、`max_attempts`、`not_before`、`claim` / `heartbeat` / `wait` / `wake` / `finish` / `request_cancel`） | adk-core `run_store`；`SqliteRunStore`（adk-session `sqlite`） | 每次 claim 纪元加一，旧纪元写入得 `run_store.stale_epoch`；可注入 `Clock` |
+| `DurableWorker`、`DurableSubagents`、`WorkerHandle` | adk-server `background` 特性（Stable，但带 axum 等依赖） | 认领、心跳（ttl/3）、取消、超期接管、挂起审批后 `wait`/`wake`、`with_clock` |
+| `ScheduleStore`（`ScheduleSpec::{Cron, At, Every}`、`MissedFirePolicy::{Skip, FireOnce, CatchUp(n)}`）、`DurableScheduler`、`ManualClock` | adk-core `schedule`（cron 需 `cron` 特性）、`SqliteScheduleStore`、adk-server | 每个触发时刻一个幂等键 `schedule:{id}:{时刻}`，`advance` 按修订号 CAS；夏令时跳过的时刻不触发、重复的只触发一次 |
+| `LeaseStore`（`acquire` / `renew` / `release`，纪元栅栏 `lease.stale_epoch`） | adk-core `lease`、`SqliteLeaseStore` | 过期未被接管的租约原持有者仍可续 |
+| `TeamSpec` 的历史 / 上下文 / 状态写键 / 合并冲突、`TeamBudget`、生命周期钩子、终止策略、熔断、`Retry` / `Fallback`、关系审批 | adk-agent `team` | D05 已讲委派 / 交接 / 回执，R15、R16 只讲没讲过的部分 |
+| `Workspace` / `DevToolset`（路径约束、只读、bash 开关） | adk-devtools（**Beta**） | 不管 git worktree；worktree 的创建与回收仍是应用的事 |
+
+**逐章方案：**
+
+- **R11 错误分类与恢复（第 24 章）**：模型与工具的失败按 `ErrorCategory` 分类，看 `is_retryable`；`default_retry_budget` 的重试次数与退避、熔断（同一次运行内连续失败后短路）、`ToolEffect::NonIdempotent` 不自动重试、超时后 `outcome_unknown`、`RunBudget` 用完不重试；`Retry-After`、截止时间、恢复后沿用账本等**旧版应用契约保留**（框架没有对应），用暂停的 Tokio 时钟消除抖动带来的不确定。单进程。
+- **R12 任务系统（第 25 章）**：业务任务（稳定 ID、依赖图、合法迁移）仍由应用建模；每个可执行的任务以 `NewRun` 进 `SqliteRunStore`：幂等键防重复入队、并发键 + `OnConflict` 处理“同一件事又来一次”、`max_attempts` 与可重试失败、取消。讲清业务任务、durable run、图节点三者的区别。保留多进程与崩溃场景（每条命令一个进程，在写入前后被杀）。
+- **R13 后台任务（第 26 章）**：慢工具改为后台运行：入队 → `DurableWorker` 认领执行 → 可查询（`RunRecord` 状态）→ 可取消（`request_cancel` 由下一次心跳看到，取消与完成的竞争）→ 容量（`with_max_concurrent_runs`）→ 关闭（`WorkerHandle`、`Runner::close`）。补“进程重启后旧运行被接管”。
+- **R14 定时调度（第 27 章）**：应用自写的调度器换成 `SqliteScheduleStore` + `DurableScheduler` + `ManualClock`：cron 在具名时区（夏令时跳过与重复）、`MissedFirePolicy` 三种、多副本只入队一次（幂等键 + CAS）、崩溃在入队与推进之间、入队不等于完成。旧版的“扫描游标与入队同一事务”改由框架的幂等规则覆盖，写清差别。
+- **R17 自主工作者（第 30 章）**：多个 `DurableWorker` 进程认领同一队列：原子认领、纪元栅栏、心跳续约、超期接管、旧纪元写入被拒（`run_store.stale_epoch`）、卡住的工作者被丢弃执行；`LeaseStore` 作对照（调度器领导权一类的资源）。保留“业务幂等与所有权分开”（与 P02 呼应）和四进程竞争。
+- **R15 Agent 团队（第 28 章）**：唯一一章从 graph-flow + langchain-rust 换过来。`TeamSpec` 团队：成员私有历史（`TeamHistoryPolicy`）、共享 `TeamBudget`、`state_write_keys` 与 `RejectConflicts`、生命周期钩子拦截、`TeamTerminationPolicy`、并发上限与取消。旧版的有界邮箱、收件回执在 ADK 里没有对应，按 D-13 移到 R16。
+- **R16 团队协议（第 29 章）**：框架提供的：关系审批（`approval: required` 走工具确认）、`timeout_ms`、熔断、`Retry` / `Fallback`、取消与 `close`；框架没有的：请求 ID 与收发身份、计划修订绑定的审批、截止时间写入点检查、关闭握手。后者在 ADK 之上用少量应用代码实现，验证二者接缝。
+- **R18 工作区隔离（第 31 章）**：git worktree 的创建、绑定、五项清理检查保持为应用代码（真实 git）；每个尝试的 Agent 用 `DevToolset` 限定在自己的 worktree（路径越界、只读、bash 关闭），所有权改用 `LeaseStore` 的纪元代替旧版自造的 owner + epoch。adk-devtools 是 Beta，正文标注。
+
+**共用设施：** 照阶段 4 的做法写一个共用验证器 `scripts/verify-agent-longrun-adk.py`（`LESSONS` 表 + `extra=` 多进程 / 崩溃钩子 + `files=`），一个配图脚本，一个 CI 工作流替换现有 7 个（R18 原来没有工作流）；每章仍走：工程 → 验证器 → 正文 → 配图 → 源码对照 → 登记 → 审查子代理 → 审计。第六、七部分没有独立导读页，只改 `index.md` / `learning-path.md` 的部分简介与迁移范围。
+
+**顺序：** R11 → R12 → R13 → R14 → R17（共用持久化运行设施，逐章加深）→ R15 → R16 → R18（Beta 最后）。
+
+**风险：** adk-server 带 axum 等依赖，R13 / R14 / R17 冷编译更慢，沙盒磁盘要按章清理；多进程与杀进程场景要在 Linux 沙盒和 macOS 上都跑过；`RetryBudget` 的退避带随机抖动，轨迹里不能打印具体等待时长；R12 / R17 都用 `DurableRunStore`，边界要按上面的分工写死，避免两章重复。
+
+### 6.5 阶段 5 的执行记录（2026-11-28 ~ 29）
+
+R11–R18 全部迁移上线（按 5.1 的顺序 R11 → R12 → R13 → R14 → R17 → R15 → R16 → R18），每章一轮审查子代理后修正，`verify-agent-experiments.py --lesson` 逐章 PASS（共用验证器最后一次修改后全部重跑）。八章共用验证器 `scripts/verify-agent-longrun-adk.py`（`LESSONS` 表；`extra=` 生成多进程 `disk` 记录，`files=` 打包集成测试）、配图脚本 `scripts/learn-agent-rust-longrun-adk-figures.py`、CI `check-agent-longrun.yml`；删除 7 个旧验证器、7 个旧配图脚本、6 个旧工作流和旧 `*-lab.zip`。场景数：R11 21→14、R12 26→14、R13 14→10、R14 27→14、R15 22→9、R16 28→14、R17 25→8、R18 19→12，合计 95 个场景、33 项 Rust 测试。
+
+**实测到的框架事实（写进各章）：**
+- 重试（R11）：`LlmAgent` 只对只读 / 幂等工具按 `RetryHint` 重试，不看 `Retry-After`；`RunBudget` 数逻辑调用不数重试；熔断按运行计；模型错误不重试，`FallbackLlm` 换模型。
+- 运行队列（R12、R13、R17）：恢复计入 `max_attempts`；栅栏写要求纪元与 running 状态同时匹配；`DurableWorker` 每 ttl/3 心跳，Agent 运行另有租约栅栏（模型 / 工具调用前后核对最后一次心跳），过期就丢下这次尝试；接管时按动作账本把没结果的调用答成 `outcome_unknown`。暂停的 Tokio 时钟下 sqlx 连接池会超时，R13 改用内存存储。
+- 调度（R14）：存储的 upsert 不解析 cron；相同定义的 upsert 不改修订号；先入队后推进，幂等键是 `schedule:{id}:{UTC 时刻}`；重新注册必须沿用存着的下一次触发时刻。
+- 团队（R15、R16）：委派的历史投影复制已完成的对话（含本轮用户的话），`last n` 截取后由委派请求顶替最后一条用户消息；别的成员的话以用户角色加引用标记出现；团队钩子与关系审批都和“这一轮从哪个 Agent 开始”有关。
+- 工作区（R18）：`DevToolset` 只读时不提供写工具；`edit_file` 有读写记录检查，`write_file` 默认没有；`LeaseStore::current()` 对过期未被获取的租约返回 `None`。
+
+**上游问题（续 6.4 节编号）：**
+11. `SchedulerTick::rejected` 的注释写“`Skip` policy”，实际对应 `OnConflict::Reject`（文档）。
+12. 卡住的工作者醒来后，工具返回、过租约栅栏之前先写动作账本 `complete`，账本可能被记成成功，而会话里接管方已答成 `outcome_unknown`；接管时只在会话里答、不写账本，`complete` 不带纪元（R17）。
+13. `AgentTool` 转发子事件时保留 `state_delta`，Runner 直接写进调用方会话，绕过 `stateWriteKeys` 与 `RejectConflicts`（R15，应用用 `on_event` 插件绕开）。
+14. `RejectConflicts` 只比较已写入调用方会话的值，并行兄弟委派能否被拦取决于时序（R15）。
+15. 第二轮起 Runner 把用户输入直接交给上一轮最后发言的成员，团队的根与 `Team` 层生命周期钩子不再执行（R15）。
+16. 挂起的委派审批记在那一轮起点的执行身份下，第二轮从成员开始时恢复被拒、决定作废，新调用又要再批（R16，应用用不支持转交的外壳 Agent 绕开）。
+17. 关系的 `timeoutMs` 文档写“Per-attempt”，实际经 `timeout_override` 由调用方对整次委派计时，超时答 `outcome_unknown`，`retryThenFallback` 不接手（R16）。
+18. adk-tool `mcp/mod.rs` 文档说 `Auto` 只在 `METHOD_NOT_FOUND` 时回退、探测没有超时，与 rmcp 3.10 的实际行为不符（R19）。
+19. 要批准的调用先在会话里留一条“等待批准”的占位结果，与调用 ID 配对；批准后恢复执行时进程退出，`recover_unanswered_calls`（`InFlightCalls::observe` 把任何配对的回答都算已回答）看不到它，动作账本里的开始记录也不被查，恢复补 0 个调用（R20，应用靠对账产物绕开）。
+
+**其他：** `index.md`、`setup.md`、`graph-orchestration.md` 的迁移范围改为第 0–31 章，`setup.md` 新增第 24–31 章的准备说明，总览页实践状态表更新 R11–R18；`course-conventions.md` 的 R11–R18 段落改写。沙盒里 VitePress 构建内存不足（Node OOM），站点构建要在 Mac 上跑；`check-doc-snippets.mjs` 只报“未跟踪文件”，需要先 `git add`。
+
 ### 阶段 6 · 第八、九、十部分（R19、R20、P01–P06）
 
 P02 按 D-10 整章重写，和 P01 一起设计持久存储布局。
 
 R19 同时完成 MCP 2026-07-28 迁移，更新 `technology-radar.md` 第 2 节。R20 接入 K01。
+
+#### 6.6 计划（2026-11-29 制定）
+
+**环境核实：** 沙盒没有 root，但可以 `apt-get download` + `dpkg -x` 解出 PostgreSQL 14 在用户目录运行（`initdb -A trust`、Unix 套接字 + 端口）；Mac 上是 18，上游 CI 测 17，文档写 13 以上。所以 P01 / P04 的验证器**不锁主版本**，只记录版本，按需要的特性（`gen_random_uuid` 等）检查下限。rmcp 在固定源码里已是 **3.10.0**（安全底线升级），R19 / R20 的旧锁定 `=3.9.0` 要改。
+
+**逐章方案（详细调研见本次会话的两份调研记录，结论如下）：**
+
+- **R19 MCP 外部工具（第 32 章）**：客户端换成 adk-tool `McpToolset`（feature `mcp`，Stable）；生命周期三种模式 `ClientLifecycleMode::{Initialize, Auto, Discover}`（2026-07-28 修订）、发现上限 `McpDiscoveryLimits` / `McpSchemaLimits`、过滤、`PrefixedToolset` 改名、`mcp_tool_effect` 按注解映射副作用、确认走统一受控路径（指纹含 `origin`）、`Runner::close` 回收子进程；服务端用 `adk_tool::mcp::server::McpServer`（feature `mcp-server`）或直接 rmcp `server`，故障夹具（脏 stdout、循环游标、超大 schema）用裸 rmcp。约 14 个场景，全部本机 stdio 子进程。顺带更新 `technology-radar.md` 第 1、2 节。
+- **P05 固定工作流与目标控制（专题 5）**：主线 `SequentialAgent` / `LoopAgent`（执行者 + 检查者）+ 独立验收，`RunBudget`；对照 adk-harness（Beta，`default-features=false, features=["runner"]`）的 `GoalSpec` / `UntilCheckAgent`（真的跑一条命令）。应用保留：冻结的契约、进度度量、可修复 / 阻塞的区分、交接记录。约 12 个场景。
+- **P03 模型协议与质量评估（专题 3）**：模型客户端换成 `OpenAIClient::compatible`（本机 HTTP 夹具），评分换成 adk-eval `Evaluator`（轨迹、精确匹配、rubric + 脚本评审、多次运行、`AbComparator` 的 Wilcoxon）。要写进正文的坑：默认相似度是 Jaccard、出错的用例会被 A/B 悄悄丢掉、小样本永远不显著、缺失的 usage 记成 0。约 12 个场景。
+- **P06 Agent RSI（专题 6）**：候选策略变成规则 Agent，dev / val / test 三个 `.test.json`，`BaselineStore` + `check_regressions` 作发布门，`AbComparator` 作对照；策略搜索、父版本 / 评估器 / 权限检查、版本指针与回滚仍是应用代码；`PromptOptimizer` 只用一个评估集，正好演示过拟合。约 10 个场景。
+- **P01 PostgreSQL 检查点（专题 1）**：adk-session `postgres`（会话、运行队列、动作账本、租约）与 adk-graph `PostgresCheckpointer`；多进程、`pg_ctl -m immediate` 重启、并发迁移、检查点冲突、`graph_version` 由应用检查；`cargo test -- --ignored` 跑 adk-core 的 conformance 宏。约 13 个场景，需要临时 PostgreSQL 集群。
+- **P02 外部操作的可靠性（专题 2，按 D-10 整章重写）**：全部经 Runner + 规则模型，每个场景独立进程；`ToolEffect`、动作账本与 `recover_unanswered_calls` 交给框架，业务操作 ID、Outbox、对账、过期与回执仍是应用代码。和 P01 共用一份 `stores.rs`（`Backend::{Sqlite, Postgres}`，一个库一个连接池）；P01 在 Postgres 上重跑 P02 的几个崩溃窗口。约 14 个场景，附 29 个旧窗口的对应表。
+- **P04 生产准入与演练（专题 4）**：`GovernanceControl`（冻结、跨进程镜像、过期即拒绝）、`AuditTrail` + adk-auth 签名审计（`AuditFailureMode::Block`）、`RunBudget` / `SpendLedger`、adk-telemetry（SQLite 轨迹，离线）、adk-server 的治理端点。更正：只绑 127.0.0.1 是 adk-cli 启动器的默认，不是 adk-server 的。按 D-15 保留 PostgreSQL 演练（迁移回滚、旧读者拒绝、备份恢复）作为第二部分。约 12 个场景。
+- **R20 完整 Agent 集成（第 33 章）**：`Runner::builder()` 组装前面验证过的部件（运行队列、租约、DevToolset、技能、记忆、RAG + 引用护栏、清单、审查子 Agent、共享预算、策略与审批、插件、MCP、动作账本）；独立验收、终态提交、worktree 管理仍是应用代码。约 12 个场景，需要 git 与一个本机 MCP 子进程。放在最后，等其他章节的事实都定下来。
+
+**共用设施：** 一个共用验证器 `scripts/verify-agent-capstone-adk.py`（同 6.5 的 `LESSONS` 表，`extra=` 挂多进程 / HTTP 夹具 / PostgreSQL 集群，`files=` 打包夹具脚本），一个配图脚本，一个 CI 工作流 `check-agent-capstone.yml`（P01 / P04 的 PostgreSQL 场景在 CI 里用 `postgres:17` 服务容器，见 D-16）。
+
+**顺序：** R19 → P05 → P03 → P06 → P01 → P02 → P04 → R20。
+
+**风险：** adk-server、mcp-server、signed-audit（aws-lc）、telemetry 会让冷编译变慢；同一进程只能初始化一次 telemetry 订阅者；暂停的 Tokio 时钟下 sqlx 连接池会超时（R13），涉及 SQL 存储的场景用 `ManualClock`；`BaselineStore` 的时间戳、adk-eval 的 HashMap 顺序要在证据里规整；PostgreSQL 的表名固定、不带 schema，每个场景用独立数据库。
 
 ### 阶段 7 · 第十一部分新章（X01–X06）
 
@@ -405,22 +483,22 @@ R19 同时完成 MCP 2026-07-28 迁移，更新 `technology-radar.md` 第 2 节�
 | D06 | 完成（7 → 8，含 3 个 adk-retry-reflect 场景） | 完成 | 完成（8 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成 | 完成（`adk3`、CI） |
 | D07 | 完成（7 → 8，另有独立进程记录） | 完成（SQLite 会话 + 审批记录） | 完成（8 场景 × 2 次一致、4 测试、多进程记录） | 完成（已审查并修正） | 完成 | 完成（`adk3`、CI） |
 | D08 | 完成（9 → 7，另有 live fixture 与对照自检） | 完成（含 `live_fixture.py`、`model_compare.py`） | 完成（7 场景 × 2 次一致、4 测试、live fixture、36 项对照自检） | 完成（已审查并修正） | 完成 | 完成（`adk3`、CI） |
-| R11 | — | — | — | — | — | — |
-| R12 | — | — | — | — | — | — |
-| R13 | — | — | — | — | — | — |
-| R14 | — | — | — | — | — | — |
-| R15 | — | — | — | — | — | — |
-| R16 | — | — | — | — | — | — |
-| R17 | — | — | — | — | — | — |
-| R18 | — | — | — | — | — | — |
-| R19 | — | — | — | — | — | — |
-| R20 | — | — | — | — | — | — |
-| P01 | — | — | — | — | — | — |
-| P02 | 过渡完成（原 29 保留 + ADK 6）；按 D-10 阶段 6 整章重写 | 完成（`adk/` 子工程） | 完成（29 + 6 场景，ADK 部分 2 次一致） | 完成（新增第 9 节，已审查并修正） | 原有 2 张不变 | 完成（`adk3`、代码库、导读说明） |
-| P03 | — | — | — | — | — | — |
-| P04 | — | — | — | — | — | — |
-| P05 | — | — | — | — | — | — |
-| P06 | — | — | — | — | — | — |
+| R11 | 完成（21 → 14：应用自写的重试器、熔断器删除；新增 model-fallback、refusal、empty-answer） | 完成（LlmAgent 重试预算 + 超时 + 熔断 + FallbackLlm，暂停时钟） | 完成（14 场景 × 2 次一致、4 测试，共用 `verify-agent-longrun-adk.py`） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI `check-agent-longrun.yml`） |
+| R12 | 完成（26 → 14：任务板只留依赖；新增 duplicate-submit、recovery-exhausted） | 完成（JSON 任务板 + SqliteRunStore，ManualClock） | 完成（14 场景 × 2 次一致、4 测试、10 个独立进程的 disk 记录） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
+| R13 | 完成（14 → 10：新增 crash-resume、model-retry） | 完成（DurableWorker + InMemoryRunStore + 动作账本，暂停时钟） | 完成（10 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
+| R14 | 完成（27 → 14：游标、事务、存储损坏类删除；新增 missed-catch-up、re-register、paused、overlap、one-shot、lost-race） | 完成（SqliteScheduleStore + DurableScheduler + SqliteRunStore，ManualClock） | 完成（14 场景 × 2 次一致、4 测试、5 个独立进程的 disk 记录） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
+| R15 | 完成（22 → 9：邮箱、回执、消息校验移到 R16；常驻队友改为按边投影上下文；新增写回、冲突、钩子、黑板场景） | 完成（TeamSpec + BlackboardSpec + TeamLifecycleHook + 应用插件） | 完成（9 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
+| R16 | 完成（28 → 14：关闭握手、消息格式类删除；新增委派边的审批、重试与备用、超时、熔断） | 完成（TeamSpec 关系策略 + InMemoryApprovalStore + 外壳 Agent；应用协议四个工具） | 完成（14 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
+| R17 | 完成（25 → 8：自写队列、输入校验、存储损坏类删除；新增 kill-takeover、stall-fenced、三个 LeaseStore 场景） | 完成（多个 DurableWorker 子进程共用 SQLite 运行队列/会话/账本，真实时钟 2 秒租约；SqliteLeaseStore + 写入端纪元检查） | 完成（8 场景 × 2 次一致、5 测试含 1 个起子进程的集成测试、6 个独立进程的 disk 记录） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
+| R18 | 完成（19 → 12：写入线程、重复绑定类删除；新增越界、符号链接、只读、过期编辑、过期续租） | 完成（应用 worktree 管理器 + 真实 git；DevToolset Beta；LeaseStore + ToolPolicy） | 完成（12 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI，原来没有工作流） |
+| R19 | 完成（25 → 17：自写适配器类删除；新增三种握手与回退、注解与自称只读的写、关闭回收） | 完成（McpToolset + rmcp 3.10 服务端，本程序自己当 stdio 服务器） | 完成（17 场景 × 2 次一致、4 测试含 1 个起子进程的集成测试；共用 `verify-agent-capstone-adk.py`） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI `check-agent-capstone.yml`；技术跟踪页第 1、2 节更新） |
+| R20 | 完成（18 → 10：上下文预算、来源校验、调用 ID、模型错误、取消类删除，指向前章；新增篡改的外部数据、批准后中途退出） | 完成（Runner 组装 SqliteRunStore、McpToolset、审查 AgentTool、RunBudget、ToolPolicy + 审批、SQLite 会话与账本；应用管 worktree、验收、终态） | 完成（10 场景 × 2 次一致、3 测试） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（1 张，旧 3 张删除；上游参考图保留） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`） |
+| P01 | 完成（25 → 11 + 37 项上游一致性测试：自写快照、保存身份、格式校验类删除；新增并发建表、工具前退出、一轮中途停库、三工作者认领） | 完成（五个 ADK PostgreSQL 存储共用一个池；程序自建临时集群，每步一个子进程） | 完成（11 场景 × 2 次一致、3 单元测试、37 项一致性测试对着临时集群） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（1 张） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`，`P01_PG_BIN` 取 runner 预装版本） |
+| P02 | 完成（按 D-10 整章重写：29 + 6 → 15；本地事务中间切开、租户、查询故障、时钟回退类删除） | 完成（一个工程：Runner + 非幂等工具 + SQLite 会话 / 账本；应用 Outbox；SQLite 工单服务；每步一个子进程） | 完成（15 场景 × 2 次一致、3 测试） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（1 张，旧 4 张删除） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`；`adk/` 子工程与两个旧验证器删除） |
+| P03 | 完成（27 + 24 → 33：重定向、Content-Type、缺 ID、并行、重复 ID、时延类删除；新增重试与总期限、应用检查层、成本上限、相似度、A/B、用量记 0） | 完成（DeepSeekClient 非流式 + 同进程 Rust 夹具；adk-eval Evaluator / AbComparator / CostTracker） | 完成（33 场景 × 2 次一致、4 测试） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（1 张） | 完成（`adk3`、CI `check-agent-capstone.yml`；TinyLLM 第 44 章改指旧版，旧 `lab.py` / `cases.json` 冻结到 `scripts/data/tinyllm/p03-v1/`） |
+| P04 | 完成（24 → 9：授权与审批、容量准入、租约 fencing 指向第 3 / 22 / 25 / 30 章；新增急停三场景、审计 Block / 签名篡改检测；按 D-15 保留 PG 演练） | 完成（GovernanceControl 镜像 + PostgresGovernanceStateStore；AuditTrail + adk-auth 签名日志；两个临时集群） | 完成（9 场景 × 2 次一致、3 测试） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（1 张，旧 3 张删除） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`） |
+| P05 | 完成（22 → 12：工具、模型失败与取消类删除，指向第 24、26 章；新增 continue-budget 与三个目标引擎对照） | 完成（外层应用步骤 + LoopAgent（执行者 + 验收者）+ RunBudget；对照 adk-harness Beta 的 UntilCheckAgent） | 完成（12 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI `check-agent-capstone.yml`） |
+| P06 | 完成（7 类 × 9 次 → 10：顺序种子删除；新增逐题回归、PromptOptimizer 过拟合、显著性当发布门） | 完成（CustomAgent 候选 + adk-eval Evaluator / BaselineStore / PromptOptimizer / AbComparator；晋升门、修订文件、CURRENT 指针为应用代码） | 完成（10 场景 × 2 次一致、4 测试） | 自审完成（审查子 Agent 遇 API 限流未跑，待补） | 完成（2 张：概念图迁入新脚本、1 张数据图） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`；课程审查 CI 拆为 `check-agent-course-review.yml`，review 图改用 `--lesson review`） |
 | X01 | 不适用 | — | — | — | — | — |
 | X02 | 不适用 | — | — | — | — | — |
 | X03 | 不适用 | — | — | — | — | — |
@@ -451,6 +529,14 @@ R19 同时完成 MCP 2026-07-28 迁移，更新 `technology-radar.md` 第 2 节�
 
 - **D-11（2026-11-28）新增联网搜索章 K02，作为第 12 章紧跟 RAG。** lewislau 认为“非常重要”。原第 12–32 章顺延为 13–33（`lessons.json` 的 `chapter`、各页标题与前后导航、正文里的“第 N 章”引用由脚本按链接目标与数值统一改写，TinyLLM 等其他书里指向本课程的链接一并改）。实验用离线的假搜索后端进验证器；另附可选的真实服务商搜索演示，需要读者自己的 API key，不进验证。
 
+- **D-12（2026-11-28）R13 / R14 / R17 用 adk-server 的 `background`（`DurableWorker`、`DurableScheduler`）：** 它是 Stable，是框架真正的后台与调度实现，但会带进 axum、tower 等依赖，章节工程冷编译更慢、下载包的 `Cargo.lock` 更大。已定：用。只用 adk-core 的存储接口、工作循环自己写，等于又回到“应用自建”，失去迁移的意义。
+- **D-13（2026-11-28）R15 旧版的有界邮箱与收件回执怎么处理：** `TeamSpec` 是“委派 = 调用并等结果”，没有邮箱。已定：R15 只讲 `TeamSpec` 已有的（私有历史、共享预算、状态写键与冲突、生命周期钩子、终止）；邮箱、回执、背压这些消息契约移到 R16，作为“框架没提供、在 ADK 之上自建”的协议层一起验证。
+- **D-14（2026-11-28）R18 的深度：** adk-devtools 是 Beta，且不管 git worktree。已定：worktree 创建、绑定、清理检查继续用应用代码和真实 git；Agent 的文件工具用 `DevToolset` 限定在各自的 worktree；所有权改用 `LeaseStore` 的纪元。正文标 Beta，3.2 前不扩写。
+
+- **D-15（2026-11-29）P04 保留真实 PostgreSQL 演练：** 前半用框架的准入设施（冻结、签名审计、预算、遥测），后半保留迁移前滚 / 回滚、旧读者拒绝、备份恢复到另一个集群的 PostgreSQL 演练（框架不管迁移与备份），`requires_postgres` 仍为真。
+- **D-16（2026-11-29）PostgreSQL 不锁主版本：** 验证器只记录版本、按用到的特性检查下限；沙盒用 14 验证，Mac 上是 18；CI 用 `postgres:17` 服务容器跑 P01 / P04。
+  - **执行时调整（2026-11-29，P01）：** P01 要 `pg_ctl -m immediate` 停掉再重启数据库，服务容器做不到，所以改为程序自己用 `P01_PG_BIN` 的 `initdb` / `pg_ctl` 建临时集群；CI 用 runner 预装的服务端工具（`/usr/lib/postgresql/*/bin` 里最新的一个），不再用 `postgres:17` 服务容器。版本只打印在验证日志里，不写进受检的证据文件（否则不同机器的 `--check` 会对不上）。
+
 ### 待决（需要 lewislau 拍板）
 
 - ~~**D-11 是否新增“联网搜索”专题**~~（已定，见上）：目前没有章节讲联网搜索。ADK-Rust 有服务商执行的 `GoogleSearchTool`（Gemini）、`WebSearchTool`（Anthropic）与各家原生搜索（都要 API key），以及 adk-harness 的 `web_search`（由应用实现 `SearchProvider`，结果放进标明不可信的区块）。建议：用 `web_search` 配一个假的 `SearchProvider` 写一章离线可复现的实验（不可信结果、带链接引用、结果里的注入），真实服务商搜索作为可选演示。
@@ -474,6 +560,24 @@ R19 同时完成 MCP 2026-07-28 迁移，更新 `technology-radar.md` 第 2 节�
 - **2026-11-28** 按 D-11 新增第 12 章 K02 联网搜索（adk-harness 受管 `web_search`，10 场景、6 测试、审查后修正 14 处），原第 12–32 章顺延为 13–33（审查确认链接与标题无错位）。`verify-agent-experiments.py --lesson` 修正：新章节的检查记录也写入（原先只替换已有行）。14 个工作流的 `actions/cache` 升到 v5（Node 24，消除 Node 20 弃用警告）。全书代码库打包仍只差 P01 的检查记录（需 PostgreSQL 18，在 Mac 上复跑）。开始阶段 4。
 
 - **2026-11-28** 阶段 4 完成（6.4 节）：D01–D08 迁移上线（66 场景、32 测试），每章审查后修正；旧验证器删除；第五部分导读重写并加 ADK 对照与 workflow agents / adk-graph 选择；全书代码库重新打包并 `--check` 通过。新增上游问题 #8–#10。
+
+- **2026-11-28** 制定阶段 5 计划（5.1 节）：核实 3.0 的错误分类与重试、`DurableRunStore`、`DurableWorker` / `DurableScheduler`、`ScheduleStore`、`LeaseStore`、团队设施与 adk-devtools；逐章方案、共用验证器与顺序；新增 D-12 ~ D-14，lewislau 同日同意。
+
+- **2026-11-28** 阶段 5：R11–R14 迁移上线，每章一轮审查并修正，`verify-agent-experiments.py --lesson` 逐章 PASS。共用验证器 `verify-agent-longrun-adk.py`、配图脚本 `learn-agent-rust-longrun-adk-figures.py`、CI `check-agent-longrun.yml`。R14 发现：存储的 upsert 不解析 cron（坏 cron 到第一次 tick 才被暂停），启动时重新注册必须沿用存着的下一次触发时刻与暂停标记；上游文档小问题 #11：`SchedulerTick::rejected` 注释写“`Skip` policy”，实际是 `OnConflict::Reject`。
+- **2026-11-28** R17 迁移上线：工作者场景由程序另起子进程，各跑一个 `DurableWorker`，真实时钟、2 秒租约、SIGKILL 与同步卡住；`LeaseStore` 场景配应用自写的纪元写入端。发现：卡住的工作者醒来时，工具里的外部写入已经落地；框架在工具返回后、过租约栅栏前先写动作账本的结果（`complete`），所以旧执行者很可能把账本那一条记成成功，而会话里接管方已答成 `outcome_unknown`（与心跳谁先完成有竞争，未打印），记为上游问题 #12：接管时只在会话里答 `outcome_unknown`、不写账本，账本的 `complete` 不带纪元。同步阻塞的工具会让心跳一起停（心跳与执行在同一个 `select!` 里）。
+- **2026-11-28** R15 迁移上线（按 D-13 只讲 TeamSpec 的边界，邮箱与回执移到 R16）。新增上游问题：#13 `AgentTool` 转发子事件时保留 `state_delta`，Runner 直接写进调用方会话，绕过 `stateWriteKeys` / `RejectConflicts`（章节用 `on_event` 插件绕开）；#14 `RejectConflicts` 只比较已写入调用方会话的值，并行兄弟委派能否被拦取决于时序（替身模型下都通过）；#15 第二轮起 Runner 直接把用户输入交给上一轮最后发言的成员，团队根与 `Team` 层生命周期钩子不再执行。其他事实：委派历史投影复制已完成对话（含本轮用户话），`last n` 截取后由委派请求顶替最后一条用户消息；别的成员的话以用户角色加引用标记出现。
+- **2026-11-28** R16 迁移上线（关系策略 + 应用协议；邮箱按 D-13 并入）。新增上游问题：#16 挂起的委派审批记在那一轮起点的执行身份下，第二轮 Runner 从成员开始（#15）时恢复被拒、决定作废，新调用的指纹含新身份又要再批；绕法是不支持转交的外壳 Agent 让每轮从同一起点开始（只转发 `run`，真实项目要转发其他钩子）；#17 `timeoutMs` 文档写 per-attempt，实际经 `timeout_override` 由调用方 LlmAgent 对整次委派计时，超时答 `outcome_unknown`，`retryThenFallback` 不接手。熔断状态随委派工具每轮重建，`resetAfterMs` 用真实时钟。
+- **2026-11-28** R18 迁移上线（按 D-14，adk-devtools 标 Beta）。事实：`DevToolset` 只读时不提供写工具、bash 两处开关都要允许；路径先按字面再沿符号链接检查；`edit_file` 要求同会话同 Agent 读过且未变（`devtools.not_read` / `devtools.stale`），`write_file` 默认不查，带 `expect_sha256` 才查；读写记录默认在 `Workspace` 内存里。工具策略里用 `LeaseStore` 核对纪元，`current()` 对过期未被获取的租约返回 `None`，要先 `renew`。git 命令需 `env_clear()`，防止继承的 `GIT_DIR` 等把命令引到别的仓库。
+- **2026-11-29** 阶段 5 完成（6.5 节）：R11–R18 全部迁移上线，八章审计逐章 PASS，全书代码库重新打包并 `--check` 通过；新增上游问题 #11–#17。
+- **2026-11-29** 制定阶段 6 计划（6.6 节）：两份调研（R19/R20/P01/P02、P03–P06），沙盒里解出 PostgreSQL 14 可用；新增 D-15、D-16，lewislau 同日选择推荐项。
+- **2026-11-29** R19 迁移上线（阶段 6 第一章）：共用验证器 `verify-agent-capstone-adk.py`、配图脚本 `learn-agent-rust-capstone-adk-figures.py`、CI `check-agent-capstone.yml`。事实：默认 `initialize` 对新版服务器谈下 2025-11-25；rmcp 3.10 的 `Auto` 在普通 JSON-RPC 错误或 10 秒无响应时回退，对方回“版本不支持”时只在客户端偏好版本里重协商、不回退到 `legacy_version`；注解决定重试与并发，宿主按自己的名单要求写操作审批，批准后的重试仍按注解（自称只读的写批准一次写三次）；取消通知是建议性的；rmcp 跳过非法 JSON 行。上游问题 #18：adk-tool `mcp/mod.rs` 文档说 `Auto` 只在 `METHOD_NOT_FOUND` 回退且探测无超时，与 rmcp 3.10 不符。
+- **2026-11-29** P05 迁移上线：外层四步（准备冻结合同 → 执行循环 → 独立验收 → 完成或交接）是应用代码，不用 `SequentialAgent`（内层上报会让外层也停，见 D08）；循环是 `LoopAgent`，验收者每轮重读文件，满足 / 受阻 / 停滞（对的字段没超过此前最好）就上报。事实：`LoopAgent` 轮数用完时安静结束；`RunBudget` 在调用前检查、达到上限即拒；`Runner` 只在 `RunConfig::budget_tracker` 为空时每次运行新建计数器，调用方可传入同一个计数器跨运行共用（内存里）；`UntilCheckAgent` 可同时配 `until` 与评分标准（命令通过后才评分），完成、轮数或评分次数用完、被取消都上报；目标引擎的停滞检测要挂 adk-kernel，且是挂起而非上报；`GoalStatus` 只有四种。
+- **2026-11-29** P03 迁移上线：客户端用 adk-model `DeepSeekClient`（feature `deepseek`，比 6.6 计划的 `OpenAIClient::compatible` 轻，且旧版 live 端点就是 DeepSeek），`StreamingMode::None`；夹具改为同进程 Rust（`src/fixture.rs`）。事实：默认重试 3 次（250 ms 起翻倍），429 / 5xx / 响应头超时都重试，读正文时的空闲超时不重试；只有连接与空闲超时，无总期限，`RunBudget` 墙钟只在调用前查；不跟随重定向；非流式正文无大小上限；回答的 `model` 字段被丢弃、消息 `role` 不查、负数用量照收；`finish_reason=length` → `MaxTokens` 但这一轮照常结束；空 choices → `model.empty_response`；坏参数 not_run 并告诉模型；未知工具回 `Tool X not found`；成本上限 + 没报用量 → `budget.cost_unknown`。adk-eval：`EvaluationConfig::default()` 的 `collect_turn_details` 是 false（serde 默认 true）；Jaccard 按空白切词；`custom` 判分项不被计算；`AbComparator` 任一边出错的用例整对跳过、`total_cases` 照算全部；Wilcoxon 正态近似 3 对全胜 p=0.181，6 对才 <0.05；`CostTracker` 把没报的用量记 0。TinyLLM 第 44 章依赖旧 P03 的 `lab.py`：冻结到 `scripts/data/tinyllm/p03-v1/`，`verify-tinyllm-agent-port.py` 改读那里，正文改指 git 标签 `learn-agent-rust-v1`。
+- **2026-11-29** P06 迁移上线：五种候选策略各是一个 `CustomAgent`，三个 `.test.json`（开发 / 验证 / 测试），`Evaluator` 逐字判分；晋升门是应用代码（结构检查在判分前、判分扣额度、开发不退步且验证严格提高、`BaselineStore::check_regressions` 逐题对照发布基线）。新增 NoNegative：总分过门但两道旧题变错，被基线拒绝。事实：`BaselineStore` 没有基线文件时报错不放行，缺用例也算回归；`PromptOptimizer` 只在一个评估集上爬坡、分数 > 最好才保留、到 `target_threshold`（默认 0.9）就停并写输出文件，评分是各判分项平均；本章替身优化模型提 Trim→Memorize 即停在 Memorize（验证 1/4）。旧 `learn-agent-rust-review-figures.py` 同时生成 review-*.svg：P06 部分移走，review 图改由 `--lesson review` 生成；`check-agent-rsi.yml` 改为 `check-agent-course-review.yml`（只做覆盖与 review 图检查）。
+- **2026-11-29** P01 迁移上线：`src/stores.rs` 一个 `PgPool` 接 `PostgresSessionService` / `PostgresActionLedger` / `PostgresRunStore` / `PostgresLeaseStore` / `PostgresCheckpointer`（adk-session、adk-graph feature `postgres`，sqlx 0.9；`sqlx::query` 的动态字符串要包 `AssertSqlSafe`）。程序自建临时集群（`src/cluster.rs`），主控起子进程跑每一步，并发组按输出排序记录以保持确定。事实：每个事件一产生就写进会话；`recover_unanswered_calls` 有完成记录回 `already_succeeded`（只带摘要），否则一律 `outcome_unknown`，工具前与工具中退出分不开；数据库在工具后停掉，结果写不进会话（`session.legacy`），恢复同样 `outcome_unknown`；sqlx 池默认获取超时 30 秒，本章设 2 秒；两进程同时恢复一个暂停，输家在保存 approve 这一步时 `checkpoint_conflict`（节点已运行过）；`PostgresRunStore` 认领 `FOR UPDATE OF r SKIP LOCKED`，三工作者一个拿到；`migrate()` 各取咨询锁，四进程并发建表都成功；上游一致性测试四套 37 项在 PG14 上通过。P02 的 stores.rs 与本章共用接口：P01 只有 PostgreSQL 一半，P02 再加 SQLite。
+- **2026-11-29** P02 按 D-10 整章重写上线：`create_ticket` 显式 `ToolEffect::NonIdempotent`，业务身份放在应用的 Outbox（与会话同一个 SQLite 文件），工单服务是另一个 SQLite 文件，`BEGIN IMMEDIATE` 里查键、建工单、存回执（sqlx `pool.begin_with`）。事实：框架幂等键含随机运行 ID，轨迹里遮成 `x`；四个进程同时首次打开同一个 SQLite 文件会偶发失败（切 WAL 要独占），并发场景先由一个进程建表；`stores.rs` 与 P01 同形，P01 是 PostgreSQL 版，不做同一份文件的双后端（避免一章同时编译两套 sqlx 驱动）。
+- **2026-11-30** P04 迁移上线：数据面 / 控制面两个临时集群。事实：`GovernanceControl::mirrored`（`GovernanceMirrorConfig` 是 non_exhaustive，用 `with_poll_interval` / `with_max_staleness`）在每次模型与工具调用前检查，冻结不打断正在跑的工具；控制面读不到超过 `max_staleness` 返回 `governance.stale`（默认失败即关闭）；`AuditTrail` 挂在 `RunConfig::audit`，受控路径对每次工具调用写 `Allowed` 决定，`Block` 下写不进去返回 `audit.record_failed`；`AuditTrail` / `AuditFailureMode` 在 `adk_core::audit_log`，不在根；adk-auth `signed-audit`：`Ed25519Signer::from_seed`、`verifier_key().parse::<NoteVerifier>()`、`AuditLog::checkpoint()` 签检查点，改一条记录报 ChainBroken / LeafHashMismatch / RootMismatch；会话迁移注册表 `_adk_session_migrations` 有更高版本时 `migrate()` 报 `schema version mismatch`，读写路径本身不查。
+- **2026-11-30** R20 迁移上线：一个任务走完 SqliteRunStore 入队（幂等键两次只一个）与认领 → git worktree → Runner（McpToolset 自服务、`AgentTool` 审查者共用 `RunBudget`、`write_report` 非幂等 + `ToolPolicy` 批准 + 心跳查纪元、SQLite 会话与账本）→ 应用验收 → `finish`。事实：`AgentTool` 子 Agent 的预算错误作为工具结果交回父 Agent，父 Agent 下一次调用同样被拦；写后检查失败时框架扣下结果（`result_withheld`，“不要为这个请求再调用它”）；丢了租约的工作者 `heartbeat` 与 `finish` 都返回 `run_store.stale_epoch`；新增上游问题 #19（批准占位让恢复看不到中途退出的调用）。偏离 6.6 计划：没有接入 K01 的 RAG、技能、记忆、清单与插件，本章只选能在一个任务里讲清接缝的部件；`RunRecord` 的 ID 字段是 `run_id`，`RunOutcome::Failed` 用 `backoff`。磁盘：/sessions 只有约 10 GB，`~/.cache/lar/dev` 涨到 3.4 GB 时写满，需随时清理。
 
 ## 12. 资料来源
 

@@ -1,0 +1,11 @@
+[lab] control-plane database stopped (pg_ctl -m immediate)
+$ step run --slow  (exit 3)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [error] governance.stale
+[lab] control-plane database started again
+$ step run  (exit 0)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [assistant] text    "启动命令是 cargo run。"
+control-plane-lost: run=refused(governance.stale) then=ok reads=2

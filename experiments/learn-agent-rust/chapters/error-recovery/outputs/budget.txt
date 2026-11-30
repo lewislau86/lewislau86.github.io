@@ -1,0 +1,7 @@
+--- run: README 里写的启动命令是什么？
+[helper] call    id=read-1 read_file {"path":"README.md"}
+[helper] result  id=read-1 read_file status=ok {"content":"启动命令：cargo run\n","path":"README.md"}
+[helper] text    "启动命令是 cargo run。"
+[helper] final
+[tools] 实际执行：read_file read_file
+budget: executions=2 results=[read_file:ok] stop=completed

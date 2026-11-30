@@ -1,0 +1,20 @@
+--- run: README 里写的启动命令是什么？
+[helper] call    id=read-1 read_file {"path":"README.md"}
+[helper] result  id=read-1 read_file status=failed code=tool.file_not_found {"error":"tool 'read_file' failed: tool.not_found (tool.file_not_found): read_file: 没有这个文件"}
+[helper] call    id=read-2 read_file {"path":"README.md"}
+[helper] result  id=read-2 read_file status=failed code=tool.file_not_found {"error":"tool 'read_file' failed: tool.not_found (tool.file_not_found): read_file: 没有这个文件"}
+[helper] call    id=read-3 read_file {"path":"README.md"}
+[helper] result  id=read-3 read_file status=not_run {"error":"Tool 'read_file' is temporarily disabled after 2 consecutive failures"}
+[helper] text    "没能完成，原因已记录。"
+[helper] final
+--- run: README 里写的启动命令是什么？
+[helper] call    id=read-1 read_file {"path":"README.md"}
+[helper] result  id=read-1 read_file status=failed code=tool.file_not_found {"error":"tool 'read_file' failed: tool.not_found (tool.file_not_found): read_file: 没有这个文件"}
+[helper] call    id=read-2 read_file {"path":"README.md"}
+[helper] result  id=read-2 read_file status=failed code=tool.file_not_found {"error":"tool 'read_file' failed: tool.not_found (tool.file_not_found): read_file: 没有这个文件"}
+[helper] call    id=read-3 read_file {"path":"README.md"}
+[helper] result  id=read-3 read_file status=not_run {"error":"Tool 'read_file' is temporarily disabled after 2 consecutive failures"}
+[helper] text    "没能完成，原因已记录。"
+[helper] final
+[tools] 实际执行：read_file read_file read_file read_file
+circuit-breaker: executions=4 results=[read_file:failed(tool.file_not_found),read_file:failed(tool.file_not_found),read_file:not_run,next_run,read_file:failed(tool.file_not_found),read_file:failed(tool.file_not_found),read_file:not_run] stop=completed

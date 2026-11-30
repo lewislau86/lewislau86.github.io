@@ -1,3 +1,10 @@
-scenario=late-cancel
-cancel=TooLate query=Completed
-stats started=1 joined=1 peak=1 active=0 records=1 dropped_notices=0 partial_files=0 result_files=1
+[tool] scan api started
+[tool] scan api finished
+[client] cancel requested after it completed
+[session] [user] text    "扫描 api 并写报告"
+[session] [reporter] call    id=scan-api scan_repo {"repo":"api"}
+[session] [reporter] result  id=scan-api scan_repo status=ok {"report":"reports/api.txt"}
+[session] [reporter] text    "完成：api 的报告在 reports/api.txt"
+[session] [reporter] final
+[run] state=completed attempt=1 answer=完成
+late-cancel: runs=[completed@1:完成] model_calls=2 scans_started=1 scans_finished=1

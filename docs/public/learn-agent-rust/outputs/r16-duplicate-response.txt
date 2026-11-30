@@ -1,10 +1,19 @@
-scenario=duplicate-response
-request=plan-1 kind=Plan Core->Lead deadline=10 state=Approved
-  plan_sha256=49833d72070882217d761bd9ffcda300b39fc9203da2710bf7b0fe551dad9f34
-errors=request_not_pending
-wire plan-1:Core->Lead:accepted
-join Core=cancelled aborted=false
-join Config=cancelled aborted=false
-writes=0 active=0 joined=2 aborted=0
-after_cleanup plan-1=Cancelled
-escape_absent=true workspace_removed=true
+--- turn: 修复 src/lib.rs 的 values[0]
+[lead] call    id=lead-t1-1 core {"request":"提交计划：在读 values[0] 之前检查 values 是否为空"}
+[core] call    id=submit submit_plan {"plan":"在读 values[0] 之前检查 values 是否为空"}
+[core] result  id=submit submit_plan status=ok {"request_id":"req-1","status":"submitted"}
+[core] text    "core：submitted"
+[lead] result  id=lead-t1-1 core status=ok {"response":"core：submitted"}
+[lead] call    id=lead-t1-2 inbox {}
+[lead] result  id=lead-t1-2 inbox status=ok {"pending":[{"from":"core","plan":"在读 values[0] 之前检查 values 是否为空","request_id":"req-1"}]}
+[lead] call    id=lead-t1-3 respond {"approve":true,"request_id":"req-1"}
+[lead] result  id=lead-t1-3 respond status=ok {"request_id":"req-1","status":"approved"}
+[lead] call    id=lead-t1-4 respond {"approve":true,"request_id":"req-1"}
+[lead] result  id=lead-t1-4 respond status=ok {"reason":"request_not_pending","status":"rejected"}
+[lead] call    id=lead-t1-5 core {"request":"写入 src/lib.rs"}
+[core] call    id=write write_file {"content":"if values.is_empty() { return None; }\n","path":"lib.rs"}
+[core] result  id=write write_file status=ok {"status":"written","under":"req-1"}
+[core] text    "core：written"
+[lead] result  id=lead-t1-5 core status=ok {"response":"core：written"}
+[lead] text    "lead：core=core：submitted；inbox=pending:1；respond=approved；respond=rejected:request_not_pending；core=core：written"
+duplicate-response: core_runs=2 approval=- requests=[req-1:used] written=yes

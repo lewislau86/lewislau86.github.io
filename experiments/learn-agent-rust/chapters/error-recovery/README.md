@@ -1,25 +1,35 @@
-# 错误分类与恢复
+# R11 · 错误分类与恢复（ADK-Rust 3.0）
 
 教程：https://lewislau86.github.io/learn-agent-rust/error-recovery
-最低 Rust 1.85，edition 2024；只依赖标准库，无需 Python、密钥或数据库。
 
-    rustc --edition=2024 -D warnings error-recovery.rs -o recovery
-    ./recovery backoff
-    ./recovery resume-budget
-    ./recovery append-unknown
-    rustc --edition=2024 -D warnings --test error-recovery.rs -o recovery-tests
-    ./recovery-tests
+工作区助手读 `README.md`、往 `events.log` 追加一行。工具按场景注入故障（暂时不可用、限流、文件不存在、卡住），
+看 ADK-Rust 的 `LlmAgent` 怎样按错误类别和工具副作用决定重试（`default_retry_budget`）、
+怎样在超时后报告 `outcome_unknown`，熔断与运行预算怎样让重试停下，以及模型不可用、拒答、空回答时运行怎样结束（`FallbackLlm`）。
 
-默认使用自动清理的临时目录；可提供一个尚不存在的目录，保留实际文件供检查：
+模型是按规则回复的替身；文件是临时目录里的真实文件。程序使用暂停的 Tokio 时钟（`start_paused`），退避和超时不消耗真实时间。
 
-    ./recovery append-unknown ./inspect-unknown
+## 准备 ADK-Rust 源码
 
-现有目录会被拒绝，不覆盖其中内容。Windows 使用对应 .exe。
-全部 21 个场景见源码 SCENARIOS。不带参数等同 normal。
-故障、Retry-After 值、每次尝试耗时与等待均为注入，虚拟时间不实际 sleep。
-成功读取、缺文件错误和日志追加由标准库真实执行。
-暂停和恢复只发生在同一进程，转移原状态的所有权并复用累计账本。
-截止时间限制下次尝试的准入，不中断正在执行的文件 I/O。
-写入结果不明后停止；本包不实现自动对账、业务幂等或断电持久性。
-没有模型服务、消息协议集成、上下文压缩、模型切换或 graph-flow 集成。
-outputs/ 与 evidence.json 是打包时的实际记录。
+```sh
+python3 fetch-adk-rust.py ../adk-rust     # 需要 git 与 GitHub 访问；不行时加 --method cdn
+```
+
+下面的命令都要在本目录里运行（cargo 只读取当前目录及上级目录的 `.cargo/config.toml`）。
+
+## 运行
+
+```sh
+cargo run --locked                       # 全部 14 个场景的摘要
+cargo run --locked -- timeout-unknown    # 某个场景的完整轨迹
+cargo test --locked
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+```
+
+`rust-toolchain.toml` 固定 Rust 1.99.1；`Cargo.lock` 固定全部依赖。
+编译时会看到 adk-core 的 3 条 `fetch_update` 弃用警告（上游固定 1.95.0），不影响本章代码的检查。
+
+## 实验边界
+
+- 故障由工具按场景注入；退避里的随机抖动不打印，时间是暂停时钟上的时间。
+- 模型按规则回复；模型服务客户端自己的重试（adk-model 的 `RetryConfig`）没有演示。

@@ -1,0 +1,4 @@
+[client] cancel requested while queued
+[worker] claimed anything: false
+[run] state=cancelled attempt=0 answer=-
+cancel-queued: runs=[cancelled@0:-] model_calls=0 scans_started=0 scans_finished=0

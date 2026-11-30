@@ -1,0 +1,13 @@
+[manager] alpha: allocated workspaces/alpha on task/alpha, lease epoch=1
+[manager] beta: allocated workspaces/beta on task/beta, lease epoch=1
+--- alpha: 先读 README
+[agent_alpha] call    id=t1-1 read_file {"path":"README.md"}
+[agent_alpha] result  id=t1-1 read_file status=ok {"content":"     1\t# demo\n","path":"README.md","returned_lines":1,"total_lines":1}
+[agent_alpha] text    "完成 1 步"
+[host] someone else changed workspaces/alpha/README.md
+--- alpha: 按读到的内容改 README
+[agent_alpha] call    id=t2-1 edit_file {"new_string":"# demo (alpha)","old_string":"# demo","path":"README.md"}
+[agent_alpha] result  id=t2-1 edit_file status=failed code=devtools.stale {"error":"tool 'edit_file' failed: tool.conflict (devtools.stale): 'README.md' changed since it was read: its sha256 is now 7d67cc67d3c8…, and the call expected bc70e26f40b8…. Read it again, then make the change"}
+[agent_alpha] text    "完成 1 步"
+[files] workspaces/alpha/README.md: # demo⏎有人在旁边改了一行
+stale-edit: calls=[read_file:ok,edit_file:devtools.stale] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged

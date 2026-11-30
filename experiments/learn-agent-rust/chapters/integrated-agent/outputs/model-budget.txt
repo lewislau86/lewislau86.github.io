@@ -1,4 +1,14 @@
-scenario=model-budget stop=model_budget goal_verified=false completed=false
-task=failed model_calls=2 tool_attempts=2 retries=0 spawned=1 joined=1
-duplicate_trigger_inserted=0 context_compacted=false report_exists=false workspace=removed
-mcp_reaped=true active_jobs=0 primary_unchanged=true reopened_equal=true
+[app] git worktree add ../workspace -b r20/startup-1
+[app] enqueued twice, 1 run in the queue; worker-a claimed it at epoch 1
+$ worker model-budget  (exit 0)
+  --- turn: 读出启动命令，请审查者核对，然后写 report.txt。
+  [lead] call    id=read-1 read_file {"path":"README.md"}
+  [lead] result  id=read-1 read_file status=ok {"output":"Project: Rust Agent\nStartup: cargo run --release\n"}
+  [lead] call    id=review-1 reviewer {"request":"核对启动命令：cargo run --release"}
+  [lead] result  id=review-1 reviewer status=ok {"agent":"reviewer","error":"agent execution failed: agent.resource_exhausted (budget.model_calls)"}
+  [lead] stop    code=budget.model_calls
+  [error] budget.model_calls
+  [worker] turn ended: budget.model_calls
+[app] acceptance: report_missing_or_wrong
+[app] finish: Failed
+model-budget: worker_exit=0 mcp_calls=1 write=- accepted=no report=no state=failed

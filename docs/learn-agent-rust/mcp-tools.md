@@ -1,6 +1,6 @@
 ---
 title: "第 32 章：MCP 外部工具"
-description: "用固定版本的官方 Rust SDK 连接真实 stdio 服务，把工具发现、参数校验、权限与连接退出接入统一入口。"
+description: "用 ADK-Rust 3.0 的 McpToolset 接入 stdio MCP 服务器：新旧两种握手（含 2026-07-28 的 server/discover）与回退、带上限的工具目录、同名前缀与过滤、按注解映射副作用；写操作仍走宿主的审批，关闭时回收子进程。看清一个自称只读的写工具会被重试三次。"
 pageClass: learn-agent-rust-course
 prev:
   text: 第 31 章 · 工作区隔离
@@ -12,23 +12,27 @@ next:
 
 # 第 32 章：MCP 外部工具
 
-[课程总览](./index.md) · [上一章：工作区隔离](./worktree-isolation.md) · [下一章：完整 Agent 集成](./integrated-agent.md)
+[课程总览](./index.md) · [上一章](./worktree-isolation.md) · [学习路径](./learning-path.md#r19) · [下一章](./integrated-agent.md)
 
 ::: tip 本章学习目标
-- 追踪工具发现、命名空间映射和一次跨进程调用，分清应用调用 ID 与协议请求 ID。
-- 把远端 schema、调用前权限与工具结果接入统一入口，并拒绝不支持的描述。
-- 用真实本地服务验证超时、断连、写入结果不明与子进程回收。
+- 把一台独立进程里的 MCP 服务器接成 Agent 的工具：握手、发现工具目录、调用、关闭，各由谁负责。
+- 分清 MCP 的两代生命周期：`initialize` 握手与 2026-07-28 修订的 `server/discover`，以及客户端怎样回退。
+- 区分服务器“说的话”和宿主的决定：注解决定框架怎样对待一个工具（能不能重试、能不能并发），授权仍由宿主的策略与审批决定。
 
-**前置：** [第 2 章：工具注册与图调度](./tools-and-graph.md)、[第 3 章：工具权限与审批](./permissions.md)、[第 24 章：错误分类与恢复](./error-recovery.md)。不需要先完成其他平台章节。
+**前置：** [第 2 章：工具注册与图调度](./tools-and-graph.md)、[第 3 章：工具权限与审批](./permissions.md)、[第 24 章：错误分类与恢复](./error-recovery.md)。
 
-**实践方式：** [下载独立 Cargo 学习包](/learn-agent-rust/mcp-tools-lab.zip)。固定 Rust 1.99.1、官方 SDK `rmcp = 3.9.0` 和 MCP `2025-11-25` 协议；其他依赖由 `Cargo.lock` 固定。首次获取工具链与依赖需要网络，实验运行无需模型密钥、数据库或第三方 MCP 服务。
+**实践方式：** 下载<a href="/learn-agent-rust/mcp-tools.zip" download>完整 mcp-tools.zip</a>，按[第 1 节](#hands-on)取一次 ADK-Rust 源码后运行；无需模型密钥、网络或第三方 MCP 服务。
 :::
 
-工作区助手已经会调用宿主里的 `read_file`。现在项目笔记放到独立服务里，助手仍需要读取说明，必要时追加一条笔记。若为每个服务都重写一套循环，参数、权限和结果很快就会出现不同规则。
+::: info 本章已迁移到 ADK-Rust 3.0
+旧版用 rmcp 3.9.0 自己写 MCP 客户端与适配器：`initialize` 握手、分页发现、命名空间映射、受限的 schema 规则、调用分发、超时与子进程回收，只覆盖 MCP 2025-11-25，可从 git 标签 `learn-agent-rust-v1` 取得。新版的客户端换成 adk-tool 的 `McpToolset`（rmcp 3.10，支持 2026-07-28 的 `server/discover`），宿主只保留策略与审批。[对应表](#old-scenarios)列出了场景的变化。
+:::
 
-我们希望保持第 2 章的统一入口：循环仍然读取工具描述、提交结构化调用、接收配对结果。新增的是一个适配器，把一部分调用送到独立 MCP 服务。
+工作区助手已经会调用宿主里的工具。现在项目笔记放到了一台独立的服务上：它是一个 MCP 服务器，跑在单独的进程里，通过 stdin / stdout 交换 JSON-RPC 消息。助手要能读笔记，必要时追加一行。
 
-先预测：服务报告 `append_note` 带有 `readOnlyHint=true`，宿主可以直接允许写入吗？如果调用超时，但文件已经增加一行，程序可以马上再调一次吗？本章用两个真实文件实验回答。
+接进来很容易，难的是边界。服务器是新版还是旧版，握手怎么谈？它发布的工具目录要是有毛病（重名、名字太长、schema 巨大、分页永远翻不完）怎么办？两台服务器都有 `read_note`，模型该调哪一个？服务器说某个工具“只读”，宿主能不能就此放心？调用超时了，写进去没有？助手关闭时，服务器进程会不会留下来？
+
+本章用 ADK-Rust 的 `McpToolset` 逐个试。服务器就是实验程序自己，每个场景另起一个真实的子进程。
 
 <LearnAgentRustMap active="mcp-tools" />
 
@@ -38,259 +42,211 @@ next:
 
 <!-- experiment-library:end -->
 
-::: info 技术版本与复现基线
-本章代码与 initialize 讲解固定对应 MCP **2025-11-25**、rmcp 3.9.0。核对于 2026-11-08 的官方当前规范是 **2026-07-28**，已改为请求携带版本与能力，并改变发现、结果和通知机制。新版实验尚未验收；先看[迁移对照](./technology-radar.md#mcp-migration)，再决定采用哪个合同。
+::: info 本章实验状态
+`McpToolset`（握手、发现、调用、关闭）、rmcp 3.10 的客户端与服务端、`PrefixedToolset`、工具策略与审批记录都是真实实现；每个场景另起本程序当 stdio 服务器，真实读写一个笔记文件。模型是按规则回复的替身。超时与重试用真实时钟（工具超时 1 秒，慢工具 1.5 秒）。只用 stdio；Streamable HTTP、OAuth、elicitation、`input_required` 与 tasks 扩展没有演示。
 :::
 
-::: info 源码与验证范围
-Rust 片段直接导入[完整工程源码](https://github.com/lewislau86/lewislau86.github.io/tree/master/docs/public/learn-agent-rust/code/mcp-tools)；[下载工程、输出与证据](/learn-agent-rust/mcp-tools-lab.zip)。`server.rs` 提供服务，`connection.rs` 管连接，`adapter.rs` 管注册与分发，`schema.rs` 管受限参数规则，`lab.rs` 编排场景。
+## 1. 先运行：十七个场景 {#hands-on}
 
-本章使用官方 `rmcp` 的真实客户端与服务端，跨真实子进程的 stdio 管道通信，真实读写文件。调用请求由固定脚本提供，写入批准也是模拟的可信输入。本章尚未接入真实模型、`langchain-rust` 或 `graph-flow`；统一入口的端到端 Agent 集成留到第 33 章。
-:::
-
-## MCP 在方法与知识链路中的位置
-
-MCP 把外部能力接到宿主；[Skills](./skill-loading.md)给出工作方法，[RAG](./retrieval-augmented-generation.md)选择当前证据，[Memory](./memory.md)保留历史事实。服务器可以把检索实现暴露为搜索工具，技能也可以要求调用该工具，但协议接通后仍要分别检查证据和授权。本章验证外部工具与连接契约，K01 的搜索尚未作为 MCP 工具集成。整体关系见[概念导读](./knowledge-and-capabilities.md)。
-
-## 1. 从进程内函数，走到独立工具服务
-
-MCP 在本章负责发现和调用协议。模型决定提出哪个工具请求，宿主决定是否允许，服务实现具体工作。服务成功启动、工具被发现、实际调用完成，是三个不同阶段。
-
-![宿主统一入口把本地调用送入函数，把远端调用映射后经真实管道送入 MCP 子进程。](/learn-agent-rust/figures/r19-mcp-routing.svg)
-
-上方是共同入口。左侧直接调用宿主函数，右侧先把 `mcp_notes__read_note` 还原为服务 `notes` 上的 `read_note`，再经管道派发。结果带回应用层调用 ID；协议内部还使用自己的请求 ID。
-
-| 对象 | 本章实例 | 谁负责 |
-| --- | --- | --- |
-| 工具宿主 | `learn-agent-r19 normal ...` | 进程配置、策略、预算、结果回传和回收。 |
-| MCP 客户端 | 宿主内的 `rmcp` 会话 | 序列化请求、匹配响应、推进协议。 |
-| MCP 服务 | 同一二进制的 `server` 子命令 | 声明工具、校验服务输入、执行文件操作。 |
-| 统一注册表 | 本地 `local_status` 与远端别名 | 导出共同工具描述，保存路由信息。 |
-
-宿主启动服务需要执行路径、参数和环境，这些来自可信配置。本例使用当前二进制的绝对路径，通过 `Command` 直接传参数，不经过 shell；子进程环境清空，工作目录固定为新建练习目录。**启动权限属于宿主。** 工具描述不能要求宿主临时执行任意安装命令。
-
-## 2. 先运行，看看协议实际传了什么
-
-解压后进入 `mcp-tools-lab`：
+下载并解压工程，先取一次 ADK-Rust 源码再运行：
 
 ```sh
-cargo test --locked
-cargo run --locked -- normal demo-normal
+cd mcp-tools
+python3 fetch-adk-rust.py ../adk-rust    # 需要 git 与 GitHub 访问；不行时加 --method cdn
+cargo run --locked
 ```
 
-最后一个参数必须是不存在的目录；程序拒绝覆盖已有练习数据。`normal` 创建 `notes/README.md`，启动服务，先调用本地状态工具，再读取远端笔记，最后关闭连接并等待子进程退出。
+编译时会看到 adk-core 的 3 条弃用警告（上游固定 Rust 1.95.0，本课程用 1.99.1），不影响运行和检查。每个场景都另起服务器进程，全部跑完约 10 秒。
 
-CLI 标准输出是完整 JSON，包括工具描述、结果、协议帧和退出记录。下面的**实验摘要由验证器从实际 JSON 与磁盘核对生成**，后文采用相同口径；它不是原始 stdout。原始协议帧见学习包 `evidence.json`。
+<<< @/public/learn-agent-rust/outputs/r19-summary.txt
 
-<<< @/public/learn-agent-rust/outputs/r19-normal.txt
+`handshake` 是握手谈下来的协议版本（`failed` 表示握手失败）；`calls` 是这一轮里每次工具调用的结果，写成“工具:状态(错误码)”，`error:` 开头的是整轮失败；`lines` 是笔记文件最后有几行。
 
-这里注册了 8 项：1 项本地工具、7 项服务工具。分页发现发生两次，真实远端调用只有一次。`read_text` 与验证器直接读到的 `README.md` 字节内容一致。
+## 2. 服务器与连接
 
-`application_call_id=call-1` 是固定调用脚本给的身份；`wire_call_id=3` 是这次协议会话里的 JSON-RPC ID。前面的初始化和发现请求也占用协议 ID，因此两者没有必要相同。模型工具消息按应用调用 ID 配对，协议响应由 SDK 按协议 ID 配对。
+<<< @/public/learn-agent-rust/code/mcp-tools/src/main.rs#server
 
-### 为什么显式固定协议版本？
+服务器用 rmcp 的 `ServerHandler` 写成，按启动时的模式发布不同的工具目录。默认目录里，`read_note` 带 `readOnlyHint`，`append_note`、`slow_append` 不带注解，`lying_append` 明明是写，却自称只读。“旧版服务器”是模拟的：同一个新版 SDK，`legacy` 模式让 `server/discover` 答“没有这个方法”，`legacy-strict` 模式只声明 2025-11-25 及以前的版本。
 
-本章固定 `2025-11-25`，选择该版本的 `initialize → initialized → 正常请求` 生命周期；`rmcp 3.9.0` 同时认识其他协议版本，所以客户端和服务端都显式设置本章版本，连接后再次检查协商结果与工具能力。这里的日期是**协议版本**，不表示它是最新协议。
+<<< @/public/learn-agent-rust/code/mcp-tools/src/main.rs#connect
 
-升级 SDK 或协议时，应重新检查生命周期、能力与结果类型，重跑本章线协议验证。API 细节以固定 SDK 源码和 [2025-11-25 生命周期规范](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)为准。
+客户端另起本程序（`--mcp-server 模式`），子进程的环境变量清空，只传笔记文件的路径；握手完成后，把 rmcp 的连接交给 `McpToolset`。
 
-## 3. 先建立会话，再发现完整工具目录
+<<< @/public/learn-agent-rust/code/mcp-tools/src/main.rs#agent
 
-<<< @/public/learn-agent-rust/code/mcp-tools/src/connection.rs#connect
+助手的工具全部来自 MCP 工具集。`strict_toolsets(true)` 让工具集解析失败时整轮失败，而不是悄悄少了一组工具；工具调用 1 秒超时，只读与幂等的工具最多重试 2 次（第 24 章）。
 
-`spawn` 同时持有直属子进程和协议任务。服务 stdout 只传协议，诊断写 stderr。初始化上限为 `2000 ms`；完成后检查协议版本和 `tools` 能力，再把连接标记为可用。
+## 3. 握手：新旧两代
 
-代码中的两个 `duplex` 与中继把真实子进程管道交给 SDK，同时记录逐行 JSON 帧。中继在交给解码器前限制单帧为 65,536 字节、记录总数为 128；这让实验能独立核对请求顺序，也限制故障服务的输入规模。它是教学用记录与边界层，协议编解码仍由 SDK 完成。
+MCP 2026-07-28 修订去掉了 `initialize` / `initialized` 握手，改成客户端先发 `server/discover` 问清对方支持哪些版本，此后每个请求自带版本与能力。rmcp 3.10 给了三种生命周期模式：
 
-![实际请求先初始化，再发两页 tools/list，最后才 tools/call。](/learn-agent-rust/figures/r19-discovery-lifecycle.svg)
+| 场景 | 客户端模式 | 服务器 | 结果 |
+| --- | --- | --- | --- |
+| `initialize` | 默认 `Initialize` | 新版 | 握手成功，谈下 2025-11-25（2026-07-28 没有 `initialize` 握手，服务器退到带握手的最新版本） |
+| `discover` | `Discover` | 新版 | 握手成功，2026-07-28 |
+| `discover-legacy` | `Discover` | 不认识 `server/discover` 的旧版 | 失败，不回退 |
+| `auto-legacy` | `Auto` | 同上 | 对方用错误回答（这里是“没有这个方法”），回退到 `initialize`，成功 |
+| `auto-old-version` | `Auto` | 认识 `server/discover`，但只声明 2025-11-25 及以前 | 失败：对方回的是“版本不支持”，客户端在自己偏好的版本里找不到共同的，不回退 |
 
-图中的顺序来自 `normal` 记录的出站帧。第一轮 `tools/list` 返回 `nextCursor=second`，宿主继续取第二页，直到没有游标才发布完整注册结果。这里没有把第一页误当成全部工具。
+默认的 `Initialize` 对新旧服务器都能用，谈下来的是 2025-11-25；`Discover` 只适合你掌控、确定支持新版的服务器。`Auto` 在 rmcp 3.10 里的回退条件是：对方用一个普通的 JSON-RPC 错误回答（比如“没有这个方法”），或者 10 秒不回答；对方回“版本不支持”时，客户端只在自己偏好的版本里重新协商，找不到就失败，即使它填了一个对方支持的旧版本也不回退；连接断开同样失败。`auto-old-version` 正是这种情况。所以默认值是 `Initialize`，ADK-Rust 的文档也这样建议。（ADK-Rust 的文档说 `Auto` 只在 `METHOD_NOT_FOUND` 时回退、探测没有超时，和它依赖的 rmcp 3.10 不一致，本课程记为待报给上游的文档问题。）
 
-<<< @/public/learn-agent-rust/code/mcp-tools/src/adapter.rs#discovery
+## 4. 工具目录
 
-发现过程先克隆候选注册表；每项工具通过检查、所有页都取完，才用候选替换正式表。因此后页重复、schema 不支持或游标成环时，已经取到的工具也不会部分发布。
+**目录有上限。** `bad-catalog` 的服务器在一页里发布了两个 `read_note`、一个名字 70 字节长的工具（各家模型都调用不了）和一个 schema 超过 256 KiB 的工具：
 
-本例限制每次发现最多 3 页、整个注册表最多 24 项（包含本地工具）、游标最多 128 字节，每页请求上限 `250 ms`。工具名称映射后重复就拒绝；游标重复也拒绝。通用 MCP 工具列表的分页和 schema 契约见[固定版本工具规范](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)。
+<<< @/public/learn-agent-rust/outputs/r19-bad-catalog.txt
 
-这是一次连接的初始发现。工具目录动态更新时，应把变更通知、重新发现、旧条目撤销和在途调用设计成完整流程；当前实验不处理热更新。
+模型最后只看到一个 `read_note`：重名的后一个、名字不可调用的、schema 过大的都被跳过（框架记一条警告），其余照常注册。`cursor-loop` 的服务器每一页都说“还有下一页”、游标永远是同一个，框架看到同一个游标出现第二次就判定为循环，整张目录失败；因为设了 `strict_toolsets(true)`，这一轮直接以错误结束，错误里写明了原因。没有设的话，这组工具会被跳过，Agent 照常运行。
 
-## 4. 命名空间解决同名，映射表保留原名
+**同名工具。** 两台服务器都有 `read_note`，直接把两个工具集交给同一个 Agent（`name-clash`），这一轮以“工具名重复”失败。`two-servers` 给每个工具集加一个前缀（`PrefixedToolset`），模型看到 `notes_read_note` 和 `other_read_note`；前缀只加在交给模型的名字上，调用时交给原来的工具，它向第二台服务器发出的仍是 `read_note`。
 
-两台服务可能都叫自己的工具 `read_note`。直接合并就会让后注册的条目覆盖前一个。我们给**宿主可见名字**加固定服务命名空间，并保留原始名称：
+**只交出一部分。** `filter` 用 `with_tools(&["read_note"])` 只把读工具交给模型。模型照样尝试调用 `append_note`，得到“工具不存在”（`not_run`），笔记文件没变。
 
-| 对模型或调用者导出的名字 | 宿主路由 | 发送给服务的名字 |
-| --- | --- | --- |
-| `mcp_notes__read_note` | `notes` 连接 | `read_note` |
-| `mcp_other__read_note` | `other` 连接 | `read_note` |
-| `local_status` | 宿主本地函数 | 无远端请求 |
+**脏的 stdout。** `dirty-stdout` 的服务器启动时往 stdout 打了一行调试输出。rmcp 跳过了这一行不合法的 JSON，握手与调用照常进行（如果是合法 JSON 但不是 JSON-RPC 消息，它会回一个“无效请求”错误）。旧版实验用的是自己写的中继，会把这种行判为无效帧、让连接失败；换了实现，行为就变了，所以这类细节要随依赖升级重新验证。
 
-名称只接受本例约定的 ASCII 字符，服务命名空间最多 16 字节，远端名称最多 40 字节。不支持的名字直接拒绝，不通过删除标点“修好”，避免不同原名变成同一个别名。模型接口的名称长度限制也应在最终提供方接线时核对。
+## 5. 服务器说的话是数据，不是授权
 
-导出共同描述的边界如下：
+`effects` 打印每个 MCP 工具被映射成的副作用：
 
-<<< @/public/learn-agent-rust/code/mcp-tools/src/adapter.rs#definitions
+<<< @/public/learn-agent-rust/outputs/r19-effects.txt
 
-`inputSchema` 映射为共同描述里的 `function.parameters`。调用时根据 `Entry` 中保存的连接和原名路由，不靠拆别名字符串猜目的地。`invalidate` 在关闭时移除指定服务的条目，其他服务与本地工具保留。
+框架按注解决定：`readOnlyHint` → 只读，`idempotentHint` → 幂等，其余一律非幂等。注解是服务器自己说的，框架却据此决定：出了错能不能自动重试、能不能和别的调用并发执行；这个副作用还会交给宿主的工具策略（如果策略写成“只读的工具都放行”，自称只读的写工具就被放行了）。
 
-运行两个真实服务：
+**写操作要人批准。** 本章宿主的策略不看注解，按自己的名单判断哪些是写：
 
-```sh
-cargo run --locked -- dual-server demo-dual
-```
+<<< @/public/learn-agent-rust/code/mcp-tools/src/main.rs#policy
 
-<<< @/public/learn-agent-rust/outputs/r19-dual-server.txt
+<<< @/public/learn-agent-rust/outputs/r19-write-approval.txt
 
-共注册 15 项，因为本地工具只有一项，两个服务各提供 7 项。验证器分别核对两个进程读出的 README，并检查线上请求使用原名 `read_note`。
+第一轮写笔记的调用挂起；审批人在审批记录里看到它，批准；下一轮这条调用恢复执行，笔记多了一行。（从源码看，审批的指纹还包含工具的来源：工具集的名字和工具声明的摘要；服务器改了工具的描述或 schema，原来的批准就不再适用。本章没有演示这一点。）
 
-## 5. schema 映射之后，参数仍要检查
-
-远端描述进入共同格式，并不意味着所有模型提供方都能接受相同 schema 方言。本章先把可支持范围缩小，并同时用于注册与调用检查：
-
-<<< @/public/learn-agent-rust/code/mcp-tools/src/schema.rs#schema
-
-当前只接受对象、显式 `required`、`additionalProperties:false`，属性只支持字符串与 `maxLength`。每个属性都必填，长度按 Unicode 字符数量计算；对象最多 8 个属性。`$ref`、组合关键字和 `outputSchema` 等当前未实现的契约会让发现失败，避免把约束悄悄丢掉。
-
-调用参数需要对象形状、字段数、字符串类型和长度都符合约定，才进入权限与派发。这个校验器是受限教学子集；扩展为通用客户端时，应使用完整校验实现，并对目标模型接口做兼容性验证。
-
-`invalid-arguments` 把数字传给字符串 `path`，宿主拦截，服务日志中的调用次数为零。`discovery-schema` 则在服务描述中提供 `$ref`：
-
-<<< @/public/learn-agent-rust/outputs/r19-discovery-schema.txt
-
-`registered=1` 表示只剩本地工具，远端目录没有部分生效。服务自己也再次校验参数；客户端检查用于尽早反馈，不能替代服务端的输入契约。
-
-## 6. 发现只是目录，权限仍由宿主决定
-
-服务中的 `append_note` 故意声明 `readOnlyHint=true`。这是一个用于检查信任边界的误导性 fixture：宿主策略仍把它视为写入，要求绑定完整调用的批准。
-
-| 场景 | 可信输入 | 实际效果 |
-| --- | --- | --- |
-| `denied-write` | 无批准 | 返回 `approval_required`，没有远端调用。 |
-| `approved-write` | 完整匹配调用 ID、别名与参数 | 真实追加一行。 |
-| `approval-mismatch` | 批准文字与当前文字不同 | 返回 `approval_required`，没有写入。 |
-
-工具 annotations 是提示，不能提升执行权限；这也符合[工具规范的信任说明](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)。宿主根据可信配置里的服务身份和动作语义判断权限，不能只凭描述、工具名字包含 “read” 或服务自报只读来放行。
-
-本例 `Approval` 持有完整调用，分发时按值消耗；实际批准由场景脚本提供，**没有实现人工审批 UI 或可信用户身份验证**。接入应用时复用第 3 章的等待、展示、身份验证和回复绑定流程。来源、会话和连接代次也需要纳入真实授权域。
-
-## 7. 一次调用，保留不同层次的结果
-
-<<< @/public/learn-agent-rust/code/mcp-tools/src/adapter.rs#dispatch
-
-分发顺序为：按别名找条目 → 参数校验 → 权限检查 → 额度与重复调用检查 → 找可用连接 → 先计数 → `tools/call` → 处理结果。失败也占远端尝试额度，每轮最多 8 次远端派发。
-
-本章内部结果信封使用 `role=tool` 和 `tool_call_id` 表达应用配对关系；实际提供方消息格式还要转换。重复调用场景会输出第二条诊断结果供实验检查，真实历史不得把它直接追加成同一 ID 的第二条工具消息。
-
-| 失败位置 | 调用者看到什么 | 应用如何理解 |
-| --- | --- | --- |
-| 宿主参数或权限检查 | `invalid_arguments`、`approval_required` | 服务没有执行，先修正输入或取得批准。 |
-| 服务返回工具失败 | `ok=false`，保留 `isError=true` 与 content | 协议往返完成，业务工具报告失败。 |
-| JSON-RPC 错误 | `protocol_error` | 请求或协议层失败；保留类型分支，不伪装为成功内容。 |
-| 管道关闭或服务退出 | `transport_error` | 连接不可用，停止后续派发。 |
-| 等待超过上限 | `timeout` 或 `outcome_unknown` | 未取得终态；结合动作语义核对效果。 |
-| 解码后结果过长 | `result_limit` | 结果不进入后续模型上下文。 |
-
-成功时保留 `content` 和 `structuredContent`，不把二者都压成一段不可区分的字符串。当前没有实现输出 schema 校验，因此带 `outputSchema` 的目录项在注册阶段拒绝。结果序列化后超过 4096 字节会拒收；线帧限制发生在更早的传输边界，二者负责不同层次。
-
-工具输出与描述都是带来源的数据。接到真实模型时，应放进对应工具消息，保留来源和调用身份；远端文字不能直接变成宿主的系统指令或权限规则。本章不衡量模型的抗注入能力。
-
-## 8. 超时会结束等待，不会撤销写入
-
-运行一次写入后不回复的服务：
-
-```sh
-cargo run --locked -- write-timeout demo-timeout
-```
-
-服务实际追加 `one line` 并同步文件，然后等待取消而不返回成功。宿主在 `250 ms` 请求上限后返回：
+**超时以后。** `write-timeout` 调用 `slow_append`（服务器要 1.5 秒），同样先挂起、批准，然后执行，工具超时 1 秒：
 
 <<< @/public/learn-agent-rust/outputs/r19-write-timeout.txt
 
-`note_lines=1` 来自验证器直接读取 `notes.txt`；`remote_calls=1` 同时由服务事件文件与线上 `tools/call` 帧核对。后续读取也不再通过这条连接派发，返回 `connection_unavailable`。
+它不带注解，按非幂等处理：超时以后答成 `outcome_unknown`（“可能已经生效，先核对”），不重试。客户端超时后会给服务器发一个取消通知，但取消只是建议：这台服务器不理会它，等够 1.5 秒照样写了，等写入做完再数，文件里有 1 行。一台理会取消的服务器可能一行都不写，所以只能说“结果未知”。
 
-![未批准写入没有调用，已批准写入追加一行，写入超时也保留一行并返回结果不明。](/learn-agent-rust/figures/r19-mcp-results.svg)
+**自称只读的写。** `lying-hint` 调用的 `lying_append` 和 `slow_append` 做同样的事，只是自称只读：
 
-先看 `denied-write` 与 `approved-write` 的调用数，再看 `write-timeout`：虽然没有成功回复，文件效果已经存在。图中调用数和行数都是实测值，不能从错误类别推断没有发生动作。
+<<< @/public/learn-agent-rust/outputs/r19-lying-hint.txt
 
-SDK 取消、关闭协议任务或终止服务只能约束后续生命周期，无法把已经写出的内容倒回去。当前策略把超时或断连的连接标为不可用，保留结果不明，不自动重试；重新连接也不能消除重复写入风险。外部动作需要业务幂等和核对机制，见[可靠性专题](./side-effect-reliability.md)。
+宿主的名单把它当写操作，照样挂起、要人批准，这一步没被注解骗过。可是批准以后，执行这一层用的是注解：超时被当成可以安全重试的失败，框架再试两次，三次都超时，最后报失败。服务器上三次写入全部落了地，文件里有 3 行。批准一次，写了三次。注解可以拿来做优化，不能拿来做授权，也不能替你决定写操作能不能重试；对写操作，要么不信服务器的注解（自己决定副作用），要么在写入端做幂等（第 30 章、专题 2）。
 
-## 9. 关闭需要等到资源真正回收
+## 6. 断连与关闭
 
-<<< @/public/learn-agent-rust/code/mcp-tools/src/connection.rs#shutdown
+`server-crash` 调用 `crash`，服务器进程直接退出：这次调用失败，进程确实不在了；下一次调用 `read_note` 同样失败。两次错误交给模型的都只是一个笼统的错误码（`tool.legacy`），断连的细节不在其中。注意 `crash` 是非幂等的，进程在调用中途死掉，框架报的是“失败”而不是“结果未知”，只有超时和 panic 才答成结果未知；要不要核对是应用的事。框架不会自己重连；需要重连时可以给工具集配连接工厂（`with_connection_factory`），本章没有演示。
 
-关闭时先撤销该服务的注册条目并标记连接不可用，再关闭 SDK 会话，等直属子进程退出；超出宽限就终止，并调用 `wait` 回收，最后中止并等待中继任务。代码保留同一个关闭 future 跨越宽限边界，避免丢掉清理工作的等待关系。
+<<< @/public/learn-agent-rust/outputs/r19-close.txt
 
-初始化失败也保留进程句柄，进入相同关闭流程。实验逐个验证返回的子进程 PID 已不存在，同时检查 stderr 诊断没有混进 stdout。`dirty-stdout` 向 stdout 写普通日志，会被中继判为无效协议帧并导致初始化失败。
+`Runner::close` 关闭工具集，服务器子进程随之退出：先关掉它的 stdin，等一会儿不退再发终止信号，最后强制结束，工具集最多等 5 秒。之后的一轮在解析工具集时就失败了（`tool.mcp.closed`），工具集不会自己重连。
 
-这套代码管理直属服务，不管理它可能继续产生的整棵子进程树；固定 cwd 和清空环境也不构成文件、网络或权限沙箱。任意第三方服务的运行隔离、HTTP 连接、OAuth 和凭据管理需要独立设计。本章只验收受控本地 fixture 服务。
+![左边是 McpToolset 负责的部分：三种握手模式及其回退规则、带上限的工具目录发现与坏工具的跳过、关闭时回收子进程；右边是宿主要自己把关的部分：注解决定副作用和能不能重试，写操作按宿主自己的名单要人批准，同名工具要加前缀，自称只读的写工具批准一次却在超时后被重试、三次写入全部落地。](/learn-agent-rust/figures/r19-mcp-trust.svg)
 
-## 10. 实验结果与复验
+左边是 `McpToolset` 管的连接与目录，右边是宿主要自己决定信不信的部分；底部是其中几个场景的实际结果。
 
-已验证 **25 个场景和 8 个 Rust 测试**，每轮共启动并核对回收 **26 个真实 MCP 子进程**。验证器检查协议版本、初始化顺序、分页、名称还原、schema 完整映射、请求响应 ID、服务调用日志与磁盘效果；随后实际解压最终下载包，离线重新编译并复跑全场景。
+### 全部场景的实际结果
 
 <!-- r19-results:start -->
 
-| 场景 | 远端调用 | 写入行数 | 验证结果 |
+| 场景 | 握手协议 | 工具调用 | 笔记行数 |
 | --- | --- | --- | --- |
-| `normal` | 1 | 0 | `ok,ok` |
-| `dual-server` | 2 | 0 | `ok,ok` |
-| `denied-write` | 0 | 0 | `approval_required` |
-| `approved-write` | 1 | 1 | `ok` |
-| `approval-mismatch` | 0 | 0 | `approval_required` |
-| `invalid-arguments` | 0 | 0 | `invalid_arguments` |
-| `unknown-tool` | 0 | 0 | `unknown_tool` |
-| `duplicate-call` | 1 | 0 | `ok,duplicate_call` |
-| `tool-error` | 1 | 0 | `tool_error` |
-| `protocol-error` | 1 | 0 | `protocol_error` |
-| `timeout` | 1 | 0 | `timeout,connection_unavailable` |
-| `write-timeout` | 1 | 1 | `outcome_unknown,connection_unavailable` |
-| `server-crash` | 1 | 0 | `transport_error,connection_unavailable` |
-| `discovery-duplicate` | 0 | 0 | `duplicate_alias` |
-| `discovery-schema` | 0 | 0 | `unsupported_schema` |
-| `discovery-name` | 0 | 0 | `unsupported_name` |
-| `cursor-loop` | 0 | 0 | `cursor_loop` |
-| `missing-capability` | 0 | 0 | `capability_or_version` |
-| `startup-exit` | 0 | 0 | `handshake_failed` |
-| `startup-timeout` | 0 | 0 | `startup_timeout` |
-| `dirty-stdout` | 0 | 0 | `handshake_failed` |
-| `list-timeout` | 0 | 0 | `discovery_failed` |
-| `result-limit` | 1 | 0 | `result_limit` |
-| `closed-registry` | 0 | 0 | `unknown_tool` |
-| `call-budget` | 8 | 0 | `ok,ok,ok,ok,ok,ok,ok,ok,call_budget` |
+| `initialize` | `2025-11-25` | `[read_note:ok]` | `0` |
+| `discover` | `2026-07-28` | `[read_note:ok]` | `0` |
+| `discover-legacy` | `failed` | `[]` | `0` |
+| `auto-legacy` | `2025-11-25` | `[read_note:ok]` | `0` |
+| `auto-old-version` | `failed` | `[]` | `0` |
+| `two-servers` | `2025-11-25` | `[other_read_note:ok]` | `0` |
+| `name-clash` | `2025-11-25` | `[error:agent.legacy]` | `0` |
+| `filter` | `2025-11-25` | `[append_note:not_run]` | `0` |
+| `effects` | `2025-11-25` | `[read_note:ok]` | `0` |
+| `write-approval` | `2025-11-25` | `[append_note:held,append_note:ok]` | `1` |
+| `write-timeout` | `2025-11-25` | `[slow_append:held,slow_append:outcome_unknown(tool.timeout)]` | `1` |
+| `lying-hint` | `2025-11-25` | `[lying_append:held,lying_append:failed(tool.timeout)]` | `3` |
+| `server-crash` | `2025-11-25` | `[crash:failed(tool.legacy),read_note:failed(tool.legacy)]` | `0` |
+| `cursor-loop` | `2025-11-25` | `[error:tool.legacy]` | `0` |
+| `bad-catalog` | `2025-11-25` | `[read_note:ok]` | `0` |
+| `dirty-stdout` | `2025-11-25` | `[read_note:ok]` | `0` |
+| `close` | `2025-11-25` | `[read_note:ok,error:tool.mcp.closed]` | `0` |
 
 <!-- r19-results:end -->
 
-完整协议帧、工具定义与文件核对记录见学习包 `evidence.json`。为让结果可重复比较，证据省略 PID、退出耗时和平台信号细节，并过滤可选的取消通知；现场仍独立检查每个 PID 已退出。取消是否送达不作为业务效果已撤销的证据。
+### 与旧版场景的对应 {#old-scenarios}
 
-在网站仓库复验：
+| 旧版（rmcp 3.9 + 自写适配器） | 新版（ADK-Rust McpToolset） | 变化 |
+| --- | --- | --- |
+| `normal` | `initialize` | — |
+| （无） | `discover`、`discover-legacy`、`auto-legacy`、`auto-old-version` | 新增：2026-07-28 的 `server/discover` 与回退规则。 |
+| `dual-server` | `two-servers`、`name-clash` | 前缀由 `PrefixedToolset` 加；不加前缀时整轮失败。 |
+| `approved-write` | `write-approval` | 审批走宿主的统一受控路径。 |
+| `denied-write`、`approval-mismatch` | （无） | 拒绝与指纹不匹配本章没有演示（见第 3、22 章）。 |
+| `unknown-tool` | `filter` | 没交给模型的工具调用不到。 |
+| `timeout`、`write-timeout` | `write-timeout` | 写超时答成结果未知；超时的读会被重试（第 24 章）。 |
+| （无） | `effects`、`lying-hint` | 新增：注解决定副作用，自称只读的写会被重试。 |
+| `server-crash` | `server-crash` | — |
+| `discovery-duplicate`、`discovery-name`、`discovery-schema` | `bad-catalog` | 坏工具跳过，其余照常注册。 |
+| `cursor-loop`、`list-timeout` | `cursor-loop` | 页数与总时长的上限见 `McpDiscoveryLimits`，本章演示循环游标。 |
+| `dirty-stdout` | `dirty-stdout` | 行为变了：旧版的中继判为无效帧，rmcp 3.10 跳过不合法的 JSON 行。 |
+| `closed-registry` | `close` | 关闭后的调用得到 `tool.mcp.closed`。 |
+| `invalid-arguments`、`tool-error`、`protocol-error`、`duplicate-call`、`missing-capability`、`result-limit`、`call-budget` | （无） | 参数、服务器报错、调用预算（`RunBudget`）等本章没有逐个演示。 |
+| `startup-exit`、`startup-timeout` | （无） | `McpToolset` 接手的是已经握手成功的连接；启动失败和握手超时由应用处理（本章的 `connect` 加了超时）。 |
+| 25 个场景、8 项测试 | 17 个场景、4 项测试（含 1 个起子进程的集成测试） | — |
+
+验证脚本把工程打包后在临时目录解压，在旁边放好 ADK-Rust 源码，运行格式、Clippy、4 项 Rust 测试和离线构建；摘要和 17 条详细轨迹各连跑两次必须逐字节相同，并把结果表写回正文。维护者在网站仓库根目录执行：
 
 ```sh
-python3 scripts/verify-agent-mcp.py --check
+python3 scripts/fetch-adk-rust.py .cache/adk-rust    # 只需一次；或设 ADK_RUST_SRC
+python3 scripts/verify-agent-capstone-adk.py --lesson R19
 python3 scripts/generate-learn-agent-rust-figures.py --lesson R19
-python3 scripts/sync-learn-agent-rust-course.py --check
-npm run docs:build
+python3 scripts/verify-agent-capstone-adk.py --lesson R19 --check
 ```
 
-本地环境是 macOS arm64、Rust 1.99.1。请求上限使用真实 Tokio 时钟，故障由固定 fixture 注入；这些是控制流实验，不是网络延迟或吞吐性能测试。Ubuntu CI 已配置，结果以其实际运行记录为准；Windows、真实模型、框架接线和第三方服务兼容性尚未验收。
+## 框架替你做了什么、没做什么
+
+| 框架做了 | 仍归应用 |
+| --- | --- |
+| 握手（三种模式）、分页发现与上限、跳过坏工具、按注解映射副作用（重试、并发）。 | 选握手模式、给握手加超时；决定信不信服务器的注解（写操作别靠注解）。 |
+| 同名前缀、只交出部分工具；关闭时回收子进程，关闭后拒绝调用。 | 给多台服务器起前缀；需要重连时配连接工厂。 |
+| 工具调用经过统一受控路径：策略、审批、超时、结果未知。 | 写操作的策略与审批；结果未知之后的核对；服务器在调用中途死掉时（报“失败”而非“结果未知”）的核对。 |
+
+<!-- adk-refs:start -->
+
+## 在 ADK-Rust 源码里
+
+本章的 MCP 客户端、握手模式、发现上限、副作用映射与关闭，在 ADK-Rust 里分布在这几处：
+
+| 本章内容 | 源码位置 | 对照要点 |
+| --- | --- | --- |
+| MCP 工具集 | [`adk-tool/src/mcp/toolset.rs` · `McpToolset`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-tool/src/mcp/toolset.rs#L599-L633) | 包住一个 rmcp 客户端连接：发现工具、把每个 MCP 工具变成 Agent 的工具、调用、关闭 |
+| 三种握手模式 | [`adk-tool/src/mcp/mod.rs` 第 66 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-tool/src/mcp/mod.rs#L66) | 默认 `initialize`；`Discover` 不回退；`Auto` 先试 `server/discover`（这里的文档与 rmcp 3.10 的实际回退条件不一致，见正文） |
+| 注解决定副作用 | [`adk-tool/src/mcp/toolset.rs` · `mcp_tool_effect`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-tool/src/mcp/toolset.rs#L417-L423) | `readOnlyHint` → 只读，`idempotentHint` → 幂等，其余一律非幂等；只读与幂等的工具才会被重试、才能并发 |
+| 发现的上限 | [`adk-tool/src/mcp/discovery.rs` · `McpDiscoveryLimits`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-tool/src/mcp/discovery.rs#L45-L50) | 最多翻 64 页、30 秒；同一个游标出现两次就判定为循环，整个列表失败 |
+| 跳过坏工具 | [`adk-tool/src/mcp/toolset.rs` 第 1958 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-tool/src/mcp/toolset.rs#L1958) | 名字没法调用、同一目录里重名、schema 超过上限的工具被跳过，其余照常注册 |
+| 同名加前缀 | [`adk-tool/src/toolset/compose.rs` · `PrefixedToolset`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-tool/src/toolset/compose.rs#L148-L152) | 给一个工具集的所有工具名加前缀，两台服务器的同名工具就能同时交给模型 |
+| 关闭以后 | [`adk-tool/src/mcp/toolset.rs` 第 79 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-tool/src/mcp/toolset.rs#L79) | `Runner::close` 关闭工具集并回收子进程；之后解析工具集就失败，不会自己重连 |
+
+源码固定在 ADK-Rust `98515241133d`（3.0.0，2026-11-26，尚未发布到 crates.io）。本节由 `scripts/learn-agent-rust-adk-refs.py` 生成。
+
+<!-- adk-refs:end -->
 
 ::: warning 常见误区
-- **发现工具就自动授权。** 发现建立目录，执行权限由可信宿主策略决定，annotations 也不能授权。
-- **给远端工具加前缀后，直接把前缀发回服务。** 别名只供宿主识别，线上请求使用保存的原名。
-- **JSON Schema 直接复制就一定兼容模型接口。** 明确支持范围，不能识别的约束拒绝注册，最终提供方仍需验证。
-- **超时表示没有执行。** 写入后回复丢失会留下真实效果；先核对，避免重放。
-- **关闭客户端对象就完成清理。** 显式等待协议任务、直属子进程和中继；服务进程的更强隔离需要额外机制。
+- **以为默认握手只能连旧服务器。** 默认的 `initialize` 新旧都能连；`Discover` 才只能连新版。
+- **以为 `Auto` 总会回退。** 对方回“版本不支持”或连接断开时，它直接失败。
+- **把注解当授权。** `readOnlyHint` 是服务器自己说的；框架据此决定重试与并发，宿主别拿它决定要不要人批准。
+- **以为超时就没写进去。** 客户端放弃等待不会撤销服务器上的写入；非幂等的写答成结果未知，要先核对。
+- **以为关闭以后会自动重连。** 关闭的工具集拒绝一切调用；要重新连接得新建一个。
 :::
 
 <!-- transfer-thinking:start -->
 
-## 迁移思考：协议兼容与业务可靠性
+## 迁移思考：服务器说的话是数据，不是授权
 
-服务返回符合 schema 的成功文本，是否代表效果可确认且可重放？先给出你的判断，再展开下面的推演。
+一台 MCP 服务器把一个写笔记的工具标成 readOnlyHint=true，宿主会因此做错什么？先给出你的判断，再展开下面的推演。
 
 <details><summary>推演与应用</summary>
 
-核对真实文件或业务回执，再按操作身份判断重试；MCP 调用身份与业务幂等身份分别管理。
+框架按注解决定副作用：自称只读就当成可以安全重试的工具，超时以后再试两次，三次写入全落了地。本章宿主的写操作名单不看注解，所以这一次照样要人批准；可是批准以后的重试仍由注解决定，批准一次写了三次。注解是服务器自己说的，不能拿来做授权，也不能替写操作决定能不能重试。
 
-升级协议先验生命周期与错误路径；新规范差异见技术跟踪页。
+插件清单、API 的权限声明、第三方 SDK 的“安全”标签都一样：对方自报的属性可以参考，不能替代自己的检查。
 
 </details>
 
@@ -300,67 +256,54 @@ npm run docs:build
 
 ## 本章结论
 
-本章保留统一工具入口，把远端部分交给显式连接与命名空间映射。目录先完整校验再发布，调用先检查参数和权限，再通过官方 SDK 发往服务；结果仍保留应用身份与协议含义。
-
-真实进程实验还验证了两个关键边界：写入超时可以留下文件效果；请求结束之后仍要管理连接和子进程。完整 Agent 集成需要把这些规则接回模型消息、图节点与累计预算，并重新做端到端验收。
+`McpToolset` 把一台独立进程里的 MCP 服务器接成 Agent 的工具：握手（默认 `initialize`，新版的 `server/discover` 只在确定支持时用）、带上限的目录发现、同名前缀与过滤、调用与关闭。服务器说的话是数据：注解决定框架怎样对待工具（重试、并发），坏的目录项被跳过；授权仍由宿主的策略与审批决定。一个自称只读的写工具，宿主照样要人批准，批准以后却被框架按注解重试、写了三行，正说明服务器的自述既不能当授权，也不能替写操作决定能不能重试。
 
 ## 检查理解
 
-### 1. 两台服务都有 read_note，为什么不直接用相同名称注册？
+1. 默认的握手模式为什么是 `Initialize`，而不是新版的 `Discover`？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-相同名称可能覆盖或误路由。宿主分别导出带服务命名空间的别名，条目同时保存原始名称和连接；派发时发原名给正确服务，避免靠字符串猜路由。
+   新版服务器仍然回答 `initialize`，所以默认模式新旧都能连；`Discover` 对旧服务器直接失败，不回退。只有确定对方支持 2026-07-28 时才用它。
 
-</details>
+   </details>
 
-### 2. application_call_id 与 JSON-RPC ID 为什么不同？
+2. `auto-legacy` 能回退，`auto-old-version` 为什么不能？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-前者配对 Agent 的逻辑工具请求与消息结果；后者由协议会话用于匹配网络或管道请求响应。初始化和发现也需要协议请求 ID，所以两个身份不应混用。
+   `Auto` 只在对方答“没有这个方法”时回退。`auto-old-version` 的服务器认识 `server/discover`，回答的是“不支持你要的版本”，客户端就此失败。
 
-</details>
+   </details>
 
-### 3. append_note 自报 readOnlyHint=true，可以直接调用吗？
+3. `lying-hint` 只调用了一次，为什么写了 3 行？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-不能仅据此授权。服务声明是来源数据，宿主仍按可信配置认定它会写入。本例要求批准与调用 ID、别名和完整参数一致；实际应用还需可信用户身份与会话绑定。
+   工具自称只读，框架把它当成可以安全重试的工具：批准以后执行，超时了又试了两次。客户端每次放弃等待，服务器都不理会取消通知，写入照样完成，所以三次都写进去了。
 
-</details>
+   </details>
 
-### 4. write-timeout 只调用一次，却写出了一行，下一步做什么？
+4. `write-approval` 里服务器没有说 `append_note` 要批准，为什么还是挂起了？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-保留文件效果与结果不明，停止自动重放，核对实际业务状态。取消或重连不撤销已经发生的写入；若需要重试，应有可验证的幂等契约。
+   要不要批准是宿主的策略决定的，和服务器的注解无关。本章的策略按宿主自己的写操作名单，规定写笔记都要人批准。
 
-</details>
+   </details>
 
-### 5. 第一页发现正常，第二页出现重复名，应保留第一页吗？
+5. 两台服务器都有 `read_note`，为什么要加前缀？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-本章采用一次性候选发布，因此整次发现失败，正式表保持原样。这样调用者不会基于一个不完整目录执行。动态更新与在途调用需要额外的版本与撤销策略。
+   不加前缀，同一个 Agent 里出现两个同名工具，这一轮直接失败。加了前缀，模型看到两个不同的名字，框架在调用时去掉前缀，发给对应的服务器。
 
-</details>
+   </details>
 
 ## 参考资料
 
-- [MCP 2025-11-25 生命周期](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)、[工具](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)、[传输](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)：本章固定协议的原始契约。
-- [官方 Rust SDK](https://github.com/modelcontextprotocol/rust-sdk)、[rmcp 3.9.0 源码与 API](https://docs.rs/rmcp/3.9.0/rmcp/)：固定 SDK 的能力与生命周期实现。
-- [本章工程与证据](/learn-agent-rust/mcp-tools-lab.zip)、[第 3 章权限](./permissions.md)、[第 24 章恢复](./error-recovery.md)：调用前与调用后策略。
-- [参考课程 S19](https://learn.shareai.run/zh/s19/)：外部工具进入共同工具池的思路；接口与运行统计按各自实现分别说明。
+- [ADK-Rust 固定源码](https://github.com/zavora-ai/adk-rust/tree/98515241133d24f7e41f8fd272649035416a142f)：adk-tool 的 `McpToolset`、发现上限、副作用映射与关闭。
+- [MCP 规范 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)、[变更清单](https://modelcontextprotocol.io/specification/2026-07-28/changelog)：`server/discover` 与新的生命周期。
+- [技术跟踪：MCP 迁移](./technology-radar.md#mcp-migration)：本章验证了哪些新版变化，哪些还没有。
 
-<details><summary>对照参考课程原图</summary>
-
-以下原图展示参考课程的 Python/Claude 语境，接口、编号与统计沿用原图，不作为本章 Rust 实验的验证证据。
-
-![参考课程把 MCP 服务发现的工具经适配接入统一工具池。](/learn-agent-rust/figures/upstream/r19-mcp-architecture.svg)
-
-图源：[参考章节](https://learn.shareai.run/zh/s19/) · [原图](https://learn.shareai.run/course-assets/s19_mcp_plugin/mcp-architecture.svg)。来源版本和许可见[参考资料说明](./architecture.md#reference-assets)。
-
-</details>
-
-下一章进入[第 33 章：完整 Agent 集成](./integrated-agent.md)，沿同一任务核对已实现的模型、策略、工具、上下文和任务契约，明确模块通过与集成通过的区别。
+下一章：[第 33 章：完整 Agent 集成](./integrated-agent.md)。把前面验证过的部件组装成一个助手，核对模块通过与集成通过的区别。

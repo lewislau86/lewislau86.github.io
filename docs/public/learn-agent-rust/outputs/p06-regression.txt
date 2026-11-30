@@ -1,0 +1,7 @@
+[baseline] dev=2/4 val=1/4
+[eval] candidate=NoNegative dev=3/4 val=3/4
+[gate] regressions against the released baseline: ["dev-3", "val-4"]
+[gate] reject NoNegative: regression
+[audit] deployed=Baseline test=2/6 baseline_test=2/6
+[release] revision-0 preserved: true
+regression: decisions=[NoNegative:reject(regression)] deployed=Baseline test=2/6 evaluations=8 remaining=2

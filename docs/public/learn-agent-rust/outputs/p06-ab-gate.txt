@@ -1,0 +1,2 @@
+[ab] response_similarity mean_robust=1.00 mean_baseline=0.25 wins=3:0 ties=1 p=0.181
+ab-gate: wins=3:0 ties=1 p=0.181 significant=no

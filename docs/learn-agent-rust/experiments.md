@@ -291,91 +291,113 @@ python3 run.py test --all --offline
 
 ### 第 24 章 · 错误分类与恢复 {#error-recovery}
 
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
+
 [阅读本章](./error-recovery.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/error-recovery)
 
 目录：`chapters/error-recovery/`；运行：`python3 run.py run R11`。本章正常路径演示。
 
-原章节验证器：`scripts/verify-agent-recovery.py`。
+原章节验证器：`scripts/verify-agent-longrun-adk.py`。
 
 ### 第 25 章 · 持久化任务系统 {#task-system}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./task-system.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/task-system)
 
 目录：`chapters/task-system/`；运行：`python3 run.py run R12`。多步持久状态演示。
 
-原章节验证器：`scripts/verify-agent-tasks.py`。
+原章节验证器：`scripts/verify-agent-longrun-adk.py`。
 
 ### 第 26 章 · 后台任务 {#background-tasks}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./background-tasks.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/background-tasks)
 
 目录：`chapters/background-tasks/`；运行：`python3 run.py run R13`。本章正常路径演示。
 
-原章节验证器：`scripts/verify-agent-background.py`。
+原章节验证器：`scripts/verify-agent-longrun-adk.py`。
 
 ### 第 27 章 · 定时调度 {#scheduling}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./scheduling.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/scheduling)
 
 目录：`chapters/scheduling/`；运行：`python3 run.py run R14`。多步持久状态演示。
 
-原章节验证器：`scripts/verify-agent-scheduling.py`。
+原章节验证器：`scripts/verify-agent-longrun-adk.py`。
 
 ### 第 28 章 · Agent 团队 {#agent-teams}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./agent-teams.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/agent-teams)
 
 目录：`chapters/agent-teams/`；运行：`python3 run.py run R15`。本章正常路径演示。
 
-原章节验证器：`scripts/verify-agent-teams.py`。
+原章节验证器：`scripts/verify-agent-longrun-adk.py`。
 
 ### 第 29 章 · 团队协作协议 {#team-protocols}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./team-protocols.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/team-protocols)
 
 目录：`chapters/team-protocols/`；运行：`python3 run.py run R16`。本章正常路径演示。
 
-原章节验证器：`scripts/verify-agent-protocols.py`。
+原章节验证器：`scripts/verify-agent-longrun-adk.py`。
 
 ### 第 30 章 · 自主任务领取 {#autonomous-workers}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./autonomous-workers.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/autonomous-workers)
 
 目录：`chapters/autonomous-workers/`；运行：`python3 run.py run R17`。多步持久状态演示。
 
-原章节验证器：`scripts/verify-agent-workers.py`。
+原章节验证器：`scripts/verify-agent-longrun-adk.py`。
 
 ### 第 31 章 · 工作区隔离 {#worktree-isolation}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./worktree-isolation.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/worktree-isolation)
 
 目录：`chapters/worktree-isolation/`；运行：`python3 run.py run R18`。本章正常路径演示。
 
-原章节验证器：`scripts/verify-agent-worktrees.py`。
+原章节验证器：`scripts/verify-agent-longrun-adk.py`。
 
 ### 第 32 章 · MCP 外部工具 {#mcp-tools}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./mcp-tools.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/mcp-tools)
 
 目录：`chapters/mcp-tools/`；运行：`python3 run.py run R19`。本章正常路径演示。
 
-原章节验证器：`scripts/verify-agent-mcp.py`。
+原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
 ### 第 33 章 · 完整 Agent 集成 {#integrated-agent}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./integrated-agent.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/integrated-agent)
 
 目录：`chapters/integrated-agent/`；运行：`python3 run.py run R20`。本章正常路径演示。
 
-原章节验证器：`scripts/verify-agent-integration.py`。
+原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
 ### 专题 1 · PostgreSQL 检查点 {#postgres-checkpoints}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./postgres-checkpoints.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/postgres-checkpoints)
 
 目录：`chapters/postgres-checkpoints/`；运行：`python3 run.py run P01`。完整本地 Python 套件；需要 PostgreSQL 18。
 
-原章节验证器：`scripts/verify-agent-checkpoints.py`。
+原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
 ### 专题 2 · 外部操作的可靠性 {#side-effect-reliability}
 
@@ -385,39 +407,47 @@ python3 run.py test --all --offline
 
 目录：`chapters/side-effect-reliability/`；运行：`python3 run.py run P02`。本章正常路径演示。
 
-原章节验证器：`scripts/verify-agent-effects.py`。
+原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
 ### 专题 3 · 模型协议与质量评估 {#model-evaluation}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./model-evaluation.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/model-evaluation)
 
 目录：`chapters/model-evaluation/`；运行：`python3 run.py run P03`。完整本地 Python 套件。
 
-原章节验证器：`scripts/verify-agent-evaluation.py`。
+原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
 ### 专题 4 · 生产准入与演练 {#production-readiness}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./production-readiness.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/production-readiness)
 
 目录：`chapters/production-readiness/`；运行：`python3 run.py run P04`。完整本地 Python 套件；需要 PostgreSQL 18。
 
-原章节验证器：`scripts/verify-agent-production.py`。
+原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
 ### 专题 5 · 固定工作流与目标控制 {#workflow-and-goal-control}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./workflow-and-goal-control.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/workflow-and-goal-control)
 
 目录：`chapters/workflow-and-goal-control/`；运行：`python3 run.py run P05`。完整本地 Python 套件。
 
-原章节验证器：`scripts/verify-agent-goals.py`。
+原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
 ### 专题 6 · Agent RSI 与受控自我改进 {#agent-rsi}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
 
 [阅读本章](./agent-rsi.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/agent-rsi)
 
 目录：`chapters/agent-rsi/`；运行：`python3 run.py run P06`。三种策略发布/拒绝/回滚演示。
 
-原章节验证器：`scripts/verify-agent-rsi.py`。
+原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
 ## 发布前检查记录
 

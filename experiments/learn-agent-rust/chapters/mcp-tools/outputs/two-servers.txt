@@ -1,0 +1,8 @@
+[connect] notes: ok, protocol 2025-11-25
+--- turn: call other_read_note {}
+[assistant] call    id=call-1 other_read_note {}
+[assistant] result  id=call-1 other_read_note status=ok {"output":"other 的笔记：values[0] 没有检查空"}
+[assistant] text    "完成"
+[model saw tools] notes_read_note, notes_append_note, notes_slow_append, notes_lying_append, notes_crash, other_read_note
+[notes.txt] 0 line(s)
+two-servers: handshake=2025-11-25 calls=[other_read_note:ok] lines=0

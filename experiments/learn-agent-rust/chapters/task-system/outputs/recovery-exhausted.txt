@@ -1,0 +1,20 @@
+--- init scan
+[board] scan:pending
+--- advance
+[advance] enqueue scan: created
+[board] scan:queued
+--- work --crash
+[work] claimed scan attempt=1 epoch=1
+[work] process exits before finishing
+--- work --at 31 --crash
+[work] claimed scan attempt=2 epoch=2
+[work] process exits before finishing
+--- work --at 62
+[work] nothing claimable
+--- advance --at 62
+[board] scan:failed
+--- show --at 62
+[board] scan:failed
+[runs] scan:failed@2
+[error] scan: attempts exhausted: the lease of attempt 2 of 2 expired
+recovery-exhausted: board=[scan:failed] runs=[scan:failed@2] outputs=0

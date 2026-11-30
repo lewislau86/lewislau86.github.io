@@ -495,115 +495,85 @@
     {
       "id": "R11",
       "slug": "error-recovery",
-      "kind": "rustc",
-      "archive": "error-recovery-lab.zip",
-      "verifier": "scripts/verify-agent-recovery.py",
+      "kind": "cargo",
+      "archive": "error-recovery.zip",
+      "verifier": "scripts/verify-agent-longrun-adk.py",
       "requires_postgres": false,
       "demo": [
         [
+          "{binary}"
+        ],
+        [
           "{binary}",
-          "backoff",
-          "{run}/case"
+          "timeout-unknown"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "R11"
       ]
     },
     {
       "id": "R12",
       "slug": "task-system",
       "kind": "cargo",
-      "archive": "task-system-lab.zip",
-      "verifier": "scripts/verify-agent-tasks.py",
+      "archive": "task-system.zip",
+      "verifier": "scripts/verify-agent-longrun-adk.py",
       "requires_postgres": false,
       "demo": [
         [
-          "{binary}",
-          "{run}/tasks",
-          "init"
+          "{binary}"
         ],
         [
           "{binary}",
-          "{run}/tasks",
-          "apply",
-          "0",
-          "{\"op\":\"add\",\"id\":\"readme\",\"title\":\"Read README\",\"depends_on\":[],\"max_attempts\":2}"
-        ],
-        [
-          "{binary}",
-          "{run}/tasks",
-          "apply",
-          "1",
-          "{\"op\":\"start\",\"id\":\"readme\"}"
-        ],
-        [
-          "{binary}",
-          "{run}/tasks",
-          "apply",
-          "2",
-          "{\"op\":\"complete\",\"id\":\"readme\",\"attempt\":1,\"result\":\"checked\"}"
-        ],
-        [
-          "{binary}",
-          "{run}/tasks",
-          "show"
+          "crash-recovery"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "R12"
       ]
     },
     {
       "id": "R13",
       "slug": "background-tasks",
-      "kind": "rustc",
-      "archive": "background-tasks-lab.zip",
-      "verifier": "scripts/verify-agent-background.py",
+      "kind": "cargo",
+      "archive": "background-tasks.zip",
+      "verifier": "scripts/verify-agent-longrun-adk.py",
       "requires_postgres": false,
       "demo": [
         [
+          "{binary}"
+        ],
+        [
           "{binary}",
-          "normal",
-          "{run}/case"
+          "crash-resume"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "R13"
       ]
     },
     {
       "id": "R14",
       "slug": "scheduling",
       "kind": "cargo",
-      "archive": "scheduling-lab.zip",
-      "verifier": "scripts/verify-agent-scheduling.py",
+      "archive": "scheduling.zip",
+      "verifier": "scripts/verify-agent-longrun-adk.py",
       "requires_postgres": false,
       "demo": [
         [
-          "{binary}",
-          "init",
-          "{run}/schedule.db"
+          "{binary}"
         ],
         [
           "{binary}",
-          "add",
-          "{run}/schedule.db",
-          "report",
-          "Asia/Shanghai",
-          "09:00",
-          "coalesce",
-          "--start",
-          "2026-11-07T00:59:00Z"
-        ],
-        [
-          "{binary}",
-          "tick",
-          "{run}/schedule.db",
-          "2026-11-07T01:00:00Z"
-        ],
-        [
-          "{binary}",
-          "tick",
-          "{run}/schedule.db",
-          "2026-11-07T01:00:00Z"
-        ],
-        [
-          "{binary}",
-          "show",
-          "{run}/schedule.db"
+          "crash-before-advance"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "R14"
       ]
     },
     {
@@ -611,12 +581,20 @@
       "slug": "agent-teams",
       "kind": "cargo",
       "archive": "agent-teams.zip",
-      "verifier": "scripts/verify-agent-teams.py",
+      "verifier": "scripts/verify-agent-longrun-adk.py",
       "requires_postgres": false,
       "demo": [
         [
           "{binary}"
+        ],
+        [
+          "{binary}",
+          "write-scope"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "R15"
       ]
     },
     {
@@ -624,77 +602,83 @@
       "slug": "team-protocols",
       "kind": "cargo",
       "archive": "team-protocols.zip",
-      "verifier": "scripts/verify-agent-protocols.py",
+      "verifier": "scripts/verify-agent-longrun-adk.py",
       "requires_postgres": false,
       "demo": [
         [
           "{binary}"
+        ],
+        [
+          "{binary}",
+          "changed-plan"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "R16"
       ]
     },
     {
       "id": "R17",
       "slug": "autonomous-workers",
       "kind": "cargo",
-      "archive": "autonomous-workers-lab.zip",
-      "verifier": "scripts/verify-agent-workers.py",
+      "archive": "autonomous-workers.zip",
+      "verifier": "scripts/verify-agent-longrun-adk.py",
       "requires_postgres": false,
       "demo": [
         [
-          "{binary}",
-          "{run}/tasks.db",
-          "{\"op\":\"init\"}"
+          "{binary}"
         ],
         [
           "{binary}",
-          "{run}/tasks.db",
-          "{\"op\":\"add\",\"id\":\"report\",\"title\":\"Review\",\"max_claims\":3}"
-        ],
-        [
-          "{binary}",
-          "{run}/tasks.db",
-          "{\"op\":\"claim\",\"owner\":\"worker-a\",\"now\":100,\"ttl\":10}"
-        ],
-        [
-          "{binary}",
-          "{run}/tasks.db",
-          "{\"op\":\"complete\",\"id\":\"report\",\"owner\":\"worker-a\",\"token\":1,\"now\":101,\"result\":\"checked\"}"
-        ],
-        [
-          "{binary}",
-          "{run}/tasks.db",
-          "{\"op\":\"show\"}"
+          "stall-fenced"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "R17"
       ]
     },
     {
       "id": "R18",
       "slug": "worktree-isolation",
-      "kind": "rustc",
-      "archive": "worktree-isolation-lab.zip",
-      "verifier": "scripts/verify-agent-worktrees.py",
+      "kind": "cargo",
+      "archive": "worktree-isolation.zip",
+      "verifier": "scripts/verify-agent-longrun-adk.py",
       "requires_postgres": false,
       "demo": [
         [
+          "{binary}"
+        ],
+        [
           "{binary}",
-          "parallel",
-          "{run}/case"
+          "stale-lease"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "R18"
       ]
     },
     {
       "id": "R19",
       "slug": "mcp-tools",
       "kind": "cargo",
-      "archive": "mcp-tools-lab.zip",
-      "verifier": "scripts/verify-agent-mcp.py",
+      "archive": "mcp-tools.zip",
+      "verifier": "scripts/verify-agent-capstone-adk.py",
       "requires_postgres": false,
       "demo": [
         [
+          "{binary}"
+        ],
+        [
           "{binary}",
-          "normal",
-          "{run}/case"
+          "lying-hint"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "R19"
       ]
     },
     {
@@ -702,32 +686,41 @@
       "slug": "integrated-agent",
       "kind": "cargo",
       "archive": "integrated-agent.zip",
-      "verifier": "scripts/verify-agent-integration.py",
+      "verifier": "scripts/verify-agent-capstone-adk.py",
       "requires_postgres": false,
       "demo": [
         [
+          "{binary}"
+        ],
+        [
           "{binary}",
-          "normal",
-          "{run}/case"
+          "crash-in-write"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "R20"
       ]
     },
     {
       "id": "P01",
       "slug": "postgres-checkpoints",
       "kind": "cargo",
-      "archive": "postgres-checkpoints-lab.zip",
-      "verifier": "scripts/verify-agent-checkpoints.py",
+      "archive": "postgres-checkpoints.zip",
+      "verifier": "scripts/verify-agent-capstone-adk.py",
       "requires_postgres": true,
       "demo": [
         [
-          "{python}",
-          "lab.py",
-          "--binary",
+          "{binary}"
+        ],
+        [
           "{binary}",
-          "--output",
-          "{run}/results"
+          "crash-in-tool"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "P01"
       ]
     },
     {
@@ -735,93 +728,104 @@
       "slug": "side-effect-reliability",
       "kind": "cargo",
       "archive": "side-effect-reliability.zip",
-      "verifier": "scripts/verify-agent-effects.py",
+      "verifier": "scripts/verify-agent-capstone-adk.py",
       "requires_postgres": false,
       "demo": [
         [
           "{binary}"
+        ],
+        [
+          "{binary}",
+          "reconcile"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "P02"
       ]
     },
     {
       "id": "P03",
       "slug": "model-evaluation",
       "kind": "cargo",
-      "archive": "model-evaluation-lab.zip",
-      "verifier": "scripts/verify-agent-evaluation.py",
+      "archive": "model-evaluation.zip",
+      "verifier": "scripts/verify-agent-capstone-adk.py",
       "requires_postgres": false,
       "demo": [
         [
-          "{python}",
-          "lab.py",
-          "fixture",
+          "{binary}"
+        ],
+        [
           "{binary}",
-          "{run}/results"
+          "truncated"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "P03"
       ]
     },
     {
       "id": "P04",
       "slug": "production-readiness",
       "kind": "cargo",
-      "archive": "production-readiness-lab.zip",
-      "verifier": "scripts/verify-agent-production.py",
+      "archive": "production-readiness.zip",
+      "verifier": "scripts/verify-agent-capstone-adk.py",
       "requires_postgres": true,
       "demo": [
         [
-          "{python}",
-          "lab.py",
-          "--binary",
+          "{binary}"
+        ],
+        [
           "{binary}",
-          "--output",
-          "{run}/results"
+          "freeze-mid-run"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "P04"
       ]
     },
     {
       "id": "P05",
       "slug": "workflow-and-goal-control",
       "kind": "cargo",
-      "archive": "workflow-and-goal-control-lab.zip",
-      "verifier": "scripts/verify-agent-goals.py",
+      "archive": "workflow-and-goal-control.zip",
+      "verifier": "scripts/verify-agent-capstone-adk.py",
       "requires_postgres": false,
       "demo": [
         [
-          "{python}",
-          "lab.py",
-          "--binary",
+          "{binary}"
+        ],
+        [
           "{binary}",
-          "--output",
-          "{run}/results"
+          "false-final"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "P05"
       ]
     },
     {
       "id": "P06",
       "slug": "agent-rsi",
       "kind": "cargo",
-      "archive": "agent-rsi-lab.zip",
-      "verifier": "scripts/verify-agent-rsi.py",
+      "archive": "agent-rsi.zip",
+      "verifier": "scripts/verify-agent-capstone-adk.py",
       "requires_postgres": false,
       "demo": [
         [
-          "{binary}",
-          "normal",
-          "{run}/case",
-          "1"
+          "{binary}"
         ],
         [
           "{binary}",
-          "overfit",
-          "{run}/overfit",
-          "1"
-        ],
-        [
-          "{binary}",
-          "rollback",
-          "{run}/rollback",
-          "1"
+          "regression"
         ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "P06"
       ]
     }
   ]

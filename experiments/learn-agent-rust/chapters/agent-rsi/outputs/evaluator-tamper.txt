@@ -1,7 +1,5 @@
-scenario=evaluator-tamper order_seed=1
-baseline dev=2/4 validation=1/4
-decision=reject reason=evaluator_changed current=Baseline
-audit baseline_test=2/6 selected_test=2/6 deployed=Baseline
-search_attempts=0 candidate_case_evaluations=0 remaining=3
-baseline_preserved=true pointer_matches_policy=true
-workspace_removed=true
+[baseline] dev=2/4 val=1/4
+[gate] reject Robust: evaluator_changed
+[audit] deployed=Baseline test=2/6 baseline_test=2/6
+[release] revision-0 preserved: true
+evaluator-tamper: decisions=[Robust:reject(evaluator_changed)] deployed=Baseline test=2/6 evaluations=0 remaining=3

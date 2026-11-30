@@ -1,6 +1,6 @@
 ---
 title: "第 31 章：工作区隔离"
-description: "把代码任务绑定到独立 Git worktree，分开文件与索引，并在回收前保护未合入的成果。"
+description: "给每项代码任务开一个 git worktree 并绑定目录、分支与租约；Agent 只拿到限定在自己目录里的 ADK-Rust 开发工具集（adk-devtools，Beta），越界、符号链接、只读、过期编辑都被拒绝，写之前核对租约；没提交或没合入的工作保留目录，合入后才回收。"
 pageClass: learn-agent-rust-course
 prev:
   text: 第 30 章 · 自主任务领取
@@ -12,21 +12,29 @@ next:
 
 # 第 31 章：工作区隔离
 
-[课程总览](./index.md) · [上一章：自主任务领取](./autonomous-workers.md) · [下一章：MCP 外部工具](./mcp-tools.md)
+[课程总览](./index.md) · [上一章](./autonomous-workers.md) · [学习路径](./learning-path.md#r18) · [下一章](./mcp-tools.md)
 
 ::: tip 本章学习目标
-- 区分任务所有权、worktree 目录、分支、索引和共享 Git 数据各自的职责。
-- 将一次执行尝试绑定到固定工作区，拒绝旧凭据、重复绑定与路径覆盖。
-- 依据运行中的写入者、文件变化和提交是否合入，决定保留还是回收工作区。
+- 区分 worktree 目录、分支、索引与共享的 git 数据各管什么，把一项任务绑定到“目录 + 分支 + 租约”。
+- 用 ADK-Rust 的开发工具集把 Agent 关在自己的目录里：路径与符号链接越界、只读、过期编辑都被拒绝，bash 关闭；写之前核对租约。
+- 回收前先判断成果：没提交、没合入的工作保留目录；明确合入以后才回收目录，分支保留；隔离挡不住合并冲突。
 
-**前置：** [R03 工具权限与审批](./permissions.md)、[R17 自主任务领取](./autonomous-workers.md)的所有权概念，以及 [R13 后台任务](./background-tasks.md)的句柄回收。R17 已提供独立的领取与租约实验；本章仍用固定的 `owner + epoch` 凭据模拟领取结果，独立验证工作区归属。两个实验之间的真实接线需要另行验收。
+**前置：** [第 3 章：工具权限与审批](./permissions.md)、[第 30 章：自主任务领取](./autonomous-workers.md)（`LeaseStore` 与纪元）。
 
-**实践方式：** <a href="/learn-agent-rust/worktree-isolation-lab.zip" download>下载独立 Rust 学习包</a>。Rust 1.85+、Git 2.28+；只用标准库调用本地 Git，无需模型密钥、数据库或网络。
+**实践方式：** 下载<a href="/learn-agent-rust/worktree-isolation.zip" download>完整 worktree-isolation.zip</a>，按[第 1 节](#hands-on)取一次 ADK-Rust 源码后运行；需要本机有 git，无需模型密钥。
 :::
 
-两个代码任务同时修改同一个 `README.md`：甲把启动方式改成 `alpha`，乙改成 `beta`。如果它们共用一个目录，最后保存的人会覆盖前一个人的文本；即使甲只想提交自己的修改，暂存区也可能已经混入乙的内容。
+::: warning adk-devtools 是 Beta
+本章用到的 `adk-devtools`（`Workspace`、`DevToolset`）在 ADK-Rust 3.0 里标为 Beta，接口可能在后续版本变化。本章只用它最基本的部分：工作区根目录、只读、关闭 bash、路径检查与读写记录。
+:::
 
-前一章讨论“谁有权领取任务”。本章再给每次执行一个明确的落脚点：固定基线、独立目录、独立分支与索引，执行结束后根据实际成果决定是否回收。我们仍让两项任务修改同名文件，观察隔离解决了什么，以及合并时还需要面对什么。
+::: info 本章已迁移到 ADK-Rust 3.0
+旧版只用 Rust 标准库调用 git，自己写工作区管理器：绑定记录、固定的“owner + epoch”凭据、写工具、五项回收检查、写入线程的回收，可从 git 标签 `learn-agent-rust-v1` 取得。新版的 worktree 管理与回收检查仍是应用代码（ADK-Rust 不管 git worktree）；Agent 的文件工具换成 adk-devtools 的 `DevToolset`，所有权换成第 30 章的 `LeaseStore`。[对应表](#old-scenarios)列出了场景的变化。
+:::
+
+两项代码任务同时要改同一个 `README.md`：alpha 想写一行，beta 想写另一行。如果它们共用一个目录，后保存的会覆盖先保存的；即使 alpha 只想提交自己的改动，暂存区里也可能混进了 beta 的内容。
+
+上一章回答了“谁有权领这项任务”。这一章再给每项任务一个明确的落脚点：独立的目录、分支与索引，Agent 的工具只能碰这个目录；任务结束以后，根据实际成果决定这个目录留着还是收回。
 
 <LearnAgentRustMap active="worktree-isolation" />
 
@@ -36,270 +44,208 @@ next:
 
 <!-- experiment-library:end -->
 
-## 1. 两份文件、两个索引，共用一个对象库
-
-Git worktree 让同一个仓库拥有多个检出目录。每个工作区有自己的 `HEAD` 和索引，所以甲在自己的目录里暂存文件，不会直接把乙的修改放进同一暂存区。普通分支引用、提交对象等公共数据仍然共享。
-
-| 概念 | 在本章例子里是什么 | 隔离或共享的范围 |
-| --- | --- | --- |
-| 业务任务 | `alpha`、`beta` | 标识要完成的工作。 |
-| 执行尝试 | `attempt=1` | 一次任务执行与工作区绑定的版本。 |
-| 工作区目录 | `workspaces/alpha-a1` | 文件内容与索引独立。 |
-| 分支 | `codex/r18-alpha-a1` | 记录成果的提交位置；引用存在共享仓库中。 |
-| Git 公共目录 | `repository/.git` | 存放共享对象、普通引用和 worktree 登记。 |
-| 执行凭据 | `owner=worker-a, epoch=1` | 由宿主判断哪个执行者当前被允许操作绑定。 |
-
-![任务 alpha 与 beta 各自绑定目录、HEAD 和索引，并共享同一个仓库的对象与普通分支引用。](/learn-agent-rust/figures/r18-workspace-binding.svg)
-
-读图时先看左右两个文件框：同名文件可以保留不同内容。再看下方的公共 Git 数据：worktree 的目录隔离不会把仓库复制成两份完全独立的权限域。
-
-因此，创建独立目录还需要配合工具策略：由宿主选择 `cwd`，固定任务允许访问的工作区，并保管绑定关系。worktree 本身不限制进程读取别处文件或访问网络；R03 的权限判断仍然适用。
-
-## 2. 先运行一次：两项任务修改同名文件
-
-本章程序只接受一个**尚不存在的新目录**，在其中初始化专用练习仓库。它不接收现有项目地址，也不会把当前文档仓库当成实验对象。
-
-::: info 代码只有一个来源
-以下代码由 <a href="/learn-agent-rust/code/worktree-isolation.rs" download>完整 Rust 源码</a>片段导入，输出来自实际运行。<a href="/learn-agent-rust/code/worktree-isolation-README.md" download>README</a>给出全部运行说明，也可在 [GitHub 查看源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/learn-agent-rust/code/worktree-isolation.rs)。下载包包含源码、19 个场景输出和校验记录。
+::: info 本章实验状态
+git worktree 的创建、合入与回收调用真实 git；每个场景只在临时目录里建一个专用仓库，git 命令清空继承的环境变量（只留 `PATH`），用空的全局配置、不读系统配置、没有钩子、提交时间固定。轨迹里临时目录的绝对路径写成 `LAB`。`DevToolset` 的路径检查、只读、读写记录与 `LeaseStore` 都是 ADK-Rust 的真实实现。模型是按规则回复的替身，一个进程；bash 关闭，提交与合入由应用代替 Agent 完成。
 :::
 
-解压后在目录里执行：
+## 1. 先运行：十二个场景 {#hands-on}
+
+下载并解压工程，先取一次 ADK-Rust 源码再运行：
 
 ```sh
-rustc --edition=2024 -D warnings worktree-isolation.rs -o worktree-lab
-./worktree-lab parallel ./r18-parallel
+cd worktree-isolation
+python3 fetch-adk-rust.py ../adk-rust    # 需要 git 与 GitHub 访问；不行时加 --method cdn
+cargo run --locked
 ```
 
-<<< @/public/learn-agent-rust/outputs/r18-parallel.txt
+编译时会看到 adk-core 的 3 条弃用警告（上游固定 Rust 1.95.0，本课程用 1.99.1），不影响运行和检查。
 
-两个真实线程分别在自己的目录里写入固定 README。实验让两个线程都先到达等待点，再分别放行并等待退出；这里验证的是并发任务能够共存并保留各自结果，没有测量速度。
+<<< @/public/learn-agent-rust/outputs/r18-summary.txt
 
-先预测：甲写完后，练习主目录中的 README 是 `alpha`、`beta`，还是最初的 `cargo run`？输出中的 `primary_baseline=true` 给出答案：主目录保持基线，甲乙各自的变更仍在自己的工作区中。
+`calls` 是 Agent 每次工具调用的结果，写成“工具:状态或错误码”；`retire` 是回收 alpha 的结果（`-` 表示这个场景不回收）；`worktrees` 是场景结束时还在的 worktree（`repository` 是主仓库）；`branches` 是分支；`main_readme` 是主仓库的 README 有没有被改。
 
-可以继续检查真实文件和 Git 状态：
+## 2. 开一个 worktree，绑定任务
 
-```sh
-git -C ./r18-parallel/repository worktree list --porcelain
-git -C ./r18-parallel/workspaces/alpha-a1 status --short
-git -C ./r18-parallel/workspaces/beta-a1 status --short
-```
+<<< @/public/learn-agent-rust/code/worktree-isolation/src/main.rs#manager
 
-两份 README 都有修改，回收策略因此返回 `changes`，保留两处工作区。`linked=2` 统计的是主工作区之外的两个登记；`retained=2` 是管理器明确决定保留的绑定数。
-
-## 3. 一份绑定记录，回答“这里属于谁”
-
-如果工具只接收一个任意路径，应用很难判断这个目录属于哪个任务、从什么基线开始，以及旧执行者是否还在使用它。我们先保存绑定，再允许固定文件工具执行。
-
-<<< @/public/learn-agent-rust/code/worktree-isolation.rs#binding
-
-绑定里同时保留：
-
-- `task + attempt`：一次任务执行的身份。
-- `actor`：所属执行者及所有权版本。
-- `base`：创建时解析出的确定提交。
-- `branch + path`：结果引用与文件位置。
-- `writer`：由宿主持有的写线程句柄。
-- `disposition`：当前活跃、明确保留，或已回收。
-
-这些字段在本实验管理器的内存里；Git 的目录、分支和 worktree 登记会实际落盘。退出后它们仍可人工检查，但程序没有实现从 Git 登记重建业务绑定。生产系统需要把绑定元数据与 R12 的业务任务记录关联，再设计重启核对流程。
-
-### 创建前先拒绝覆盖
-
-<<< @/public/learn-agent-rust/code/worktree-isolation.rs#allocate
-
-宿主先检查任务名、尝试号、许可和当前凭据，再从自己的根目录生成路径与分支。当前实例中同一任务只绑定一次；已有文件、目录或符号链接都会使分配停止。
-
-`base` 先解析成提交 ID，再用于 `worktree add -b`，避免执行中因为 `main` 移动而失去“从哪里开始”的记录。命令使用新的分支，不加 `--force`，也不自动检出已有分支。
-
-运行 `./worktree-lab existing-path ./r18-existing`：
+一个 worktree 是同一个仓库的另一份检出：有自己的目录、自己的 `HEAD` 和索引，和主仓库共用对象库与分支名。管理器先检查任务名（只许小写字母、数字和连字符，防止 `../x` 这样的名字把目录开到别处），再向 `LeaseStore` 获取资源 `worktree:alpha` 的租约，取到了才开 `workspaces/alpha`、新建分支 `task/alpha`，三样记在一条绑定里。目录已经存在就拒绝，不去复用也不覆盖：
 
 <<< @/public/learn-agent-rust/outputs/r18-existing-path.txt
 
-实验先在目标路径放入 `keep.txt`，分配随即被拒绝。验证脚本会从程序外读取该文件，确认没有覆盖。`branch-exists` 则预先建立同名分支，Git 拒绝创建，原引用仍保留。
+`workspaces/alpha` 里已经有别人的 `notes.txt`，管理器拒绝在这里开 worktree，那份笔记原样还在。
 
-Git 子进程用参数数组调用，任务名不会拼成 shell 命令：
+git 命令都经过一个包装：
 
-<<< @/public/learn-agent-rust/code/worktree-isolation.rs#git-command
+<<< @/public/learn-agent-rust/code/worktree-isolation/src/main.rs#git
 
-程序还去掉继承的 `GIT_*` 路由与配置变量，使用练习目录中的空配置和 hooks 目录。验收时会把 `GIT_DIR`、`GIT_WORK_TREE`、`GIT_INDEX_FILE` 指向另一个哨兵仓库，再确认它没有被修改。路径包含空格也单独复验。
+## 3. 两项任务，各改各的
 
-## 4. 检查绑定，再允许工具行动
+<<< @/public/learn-agent-rust/code/worktree-isolation/src/main.rs#agent
 
-绑定记录建立后，磁盘状态仍可能变化：目录被移走、分支被手工切换，或者执行者已经换成新版本。每次固定工具操作与回收前都要再次检查。
+每项任务的 Agent 只有一个工具集：`DevToolset`，工作区根目录就是它自己的 worktree。bash 要两处都允许才会出现：`Workspace` 默认就不允许，`DevToolset` 这里又用 `with_bash(false)` 关了一次。
 
-<<< @/public/learn-agent-rust/code/worktree-isolation.rs#validate
+<<< @/public/learn-agent-rust/outputs/r18-parallel.txt
 
-这段代码核对当前凭据、绑定所属执行者、预期目录、实际仓库顶层、公共 Git 目录与分支。检查失败就返回错误，保留现场。`wrong-branch` 场景会手工切到另一个练习分支，再验证清理返回 `branch_mismatch`。
+两个 Agent 都写了 `README.md`，写的是各自目录里的那一份；主仓库的 README 没变。目录、索引都是分开的，所以谁也不会覆盖谁，提交时也不会混进对方的改动。
 
-### 所有权失效后，旧线程还能写吗
+## 4. 关在自己的目录里
 
-`stale` 场景先启动写线程，让它停在实验门前；宿主把凭据从 `worker-a / epoch=1` 更新成 `worker-b / epoch=2`，再放行旧线程：
+**越界。** `path-escape` 里 alpha 先试着写 `../beta/README.md`，再试着写一个绝对路径，最后写自己目录里的 `notes/alpha.md`：
 
-<<< @/public/learn-agent-rust/outputs/r18-stale.txt
+<<< @/public/learn-agent-rust/outputs/r18-path-escape.txt
 
-worker 在真正写入前再次核对凭据，旧线程返回 `stale_owner`。旧执行者随后调用编辑和回收，也被拒绝。验证脚本会读取工作区文件，确认 README 仍是初始内容。
+前两次都是 `devtools.path_escape`，beta 的 README 和主仓库都没变；第三次在自己目录里，写成了。绝对路径本身不是问题，指向根目录以内的绝对路径照样可以写；被拒绝的是跑出根目录的路径。
 
-这里的凭据表由同一进程内的互斥锁保护，固定写工具在锁内完成本地写入，所以测试中的凭据更新与写入有明确先后。它验证了“操作前核对所有权版本”这条应用规则，**R17 的持久化租约、跨进程争抢与过期接管仍需单独实现和验收**。任意外部命令也不会自动遵守这个凭据表。
+**符号链接。** `symlink-escape` 里有人在 alpha 的目录里放了一个指向 beta 目录的链接 `shared`。路径 `shared/README.md` 按字面看在 alpha 的目录里，可 `DevToolset` 会沿着链接找到真实目标，发现它跑出了根目录，同样拒绝。只按字面检查路径挡不住这一招。
 
-该场景中 `linked=1`、`retained=0`，并不意味着目录已删除：旧请求在权限入口就被拒绝，没有进入“明确保留”的状态迁移，原绑定与目录原样留下。
+**只读与 bash。** `read-only` 给审查用的 Agent 一个只读工作区：
 
-## 5. 任务结束后，先判断成果，再决定回收
+<<< @/public/learn-agent-rust/outputs/r18-read-only.txt
 
-“线程退出”只说明执行结束，不能说明目录可以删除。还要知道文件有没有变化，以及新提交是否已经进入目标分支。
+读文件成功；写文件和 bash 根本不在它的工具列表里（`Tool write_file not found`）。只读工作区不提供写文件、编辑、打补丁这几个工具，bash 关闭时也不提供 bash，模型看到的工具和工作区允许的一致。
 
-![回收前依次核对绑定、写线程、文件变化和提交可达性，任一步不满足就保留工作区。](/learn-agent-rust/figures/r18-retirement-gates.svg)
+**过期编辑。** `stale-edit` 里 alpha 先读了 README；在它动手之前，有人在旁边改了这个文件；alpha 按读到的内容去编辑：
 
-从上到下读：身份失败会拒绝操作；写线程未回收、目录有变化、提交尚未合入会保留；只有全部检查通过，才请求 Git 移除工作区。图中的分支引用始终保留，便于后续核对。
+<<< @/public/learn-agent-rust/outputs/r18-stale-edit.txt
 
-<<< @/public/learn-agent-rust/code/worktree-isolation.rs#retire
+`devtools.stale`：工具集每次读写都按“会话 + Agent”记下文件的 sha256。`edit_file` 要求这个 Agent 在这个会话里读过这个文件（没读过是 `devtools.not_read`），而且文件和读到时一样，否则拒绝、要求重新读。别人的改动没有被覆盖。要注意，`write_file` 默认不做这个检查，整份覆盖照样会写进去，除非调用时带上期望的 `expect_sha256`；本章的 `parallel`、`stale-lease` 用的就是不带检查的整份写入。读写记录默认存在这个 `Workspace` 自己的内存里，进程退出就没了，要跨进程得用 `with_read_ledger` 换成持久的。
 
-### 五种检查各自保护什么
+## 5. 写之前核对租约
 
-| 检查 | 保护的内容 | 实验中的结果 |
+<<< @/public/learn-agent-rust/code/worktree-isolation/src/main.rs#policy
+
+工具集管得了“能写哪里”，管不了“现在还轮不轮得到你写”。本章用一个工具策略补上：写文件、编辑、打补丁之前，查调用者手里的租约是不是这个目录的当前租约。
+
+<<< @/public/learn-agent-rust/outputs/r18-stale-lease.txt
+
+alpha 的执行者（runner-1）30 秒的租约过期了，另一个执行者 runner-9 获取了这个目录的租约（接管），纪元 2。旧的 Agent 这时再写，被策略拒绝（`status=refused`，理由里的 `lease.stale_epoch` 是本章策略借用框架的错误码写的），文件没变。这和第 30 章是同一条规则：所有权要在写入处核对。这里核对发生在工具调用之前，不在写入端，核对和写入之间仍有一个很短的窗口；要完全挡住，写入端得自己认纪元。
+
+`expired-renew` 是另一种情况：租约过期了，但没人获取。第 30 章讲过，过期不等于作废，`current()` 这时查不到持有者，原持有者续租仍会成功。所以策略在查不到持有者时先替它续租，续上了就放行：
+
+<<< @/public/learn-agent-rust/outputs/r18-expired-renew.txt
+
+## 6. 回收前，先判断成果
+
+任务结束时调用第 2 节代码里的 `retire`：先放下租约，然后逐项检查。先放租约，是为了让 Agent 之后的写入都被工具策略拒绝，检查时文件不会再变；代价是保留下来的目录此时没有持有者，谁再来获取都会拿到新纪元，真实系统里可以把它交给一个“待评审”的持有者。
+
+| 场景 | 状态 | 结果 |
 | --- | --- | --- |
-| 当前绑定与执行者 | 路径没有指向错误任务，旧凭据无权清理。 | 身份不符时拒绝，现场不变。 |
-| 写线程句柄 | 防止清理目录时仍有宿主线程正在使用它。 | `busy`，先保留。 |
-| 完整文件状态 | 已修改、已暂存、未跟踪和被忽略的数据。 | `changes`，保留。 |
-| 目标主工作区与提交关系 | 避免隐藏冲突，以及把“已提交”误当成“已交付”。 | `target_dirty`、`history_changed` 或 `unmerged`。 |
-| Git 的最终移除检查 | 锁定或其他 Git 拒绝条件。 | `git_refused`，保留。 |
+| `dirty` | alpha 改了文件，没提交 | 保留目录：有没提交的改动 |
+| `unmerged` | 提交到了 `task/alpha`，还没合进 `main` | 保留目录：分支没合入 |
+| `accepted` | 提交并合进了 `main` | 删掉 `workspaces/alpha`，分支 `task/alpha` 保留 |
 
-普通 `git status` 往往不显示被忽略文件；本实验额外传入 `--ignored`，因此 `scratch/cache.bin` 也会阻止自动回收。这是本章选择的保守策略，缓存是否可删除应由明确的业务规则决定。
-
-Git 的 `worktree remove` 本身保护脏工作区，但允许删除干净工作区。干净只表示索引和文件与当前提交一致，**并不说明这个分支的提交已经进入 `main`**。所以程序额外用祖先关系检查提交归属。
-
-### 已提交但尚未合入：保留
-
-运行 `./worktree-lab unmerged ./r18-unmerged`：
-
-<<< @/public/learn-agent-rust/outputs/r18-unmerged.txt
-
-README 的变化已经提交，目录干净，仍返回 `unmerged`。验证脚本核对 `main..codex/r18-alpha-a1` 中确实有一个提交，并从主仓库的共享对象库读取这个分支中的 README。
-
-### 明确接收成果后：回收目录，保留分支
-
-运行 `./worktree-lab accepted ./r18-accepted`：
+“合进了 `main`”用 `git merge-base --is-ancestor task/alpha main` 判断，严格说是“分支上的提交都已经在 `main` 里”；一个没有新提交的分支也满足这一条。
 
 <<< @/public/learn-agent-rust/outputs/r18-accepted.txt
 
-这个场景由实验驱动明确执行一次本地 fast-forward，然后调用回收。提交已进入 `main`，工作区没有额外文件，也没有未回收线程，目录才被移除。
+回收只删目录，不删分支：成果已经在 `main` 里，分支留着可以追溯。没提交的改动删了目录就找不回来，所以保留；提交了还没合入的工作，删目录其实不会丢提交（分支还在），保留它是因为这份工作还没被接收，留着方便继续改或评审。另外，`git worktree remove` 会连同被忽略的文件一起删掉，本章没有演示这一点。
 
-`primary_baseline=false` 在这里有明确含义：练习主分支接收了 `alpha` 的提交。它不是文件串写；验证脚本会比较两个分支的提交 ID，并检查主 README 的实际内容。回收方法本身不合并代码、不删除分支，也不推送远端。
+## 7. 隔离挡不住合并冲突
 
-## 6. 文件隔离以后，合并冲突仍然存在
-
-甲乙在各自目录里把同一行改成不同内容，两个提交都可以独立产生。但当它们要进入同一个目标分支时，Git 仍需判断如何组合。
-
-![两个独立 worktree 保留不同修改，接收 alpha 后合并 beta 会产生真实冲突并保留现场。](/learn-agent-rust/figures/r18-isolation-and-integration.svg)
-
-这张图把执行阶段与集成阶段分开。上方两份结果互不覆盖；下方在练习主工作区汇合时出现冲突。隔离让成果归属更清楚，冲突由集成步骤显式暴露。
-
-运行 `./worktree-lab conflict ./r18-conflict`：
+`conflict` 里 alpha、beta 改的是 README 的同一行，各自在自己的目录里都很顺利。合入时：
 
 <<< @/public/learn-agent-rust/outputs/r18-conflict.txt
 
-场景先接收 `alpha`，再尝试合并 `beta`，保留真实冲突。外部验证确认主索引中 `README.md` 为 `UU`、包含三个冲突阶段，两处分支中的文件仍分别为 `alpha` 与 `beta`。
+alpha 先合入；beta 再合入就冲突了，管理器放弃这次合并（`merge --abort`），留下说明。本章直接在主仓库的检出里合并；真实系统最好用一个专门的集成 worktree，免得放弃合并时碰到主检出里没提交的改动。目录隔离让两项任务互不打扰地做完，但它们改的是同一个仓库的同一处，最后总要有人决定怎么合。这一步属于评审与集成，不是工作区管理器替你做的事。
 
-此时主工作区不干净，两处回收都返回 `target_dirty`。程序不会自动选择一方、自动提交或丢弃冲突。你可以在专用练习目录里检查差异，再决定怎样组合；实际业务中的评审、测试与发布属于独立步骤。
+![左边是隔离执行：应用为每项任务开一个 git worktree 并绑定目录、分支与租约，已存在的目录拒绝；Agent 只拿到限定在自己目录里的开发工具集，越界、符号链接、只读与 bash 都被挡住；写之前工具策略核对租约纪元。右边是回收检查：有没提交的改动或提交了还没合入都保留目录，已经在 main 里才删目录、保留分支，合入时仍可能冲突。](/learn-agent-rust/figures/r18-isolate-and-retire.svg)
 
-## 7. 停止写入者，再处理目录生命周期
+左边是隔离执行，右边是回收检查；底部是其中几个场景的实际结果。
 
-工作区属于任务，写线程属于宿主运行时。回收必须同时尊重这两种归属。
+### 全部场景的实际结果
 
-`busy` 先让真实线程等待，然后尝试回收，得到 `busy`；接着取消等待中的写入、`join`，再次检查目录：
+<!-- r18-results:start -->
 
-<<< @/public/learn-agent-rust/outputs/r18-busy.txt
+| 场景 | Agent 的工具调用 | 回收 | 仍在的 worktree | 主仓库 README |
+| --- | --- | --- | --- | --- |
+| `parallel` | `[write_file:ok,write_file:ok]` | `-` | `[repository,workspaces/alpha,workspaces/beta]` | `unchanged` |
+| `existing-path` | `[]` | `-` | `[repository]` | `unchanged` |
+| `path-escape` | `[write_file:devtools.path_escape,write_file:devtools.path_escape,write_file:ok]` | `-` | `[repository,workspaces/alpha,workspaces/beta]` | `unchanged` |
+| `symlink-escape` | `[write_file:devtools.path_escape]` | `-` | `[repository,workspaces/alpha,workspaces/beta]` | `unchanged` |
+| `read-only` | `[read_file:ok,write_file:not_run,bash:not_run]` | `-` | `[repository,workspaces/alpha,workspaces/beta]` | `unchanged` |
+| `stale-edit` | `[read_file:ok,edit_file:devtools.stale]` | `-` | `[repository,workspaces/alpha,workspaces/beta]` | `unchanged` |
+| `stale-lease` | `[write_file:refused]` | `-` | `[repository,workspaces/alpha,workspaces/beta]` | `unchanged` |
+| `expired-renew` | `[write_file:ok]` | `-` | `[repository,workspaces/alpha,workspaces/beta]` | `unchanged` |
+| `dirty` | `[write_file:ok,write_file:ok]` | `kept:dirty` | `[repository,workspaces/alpha,workspaces/beta]` | `unchanged` |
+| `unmerged` | `[write_file:ok,write_file:ok]` | `kept:unmerged` | `[repository,workspaces/alpha,workspaces/beta]` | `unchanged` |
+| `accepted` | `[write_file:ok,write_file:ok]` | `removed` | `[repository,workspaces/beta]` | `changed` |
+| `conflict` | `[write_file:ok,write_file:ok]` | `removed` | `[repository,workspaces/beta]` | `changed` |
 
-这里没有发生文件变化，所以第二次可以回收。如果线程已经写出变化，`join` 之后还会继续走文件检查并保留成果。
+<!-- r18-results:end -->
 
-当整个管理器离开作用域时，析构只负责释放等待中的线程并等待退出，文件与 worktree 全部保留：
+### 与旧版场景的对应 {#old-scenarios}
 
-<<< @/public/learn-agent-rust/code/worktree-isolation.rs#shutdown
+| 旧版（标准库 + git） | 新版（ADK-Rust + git） | 变化 |
+| --- | --- | --- |
+| `parallel` | `parallel` | 写文件改由 `DevToolset` 完成。 |
+| `existing-path` | `existing-path` | — |
+| `stale` | `stale-lease` | 固定的 owner + epoch 换成 `LeaseStore` 的租约，在工具策略里核对。 |
+| `denied` | （无） | 旧版按权限标志拒绝开工作区，新版没有这一步。 |
+| `invalid-task` | （无） | 任务名检查在管理器里（只许小写字母、数字和连字符），没有单独的场景。 |
+| （无） | `path-escape`、`symlink-escape`、`read-only` | 新增：越界、符号链接、只读由 `DevToolset` 拒绝。 |
+| （无） | `stale-edit`、`expired-renew` | 新增：读过以后文件变了，编辑被拒绝；过期而没人获取的租约续上后照样能写。 |
+| `tracked`、`staged`、`untracked` | `dirty` | 回收检查合成“有没提交的改动”（`git status --porcelain`）。 |
+| `unmerged` | `unmerged` | — |
+| `accepted` | `accepted` | 旧版本地 fast-forward，新版 `merge --no-ff`。 |
+| `conflict` | `conflict` | 旧版保留冲突现场、回收返回 `target_dirty`；新版放弃这次合并并留下说明。 |
+| `clean`、`ignored`、`busy`、`duplicate`、`branch-exists`、`unknown`、`locked`、`wrong-branch` | （无） | 忽略文件、写入线程未结束、重复绑定、分支已存在、任务名校验、锁定的 worktree 等检查本章没有演示。 |
+| 19 个场景、旧版回归测试 | 12 个场景、4 项测试 | — |
 
-与 R13 的固定半成品清理不同，代码任务可能有尚未评审的成果，因此本章选择**先保留工作区，再由显式回收方法检查**。实验没有自动归档、跨进程恢复或后台垃圾回收。
-
-如果路径已经消失，回收会报 `workspace_missing`，保留 Git 登记作诊断；不会顺手执行全仓库 `prune`。`locked` 场景还验证：即使目录干净，已锁定的 worktree 也保留，程序不会为了清理而追加 `--force`。
-
-## 8. 动手验收：核对真实 Git，而不只看日志
-
-先运行 Rust 测试，再分别运行自己想观察的场景：
-
-```sh
-rustc --edition=2024 -D warnings --test worktree-isolation.rs -o worktree-tests
-./worktree-tests --test-threads=1
-./worktree-lab ignored ./r18-ignored
-./worktree-lab locked ./r18-locked
-```
-
-所有场景的目标目录必须尚不存在；程序无论成功或失败都保留练习目录。这样可以在运行后检查真实文件、Git 登记、分支与索引。测试驱动只在核对完成后清理它自己创建的临时实验数据。
-
-**本章验证记录：** 本地使用 `rustc 1.99.1 (58cf8f9c3 2026-10-13)`、`git version 2.54.0 (Apple Git-157)`，通过 12 个 Rust 测试与 19 个 CLI 场景。12 个测试的口径为 macOS/Linux，符号链接测试限 Unix。并发写入使用真实线程，仓库、提交、合并冲突和目录移除都由本地 Git 实际执行；任务凭据和任务内容采用固定 fixture。
-
-| 场景 | 剩余关联 worktree | 明确保留的绑定 | 已回收的绑定 |
-| --- | --- | --- | --- |
-| `clean` | 0 | 0 | 1 |
-| `parallel` | 2 | 2 | 0 |
-| `tracked` | 1 | 1 | 0 |
-| `staged` | 1 | 1 | 0 |
-| `untracked` | 1 | 1 | 0 |
-| `ignored` | 1 | 1 | 0 |
-| `unmerged` | 1 | 1 | 0 |
-| `accepted` | 0 | 0 | 1 |
-| `conflict` | 2 | 2 | 0 |
-| `busy` | 0 | 0 | 1 |
-| `stale` | 1 | 0 | 0 |
-| `duplicate` | 1 | 0 | 0 |
-| `existing-path` | 0 | 0 | 0 |
-| `branch-exists` | 0 | 0 | 0 |
-| `denied` | 0 | 0 | 0 |
-| `invalid-task` | 0 | 0 | 0 |
-| `unknown` | 0 | 0 | 0 |
-| `locked` | 1 | 1 | 0 |
-| `wrong-branch` | 1 | 0 | 0 |
-
-“剩余关联 worktree”不含练习主工作区，也不含创建失败前就存在的普通目录；“明确保留”只统计进入 `Retained` 状态的绑定。`stale`、`duplicate`、`wrong-branch` 都在入口被拒绝，原有工作区依旧存在，所以必须把状态迁移与真实目录数量分开看。
-
-在网站仓库中，可以重新执行全部验收：
+验证脚本把工程打包后在临时目录解压，在旁边放好 ADK-Rust 源码，运行格式、Clippy、4 项 Rust 测试和离线构建；摘要和 12 条详细轨迹各连跑两次必须逐字节相同，并把结果表写回正文。维护者在网站仓库根目录执行：
 
 ```sh
-python3 scripts/verify-agent-worktrees.py
-python3 scripts/verify-agent-worktrees.py --check
+python3 scripts/fetch-adk-rust.py .cache/adk-rust    # 只需一次；或设 ADK_RUST_SRC
+python3 scripts/verify-agent-longrun-adk.py --lesson R18
 python3 scripts/generate-learn-agent-rust-figures.py --lesson R18
+python3 scripts/verify-agent-longrun-adk.py --lesson R18 --check
 ```
 
-验证脚本会从外部检查文件内容、索引状态、分支引用、公共对象库、合并冲突和保留目录，并复验路径空格、继承的 Git 路由与现有目录保护。`--check` 还会从最终下载包解压、编译，重新执行全部 19 个场景。证据保存源文件摘要；配图数据只从这些真实结果读取。
+## 框架替你做了什么、没做什么
 
-## 9. 放回 Agent 的执行链
+| 框架做了（adk-devtools 为 Beta） | 仍归应用 |
+| --- | --- |
+| 工作区根目录内的路径检查，沿符号链接找真实目标。 | 开 worktree、绑定任务与目录、目录已存在就拒绝。 |
+| 只读工作区不提供写工具；bash 默认关闭。 | 决定哪些 Agent 只读、哪些能写；打开 bash 前想清楚它能碰到什么。 |
+| 读写记录 sha256，过期编辑被拒绝（整份写入要带 `expect_sha256` 才检查）。 | 写之前核对租约（本章的工具策略）；提交、合入与评审。 |
+| `LeaseStore`：目录的租约与纪元。 | 回收前的检查：有没提交、有没合入；只删目录，保留分支；保留下来的目录交给谁。 |
 
-在课程的目标架构中，R17 的领取结果提供业务任务、执行尝试和所有权版本；R18 的宿主工作区管理器据此分配固定目录。图节点只传递可序列化的绑定身份，运行时保管线程与路径核对逻辑；工具执行前仍经过权限判断。
+<!-- adk-refs:start -->
 
-本章只实现独立管理器与固定文件工具。`langchain-rust` 消息、`graph-flow` 节点、真实模型、R17 存储、任意 shell 工具与跨进程恢复没有接入这一实验，完整接线需要在 R20 中单独验收。
+## 在 ADK-Rust 源码里
 
-下面原样保留参考课程的 Python/Claude 工作区隔离图，接口与编号沿用上游：
+本章用到的工作区沙箱、开发工具集与租约，在 ADK-Rust 里分布在这几处（adk-devtools 为 Beta）：
 
-![参考课程把任务绑定到独立 worktree，并通过生命周期动作管理代码工作区。](/learn-agent-rust/figures/upstream/r18-worktree-overview.svg)
+| 本章内容 | 源码位置 | 对照要点 |
+| --- | --- | --- |
+| 工作区 | [`adk-devtools/src/workspace.rs` · `Workspace`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-devtools/src/workspace.rs#L35-L52) | 根目录、能不能写、能不能用 bash、bash 超时、排除的机密文件；所有路径都相对根目录解析 |
+| 路径不能越界 | [`adk-devtools/src/workspace.rs` · `Workspace::resolve_target`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-devtools/src/workspace.rs#L388-L403) | 先按字面检查有没有跑出根目录，再沿符号链接找到真实目标，仍须在根目录里 |
+| 工具集按权限裁剪 | [`adk-devtools/src/toolset.rs` · `DevToolset`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-devtools/src/toolset.rs#L19-L22) | 只读工作区不提供写文件、编辑、打补丁；bash 关闭时不提供 bash；模型看到的工具和工作区允许的一致 |
+| 读过以后又变了 | [`adk-devtools/src/tools/edit.rs` 第 225 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-devtools/src/tools/edit.rs#L225) | 编辑要求同一会话、同一 Agent 读过这个文件，且文件和读到时一样；否则是 `devtools.not_read` 或 `devtools.stale` |
+| 目录的租约 | [`adk-core/src/lease.rs` · `LeaseStore`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-core/src/lease.rs#L71-L97) | 每次授予纪元加一；本章在工具策略里核对调用者手里的纪元仍是当前的 |
 
-图源：[参考章节](https://learn.shareai.run/zh/s18/) · [原图](https://learn.shareai.run/course-assets/s18_worktree_isolation/worktree-overview.svg)。关注任务与工作区的对应关系；Rust 实验另外核对了索引隔离、旧凭据拒绝、未合入成果与显式回收。来源版本和许可见[参考资料说明](./architecture.md#reference-assets)。
+源码固定在 ADK-Rust `98515241133d`（3.0.0，2026-11-26，尚未发布到 crates.io）。本节由 `scripts/learn-agent-rust-adk-refs.py` 生成。
+
+<!-- adk-refs:end -->
 
 ::: warning 常见误区
-- 工作区目录与索引独立，普通分支引用和 Git 公共数据仍然共享；worktree 不提供进程、网络或权限沙箱。
-- 目录干净只说明没有未提交变化；回收前还要核对提交是否进入目标分支。
-- 被忽略文件也可能有价值。本实验发现它们就保留；删除失败或 Git 拒绝不会触发强制重试。
-- 任务完成、线程退出、成果接收与目录回收是不同事件；本章没有自动合并或自动归档。
-- 凭据与检查只约束本实验单宿主的固定工具。外部进程并发操作目录会引入检查与使用之间的竞争，需要额外执行隔离和协调。
-- Git 子进程没有内置超时；验收脚本的外层超时不代表管理器已具备进程树终止能力。
+- **以为按字面检查路径就够了。** 符号链接可以指向任何地方；要沿链接找到真实目标再检查。
+- **以为隔离了目录就隔离了一切。** 两个 worktree 共用对象库和分支名；打开 bash 以后，数据库、端口、缓存和凭据都是共享的。
+- **以为任务结束就可以删目录。** 没提交、没合入的工作删了就找不回来；回收前逐项检查。
+- **回收时连分支一起删。** 成果合入以后分支仍有追溯价值；本章只删目录。
+- **以为隔离能避免冲突。** 各改各的只是推迟了冲突，合入时仍要有人决定。
 :::
 
 <!-- transfer-thinking:start -->
 
 ## 迁移思考：文件隔离没有隔离全部世界
 
-两个 worktree 分别运行迁移，会不会修改同一个数据库？先给出你的判断，再展开下面的推演。
+两项任务各有一个 worktree，DevToolset 也把 Agent 关在自己的目录里。它们还会在哪里互相影响？先给出你的判断，再展开下面的推演。
 
 <details><summary>推演与应用</summary>
 
-列出数据库、端口、缓存、凭据与外部服务等共享资源；只拥有独立目录仍会共享它们。
+目录隔离只管文件：两个 worktree 共用同一个对象库和分支命名空间，合入时照样冲突；如果打开 bash，命令可以碰到数据库、端口、缓存和凭据。所以本章关掉 bash、给目录配租约、合入另做一步，回收前逐项检查。
 
-隔离清单应随操作范围扩展，接收变更与清理目录也应分别决定。
+隔离清单要随操作范围扩展：先列出两项任务共享的所有东西（存储、网络、凭据、外部服务），再决定哪些要隔离、哪些要排队。
 
 </details>
 
@@ -307,60 +253,56 @@ python3 scripts/generate-learn-agent-rust-figures.py --lesson R18
 
 <!-- transfer-thinking:end -->
 
-## 本章结论：隔离执行，明确接收，谨慎回收
+## 本章结论
 
-本章选择一次任务尝试绑定一个固定基线与新 worktree，使用独立目录和索引保留各自修改。宿主在行动前核对所有权与实际仓库关系，持有写线程直到回收；目录有变化、提交未接收或 Git 拒绝时保留现场。
-
-隔离让修改归属清楚，集成让冲突显式出现，回收则要求拿出成果已被接收的证据。三步分别验收，才能让并行代码任务留下可检查的结果。
+给每项代码任务开一个 git worktree，绑定目录、分支与租约；Agent 只拿到限定在自己目录里的开发工具集，越界、符号链接、只读和过期编辑都被拒绝，bash 关闭，写之前核对租约。任务结束时先判断成果：有没提交的改动、没合入的提交都保留目录，明确合入以后才回收目录、保留分支。目录隔离让任务互不打扰地做完，但挡不住合入时的冲突，也挡不住 bash 能碰到的那些共享资源。
 
 ## 检查理解
 
-1. 甲在自己的 worktree 暂存 README，乙会看到同一份暂存区吗？
+1. `symlink-escape` 里路径 `shared/README.md` 按字面在 alpha 的目录里，为什么还是被拒绝？
 
    <details><summary>参考答案</summary>
 
-   每个 worktree 有自己的索引与 HEAD，所以乙不会直接看到甲的暂存变化。提交对象和普通分支引用仍共享，乙可以通过仓库引用读取甲已提交的内容。目录隔离与访问控制是不同问题。
+   `shared` 是指向 beta 目录的符号链接。工具集沿着链接找到真实目标，发现它在 alpha 的根目录之外，于是拒绝。
 
    </details>
 
-2. `git status` 干净，为什么回收还会返回 `unmerged`？
+2. `read-only` 里审查 Agent 调用 `write_file`，为什么得到的是“工具不存在”而不是“没有权限”？
 
    <details><summary>参考答案</summary>
 
-   新修改已经提交后，状态可以干净，但这个提交可能只在任务分支上。实验额外检查该 HEAD 是否已成为 `main` 的祖先；未进入目标历史时保留工作区，分支引用也保留。
+   只读工作区的工具集根本不提供写文件、编辑、打补丁这几个工具，模型看到的工具列表里就没有它们。
 
    </details>
 
-3. 把任务凭据的 owner 改成新执行者，旧目录可以直接复用吗？
+3. `stale-lease` 里旧的 Agent 为什么写不进去？这个检查有什么局限？
 
    <details><summary>参考答案</summary>
 
-   原绑定还记录着原 owner、epoch、attempt 和 base。旧执行者会被拒绝，新执行者也不能靠换一个调用参数接管旧绑定。需要显式设计交接或新的执行尝试，并检查原成果；本实验未实现持久化交接。
+   它手里的租约是纪元 1，目录的当前租约已经是 runner-9 的纪元 2，工具策略拒绝了这次写。局限是核对发生在工具调用之前，不在写入端，核对和写入之间仍有很短的窗口。如果只是过期、没人获取（`expired-renew`），策略会替它续租并放行。
 
    </details>
 
-4. 为什么两个独立 worktree 都成功提交，集成仍然可能冲突？
+4. `unmerged` 里 alpha 已经提交了，为什么还不回收目录？
 
    <details><summary>参考答案</summary>
 
-   独立目录避免执行阶段相互覆盖，提交描述的逻辑变化仍可能修改同一行。把两份变化组合到同一目标分支时，Git 会暴露冲突，需要评审并确定最终内容。本章 conflict 场景保留了真实索引冲突。
+   提交还在 `task/alpha` 上，没有合进 `main`。这时删目录不会丢提交（分支还在），但这份工作还没被接收，保留目录方便继续改或评审。
 
    </details>
 
-5. 管理器析构时为什么只停止线程，不直接删除 worktree？
+5. 两个任务各有自己的 worktree，`conflict` 里为什么还会冲突？
 
    <details><summary>参考答案</summary>
 
-   线程退出后仍可能有未提交、未跟踪、被忽略或尚未合入的成果。析构负责结束宿主持有的执行资源；目录回收通过显式方法重新核对身份、文件状态和提交关系，满足条件后才请求 Git 移除。
+   它们改的是同一个仓库同一个文件的同一行。目录隔离只让它们各自做完，不改变它们要合进同一个 `main` 的事实。
 
    </details>
 
 ## 参考资料
 
-- [Git worktree：独立 HEAD/索引、共享引用与移除规则](https://git-scm.com/docs/git-worktree)。
-- [Git status：porcelain、未跟踪与忽略文件](https://git-scm.com/docs/git-status)。
-- [Git merge-base：`--is-ancestor` 可达性检查](https://git-scm.com/docs/git-merge-base)。
-- [Learn Claude Code · Worktree Isolation](https://learn.shareai.run/zh/s18/)，通用机制与原图参考。
-- <a href="/learn-agent-rust/code/worktree-isolation.rs" download>完整源码</a> · <a href="/learn-agent-rust/code/worktree-isolation-README.md" download>运行说明</a> · <a href="/learn-agent-rust/worktree-isolation-lab.zip" download>独立学习包</a>。
+- [ADK-Rust 固定源码](https://github.com/zavora-ai/adk-rust/tree/98515241133d24f7e41f8fd272649035416a142f)：adk-devtools 的 `Workspace` 与 `DevToolset`（Beta），`LeaseStore`。
+- [Git worktree](https://git-scm.com/docs/git-worktree)：独立的 HEAD 与索引、共享的引用与移除规则。
+- [Git merge-base](https://git-scm.com/docs/git-merge-base)：`--is-ancestor` 判断一个分支是否已经合入。
 
-下一章：[第 32 章：MCP 外部工具](./mcp-tools.md)。把执行范围从本地固定工具扩展到外部服务时，继续核对工具身份、连接和生命周期。
+下一章：[第 32 章：MCP 外部工具](./mcp-tools.md)。把执行范围从本地工具扩展到外部服务时，继续核对工具身份、连接和生命周期。

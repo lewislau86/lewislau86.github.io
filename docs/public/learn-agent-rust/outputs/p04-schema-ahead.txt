@@ -1,0 +1,6 @@
+$ step migrate  (exit 0)
+  [startup] session schema version 3
+[lab] a newer build recorded schema version 99
+$ step migrate  (exit 4)
+  [startup] refused: schema version mismatch: database is at v99 but code only knows up to v3. Upgrade your ADK version.
+schema-ahead: old_build_exit=4

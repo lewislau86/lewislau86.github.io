@@ -78,22 +78,22 @@ python3 run.py test P04
 | D06 | [第 21 章 · 评估、反思与有界修复（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/evaluator-reflection) | [chapters/evaluator-reflection](chapters/evaluator-reflection/README.md) | 8 个场景（ADK-Rust 3.0，规则模型） |
 | D07 | [第 22 章 · 人工介入与审批恢复（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/human-in-the-loop) | [chapters/human-in-the-loop](chapters/human-in-the-loop/README.md) | 8 个场景（ADK-Rust 3.0，规则模型） |
 | D08 | [第 23 章 · 模式组合与选型实战（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/pattern-composition) | [chapters/pattern-composition](chapters/pattern-composition/README.md) | 7 个场景（ADK-Rust 3.0，规则模型） |
-| R11 | [第 24 章 · 错误分类与恢复](https://lewislau86.github.io/learn-agent-rust/error-recovery) | [chapters/error-recovery](chapters/error-recovery/README.md) | 本章正常路径演示 |
-| R12 | [第 25 章 · 持久化任务系统](https://lewislau86.github.io/learn-agent-rust/task-system) | [chapters/task-system](chapters/task-system/README.md) | 多步持久状态演示 |
-| R13 | [第 26 章 · 后台任务](https://lewislau86.github.io/learn-agent-rust/background-tasks) | [chapters/background-tasks](chapters/background-tasks/README.md) | 本章正常路径演示 |
-| R14 | [第 27 章 · 定时调度](https://lewislau86.github.io/learn-agent-rust/scheduling) | [chapters/scheduling](chapters/scheduling/README.md) | 多步持久状态演示 |
-| R15 | [第 28 章 · Agent 团队](https://lewislau86.github.io/learn-agent-rust/agent-teams) | [chapters/agent-teams](chapters/agent-teams/README.md) | 本章正常路径演示 |
-| R16 | [第 29 章 · 团队协作协议](https://lewislau86.github.io/learn-agent-rust/team-protocols) | [chapters/team-protocols](chapters/team-protocols/README.md) | 本章正常路径演示 |
-| R17 | [第 30 章 · 自主任务领取](https://lewislau86.github.io/learn-agent-rust/autonomous-workers) | [chapters/autonomous-workers](chapters/autonomous-workers/README.md) | 多步持久状态演示 |
-| R18 | [第 31 章 · 工作区隔离](https://lewislau86.github.io/learn-agent-rust/worktree-isolation) | [chapters/worktree-isolation](chapters/worktree-isolation/README.md) | 本章正常路径演示 |
-| R19 | [第 32 章 · MCP 外部工具](https://lewislau86.github.io/learn-agent-rust/mcp-tools) | [chapters/mcp-tools](chapters/mcp-tools/README.md) | 本章正常路径演示 |
-| R20 | [第 33 章 · 完整 Agent 集成](https://lewislau86.github.io/learn-agent-rust/integrated-agent) | [chapters/integrated-agent](chapters/integrated-agent/README.md) | 本章正常路径演示 |
-| P01 | [专题 1 · PostgreSQL 检查点](https://lewislau86.github.io/learn-agent-rust/postgres-checkpoints) | [chapters/postgres-checkpoints](chapters/postgres-checkpoints/README.md) | 完整本地 Python 套件 |
+| R11 | [第 24 章 · 错误分类与恢复（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/error-recovery) | [chapters/error-recovery](chapters/error-recovery/README.md) | 本章正常路径演示 |
+| R12 | [第 25 章 · 持久化任务系统（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/task-system) | [chapters/task-system](chapters/task-system/README.md) | 多步持久状态演示 |
+| R13 | [第 26 章 · 后台任务（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/background-tasks) | [chapters/background-tasks](chapters/background-tasks/README.md) | 本章正常路径演示 |
+| R14 | [第 27 章 · 定时调度（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/scheduling) | [chapters/scheduling](chapters/scheduling/README.md) | 多步持久状态演示 |
+| R15 | [第 28 章 · Agent 团队（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/agent-teams) | [chapters/agent-teams](chapters/agent-teams/README.md) | 本章正常路径演示 |
+| R16 | [第 29 章 · 团队协作协议（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/team-protocols) | [chapters/team-protocols](chapters/team-protocols/README.md) | 本章正常路径演示 |
+| R17 | [第 30 章 · 自主任务领取（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/autonomous-workers) | [chapters/autonomous-workers](chapters/autonomous-workers/README.md) | 多步持久状态演示 |
+| R18 | [第 31 章 · 工作区隔离（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/worktree-isolation) | [chapters/worktree-isolation](chapters/worktree-isolation/README.md) | 本章正常路径演示 |
+| R19 | [第 32 章 · MCP 外部工具（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/mcp-tools) | [chapters/mcp-tools](chapters/mcp-tools/README.md) | 本章正常路径演示 |
+| R20 | [第 33 章 · 完整 Agent 集成（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/integrated-agent) | [chapters/integrated-agent](chapters/integrated-agent/README.md) | 本章正常路径演示 |
+| P01 | [专题 1 · PostgreSQL 检查点（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/postgres-checkpoints) | [chapters/postgres-checkpoints](chapters/postgres-checkpoints/README.md) | 完整本地 Python 套件 |
 | P02 | [专题 2 · 外部操作的可靠性（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/side-effect-reliability) | [chapters/side-effect-reliability](chapters/side-effect-reliability/README.md) | 本章正常路径演示 |
-| P03 | [专题 3 · 模型协议与质量评估](https://lewislau86.github.io/learn-agent-rust/model-evaluation) | [chapters/model-evaluation](chapters/model-evaluation/README.md) | 完整本地 Python 套件 |
-| P04 | [专题 4 · 生产准入与演练](https://lewislau86.github.io/learn-agent-rust/production-readiness) | [chapters/production-readiness](chapters/production-readiness/README.md) | 完整本地 Python 套件 |
-| P05 | [专题 5 · 固定工作流与目标控制](https://lewislau86.github.io/learn-agent-rust/workflow-and-goal-control) | [chapters/workflow-and-goal-control](chapters/workflow-and-goal-control/README.md) | 完整本地 Python 套件 |
-| P06 | [专题 6 · Agent RSI 与受控自我改进](https://lewislau86.github.io/learn-agent-rust/agent-rsi) | [chapters/agent-rsi](chapters/agent-rsi/README.md) | 三种策略发布/拒绝/回滚演示 |
+| P03 | [专题 3 · 模型协议与质量评估（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/model-evaluation) | [chapters/model-evaluation](chapters/model-evaluation/README.md) | 完整本地 Python 套件 |
+| P04 | [专题 4 · 生产准入与演练（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/production-readiness) | [chapters/production-readiness](chapters/production-readiness/README.md) | 完整本地 Python 套件 |
+| P05 | [专题 5 · 固定工作流与目标控制（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/workflow-and-goal-control) | [chapters/workflow-and-goal-control](chapters/workflow-and-goal-control/README.md) | 完整本地 Python 套件 |
+| P06 | [专题 6 · Agent RSI 与受控自我改进（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/agent-rsi) | [chapters/agent-rsi](chapters/agent-rsi/README.md) | 三种策略发布/拒绝/回滚演示 |
 
 ## 检查证据与范围
 

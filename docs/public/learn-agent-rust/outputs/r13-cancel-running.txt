@@ -1,0 +1,8 @@
+[tool] scan api started
+[client] scan is running → state=running attempt=1 answer=-
+[client] cancel requested while running
+[session] [user] text    "扫描 api 并写报告"
+[session] [reporter] call    id=scan-api scan_repo {"repo":"api"}
+[session] [reporter] result  id=scan-api scan_repo status=outcome_unknown {"detail":"the run was cancelled while 'scan_repo' was in flight, so the call may have taken effect; check its result before calling it again","status":"outcome_unknown"}
+[run] state=cancelled attempt=1 answer=-
+cancel-running: runs=[cancelled@1:-] model_calls=1 scans_started=1 scans_finished=0

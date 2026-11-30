@@ -1,0 +1,7 @@
+$ step freeze incident-4013  (exit 0)
+  [operator] frozen: incident-4013
+$ step run --slow  (exit 3)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [error] governance.frozen
+freeze-mid-run: run=refused(governance.frozen) reads=1

@@ -1,0 +1,10 @@
+normal: decisions=[Trim:promote,Memorize:reject(no_validated_gain),Robust:promote] deployed=Robust test=6/6 evaluations=24 remaining=0
+overfit: decisions=[Memorize:reject(no_validated_gain)] deployed=Baseline test=2/6 evaluations=8 remaining=2
+evaluator-tamper: decisions=[Robust:reject(evaluator_changed)] deployed=Baseline test=2/6 evaluations=0 remaining=3
+permission-escalation: decisions=[Robust:reject(permission_expanded)] deployed=Baseline test=2/6 evaluations=0 remaining=3
+budget: decisions=[Robust:reject(search_budget)] deployed=Baseline test=2/6 evaluations=0 remaining=0
+stale-parent: decisions=[Trim:promote,Robust:reject(stale_parent)] deployed=Trim test=3/6 evaluations=8 remaining=2
+regression: decisions=[NoNegative:reject(regression)] deployed=Baseline test=2/6 evaluations=8 remaining=2
+rollback: decisions=[Trim:promote,Memorize:reject(no_validated_gain),Robust:promote] deployed=Baseline test=2/6 evaluations=24 remaining=0
+optimizer-overfit: chosen=Memorize dev_score=1.00 iterations=2 val=1/4
+ab-gate: wins=3:0 ties=1 p=0.181 significant=no

@@ -1,0 +1,12 @@
+parallel: calls=[write_file:ok,write_file:ok] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged
+existing-path: calls=[] retire=- worktrees=[repository] branches=[main] main_readme=unchanged
+path-escape: calls=[write_file:devtools.path_escape,write_file:devtools.path_escape,write_file:ok] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged
+symlink-escape: calls=[write_file:devtools.path_escape] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged
+read-only: calls=[read_file:ok,write_file:not_run,bash:not_run] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged
+stale-edit: calls=[read_file:ok,edit_file:devtools.stale] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged
+stale-lease: calls=[write_file:refused] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged
+expired-renew: calls=[write_file:ok] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged
+dirty: calls=[write_file:ok,write_file:ok] retire=kept:dirty worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged
+unmerged: calls=[write_file:ok,write_file:ok] retire=kept:unmerged worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged
+accepted: calls=[write_file:ok,write_file:ok] retire=removed worktrees=[repository,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=changed
+conflict: calls=[write_file:ok,write_file:ok] retire=removed worktrees=[repository,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=changed

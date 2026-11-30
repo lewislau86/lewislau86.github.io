@@ -1,0 +1,5 @@
+--- turn: 修复 src/lib.rs 的 values[0]
+[lead] call    id=lead-t1-1 core {"request":"看一下 src/lib.rs"}
+[lead] result  id=lead-t1-1 core status=outcome_unknown code=tool.timeout {"detail":"Tool 'core' timed out after 1s. The call may have taken effect; check its result before calling it again.","status":"outcome_unknown"}
+[lead] text    "lead：core=outcome_unknown"
+timeout: core_runs=1 approval=- requests=[] written=no

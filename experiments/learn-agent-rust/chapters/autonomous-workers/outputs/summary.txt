@@ -1,0 +1,8 @@
+race: runs=[completed@1:完成] scans=1 reports=1 claimed_by=1
+share-queue: runs=[completed@1:完成×6] scans=6 reports=6
+renewal: runs=[completed@1:完成] scans=1 reports=1
+kill-takeover: runs=[completed@2:结果不确定] scans=1 reports=0
+stall-fenced: runs=[completed@2:结果不确定] scans=1 reports=1 late_write=yes
+lease-takeover: grants=[a:1,b:2,c:3] refused=3 report=b@2
+lease-same-owner: grants=[a:1,a#2:2] refused=2 report=a@2
+lease-expired-renew: grants=[a:1,b:2] refused=1 report=-

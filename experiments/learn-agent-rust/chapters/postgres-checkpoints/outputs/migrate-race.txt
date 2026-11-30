@@ -1,0 +1,6 @@
+$ 4 processes at once: step migrate
+  (exit 0) migrated, session schema version 3
+  (exit 0) migrated, session schema version 3
+  (exit 0) migrated, session schema version 3
+  (exit 0) migrated, session schema version 3
+migrate-race: processes=4 migrated=4 session_schema=3

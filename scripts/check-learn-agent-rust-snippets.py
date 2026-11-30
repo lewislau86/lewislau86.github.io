@@ -24,7 +24,7 @@ LESSONS = adk.ROOT / "scripts/learn-agent-rust-lessons.json"
 
 
 def projects(slug: str) -> list[str]:
-    """章节里使用 ADK 的工程：带 .cargo/config.toml 的目录（章节根目录或子目录，如 side-effect-reliability/adk）。"""
+    """章节里使用 ADK 的工程：带 .cargo/config.toml 的目录（章节根目录或子目录，如 某章/子工程）。"""
     root = adk.CODE / slug
     found = sorted(p.parent.parent.relative_to(adk.CODE).as_posix() for p in root.rglob(".cargo/config.toml")
                    if "target" not in p.parts)

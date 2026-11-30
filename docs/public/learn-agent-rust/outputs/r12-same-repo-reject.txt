@@ -1,0 +1,7 @@
+--- init scan;lint --on-conflict reject
+[board] scan:pending,lint:pending
+--- advance
+[advance] enqueue scan: created
+[advance] enqueue lint: rejected(repo:demo busy)
+[board] scan:queued,lint:pending
+same-repo-reject: board=[scan:queued,lint:pending] runs=[scan:queued@0] outputs=0

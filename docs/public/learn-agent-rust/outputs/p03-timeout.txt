@@ -1,0 +1,6 @@
+[error] model.deepseek.request (Timeout)
+[http] #1 status=200 messages=2 tool_results=0
+[http] #2 status=200 messages=2 tool_results=0
+[http] #3 status=200 messages=2 tool_results=0
+[http] #4 status=200 messages=2 tool_results=0
+timeout: http=4 reads=0 stop=model.deepseek.request answer=- usage=-

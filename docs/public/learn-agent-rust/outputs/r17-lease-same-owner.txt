@@ -1,0 +1,13 @@
+--- a acquire @0s
+granted epoch=1
+--- a#2 acquire @5s
+granted epoch=2
+--- a renew @6s
+refused: lease.stale_epoch
+--- a write @6s
+accepted: report written at epoch 1
+--- a#2 write @7s
+accepted: report written at epoch 2
+--- a write @8s
+rejected: epoch 1 < 2 already written
+lease-same-owner: grants=[a:1,a#2:2] refused=2 report=a@2

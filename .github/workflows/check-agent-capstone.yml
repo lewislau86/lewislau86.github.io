@@ -1,0 +1,65 @@
+name: Check Agent external tools, capstone and topics (ADK-Rust 3.0)
+on:
+  push:
+    branches: [master]
+    paths: &paths
+      - 'docs/learn-agent-rust/**'
+      - 'docs/public/learn-agent-rust/code/mcp-tools/**'
+      - 'docs/public/learn-agent-rust/code/integrated-agent/**'
+      - 'docs/public/learn-agent-rust/code/model-evaluation/**'
+      - 'docs/public/learn-agent-rust/code/postgres-checkpoints/**'
+      - 'docs/public/learn-agent-rust/code/side-effect-reliability/**'
+      - 'docs/public/learn-agent-rust/code/production-readiness/**'
+      - 'docs/public/learn-agent-rust/code/agent-rsi/**'
+      - 'docs/public/learn-agent-rust/code/workflow-and-goal-control/**'
+      - 'docs/public/learn-agent-rust/*.zip'
+      - 'docs/public/learn-agent-rust/outputs/r19-*'
+      - 'docs/public/learn-agent-rust/outputs/r20-*'
+      - 'docs/public/learn-agent-rust/outputs/p0*-*'
+      - 'docs/public/learn-agent-rust/figures/r19-*.svg'
+      - 'docs/public/learn-agent-rust/figures/r20-*.svg'
+      - 'docs/public/learn-agent-rust/figures/p0*-*.svg'
+      - 'scripts/verify-agent-capstone-adk.py'
+      - 'scripts/learn-agent-rust-capstone-adk-figures.py'
+      - 'scripts/learn_agent_rust_adk.py'
+      - 'scripts/fetch-adk-rust.py'
+      - 'scripts/learn-agent-rust-adk.json'
+      - 'scripts/snippets/adk-trace.rs'
+      - 'scripts/learn-agent-rust-lessons.json'
+      - 'scripts/data/learn-agent-rust/r19-results.json'
+      - 'scripts/data/learn-agent-rust/r20-results.json'
+      - 'scripts/data/learn-agent-rust/p0*-results.json'
+      - '.github/workflows/check-agent-capstone.yml'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capstone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare Rust
+        run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            .cache/adk-rust
+          key: agent-capstone-${{ runner.os }}-${{ hashFiles('scripts/learn-agent-rust-adk.json', 'docs/public/learn-agent-rust/code/*/Cargo.lock') }}
+      - name: Fetch the pinned ADK-Rust 3.0 source
+        run: python3 scripts/fetch-adk-rust.py .cache/adk-rust
+      - name: Use the runner's PostgreSQL server tools (P01 builds its own temporary cluster; any major version)
+        run: echo "P01_PG_BIN=$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)" >> "$GITHUB_ENV"
+      - name: Verify the migrated chapters (scenarios, tests, child processes, archives)
+        run: python3 scripts/verify-agent-capstone-adk.py --check
+      - name: Check generated figures
+        run: |
+          python3 scripts/generate-learn-agent-rust-figures.py --lesson capstone
+          git diff --exit-code -- 'docs/public/learn-agent-rust/figures/r19-*.svg' 'docs/public/learn-agent-rust/figures/r20-*.svg' 'docs/public/learn-agent-rust/figures/p0*-*.svg'

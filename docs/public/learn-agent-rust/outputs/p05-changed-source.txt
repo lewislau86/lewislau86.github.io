@@ -1,30 +1,10 @@
-SCENARIO changed-source
-{
-  "status": "needs_human",
-  "reason": "goal_blocked",
-  "goal_verified": false,
-  "normal_returns": 1,
-  "used": {
-    "episodes": 1,
-    "model_calls": 3,
-    "tools": 2,
-    "write_bytes": 27
-  },
-  "reads": 1,
-  "writes": 1,
-  "evaluations": [
-    {
-      "episode": 1,
-      "normal": true,
-      "verdict": {
-        "feedback": [
-          "source_changed"
-        ],
-        "kind": "blocked",
-        "score": 0
-      }
-    }
-  ],
-  "report": "apples=7\npears=11\ntotal=18\n",
-  "handoff_saved": true
-}
+[prepare] contract: apples=7 pears=11 total=18
+[host] someone edits source.txt after the contract is frozen
+--- turn: 核对库存，写出 report.txt
+[executor] call    id=write-1 write_report {"content":"apples=7\npears=11\ntotal=18\n"}
+[executor] result  id=write-1 write_report status=ok {"status":"written"}
+[executor] text    "完成了：报告已经写好。"
+[acceptance] text    "blocked: source.txt changed or disappeared after the contract was frozen"
+[final] independent check: Blocked("source.txt changed or disappeared after the contract was frozen")
+[handoff] blocked: source.txt changed or disappeared after the contract was frozen
+changed-source: outcome=blocked model_calls=2 report=[apples=7,pears=11,total=18]

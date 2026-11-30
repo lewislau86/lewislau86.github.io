@@ -22,7 +22,7 @@ pageClass: tinyllm-course
 
 到第 43 章为止，模型只做一件事：读入一串 token，写出下一个 token。可我们平常用的 Agent 会读文件、查网页、跑命令。这些事不是模型做的。Agent 是包在模型外面的一段普通程序：它决定这一次把什么放进上下文，读模型写出来的文字，再判断是直接回答用户、执行一个工具，还是带着新信息再问一次模型。模型能“调用工具”，只是因为它学会了在合适的时候写出一段约定格式的文字，比如一行 JSON；推理服务把这段文字认出来，Agent 去执行。
 
-这个知识库里正好有两边：TinyLLM 是模型一侧，[learn-agent-rust](/learn-agent-rust/) 是 Agent 一侧，用 Rust 一章一章搭出一个 Agent。两边中间隔着一层协议：OpenAI 的 Chat Completions，请求里是消息列表和工具说明，回复里是一段文字或者一个 `tool_calls`。learn-agent-rust 的[专题 3](/learn-agent-rust/model-evaluation)用一个固定的小任务检验这层协议：读项目的 README.md，报告其中 `Startup:` 那一行的启动命令。专题 3 里，回复这些请求的是一个按规则写死的假模型（`lab.py` 的 fixture）。本章把它换成一个真的、很小的模型：从零训练一个 TinyLLM，让它替 Agent 回答。
+这个知识库里正好有两边：TinyLLM 是模型一侧，[learn-agent-rust](/learn-agent-rust/) 是 Agent 一侧，用 Rust 一章一章搭出一个 Agent。两边中间隔着一层协议：OpenAI 的 Chat Completions，请求里是消息列表和工具说明，回复里是一段文字或者一个 `tool_calls`。learn-agent-rust 的[专题 3](/learn-agent-rust/model-evaluation)用一个固定的小任务检验这层协议：读项目的 README.md，报告其中 `Startup:` 那一行的启动命令。专题 3 里，回复这些请求的是一个按规则写死的假模型。本章照着[旧版专题 3](https://github.com/lewislau86/lewislau86.github.io/tree/learn-agent-rust-v1/docs/public/learn-agent-rust/code/model-evaluation)（git 标签 `learn-agent-rust-v1`）写成，那时的假模型是 Python 的 `lab.py`；专题 3 迁移到 ADK-Rust 3.0 以后，客户端换成了 adk-model 的 `DeepSeekClient`，假模型换成了 Rust 写的夹具，任务和协议没有变。本章把它换成一个真的、很小的模型：从零训练一个 TinyLLM，让它替 Agent 回答。
 
 ![Agent 与 TinyLLM 的两次往返：第 1 次请求只有系统策略、用户目标和工具说明，TinyLLM 生成一个工具调用；Agent 检查后读取 README.md，把结果追加为 tool 消息；第 2 次请求带着整段对话，TinyLLM 生成 JSON 答案](/tinyllm/figures/agent-roundtrip.svg)
 
@@ -36,7 +36,7 @@ pageClass: tinyllm-course
 | 把消息渲染成 token | 推理服务 | 不涉及 | 第 3 节 `render` |
 | 决定调哪个工具、填什么参数 | 模型生成的文字 | 不涉及 | 第 2、4 节的数据和训练 |
 | 把文字解析成 `tool_calls`、配调用 id | 推理服务 | 不涉及 | 第 5 节 `chat_completions` |
-| 检查回复是否合协议 | Agent | [专题 3 · 只支持一小段协议](/learn-agent-rust/model-evaluation#先约定支持哪一小段协议) | 第 6 节 `parse_response` |
+| 检查回复是否合协议 | Agent | [专题 3 · 框架接住了什么、放过了什么](/learn-agent-rust/model-evaluation#framework-boundary) | 第 6 节 `parse_response` |
 | 校验参数和权限、执行工具、配对结果 | Agent | [第 2 章 · Schema 之外的检查](/learn-agent-rust/tools-and-graph#schema-写了约束-执行时还要做什么)、[第 3 章 · 权限](/learn-agent-rust/permissions#_1-同一份请求-先走权限分支) | 第 6 节 `run_agent` |
 | 决定继续还是停下 | Agent | [第 1 章 · 接成一个循环](/learn-agent-rust/agent-loop#_4-将这些步骤接成一个循环) | 第 6 节 `run_agent` |
 | 挑选放进上下文的历史与记忆 | Agent | [第 13 章 · 上下文压缩](/learn-agent-rust/context-compaction#_2-把压缩放在每次模型调用之前)、[第 14 章 · 跨会话记忆](/learn-agent-rust/memory#_6-召回后-放回-agent-的什么位置) | 第 8、11 节 |
@@ -47,7 +47,7 @@ pageClass: tinyllm-course
 
 ## 1. 对面的 Agent：专题 3 的固定任务 {#one-round-trip}
 
-Agent 一侧的内容原样取自 learn-agent-rust 的专题 3：系统策略（`provider.rs` 的 `POLICY`）、固定的用户目标、唯一的工具 `read_file`（参数只能是 `{"path":"README.md"}`）、四条公开用例（`cases.json`）。期望答案只在判分器里，从不进模型的消息。
+Agent 一侧的内容原样取自 learn-agent-rust 的旧版专题 3：系统策略（`provider.rs` 的 `POLICY`）、固定的用户目标、唯一的工具 `read_file`（参数只能是 `{"path":"README.md"}`）、四条公开用例（`cases.json`）。期望答案只在判分器里，从不进模型的消息。
 
 <<< @/public/tinyllm/code/llm-agent-interaction.py#protocol
 
@@ -117,24 +117,24 @@ Agent 手里是一组带角色的消息，模型只认一串 token。对话模�
 
 - **模型不写 id。** 调用 id 是 Agent 用来把“调用”和“结果”配对的键，由服务端生成；第二次请求里 tool 消息的 `tool_call_id` 必须和它一致。
 - **`<call>` 后面的 JSON 坏了怎么办。** 服务端不替模型修，去掉 `<call>` 以后把文字原样作为 content 返回，`finish_reason` 是 `stop`。Agent 会把它当成答案，再由判分发现格式不对。`transformers serve` 在没有解析规则时也是把原文返回（见“在真实模型里”）。
-- **用到长度上限没停下**时 `finish_reason` 是 `length`，专题 3 的 Agent 看到它就以 `generation_incomplete` 停下，不会把半截文字当答案。
+- **用到长度上限没停下**时 `finish_reason` 是 `length`，旧版专题 3 的 Agent 看到它就以 `generation_incomplete` 停下，不会把半截文字当答案（ADK 版的框架照收半截文字，要应用自己检查，见[专题 3 第 3 节](/learn-agent-rust/model-evaluation#framework-boundary)）。
 
 这就是第 34 章那个 OpenAI 兼容服务里“生成”那一段的细节：模板、解析和协议，都是围着“模型只写文字”搭起来的。
 
 ## 6. Agent 端：照着 Rust 代码写的 Python 版 {#agent-loop}
 
-为了在 notebook 里跑通，下面把专题 3 的 Agent 照着 Rust 代码写成 Python：`parse_response` 对应 `provider.rs` 的同名函数，`run_agent` 对应 `agent.rs` 的两个图节点 ModelTurn 和 ExecuteTools，`grade` 对应 `agent.rs` 的判分。
+为了在 notebook 里跑通，下面把旧版专题 3 的 Agent 照着它的 Rust 代码写成 Python：`parse_response` 对应 `provider.rs` 的同名函数，`run_agent` 对应 `agent.rs` 的两个图节点 ModelTurn 和 ExecuteTools，`grade` 对应 `agent.rs` 的判分。
 
 <<< @/public/tinyllm/code/llm-agent-interaction.py#agent
 
 | 本章的 Python | learn-agent-rust 的 Rust | 做什么 |
 | --- | --- | --- |
-| `parse_response` | [`provider.rs` 的 `parse_response`](/learn-agent-rust/model-evaluation#_2-用真实-http-替换脚本模型) | 只接受一个选择、模型名一致、`finish_reason` 和调用格式都对、用量自洽；有一处不对就以错误码停下，不重试 |
+| `parse_response` | [`provider.rs` 的 `parse_response`](https://github.com/lewislau86/lewislau86.github.io/tree/learn-agent-rust-v1/docs/public/learn-agent-rust/code/model-evaluation/src/provider.rs) | 只接受一个选择、模型名一致、`finish_reason` 和调用格式都对、用量自洽；有一处不对就以错误码停下，不重试 |
 | `run_agent` 里的 ModelTurn 部分 | `agent.rs` 的 `ModelTurn` | 先扣模型调用预算（最多 3 次）；没有调用就是最终答案；调用 id 重复就停 |
 | `run_agent` 里的 ExecuteTools 部分 | `agent.rs` 的 `ExecuteTools` | 工具名、参数（必须正好是 `{"path":"README.md"}`）、读文件预算（1 次）都对才读；结果作为 tool 消息追加，`tool_call_id` 和调用配对 |
 | `grade` | `agent.rs` 的 `grade` | 格式对、答案对、真的读过文件、正常结束，四样都满足才算通过 |
 
-这个 Python 版用专题 3 自己的 `lab.py` fixture 核对过：`python scripts/verify-tinyllm-agent-port.py` 把 `lab.py` 的 27 种场景（正常、答错、假装读过、HTTP 401/429/500、重定向、超时、正文过大、Content-Type 不对、参数坏了、缺 id、并行调用、截断、模型名不符、用量不自洽、未知工具、越权路径、重复 id、重复读等）逐一跑一遍，停止原因、读文件次数和请求次数都和 Rust 版的预期一致。没有照搬的部分：发送之前检查历史配对的 `wire_messages`、请求正文的大小上限、读文件的 4096 字节上限和图的步数上限；超时是每次读写 0.8 秒，Rust 是整个请求 800 毫秒的总期限。
+这个 Python 版用旧版专题 3 的 `lab.py` fixture（冻结在 `scripts/data/tinyllm/p03-v1/`）核对过：`python scripts/verify-tinyllm-agent-port.py` 把 `lab.py` 的 27 种场景（正常、答错、假装读过、HTTP 401/429/500、重定向、超时、正文过大、Content-Type 不对、参数坏了、缺 id、并行调用、截断、模型名不符、用量不自洽、未知工具、越权路径、重复 id、重复读等）逐一跑一遍，停止原因、读文件次数和请求次数都和 Rust 版的预期一致。没有照搬的部分：发送之前检查历史配对的 `wire_messages`、请求正文的大小上限、读文件的 4096 字节上限和图的步数上限；超时是每次读写 0.8 秒，Rust 是整个请求 800 毫秒的总期限。
 
 循环本身很短：调模型、看回复、执行工具、再调模型。真正多的是边界条件：每一次都先扣预算，任何一处不合协议都停下并留下原因。模型并不知道自己转了几圈，步数上限和“出错就停”都写在 Agent 里。任务需要分支、并行、等人审批或者崩溃后从断点继续时，固定的循环会变成一张带状态的图，learn-agent-rust 的[第二部分](/learn-agent-rust/graph-state-routing)讲的就是这个；模型一侧的接口不变，仍然是“读一段上下文，写一段文字”。
 
@@ -210,14 +210,15 @@ rust 用例两次请求的 usage： {'prompt_tokens': 95, 'completion_tokens': 2
 
 ## 10. 让 learn-agent-rust 的 Rust 程序来调用 {#rust-agent}
 
-专题 3 的 Rust 程序在 fixture 模式下只接受 `http://127.0.0.1:端口/fixture/...` 这样的地址，模型名固定是 `fixture-v1`，令牌是假的 `fixture-secret`；本章的服务端原样回填请求里的模型名、返回 `application/json`、正文只有几百字节，按 Rust 代码里的规则逐条对过，应该不用改 Rust 代码就能接上：
+旧版专题 3 的 Rust 程序（ADK 版没有 fixture 模式，要用 git 标签 `learn-agent-rust-v1` 的那一版）在 fixture 模式下只接受 `http://127.0.0.1:端口/fixture/...` 这样的地址，模型名固定是 `fixture-v1`，令牌是假的 `fixture-secret`；本章的服务端原样回填请求里的模型名、返回 `application/json`、正文只有几百字节，按 Rust 代码里的规则逐条对过，应该不用改 Rust 代码就能接上：
 
 <<< @/public/tinyllm/code/llm-agent-interaction.py#serve
 
 <!-- output-check: skip -->
 ```text
 python llm-agent-interaction.py --serve 8000          # 先把整个脚本跑一遍（约两分钟），然后一直提供服务
-cd docs/public/learn-agent-rust/code/model-evaluation  # 另开一个终端，在本仓库里的位置
+git worktree add /tmp/lar-v1 learn-agent-rust-v1      # 另开一个终端，在本仓库里取出旧版
+cd /tmp/lar-v1/docs/public/learn-agent-rust/code/model-evaluation
 cargo run -- fixture http://127.0.0.1:8000/fixture/tinyllm cases.json rust /tmp/p03-tinyllm-rust
 ```
 
@@ -259,7 +260,7 @@ KV cache 存的是计算结果，不会自动判断哪些事实值得长期保�
 1. **让模型不怕多一句话。** 训练时给系统策略随机加上几种不同的结尾句（`Be concise.`、`Answer in English.` 等），再跑第 9 节的“系统策略多一句”。两个通过率为 0 的种子能恢复吗？换一句训练时没见过的话呢？
 2. **把工具说明写进模板。** 在 `render` 里把请求的 `tools` 渲染到 `<system>` 段，训练时随机改工具名和参数名（比如 `read_file`/`path` 换成 `open`/`file`），评测时用训练没见过的名字。模型能照着说明填参数吗？
 3. **约束解码。** 用第 27 章的办法，在 `<call>` 之后只允许能拼成 `{"name":"read_file","arguments":{"path":"README.md"}}` 的 token；答案只允许 `{"command":…,"source":"README.md"}` 的结构。第 9 节里哪些失败会消失，哪些（比如少抄了词）不会？
-4. **用 Rust 程序跑一遍。** 按第 10 节接上 learn-agent-rust 专题 3，四条用例各用一个新目录跑一次，对照 `run.json` 里的 `exchanges` 和第 7 节的输出；再在 `provider.rs` 的 `POLICY` 末尾加一句 `Be concise.`，看 Rust 的 Agent 以什么原因停下。服务的是种子 0 的模型，在本章的环境里它会写错参数名、以 `permission_denied` 停下；换了 torch 版本重新训练，结果可能不同。
+4. **用 Rust 程序跑一遍。** 按第 10 节接上 learn-agent-rust 旧版专题 3，四条用例各用一个新目录跑一次，对照 `run.json` 里的 `exchanges` 和第 7 节的输出；再在 `provider.rs` 的 `POLICY` 末尾加一句 `Be concise.`，看 Rust 的 Agent 以什么原因停下。服务的是种子 0 的模型，在本章的环境里它会写错参数名、以 `permission_denied` 停下；换了 torch 版本重新训练，结果可能不同。
 
 <!-- real-model:start -->
 
@@ -284,7 +285,7 @@ transformers 自带的 `transformers serve` 就是本章服务端的完整版：
 
 TinyLLM 和 Agent 之间<strong>只通过 Chat Completions 的 JSON 消息交互</strong>。推理服务一侧：用和训练时完全一样的对话模板（第 38 章的 `<user>`、`<assistant>`，加上 `<system>`、`<tool>`、`<call>`）渲染消息；生成（本章只实现了贪心）；输出以 `<call>` 开头时解析成 `tool_calls`，调用 id 由服务端生成，`arguments` 写回 JSON 字符串；格式坏了就原样作为文字返回，不替模型修。Agent 一侧（learn-agent-rust）负责工具注册和 Schema、调用 id 的配对、参数与权限的校验、预算和停止条件、结果判分；任何一处不合协议就停下并留下原因，不静默重试。跨会话的事实带来源和时间存在模型外，检索后作为文本放回上下文。提示词、工具描述和结果格式固定版本，改了就重新评测。
 
-为什么：一个从零训练、宽 64、2 层的 TinyLLM，接到照 learn-agent-rust 专题 3 写的 Agent 上（这个 Python 版和 `lab.py` 的 27 种场景核对过），3 个种子的 4 条公开用例都按协议走完两次请求，通过 3 条；新组合的 README 通过 84%～88%，没见过的词只有 28%～29%。只改 Agent 一侧的格式：工具结果加空格几乎没影响，键换顺序平均降到 0.58，系统策略多一句让两个种子通过率变成 0，其中一个是参数名写错、被 Agent 的校验拦下。
+为什么：一个从零训练、宽 64、2 层的 TinyLLM，接到照 learn-agent-rust 旧版专题 3 写的 Agent 上（这个 Python 版和 `lab.py` 的 27 种场景核对过），3 个种子的 4 条公开用例都按协议走完两次请求，通过 3 条；新组合的 README 通过 84%～88%，没见过的词只有 28%～29%。只改 Agent 一侧的格式：工具结果加空格几乎没影响，键换顺序平均降到 0.58，系统策略多一句让两个种子通过率变成 0，其中一个是参数名写错、被 Agent 的校验拦下。
 
 实验边界：模型只学了一个任务、一个工具、一份固定的系统策略，模板没有渲染工具说明；README 是合成的，3 个种子共用同一份训练数据；Agent 是照着 Rust 代码写的 Python 版，Rust 程序本身没有在沙箱里运行；没有流式输出、采样，也没有多工具、并行调用。什么情况下要换：工具多、会变时，把工具说明写进模板并用多样的工具训练（或直接用支持工具调用的现成模型）；格式必须百分之百合法时加约束解码（第 27 章）；对话很长时在 Agent 一侧做压缩、在服务一侧开前缀缓存。
 

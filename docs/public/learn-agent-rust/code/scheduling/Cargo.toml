@@ -1,11 +1,15 @@
 [package]
-name = "learn-agent-r14"
+name = "scheduling"
 version = "0.1.0"
 edition = "2024"
 publish = false
 
 [dependencies]
+adk-core = { version = "3.0.0", default-features = false, features = ["cron"] }
+adk-server = { version = "3.0.0", default-features = false, features = ["background"] }
+adk-session = { version = "3.0.0", default-features = false, features = ["sqlite"] }
 chrono = "0.4"
 chrono-tz = "0.10"
-rusqlite = { version = "0.37", features = ["bundled"] }
 serde_json = "1"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt"] }

@@ -23,7 +23,7 @@ pageClass: learn-agent-rust-course
 先按“一个具体问题 → 预测 → 观察轨迹 → 破坏条件 → 迁移思考”阅读一章。看到程序成功，再问：成功的是消息协议、实际文件、恢复行为，还是用户目标？这条追问贯穿全书。
 
 ::: info 正在迁移到 ADK-Rust 3.0
-全书实验正在逐章从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）。已迁移的章节在课程地图和目录里标注“实验基于 ADK-Rust 3.0”，目前是第 0–23 章与[专题 2](./side-effect-reliability.md)；其余章节仍是旧版实验，下文对两库的描述适用于尚未迁移的章节。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得。
+全书实验正在逐章从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）。已迁移的章节在课程地图和目录里标注“实验基于 ADK-Rust 3.0”，目前是第 0–31 章与[专题 2](./side-effect-reliability.md)；其余章节仍是旧版实验，下文对两库的描述适用于尚未迁移的章节。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得。
 :::
 
 ## 从一个工作区助手开始
@@ -149,10 +149,10 @@ pageClass: learn-agent-rust-course
 
 | 章节 | 本章问题 | 状态 |
 | --- | --- | --- |
-| [第 24 章 · 错误分类与恢复](./error-recovery.md) | 什么错误值得重试，重试何时应该结束？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
-| [第 25 章 · 持久化任务系统](./task-system.md) | 任务依赖与执行状态怎样在进程退出后保留？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
-| [第 26 章 · 后台任务](./background-tasks.md) | 慢工具怎样在后台运行，同时保持可查询与可取消？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
-| [第 27 章 · 定时调度](./scheduling.md) | 定时触发怎样在重启后继续，并处理重复触发？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
+| [第 24 章 · 错误分类与恢复](./error-recovery.md) | 什么错误值得重试，重试何时应该结束？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 25 章 · 持久化任务系统](./task-system.md) | 任务依赖与执行状态怎样在进程退出后保留？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 26 章 · 后台任务](./background-tasks.md) | 慢工具怎样在后台运行，同时保持可查询与可取消？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 27 章 · 定时调度](./scheduling.md) | 每天早上 9 点的任务，怎样在停机、重启、夏令时和多个副本下只入队一次？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
 
 ### 第七部分 · 团队协作与资源归属
 
@@ -160,10 +160,10 @@ pageClass: learn-agent-rust-course
 
 | 章节 | 本章问题 | 状态 |
 | --- | --- | --- |
-| [第 28 章 · Agent 团队](./agent-teams.md) | 多个执行者怎样分工，并保留各自的上下文？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
-| [第 29 章 · 团队协作协议](./team-protocols.md) | 队友怎样批准、拒绝、汇报和退出？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
-| [第 30 章 · 自主任务领取](./autonomous-workers.md) | 谁有权执行任务，原执行者退出后谁来接管？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
-| [第 31 章 · 工作区隔离](./worktree-isolation.md) | 并发代码任务怎样拥有独立文件与变更归属？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
+| [第 28 章 · Agent 团队](./agent-teams.md) | 多个队友怎样分工，每个队友看得到什么、能改什么？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 29 章 · 团队协作协议](./team-protocols.md) | 队友之间的请求、批准与写入，哪些靠框架、哪些要自己约定？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 30 章 · 自主任务领取](./autonomous-workers.md) | 谁有权执行任务，原执行者退出后谁来接管？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 31 章 · 工作区隔离](./worktree-isolation.md) | 并发代码任务怎样拥有独立文件与变更归属？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
 
 ### 第八部分 · 外部能力与整体集成
 
@@ -171,8 +171,8 @@ pageClass: learn-agent-rust-course
 
 | 章节 | 本章问题 | 状态 |
 | --- | --- | --- |
-| [第 32 章 · MCP 外部工具](./mcp-tools.md) | 外部服务怎样进入同一工具注册与调用体系？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
-| [第 33 章 · 完整 Agent 集成](./integrated-agent.md) | 工具、策略、上下文、任务与团队怎样围绕同一个循环工作？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
+| [第 32 章 · MCP 外部工具](./mcp-tools.md) | 外部工具服务怎样接进来，又怎样不因为“服务器说了算”而失控？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 33 章 · 完整 Agent 集成](./integrated-agent.md) | 工具、策略、上下文、任务与团队怎样围绕同一个循环工作？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
 
 ### 第九部分 · 可靠性与目标验收
 
@@ -180,11 +180,11 @@ pageClass: learn-agent-rust-course
 
 | 章节 | 本章问题 | 状态 |
 | --- | --- | --- |
-| [专题 1 · PostgreSQL 检查点](./postgres-checkpoints.md) | 一个模型轮次或工具步骤怎样成为可恢复的检查点？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
+| [专题 1 · PostgreSQL 检查点](./postgres-checkpoints.md) | 一个模型轮次或工具步骤怎样成为可恢复的检查点？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
 | [专题 2 · 外部操作的可靠性](./side-effect-reliability.md) | 工具已产生业务结果、检查点却未保存时，怎样重放？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
-| [专题 3 · 模型协议与质量评估](./model-evaluation.md) | 协议正确与任务真正完成，分别怎样验证？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
-| [专题 4 · 生产准入与演练](./production-readiness.md) | 实验通过以后，长期服务还需要哪些证据？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
-| [专题 5 · 固定工作流与目标控制](./workflow-and-goal-control.md) | 固定业务编排与自主循环怎样结合，目标何时算完成？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
+| [专题 3 · 模型协议与质量评估](./model-evaluation.md) | 协议正确与任务真正完成，分别怎样验证？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [专题 4 · 生产准入与演练](./production-readiness.md) | 实验通过以后，长期服务还需要哪些证据？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [专题 5 · 固定工作流与目标控制](./workflow-and-goal-control.md) | 固定业务编排与自主循环怎样结合，目标何时算完成？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
 
 ### 第十部分 · 受控演进与研究
 
@@ -192,7 +192,7 @@ pageClass: learn-agent-rust-course
 
 | 章节 | 本章问题 | 状态 |
 | --- | --- | --- |
-| [专题 6 · Agent RSI 与受控自我改进](./agent-rsi.md) | 怎样判断自我改进真的有效，改进机制自身又能否改进？ | 正文已成文；实验见章内说明；旧版实验，待迁移到 ADK-Rust 3.0 |
+| [专题 6 · Agent RSI 与受控自我改进](./agent-rsi.md) | 怎样判断自我改进真的有效，改进机制自身又能否改进？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
 
 <!-- course-catalog:end -->
 
@@ -211,19 +211,22 @@ pageClass: learn-agent-rust-course
 | G01–G03 图编排 | 已验证 15 组场景（G02 为 6 个多进程流程，各连跑两次一致）与 12 个 Rust 测试 | [状态与路由](./graph-state-routing.md)、[暂停与恢复](./graph-pause-resume.md)、[并行与子图](./graph-parallel-subgraphs.md)：ADK-Rust 3.0 的 adk-graph，SQLite 检查点，固定业务规则。 |
 | R05 会话内清单 | 已验证 24 个场景（各连跑两次一致）与 8 个 Rust 测试 | [正文与独立工程](./todo-planning.md)：ADK-Rust 3.0 的会话状态与 before_model 回调，内存会话；真实读取临时 README，规则模型产生请求。 |
 | R10 系统提示词组装 | 已验证 13 个场景（各连跑两次一致）与 6 个 Rust 测试 | [正文与独立工程](./system-prompts.md)：ADK-Rust 3.0 的 LlmAgent 请求组装、技能注入与执行策略；规则模型记录完整请求，真实服务的前缀缓存另验。 |
-| R12 持久化任务 | 已验证 26 个场景、14 个 Rust 测试及解压复验 | [正文与独立学习包](./task-system.md)，每轮 119 次独立 CLI 进程、真实文件与终止检查点；任务元数据恢复已验，外部任务执行与完整会话恢复另验。 |
-| R13 后台任务 | 已验证 14 个场景、12 个 Rust 测试及解压复验 | [正文与独立学习包](./background-tasks.md)，真实线程与文件、受控检查点；验证并发准入、取消、通知与退出清理，持久化和框架接入另验。 |
-| R16 团队协作协议 | 已验证 28 个场景、15 项 Rust 测试与下载包离线复验 | [正文与独立工程](./team-protocols.md)，固定消息、注入逻辑期限与真实 Tokio 任务；核对具体计划写入、身份、背压、关闭与回收。 |
-| R18 工作区隔离 | 已验证 19 个场景、12 个 Rust 测试及解压复验 | [正文与独立学习包](./worktree-isolation.md)，真实 Git、文件与索引检查；配图从实验记录生成。 |
-| R19 MCP 外部工具 | 已验证 25 个场景、8 个 Rust 测试及解压复验 | [正文与独立工程](./mcp-tools.md)，每轮 26 个真实 stdio 服务子进程；核对协议、权限、文件效果与回收，真实模型和框架集成另验。 |
+| R11 错误分类与恢复 | 已验证 14 个场景（各连跑两次一致）与 4 个 Rust 测试 | [正文与独立工程](./error-recovery.md)：ADK-Rust 3.0 LlmAgent 的重试预算、超时、熔断、运行预算与模型回退；暂停的 Tokio 时钟，规则模型与真实文件。 |
+| R12 持久化任务 | 已验证 14 个场景（各连跑两次一致）、4 个 Rust 测试与 10 个独立进程的记录 | [正文与独立工程](./task-system.md)：ADK-Rust 3.0 的 SQLite 运行队列（幂等键、并发键、认领、租约、纪元），应用自己的任务板管依赖；时间由命令行注入。 |
+| R13 后台任务 | 已验证 10 个场景（各连跑两次一致）与 4 个 Rust 测试 | [正文与独立工程](./background-tasks.md)：ADK-Rust 3.0 adk-server 的 DurableWorker，查询、取消、容量、关闭与崩溃接管；暂停的 Tokio 时钟，规则模型。 |
+| R15 Agent 团队 | 已验证 9 个场景（各连跑两次一致）与 4 个 Rust 测试 | [正文与独立工程](./agent-teams.md)：ADK-Rust 3.0 TeamSpec 委派边的上下文、历史、状态读写边界，团队预算、生命周期钩子与黑板团队；规则模型。 |
+| R16 团队协作协议 | 已验证 14 个场景（各连跑两次一致）与 4 个 Rust 测试 | [正文与独立工程](./team-protocols.md)：ADK-Rust 3.0 TeamSpec 委派边的审批、重试与备用、超时、熔断，加应用自己的计划请求协议；规则模型。 |
+| R17 自主任务领取 | 已验证 8 个场景（各连跑两次一致）与 5 个 Rust 测试（含 1 个起子进程的集成测试） | [正文与独立工程](./autonomous-workers.md)：多个工作者子进程各跑一个 DurableWorker，共用 SQLite 运行队列、会话与动作账本；真实时钟与 2 秒租约，LeaseStore 与写入端纪元。 |
+| R18 工作区隔离 | 已验证 12 个场景（各连跑两次一致）与 4 个 Rust 测试 | [正文与独立工程](./worktree-isolation.md)：应用的 worktree 管理器（真实 git）加 ADK-Rust 3.0 adk-devtools（Beta）的 DevToolset 与 LeaseStore；规则模型。 |
+| R19 MCP 外部工具 | 已验证 17 个场景（各连跑两次一致）与 4 个 Rust 测试（含 1 个起子进程的集成测试） | [正文与独立工程](./mcp-tools.md)：ADK-Rust 3.0 adk-tool 的 McpToolset（rmcp 3.10），三种握手模式、发现上限、注解与审批、关闭回收；本程序自己当 stdio 服务器，规则模型。 |
 | R20 完整 Agent 集成 | 已验证 18 个场景、10 个 Rust 测试及下载包离线复验 | [正文与独立工程](./integrated-agent.md)，真实两库循环、MCP 子进程、SQLite 与 Git；脚本父子模型，目标验收、写后错误与终态回滚分别核对。 |
-| P03 模型协议与质量评估 | 本地 HTTP 与独立任务验收已验证；真实服务未运行 | [正文与独立工程](./model-evaluation.md)，27 个协议 / 宿主场景、24 次带标签任务、10 个 Rust 测试及下载包离线复验；时延仅为本地观测，费用保持未知。 |
+| P03 模型协议与质量评估 | 已验证 33 个场景（各连跑两次一致）与 4 个 Rust 测试；真实服务未运行 | [正文与独立工程](./model-evaluation.md)：ADK-Rust 3.0 的 DeepSeekClient 经真实本机 HTTP 连到夹具，框架接住与放过的故障、应用补的检查；adk-eval 判分、重复运行与 A/B；费用保持未知。 |
 | R06 子任务与上下文 | 已验证 15 个场景（各连跑两次一致）与 7 个 Rust 测试 | [正文与独立工程](./subagents.md)：ADK-Rust 3.0 的 AgentTool 与 transfer_to_agent，共用运行预算与取消；规则模型，真实文件读取；进程隔离另验。 |
 | R09 跨会话事实记忆 | 已验证 14 个场景（各连跑两次一致）与 6 个 Rust 测试 | [正文与独立工程](./memory.md)：ADK-Rust 3.0 的 SQLite 记忆服务、现成的检索与预加载工具；每一步是独立子进程，规则模型；并发写入与语义检索另验。 |
-| R14 定时调度 | 已验证 27 个场景、10 个 Rust 测试与解压复验 | [正文与独立学习包](./scheduling.md)，具名时区、真实 SQLite 与独立进程；只生成排队任务，业务执行与长期服务另验。 |
+| R14 定时调度 | 已验证 14 个场景（各连跑两次一致）、4 个 Rust 测试与 5 个独立进程的记录 | [正文与独立工程](./scheduling.md)：ADK-Rust 3.0 的 SQLite 调度存储与 DurableScheduler，具名时区与夏令时、错过触发的策略；只入队，不执行。 |
 | 会话恢复与业务可靠性 | 独立实验已有证据，完整生产接线另验 | [P01 检查点](./postgres-checkpoints.md)、[P02 业务幂等](./side-effect-reliability.md)与[P04 准入演练](./production-readiness.md)分别说明运行环境。 |
 | 章节学习包 | 各章分别提供源码、输出与 zip | 按各章说明解压运行；[全书审查](./course-review.md)区分资源覆盖检查与运行验证。 |
-| P06 Agent RSI | 有限策略搜索与发布保护已验证 | [正文与独立学习包](./agent-rsi.md)，4 项 Rust 测试、九次运行与解压复验；递归元改进另验。 |
+| P06 Agent RSI | 已验证 10 个场景（各连跑两次一致）与 4 个 Rust 测试 | [正文与独立工程](./agent-rsi.md)：候选策略是 ADK-Rust 3.0 的 Agent，adk-eval 判分与逐题基线，应用的晋升门、发布与回滚；对照 PromptOptimizer 与 AbComparator；递归元改进另验。 |
 
 首次动手按[环境准备](./setup.md)检查 Rust 工具链。各章分别说明网络、数据库与模型条件；所有新增能力都沿本站的唯一源码独立实现和验证。
 

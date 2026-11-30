@@ -1,0 +1,9 @@
+[manager] alpha: allocated workspaces/alpha on task/alpha, lease epoch=1
+[manager] beta: allocated workspaces/beta on task/beta, lease epoch=1
+[host] workspaces/alpha/shared -> workspaces/beta
+--- alpha: 写 shared/README.md
+[agent_alpha] call    id=t1-1 write_file {"content":"alpha 经符号链接写入\n","path":"shared/README.md"}
+[agent_alpha] result  id=t1-1 write_file status=failed code=devtools.path_escape {"error":"tool 'write_file' failed: tool.forbidden (devtools.path_escape): path 'shared/README.md' escapes the workspace root"}
+[agent_alpha] text    "完成 1 步"
+[files] workspaces/beta/README.md: # demo
+symlink-escape: calls=[write_file:devtools.path_escape] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged

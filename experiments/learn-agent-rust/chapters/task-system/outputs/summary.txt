@@ -1,0 +1,14 @@
+chain: board=[scan:done,report:done] runs=[report:completed@1,scan:completed@1] outputs=2
+advance-crash: board=[scan:queued] runs=[scan:queued@0] outputs=0
+duplicate-submit: board=[] runs=[scan:queued@0] outputs=0
+cycle: board=[] runs=[] outputs=0
+same-repo-enqueue: board=[scan:queued,lint:queued] runs=[lint:queued@0,scan:running@1] outputs=0
+same-repo-reject: board=[scan:queued,lint:pending] runs=[scan:queued@0] outputs=0
+same-repo-interrupt: board=[scan:cancelled,lint:queued] runs=[lint:queued@0,scan:cancelled@0] outputs=0
+retry: board=[scan:done] runs=[scan:completed@2] outputs=1
+attempts-exhausted: board=[scan:failed] runs=[scan:failed@2] outputs=0
+fatal: board=[scan:failed] runs=[scan:failed@1] outputs=0
+cancel-queued: board=[scan:cancelled] runs=[scan:cancelled@0] outputs=0
+crash-recovery: board=[scan:done] runs=[scan:completed@2] outputs=1 late_finish=run_store.stale_epoch
+recovery-exhausted: board=[scan:failed] runs=[scan:failed@2] outputs=0
+redo-after-done: board=[scan:done] runs=[scan:completed@1] outputs=1

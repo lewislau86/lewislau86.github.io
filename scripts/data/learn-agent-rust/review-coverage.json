@@ -524,11 +524,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 4,
-      "snippets": 11,
-      "details": 7,
+      "images": 1,
+      "snippets": 8,
+      "details": 6,
       "teaching_focus": "未知结果需要对账",
-      "evidence_boundary": "进程内恢复与注入时钟；跨进程见 P01。",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 LlmAgent 重试、超时、熔断与 FallbackLlm；故障由工具注入，暂停的 Tokio 时钟，模型是规则替身。",
       "document_path": "docs/learn-agent-rust/error-recovery.md"
     },
     {
@@ -545,11 +545,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 5,
-      "snippets": 13,
-      "details": 7,
+      "images": 1,
+      "snippets": 7,
+      "details": 6,
       "teaching_focus": "恢复数据与恢复执行权",
-      "evidence_boundary": "任务元数据跨进程；实际领取见 R17。",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 SqliteRunStore，任务板是应用的 JSON 文件；时间注入，每条 disk 命令一个进程；多个工作者见第 30 章。",
       "document_path": "docs/learn-agent-rust/task-system.md"
     },
     {
@@ -566,11 +566,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 4,
-      "snippets": 12,
+      "images": 1,
+      "snippets": 6,
       "details": 6,
       "teaching_focus": "取消是一段生命周期",
-      "evidence_boundary": "真实线程和文件；持久化后台服务另验。",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 DurableWorker 与内存运行队列；暂停的 Tokio 时钟与注入的时钟，模型是规则替身；多个进程的工作者见第 30 章。",
       "document_path": "docs/learn-agent-rust/background-tasks.md"
     },
     {
@@ -587,11 +587,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 5,
+      "images": 1,
       "snippets": 10,
       "details": 6,
       "teaching_focus": "时间事件需要稳定身份",
-      "evidence_boundary": "具名时区与 SQLite；只入队，不执行外部业务。",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 DurableScheduler、SQLite 调度与运行队列；时间由命令行注入，每条命令一个进程；只入队，不执行（执行见第 26 章）。",
       "document_path": "docs/learn-agent-rust/scheduling.md"
     },
     {
@@ -608,11 +608,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 6,
+      "images": 1,
       "snippets": 12,
       "details": 6,
-      "teaching_focus": "并行是否值得其协调成本",
-      "evidence_boundary": "单进程 Tokio 团队；真实模型协作质量另验。",
+      "teaching_focus": "队友的边界要在数据流过的每条路上都成立",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 TeamSpec 与 BlackboardSpec；一个进程，模型是规则替身；转发事件写状态的问题已记为上游问题，绕法是应用自己的插件。",
       "document_path": "docs/learn-agent-rust/agent-teams.md"
     },
     {
@@ -629,11 +629,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 5,
-      "snippets": 14,
-      "details": 8,
+      "images": 1,
+      "snippets": 10,
+      "details": 6,
       "teaching_focus": "消息的含义来自状态",
-      "evidence_boundary": "固定协议与真实 Tokio；外部身份认证另验。",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 TeamSpec 关系策略加本章自己写的应用协议；一个进程，模型是规则替身，协议时间由程序注入；身份取自框架给工具的调用者名字，没有外部认证。",
       "document_path": "docs/learn-agent-rust/team-protocols.md"
     },
     {
@@ -650,11 +650,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 5,
-      "snippets": 16,
+      "images": 1,
+      "snippets": 11,
       "details": 6,
       "teaching_focus": "所有权必须在写入处生效",
-      "evidence_boundary": "本机 SQLite 多进程；多机与共享存储另验。",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 DurableWorker、SQLite 运行队列与会话、LeaseStore；同一台机器上的几个进程，真实时钟与 2 秒租约；多机与网络分区没有演示。",
       "document_path": "docs/learn-agent-rust/autonomous-workers.md"
     },
     {
@@ -671,11 +671,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 4,
-      "snippets": 13,
+      "images": 1,
+      "snippets": 14,
       "details": 6,
       "teaching_focus": "文件隔离没有隔离全部世界",
-      "evidence_boundary": "真实 Git 工作区；容器与外部资源隔离另验。",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 adk-devtools（Beta）与 LeaseStore，真实 git；一个进程，模型是规则替身，bash 关闭；容器与外部资源隔离没有演示。",
       "document_path": "docs/learn-agent-rust/worktree-isolation.md"
     },
     {
@@ -692,11 +692,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 4,
-      "snippets": 10,
-      "details": 7,
-      "teaching_focus": "协议兼容与业务可靠性",
-      "evidence_boundary": "MCP 2025-11-25 的真实 stdio；新版与 HTTP 另验。",
+      "images": 1,
+      "snippets": 11,
+      "details": 6,
+      "teaching_focus": "服务器说的话是数据，不是授权",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 McpToolset 与 rmcp 3.10；本机 stdio 子进程，模型是规则替身；HTTP 传输、OAuth、elicitation 没有演示。",
       "document_path": "docs/learn-agent-rust/mcp-tools.md"
     },
     {
@@ -713,11 +713,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 4,
-      "snippets": 14,
+      "images": 2,
+      "snippets": 8,
       "details": 6,
       "teaching_focus": "接缝是新的故障位置",
-      "evidence_boundary": "两库最小集成与脚本模型；完整生产系统另验。",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 Runner 组装、stdio MCP 子进程、SQLite 与 git worktree；规则模型；完整生产系统另验。",
       "document_path": "docs/learn-agent-rust/integrated-agent.md"
     },
     {
@@ -734,11 +734,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 4,
+      "images": 1,
       "snippets": 12,
       "details": 6,
       "teaching_focus": "检查点是可重建的承诺",
-      "evidence_boundary": "真实 PostgreSQL 与进程恢复；物理断电另验。",
+      "evidence_boundary": "真实 PostgreSQL（临时集群）与独立进程的退出、immediate stop；物理断电、主从切换另验。",
       "document_path": "docs/learn-agent-rust/postgres-checkpoints.md"
     },
     {
@@ -755,11 +755,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 4,
-      "snippets": 12,
-      "details": 7,
+      "images": 1,
+      "snippets": 9,
+      "details": 6,
       "teaching_focus": "业务身份比重试次数稳定",
-      "evidence_boundary": "两份 SQLite 与独立进程，加 ADK-Rust 3.0 RC 动作账本的单机恢复；远程服务合同另验。",
+      "evidence_boundary": "两个 SQLite 文件与独立进程，ADK-Rust 3.0 RC 的动作账本与恢复；网络分区、跨主机投递与第三方服务合同另验。",
       "document_path": "docs/learn-agent-rust/side-effect-reliability.md"
     },
     {
@@ -776,11 +776,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 3,
-      "snippets": 14,
+      "images": 1,
+      "snippets": 12,
       "details": 6,
       "teaching_focus": "指标衡量的是哪个对象",
-      "evidence_boundary": "本地 HTTP fixture；真实服务、费用与泛化另验。",
+      "evidence_boundary": "本机 HTTP 夹具与四项公开合成任务；真实服务、费用与泛化另验。",
       "document_path": "docs/learn-agent-rust/model-evaluation.md"
     },
     {
@@ -797,11 +797,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 3,
+      "images": 1,
       "snippets": 10,
       "details": 6,
       "teaching_focus": "恢复演练要闭合业务链",
-      "evidence_boundary": "双 PostgreSQL 集群演练；生产 RTO/RPO 另验。",
+      "evidence_boundary": "两个临时 PostgreSQL 集群与独立进程；ADK-Rust 3.0 RC 的急停与签名审计；生产 RTO/RPO、真实认证与流量切换另验。",
       "document_path": "docs/learn-agent-rust/production-readiness.md"
     },
     {
@@ -818,11 +818,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 4,
-      "snippets": 11,
+      "images": 1,
+      "snippets": 8,
       "details": 6,
       "teaching_focus": "继续必须消耗有限资源",
-      "evidence_boundary": "单进程脚本执行者；跨进程续跑与真实模型另验。",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 LoopAgent、RunBudget 与 adk-harness（Beta）目标引擎；一个进程，模型是规则替身；跨进程续跑没有演示。",
       "document_path": "docs/learn-agent-rust/workflow-and-goal-control.md"
     },
     {
@@ -839,11 +839,11 @@
         "references": true,
         "transfer": true
       },
-      "images": 4,
-      "snippets": 7,
+      "images": 2,
+      "snippets": 11,
       "details": 7,
       "teaching_focus": "把分数变成目标，会失去什么？",
-      "evidence_boundary": "有限策略门控与本地发布；递归元改进另验。",
+      "evidence_boundary": "有限策略门控（ADK-Rust 3.0 RC 的 Evaluator 与 BaselineStore）与本地发布；递归元改进另验。",
       "document_path": "docs/learn-agent-rust/agent-rsi.md"
     }
   ],

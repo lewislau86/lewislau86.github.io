@@ -1,0 +1,2 @@
+[connect] legacy-strict: failed: no compatible protocol version (client: [ProtocolVersion("2026-07-28")], server: [ProtocolVersion("2024-11-05"), Protoco
+auto-old-version: handshake=failed calls=[] lines=0

@@ -1,3 +1,13 @@
-scenario=shutdown
-query_1=Cancelled query_2=Cancelled closed=true
-stats started=2 joined=2 peak=2 active=0 records=2 dropped_notices=1 partial_files=0 result_files=0
+[tool] scan api started
+[client] scan is running → state=running attempt=1 answer=-
+[client] submitted cli while api is running → state=queued attempt=0 answer=-
+[host] shutdown: stop claiming, let the running scan finish
+[tool] scan api finished
+[session] [user] text    "扫描 api 并写报告"
+[session] [reporter] call    id=scan-api scan_repo {"repo":"api"}
+[session] [reporter] result  id=scan-api scan_repo status=ok {"report":"reports/api.txt"}
+[session] [reporter] text    "完成：api 的报告在 reports/api.txt"
+[session] [reporter] final
+[run] state=completed attempt=1 answer=完成
+[run] state=queued attempt=0 answer=-
+shutdown: runs=[completed@1:完成,queued@0:-] model_calls=2 scans_started=1 scans_finished=1

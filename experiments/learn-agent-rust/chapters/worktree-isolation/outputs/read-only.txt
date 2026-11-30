@@ -1,0 +1,12 @@
+[manager] alpha: allocated workspaces/alpha on task/alpha, lease epoch=1
+[manager] beta: allocated workspaces/beta on task/beta, lease epoch=1
+--- alpha: 只读审查
+[agent_alpha] call    id=t1-1 read_file {"path":"README.md"}
+[agent_alpha] result  id=t1-1 read_file status=ok {"content":"     1\t# demo\n","path":"README.md","returned_lines":1,"total_lines":1}
+[agent_alpha] call    id=t1-2 write_file {"content":"审查者改了文件\n","path":"README.md"}
+[agent_alpha] result  id=t1-2 write_file status=not_run {"error":"Tool write_file not found"}
+[agent_alpha] call    id=t1-3 bash {"command":"git status"}
+[agent_alpha] result  id=t1-3 bash status=not_run {"error":"Tool bash not found"}
+[agent_alpha] text    "完成 3 步"
+[files] workspaces/alpha/README.md: # demo
+read-only: calls=[read_file:ok,write_file:not_run,bash:not_run] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged

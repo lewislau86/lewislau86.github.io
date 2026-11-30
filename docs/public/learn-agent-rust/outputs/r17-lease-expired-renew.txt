@@ -1,0 +1,11 @@
+--- a acquire @0s
+granted epoch=1
+--- a renew @45s
+renewed epoch=1
+--- a release @50s
+released
+--- a renew @51s
+refused: lease.stale_epoch
+--- b acquire @52s
+granted epoch=2
+lease-expired-renew: grants=[a:1,b:2] refused=1 report=-

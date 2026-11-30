@@ -1,6 +1,6 @@
 ---
 title: "第 24 章：错误分类与恢复"
-description: "沿一次读取失败，建立类型化错误、有限退避和累计预算，再检查暂停续跑与写入结果不明的边界。"
+description: "用 ADK-Rust 3.0 的错误分类、工具重试预算、超时与“结果未知”、熔断、运行预算和模型回退，看清哪些失败值得重试、框架在哪里停下，以及哪些恢复仍要应用自己负责。"
 pageClass: learn-agent-rust-course
 prev:
   text: 第 23 章 · 模式组合与选型实战
@@ -12,25 +12,27 @@ next:
 
 # 第 24 章：错误分类与恢复
 
-[课程总览](./index.md) · [上一章：模式组合与选型实战](./pattern-composition.md) · [下一章：持久化任务系统](./task-system.md)
+[课程总览](./index.md) · [上一章](./pattern-composition.md) · [学习路径](./learning-path.md#r11) · [下一章](./task-system.md)
 
 ::: tip 本章学习目标
-- 按错误类型和操作语义选择重试、反馈或停止。
-- 用次数、累计调用、等待额度和截止时间约束重试，并读懂退避轨迹。
-- 验证暂停续跑保留预算；写入结果不明时保留事实并停止重放。
+- 按错误的类别和操作的副作用判断能不能重试：只有“错误可能自己消失”且“再做一次不会多出效果”时才重试。
+- 读懂 ADK-Rust 工具重试的范围：一次调用内重试几次、怎样退避、超时后什么时候报告“结果未知”、熔断与运行预算怎样让它停下。
+- 分清模型本身失败（不可用、拒答、空回答）时运行怎样结束，以及哪些恢复仍归应用：截止时间、跨运行的账本、工具调用的 `Retry-After`、结果未知后的对账。
 
-**前置：** [第 2 章](./tools-and-graph.md)的工具调用、调用 ID 与状态；Rust 的枚举、`Result`、模式匹配和所有权。另可对照[第 13 章：上下文压缩](./context-compaction.md)阅读模型历史与运行时控制状态的分工；本章独立实验可直接运行。
+**前置：** [第 2 章：工具与图](./tools-and-graph.md)、[第 3 章：工具权限与审批](./permissions.md)。
 
-**实践方式：** 下载[本章学习包](/learn-agent-rust/error-recovery-lab.zip)，用 Rust 1.85 或更新版本编译。只依赖标准库，无需模型密钥、数据库或其他章节源码。
+**实践方式：** 下载<a href="/learn-agent-rust/error-recovery.zip" download>完整 error-recovery.zip</a>，按[第 1 节](#hands-on)取一次 ADK-Rust 源码后运行；无需模型密钥。
 :::
 
-工作区助手正在读取 `README.md`，准备告诉用户如何启动项目。第一次读取失败了。再读一次，也许就能成功。
+::: info 本章已迁移到 ADK-Rust 3.0
+旧版是一个只用标准库的单文件程序，自己写错误分类、退避、调用与等待账本、暂停续跑，可从 git 标签 `learn-agent-rust-v1` 取得。新版把这些交给 ADK-Rust 的 `LlmAgent`：重试预算、工具超时、熔断、运行预算、模型回退，并单独说明框架没有接管的部分。[对应表](#old-scenarios)列出了场景的变化。
+:::
 
-于是我们很容易写出一个想法：“出错就重新执行。”但接下来有三个问题：文件根本不存在时，重复读有什么用？已经失败三次，是否还该继续？如果工具正在追加日志，文件写好了，返回结果却丢失了，再执行会不会多写一行？
+工作区助手要读 `README.md`，告诉用户启动命令，有时还要往 `events.log` 记一行。第一次读取失败了。再读一次，也许就成功了。
 
-本章沿这个任务建立恢复控制：先判断失败意味着什么，再判断是否允许下一次尝试。**恢复是带状态和额度的决策过程。**
+“出错就再来一次”马上会遇到三个问题：文件根本不存在时，再读有什么用？已经失败三次，还要不要继续？追加日志时写进去了、回复却丢了，再做一次会不会多写一行？
 
-先预测：第一次尝试在虚拟时间 `0 ms` 开始，每次尝试记作 `10 ms`，两次失败后分别等待 `100 ms`、`200 ms`。第三次尝试什么时候开始？先记下答案，运行后再核对。
+所以恢复要回答两件事：**这个错误会不会自己消失**（错误的类别），**这个操作能不能安全地再做一次**（工具的副作用）。两者都成立才重试；重试还得有次数、时间和总量的上限。
 
 <LearnAgentRustMap active="error-recovery" />
 
@@ -40,299 +42,190 @@ next:
 
 <!-- experiment-library:end -->
 
-## 1. 把一次调用与多次尝试分开
-
-用户提出“读取项目说明”，模型给出一个工具请求，应用为它保留 `call_id=read-1`。读取临时失败后，运行时可以在内部尝试多次。这个过程中，逻辑请求仍是同一个；变化的是 `attempt`。
-
-| 身份或记录 | 代表什么 | 恢复时如何处理 |
-| --- | --- | --- |
-| `call_id` | 一次逻辑工具调用 | 内部重试沿用原 ID，参数保持不变。 |
-| `attempt` | 对该调用的第几次实际派发 | 每次派发递增，首次也算一次。 |
-| 任务账本 | 整个任务已用的调用与等待额度 | 多个调用与恢复入口共用。 |
-| 终态结果 | 交回上层的这次调用结果 | 内部重试结束后只生成一次。 |
-
-这样，模型不会因为一次读取内部失败两次，就收到三条互相矛盾的工具结果。实验的 `trace` 是运行时诊断日志，`result` 才表示逻辑调用结束。本章验证结果计数和 ID；接入第 2 章消息与图节点时，再把终态转换成配对的工具消息。
-
-![恢复分支先检查输入与权限，再将临时只读失败、永久错误和写入结果不明分别送往重试、停止与核对。](/learn-agent-rust/figures/r11-recovery-routes.svg)
-
-从上往下读：只有“错误值得再试”和“操作允许安全再做”同时成立，才进入退避。右侧的写入结果不明直接要求核对，左侧重试仍要经过次数和预算检查。
-
-::: info 源码与实验范围
-全文 Rust 片段直接导入同一份源码：<a href="/learn-agent-rust/code/error-recovery.rs" download>下载 error-recovery.rs</a> · [GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/learn-agent-rust/code/error-recovery.rs) · [完整学习包](/learn-agent-rust/error-recovery-lab.zip)。
-
-工具请求与故障序列由程序固定提供；成功读取、缺文件错误和日志追加是真实文件操作。尝试耗时、退避和 `Retry-After` 数值使用注入的虚拟时间，程序不会实际 `sleep`。暂停续跑发生在同一进程内，本章没有接入真实模型或 `graph-flow`。
+::: info 本章实验状态
+重试预算、工具超时、`outcome_unknown`、熔断、运行预算、`FallbackLlm`、拒答与空回答的处理，都是 ADK-Rust 的真实实现；读写的是临时目录里的真实文件。故障由工具按场景注入：暂时不可用、限流、文件不存在、卡住。模型是按规则回复的替身。程序使用暂停的 Tokio 时钟，退避和超时不消耗真实时间，退避里的随机抖动也不打印。
 :::
 
-## 2. 先跑一次：失败两次，第三次成功
+## 1. 先运行：十四个场景 {#hands-on}
 
-解压学习包，进入其中的 `error-recovery-lab` 目录。以下是运行命令，教程实现见导入的完整源码：
+下载并解压工程，先取一次 ADK-Rust 源码再运行：
 
 ```sh
-rustc --edition=2024 -D warnings error-recovery.rs -o recovery
-./recovery backoff
+cd error-recovery
+python3 fetch-adk-rust.py ../adk-rust    # 需要 git 与 GitHub 访问；不行时加 --method cdn
+cargo run --locked
 ```
 
-Windows 使用相应的 `recovery.exe`。实际输出：
+编译时会看到 adk-core 的 3 条弃用警告（上游固定 Rust 1.95.0，本课程用 1.99.1），不影响运行和检查。
 
-<<< @/public/learn-agent-rust/outputs/r11-backoff.txt
+<<< @/public/learn-agent-rust/outputs/r11-summary.txt
 
-三个开始时间是 `0`、`110`、`320 ms`。第三次开始前，前两次尝试占 `20 ms`，两段退避占 `300 ms`；第三次完成后，虚拟时钟来到 `330 ms`。
+`executions` 是工具实际执行了几次（包括框架内部的重试），`results` 是模型收到的工具结果（每个逻辑调用一个，括号里是错误码；`next_run` 隔开第二次运行），`stop` 是运行怎样结束。另有几个只在部分场景出现的字段：`log_lines` 是 `events.log` 最后有几行，`waited_retry_after` 是第二次执行有没有等够服务给的 `Retry-After`，`primary_calls` / `backup_calls` 是主模型和备用模型各被调用几次。
 
-![backoff 场景的三次尝试分别在虚拟时间 0、110、320 毫秒开始，两次等待累计三百毫秒。](/learn-agent-rust/figures/r11-backoff-timeline.svg)
+## 2. 一次调用，几次执行
 
-从左往右读，每个框是一次派发，框间的标注是等待时间。底部账本把尝试数、累计等待和当前时间放在一起。这张图来自实验记录，时间是用于验证控制流的设定值。
+<<< @/public/learn-agent-rust/outputs/r11-transient.txt
 
-注意输出中的 `last_failure`：成功后仍保留最近一次失败，便于诊断；最终结论读取 `stop=completed`。最后一行还记录 `reads=1`，因为前两次在故障注入层返回错误，只有第三次真正读取文件。
+`transient` 里读取前两次都报“暂时不可用”，第三次成功。工具实际执行了 3 次，模型只收到 1 个结果，而且是成功的那个。重试发生在框架内部，对模型来说这是同一个调用（`id=read-1`），不会看到三条互相矛盾的结果。反过来，如果模型拿到失败后自己再发一次调用，那就是一个新的调用（新的调用 ID），预算和熔断都要再算一次；调用 ID 本身也不会让外部服务自动具备幂等性。
 
-## 3. 用类型表达错误的含义
+这由 `LlmAgent` 上的两项设置决定：
 
-恢复代码需要分支，错误就应携带可供分支使用的信息：
+<<< @/public/learn-agent-rust/code/error-recovery/src/main.rs#agent
 
-<<< @/public/learn-agent-rust/code/error-recovery.rs#failure-types
+`RetryBudget::new(2, 100ms)` 表示最多再试 2 次（一共 3 次），第 k 次重试前的等待上限是 `100ms × 2^(k-1)`（不超过 `max_delay`），实际等待在上限的后一半里随机取，好让一起失败的调用不会同时重试。每次重试都换一个新的工具上下文，失败那次写的状态不会留下（源码注释）。
 
-`Failure` 是本章应用层的错误分类。`read_error` 将标准库的 `io::ErrorKind` 映射到这个分类，`match` 的兜底分支采取保守策略，把其余读取错误视为永久错误。`ErrorKind` 的定义与含义见 [Rust 标准库文档](https://doc.rust-lang.org/std/io/enum.ErrorKind.html)。
+还要注意重试的层次。模型那一侧，adk-model 的服务客户端自己就带重试（`RetryConfig`，默认开启）；工具这一侧，如果工具内部调用的 SDK 自己也重试，它和这里的重试预算会相乘。没有哪个预算会把所有层的实际尝试加起来，应该明确每一层由谁负责重试。
 
-| 分类 | 在当前请求下意味着什么 | 本章处理 |
-| --- | --- | --- |
-| `Transient` | 可能随时间消失的失败，可带建议等待值 | 只读操作进入有限重试。 |
-| `InvalidInput` | 请求路径或数据不符合约定 | 结束调用，由上层修正。 |
-| `PermissionDenied` | 当前动作不允许执行 | 结束调用，返回拒绝原因。 |
-| `Permanent` | 相同请求继续等待也没有已知改善途径 | 结束调用。 |
-| `OutcomeUnknown` | 操作可能已经产生效果，结果无法确认 | 返回 `NeedsReconciliation`，等待核对。 |
+`attempt-limit` 三次都失败：执行 3 次后放弃，模型收到一个失败结果 `tool.unavailable`。
 
-“永久”是针对当前请求与本章策略说的。例如 `README.md` 不存在，本章立即反馈。若另一个任务明确负责生成它，可以设计有期限的轮询；那需要增加“等待哪个条件”的业务契约。
+## 3. 能不能重试，看两件事
 
-`InvalidInput` 之后，模型也许会提出修正后的新请求。新参数应有新的逻辑调用身份，并重新检查权限，仍使用任务总账。它和内部重试原请求是两种动作。
+<<< @/public/learn-agent-rust/code/error-recovery/src/main.rs#faults
 
-同样，`Transient` 只说明失败类别。本实验还要求操作为 `Read`；追加文件即使拿到一个临时错误标签，也进入核对分支。是否安全重试，必须结合操作语义判断。
+**错误的类别。** 每个错误带一个 `ErrorCategory`，以及一个“要不要重试”的提示 `RetryHint`。提示默认由类别推出：`RateLimited`、`Unavailable`、`Timeout` 可以重试，其余不重试；`NotFound`、`InvalidInput`、`Forbidden` 这类“请求本身有问题”的错误再试也一样。工具也可以在错误上自己给出提示，覆盖默认值（`retry-after` 场景就是这样附上等待时间的）。`missing-file` 读的文件不存在，只执行 1 次。框架看的是这个提示，不看错误文字里有没有 “timeout”，所以**工具作者给错误选的类别和提示，决定了它会不会被重试**。
 
-生产适配器还应保留原始错误链、来源和请求标识供诊断；这里用小枚举突出控制流。不要靠模型生成的文字或错误字符串里是否含有 “timeout” 来授权重试。
+类别还决定模型能读到多少。“请求本身有问题”这类错误会把错误文字交给模型（`missing-file` 的结果里有“没有这个文件”）；`Unavailable`、`RateLimited` 这类上游故障默认只给类别和错误码，`attempt-limit` 的结果里只有 `tool.unavailable`，看不到“存储暂时不可用”。要让模型看到原文，得打开 `expose_tool_error_messages`。
 
-## 4. 让每一次重试都经过同一本账
+**工具的副作用。** 工具声明 `ToolEffect`：`ReadOnly`、`Idempotent` 可以重试，`NonIdempotent` 不重试。工具不声明、也没有标成只读时，按 `NonIdempotent` 对待。
 
-实验有两组约束：
+<<< @/public/learn-agent-rust/code/error-recovery/src/main.rs#tools
 
-| 所属范围 | 默认设置 | 计数口径 |
-| --- | --- | --- |
-| 单个逻辑调用 | `max_attempts=3` | 包含第一次，最多再试两次。 |
-| 整个任务 | `calls=6` | 每次实际派发都消耗一次，失败也收费。 |
-| 整个任务 | `wait_ms=600` | 累计由恢复驱动器执行的退避等待。 |
-| 整个任务 | `deadline_ms=2000` | 相对任务起点的虚拟截止时间，限制下一次尝试准入。 |
+`non-idempotent` 里追加日志报“暂时不可用”，错误本身可以重试，但追加是非幂等的，框架只执行 1 次就把失败交给模型，`log_lines=0`。两件事都成立才会重试。
 
-`attempts` 限制“同一个请求试几次”；`calls` 限制“整个任务派发几次”。分开后，模型换一个 `call_id`、上层再次进入驱动器，都无法获得新的任务额度。
+## 4. 超时：重试，还是“结果未知”
 
-### 先收费，再派发
+工具超时（默认 300 秒，本章设为 1 秒，也可以按工具单独设）算一种可重试的失败。`timeout-retry` 里读取第一次卡住，超时后重试成功，执行 2 次。
 
-账本的两个入口如下：
+写操作超时就不一样了：
 
-<<< @/public/learn-agent-rust/code/error-recovery.rs#ledger
+<<< @/public/learn-agent-rust/outputs/r11-timeout-unknown.txt
 
-`admit` 先检查截止时间与累计调用额度，再增加计数。执行失败后，已经使用的调用次数照样保留。这里每次派发额外推进 `10 ms`，便于检查时间关系。
-
-`wait_until` 接收绝对到期点。若预计等完已经到达截止时间，直接停止；若剩余等待超过可用额度，也停止。它通过检查后才一次性记账，因此不会先花掉一部分等待额度再发现不够。
-
-`wait_ms` 的口径是驱动器实际推进的退避时间。调度器已经耗去的暂停时间体现在 `now_ms` 与截止时间中，恢复只补等剩余部分。
-
-这里的 `calls` 统计工具尝试次数。真实模型接入需要另外记录模型请求数、实际 token 用量和费用；扩大输出上限、生成摘要或切换模型时，这些账也要持续累计。
-
-### 截止时间与单次超时分别负责什么
-
-本实验的截止时间负责回答：“现在还能开始下一次尝试吗？”同步文件调用发出后，它不会被这个虚拟时钟中断。
-
-真实服务还需要在客户端设置连接、读取和请求超时，并让单次超时受任务剩余时间限制。等待期间也要支持取消。这部分依赖具体客户端；本章只验证准入逻辑。超时配置的范围和重试层次可参考 [AWS 的超时与重试说明](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)。
-
-## 5. 退避：给恢复留时间，也给任务留终点
-
-第 `k` 次失败后的基础等待为：
-
-$$
-b_k = \min\left(b_0 \cdot 2^{k-1}, b_{\mathrm{cap}}\right)
-$$
-
-本章 `k` 从 `1` 开始，`b_0=100 ms`，`b_cap=400 ms`。因为最多尝试三次，普通运行只会用到前两次等待；测试另外检查封顶和很大次数下的整数溢出处理。
-
-<<< @/public/learn-agent-rust/code/error-recovery.rs#policy
-
-本章把服务端建议等待解释为一个最小值：`delay=max(backoff, retry_after)`。建议值大于退避上限时仍然保留它，随后由任务截止时间和等待预算决定是否还能等。它不是让程序忽略总预算的通行证。
-
-例如：
-
-- `retry-after` 注入 `250 ms` 建议值，实际等待 `250 ms` 后读取成功。
-- `retry-after-too-long` 注入 `2000 ms`，下一次尝试会越过任务截止时间，因此只尝试一次后停止。
-
-源码接收的是已解析的毫秒数。HTTP 适配器还需要按 [RFC 9110 的 `Retry-After` 定义](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3)解析秒数或日期形式，检查无效值，再转换成内部时间表示；本实验没有解析 HTTP 响应头。
-
-在多个客户端同时重试时，可以引入随机抖动分散到达时间，参见 [AWS 关于退避与抖动的说明](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/)。本实验关闭抖动，以便逐行复现时间轨迹。接入随机等待后，要对最终采样出的等待值继续执行同样的预算检查，并遵守服务端等待下界。
-
-### 重试分支放在哪里
-
-驱动器先检查取消、参数和授权，再核对次数与任务总账，通过后处理尚未完成的等待，最后申请下一次派发：
-
-<<< @/public/learn-agent-rust/code/error-recovery.rs#admission
-
-这里的授权来自固定可信测试入口。`revoked-backoff` 会在暂停后撤销它，验证恢复后先检查权限、再等待和执行。完整的审批身份与参数绑定见[第 3 章](./permissions.md)。
-
-工具返回错误后，按类型选择恢复路径：
-
-<<< @/public/learn-agent-rust/code/error-recovery.rs#retry
-
-最后一次允许的尝试失败后，直接报告 `AttemptLimit`；任务调用额度已用完时，直接报告 `CallBudget`。两种情况下都不再安排一次无用的等待。
-
-接入已有 SDK 时，先核对它自己的重试设置。若 SDK 内部试三次，外层再试三次，实际调用量可能叠乘。应明确哪一层负责重试，并让底层实际尝试进入同一预算口径。
-
-## 6. 暂停之后，哪些东西必须带回来
-
-一次失败后，程序安排 `due_ms=110`，然后把控制权还给调度器。接下来重新进入恢复入口时，需要哪些状态？
-
-<<< @/public/learn-agent-rust/code/error-recovery.rs#state
-
-`Recovery` 保存逻辑调用、已用次数、尚未到期的等待、最近失败、终态与结果。`Ledger` 则由整个任务持有。两者的生命周期覆盖重试过程。
-
-`finish` 只在第一次进入终态时生成结果，之后重复进入驱动器会直接返回。这个约束让内部重试日志与最终工具结果保持清楚的关系。
-
-实验用所有权转移模拟同一进程内把调用交还调度器，再继续执行：
-
-<<< @/public/learn-agent-rust/code/error-recovery.rs#resume
-
-这里移动原来的 `state`，继续借用原来的 `ledger`；调用本身、次数、到期点和已用额度都保留下来。输出：
-
-<<< @/public/learn-agent-rust/outputs/r11-resume-budget.txt
-
-暂停时已用一次调用。恢复后第二次仍失败，任务额度恰好用完，于是 `stop=call_budget`。重新进入函数并没有给它第三次机会。
-
-还有三个值得核对的场景：
-
-| 场景 | 暂停期间发生什么 | 结果 |
-| --- | --- | --- |
-| `resume-cooldown` | 立即恢复，等待尚未完成 | 等到原有到期点，再尝试成功。 |
-| `resume-expired` | 注入时钟推进，已经超过截止时间 | 保持一次尝试，直接停止。 |
-| `shared-budget` | 第一个调用用三次尝试成功，第二个调用接着进入 | 第二个调用尝试数为零，任务总调用数仍为三。 |
-
-测试还会把虚拟时钟先推进一部分，确认恢复只补等剩余时间；另让第二个调用在暂停期间用完共享额度，确认第一个调用恢复后直接停止，累计等待仍为零。
-
-错误恢复状态和累计额度属于运行时控制状态。第 13 章处理模型可见的历史；裁剪历史或生成摘要时，应继续保留这里的账本。跨进程恢复需要把状态、时间语义和保存边界持久化，见[第 25 章](./task-system.md)与[检查点专题](./postgres-checkpoints.md)。
-
-## 7. 最容易误判的失败：写好了，却没收到成功
-
-现在将工具换成“往 `events.log` 追加一条启动记录”。`append-unknown` 先真实写入，再注入 `LoseReply`，模拟返回成功前结果丢失：
-
-<<< @/public/learn-agent-rust/code/error-recovery.rs#tool
-
-追加工具发生 I/O 错误时，本章保守地返回 `OutcomeUnknown`，因为执行途中可能已经写入部分内容。没有额外的业务核对能力时，恢复器应保留不确定性。
-
-实际输出：
-
-<<< @/public/learn-agent-rust/outputs/r11-append-unknown.txt
-
-`appends=1` 且 `lines=1`，而停止原因是 `needs_reconciliation`。两者同时成立：文件确实改变了，调用方却没有可以确认成功的正常结果。
-
-为了直接看文件，可以让实验保留一个新建工作区：
-
-```sh
-./recovery append-unknown ./inspect-unknown
-cat ./inspect-unknown/events.log
-```
-
-目录必须尚不存在；程序会保留它供检查。预期文件内容：
+`timeout-unknown` 里追加先写进了文件，然后卡住。框架在 1 秒后放弃等待，但它不知道工具做到了哪一步，于是不重试，给出 `outcome_unknown`：
 
 ```text
-startup=cargo run
+Tool 'append_log' timed out after 1s. The call may have taken effect; check its result before calling it again.
 ```
 
-这行来自真实追加。验证器会独立读取保留目录，核对字节和行数，同时确认输入文件未被改动。现有目录会被拒绝，验证器也检查其中的哨兵文件保持完整。
+文件里确实已经有一行（`log_lines=1`）。只有执行到一半被打断（超时或 panic）的非幂等调用才得到 `outcome_unknown`；工具自己返回的错误，框架当作“没有生效”，就是 `non-idempotent` 那样的普通失败。模型被明确告知“可能已经生效，先核对再说”，替身模型据此没有再追加。框架做到这一步为止：怎样核对、要不要补做，要看业务能不能查询结果、有没有幂等身份，这是[专题 2](./side-effect-reliability.md) 的内容。
 
-下一步应根据业务操作身份查询结果或对账。若外部接口提供幂等键，需要确认重复请求怎样识别、参数是否绑定同一操作、服务端记录能保留多久。本实验只到“停止自动重放并要求核对”，具体实现放在[外部操作可靠性专题](./side-effect-reliability.md)。`call_id` 本身不会自动赋予外部服务幂等性。
+## 5. 让重试停下：熔断、预算与 `Retry-After`
 
-## 8. 把规则带回模型调用边界
+<<< @/public/learn-agent-rust/outputs/r11-circuit-breaker.txt
 
-前面的 Rust 实验选择文件工具，是为了能独立核对最终效果。同一套“分类、状态、额度”的思路也适用于模型请求，但模型错误还涉及输出完整性和上下文改变。
+**熔断。** `circuit_breaker_threshold(2)` 让同一个工具在一次运行里连续 2 次调用失败后被短路：第三次调用不再执行，直接得到 `not_run`（“temporarily disabled after 2 consecutive failures”）。计数按调用算，一次调用在内部重试了几次都只算一次失败；熔断之前的一次成功会把计数清零，熔断之后工具不再执行，这次运行里也就没有机会清零。熔断只在一次运行内有效，`next_run` 之后的第二次运行重新计数，工具又被执行了两次。
 
-[参考课程的 s11](https://learn.shareai.run/zh/s11/)围绕输出截断、上下文超限和临时 API 故障展开。本章保留这个问题划分；下表是接入模型时的设计接口，**尚未在本实验中实现或验证**。
+**运行预算。** `budget` 把整次运行的工具调用限制为 1 次，读取第一次失败、重试成功：执行了 2 次，却只算 1 次工具调用，运行照常完成。`RunBudget` 数的是逻辑调用，不是实际执行次数；重试的开销要靠重试预算本身来限。
 
-| 触发 | 恢复动作 | 必须保留的状态与停止条件 |
+**`Retry-After`。** `retry-after` 的第一次读取报“限流”，并附上 5 秒的 `Retry-After` 提示（`RetryHint::with_retry_after`）。框架照常按退避重试，第二次执行离第一次远不到 5 秒（`waited_retry_after=no`）：工具重试只看退避，不看这个提示。adk-model 里调用模型服务的客户端会按服务给的等待时间重试，但有上限（`max_server_delay`，默认 60 秒，提示更长就直接返回错误、不再重试）；那是模型请求那一层，本章没有演示。要让工具遵守服务端的等待要求，得由工具或应用自己处理。
+
+**截止时间。** `RunBudget` 有 `max_wall_time`，但它只在下一次模型调用或下一批工具调用之前检查，不会打断已经在进行的重试；而且按真实时钟计、每次运行重新开始。
+
+## 6. 模型自己失败
+
+前面都是工具出错。模型本身也会失败，`LlmAgent` 对模型错误不做重试：
+
+| 场景 | 发生什么 | 运行怎样结束 |
 | --- | --- | --- |
-| 输出截断 | 在提供方支持范围内调整输出上限，或将任务拆小后有界续写 | 已升级标志、续写次数、总请求与用量；达到上限则返回不完整状态。 |
-| 上下文超限 | 交给上下文模块执行一次明确的压缩，再重新组装请求 | 压缩已用标志、保留事实与工具配对；再次超限则停止或交回上层。 |
-| 限流、过载或可恢复连接故障 | 适配器生成类型化临时错误，有限退避 | provider、请求身份、尝试数、建议等待、总额度；错误码按提供方契约解释。 |
-| 认证、参数或协议错误 | 反馈配置或协议问题 | 保存来源和原始诊断；同一请求直接结束。 |
-| 允许使用的备用模型可用 | 经应用策略检查后重新组装兼容请求 | 当前模型、切换次数、能力与费用；切换继续使用任务总账。 |
+| `model-unavailable` | 模型返回“暂时不可用” | 主模型只被调用 1 次，运行以 `model.unavailable` 结束 |
+| `model-fallback` | 同样的主模型，外面包一层 `FallbackLlm`，后面接一个备用模型 | 每次请求先试主模型、失败后交给备用模型；两次模型请求（发起读取、给出回答）各一次，运行完成 |
+| `refusal` | 模型拒答（`FinishReason::Refusal`） | 拒答的话不算回答，运行以 `model.refusal` 结束 |
+| `empty-answer` | 模型回了一个空回答 | 运行以 `model.empty_response` 结束 |
 
-截断需要特别谨慎：一段不完整的工具参数还没有成为合法动作，应完成结构化解析与校验后再决定是否执行。已经成功执行过的工具也要保留调用与结果记录，避免模型重试或切换时重放。
+<<< @/public/learn-agent-rust/outputs/r11-model-fallback.txt
 
-压缩、续写与模型切换都可能改变下一次请求。应分别记录“发生了哪种恢复”和“为它花了多少请求与 token”，并限制恢复动作自身的次数。每次 `continue` 都重新建立全部计数，会让外层循环变成无限续跑。
+`FallbackLlm` 默认在可重试的失败（模型客户端自己的重试用完以后）、模型不存在、额度用完时换下一个模型；第一个给出回应的模型负责这一轮。每次尝试都单独计入运行预算（源码注释）。拒答默认不换模型，可以用 `FallbackTrigger::Refusal` 打开。
 
-模型的协议成功，也只说明这次返回符合接口。业务任务是否完成还需核对目标；`Completed` 在本实验里表示工具调用成功，不能直接当作整个 Agent 的任务验收。
+拒答和空回答让运行以错误结束。要注意 `refusal` 的轨迹：拒答的那句话仍然作为一条事件先到达（`[helper] text "这个请求我不能处理。"`），之后才是错误。调用方不能只拿最后一条文字当答案，要检查运行是否以错误结束，再决定换个说法、换个模型，还是交给人。
 
-<details><summary>对照参考课程原图</summary>
+![左边是一次工具调用的恢复路径：先看错误类别和工具副作用，可以重试的按退避再试，非幂等调用超时报告结果未知；右边是让重试停下的几道限制（重试次数、熔断、运行预算）、模型自己失败时的回退与报错，以及仍归应用处理的工具 Retry-After、截止时间与对账。](/learn-agent-rust/figures/r11-recovery-flow.svg)
 
-![上游示意图将输出截断、上下文超限和临时服务故障分别送往升级、压缩与退避。](/learn-agent-rust/figures/upstream/r11-error-recovery-overview.svg)
+左边是一次调用怎样走到重试、失败或“结果未知”，右边依次是让重试停下的限制、模型自己失败时的处理、仍归应用的部分。
 
-按三条恢复路径阅读。该图原样保留自参考课程，图中的 Python/Claude 接口与参数属于原图语境；本章 Rust 实验及其范围见前文。原图参数不作为跨提供方的通用默认值。
-
-图源：[参考章节](https://learn.shareai.run/zh/s11/) · [原图](https://learn.shareai.run/course-assets/s11_error_recovery/error-recovery-overview.svg)。版本与许可见[参考资料说明](./architecture.md#reference-assets)。
-
-</details>
-
-## 9. 核对全部实验与验收范围
-
-![实际运行结果显示重试会受次数、累计额度、截止时间与取消限制，写入结果不明时只追加一次。](/learn-agent-rust/figures/r11-recovery-results.svg)
-
-先看 `resume-budget` 与 `call-budget`：恢复入口变化了，停止额度相同。再看 `shared-budget`：新增逻辑调用仍然使用旧账。最后看 `append-unknown`：停止原因和文件结果分开记录。
-
-以下表格逐项对应实验输出。`调用` 为整个任务的实际派发次数，`等待` 为虚拟退避累计毫秒，`日志行` 由验证器读取文件核对；完整输出随学习包提供。
+### 全部场景的实际结果
 
 <!-- r11-results:start -->
-| 场景 | 停止原因 | 调用 | 等待 ms | 日志行 |
-| --- | --- | --- | --- | --- |
-| `normal` | `completed` | 1 | 0 | 0 |
-| `transient` | `completed` | 2 | 100 | 0 |
-| `backoff` | `completed` | 3 | 300 | 0 |
-| `attempt-limit` | `attempt_limit` | 3 | 300 | 0 |
-| `call-budget` | `call_budget` | 2 | 100 | 0 |
-| `wait-budget` | `wait_budget` | 2 | 100 | 0 |
-| `deadline` | `deadline` | 1 | 0 | 0 |
-| `retry-after` | `completed` | 2 | 250 | 0 |
-| `retry-after-too-long` | `deadline` | 1 | 0 | 0 |
-| `permission-denied` | `failed` | 0 | 0 | 0 |
-| `invalid-input` | `failed` | 0 | 0 | 0 |
-| `missing-file` | `failed` | 1 | 0 | 0 |
-| `permanent` | `failed` | 1 | 0 | 0 |
-| `append-ok` | `completed` | 1 | 0 | 1 |
-| `append-unknown` | `needs_reconciliation` | 1 | 0 | 1 |
-| `resume-budget` | `call_budget` | 2 | 100 | 0 |
-| `resume-cooldown` | `completed` | 2 | 100 | 0 |
-| `resume-expired` | `deadline` | 1 | 0 | 0 |
-| `cancelled-backoff` | `cancelled` | 1 | 0 | 0 |
-| `revoked-backoff` | `failed` | 1 | 0 | 0 |
-| `shared-budget` | `call_budget` | 3 | 300 | 0 |
+
+| 场景 | 工具实际执行 | 模型收到的工具结果 | 运行结束 | 日志行 | 等够 Retry-After |
+| --- | --- | --- | --- | --- | --- |
+| `normal` | `1` | `[read_file:ok]` | `completed` | — | — |
+| `transient` | `3` | `[read_file:ok]` | `completed` | — | — |
+| `attempt-limit` | `3` | `[read_file:failed(tool.unavailable)]` | `completed` | — | — |
+| `missing-file` | `1` | `[read_file:failed(tool.file_not_found)]` | `completed` | — | — |
+| `retry-after` | `2` | `[read_file:ok]` | `completed` | — | `no` |
+| `timeout-retry` | `2` | `[read_file:ok]` | `completed` | — | — |
+| `non-idempotent` | `2` | `[read_file:ok,append_log:failed(tool.unavailable)]` | `completed` | `0` | — |
+| `timeout-unknown` | `2` | `[read_file:ok,append_log:outcome_unknown(tool.timeout)]` | `completed` | `1` | — |
+| `circuit-breaker` | `4` | `[read_file:failed(tool.file_not_found),read_file:failed(tool.file_not_found),read_file:not_run,next_run,read_file:failed(tool.file_not_found),read_file:failed(tool.file_not_found),read_file:not_run]` | `completed` | — | — |
+| `budget` | `2` | `[read_file:ok]` | `completed` | — | — |
+| `model-unavailable` | `0` | `[]` | `error:model.unavailable` | — | — |
+| `model-fallback` | `1` | `[read_file:ok]` | `completed` | — | — |
+| `refusal` | `0` | `[]` | `error:model.refusal` | — | — |
+| `empty-answer` | `0` | `[]` | `error:model.empty_response` | — | — |
+
 <!-- r11-results:end -->
 
-本地验证使用 macOS arm64、Rust 1.99.1，并用 Rust 1.85.0 重新编译与核对。`--check` 会重跑 21 个场景和 13 个 Rust 测试，独立读取实际文件，检查记录、源码校验值和输出是否过期，再解压网站提供的 zip，编译后重跑全部场景。
+### 与旧版场景的对应 {#old-scenarios}
 
-在解压的学习包中运行 Rust 测试：
+| 旧版（标准库单文件） | 新版（ADK-Rust） | 变化 |
+| --- | --- | --- |
+| `normal`、`transient`、`backoff` | `normal`、`transient` | 退避由框架完成，带随机抖动，不再打印时间轴。 |
+| `attempt-limit` | `attempt-limit` | — |
+| `missing-file`、`permanent`、`invalid-input`、`permission-denied` | `missing-file` | 不可重试的类别只演示一个；权限拒绝见第 3 章。 |
+| `retry-after`、`retry-after-too-long` | `retry-after` | 框架的工具重试不看 `Retry-After`。 |
+| `append-ok`、`append-unknown` | `non-idempotent`、`timeout-unknown` | 非幂等工具不重试；超时报告 `outcome_unknown`。 |
+| `call-budget`、`shared-budget` | `budget`、`circuit-breaker` | `RunBudget` 数逻辑调用，不数重试；熔断按运行计。 |
+| `wait-budget`、`deadline`、`resume-budget`、`resume-cooldown`、`resume-expired` | （无） | 等待额度、截止时间、跨暂停的账本没有对应的框架设施，仍归应用（见下一节）。 |
+| `cancelled-backoff`、`revoked-backoff` | （无） | 取消见第 26 章，撤权见第 3 章。 |
+| （无） | `timeout-retry`、`model-unavailable`、`model-fallback`、`refusal`、`empty-answer` | 超时重试与模型失败。 |
+| 21 个场景、13 项测试 | 14 个场景、4 项测试 | — |
+
+验证脚本把工程打包后在临时目录解压，在旁边放好 ADK-Rust 源码，运行格式、Clippy、4 项 Rust 测试和离线构建；摘要和 9 条详细轨迹各连跑两次必须逐字节相同，并把结果表写回正文。维护者在网站仓库根目录执行：
 
 ```sh
-rustc --edition=2024 -D warnings --test error-recovery.rs -o recovery-tests
-./recovery-tests
-```
-
-在网站仓库中刷新或核对产物：
-
-```sh
-python3 scripts/verify-agent-recovery.py
-python3 scripts/verify-agent-recovery.py --check
+python3 scripts/fetch-adk-rust.py .cache/adk-rust    # 只需一次；或设 ADK_RUST_SRC
+python3 scripts/verify-agent-longrun-adk.py --lesson R11
 python3 scripts/generate-learn-agent-rust-figures.py --lesson R11
+python3 scripts/verify-agent-longrun-adk.py --lesson R11 --check
 ```
 
-测试重点包括退避封顶与溢出、次数口径、失败计费、等待额度、截止时间相等、永久错误、恢复到期点、取消和撤权、结果不明的追加、新调用共享总账，以及暂停期间共享额度耗尽后的立即停止。源码、输出和证据打包在[学习包](/learn-agent-rust/error-recovery-lab.zip)中。
+## 框架替你做了什么、没做什么
+
+| 框架做了 | 仍归应用 |
+| --- | --- |
+| 按错误类别和工具副作用决定重试；一次调用内有限次数、带抖动的退避；模型只看到一个结果。 | 给自己的错误选对类别；给工具声明对副作用。 |
+| 工具超时；非幂等工具超时报告 `outcome_unknown`。 | 结果未知以后的核对与补做（专题 2）。 |
+| 熔断（一次运行内）；`RunBudget` 限制逻辑调用数。 | 跨运行、跨暂停的总账；整个任务的截止时间与等待额度。 |
+| 模型回退 `FallbackLlm`；拒答、空回答以明确的错误结束运行；模型客户端按服务端的等待时间重试。 | 工具调用遵守服务端的 `Retry-After`；拒答以后换说法、换模型还是交给人。 |
+
+旧版自己写的截止时间、等待额度和“暂停后带回账本”在框架里没有直接对应：`RunBudget` 有 `max_wall_time`，但它按真实时钟计，而且每次运行重新开始。一个任务分几次运行完成时，总账要由应用记在运行之外，第 25 章开始讲怎样把任务和运行持久化。
+
+<!-- adk-refs:start -->
+
+## 在 ADK-Rust 源码里
+
+本章的错误分类、工具重试、超时、熔断与模型失败，在 ADK-Rust 里分布在这几处：
+
+| 本章内容 | 源码位置 | 对照要点 |
+| --- | --- | --- |
+| 默认可重试的类别 | [`adk-core/src/error.rs` · `RetryHint::for_category`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-core/src/error.rs#L191-L198) | `RateLimited`、`Unavailable`、`Timeout` 默认可重试，其余默认不重试；工具也可以在错误上自己给出提示 |
+| 重试预算与退避 | [`adk-core/src/tool.rs` · `RetryBudget::backoff_delay`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-core/src/tool.rs#L749-L760) | 第 k 次重试的上限是 `delay × 2^(k-1)`（不超过 `max_delay`），实际等待在上限的后一半里随机取 |
+| 只重试没有副作用的调用 | [`adk-agent/src/llm_agent.rs` 第 3475 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-agent/src/llm_agent.rs#L3475) | 只读或幂等的工具才套用重试预算；之后逐次执行，可重试的错误或超时才再试，只看退避不看 `Retry-After` |
+| 超时后的“结果未知” | [`adk-agent/src/llm_agent.rs` 第 3606 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-agent/src/llm_agent.rs#L3606) | 执行中途被打断（超时或 panic）的非幂等调用报告 `outcome_unknown`，提醒先核对再调用 |
+| 熔断 | [`adk-agent/src/llm_agent.rs` · `CircuitBreakerState`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-agent/src/llm_agent.rs#L2564-L2568) | 按工具名计连续失败的调用，到阈值后短路；每次运行重新创建，熔断前的一次成功会清零 |
+| 模型回退 | [`adk-model/src/fallback.rs` · `FallbackLlm`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-model/src/fallback.rs#L235-L238) | 主模型在可重试的失败、模型不存在、额度用完时交给下一个模型；每次尝试都计入运行预算 |
+| 拒答结束运行 | [`adk-agent/src/llm_agent.rs` 第 991 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-agent/src/llm_agent.rs#L991) | 拒答和格式错误的工具调用都不算回答，运行以错误结束；空回答是 `model.empty_response` |
+
+源码固定在 ADK-Rust `98515241133d`（3.0.0，2026-11-26，尚未发布到 crates.io）。本节由 `scripts/learn-agent-rust-adk-refs.py` 生成。
+
+<!-- adk-refs:end -->
 
 ::: warning 常见误区
-- 将“临时失败”直接等同于“可以重做”。同时检查副作用、参数身份与业务幂等条件。
-- 在恢复函数里重建计数器。单调用状态和任务账本都要覆盖整个恢复过程。
-- 让 `Retry-After` 绕过总预算，或在额度用完后仍睡眠一次。先核对是否还有下一次派发机会。
-- 把诊断日志当作多条最终工具消息。内部尝试应汇总成一次逻辑调用结果。
-- 将虚拟时钟当实测延迟，将进程内续跑当作重启恢复。这里的文件效果真实；故障、时间和暂停由程序控制。
-- 用这份实验推断真实模型压缩、切换、网络超时或数据库恢复已经通过。它们需要各自的适配与验证。
+- **把“临时失败”当成“可以重做”。** 还要看工具有没有副作用；非幂等的写入不会被重试。
+- **靠错误文字判断能不能重试。** 框架看的是错误上的重试提示（默认由 `ErrorCategory` 推出），由工具作者决定。
+- **以为写操作超时就是“没写进去”。** 它是 `outcome_unknown`：可能已经生效，先核对再说。
+- **以为工具重试会遵守 `Retry-After`。** 工具重试只看退避，服务端的等待要求要自己处理（模型客户端那一层会遵守）。
+- **以为运行预算也限制了重试。** `RunBudget` 数的是逻辑调用，重试由重试预算限。
+- **以为熔断是全局的。** 它只在一次运行内有效，下一次运行重新计数。
 :::
 
 <!-- transfer-thinking:start -->
@@ -343,7 +236,7 @@ python3 scripts/generate-learn-agent-rust-figures.py --lesson R11
 
 <details><summary>推演与应用</summary>
 
-先问请求是否到达与效果是否已发生；有幂等身份则按合同重放，否则进入查询或人工确认。
+先问效果是不是已经发生。非幂等的写入超时，框架给的是 outcome_unknown，不会自动重试；有幂等身份就按约定查询或重放，没有就核对结果或交给人。
 
 把“失败”和“结果未知”分开，恢复策略才不会制造第二笔业务。
 
@@ -355,57 +248,55 @@ python3 scripts/generate-learn-agent-rust-figures.py --lesson R11
 
 ## 本章结论
 
-一次可控的恢复需要三份信息：这次失败的类型、这个操作能否安全再做、任务还剩多少额度。
-
-本章用 `Recovery` 保留调用与尝试状态，用 `Ledger` 累计整个任务的消耗。临时只读失败经过有限退避；输入、权限与永久错误交回上层；写入结果不明时保留文件事实，停止自动重放。暂停、换调用 ID 和再次进入函数，都不会重新获得预算。
+能不能重试取决于两件事：错误会不会自己消失，操作能不能安全地再做一次。ADK-Rust 把这两件事落在 `ErrorCategory` 和 `ToolEffect` 上：只读或幂等的工具遇到可重试的错误或超时，在一次调用内按带抖动的退避有限次重试，模型只看到一个结果；非幂等工具超时得到 `outcome_unknown`，交给应用核对。熔断和运行预算让重试停下，`FallbackLlm` 处理模型不可用，拒答和空回答以明确的错误结束。截止时间、跨运行的账本、工具调用的 `Retry-After` 和结果未知后的对账，仍然要应用自己负责。
 
 ## 检查理解
 
-### 1. `max_attempts=3`，意味着最多重试几次？
+1. `transient` 里工具执行了 3 次，模型为什么只看到 1 个结果？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-最多重试两次。第一次执行已经计入 `attempts`；三次派发都失败后返回 `AttemptLimit`，不再安排下一段等待。
+   重试发生在 `LlmAgent` 内部，对模型来说是同一个调用 `read-1`。框架只把最后成功的那次结果交给模型，失败的两次不会出现在对话里。
 
-</details>
+   </details>
 
-### 2. 第一次失败后暂停，恢复时重新建立 `Ledger` 会怎样？
+2. `non-idempotent` 的错误明明是可重试的“暂时不可用”，为什么只执行了 1 次？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-已经消耗的调用和等待额度会被遗忘，截止时间也可能被重新开始。反复恢复就能越过任务上限。应移动或保留原 `Recovery`，并复用任务级账本。
+   追加日志声明为 `NonIdempotent`，再做一次可能多写一行。框架只重试只读或幂等的工具，所以把失败直接交给模型。
 
-</details>
+   </details>
 
-### 3. `Retry-After` 建议等待两秒，而任务还剩不到两秒，应该怎样处理？
+3. `timeout-unknown` 为什么不报“失败”，而报“结果未知”？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-停止这次恢复并报告截止时间限制。服务端建议表达可再次尝试的时间下界；应用仍需遵守自己的时间与资源额度。缩短到低于建议值后提前重试，也不符合本章契约。
+   超时时框架不知道工具做到了哪一步。这次追加其实已经写进了文件。对非幂等工具，框架只能说“可能已经生效”，让调用方先核对，而不是当作失败重做。
 
-</details>
+   </details>
 
-### 4. `append-unknown` 为什么不是简单的“工具失败，没有写入”？
+4. `budget` 把工具调用限制为 1 次，为什么工具执行了 2 次、运行还能完成？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-实验先真实追加一行，再模拟丢失回复，所以调用方无法确认成功时，文件已经发生变化。应该返回结果不明、保留操作身份，并核对实际结果。直接重做可能多写一行。
+   `RunBudget` 数的是逻辑调用。第一次失败后的重试属于同一个调用，不另算一次。重试的开销由重试预算限制。
 
-</details>
+   </details>
 
-### 5. 压缩模型历史以后，能否同时清空重试次数与累计用量？
+5. 服务返回限流并要求 5 秒后再来，框架会等 5 秒吗？
 
-<details><summary>参考答案</summary>
+   <details><summary>参考答案</summary>
 
-不能。模型可见上下文和运行时控制状态有不同用途。摘要可以改变历史的表达方式；恢复次数、调用身份、工具执行记录和预算应继续由运行时维护。否则压缩本身会成为绕过限制的入口。
+   工具重试不会，它只按退避等待，`retry-after` 场景里第二次执行远早于 5 秒。要遵守服务端的等待要求，得在工具或应用里自己处理，并且仍受任务的截止时间约束。模型请求那一层不同：adk-model 的客户端会按服务给的时间等待（不超过 60 秒）。
 
-</details>
+   </details>
 
 ## 参考资料
 
-- [Rust：`std::io::ErrorKind`](https://doc.rust-lang.org/std/io/enum.ErrorKind.html)与 [`Result`](https://doc.rust-lang.org/std/result/enum.Result.html)：本章错误分类与返回值的基础。
-- [AWS：Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)：超时范围、重试层次与副作用条件。
+- [AWS：Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)：超时、重试层次、带抖动的退避。
 - [AWS：Making retries safe with idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)：带业务身份的幂等请求。
-- [参考课程 s11](https://learn.shareai.run/zh/s11/)：模型调用边界的三类恢复问题；其参数与实现语境和本章实验分别说明。
+- [RFC 9110 · Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3)：服务端建议的等待时间。
+- [ADK-Rust 固定源码](https://github.com/zavora-ai/adk-rust/tree/98515241133d24f7e41f8fd272649035416a142f)：错误分类、工具重试、熔断与 `FallbackLlm` 的实现。
 
-下一章是[第 25 章：持久化任务系统](./task-system.md)。它把任务身份、依赖和状态保存下来，通过独立进程验证任务板恢复；完整运行账本与检查点仍需单独设计。
+下一章是[第 25 章：持久化任务系统](./task-system.md)：把任务和运行保存下来，进程退出以后还能接着做。

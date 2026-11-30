@@ -1,0 +1,18 @@
+$ [t=0] step prepare  (exit 0)
+  [app] intent review-42 saved: 审查 Rust 超时处理
+$ [t=0] step run --fault before-send  (exit 81)
+  [assistant] call    id=scripted_tc_0_0 create_ticket {"title":"审查 Rust 超时处理"}
+$ [t=0] step recover  (exit 0)
+  [recover] create_ticket -> outcome_unknown
+  recovered=1
+$ [t=1] step reconcile  (exit 0)
+  [reconcile] review-42: not_found
+$ [t=2] step run  (exit 0)
+  [assistant] call    id=scripted_tc_0_0 create_ticket {"title":"审查 Rust 超时处理"}
+  [assistant] result  id=scripted_tc_0_0 create_ticket status=ok {"digest":"e586007b89ceb5b4","operation_id":"review-42","ticket":"T-1","title":"审查 Rust 超时处理"}
+  [assistant] text    "工单已提交。"
+  [assistant] final
+  [app] checkpoint: 1 completed
+$ [t=9] step inspect  (exit 0)
+  tickets=1 applies=1 queries=1 outbox=[completed:2:T-1]
+before-send: exits=[81] recovered=outcome_unknown tickets=1 applies=1 queries=1 outbox=[completed:2:T-1]

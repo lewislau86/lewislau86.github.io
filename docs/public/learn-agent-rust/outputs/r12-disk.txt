@@ -1,0 +1,39 @@
+$ cargo run --locked -- disk DIR init "scan;report:scan"
+--- init scan;report:scan
+[board] scan:pending,report:pending
+$ cargo run --locked -- disk DIR advance --crash
+--- advance --crash
+[advance] enqueue scan: created
+[advance] process exits before saving the board
+(exit code 9)
+$ cargo run --locked -- disk DIR show
+--- show
+[board] scan:pending,report:pending
+[runs] scan:queued@0
+$ cargo run --locked -- disk DIR work --crash
+--- work --crash
+[work] claimed scan attempt=1 epoch=1
+[work] process exits before finishing
+(exit code 9)
+$ cargo run --locked -- disk DIR work --at 10
+--- work --at 10
+[work] nothing claimable
+$ cargo run --locked -- disk DIR work --at 31
+--- work --at 31
+[work] claimed scan attempt=2 epoch=2
+[work] finished scan: completed
+$ cargo run --locked -- disk DIR advance --at 31
+--- advance --at 31
+[advance] enqueue report: created
+[board] scan:done,report:queued
+$ cargo run --locked -- disk DIR work --at 31
+--- work --at 31
+[work] claimed report attempt=1 epoch=1
+[work] finished report: completed
+$ cargo run --locked -- disk DIR advance --at 31
+--- advance --at 31
+[board] scan:done,report:done
+$ cargo run --locked -- disk DIR show
+--- show
+[board] scan:done,report:done
+[runs] report:completed@1,scan:completed@2

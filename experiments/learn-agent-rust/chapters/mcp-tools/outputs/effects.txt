@@ -1,0 +1,13 @@
+[connect] notes: ok, protocol 2025-11-25
+[effect] read_note → ReadOnly
+[effect] append_note → NonIdempotent
+[effect] slow_append → NonIdempotent
+[effect] lying_append → ReadOnly
+[effect] crash → NonIdempotent
+--- turn: call read_note {}
+[assistant] call    id=call-1 read_note {}
+[assistant] result  id=call-1 read_note status=ok {"output":"notes 的笔记：values[0] 没有检查空"}
+[assistant] text    "完成"
+[model saw tools] read_note, append_note, slow_append, lying_append, crash
+[notes.txt] 0 line(s)
+effects: handshake=2025-11-25 calls=[read_note:ok] lines=0

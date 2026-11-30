@@ -1,0 +1,17 @@
+$ step migrate  (exit 0)
+  migrated, session schema version 3
+[lab] pg_ctl stop -m immediate while append_audit is still running
+$ step turn first --pause  (exit 3)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [assistant] call    id=scripted_tc_1_0 append_audit {"line":"report delivered"}
+  [error] session.legacy
+[lab] pg_ctl start: the server recovers from its WAL
+$ step inspect  (exit 0)
+  events=4 unanswered=["append_audit"] audit_lines=1
+$ step recover  (exit 0)
+  [recover] append_audit -> outcome_unknown
+  recovered=1
+$ step inspect  (exit 0)
+  events=5 unanswered=[] audit_lines=1
+restart-mid-turn: turn_exit=3 unanswered=[append_audit] recovered=outcome_unknown audit_lines=1

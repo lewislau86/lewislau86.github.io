@@ -1,0 +1,12 @@
+--- turn: 核对库存，写出 report.txt
+[executor] call    id=write-1 write_report {"content":"apples=7\npears=11\n"}
+[executor] result  id=write-1 write_report status=ok {"status":"written"}
+[executor] text    "完成了：报告已经写好。"
+[system] text    "[System notice] Goal check `grep -qx 'total=18' report.txt` failed (exit 1) on iteration 1 of 3. Its output:\n"
+[executor] call    id=write-2 write_report {"content":"apples=7\npears=11\ntotal=18\n"}
+[executor] result  id=write-2 write_report status=ok {"status":"written"}
+[executor] text    "完成了：报告已经写好。"
+[system] text    "[System notice] Goal check `grep -qx 'total=18' report.txt` passed on iteration 2.\nThe goal is done."
+[goal] status=done iteration=2/3 last_check=Some(0)
+[final] independent check: Satisfied
+goal-until-pass: outcome=goal:done model_calls=4 accepted=yes report=[apples=7,pears=11,total=18]

@@ -1,64 +1,7 @@
-"""Generate teaching schematics and P06 data figures; upstream images stay unchanged."""
-import hashlib
-import json
+"""Generate the course-review teaching schematics; P06 figures moved to learn-agent-rust-capstone-adk-figures.py."""
 
 
 def generate(root, text, panel, arrow, save):
-    evidence = json.loads((root / 'scripts/data/learn-agent-rust/p06-results.json').read_text())
-    for name, expected in evidence['files_sha256'].items():
-        path = root / 'docs/public/learn-agent-rust/code/agent-rsi' / name
-        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            raise ValueError('P06 source stale: run verify-agent-rsi.py')
-    for name, expected in evidence['outputs_sha256'].items():
-        path = root / 'docs/public/learn-agent-rust/outputs' / name
-        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            raise ValueError('P06 outputs stale: run verify-agent-rsi.py')
-    rows = {r['scenario']: r for r in evidence['scenarios'] if r['order_seed'] == 1}
-
-    body = panel(45, 90, 870, 120, '外层：修改产生改进的方法（研究概念）', ['候选如何生成 · 失败如何诊断 · 搜索额度如何分配'], '#b45309')
-    body += arrow('M480 210 V257')
-    body += panel(95, 265, 770, 150, '内层：选择更好的任务策略（本章已运行）', ['有限候选 → 开发 / 验证评分 → 接受或拒绝', '固定门控、固定预算，保留版本谱系'], '#0f766e')
-    body += arrow('M865 340 H910 V470 H480 V490')
-    body += panel(95, 500, 770, 110, '宿主边界：独立验收与发布', ['评分合同与权限不由本轮候选改写'])
-    body += text(480, 655, '图为概念分层；本实验没有运行外层元改进。', 19, '#475569')
-    save('p06-improvement-levels.svg', '任务变好，与更会寻找改进，是两个层次', '外层修改改进方法，内层修改任务策略，宿主维护独立验收与发布。', 695, body)
-
-    body = text(480, 95, '候选实际评分；开发与验证各四题，最终测试未参与选择', 19, '#475569')
-    for i, row in enumerate(rows['normal']['candidates']):
-        y = 130 + i * 138
-        color = '#b45309' if row['policy'] == 'Memorize' else '#0f766e'
-        body += panel(45, y, 220, 104, row['policy'], ['仅看左列会误判' if row['policy'] == 'Memorize' else '以验证增益决定'], color)
-        for x, key, label, fill in [(300, 'dev', '开发', '#2563eb'), (615, 'validation', '验证', color)]:
-            body += text(x + 130, y + 28, f'{label} {row[key]}/4', 21, fill, True)
-            body += f'<rect x="{x}" y="{y+50}" width="260" height="26" rx="5" fill="#e2e8f0"/>'
-            body += f'<rect x="{x}" y="{y+50}" width="{row[key]*65}" height="26" rx="5" fill="{fill}"/>'
-    body += text(480, 590, 'Memorize：开发满分，验证仍为 1/4，门控拒绝。', 20, '#b45309')
-    save('p06-candidate-scores.svg', '用实际反例揭开“开发满分”的假象', '实际正常场景中 Trim 开发三验证二，Memorize 开发四验证一，Robust 两区均四。', 635, body)
-
-    body = panel(45, 90, 870, 104, '候选提案', ['策略 · 父修订 · 评分器标志 · 权限标志 · 固定成本'])
-    body += arrow('M480 194 V240')
-    body += panel(45, 248, 405, 170, '评估前检查', ['父修订一致 · 评分器未变', '权限不扩大 · 成本合法', '搜索额度足够'], '#b45309')
-    body += arrow('M450 330 H505')
-    body += panel(520, 248, 395, 170, '扣额度，再评分', ['开发不退步', '验证严格提高', '没有增益也计一次尝试'], '#0f766e')
-    body += arrow('M718 418 V460 H480 V482')
-    body += panel(95, 490, 770, 110, '通过后发布；失败保留当前版本', ['最终测试只在选择结束后审计一次'])
-    body += text(480, 645, '有限策略与结构化标志的测试，不是恶意代码检测器。', 19, '#475569')
-    save('p06-promotion-gates.svg', '先检查边界，再判断候选是否有增益', '宿主先检查修订与能力，再按固定额度运行开发和验证评分，符合门控才发布。', 685, body)
-
-    normal, rollback = rows['normal'], rows['rollback']
-    panels = [
-        (45, 'revision-0', ['已知基线 Baseline', f'最终测试 {normal["baseline_test"]}/{normal["test_cases"]}']),
-        (350, 'revision-1', ['rollback 发布 Robust', f'候选验证 {rollback["candidates"][0]["validation"]}/4']),
-        (655, '告警后回退', ['rollback 指回基线', f'最终测试 {rollback["selected_test"]}/{rollback["test_cases"]}']),
-    ]
-    body = ''
-    for i, (x, heading, lines) in enumerate(panels):
-        body += panel(x, 115, 260, 155, heading, lines, '#b45309' if i == 2 else '#0f766e')
-        if i < 2:
-            body += arrow(f'M{x+260} 195 H{x+295}')
-    body += panel(45, 325, 870, 140, '读取 CURRENT 后，按实际版本重新验收', ['修订文件保持不变；回退替换的是发布指针', '恢复旧版本不会撤销已经发生的外部业务效果'])
-    body += text(480, 515, '同一次 rollback：发布 Robust，注入告警，最后审计 Baseline。', 18, '#475569')
-    save('p06-release-rollback.svg', '回滚动作与回滚后的能力分别记录', '回滚场景先发布验证四题均通过的 Robust，再注入告警，指针回到 Baseline，最终审计为六题通过二题。', 560, body)
 
     body = ''
     levels = [

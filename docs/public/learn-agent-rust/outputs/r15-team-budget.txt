@@ -1,0 +1,14 @@
+--- turn: 背景：令牌 abc-secret 只给 lead 用，不要转给别人
+[lead] text    "lead：记下了。"
+--- turn: 审查 src/lib.rs 和 config.toml
+[lead] call    id=to-core core {"request":"审查 src/lib.rs"}
+[lead] call    id=to-config config {"request":"审查 config.toml"}
+[core] text    "core：src/lib.rs 第 3 行 values[0] 没有检查空"
+[config] text    "config：config.toml 的 timeout_ms 是 0"
+[lead] result  id=to-core core status=ok {"response":"core：src/lib.rs 第 3 行 values[0] 没有检查空"}
+[lead] result  id=to-config config status=ok {"response":"config：config.toml 的 timeout_ms 是 0"}
+[lead] stop    code=budget.model_calls
+[error] budget.model_calls
+[core sees] user:审查 src/lib.rs
+[config sees] user:审查 config.toml
+team-budget: saw=[core:1msg:-,config:1msg:-] written=[] edges=[core:completed,config:completed] stop=error:budget.model_calls

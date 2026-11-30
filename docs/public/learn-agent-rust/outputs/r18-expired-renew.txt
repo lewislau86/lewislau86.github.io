@@ -1,0 +1,9 @@
+[manager] alpha: allocated workspaces/alpha on task/alpha, lease epoch=1
+[manager] beta: allocated workspaces/beta on task/beta, lease epoch=1
+[manager] 31 s later, nobody took worktree:alpha
+--- alpha: 改 README
+[agent_alpha] call    id=t1-1 write_file {"content":"# demo\n续租以后再写\n","path":"README.md"}
+[agent_alpha] result  id=t1-1 write_file status=ok {"bytes_written":26,"message":"Wrote 26 bytes to README.md","path":"README.md"}
+[agent_alpha] text    "完成 1 步"
+[files] workspaces/alpha/README.md: # demo⏎续租以后再写
+expired-renew: calls=[write_file:ok] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged

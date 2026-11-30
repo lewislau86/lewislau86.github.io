@@ -1,0 +1,39 @@
+name: Check Agent course coverage and review figures
+
+on:
+  push:
+    branches: [master]
+    paths: &paths
+      - 'docs/learn-agent-rust/**'
+      - 'docs/public/learn-agent-rust/figures/review-*'
+      - 'scripts/data/learn-agent-rust/review-*.json'
+      - 'scripts/review-learn-agent-rust.py'
+      - 'scripts/learn-agent-rust-review-figures.py'
+      - 'scripts/learn-agent-rust-lessons.json'
+      - 'scripts/sync-learn-agent-rust-course.py'
+      - 'scripts/generate-learn-agent-rust-figures.py'
+      - '.github/workflows/check-agent-course-review.yml'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check chapter coverage and generated navigation
+        run: |
+          python3 scripts/review-learn-agent-rust.py --check
+          python3 scripts/sync-learn-agent-rust-course.py --check
+      - name: Check generated review figures
+        run: |
+          python3 scripts/generate-learn-agent-rust-figures.py --lesson review
+          git diff --exit-code -- 'docs/public/learn-agent-rust/figures/review-*.svg'

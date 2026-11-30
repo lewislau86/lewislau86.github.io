@@ -1,3 +1,0 @@
-scenario=wrong-branch
-retire=branch_mismatch
-stats bindings=1 linked=1 retained=0 removed=0 primary_baseline=true

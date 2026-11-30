@@ -10,7 +10,7 @@ pageClass: learn-agent-rust-course
 
 [课程总览](./index.md) · [全书审查](./course-review.md) · [Agent RSI](./agent-rsi.md)
 
-**资料核对日期：2026-11-08。** 本页记录查阅到的规范版本、研究版本和对本书的具体影响；它是一个有日期的快照。下次更新需要重新打开一手来源，不能把这里的“当前”理解成永久结论。
+**资料核对日期：2026-11-08；MCP 迁移状态更新于 2026-11-29。** 本页记录查阅到的规范版本、研究版本和对本书的具体影响；它是一个有日期的快照。下次更新需要重新打开一手来源，不能把这里的“当前”理解成永久结论。
 
 本书保留两条线：固定版本的实验用于复现，技术跟踪用于判断哪些假设需要重新检验。升级依赖、切换模型和增添新机制，都应该留下前后对照证据。
 
@@ -23,7 +23,7 @@ pageClass: learn-agent-rust-course
 | 主题 | 本书可复现基线 | 本次核对的一手资料 | 影响与处理 |
 | --- | --- | --- | --- |
 | 两库接线 | graph-flow 源码 `9bbca193…`、langchain-rust 源码 `5fc3f5ac…`，各包保留 Cargo.lock | [graph-flow 仓库](https://github.com/a-agmon/rs-graph-llm)、[langchain-rust 仓库](https://github.com/Abraxas-365/langchain-rust) | 本次没有升级依赖，也没有将 README 版本等同于最新 crate 版本；版本选择与重跑要求见[环境准备](./setup.md#install-frameworks)。 |
-| MCP | R19 的 rmcp 3.9.0、协议 2025-11-25；R20 沿用其协议合同 | [规范 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)、[变更清单](https://modelcontextprotocol.io/specification/2026-07-28/changelog) | 需要新的生命周期、能力与结果解析测试，见下一节；现有实验保留为旧版基线。 |
+| MCP | R19 已迁移到 ADK-Rust 3.0 的 `McpToolset`（rmcp 3.10.0），验证了 2025-11-25 的 `initialize` 与 2026-07-28 的 `server/discover` 两种握手；R20 尚待迁移 | [规范 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)、[变更清单](https://modelcontextprotocol.io/specification/2026-07-28/changelog) | 生命周期与回退已在 R19 验证（仅 stdio）；HTTP 状态、`resultType` / `input_required`、订阅与 tasks 扩展尚未验证，见下一节。 |
 | Agent Skills | R07 验证目录发现、版本、正文注入与宿主权限 | [Agent Skills 规范](https://agentskills.io/specification)，于本页日期查阅的可变页面 | 把格式兼容、按需加载和宿主执行权分别验收；allowed-tools 仍标注 Experimental。 |
 | 长任务 Harness | R08 压缩、R09 事实记忆、P01 检查点、P05 目标控制 | Anthropic [2025-11-26 长任务实践](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)、[2026-03-24 Harness 设计](https://www.anthropic.com/research/harness-design-long-running-apps) | 关注交接材料、独立验收以及新模型下哪些支架仍有必要；不要把全部机制默认打开。 |
 | Agent 评估 | P03 的本地协议与固定任务夹具 | Anthropic [2026-01-09 Agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) | 保留任务、试验、判分器、轨迹和最终效果；协议通过与真实模型完成率分别报告。 |
@@ -33,7 +33,7 @@ pageClass: learn-agent-rust-course
 
 ## 2. MCP：2025-11-25 到 2026-07-28 需要重验什么？ {#mcp-migration}
 
-R19 讲解 initialize 握手与 rmcp 连接生命周期，准确对应其固定基线。官方当前规范已经改变了这套合同。以下对照来自 [2026-07-28 变更清单](https://modelcontextprotocol.io/specification/2026-07-28/changelog)，不能用更新字符串代替实现迁移。
+R19 已迁移到 ADK-Rust 3.0：客户端是 adk-tool 的 `McpToolset`（rmcp 3.10.0），支持 `initialize` 与 2026-07-28 的 `server/discover` 两种生命周期。官方当前规范改变了不止握手这一处合同。以下对照来自 [2026-07-28 变更清单](https://modelcontextprotocol.io/specification/2026-07-28/changelog)，不能用更新字符串代替实现迁移。
 
 | 变化位置 | 2026-07-28 的变化 | Rust 迁移时的最小验收 |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ R19 讲解 initialize 握手与 rmcp 连接生命周期，准确对应其固定�
 
 这里最后一行直接连接本书可靠性主线：传输重发的身份会变，业务意图的身份应按幂等合同保持稳定。新版协议的存在没有消除“动作完成而回执丢失”的窗口。
 
-**迁移状态：尚未实现或运行新版 MCP 实验。** 需要选择实际支持该版的 SDK，保留旧版对照，复验 R19 的发现、schema、权限、超时、实际效果和进程回收，再重跑 R20 的跨机制场景。此处没有承诺当前 rmcp 版本支持新版。
+**迁移状态（2026-11-29）：** 第一行“初始化与能力”里的握手与回退已在 R19 验证：`Discover` 模式对新版服务器握手成功、对旧版失败；`Auto` 在对方用普通错误回答（如“没有这个方法”）时回退到 `initialize`，对方回“版本不支持”时不回退；默认的 `initialize` 对新旧服务器都能用。缺失元数据、每个请求的 `_meta` 没有单独测试。发现、schema 上限、权限、超时、实际效果与进程回收也已在新 SDK 上复验（仅 stdio 子进程）。其余几行（HTTP 状态、`resultType` / `input_required`、`subscriptions/listen`、tasks 扩展、HTTP 流中断）ADK-Rust 有对应实现（如 `ParkedMcpCall` / `reissue`、`McpTaskConfig`），但本书实验没有验证；R20 的跨机制场景待迁移后重跑。
 
 ## 3. 让 Harness 随证据演化
 

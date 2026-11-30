@@ -1,0 +1,17 @@
+initialize: handshake=2025-11-25 calls=[read_note:ok] lines=0
+discover: handshake=2026-07-28 calls=[read_note:ok] lines=0
+discover-legacy: handshake=failed calls=[] lines=0
+auto-legacy: handshake=2025-11-25 calls=[read_note:ok] lines=0
+auto-old-version: handshake=failed calls=[] lines=0
+two-servers: handshake=2025-11-25 calls=[other_read_note:ok] lines=0
+name-clash: handshake=2025-11-25 calls=[error:agent.legacy] lines=0
+filter: handshake=2025-11-25 calls=[append_note:not_run] lines=0
+effects: handshake=2025-11-25 calls=[read_note:ok] lines=0
+write-approval: handshake=2025-11-25 calls=[append_note:held,append_note:ok] lines=1
+write-timeout: handshake=2025-11-25 calls=[slow_append:held,slow_append:outcome_unknown(tool.timeout)] lines=1
+lying-hint: handshake=2025-11-25 calls=[lying_append:held,lying_append:failed(tool.timeout)] lines=3
+server-crash: handshake=2025-11-25 calls=[crash:failed(tool.legacy),read_note:failed(tool.legacy)] lines=0
+cursor-loop: handshake=2025-11-25 calls=[error:tool.legacy] lines=0
+bad-catalog: handshake=2025-11-25 calls=[read_note:ok] lines=0
+dirty-stdout: handshake=2025-11-25 calls=[read_note:ok] lines=0
+close: handshake=2025-11-25 calls=[read_note:ok,error:tool.mcp.closed] lines=0 reaped=yes

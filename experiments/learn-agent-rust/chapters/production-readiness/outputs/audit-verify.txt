@@ -1,0 +1,14 @@
+$ step run --audit signed  (exit 0)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [assistant] text    "启动命令是 cargo run。"
+$ step run --audit signed  (exit 0)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [assistant] text    "启动命令是 cargo run。"
+$ step verify-audit  (exit 0)
+  [audit] records=2 signed=2 valid=true failures=[]
+[lab] UPDATE adk_audit_entries … WHERE seq = 0
+$ step verify-audit  (exit 0)
+  [audit] records=2 signed=0 valid=false failures=["ChainBroken", "LeafHashMismatch", "RootMismatch"]
+audit-verify: records=2 clean_valid=true tampered_valid=false

@@ -276,7 +276,7 @@ def r02_figures():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--r02", action="store_true", help="Generate only the R02 figures")
-    parser.add_argument("--lesson", choices=["R00", "R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R11", "R12", "R10", "R13", "R14", "R15", "R16", "R18", "R19", "R20", "P02", "P01", "R17", "P04", "P03", "P05", "P06", "K01", "K02", "D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "G01", "G02", "G03", "patterns", "all"], default="all")
+    parser.add_argument("--lesson", choices=["R00", "R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R11", "R12", "R10", "R13", "R14", "R15", "R16", "R18", "R19", "R20", "P02", "P01", "R17", "P04", "P03", "P05", "P06", "K01", "K02", "D01", "D02", "D03", "D04", "D05", "D06", "D07", "D08", "G01", "G02", "G03", "patterns", "longrun", "capstone", "review", "all"], default="all")
     args = parser.parse_args()
     if args.r02:
         args.lesson = "R02"
@@ -287,72 +287,22 @@ def main():
         spec.loader.exec_module(module)
         module.generate(ROOT, text, panel, arrow, save_figure)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    if args.lesson in ("P05", "all"):
+    # 第六、七部分已迁移到 ADK-Rust 3.0 的章节，配图都由同一个脚本按结果证据生成
+    LONGRUN_ADK = ("R11", "R12", "R13", "R14", "R15", "R16", "R17", "R18")
+    if args.lesson in LONGRUN_ADK or args.lesson in ("longrun", "all"):
         import importlib.util
-        spec = importlib.util.spec_from_file_location("goal_figures", ROOT / "scripts/learn-agent-rust-goal-figures.py")
+        spec = importlib.util.spec_from_file_location("longrun_adk_figures", ROOT / "scripts/learn-agent-rust-longrun-adk-figures.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
-    if args.lesson in ("R16", "all"):
+        module.generate(ROOT, text, panel, arrow, save_figure, None if args.lesson in ("longrun", "all") else args.lesson)
+    # 第八至十部分已迁移到 ADK-Rust 3.0 的章节，配图都由同一个脚本按结果证据生成
+    CAPSTONE_ADK = ("R19", "R20", "P01", "P02", "P03", "P04", "P05", "P06")
+    if args.lesson in CAPSTONE_ADK or args.lesson in ("capstone", "all"):
         import importlib.util
-        spec = importlib.util.spec_from_file_location("protocol_figures", ROOT / "scripts/learn-agent-rust-protocol-figures.py")
+        spec = importlib.util.spec_from_file_location("capstone_adk_figures", ROOT / "scripts/learn-agent-rust-capstone-adk-figures.py")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
-    if args.lesson in ("R17", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("worker_figures", ROOT / "scripts/learn-agent-rust-worker-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
-    if args.lesson in ("P04", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("production_figures", ROOT / "scripts/learn-agent-rust-production-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
-    if args.lesson in ("P01", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("checkpoint_figures", ROOT / "scripts/learn-agent-rust-checkpoint-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
-    if args.lesson in ("R19", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("mcp_figures", ROOT / "scripts/learn-agent-rust-mcp-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
-    if args.lesson in ("R18", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("worktree_figures", ROOT / "scripts/learn-agent-rust-worktree-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
-    if args.lesson in ("R13", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("background_figures", ROOT / "scripts/learn-agent-rust-background-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
-    if args.lesson in ("R14", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("scheduling_figures", ROOT / "scripts/learn-agent-rust-scheduling-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
-    if args.lesson in ("R12", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("task_figures", ROOT / "scripts/learn-agent-rust-task-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
-    if args.lesson in ("R11", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("recovery_figures", ROOT / "scripts/learn-agent-rust-recovery-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
+        module.generate(ROOT, text, panel, arrow, save_figure, None if args.lesson in ("capstone", "all") else args.lesson)
     if args.lesson in ("R09", "all"):
         import importlib.util
         spec = importlib.util.spec_from_file_location("agent_r09", ROOT / "scripts/learn-agent-rust-memory-figures.py")
@@ -447,39 +397,15 @@ def main():
         module.generate(ROOT, text, panel, arrow, save_figure)
 
 
-    if args.lesson in ("R15", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("teams_figures", ROOT / "scripts/learn-agent-rust-teams-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
 
 
-    if args.lesson in ("P02", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("effects_figures", ROOT / "scripts/learn-agent-rust-effects-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
 
 
-    if args.lesson in ("R20", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("integration_figures", ROOT / "scripts/learn-agent-rust-integration-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
 
 
-    if args.lesson in ("P03", "all"):
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("evaluation_figures", ROOT / "scripts/learn-agent-rust-evaluation-figures.py")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        module.generate(ROOT, text, panel, arrow, save_figure)
 
 
-    if args.lesson in ("P06", "all"):
+    if args.lesson in ("review", "all"):
         import importlib.util
         spec = importlib.util.spec_from_file_location("review_figures", ROOT / "scripts/learn-agent-rust-review-figures.py")
         module = importlib.util.module_from_spec(spec)

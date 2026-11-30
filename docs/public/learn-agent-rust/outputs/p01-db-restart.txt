@@ -1,0 +1,19 @@
+$ step migrate  (exit 0)
+  migrated, session schema version 3
+$ step turn first  (exit 0)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [assistant] call    id=scripted_tc_1_0 append_audit {"line":"report delivered"}
+  [assistant] result  id=scripted_tc_1_0 append_audit status=ok {"written":true}
+  [assistant] text    "启动命令是 cargo run，已记录交付。"
+  [assistant] final
+$ step graph-init  (exit 0)
+  status=waiting interrupt=int_b39feaafaf0816d3f6aa227fc530ff71
+$ step inspect  (exit 0)
+  events=6 unanswered=[] audit_lines=1
+[lab] pg_ctl stop -m immediate, then start the same data directory
+$ step inspect  (exit 0)
+  events=6 unanswered=[] audit_lines=1
+$ step graph-answer int_b39feaafaf0816d3f6aa227fc530ff71  (exit 0)
+  status=completed outcome=approved
+db-restart: events_before=6 events_after=6 graph=completed

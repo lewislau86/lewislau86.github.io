@@ -1,0 +1,3 @@
+--- register @ 03-02T08:00-05:00
+rejected: schedule.invalid
+invalid-cron: fired=[] next=-

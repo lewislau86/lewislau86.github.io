@@ -1,0 +1,11 @@
+[connect] notes: ok, protocol 2025-11-25
+--- turn: call read_note {}
+[assistant] call    id=call-1 read_note {}
+[assistant] result  id=call-1 read_note status=ok {"output":"notes 的笔记：values[0] 没有检查空"}
+[assistant] text    "完成"
+[model saw tools] read_note, append_note, slow_append, lying_append, crash
+[host] Runner::close → server process gone: true
+--- turn: call read_note {}
+[error] tool.mcp.closed MCP toolset 'notes' is closed, so it sends nothing to its server; build a new McpToolset to connect again
+[notes.txt] 0 line(s)
+close: handshake=2025-11-25 calls=[read_note:ok,error:tool.mcp.closed] lines=0 reaped=yes

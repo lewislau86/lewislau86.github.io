@@ -1,0 +1,8 @@
+$ step run --audit unavailable-block  (exit 3)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [error] audit.record_failed
+$ step run --audit unavailable-warn  (exit 0)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [assistant] text    "启动命令是 cargo run。"
+audit-block: block=refused(audit.record_failed) reads_after_block=0 warn=ok reads=1

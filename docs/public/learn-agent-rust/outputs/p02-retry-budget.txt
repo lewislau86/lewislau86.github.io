@@ -1,17 +1,26 @@
-scenario=retry-budget tickets=0 checkpoints=0 attempts=3 apply_commits=0 queries=0
-local_state=unknown
-
-$ prepare CLIENT_DB {"tenant":"course","operation_id":"review-42","title":"Review Rust timeout handling"} key 0 none
-{"digest":"e911b39f103a798e7c2f155b875eebc872e6bffb4bd6fe1b4da05be2a0b9d1e0","operation_id":"review-42","prepared":true}
-$ dispatch CLIENT_DB PROVIDER_DB course review-42 1 before-send
-{"process_exit":83}
-$ dispatch CLIENT_DB PROVIDER_DB course review-42 2 before-send
-{"process_exit":83}
-$ dispatch CLIENT_DB PROVIDER_DB course review-42 3 before-send
-{"process_exit":83}
-$ dispatch CLIENT_DB PROVIDER_DB course review-42 4 none
-{"error":"attempt_budget"}
-$ inspect-client CLIENT_DB
-{"actions":1,"checkpoints":0,"completed_actions":0,"outbox":[{"attempts":3,"operation_id":"review-42","receipt":null,"state":"unknown","tenant":"course"}]}
-$ inspect-provider PROVIDER_DB
-{"committed_apply_calls":0,"keys":0,"query_calls":0,"ticket_count":0,"tickets":[]}
+$ [t=0] step prepare  (exit 0)
+  [app] intent review-42 saved: 审查 Rust 超时处理
+$ [t=0] step run --fault before-send  (exit 81)
+  [assistant] call    id=scripted_tc_0_0 create_ticket {"title":"审查 Rust 超时处理"}
+$ [t=0] step recover  (exit 0)
+  [recover] create_ticket -> outcome_unknown
+  recovered=1
+$ [t=1] step run --fault before-send  (exit 81)
+  [assistant] call    id=scripted_tc_0_0 create_ticket {"title":"审查 Rust 超时处理"}
+$ [t=1] step recover  (exit 0)
+  [recover] create_ticket -> outcome_unknown
+  recovered=1
+$ [t=2] step run --fault before-send  (exit 81)
+  [assistant] call    id=scripted_tc_0_0 create_ticket {"title":"审查 Rust 超时处理"}
+$ [t=2] step recover  (exit 0)
+  [recover] create_ticket -> outcome_unknown
+  recovered=1
+$ [t=3] step run  (exit 0)
+  [assistant] call    id=scripted_tc_0_0 create_ticket {"title":"审查 Rust 超时处理"}
+  [assistant] result  id=scripted_tc_0_0 create_ticket status=ok {"reason":"retry_budget","sent":false}
+  [assistant] text    "工单已提交。"
+  [assistant] final
+  [app] checkpoint: 0 completed
+$ [t=9] step inspect  (exit 0)
+  tickets=0 applies=0 queries=0 outbox=[unknown:3:-]
+retry-budget: exits=[81,81,81] recovered=outcome_unknown tickets=0 applies=0 queries=0 outbox=[unknown:3:-]

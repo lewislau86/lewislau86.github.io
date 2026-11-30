@@ -1,0 +1,9 @@
+isolated: saw=[core:1msg:-] written=[] edges=[core:completed] stop=ok
+last-two: saw=[core:2msg:-] written=[] edges=[core:completed] stop=ok
+shared-scoped: saw=[core:3msg:repo:leaked] written=[] edges=[core:completed] stop=ok
+write-scope: saw=[core:1msg:-,config:1msg:-] written=[finding_config,finding_core,verdict] edges=[core:failed,config:completed] stop=ok
+write-scope-guarded: saw=[core:1msg:-,config:1msg:-] written=[finding_config] edges=[core:failed,config:completed] stop=ok
+write-conflict: saw=[core:1msg:-,config:1msg:-] written=[summary] edges=[core:completed,config:completed] stop=ok
+team-budget: saw=[core:1msg:-,config:1msg:-] written=[] edges=[core:completed,config:completed] stop=error:budget.model_calls
+lifecycle: saw=[core:1msg:-] written=[] edges=[core:completed] stop=ok
+blackboard: saw=[core:1msg,config:2msg] written=[] stop=ok

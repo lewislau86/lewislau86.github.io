@@ -1,4 +1,25 @@
-scenario=capacity
-simultaneously_ready=2 rejected=capacity
-replacement_id=3
-stats started=3 joined=3 peak=2 active=0 records=3 dropped_notices=2 partial_files=0 result_files=1
+[tool] scan api started
+[tool] scan cli started
+[tool] scan api finished
+[tool] scan cli finished
+[tool] scan core started
+[tool] scan core finished
+[session] [user] text    "扫描 api 并写报告"
+[session] [reporter] call    id=scan-api scan_repo {"repo":"api"}
+[session] [reporter] result  id=scan-api scan_repo status=ok {"report":"reports/api.txt"}
+[session] [reporter] text    "完成：api 的报告在 reports/api.txt"
+[session] [reporter] final
+[session] [user] text    "扫描 cli 并写报告"
+[session] [reporter] call    id=scan-cli scan_repo {"repo":"cli"}
+[session] [reporter] result  id=scan-cli scan_repo status=ok {"report":"reports/cli.txt"}
+[session] [reporter] text    "完成：cli 的报告在 reports/cli.txt"
+[session] [reporter] final
+[session] [user] text    "扫描 core 并写报告"
+[session] [reporter] call    id=scan-core scan_repo {"repo":"core"}
+[session] [reporter] result  id=scan-core scan_repo status=ok {"report":"reports/core.txt"}
+[session] [reporter] text    "完成：core 的报告在 reports/core.txt"
+[session] [reporter] final
+[run] state=completed attempt=1 answer=完成
+[run] state=completed attempt=1 answer=完成
+[run] state=completed attempt=1 answer=完成
+capacity: runs=[completed@1:完成,completed@1:完成,completed@1:完成] model_calls=6 scans_started=3 scans_finished=3 peak=2

@@ -1,25 +1,40 @@
-# Agent RSI: bounded policy search lab
+# P06 · Agent RSI 与受控自我改进（ADK-Rust 3.0）
 
-Rust 1.99.1, edition 2024, standard library only. No model key, network service or database.
+教程：https://lewislau86.github.io/learn-agent-rust/agent-rsi
+
+任务：对逗号分隔的 i32 求和；字段两侧可以有空格，空字段、非法整数、累加溢出都回答 ERR。
+
+- 五种预先写好的候选策略（Baseline、Trim、Memorize、Robust、NoNegative），各是一个 `CustomAgent`。
+- adk-eval 的 `Evaluator` 按 `evals/` 下的开发集、验证集判分；测试集只在选择结束后审计一次。
+- 应用的晋升门：父修订、评分器、权限、额度先查；判分后要求开发集不退步、验证集严格提高，
+  再用 `BaselineStore::check_regressions` 逐题对照发布基线。
+- 发布：不可覆盖的 `revision-N.txt` 加 `CURRENT` 指针；回滚就是把指针指回修订 0。
+- 对照：`PromptOptimizer` 只在开发集上优化（优化模型是替身）；`AbComparator` 当发布门。
+
+没有 LLM、任意代码生成、权重训练或元改进；题目全部公开在 `evals/` 里。不需要模型密钥或数据库。
+
+## 准备 ADK-Rust 源码
 
 ```sh
-cargo test --locked --offline
-cargo clippy --locked --offline -- -D warnings
-cargo run --locked --offline -- normal /tmp/rsi-new-run 1
-cargo run --locked --offline -- overfit /tmp/rsi-new-run 1
-cargo run --locked --offline -- rollback /tmp/rsi-new-run 1
+python3 fetch-adk-rust.py ../adk-rust     # 需要 git 与 GitHub 访问；不行时加 --method cdn
 ```
 
-Use a **fresh, nonexistent** workspace path; its parent must exist. The program removes only the directory it creates after each successful run. Existing directories are refused. Choose a writable temporary directory on your platform.
+下面的命令都要在本目录里运行（cargo 只读取当前目录及上级目录的 `.cargo/config.toml`）。
 
-Scenarios: normal, overfit, evaluator-tamper, permission-escalation, budget, stale-parent, rollback. The final argument is an order seed: odd/even selects one of TWO predefined candidate orders; seeds 1,2,3 are not independent model trials.
+## 运行
 
-Task: sum comma-separated signed i32 values, trim whitespace, reject empty/invalid fields and intermediate overflow. Four development cases, four validation cases and six final test cases are declared in src/main.rs. A candidate receives only its input string. The gate checks development/validation; final tests run once after selection. All datasets are public here, so this is a **simulated holdout by call path**, not hidden data or evidence of generalization. Repeated validation selection makes validation a tuning set.
+```sh
+cargo run --locked                     # 全部 10 个场景的摘要
+cargo run --locked -- regression       # 某个场景的完整轨迹
+cargo test --locked
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+```
 
-Four prewritten policies isolate failure modes: Baseline, Trim, Memorize (deliberate development overfit), Robust. Search performs at most three candidate evaluations per run. `candidate_case_evaluations` counts only candidate development/validation calls (8 per attempt), excluding incumbent rescoring and final tests; it is not a total compute or token meter.
+`rust-toolchain.toml` 固定 Rust 1.99.1；`Cargo.lock` 固定全部依赖。
+编译时会看到 adk-core 的 3 条 `fetch_update` 弃用警告（上游固定 1.95.0），不影响本章代码的检查。
 
-The trusted gate accepts a structured proposal from this finite allowlist. Flags model forbidden evaluator/permission changes; they do not detect malicious source code. No arbitrary generated code is executed, and no proposer/evaluator rewrites itself. This demonstrates release safeguards needed around research on recursive self-improvement, **not an implementation or proof of RSI**.
+## 实验边界
 
-Release files are immutable via create_new, and CURRENT is replaced with a local rename. Rollback reads the baseline through the actual pointer. This is a single-process local filesystem exercise, without fsync durability, concurrent CAS, process sandbox, crash recovery, actual deployment, or rollback of external business effects.
-
-Website source of truth: https://lewislau86.github.io/learn-agent-rust/agent-rsi
+- 单进程；修订文件与指针写在临时目录，没有验证断电耐久性、并发发布或真实流量切换。
+- 提案里的标志位用于验证拒绝路径，不是恶意代码检测器。

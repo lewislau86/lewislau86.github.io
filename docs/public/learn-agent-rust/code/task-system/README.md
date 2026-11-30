@@ -1,39 +1,50 @@
-# R12 持久化任务系统
+# R12 · 持久化任务系统（ADK-Rust 3.0）
 
 教程：https://lewislau86.github.io/learn-agent-rust/task-system
 
-Rust 1.99.1，edition 2024；依赖标准库、serde、serde_json。
-首次下载工具链与依赖需要网络；运行无需模型密钥或数据库。
+两层状态分开保存：
 
-    cargo build --locked
-    cargo test --locked
-    cargo clippy --locked --all-targets -- -D warnings
-    cargo run --locked -- demo init
-    cargo run --locked -- demo apply 0 '{"op":"add","id":"readme","title":"读取项目说明","depends_on":[],"max_attempts":2}'
-    cargo run --locked -- demo apply 1 '{"op":"add","id":"guide","title":"整理启动指南","depends_on":["readme"],"max_attempts":2}'
-    cargo run --locked -- demo apply 2 '{"op":"start","id":"readme"}'
-    cargo run --locked -- demo show
-    cargo run --locked -- demo apply 3 '{"op":"complete","id":"readme","attempt":1,"result":"已核对启动命令 cargo run"}'
+- **业务任务板**（`tasks.json`，应用自己的）：任务 ID、依赖、业务状态；应用检查依赖与环，先写临时文件再改名。
+- **运行队列**（`runs.db`，ADK-Rust 的 `SqliteRunStore`）：每个可以开始的任务入队一个 durable run，
+  由它负责幂等入队、同一资源一次一个（并发键 + `OnConflict`）、认领与租约、可重试失败、取消、崩溃后的接管与旧纪元被拒。
 
-每条命令是独立进程。apply 的数字是整板 revision；complete/fail 还要匹配 attempt。
-操作包括 add / set_dependencies / start / complete / fail / retry。
-完成、失败由可信调用者提供；程序不执行任务标题中的命令。
-Running 在重启后保留，待核对；retry 只接受 Failed，保留累计 attempts 和 last_error。
-最多一个 Running 任务。文件锁串行化 CLI 命令，不提供租约或多执行者领取。
+时间由命令行注入（`--at 秒`，一个 `ManualClock`）。任务体只是写一个文件；交给 Agent 执行见第 26 章。
 
-tasks.json 保存整板快照；.tasks.lock 是保留的锁文件，锁状态由操作系统管理。
-保存：校验 -> 独占新建 .tasks.pending -> 写入并 sync_all -> 同目录 rename。
-Unix 再同步父目录，之后才返回成功。加载失败会报错并保留原始数据。
-已本地验证 macOS arm64；CI 配置在 Ubuntu 重验。未实测 Windows、网络文件系统或断电。
+## 准备 ADK-Rust 源码
 
-apply 的 JSON 参数后可附加实验选项：
---fail-before-rename / --fail-after-rename / --pause-before-rename / --pause-after-commit。
-pause 会输出并刷新 JSON event，然后等待 stdin 字节；验证脚本在此 kill + wait。
-rename 前 kill 会遗留 .tasks.pending，程序保留它供检查并拒绝新的保存。
-仅在专用实验目录确认无写进程、正式快照有效后，才可核对并移走未提交候选文件。
-不要删除 .tasks.lock：文件存在不表示有人持锁。
-committed=true 表示已越过 rename 边界，应重读快照；它不承诺断电持久性。
-外部动作与快照的原子性由后续可靠性专题讨论。
+```sh
+python3 fetch-adk-rust.py ../adk-rust     # 需要 git 与 GitHub 访问；不行时加 --method cdn
+```
 
-outputs/ 是实际 CLI 返回字段整理的摘要；evidence.json 包含原始返回与文件检查记录。
-网站仓库 scripts/verify-agent-tasks.py 负责生成证据；运行本包不需要 Python。
+下面的命令都要在本目录里运行（cargo 只读取当前目录及上级目录的 `.cargo/config.toml`）。SQLite 随工程编译，需要 C 编译工具。
+
+## 运行
+
+```sh
+cargo run --locked                       # 全部 14 个场景的摘要
+cargo run --locked -- crash-recovery     # 某个场景的完整轨迹
+cargo test --locked
+cargo fmt --check
+cargo clippy --locked --all-targets -- -D warnings
+```
+
+每条命令一个进程（状态只在 `/tmp/r12` 里）：
+
+```sh
+cargo run --locked -- disk /tmp/r12 init "scan;report:scan"
+cargo run --locked -- disk /tmp/r12 advance --crash     # 入队以后、存任务板以前退出（退出码 9）
+cargo run --locked -- disk /tmp/r12 show
+cargo run --locked -- disk /tmp/r12 work --crash        # 认领以后、结束以前退出
+cargo run --locked -- disk /tmp/r12 work --at 31        # 租约过期，接管
+cargo run --locked -- disk /tmp/r12 advance --at 31
+```
+
+其他命令：`submit 任务`、`cancel 任务`、`work --fail retryable|fatal`、`init 规格 --on-conflict reject|interrupt`。
+
+`rust-toolchain.toml` 固定 Rust 1.99.1；`Cargo.lock` 固定全部依赖。
+编译时会看到 adk-core 的 3 条 `fetch_update` 弃用警告（上游固定 1.95.0），不影响本章代码的检查。
+
+## 实验边界
+
+- 时间是注入的；单机、单个 SQLite 文件。多个工作者进程见第 30 章。
+- 任务板文件的损坏处理不在本章范围。

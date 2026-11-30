@@ -1,0 +1,6 @@
+[assistant] call    id=read-1 read_file {"path":"README.md","project":"rust"}
+[assistant] result  id=read-1 read_file status=ok {"content":"# rust demo\n\nStartup: cargo run --release\n"}
+[error] app.truncated (Internal)
+[http] #1 status=200 messages=2 tool_results=0
+[http] #2 status=200 messages=4 tool_results=1
+guarded-truncated: http=2 reads=1 stop=app.truncated answer=- usage=120

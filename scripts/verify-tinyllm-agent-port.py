@@ -2,9 +2,13 @@
 
 Runs the `run_agent` / `parse_response` / `over_http` regions of
 docs/public/tinyllm/code/llm-agent-interaction.py against the loopback fixture of
-docs/public/learn-agent-rust/code/model-evaluation/lab.py, for every scenario in its
-PROTOCOL table, and compares (stop reason, file reads, HTTP requests) with the
-outcome the Rust program is expected to produce. Needs only the standard library.
+scripts/data/tinyllm/p03-v1/lab.py, for every scenario in its PROTOCOL table, and
+compares (stop reason, file reads, HTTP requests) with the outcome the Rust program is
+expected to produce. Needs only the standard library.
+
+lab.py and cases.json are frozen copies from the pre-ADK version of P03 (git tag
+learn-agent-rust-v1), which ch44's Python agent was ported from; P03 itself now runs on
+ADK-Rust 3.0 with a Rust fixture.
 
 Usage: python scripts/verify-tinyllm-agent-port.py
 """
@@ -22,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "docs/public/tinyllm/code/llm-agent-interaction.py"
-LAB = ROOT / "docs/public/learn-agent-rust/code/model-evaluation/lab.py"
+LAB = ROOT / "scripts/data/tinyllm/p03-v1/lab.py"
 
 
 def main():

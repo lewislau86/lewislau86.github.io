@@ -1,0 +1,6 @@
+--- turn: 修复 src/lib.rs 的 values[0]
+[lead] call    id=lead-t1-1 core {"request":"看一下 src/lib.rs"}
+[core_backup] text    "core_backup：src/lib.rs 第 3 行 values[0] 没有检查空"
+[lead] result  id=lead-t1-1 core status=ok {"response":"core_backup：src/lib.rs 第 3 行 values[0] 没有检查空"}
+[lead] text    "lead：core=core_backup：src/lib.rs 第 3 行 values[0] 没有检查空"
+retry-fallback: core_runs=2 approval=- requests=[] written=no

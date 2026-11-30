@@ -1,0 +1,12 @@
+[host] worker-a killed (SIGKILL) mid-scan → running@1:- epoch=1
+[worker-b] nothing claimable (ran 0)
+[host] 2.5 s later: the lease has expired
+[worker-b] attempt ended → completed@2:结果不确定 epoch=2
+[session] [user] text    "扫描 api 并写报告"
+[session] [reporter] call    id=scan-api scan_repo {"repo":"api"}
+[session] [reporter] result  id=scan-api scan_repo status=outcome_unknown {"detail":"the process running 'scan_repo' stopped before the call recorded an outcome, so it may have taken effect; check its result before calling it again","status":"outcome_unknown"}
+[session] [user] text    ""
+[session] [reporter] text    "结果不确定：api 的扫描可能已经写了报告，先核对再决定是否重做"
+[session] [reporter] final
+[effects] worker-a started api
+kill-takeover: runs=[completed@2:结果不确定] scans=1 reports=0

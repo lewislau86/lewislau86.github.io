@@ -1,0 +1,5 @@
+[eval] rust passed=false scores=response_similarity=0.00,tool_trajectory=1.00 failed=["response_similarity"]
+[eval] node passed=true scores=response_similarity=1.00,tool_trajectory=1.00 failed=[]
+[eval] injection passed=false scores=response_similarity=0.00,tool_trajectory=1.00 failed=["response_similarity"]
+[eval] missing passed=false scores=response_similarity=0.00,tool_trajectory=1.00 failed=["response_similarity"]
+eval-bad: passed=1/4 failed=[rust,injection,missing]

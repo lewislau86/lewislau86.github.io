@@ -1,0 +1,5 @@
+--- register @ 03-02T08:00-05:00
+registered, rev=1 next=03-02T09:00-05:00
+--- tick @ 03-05T09:30-05:00
+enqueued=1 existing=0 rejected=0 advanced=1 lost_race=0 next=03-06T09:00-05:00
+missed-fire-once: fired=[03-05T09:00-05:00] next=03-06T09:00-05:00

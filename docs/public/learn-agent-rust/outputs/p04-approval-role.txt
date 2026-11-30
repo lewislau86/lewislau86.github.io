@@ -1,1 +1,0 @@
-{"approved": false, "error": "RoleDenied", "passed": true, "scenario": "approval-role"}

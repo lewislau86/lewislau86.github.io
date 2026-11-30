@@ -1,0 +1,12 @@
+--- init scan
+[board] scan:pending
+--- advance
+[advance] enqueue scan: created
+[board] scan:queued
+--- cancel scan
+[cancel] requested for scan
+--- work
+[work] nothing claimable
+--- advance
+[board] scan:cancelled
+cancel-queued: board=[scan:cancelled] runs=[scan:cancelled@0] outputs=0

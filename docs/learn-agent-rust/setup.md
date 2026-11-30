@@ -15,7 +15,7 @@ next:
 [课程总览](./index.md) · [学习路径](./learning-path.md) · [下一篇：课程架构](./architecture.md)
 
 ::: info 正在迁移到 ADK-Rust 3.0
-全书实验正在逐章从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）。已迁移的章节在课程地图和目录里标注“实验基于 ADK-Rust 3.0”，目前是第 0–23 章与[专题 2](./side-effect-reliability.md)；其余章节仍是旧版实验。已迁移章节的准备步骤见[第 4 节](#install-adk)，尚未迁移章节的两库安装步骤见第 5 节。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得。
+全书实验正在逐章从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）。已迁移的章节在课程地图和目录里标注“实验基于 ADK-Rust 3.0”，目前是第 0–31 章与[专题 2](./side-effect-reliability.md)；其余章节仍是旧版实验。已迁移章节的准备步骤见[第 4 节](#install-adk)，尚未迁移章节的两库安装步骤见第 5 节。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得。
 :::
 
 ::: tip 本章学习目标
@@ -269,9 +269,7 @@ cargo run --locked --offline
 
 第 16–23 章（设计模式）的工程也都已迁移到 ADK-Rust 3.0，同样按[第 4 节](#install-adk)准备源码后运行。第 22 章编译 SQLite（会话与审批记录），需要 C 编译工具；第 23 章另带 Python 标准库写的 `live_fixture.py` 与 `model_compare.py`，接真实服务时才需要配置 OPENAI_BASE_URL、OPENAI_MODEL、OPENAI_API_KEY。
 
-第 28 章的<a href="/learn-agent-rust/agent-teams.zip" download>Agent 团队工程</a>沿用相同工具链与两库源码版本，启用 Tokio 的 `sync`、`time` 功能以支持有界邮箱、取消和等待。进入 `agent-teams` 目录，执行 `cargo fetch --locked`、`cargo run --locked` 与 `cargo test --locked`。实验只操作自建临时文件，使用脚本模型；具体场景与并发范围见[第 28 章](./agent-teams.md)。
-
-第 29 章提供独立的<a href="/learn-agent-rust/team-protocols.zip" download>团队协作协议工程</a>。进入解压后的 `team-protocols` 目录，执行 `cargo fetch --locked`、`cargo run --locked` 与 `cargo test --locked`，固定 Rust 1.99.1 与 Tokio 1.54.1，另用 Serde、SHA-256 和 tempfile。它直接验证请求身份、计划审批、期限、关闭握手与队友回收，首次需下载依赖，运行时无需模型密钥、数据库、graph-flow 或 langchain-rust；实验范围见[第 29 章](./team-protocols.md)。
+第 24–31 章（错误恢复、持久化任务、后台任务、定时调度、Agent 团队、团队协作协议、自主任务领取、工作区隔离）的工程也都已迁移到 ADK-Rust 3.0，按[第 4 节](#install-adk)准备源码后运行。第 25、27、30 章编译 SQLite（运行队列、调度、会话、动作账本、租约），需要 C 编译工具，不需要数据库服务；第 26–27、30 章带进 adk-server，第一次编译较慢。第 30 章的工作者场景会另起子进程、用真实时钟，全部跑完约 10 秒。第 31 章需要本机有 git，只在临时目录里建专用仓库；它用到的 adk-devtools 在 ADK-Rust 3.0 里是 Beta。
 
 专题 2 提供独立的<a href="/learn-agent-rust/side-effect-reliability.zip" download>外部操作可靠性工程</a>。进入 `side-effect-reliability` 目录，执行 `cargo fetch --locked`、`cargo run --locked` 和 `cargo test --locked`。它固定 Rust 1.99.1，使用随工程编译的 SQLite，需要本机 C 编译工具链；无需安装数据库服务或配置 API Key。默认演示仅操作自建临时目录，独立客户端与 provider 进程通过本机 CLI JSON 通信；详细故障实验见[专题 2](./side-effect-reliability.md)。
 
@@ -379,6 +377,6 @@ PostgreSQL 的版本、连接串和初始化步骤将在数据库实验中一起
 
 ## Agent RSI 专题的独立环境 {#rsi-lab}
 
-[专题 6](./agent-rsi.md)使用 Rust 1.99.1 标准库，不增加 Cargo 依赖，不需要模型密钥或数据库。解压[学习包](/learn-agent-rust/agent-rsi-lab.zip)后进入 agent-rsi，先运行 `cargo test --locked --offline`，再按 README 用尚不存在的临时目录运行七类场景。指定工具链首次安装需要网络，实验本身离线运行。
+[专题 6](./agent-rsi.md)已迁移到 ADK-Rust 3.0，和其他章节一样：解压<a href="/learn-agent-rust/agent-rsi.zip" download>agent-rsi.zip</a>，用 `fetch-adk-rust.py` 取一次源码，再 `cargo run --locked`。不需要模型密钥或数据库。
 
 下载包实现的是有界策略搜索、固定验收与发布回滚；递归元改进属于后续研究边界。课程基线与最新一手资料的差异统一记录在[技术跟踪](./technology-radar.md)，不要为了追随版本号直接改动所有学习包。

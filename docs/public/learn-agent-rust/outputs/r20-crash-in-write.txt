@@ -1,0 +1,20 @@
+[app] git worktree add ../workspace -b r20/startup-1
+[app] enqueued twice, 1 run in the queue; worker-a claimed it at epoch 1
+$ worker crash-in-write  (exit 75)
+  --- turn: 读出启动命令，请审查者核对，然后写 report.txt。
+  [lead] call    id=read-1 read_file {"path":"README.md"}
+  [lead] result  id=read-1 read_file status=ok {"output":"Project: Rust Agent\nStartup: cargo run --release\n"}
+  [lead] call    id=review-1 reviewer {"request":"核对启动命令：cargo run --release"}
+  [lead] result  id=review-1 reviewer status=ok {"response":"README verified: cargo run --release"}
+  [lead] call    id=write-1 write_report {"content":"Startup: cargo run --release\nReview: README verified\n"}
+  [lead] result  id=write-1 write_report status=held {"error":"Tool 'write_report' requires confirmation: 写报告要人批准","status":"confirmation_pending"}
+  [lead] held    write_report
+  [lead] text    "Tool confirmation required for 'write_report'. Provide approve/deny decision to continue."
+  [approver] approve write_report
+  --- turn: 批准结果已给出，继续。
+$ recover crash-in-write  (exit 0)
+  recovered=0
+[app] reconcile write_report: report.txt matches
+[app] acceptance: passed
+[app] finish: Completed
+crash-in-write: worker_exit=75 mcp_calls=1 write=held accepted=yes report=yes state=completed recovered=0

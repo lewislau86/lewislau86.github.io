@@ -1,0 +1,15 @@
+--- init scan;lint
+[board] scan:pending,lint:pending
+--- advance
+[advance] enqueue scan: created
+[advance] enqueue lint: created
+[board] scan:queued,lint:queued
+--- work --crash
+[work] claimed scan attempt=1 epoch=1
+[work] process exits before finishing
+--- work
+[work] nothing claimable
+--- show
+[board] scan:queued,lint:queued
+[runs] lint:queued@0,scan:running@1
+same-repo-enqueue: board=[scan:queued,lint:queued] runs=[lint:queued@0,scan:running@1] outputs=0

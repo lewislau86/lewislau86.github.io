@@ -1,6 +1,6 @@
 ---
 title: "第 26 章：后台任务"
-description: "用有界线程、任务句柄、协作取消和完成通知，让慢工具拥有可查询、可回收的生命周期。"
+description: "用 ADK-Rust 3.0 的 DurableWorker 让慢任务在后台执行：提交立即返回、随时查询、请求取消、容量上限、平稳关闭，以及进程崩溃后由另一个工作者接管而不把写操作做两遍。"
 pageClass: learn-agent-rust-course
 prev:
   text: 第 25 章 · 持久化任务系统
@@ -12,21 +12,27 @@ next:
 
 # 第 26 章：后台任务
 
-[课程总览](./index.md) · [上一章：持久化任务系统](./task-system.md) · [下一章：定时调度](./scheduling.md)
+[课程总览](./index.md) · [上一章](./task-system.md) · [学习路径](./learning-path.md#r13) · [下一章](./scheduling.md)
 
 ::: tip 本章学习目标
-- 解释一次后台启动返回的句柄与业务任务 ID 各自负责什么。
-- 实现有并发上限、可查询、可取消的后台执行，并正确处理取消与完成竞争。
-- 验证成功、失败、通知溢出和退出时的线程与文件回收。
+- 把“提交”和“执行”分开：请求入队立即返回运行 ID，后台工作者认领并交给 Agent 执行，用户随时查询状态。
+- 说清取消的三种位置：排队中、执行中、已完成，以及执行中的取消要等心跳才生效。
+- 验证工作者的边界：同时执行的上限、平稳关闭，以及进程崩溃后另一个工作者接管时，没有结果的写操作不会被再做一次。
 
-**前置：** [R12 持久化任务系统](./task-system.md)的业务身份与执行状态概念，以及 [R06 子任务](./subagents.md)的线程归属、[R11 错误恢复](./error-recovery.md)的副作用边界。本章实验提供独立运行所需的全部代码。
+**前置：** [第 24 章：错误分类与恢复](./error-recovery.md)、[第 25 章：持久化任务系统](./task-system.md)。
 
-**实践方式：** <a href="/learn-agent-rust/background-tasks-lab.zip" download>下载独立 Rust 实验包</a>。最低 Rust 1.85，edition 2024，仅用标准库；无需密钥、网络或数据库。
+**实践方式：** 下载<a href="/learn-agent-rust/background-tasks.zip" download>完整 background-tasks.zip</a>，按[第 1 节](#hands-on)取一次 ADK-Rust 源码后运行；无需模型密钥。
 :::
 
-用户让助手导出一份报告。导出还在写文件，用户又问“现在做到哪一步了？”如果启动报告的函数一直等到写完才返回，当前循环就无法受理这个查询。
+::: info 本章已迁移到 ADK-Rust 3.0
+旧版用标准库线程、条件变量和通道自己写后台任务管理器：作业 ID、容量、取消与完成的竞争、通知、关闭与回收，可从 git 标签 `learn-agent-rust-v1` 取得。新版用 adk-server 的 `DurableWorker`：运行在第 25 章的运行队列里，工作者认领、心跳、交给 Agent 执行，崩溃后由别的工作者接管。[对应表](#old-scenarios)列出了场景的变化。
+:::
 
-我们把导出交给后台线程，让启动函数先返回 `job_id`。但这只解决了一半问题：谁保管线程句柄？用户取消后，半份报告怎么办？程序关闭时，线程是否还在写？本章沿着一份报告的生成过程，把这些问题逐个补齐。
+用户说“扫描 api 并写报告”。扫描要二十秒，不能让用户盯着转圈等，也不能让对话卡在那里。
+
+把慢活放到后台，马上会多出几个问题：用户怎么知道它做完没有？改主意了能不能叫停？同时来了很多请求，会不会把机器压垮？要停机维护时，正在做的怎么办？进程突然崩溃，做了一半的扫描算谁的，会不会被再做一遍？
+
+这一章的做法是：请求作为第 25 章的 durable run 入队，立即返回运行 ID；ADK-Rust 的后台工作者 `DurableWorker` 认领运行，交给 Agent 执行；查询、取消都通过运行队列进行。
 
 <LearnAgentRustMap active="background-tasks" />
 
@@ -36,231 +42,173 @@ next:
 
 <!-- experiment-library:end -->
 
-## 1. 先分清：业务任务、执行句柄与工具调用
-
-上一章计划解决“这项工作在重启后还记得吗”。本章解决“这次工作正在由谁执行”。例如业务任务 `report-2026` 可以有多次执行尝试；本次进程中的 `job_id=1` 只指向其中一次后台执行。
-
-| 身份 | 解决的问题 | 本章存放位置 |
-| --- | --- | --- |
-| 业务任务 ID | 用户希望完成哪项工作，依赖谁，完成条件是什么？ | R12 的职责；本实验未接入持久化任务库。 |
-| 后台 `job_id` | 当前管理器中的哪次执行，可查询或取消哪一个 worker？ | 管理器内存中的递增整数。 |
-| `JoinHandle` | 哪个 Rust 值负责等待线程退出？ | 管理器私有 `jobs` 表。 |
-| 工具 `call_id` | 哪条模型工具请求对应哪条工具回复？ | R01–R02 的消息协议；本实验没有模型消息。 |
-
-`job_id` 可以放进结构化的启动回复，真正的 `JoinHandle` 留在宿主程序中。Rust 的句柄代表等待线程的所有权，不能复制成两份交给不同节点。丢弃它会让线程脱离等待关系，所以管理器必须持有它直到 `join`。
-
-![前台只拿到任务 ID，管理器拥有执行句柄并在收集后发布终态与通知。](/learn-agent-rust/figures/r13-handle-ownership.svg)
-
-读图时沿着蓝色启动路径走：前台得到的是 ID。沿着青色完成路径返回时，先收集线程，再更新状态，最后发通知。右侧的业务任务库是后续接线位置，本实验的执行记录全部留在进程内。
-
-将来接回 Agent 循环时，启动工具可返回“已受理，`job_id=1`”，随后独立的查询工具返回当前快照。启动请求只产生一次工具回复；完成通知作为宿主事件在下一轮边界加入上下文。这个消息接线是本章给出的设计映射，下面实验验证执行管理器本身。
-
-## 2. 用一份三段报告观察后台执行
-
-实验工具依次写入三行：`chunk=1`、`chunk=2`、`chunk=3`。写入过程中使用 `job-1.part`；全部写完才重命名为 `job-1.txt`，向前台发布完整结果。
-
-先预测：只允许第一段写入后，目录里会出现最终报告吗？线程执行了真实文件 I/O，但它还没得到完成后两段的许可，所以此时只有半成品。
-
-::: info 代码只有一个来源
-以下 Rust 代码直接引用 <a href="/learn-agent-rust/code/background-tasks.rs" download>完整源码</a>；运行说明见 <a href="/learn-agent-rust/code/background-tasks-README.md" download>README</a>，也可在 [GitHub 查看源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/learn-agent-rust/code/background-tasks.rs)。输出同样从实际运行记录导入，完整实验包包含源码、14 个场景输出和校验记录。
+::: info 本章实验状态
+`DurableWorker`（认领、心跳、取消、容量、关闭、崩溃接管）、运行队列、动作账本都是 ADK-Rust 的真实实现；扫描工具写临时目录里的真实文件。模型是按规则回复的替身。运行队列用内存实现，几个工作者在同一个进程里共用它（SQLite 版和多进程见第 25、30 章）。程序使用暂停的 Tokio 时钟，扫描的二十秒和心跳不消耗真实时间；租约是否过期由注入的时钟决定。
 :::
 
-解压下载包，在目录中执行：
+## 1. 先运行：十个场景 {#hands-on}
+
+下载并解压工程，先取一次 ADK-Rust 源码再运行：
 
 ```sh
-rustc --edition=2024 -D warnings background-tasks.rs -o background
-./background normal
+cd background-tasks
+python3 fetch-adk-rust.py ../adk-rust    # 需要 git 与 GitHub 访问；不行时加 --method cdn
+cargo run --locked
 ```
 
-<<< @/public/learn-agent-rust/outputs/r13-normal.txt
+编译时会看到 adk-core 的 3 条弃用警告（上游固定 Rust 1.95.0，本课程用 1.99.1），不影响运行和检查。adk-server 会带进 axum 等依赖，第一次编译要多等一会儿。
 
-启动后可以立即查询 `Running`。前台继续执行固定的后续步骤，观察一段写入，再放行剩余两段；收集线程后才得到 `Completed` 和通知 `[1]`。最后的 `started=1 joined=1 active=0` 是管理器计数，验证脚本还会从进程外读取实际报告，核对三行内容。
+<<< @/public/learn-agent-rust/outputs/r13-summary.txt
 
-这里使用真实 OS 线程和真实磁盘文件。为稳定观察中间状态，`Condvar` 配合 `permits` 控制每段何时继续，代替依赖电脑快慢的 `sleep`。它是**实验控制门**：实际导出任务可以换成逐块编码或分页读取，并在块之间保留取消检查。前台由确定性脚本驱动，未调用真实模型，也没有测量延迟或吞吐量。
+`runs` 是每个运行最后的状态，写成“状态@尝试次数:Agent 回答的开头”（`-` 表示没有回答），`model_calls` 是模型一共被调用几次，`scans_started` / `scans_finished` 是扫描工具开始和做完的次数，`peak` 是同一时刻最多有几个扫描在执行。
 
-### 状态与线程分别由谁持有
+## 2. 提交、执行、查询
 
-<<< @/public/learn-agent-rust/code/background-tasks.rs#ownership
+<<< @/public/learn-agent-rust/code/background-tasks/src/main.rs#client
 
-`states` 是可查询快照，`jobs` 保存仍未回收的线程。worker 共享的 `Gate` 只存检查点与取消条件，前台通过管理器查询状态，避免多个线程分别宣布终态。
+客户端只做两件事：入队，然后按运行 ID 查询。`submit-and-poll` 的第一行是提交刚返回时查到的状态：`queued`，还没有任何人开始做。
 
-`CancelRequested` 表示管理器接受了取消请求。终态 `Completed`、`Cancelled`、`Failed` 则由管理器收集线程后写入。`query` 返回最近一次收集的快照，宿主应在事件循环边界调用 `poll`，再处理查询和下一轮模型请求。
+<<< @/public/learn-agent-rust/outputs/r13-submit-and-poll.txt
 
-## 3. “有界”从创建线程之前开始
+执行交给后台工作者：
 
-如果每收到一次请求就创建一个线程，后台执行会把前台等待转变成资源膨胀。本实验同时限制三类资源：
+<<< @/public/learn-agent-rust/code/background-tasks/src/main.rs#worker
 
-| 资源 | 实验上限 | 达到上限时的行为 |
+`DurableWorker` 认领一个运行，按运行的目标（`reporter`）找到对应的 Runner，把运行的输入当作用户这一轮交给 Agent；Agent 调用扫描工具、给出回答，工作者把回答写进运行的结果（`result.text`），运行变成 `completed`。认领期间它每 `租约/3`（这里 10 秒）心跳一次，续上租约。`unknown-run` 查一个不存在的运行 ID，得到 `None`，而不是一个空的“已完成”。
+
+工具失败不等于运行失败：`tool-failure` 的代码库不存在，工具报错，Agent 照常回答“扫描失败”，运行以 `completed` 结束，失败写在回答里。模型调用本身失败才是运行的失败：`model-retry` 的第一次模型调用报“暂时不可用”，这次尝试失败、可重试，运行重新排队（`queued`，尝试 1），工作者再认领一次，第 2 次尝试完成。第 2 次尝试不是从头再来：它接着原来的会话，用户这一轮是空的（轨迹里的 `[user] text ""`），输入不会再发一遍。退避本章设为立即重试；默认第一次失败后等 2.5～5 秒（带抖动），之后每次翻倍，最多 10 分钟，并且至少等够错误里带的 `Retry-After`；运行默认最多 3 次尝试。
+
+## 3. 取消在哪里生效
+
+| 场景 | 请求取消时运行在哪里 | 结果 |
 | --- | --- | --- |
-| 未回收的 worker | 2 | 启动返回 `capacity`，不创建新线程、不排队。 |
-| 已结束的记录与报告 | 最近 4 条 | 淘汰最早的记录，并尝试删除对应报告。 |
-| 完成通知缓冲 | 1 条 ID | 通知丢弃计数增加，终态仍可查询。 |
+| `cancel-queued` | 排队中 | 直接变成 `cancelled`，工作者认领不到，模型一次都没被调用 |
+| `cancel-running` | 执行中，扫描刚开始 | 下一次心跳看到取消，工作者中断这次尝试：扫描在等待处被停下，会话里把它答成 `outcome_unknown`，运行 `cancelled@1` |
+| `late-cancel` | 已完成 | 什么都不变，运行仍是 `completed` |
 
-上限来自本章程序配置，不是性能建议。报告每份固定三行；业务中的输出大小、单次 I/O 和远端连接还需要各自的限制。
+<<< @/public/learn-agent-rust/outputs/r13-cancel-running.txt
 
-<<< @/public/learn-agent-rust/code/background-tasks.rs#start
+执行中的取消是一个请求，不是立即生效的命令：运行队列只记下“有人要取消”，工作者要在心跳时才看到，看到以后中断这次尝试。正在执行的扫描在它的等待处被停下，会话里那个调用被答成 `outcome_unknown`（“the run was cancelled while 'scan_repo' was in flight”），运行写成 `cancelled`。本章用 `heartbeat_now` 让工作者立刻心跳一次；不调用的话，最多要等一个心跳间隔。在看到之前已经做完的写操作不会被撤销，停在半路的工具也可能留下写了一半的东西，所以取消以后要等运行真的结束，再核对产物。
 
-先 `poll` 回收已结束线程，再检查槽位，最后才 `spawn`。线程创建失败会返回 `spawn_failed`，成功后管理器保存句柄并返回 ID。ID 可以出现空号，当前管理器不会重用旧 ID。
+## 4. 容量与关闭
 
-运行 `./background capacity`：
+**容量。** `capacity` 的工作者设为同时最多执行 2 个运行，一次提交了三个扫描：同一时刻最多两个在执行（`peak=2`），第三个等前面有一个做完才被认领，三个最后都完成。
 
-<<< @/public/learn-agent-rust/outputs/r13-capacity.txt
+**平稳关闭。** `shutdown` 的工作者同时只能执行 1 个运行。扫描 api 进行中，又提交了 cli（排在后面），然后调用 `WorkerHandle::shutdown`：工作者等 api 做完、写好结果才退出，但不再认领排在后面的 cli，它停在 `queued`，等下一个工作者来认领。这和崩溃不一样：`abort` 会把正在执行的尝试直接丢掉，什么都不写。
 
-两个线程都到达等待点时，第三次启动被拒绝。第一个执行完成并被回收后，新执行得到 `replacement_id=3`。场景结束时关闭管理器，另外两个线程被取消，所以最终只留下第一个完整报告。
+## 5. 崩溃以后，谁接着做
 
-这里选择满载直接拒绝。调用者可显示“稍后重试”，或由上层实现有上限的等待策略；本章没有等待队列和公平调度实现。
+<<< @/public/learn-agent-rust/outputs/r13-crash-resume.txt
 
-## 4. 取消先是一条请求，再是一个结果
+`crash-resume` 里扫描刚开始，模拟工作者 a 崩溃：`abort` 丢掉它的任务和正在执行的尝试（同一个进程里，内存运行队列、会话和动作账本都还在）。运行停在 `running`，租约还在。
 
-用户看到一段报告已写出，决定取消。最容易犯的错误是把状态直接改成 `Cancelled`，然后返回：文件可能还在写，线程也可能仍然占用资源。
+1. 工作者 b 马上来认领，认领不到：租约没过期，框架不能确定 a 是不是还在做（第 25 章）。
+2. 把注入的时钟拨快 31 秒，租约过期，b 接管，第 2 次尝试。它不是从头再来：它按检查点找到这次运行的会话，接着这段对话做。
+3. 会话里有一个发出了、却没有结果的扫描调用。b 不会再执行一次扫描，而是查动作账本：账本记着这个非幂等调用开始了、没有结束，于是把它答成 `outcome_unknown`（“可能已经生效，先核对再调用”），再交给模型。
+4. 模型据此回答“结果不确定”，运行以 `completed@2` 结束。扫描工具一共只开始过一次。
 
-正确顺序是设置取消条件、唤醒线程、等待线程在检查点退出，最后收集并宣布终态。
+这就是 Runner 的动作账本（`action_ledger`）的用处：它记下非幂等调用的开始和结果，接管的工作者据此回答，而不是重做。要注意，这次扫描其实没有做完（`scans_finished=0`，没有写出报告），但账本只知道“开始了、没结束”，只能说“结果未知”，真相要靠核对。
 
-<<< @/public/learn-agent-rust/code/background-tasks.rs#cancel
+接管要用到三样共享的东西：运行队列（认领）、会话存储（接着对话）、动作账本（回答没结果的调用）。本章几个工作者在同一个进程里，三样都是内存实现；跨进程要都换成持久的（第 25 章的 SQLite 运行队列、SQLite 会话、[专题 2](./side-effect-reliability.md) 的持久账本）。租约在注入的时钟上判断，心跳在暂停的 Tokio 时钟上推进，本章没有演示“心跳把租约续上”这一点。
 
-`Accepted` 说明请求已经记录；`AlreadyRequested` 说明已有请求；`TooLate` 说明结果已发布或执行已经结束；`Unknown` 说明当前管理器里没有这个 ID。重复取消不会创建另一个执行，也不会发布第二份终态。
+![左边是一次后台运行的生命周期：入队立即返回、工作者认领并交给 Agent、心跳续租、完成或取消；右边是工作者的边界：平稳关闭、崩溃，以及租约过期后由另一个工作者接管，没有结果的写操作答成结果未知。](/learn-agent-rust/figures/r13-worker-lifecycle.svg)
 
-worker 每写一小段前检查取消，最后发布前再检查一次：
+左边是一次运行从提交到结束，右边是工作者的边界；底部是本章场景的实际结果。
 
-<<< @/public/learn-agent-rust/code/background-tasks.rs#worker
+### 全部场景的实际结果
 
-条件变量醒来后重新检查条件，避免把一次唤醒误当成继续写入的许可。小块写入和取消检查共用互斥锁，取消可能等待当前这一小块 I/O 结束。`Partial` 的析构负责删除半成品；成功时半成品已经改名，析构不会删掉最终报告。
+<!-- r13-results:start -->
 
-### 取消与发布相遇时，谁算赢
+| 场景 | 运行（状态@尝试:回答） | 模型调用 | 扫描开始 | 扫描完成 | 同时执行 |
+| --- | --- | --- | --- | --- | --- |
+| `submit-and-poll` | `[completed@1:完成]` | `2` | `1` | `1` | — |
+| `cancel-queued` | `[cancelled@0:-]` | `0` | `0` | `0` | — |
+| `cancel-running` | `[cancelled@1:-]` | `1` | `1` | `0` | — |
+| `late-cancel` | `[completed@1:完成]` | `2` | `1` | `1` | — |
+| `capacity` | `[completed@1:完成,completed@1:完成,completed@1:完成]` | `6` | `3` | `3` | `2` |
+| `tool-failure` | `[completed@1:扫描失败]` | `2` | `0` | `0` | — |
+| `model-retry` | `[completed@2:完成]` | `3` | `1` | `1` | — |
+| `shutdown` | `[completed@1:完成,queued@0:-]` | `2` | `1` | `1` | — |
+| `crash-resume` | `[completed@2:结果不确定]` | `2` | `1` | `0` | — |
+| `unknown-run` | `[]` | `0` | `0` | `0` | — |
 
-![取消与最终文件发布使用同一互斥锁，取消先获得锁会清理半成品，发布先获得锁则保留完整报告。](/learn-agent-rust/figures/r13-cancel-publication.svg)
+<!-- r13-results:end -->
 
-这张图比较两种受控顺序。橙色路径中，取消条件先写入，worker 最终返回 `Cancelled`；青色路径中，报告已经发布，后来的取消返回 `TooLate`。两种结果都由实际测试验证，图中不暗示取消总能优先。
+### 与旧版场景的对应 {#old-scenarios}
 
-运行 `./background cancel`，第一段写入后发送取消：
+| 旧版（标准库线程） | 新版（ADK-Rust） | 变化 |
+| --- | --- | --- |
+| `normal` | `submit-and-poll` | 作业记录换成运行队列里的运行，状态和结果按运行 ID 查询。 |
+| `history` | （无） | 已结束的运行按 `retain_finished`（默认 24 小时）清理，本章没有演示。 |
+| `cancel-before-work` | `cancel-queued` | — |
+| `cancel` | `cancel-running` | 取消经心跳传给工作者。 |
+| `late-cancel` | `late-cancel` | 已结束的运行取消不生效。 |
+| `repeat-cancel` | （无） | 重复请求取消没有单独演示。 |
+| `capacity` | `capacity` | 由 `max_concurrent_runs` 限制。 |
+| `failure` | `tool-failure`、`model-retry` | 工具失败交给 Agent 回答；模型失败按可重试失败重排。 |
+| `panic` | （无） | 工具 panic 的处理见第 24 章（`tool.panicked`）。 |
+| `shutdown`、`drop` | `shutdown` | 平稳关闭等正在执行的尝试做完，不再认领排在后面的运行。 |
+| `closed` | `shutdown` | 旧版关闭后拒绝新作业；新版关闭后仍可入队，等下一个工作者。 |
+| `unknown` | `unknown-run` | — |
+| `notifications` | （无） | 完成通知可以用 `WorkerHooks::on_finish`，本章没有演示。 |
+| （无） | `crash-resume` | 新增：崩溃后由另一个工作者接管，没有结果的写操作答成 `outcome_unknown`。 |
+| 14 个场景、12 项测试 | 10 个场景、4 项测试 | — |
 
-<<< @/public/learn-agent-rust/outputs/r13-cancel.txt
-
-此时半成品和最终文件都为零。再运行 `./background late-cancel`：
-
-<<< @/public/learn-agent-rust/outputs/r13-late-cancel.txt
-
-完整报告保留下来。取消与 `rename` 的决定在同一把锁内，程序不会一边回复“取消已受理”，一边越过检查点继续发布成功文件。
-
-取消仍有边界：如果 worker 已失败退出但宿主尚未收集，请求与失败也可能交错，最终按实际线程结果记录 `Failed`。协作请求的接受本身不承诺终态一定是 `Cancelled`。本实验没有强杀线程，也没有撤销远端写入的机制。
-
-## 5. 通知负责提醒，状态负责回答
-
-后台完成后，宿主需要知道“有结果可以看了”。可以用通知减少无效轮询，但通知消费者可能暂时忙于模型请求，不能让它拖住线程回收。
-
-<<< @/public/learn-agent-rust/code/background-tasks.rs#collect
-
-日常 `poll` 只挑 `is_finished()` 的线程，再执行 `join`。显式 `join_one` 也用于实验等待；实际前台请求不应随意等待仍在运行的句柄。终态写入之后，管理器用 `try_send` 尝试投递 ID，缓冲满时只增加丢弃计数。
-
-运行 `./background notifications`，让两个任务先后完成，期间暂不消费通知：
-
-<<< @/public/learn-agent-rust/outputs/r13-notifications.txt
-
-通知只有 `[1]`，但查询 1、2 都得到 `Completed`，两份报告也都存在。宿主消费通知后应按 ID 查询当前状态，并在每轮边界收集终态；这样即使通知溢出，也能从状态中获得结果。
-
-![两个执行都完成并留下报告，容量为一的通知队列只保留一个提醒，查询仍能看到两个终态。](/learn-agent-rust/figures/r13-notification-results.svg)
-
-读图时对比“通知收到”和“可查询完成”两列：少一条提醒不代表少完成一项工作。本实验最多保留最近四条终态；过期 ID 查询返回 `None`，通知也可能指向已淘汰记录。需要长期结果时，应在淘汰前将业务事实交给持久化存储。
-
-这也说明后台工具结果应有大小上限：通知仅传 ID，实际内容由查询或读取结果接口按需取得，避免把大段日志一次塞进模型上下文。
-
-## 6. 退出要关闭入口、唤醒并等待
-
-关闭程序时，先停止接收新后台请求，再对仍在运行的任务发取消，最后等待所有线程退出。
-
-<<< @/public/learn-agent-rust/code/background-tasks.rs#shutdown
-
-这里先向所有 worker 发请求，再逐个 `join`，让各线程都有机会退出。`Drop for Manager` 也调用同一条清理路径；重复 `shutdown` 不会重复回收。实验的 `Workspace` 在管理器之后销毁，先结束写入，再清理目录。
-
-运行 `./background shutdown`，一个线程已经写过一段，另一个仍在等待：
-
-<<< @/public/learn-agent-rust/outputs/r13-shutdown.txt
-
-两个线程都回收后，`active=0`，半成品为零。`closed` 场景额外核对关闭后启动被拒绝；`drop` 场景通过离开管理器作用域触发相同清理。
-
-清理依赖 worker 能在检查点响应取消。本实验没有关闭超时；如果把 worker 改成无法中断的系统调用，`join` 就可能一直等待。执行外部命令需要拥有子进程句柄、终止与等待策略，并另外验证进程树的归属；线程示例的结论只覆盖这里的固定文件工具。
-
-### worker 失败怎么办
-
-`failure` 在第一段后返回注入错误，`panic` 在同一位置触发 panic。两者都在管理器中记为 `Failed`，并通过 `join` 释放槽位。Rust 默认的 panic unwind 会执行局部值析构，实验因此还检查了 panic 后半成品被删除。
-
-这个精简管理器只公开失败状态；业务接线时可把 R11 的类型化错误和有上限的诊断信息保存到任务记录。`panic=abort`、进程被强杀和断电不会走这里的析构清理，需要在新的持久化恢复实验中处理。
-
-## 7. 动手实验：从状态计数核对真实文件
-
-先运行回归测试，再尝试保留输出目录：
+验证脚本把工程打包后在临时目录解压，在旁边放好 ADK-Rust 源码，运行格式、Clippy、4 项 Rust 测试和离线构建；摘要和 10 条详细轨迹各连跑两次必须逐字节相同，并把结果表写回正文。维护者在网站仓库根目录执行：
 
 ```sh
-rustc --edition=2024 -D warnings --test background-tasks.rs -o background-tests
-./background-tests
-./background normal ./inspect-normal
-./background cancel ./inspect-cancel
-```
-
-两个目录都必须尚不存在。第一个目录里应有 `job-1.txt`，内容为三行；第二个目录应为空。目录由你指定时会保留，方便检查；不指定时自动创建并清理临时目录。
-
-**本章验证记录：** 本地使用 `rustc 1.99.1 (58cf8f9c3 2026-10-13)`，通过 12 个 Rust 测试和以下 14 个 CLI 场景，并已使用 Rust 1.85.0 重跑核对；故障与检查点由程序控制，线程、文件写入、重命名与清理均真实执行。`repeat-cancel` 验证重复请求可以得到“已请求”或“已结束”，终态与结果不会重复。测试还分别固定“取消先到”和“发布先到”两个顺序。
-
-| 场景 | 启动线程 | 回收线程 | 丢弃通知 | 完整报告 |
-| --- | --- | --- | --- | --- |
-| `normal` | 1 | 1 | 0 | 1 |
-| `cancel` | 1 | 1 | 0 | 0 |
-| `cancel-before-work` | 1 | 1 | 0 | 0 |
-| `late-cancel` | 1 | 1 | 0 | 1 |
-| `repeat-cancel` | 1 | 1 | 0 | 0 |
-| `capacity` | 3 | 3 | 2 | 1 |
-| `failure` | 1 | 1 | 0 | 0 |
-| `panic` | 1 | 1 | 0 | 0 |
-| `notifications` | 2 | 2 | 1 | 2 |
-| `unknown` | 0 | 0 | 0 | 0 |
-| `shutdown` | 2 | 2 | 1 | 0 |
-| `history` | 6 | 6 | 0 | 4 |
-| `closed` | 0 | 0 | 0 | 0 |
-
-第 14 个场景 `drop` 不读取已销毁的管理器计数，而是从外部核对作用域退出后目录为空；Rust 测试同时检查析构返回时文件已经清理。`history` 启动六次后只保留最近四条终态和四份报告，旧 ID 不复用。所有场景结束后的半成品都为零。
-
-在网站仓库中执行下面命令可重新生成记录与下载包；`--check` 会复验已保存产物，并从最终下载包解压编译、再次核对全部场景：
-
-```sh
-python3 scripts/verify-agent-background.py
-python3 scripts/verify-agent-background.py --check
+python3 scripts/fetch-adk-rust.py .cache/adk-rust    # 只需一次；或设 ADK_RUST_SRC
+python3 scripts/verify-agent-longrun-adk.py --lesson R13
 python3 scripts/generate-learn-agent-rust-figures.py --lesson R13
+python3 scripts/verify-agent-longrun-adk.py --lesson R13 --check
 ```
 
-验证脚本会读取实际文件内容、核对表中计数、检查现有目录不被覆盖、确认默认临时目录自动清理。证据包含源文件 SHA-256，配图生成器遇到过期证据会拒绝生成。
+## 框架替你做了什么、没做什么
 
-## 8. 放回课程架构与参考原图
+| 框架做了 | 仍归应用 |
+| --- | --- |
+| 认领、心跳续租、把运行交给目标 Agent、写回结果。 | 决定哪些请求放到后台；给用户一个查询入口。 |
+| 取消请求经心跳传给工作者，中断这次尝试，把进行中的调用答成 `outcome_unknown`。 | 取消以后核对已经做出的产物。 |
+| 同时执行上限、平稳关闭、崩溃后租约过期接管。 | 选租约、容量；部署时用 `shutdown` 而不是直接杀进程。 |
+| 接管时按动作账本回答没有结果的调用，不重做。 | 让所有工作者共享持久的运行队列、会话存储和动作账本；结果未知之后的核对。 |
 
-在课程目标架构中，后台管理器属于宿主执行层：模型请求启动、查询或取消；应用先应用 R03 的执行策略，再调用固定工具。图节点可以把 `job_id` 写进可序列化状态，运行时持有管理器与真实句柄，在轮次边界收集事件。这个接线还需要在 R20 中单独验收。
+<!-- adk-refs:start -->
 
-R12 的业务任务可以记录“本次执行关联哪个后台 ID”，但进程重启后旧线程已不存在。重启应先核对业务状态和实际产物，再决定是否重新执行；恢复时直接把旧 ID 当成活线程会出错。本章只验证单进程执行生命周期。
+## 在 ADK-Rust 源码里
 
-以下保留图来自参考课程的 Python/Claude 教学实现，接口、编号与数量均沿用原图：
+本章的后台工作者、心跳与取消、关闭与崩溃接管，在 ADK-Rust 里分布在这几处：
 
-![参考课程将慢工具放入后台线程，并在后续轮次注入完成通知。](/learn-agent-rust/figures/upstream/r13-background-tasks-overview.svg)
+| 本章内容 | 源码位置 | 对照要点 |
+| --- | --- | --- |
+| 后台工作者 | [`adk-server/src/background/worker.rs` · `DurableWorker`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-server/src/background/worker.rs#L570-L593) | 认领运行、按目标找到 Runner 执行、写回结果；文件开头的文档列出一次认领的完整生命周期 |
+| 心跳与取消 | [`adk-server/src/background/worker.rs` · `DurableWorker::heartbeat`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-server/src/background/worker.rs#L1257-L1296) | 每 `租约/3` 心跳一次；心跳报告有人请求取消，就取消这次尝试；租约丢了就丢下尝试、什么都不写 |
+| 平稳关闭 | [`adk-server/src/background/worker.rs` · `WorkerHandle::shutdown`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-server/src/background/worker.rs#L1951-L1954) | 不再认领，等正在执行的尝试做完、写好结果 |
+| 崩溃一样地停 | [`adk-server/src/background/worker.rs` · `WorkerHandle::abort`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-server/src/background/worker.rs#L1958-L1960) | 丢掉正在执行的尝试、不写任何东西；租约过期后别的工作者接管 |
+| 接管时接着做 | [`adk-server/src/background/worker.rs` 第 1567 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-server/src/background/worker.rs#L1567) | 接管的工作者先按动作账本回答上一个工作者没有结果的调用，再用空的用户这一轮接着原来的会话 |
 
-图源：[参考章节](https://learn.shareai.run/zh/s13/) · [原图](https://learn.shareai.run/course-assets/s13_background_tasks/background-tasks-overview.svg)。关注启动、查询和通知的连接。本章 Rust 实验进一步明确并发准入、取消与发布的竞争、句柄所有权及退出等待；实际验证范围以本章记录为准。来源版本与许可见[参考资料说明](./architecture.md#reference-assets)。
+源码固定在 ADK-Rust `98515241133d`（3.0.0，2026-11-26，尚未发布到 crates.io）。本节由 `scripts/learn-agent-rust-adk-refs.py` 生成。
+
+<!-- adk-refs:end -->
 
 ::: warning 常见误区
-- 丢弃 `JoinHandle` 会脱离等待关系；管理器应持有并回收线程。
-- “取消已受理”只表示请求已记录；完成回收后才能根据实际执行结果宣布终态。
-- 把慢工具移到后台仍需执行权限判断。这个实验只运行固定文件工具，没有任意 shell 命令入口。
-- 通知是提醒，可查询快照也有保留期限；长期业务事实需要持久化存储。
-- 本地文件的受控取消与清理实验，不能推导出任意阻塞 I/O、外部进程或远端副作用都能被撤销。
-- 清理删除使用尽力而为策略；实验在正常临时文件系统中验证成功，未模拟删除失败或验证断电持久性。
+- **以为提交了就是在做。** 提交只是入队，`queued` 表示还没人认领。
+- **以为取消会立刻停下。** 执行中的取消要等心跳；在这之前做完的写操作不会被撤销。
+- **用 `abort` 停服务。** 它像崩溃一样丢掉正在执行的尝试；维护时用 `shutdown`。
+- **以为接管就是从头重跑。** 工作者接着原来的会话做；没有结果的写操作答成 `outcome_unknown`，不会再执行一次。
+- **只在一个进程里放会话和账本。** 运行队列、会话、动作账本都要让接管的工作者读得到，跨进程要持久化。
 :::
 
 <!-- transfer-thinking:start -->
 
 ## 迁移思考：取消是一段生命周期
 
-cancel 标记已设置，为何文件仍可能继续增长？先给出你的判断，再展开下面的推演。
+已经请求取消，为什么报告文件仍可能出现？先给出你的判断，再展开下面的推演。
 
 <details><summary>推演与应用</summary>
 
-观察 worker 的取消检查点，并等待 join 后再验证资源静止；标记只是请求，不是退出事实。
+取消只是一个请求：排队中的运行直接取消；执行中的运行要等下一次心跳看到，工作者才中断这次尝试。在这之前已经开始的写操作可能已经做完。所以取消以后要等运行真的结束，再核对产物。
 
-后台下载、索引与模型调用都需要明确谁拥有句柄、谁负责最后回收。
+后台下载、发邮件、改配置都一样：取消只能阻止还没发生的事，已经发出的效果要靠核对或补偿。
 
 </details>
 
@@ -268,60 +216,55 @@ cancel 标记已设置，为何文件仍可能继续增长？先给出你的判�
 
 <!-- transfer-thinking:end -->
 
-## 本章结论：让后台执行有明确的主人
+## 本章结论
 
-本章选择进程内管理器持有全部线程句柄，在创建前限制并发，以 ID 提供查询与取消；worker 在小块操作之间响应取消，管理器在收集后写终态，再发送有界通知。退出时关闭准入、取消并等待，完整结果与半成品分别处理。
-
-这套机制解决的是一次运行里的慢工具生命周期。业务任务如何重启恢复属于 R12；何时自动触发、错过时间如何补偿，交给下一章。
+后台任务把提交和执行分开：请求作为 durable run 入队立即返回，`DurableWorker` 认领、心跳、交给 Agent 执行，结果写回运行。取消是一个请求，排队中的直接取消，执行中的要等心跳。工作者有同时执行的上限，可以平稳关闭；进程崩溃后，另一个工作者在租约过期后接着原来的会话做，按动作账本把没有结果的写操作答成“结果未知”，而不是再做一遍。
 
 ## 检查理解
 
-1. 把 `JoinHandle` 序列化进 R12 的任务文件，重启后继续查询，可以吗？
+1. 提交刚返回时，为什么查到的状态是 `queued`？
 
    <details><summary>参考答案</summary>
 
-   句柄是当前进程等待某个线程的所有权，无法恢复成另一个进程中的活线程。可以持久化业务任务 ID、执行尝试与结果事实；重启后需要核对并重新建立执行状态。本章 `job_id` 也只在所属管理器内有效。
+   提交只是把运行放进队列，立即返回运行 ID。要等工作者认领以后，运行才变成 `running`，做完才是 `completed`。
 
    </details>
 
-2. 第一段已写入时调用取消，为什么不立即返回 `Cancelled`？
+2. `cancel-running` 里取消是怎样传到工作者的？
 
    <details><summary>参考答案</summary>
 
-   请求只设置取消条件并唤醒 worker。worker 还要停止后续操作、关闭文件并清理半成品；管理器 `join` 后才写实际终态。请求到达前若执行已失败，终态也可能是 `Failed`。
+   客户端在运行队列上请求取消，运行记下“有人要取消”。工作者下一次心跳时看到，取消这次尝试，运行以 `cancelled` 结束。本章用 `heartbeat_now` 让它立刻心跳。
 
    </details>
 
-3. 报告已发布，管理器还没 `poll`，快照仍是 `Running`，这时能接受取消吗？
+3. `tool-failure` 的工具报错了，运行为什么还是 `completed`？
 
    <details><summary>参考答案</summary>
 
-   实验还会在与发布共用的互斥锁内检查 `published`。一旦发布成功，取消返回 `TooLate`，不会把完整结果宣布成已取消。随后收集线程，快照更新为 `Completed`。
+   工具失败作为工具结果交给 Agent，Agent 给出了回答（“扫描失败”），这次运行正常结束。只有模型调用失败这类让 Agent 无法给出回答的错误，才让这次尝试失败。
 
    </details>
 
-4. 两个任务都成功，但只收到一条通知，是否要重新启动另一个任务？
+4. `shutdown` 和 `abort` 有什么区别？
 
    <details><summary>参考答案</summary>
 
-   先查询当前状态。通知缓冲容量为一，第二条提醒可以丢弃，但两个终态和报告仍可存在。盲目重新启动会造成重复工作；超过历史保留期后，应由持久化记录判断业务结果。
+   `shutdown` 不再认领新运行，等正在执行的做完、写好结果再退出；`abort` 像崩溃一样直接丢掉正在执行的尝试，什么都不写，要等租约过期由别的工作者接管。
 
    </details>
 
-5. `shutdown` 能保证五秒内结束吗？
+5. `crash-resume` 里接管的工作者为什么没有再扫描一次？
 
    <details><summary>参考答案</summary>
 
-   本实现没有关闭截止时间，依赖固定 worker 在检查点响应取消。测试中五秒是等待观察结果的保护上限，不是关闭时限。对不可中断 I/O 或外部进程，需要另外设计和验证超时、终止、等待与未完成状态处理。
+   它接着原来的会话做，发现扫描调用发出了却没有结果。动作账本记着这个非幂等调用开始了、没有结束，所以它把调用答成 `outcome_unknown`，交给模型，而不是重新执行。
 
    </details>
 
 ## 参考资料
 
-- [Rust `JoinHandle`：等待所有权、丢弃行为与线程完成](https://doc.rust-lang.org/std/thread/struct.JoinHandle.html)。
-- [Rust `Condvar`：在互斥锁保护下检查条件](https://doc.rust-lang.org/std/sync/struct.Condvar.html)。
-- [Rust `sync_channel`：有界缓冲](https://doc.rust-lang.org/std/sync/mpsc/fn.sync_channel.html)与 [`try_send`](https://doc.rust-lang.org/std/sync/mpsc/struct.SyncSender.html#method.try_send)。
-- [Learn Claude Code · Background Tasks](https://learn.shareai.run/zh/s13/)，通用机制参考，原图按上游语境保留。
-- <a href="/learn-agent-rust/code/background-tasks.rs" download>本章完整源码</a> · <a href="/learn-agent-rust/code/background-tasks-README.md" download>运行说明</a> · <a href="/learn-agent-rust/background-tasks-lab.zip" download>独立实验包</a>。
+- [ADK-Rust 固定源码](https://github.com/zavora-ai/adk-rust/tree/98515241133d24f7e41f8fd272649035416a142f)：`DurableWorker`、运行队列与动作账本的实现。
+- [AWS：Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/)：后台重试的退避与上限。
 
-下一章：[第 27 章：定时调度](./scheduling.md)。有了后台执行的生命周期，再讨论一次定时触发怎样生成可追踪、可恢复的执行请求。
+下一章是[第 27 章：定时调度](./scheduling.md)：让运行在指定的时间自动入队。

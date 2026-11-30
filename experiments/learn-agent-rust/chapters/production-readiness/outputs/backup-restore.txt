@@ -1,0 +1,17 @@
+$ step run --audit signed  (exit 0)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [assistant] text    "启动命令是 cargo run。"
+[lab] pg_dump --format=custom
+$ step run --session s2  (exit 0)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [assistant] text    "启动命令是 cargo run。"
+[lab] source database stopped
+[lab] pg_restore --single-transaction into another cluster
+$ step sessions  (exit 0)
+  [sessions] s1: 4 events
+  [sessions] s2: missing
+$ step verify-audit  (exit 0)
+  [audit] records=1 signed=1 valid=true failures=[]
+backup-restore: s1=4_events s2=missing audit_valid=true

@@ -1,0 +1,12 @@
+$ [t=0] step prepare  (exit 0)
+  [app] intent review-42 saved: 审查 Rust 超时处理
+$ [t=0] step run --fault after-commit  (exit 82)
+  [assistant] call    id=scripted_tc_0_0 create_ticket {"title":"审查 Rust 超时处理"}
+$ [t=0] step recover  (exit 0)
+  [recover] create_ticket -> outcome_unknown
+  recovered=1
+$ [t=1] step reconcile  (exit 0)
+  [reconcile] review-42: found T-1
+$ [t=9] step inspect  (exit 0)
+  tickets=1 applies=1 queries=1 outbox=[completed:1:T-1]
+reconcile: exits=[82] recovered=outcome_unknown tickets=1 applies=1 queries=1 outbox=[completed:1:T-1]

@@ -1,8 +1,6 @@
-scenario=overfit order_seed=1
-baseline dev=2/4 validation=1/4
-candidate=Memorize dev=4/4 validation=1/4
-decision=reject reason=no_validated_gain current=Baseline
-audit baseline_test=2/6 selected_test=2/6 deployed=Baseline
-search_attempts=1 candidate_case_evaluations=8 remaining=2
-baseline_preserved=true pointer_matches_policy=true
-workspace_removed=true
+[baseline] dev=2/4 val=1/4
+[eval] candidate=Memorize dev=4/4 val=1/4
+[gate] reject Memorize: no_validated_gain
+[audit] deployed=Baseline test=2/6 baseline_test=2/6
+[release] revision-0 preserved: true
+overfit: decisions=[Memorize:reject(no_validated_gain)] deployed=Baseline test=2/6 evaluations=8 remaining=2

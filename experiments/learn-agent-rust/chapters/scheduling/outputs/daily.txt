@@ -1,0 +1,11 @@
+--- register @ 03-02T08:00-05:00
+registered, rev=1 next=03-02T09:00-05:00
+--- tick @ 03-02T08:59-05:00
+enqueued=0 existing=0 rejected=0 advanced=0 lost_race=0 next=03-02T09:00-05:00
+--- tick @ 03-02T09:00-05:00
+enqueued=1 existing=0 rejected=0 advanced=1 lost_race=0 next=03-03T09:00-05:00
+--- tick @ 03-02T09:00-05:00
+enqueued=0 existing=0 rejected=0 advanced=0 lost_race=0 next=03-03T09:00-05:00
+--- tick @ 03-03T09:00-05:00
+enqueued=1 existing=0 rejected=0 advanced=1 lost_race=0 next=03-04T09:00-05:00
+daily: fired=[03-02T09:00-05:00,03-03T09:00-05:00] next=03-04T09:00-05:00

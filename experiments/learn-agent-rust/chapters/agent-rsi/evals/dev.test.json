@@ -1,0 +1,103 @@
+{
+  "eval_set_id": "sum-dev",
+  "name": "逗号分隔求和 · dev",
+  "description": "开发集：诊断失败、提出候选。题目全部公开，只是按调用路径隔开。",
+  "eval_cases": [
+    {
+      "eval_id": "dev-1",
+      "conversation": [
+        {
+          "invocation_id": "dev-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "1,2"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "3"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "dev-2",
+      "conversation": [
+        {
+          "invocation_id": "dev-2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": " 2,3 "
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "5"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "dev-3",
+      "conversation": [
+        {
+          "invocation_id": "dev-3",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "-2,1"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "-1"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "dev-4",
+      "conversation": [
+        {
+          "invocation_id": "dev-4",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "x,1"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "ERR"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

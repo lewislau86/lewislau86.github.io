@@ -1,0 +1,14 @@
+$ step migrate  (exit 0)
+  migrated, session schema version 3
+$ step turn first --crash before-tool  (exit 74)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [assistant] call    id=scripted_tc_1_0 append_audit {"line":"report delivered"}
+$ step inspect  (exit 0)
+  events=4 unanswered=["append_audit"] audit_lines=0
+$ step recover  (exit 0)
+  [recover] append_audit -> outcome_unknown
+  recovered=1
+$ step inspect  (exit 0)
+  events=5 unanswered=[] audit_lines=0
+crash-before-tool: exit=74 unanswered=[append_audit] recovered=outcome_unknown then_unanswered=[] audit_lines=0

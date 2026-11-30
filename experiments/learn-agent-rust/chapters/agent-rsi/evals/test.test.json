@@ -1,0 +1,151 @@
+{
+  "eval_set_id": "sum-test",
+  "name": "逗号分隔求和 · test",
+  "description": "测试集：选择结束后只审计一次。题目全部公开，只是按调用路径隔开。",
+  "eval_cases": [
+    {
+      "eval_id": "test-1",
+      "conversation": [
+        {
+          "invocation_id": "test-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": " 8,9 "
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "17"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "test-2",
+      "conversation": [
+        {
+          "invocation_id": "test-2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": ""
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "ERR"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "test-3",
+      "conversation": [
+        {
+          "invocation_id": "test-3",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "2,,3"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "ERR"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "test-4",
+      "conversation": [
+        {
+          "invocation_id": "test-4",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "-2147483648,-1"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "ERR"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "test-5",
+      "conversation": [
+        {
+          "invocation_id": "test-5",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "-10,5"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "-5"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "test-6",
+      "conversation": [
+        {
+          "invocation_id": "test-6",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "2147483647,0"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "2147483647"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

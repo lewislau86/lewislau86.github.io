@@ -1,0 +1,10 @@
+submit-and-poll: runs=[completed@1:完成] model_calls=2 scans_started=1 scans_finished=1
+cancel-queued: runs=[cancelled@0:-] model_calls=0 scans_started=0 scans_finished=0
+cancel-running: runs=[cancelled@1:-] model_calls=1 scans_started=1 scans_finished=0
+late-cancel: runs=[completed@1:完成] model_calls=2 scans_started=1 scans_finished=1
+capacity: runs=[completed@1:完成,completed@1:完成,completed@1:完成] model_calls=6 scans_started=3 scans_finished=3 peak=2
+tool-failure: runs=[completed@1:扫描失败] model_calls=2 scans_started=0 scans_finished=0
+model-retry: runs=[completed@2:完成] model_calls=3 scans_started=1 scans_finished=1
+shutdown: runs=[completed@1:完成,queued@0:-] model_calls=2 scans_started=1 scans_finished=1
+crash-resume: runs=[completed@2:结果不确定] model_calls=2 scans_started=1 scans_finished=0
+unknown-run: runs=[] model_calls=0 scans_started=0 scans_finished=0

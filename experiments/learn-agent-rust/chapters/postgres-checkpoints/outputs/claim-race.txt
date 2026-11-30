@@ -1,0 +1,8 @@
+$ step migrate  (exit 0)
+  migrated, session schema version 3
+[lab] enqueued one run
+$ 3 processes at once: step claim
+  (exit 0) claimed=no
+  (exit 0) claimed=no
+  (exit 0) claimed=yes
+claim-race: workers=3 claimed=1

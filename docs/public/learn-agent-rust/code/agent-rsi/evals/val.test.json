@@ -1,0 +1,103 @@
+{
+  "eval_set_id": "sum-val",
+  "name": "逗号分隔求和 · val",
+  "description": "验证集：挑选候选（反复使用，实际上也是调优集）。题目全部公开，只是按调用路径隔开。",
+  "eval_cases": [
+    {
+      "eval_id": "val-1",
+      "conversation": [
+        {
+          "invocation_id": "val-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": " 5, 6"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "11"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "val-2",
+      "conversation": [
+        {
+          "invocation_id": "val-2",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "7,q"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "ERR"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "val-3",
+      "conversation": [
+        {
+          "invocation_id": "val-3",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "2147483647,1"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "ERR"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "val-4",
+      "conversation": [
+        {
+          "invocation_id": "val-4",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "3,-3"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "0"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

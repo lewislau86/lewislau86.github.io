@@ -1,0 +1,13 @@
+--- init scan
+[board] scan:pending
+--- advance
+[advance] enqueue scan: created
+[board] scan:queued
+--- work
+[work] claimed scan attempt=1 epoch=1
+[work] finished scan: completed
+--- advance
+[board] scan:done
+--- submit scan
+[submit] scan: existing(completed)
+redo-after-done: board=[scan:done] runs=[scan:completed@1] outputs=1

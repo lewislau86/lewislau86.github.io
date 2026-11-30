@@ -1,6 +1,6 @@
 ---
 title: "第 30 章：自主任务领取"
-description: "从两个执行者争抢同一份日报出发，用真实 SQLite 和独立进程验证原子领取、租约续期、过期接管与旧执行者拒写。"
+description: "几个工作者进程各跑一个 ADK-Rust 3.0 的 DurableWorker，从同一个 SQLite 运行队列领取：一次只给一个进程、心跳续租、被杀或卡住后由别的进程接管；卡住的旧执行者醒来什么都写不进会话，但工具里已经发出的写照样落地，所以应用资源要用 LeaseStore 的纪元，在写入端挡住旧持有者。"
 pageClass: learn-agent-rust-course
 prev:
   text: 第 29 章 · 团队协作协议
@@ -12,23 +12,27 @@ next:
 
 # 第 30 章：自主任务领取
 
-[课程总览](./index.md) · [上一章：团队协作协议](./team-protocols.md) · [下一章：工作区隔离](./worktree-isolation.md)
+[课程总览](./index.md) · [上一章](./team-protocols.md) · [学习路径](./learning-path.md#r17) · [下一章](./worktree-isolation.md)
 
 ::: tip 本章学习目标
-- 解释为什么“先查待办、再标记运行”必须处于同一个存储事务。
-- 使用执行者身份、领取代次与租约，验证续期、接管和旧结果拒写。
-- 区分任务所有权与业务幂等，用一次退出重放观察外部动作的重复窗口。
+- 让几个工作者进程从同一个运行队列自己认领工作：一次只给一个进程，活着的执行者靠心跳续租，别人认领不走。
+- 验证执行者被杀、被卡住以后，别的进程什么时候接管、接着做什么，旧执行者醒来以后还能写进什么。
+- 分清框架挡得住的写（运行队列、会话事件）和挡不住的写（工具已经发出去的外部写入），用 `LeaseStore` 的纪元在写入端挡住旧持有者。
 
-**前置：** [第 25 章的持久化任务](./task-system.md)和[第 29 章的协议身份](./team-protocols.md)。本章会直接解释用到的身份概念；配套工程可独立运行。
+**前置：** [第 25 章：持久化任务系统](./task-system.md)（纪元与接管）、[第 26 章：后台任务](./background-tasks.md)（`DurableWorker`）。
 
-**实践方式：** [下载本章 Rust 工程](/learn-agent-rust/autonomous-workers-lab.zip)，使用 Rust、Cargo 和系统 C 编译器。SQLite 随 rusqlite 编译，无需数据库服务或模型密钥。
+**实践方式：** 下载<a href="/learn-agent-rust/autonomous-workers.zip" download>完整 autonomous-workers.zip</a>，按[第 1 节](#hands-on)取一次 ADK-Rust 源码后运行；无需模型密钥，SQLite 随工程编译（需要 C 编译工具）。
 :::
 
-任务板里有一条“整理日报”。worker-a 和 worker-b 几乎同时看到它还没开始，于是都动手了。即使两人都认真完成了任务，系统也收到了两份报告。
+::: info 本章已迁移到 ADK-Rust 3.0
+旧版用 rusqlite 自己写领取队列：`BEGIN IMMEDIATE` 里选出并标记任务、执行者身份加领取代次、租约续期与过期接管、旧代次拒写、有限领取次数，以及独立业务库里的重放与去重，可从 git 标签 `learn-agent-rust-v1` 取得。新版的认领、续租、接管、旧纪元拒写都交给 ADK-Rust 的 `SqliteRunStore` 与 `DurableWorker`；应用自己的资源用 `LeaseStore`。[对应表](#old-scenarios)列出了场景的变化。
+:::
 
-给任务加上 owner，问题会消失吗？如果两个进程都先读取 pending，再分别写入自己的名字，它们仍可能都以为自己领取成功。再往前走一步：A 真正领取了，却在工作中失联，B 什么时候可以接管？A 随后恢复，又能否把旧结果覆盖回来？
+第 26 章的工作者在一个进程里跑。现在用户的代码库多了，一台机器上起了几个工作者进程，都盯着同一个队列：“扫描 api 并写报告”。
 
-本章沿这份日报向前走：先把领取变成一个原子操作，再给领取凭证加上截止时间和代次，最后检查业务动作重放。这里的“自主”指执行者自己从队列选择可领取的工作；任务选择由程序规则完成。
+几个进程同时看到这一条，会不会都动手？一个进程扫描到一半被运维杀掉了，这一条由谁接着做、什么时候接？更麻烦的是没死、只是卡住的进程：它停了十几秒，别人已经接管做完了，它醒过来以后，接着把自己那一半做完、把结果写回去，会发生什么？
+
+第 25 章已经从运行队列这一层回答过一部分：认领时纪元加一，旧纪元的写入被拒。这一章让真正的工作者进程去跑，看框架在哪些地方把旧执行者挡住，又在哪里挡不住。
 
 <LearnAgentRustMap active="autonomous-workers" />
 
@@ -38,277 +42,196 @@ next:
 
 <!-- experiment-library:end -->
 
-## 1. 领取以后，执行者拿到了什么？
-
-[第 25 章](./task-system.md)把任务依赖、尝试次数与运行状态保存到了文件，但采用单执行者规则。本章建立独立 SQLite 小工程，集中验证多个进程共享任务所有权。它没有迁移第 25 章的 JSON 数据，也没有接入团队邮箱或图会话。
-
-假设 A 在实验时间 100 秒领取 report，租约长度为 10 秒。它拿到的记录包含：
-
-| 字段 | 首次领取后的值 | 回答的问题 |
-| --- | --- | --- |
-| id | report | 这是哪一项业务任务？ |
-| state | running | 任务当前处于哪个阶段？ |
-| owner | worker-a | 当前登记的执行者是谁？ |
-| token | 1 | 这是这项任务的第几代领取？ |
-| lease_until | 110 | 在哪个时刻开始允许接管？ |
-| max_claims | 3 | 最多允许领取几次，包括首次领取？ |
-
-`id` 在任务生命周期内不变，`token` 每次领取或接管都增加。租约是有截止时间的所有权：本例约定 **`now < lease_until` 时有效，恰好相等时已到期**。
-
-![同一项任务先由 A 以代次 1 领取，到期后 B 以代次 2 接管；新旧领取具有不同凭证。](/learn-agent-rust/figures/r17-lease-takeover.svg)
-
-按箭头读：100 秒首次领取，109 秒尚未到期，110 秒可接管。图中的时间和代次来自 restart-takeover 场景。接管改变当前凭证，任务 ID 保持不变；截止时间本身不会终止 A 的进程。
-
-::: info 源码、输出和实验范围
-正文片段直接导入 <a href="/learn-agent-rust/code/autonomous-workers/src/queue.rs" download>queue.rs</a>、<a href="/learn-agent-rust/code/autonomous-workers/src/main.rs" download>main.rs</a> 和 <a href="/learn-agent-rust/code/autonomous-workers/src/effects.rs" download>effects.rs</a>。完整 import、依赖锁文件和运行说明都在[学习包](/learn-agent-rust/autonomous-workers-lab.zip)中，也可查看 [GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/tree/master/docs/public/learn-agent-rust/code/autonomous-workers)。
-
-本次使用 Rust 1.99.1、rusqlite 0.37.0 与随其编译的 SQLite 3.50.2。实验真实访问本机数据库、启动独立进程；大部分时间值由测试注入，真实系统时钟入口另有核对。没有模型请求、多机数据库服务或常驻 worker。
+::: info 本章实验状态
+工作者场景里，每个工作者都是程序另起的一个子进程，各跑一个 ADK-Rust 的 `DurableWorker`；运行队列、会话、动作账本都是真实的 SQLite 实现，放在同一个文件里共用。这些场景用真实时钟和 2 秒的租约，进程被杀用 SIGKILL，“卡住”是工具里同步等待、整个进程停住。轨迹只打印与进程先后无关的结果，连跑两次逐字节相同。租约场景用 `SqliteLeaseStore` 和注入的时钟：摘要和轨迹里每一步的时刻写在脚本里，`lease` 子命令由命令行 `--at` 给出。模型是按规则回复的替身，扫描工具写真实文件。几个进程都在同一台机器上，没有演示多机和网络分区。
 :::
 
-### 数据库保存哪些约束？
+## 1. 先运行：八个场景 {#hands-on}
 
-<<< @/public/learn-agent-rust/code/autonomous-workers/src/queue.rs#schema
+下载并解压工程，先取一次 ADK-Rust 源码再运行：
 
-pending 任务尚未领取，代次为 0，没有 owner 或截止时间；running 必须有正代次和租约；done 还必须有结果。完成后保留最后一份领取信息，便于检查结果来源。
+```sh
+cd autonomous-workers
+python3 fetch-adk-rust.py ../adk-rust    # 需要 git 与 GitHub 访问；不行时加 --method cdn
+cargo run --locked
+```
 
-任务 ID 是主键，本例没有删除或复用命令。代次按任务单调增加，不在不同任务之间比较；任务身份如果被删掉重建，旧凭证的解释就可能发生变化，需要额外的身份规则。
+编译时会看到 adk-core 的 3 条弃用警告（上游固定 Rust 1.95.0，本课程用 1.99.1），不影响运行和检查。工作者场景要等租约真的过期，全部跑完约 10 秒。
 
-## 2. 两个进程同时来，如何只让一个领取？
+<<< @/public/learn-agent-rust/outputs/r17-summary.txt
 
-先想象一个容易出错的顺序：A 查到 pending，B 也查到 pending；A 写 owner=a，B 再写 owner=b。最后数据库只有 B 的名字，但 A 可能已经在执行。这正是“最终只有一行”和“只有一个成功领取者”的区别。
+前五行是工作者场景：`runs` 是运行最后的状态，写成“状态@尝试次数:回答的开头”；`scans` 是扫描工具开始了几次，`reports` 是报告文件写了几次（都按工具自己记的效果日志数）。后三行是租约场景：`grants` 是每次授予的“持有者:纪元”，`refused` 是被拒的操作数，`report` 是报告最后停在谁、哪个纪元。
 
-本例把读取候选、更新 owner、增加 token、设置截止时间放在同一个 SQLite 写事务中：
+## 2. 每个进程一个工作者，共用一个文件
 
-<<< @/public/learn-agent-rust/code/autonomous-workers/src/queue.rs#transaction
-
-`BEGIN IMMEDIATE` 在读取候选之前尝试取得写事务，竞争写者返回忙。具体事务语义见 [SQLite 事务文档](https://www.sqlite.org/lang_transaction.html)。`busy_timeout=0` 使本例立即返回 store_busy，由外层按预算决定是否重试；数据库事务没有覆盖报告生成过程。
-
-真正的领取函数如下：
-
-<<< @/public/learn-agent-rust/code/autonomous-workers/src/queue.rs#claim
-
-候选有两类：从未执行的 pending，或者租约已到期的 running；还必须满足 token 小于 max_claims。候选按 ID 排序，只取一个。UPDATE 再检查一次这些条件，并要求影响行数为 1。
-
-**成功提交后，调用方才开始业务动作。** 如果没有候选，返回 empty；如果没拿到写事务，返回 store_busy。empty 表示这次没有可领取项，既可能是队列为空，也可能是任务正在运行、已经完成或领取次数耗尽。
-
-![四个进程竞争同一项任务，在原子写事务下只有一个领取成功，其余返回空或忙。](/learn-agent-rust/figures/r17-atomic-claim.svg)
-
-沿箭头看，事务提交是业务动作的准入边界；图中的成功数和重试数来自四进程竞争记录。
-
-### 用四个真实进程竞争
-
-验证器先让四个进程都输出 ready，停在进入写事务之前；随后通过各自 stdin 放行。它检查四个 PID 确实不同，最终恰好一条 claimed，数据库 owner 与胜者一致、token=1。
-
-<<< @/public/learn-agent-rust/outputs/r17-race-four.txt
-
-上面的 race_verified 是验证器核对摘要。胜者名字，以及另三个进程得到 empty 还是 store_busy，由系统调度决定，因此只固定成功数和持久化结果。随后四个新进程各重试一次，都得到 empty，没有再次领取有效租约。
-
-held-write-lock 场景另把一个进程停在“已更新、未提交”处：普通读取仍看到 pending，竞争写入返回忙；第一个进程提交后，下一次领取才看到有效租约。实验使用管道检查点组织顺序，没有用固定 sleep 猜测是否发生竞争。
-
-## 3. 原执行者没退出，只是暂停了
-
-A 领取后暂停很久，数据库不会知道它是退出、卡住还是暂时没有响应。租约给接管规定了时间边界，而 token 给旧结果规定了身份边界。
-
-先看最简单的跨进程接管：
-
-<<< @/public/learn-agent-rust/outputs/r17-restart-takeover.txt
-
-每次 CLI 调用结束就是一次进程退出。新进程 B 在 109 秒仍领不到任务，110 秒接管成功并获得 token=2，随后可以完成。
-
-### A 醒来后，用什么条件拒绝它？
-
-提交完成结果必须同时满足：任务仍为 running、owner 相同、token 相同、租约仍有效。
-
-<<< @/public/learn-agent-rust/code/autonomous-workers/src/queue.rs#complete
-
-这里的 token 是代次凭证，也常被称为 fencing token：存储端检查代次，让过时执行者的写入无法覆盖当前任务记录。本例的保护范围就是这个 UPDATE；只有实际校验凭证的存储端才受保护。
-
-stale-live-process 场景并非只在一个进程里修改变量。验证器启动一个携带 A 旧凭证的完成进程，让它停在写事务之前，保持存活；B 在到期时接管后，再放行 A。
-
-<<< @/public/learn-agent-rust/outputs/r17-stale-live-process.txt
-
-A 返回 lease_rejected。验证器还比较拒绝前后的完整任务行与 last_now，确认没有覆盖 B 的状态；最后 B 用 token=2 成功完成。
-
-### 为什么只核对 owner 不够？
-
-进程重启后仍可能叫 worker-a。如果同一个名字再次领取，新旧 owner 完全一样。本例 same-name 场景让 worker-a 在到期后拿到 token=2，再用 token=1 尝试完成和续租，两次均被拒绝。
-
-![同名执行者的新旧领取靠代次区分；完成更新还必须检查状态与租约，任一条件不符都拒绝。](/learn-agent-rust/figures/r17-fenced-writes.svg)
-
-左边是请求携带的身份，右边是任务当前状态。先比较 owner，再比较 token，最后检查状态与时间。即使名字相同，代次不相同仍会被拒绝；这不是用户认证，凭证由可信应用传入。
-
-## 4. 工作还没做完，如何续租？
-
-如果 A 能正常继续，它可以在到期之前请求延长租约：
-
-<<< @/public/learn-agent-rust/code/autonomous-workers/src/queue.rs#renew
-
-续租核对同一套身份与有效期，并要求新截止时间严格晚于旧值。它保留 token，表示仍是同一次领取；接管才增加代次。超过有效期后，即使暂时没有 B 接管，A 也不能迟到续租或完成。
-
-<<< @/public/learn-agent-rust/outputs/r17-renewal.txt
-
-A 在 100 秒领取到 110 秒，105 秒用 ttl=10 续到 115 秒。B 在旧截止时间 110 秒仍领不到，115 秒才接管。新截止时间按“本次 now + ttl”计算，而非在旧截止时间上累加。
-
-late-renewal 还检查了迟到续租、缩短或重复截止时间、错误 owner；expiry-boundary 检查恰好到期时完成被拒绝。所有失败都回滚，不消耗新的领取代次。
-
-本工程由调用者显式调用 renew，没有后台心跳线程。接入长期执行器时，应用需要安排续租，失去租约后停止后续动作，并处理已开始的动作结果；仅记录一个截止时间不会自动完成这些工作。
-
-### 时间由谁说了算？
-
-<<< @/public/learn-agent-rust/code/autonomous-workers/src/queue.rs#clock
-
-传入 now 时，它是秒级逻辑时间夹具，让到期边界可以重现；省略或设为 null 时，在获得写事务之后读取主机 Unix 秒。领取、续租和完成各自检查时间，成功操作会保存 last_now，包括返回 empty 的扫描。
-
-如果 now 比上次成功操作早，返回 clock_regression。本例选择拒绝回拨，直到时钟追上或由操作者处理；失败操作整体回滚，因此不会推进 last_now。主机时钟大幅前跳仍可能使租约提早到期，这个检查没有解决全部时钟问题。
-
-system-clock 场景省略 now，验证领取和完成实际读到了主机调用前后范围内的秒数，截止时间等于本次秒数加 ttl。它是一次真实时钟核对，过期接管的边界仍由固定时间实验覆盖。生产入口应由可信存储或服务提供统一时间，不能让任意 worker 自报未来时刻。
-
-## 5. 接管可以一直重试吗？
-
-每次成功领取，包括接管，都消耗一次 max_claims。续租不会增加代次，完成后的任务不会重新领取。claim-budget 把上限设为 2：
-
-<<< @/public/learn-agent-rust/outputs/r17-claim-budget.txt
-
-两次租约都到期后，第三个执行者得到 empty。记录仍保留 running、最后 owner 和 token=2；它需要调用方检查并对账，而不是自动变成 done。本例没有另外引入失败状态或自动重试队列。
-
-这项上限约束的是领取次数，不代表模型、工具、续租或整个运行的总预算。接回 Agent 驱动器时，仍需遵守[第 24 章](./error-recovery.md)的累计预算。本例按 ID 选择候选，也没有优先级、公平轮转或依赖图；这些是独立的调度策略。
-
-| 教学限制 | 本例约定 |
-| --- | --- |
-| 保存任务数 | 最多 32 条，没有自动清理。 |
-| max_claims | 1–8 次，首次领取包含在内。 |
-| ttl | 1–3600 秒。 |
-| 时间 | 0–4,000,000,000 Unix 秒，成功操作不倒退。 |
-| 任务与执行者 ID | 最多 40 个 ASCII 字母、数字、下划线或短横线。 |
-| 标题 / 结果 | 分别最多 160 / 512 个 UTF-8 字节。 |
-
-## 6. 领取事务提交前后退出，会留下什么？
-
-如果程序写入 owner 后、事务提交前退出，重启应看到未领取；如果已经提交、但返回确认前退出，重启应看到有效租约。不能仅凭非零退出码决定立即重试。
-
-exit-before-commit 在更新后、提交前直接以 73 退出。新进程检查任务行和 last_now 都保持原值，重试获得 token=1。exit-after-commit 以 74 退出时，owner、token=1 和截止时间都已经保存；另一个进程当场重试得到 empty，到期后才能以 token=2 接管。
-
-<<< @/public/learn-agent-rust/outputs/r17-exit-after-commit.txt
-
-本例没有为“提交成功但确认丢失”增加领取请求去重身份，选择重新查询并等待租约边界。存储的进程退出恢复依据见 [SQLite 原子提交说明](https://www.sqlite.org/atomiccommit.html)；这次没有切断供电或模拟硬盘损坏。
-
-## 7. 任务只允许一个当前 owner，报告也只生成一次吗？
-
-现在把领取接上一项真实本地动作。work 命令领取 report，在**另一份 SQLite 文件**中写一份报告，然后把任务标记完成：
+<<< @/public/learn-agent-rust/code/autonomous-workers/src/main.rs#stores
 
 <<< @/public/learn-agent-rust/code/autonomous-workers/src/main.rs#worker
 
-任务标题只是显示文本，程序没有把它当命令执行。业务动作是固定的本地服务夹具，单次 work 最多处理一项任务，没有自动轮询循环；真实时钟模式下完成前会重新采样时间，实验传入 now 时则复用同一夹具值。
+每个工作者进程打开同一个 SQLite 文件，建自己的 `DurableWorker`。租约 2 秒，框架每 `租约/3`（约 0.67 秒）心跳一次。`worker_process` 调用 `run_next`：认领一个运行，交给 Agent 执行到这次尝试结束。没得认领时它返回 `None`；中途丢了租约，它也返回 `None`，所以程序看这个进程里的扫描有没有开始过，来区分这两种情况。
 
-让 A 在业务事务成功、任务完成更新之前退出。B 在租约到期后接管，再做同一件事：
+接管要用到三样东西：运行队列（谁在做、第几个纪元）、会话（做到哪了）、动作账本（哪些写操作开始了却没有结果）。第 26 章它们在一个进程的内存里；这里换成 SQLite，别的进程才读得到。
 
-<<< @/public/learn-agent-rust/outputs/r17-effect-replay.txt
+## 3. 四个进程抢一个运行
 
-业务库 calls 有两行、reports 也有两行；队列最终只有一个 done，最后 token=2。A 的业务事务已经提交，租约到期并不会撤回那份报告。
+`race` 入队一个运行，同时起四个工作者进程，每个认领一次：
 
-### 把去重放到实际产生业务结果的一端
+<<< @/public/learn-agent-rust/outputs/r17-race.txt
 
-保持同样的任务、领取时间和退出点，只改变业务服务的 dedupe 开关。服务用稳定身份 report:report 记录这项操作，去重键与报告在自己的事务内一起提交：
+一个进程认领到并做完，另外三个都没得认领。谁认领到每次可能不同，所以轨迹只打印数目。认领是运行队列的一次原子操作：SQLite 用 `BEGIN IMMEDIATE` 保证同一时刻只有一个写者，查出可认领的运行和把它标成“执行中、纪元加一”在同一个事务里（第 25 章）。`share-queue` 是三个进程一直认领到队列空：六个运行各做了一次，没有一个被做两遍（轨迹只打印总数，不打印每个进程分到几个）。
 
-<<< @/public/learn-agent-rust/code/autonomous-workers/src/effects.rs#effect
+## 4. 活着就续租
 
-身份采用 `report:<task_id>`，不带 token。否则每次接管都会得到新的业务身份，反而绕过去重。本例任务 ID 不删除、不复用，且同一业务库中的 ID 必须唯一；真实系统还要纳入业务范围、版本和参数一致性检查。
+`renewal` 的扫描要 5 秒，比 2 秒的租约长。扫描进行到 2.5 秒时，另起 worker-b 来认领：
 
-![相同的业务成功后退出窗口下，关闭去重产生两份报告，开启业务端稳定身份去重后仍调用两次但只产生一份。](/learn-agent-rust/figures/r17-effect-replay.svg)
+<<< @/public/learn-agent-rust/outputs/r17-renewal.txt
 
-两列只改变去重开关，最终任务代次都是 2。看清“调用次数”和“业务结果数”两行：开启去重仍发生两次调用，只在这个本地业务事务中保留一份报告。去重不是停止旧进程，也不校验它是否持有当前租约。
+worker-b 认领不到：worker-a 的扫描在异步等待，心跳照常每 0.67 秒续一次租约，租约一直没过期。能不能认领只看租约，不看这个运行做了多久，所以慢活不需要把租约设得比最长的活还长，只要心跳不停。
 
-<<< @/public/learn-agent-rust/outputs/r17-effect-dedupe.txt
+心跳和 Agent 的执行在同一个任务里轮流推进：工具要是同步阻塞线程（比如本章 `stall` 模式的同步等待、一次很重的同步计算），心跳也跟着停了，哪怕运行时有多个线程。慢的同步工作要放进 `spawn_blocking`，让出线程给心跳。
 
-每次实验使用全新数据库并固定一种模式，混用开关不在协议内。这是两个本机数据库之间的重放实验，没有网络、真实外部服务或分布式事务。更完整的操作身份、参数冲突、Outbox 和对账见[专题 2：外部操作的可靠性](./side-effect-reliability.md)。
+## 5. 被杀以后
 
-## 8. 动手实验与验证清单
+`kill-takeover` 里 worker-a 扫描开始后被 SIGKILL：
 
-解压学习包，进入 autonomous-workers-lab。README 提供完整的领取、续租、旧凭证拒写和业务重放命令。先用一套全新文件运行：
+<<< @/public/learn-agent-rust/outputs/r17-kill-takeover.txt
 
-```sh
-cargo test --locked
-cargo run --locked -- tasks.db '{"op":"init"}'
-cargo run --locked -- tasks.db '{"op":"add","id":"report","title":"整理日报","max_claims":3}'
-cargo run --locked -- tasks.db '{"op":"claim","owner":"worker-a","now":100,"ttl":10}'
-cargo run --locked -- tasks.db '{"op":"claim","owner":"worker-b","now":110,"ttl":10}'
-cargo run --locked -- tasks.db '{"op":"complete","id":"report","owner":"worker-a","token":1,"now":111,"result":"旧结果"}'
-cargo run --locked -- tasks.db '{"op":"complete","id":"report","owner":"worker-b","token":2,"now":111,"result":"已核对"}'
-cargo run --locked -- tasks.db '{"op":"show"}'
-```
+1. 刚杀掉时，运行还是 `running`、纪元 1。worker-b 马上来认领，认领不到：租约还没过期，框架无从知道 worker-a 是死了还是只是慢。
+2. 2.5 秒后租约过期，worker-b 认领到，纪元 2。它接着原来的会话做：会话里有一个发出了却没有结果的 `scan_repo` 调用，动作账本记着它开始了、没有结束，于是答成 `outcome_unknown`（“可能已经生效，先核对再调用”），不再执行一次。
+3. 模型据此回答“结果不确定”，运行 `completed@2`。效果日志里只有 worker-a 的一次“started”，没有报告：扫描确实没做完，但接管的一方只能知道“结果未知”。
 
-旧凭证的完成命令故意返回退出码 1；继续执行下一行即可。首次编译需要下载固定依赖，运行实验只访问本地文件。
+这和第 26 章的 `crash-resume` 是同一件事，只是换成了真的进程和真的 SQLite：被杀的进程内存里的东西全没了，接管靠的是它写进运行队列、会话和账本里的记录。
 
-以下结果表由验证器生成。每轮 25 个场景，共 169 个独立 CLI 进程；12 个 Rust 单元测试与 Clippy 另计。验证器实际解压最终下载包，在另一个编译目标目录离线构建，并重跑全部场景。
+## 6. 卡住以后醒来
+
+最难的是没死的执行者。`stall-fenced` 里 worker-a 在扫描里同步卡住（整个进程停住，心跳也停了），2.5 秒后 worker-b 接管做完；然后 worker-a 醒来：
+
+<<< @/public/learn-agent-rust/outputs/r17-stall-fenced.txt
+
+醒来的 worker-a 先把扫描剩下的部分做完，写了报告文件，工具返回。接下来框架拦住了它：`DurableWorker` 给 Agent 运行装了一道租约栅栏（第 25 章的栅栏，这里由工作者自己检查），在每次模型调用、工具调用之前和之后检查“最后一次成功发出的心跳离现在是否还不到一个租约时长”。worker-a 停了好几秒，检查不通过，栅栏就再也不返回，并把租约标成丢失；工作者随即丢下这次尝试，`run_next` 返回 `None`（心跳若先收到 `run_store.stale_epoch`，结果一样）。会话事件在它醒来前后都是 5 个，运行队列里还是 worker-b 写的 `completed@2`。worker-a 根本没走到结束这一步；就算走到了，结束运行的写入也带着纪元 1，会被运行队列拒绝，这是第二道防线，本场景没有用到。
+
+可是报告文件 `reports/api.txt` 写着“written by worker-a”。这次写入发生在工具内部，在栅栏检查之前就已经落地了。框架挡住的是运行队列的写（都带纪元）和会话事件（要过栅栏）。工具对外部世界的写，框架看不到，也就挡不住。
+
+还有一处要知道：工具返回以后、过栅栏之前，框架会先在动作账本里记下这次调用的结果。所以醒来的 worker-a 很可能把账本里 `scan-api` 那一条记成成功，而会话里 worker-b 已经把它答成了 `outcome_unknown`。这一步和心跳谁先完成不确定，本章没有打印账本，只从代码顺序推断。
+
+这里只有 worker-a 写了报告，因为接管时不会重做没结果的调用，替身模型拿到 `outcome_unknown` 也就停了；结果只是“报告出现在接管方说‘结果不确定’之后”。如果接管方核对以后决定重新扫描、写了新报告，醒来的旧执行者就会用旧结果把它覆盖掉。要挡住这种写，只能让写入的那一端自己认纪元。
+
+## 7. 写入端认纪元：LeaseStore
+
+运行队列的纪元只管运行队列里的写。应用自己的资源（这里是一份报告）要用 adk-core 的 `LeaseStore`：给资源名授予有期限的租约，每次授予纪元加一。本章把这一半单独做成脚本化的租约场景；上面的 `scan_repo` 没有用它，把两者接起来（工具写报告前先获取租约、写时带上纪元）留作练习。
+
+<<< @/public/learn-agent-rust/code/autonomous-workers/src/main.rs#lease
+
+`write_report` 是本章应用自己的写入端：记下见过的最大纪元，比它小的写入一律拒绝。`lease-takeover`：
+
+<<< @/public/learn-agent-rust/outputs/r17-lease-takeover.txt
+
+a 拿到纪元 1，b 来获取被拒；a 写了一次报告（纪元 1）。a 的 30 秒租约过期后 b 获取到纪元 2，写了报告。这时 a 回来：续租被 `LeaseStore` 拒绝（`lease.stale_epoch`），写报告被写入端拒绝（1 小于 2），释放什么都不做（它的纪元已经不是当前的；程序先查当前持有者再释放，据此打印 `no-op`）。之后 c 获取到纪元 3。纪元从不重复：资源释放以后存储仍留着记录，下一次授予接着往上数。
+
+验证脚本把其中几步拆成独立进程再跑一遍，结果相同：
+
+<<< @/public/learn-agent-rust/outputs/r17-disk.txt
+
+**同一个名字重启。** `lease-same-owner` 里 a 重启后用同一个名字再获取（`a#2` 表示 a 的第二次启动）：所有者是自己，照样授予，纪元变成 2。旧的那次启动续租被拒。但它紧接着写报告，被接受了：写入端只认见过的最大纪元，`a#2` 还没写过，写入端只见过 0。等 `a#2` 用纪元 2 写过以后，旧的纪元 1 再写才被拒绝。所以纪元要在每一次写里都带上，写入端拿到新纪元越早，旧持有者能写进来的窗口越小。
+
+<<< @/public/learn-agent-rust/outputs/r17-lease-same-owner.txt
+
+**过期了但没人获取。** `lease-expired-renew` 里 a 的租约过期 15 秒才来续租，没人获取过，续租成功，纪元还是 1；释放以后再续租就被拒绝了，b 获取到纪元 2。过期不等于作废：过期期间 `current()` 查不到持有者，但资源的纪元没变，原持有者还能续上。只有纪元变了（别人获取、或者同一个所有者重新获取）或者自己释放，旧租约才作废。
+
+![左边是多个工作者进程共用一个运行队列：一次只有一个进程认领到，心跳续租，被杀或卡住后租约过期由别的进程接管，没有结果的调用答成结果未知；右边是卡住的旧执行者醒来以后，会话事件和运行队列的写被框架挡住，但工具里已经发出的文件写入照样落地，所以应用资源用 LeaseStore 的纪元，由写入端拒绝旧纪元。](/learn-agent-rust/figures/r17-fenced-ownership.svg)
+
+左边是框架管的认领、续租与接管，右边是旧执行者醒来以后哪些写被挡住、哪些要写入端来挡；底部是其中几个场景的实际结果。
+
+### 全部场景的实际结果
 
 <!-- r17-results:start -->
 
-| 场景 | 独立 CLI 进程 | 拒绝 / 退出 / 核对摘要 |
-| --- | --- | --- |
-| `normal` | 7 | `lease_rejected` |
-| `restart-takeover` | 6 | 通过 |
-| `renewal` | 6 | 通过 |
-| `expiry-boundary` | 5 | `lease_rejected` |
-| `late-renewal` | 6 | `lease_rejected` |
-| `stale-live-process` | 6 | `lease_rejected` |
-| `same-name` | 7 | `lease_rejected` |
-| `claim-budget` | 6 | 通过 |
-| `selection` | 6 | 通过 |
-| `empty` | 3 | 通过 |
-| `clock-regression` | 6 | `clock_regression` |
-| `invalid-input` | 13 | `invalid_command` / `invalid_credential` / `invalid_owner` / `invalid_result` / `invalid_task` / `invalid_time` / `invalid_ttl` / `lease_rejected` / `time_limit` |
-| `duplicate-id` | 5 | `duplicate_id` |
-| `task-limit` | 34 | `task_limit` |
-| `rollback` | 4 | `injected_failure` |
-| `exit-before-commit` | 5 | `exit=73` |
-| `exit-after-commit` | 6 | `exit=74` |
-| `held-write-lock` | 6 | `store_busy` |
-| `race-four` | 10 | `race_verified` |
-| `effect-replay` | 7 | `exit=75` |
-| `effect-dedupe` | 7 | `exit=75` |
-| `system-clock` | 4 | `system_clock_verified` |
-| `corrupt-store` | 1 | `store_error` |
-| `schema-version` | 2 | `schema_version` |
-| `missing-store` | 1 | `store_error` |
+| 场景 | 运行（状态@尝试:回答） | 扫描开始 | 报告写入 | 租约（持有者:纪元） | 被拒 | 报告（持有者@纪元） |
+| --- | --- | --- | --- | --- | --- | --- |
+| `race` | `[completed@1:完成]` | `1` | `1` | — | — | — |
+| `share-queue` | `[completed@1:完成×6]` | `6` | `6` | — | — | — |
+| `renewal` | `[completed@1:完成]` | `1` | `1` | — | — | — |
+| `kill-takeover` | `[completed@2:结果不确定]` | `1` | `0` | — | — | — |
+| `stall-fenced` | `[completed@2:结果不确定]` | `1` | `1` | — | — | — |
+| `lease-takeover` | — | — | — | `[a:1,b:2,c:3]` | `3` | `b@2` |
+| `lease-same-owner` | — | — | — | `[a:1,a#2:2]` | `2` | `a@2` |
+| `lease-expired-renew` | — | — | — | `[a:1,b:2]` | `1` | `-` |
 
 <!-- r17-results:end -->
 
-大部分输出文件包含 CLI 请求与 JSON 响应，键顺序和临时数据库路径经过归一化。process_exit 行由验证器依据真实退出码补录；竞争与系统时钟场景的末行是断言摘要，避免把不稳定的调度顺序或绝对时间当成固定输出。
+### 与旧版场景的对应 {#old-scenarios}
 
-仓库内复验：
+| 旧版（rusqlite 自写领取队列） | 新版（ADK-Rust） | 变化 |
+| --- | --- | --- |
+| `normal`、`race-four`、`selection`、`empty` | `race`、`share-queue` | 认领由 `SqliteRunStore` 完成；四个真实工作者进程抢一个运行；三个进程认领六个运行，只核对总数。 |
+| `renewal` | `renewal` | 续租由 `DurableWorker` 的心跳完成，不再手动调用。 |
+| `restart-takeover` | `kill-takeover` | 新增：进程被 SIGKILL，接管方用动作账本把没结果的调用答成 `outcome_unknown`。 |
+| `stale-live-process` | `stall-fenced` | 卡住的进程醒来：会话事件写不进，工具已经发出的文件写入照样落地。 |
+| `late-renewal`、`expiry-boundary` | `lease-expired-renew` | 过期但没人获取的租约还能续；释放的不能。边界时刻没有单独演示。 |
+| `same-name` | `lease-same-owner` | 同一个所有者再获取，纪元加一，旧的那次启动续租被拒；写入端在见到新纪元以后才拒绝它的写。 |
+| `effect-replay`、`effect-dedupe` | `stall-fenced`、`lease-takeover` | `stall-fenced` 演示旧执行者的外部写入照样落地；`lease-takeover` 演示写入端按纪元拒绝。旧版按业务键去重，见[专题 2](./side-effect-reliability.md)。 |
+| `claim-budget` | （无） | 认领次数上限是运行的 `max_attempts`（第 25 章 `recovery-exhausted`）。 |
+| `exit-before-commit`、`exit-after-commit`、`rollback`、`held-write-lock` | （无） | 认领在 SQLite 的一个事务里，由 adk-session 负责；进程退出在第 25 章的 `disk` 记录里演示过。 |
+| `system-clock` | 全部工作者场景 | 工作者场景本来就用真实时钟。 |
+| `clock-regression`、`invalid-input`、`duplicate-id`、`task-limit`、`corrupt-store`、`schema-version`、`missing-store` | （无） | 输入校验、表结构与幂等入队由框架负责（第 25 章）；本章没有演示。 |
+| 25 个场景、12 项测试 | 8 个场景、5 项测试（含 1 个起子进程的集成测试） | — |
+
+验证脚本把工程打包后在临时目录解压，在旁边放好 ADK-Rust 源码，运行格式、Clippy、5 项 Rust 测试和离线构建；摘要和 7 条详细轨迹各连跑两次必须逐字节相同，`disk` 记录由独立进程逐条生成，并把结果表写回正文。维护者在网站仓库根目录执行：
 
 ```sh
-python3 scripts/verify-agent-workers.py --check
+python3 scripts/fetch-adk-rust.py .cache/adk-rust    # 只需一次；或设 ADK_RUST_SRC
+python3 scripts/verify-agent-longrun-adk.py --lesson R17
 python3 scripts/generate-learn-agent-rust-figures.py --lesson R17
-npm run docs:build
+python3 scripts/verify-agent-longrun-adk.py --lesson R17 --check
 ```
 
-源码摘要、场景断言和配图数据保存在 scripts/data/learn-agent-rust/r17-results.json。--check 会重新执行并检查学习包与记录是否过期。
+## 框架替你做了什么、没做什么
 
-## 参考原图：从任务板到自主执行者
+| 框架做了 | 仍归应用 |
+| --- | --- |
+| 原子认领，认领时纪元加一；心跳续租；租约过期后别的进程接管。 | 让所有工作者共用持久的运行队列、会话和动作账本；选租约时长。 |
+| 运行队列的写都带纪元；Agent 运行每次模型调用、工具调用前后检查租约，过期就丢下这次尝试。 | 工具对外部世界的写，框架看不到，要在写入端处理；慢的同步工作放进 `spawn_blocking`，别让心跳停下。 |
+| 接管时把没结果的非幂等调用答成 `outcome_unknown`，不重做。 | 结果未知之后的核对：报告到底写没写、要不要重做。 |
+| `LeaseStore`：给任意资源名授予租约，纪元单调递增，旧持有者续租被拒。 | 写入端记下最大纪元并拒绝旧纪元；每一次写都带上纪元；把工具的写接到租约上。 |
 
-![参考课程的自主执行者从任务板领取工作，结合身份和待机机制推进任务。](/learn-agent-rust/figures/upstream/r17-autonomous-agents-overview.svg)
+<!-- adk-refs:start -->
 
-这是原样保留的 Python/Claude 教学图，接口和计数沿用上游。先看“选择任务 → 领取 → 工作”的主线，再对照本章 Rust 实验的事务、代次与租约。图中的待机或消息机制不在本章独立存储实验中验收。[参考章节](https://learn.shareai.run/zh/s17/) · [原图](https://learn.shareai.run/course-assets/s17_autonomous_agents/autonomous-agents-overview.svg) · [来源与许可](./architecture.md#reference-assets)。
+## 在 ADK-Rust 源码里
+
+本章的认领、心跳续租、接管、卡住的执行者被挡住，以及应用资源的租约，在 ADK-Rust 里分布在这几处：
+
+| 本章内容 | 源码位置 | 对照要点 |
+| --- | --- | --- |
+| 认领一次、执行到底 | [`adk-server/src/background/worker.rs` · `DurableWorker::run_next`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-server/src/background/worker.rs#L881-L895) | 认领一个运行并执行完这次尝试；没得认领、或者中途丢了租约，都返回 `None` |
+| 卡住的执行者 | [`adk-server/src/background/worker.rs` 第 48 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-server/src/background/worker.rs#L48) | 运行队列的每次写入都带纪元；Agent 运行还在每次模型调用、工具调用前后检查租约，过期就不再往下走 |
+| 租约栅栏 | [`adk-server/src/background/worker.rs` · `LeaseState::fence`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-server/src/background/worker.rs#L2168-L2174) | 最后一次成功发出的心跳离现在超过租约时长，就把租约标成丢失并永远不返回，工作者丢下这次尝试 |
+| 接管时回答没结果的调用 | [`adk-server/src/background/worker.rs` 第 1567 行](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-server/src/background/worker.rs#L1567) | 接管的工作者按动作账本把上一个进程没有结果的非幂等调用答成 `outcome_unknown`，再接着原来的会话 |
+| 应用资源的租约 | [`adk-core/src/lease.rs` · `LeaseStore`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-core/src/lease.rs#L71-L97) | 获取、续租、释放与当前持有者；每次授予纪元加一，同一个所有者再获取也加一 |
+| SQLite 里的获取 | [`adk-session/src/lease.rs` · `ACQUIRE`](https://github.com/zavora-ai/adk-rust/blob/98515241133d24f7e41f8fd272649035416a142f/adk-session/src/lease.rs#L44-L53) | 一条 `INSERT ... ON CONFLICT DO UPDATE ... WHERE` 语句：空闲、过期、已释放或者本来就是自己，才授予 |
+
+源码固定在 ADK-Rust `98515241133d`（3.0.0，2026-11-26，尚未发布到 crates.io）。本节由 `scripts/learn-agent-rust-adk-refs.py` 生成。
+
+<!-- adk-refs:end -->
 
 ::: warning 常见误区
-- 租约到期只是允许接管，旧进程可能仍在运行；失去所有权后停止动作，需要执行器和工具端配合。
-- token 只有被实际写入端校验才有效。本例保护任务表，业务库没有凭证检查；任务元数据拒写无法撤回外部结果。
-- owner 与注入 now 都来自可信调用方；本例没有身份认证、恶意 worker 防护或多机时钟协议。
-- 本章独立队列没有集成第 25 章依赖图、第 27 章调度器、第 29 章邮箱协议、框架会话或真实模型。SQLite 文件适用于本机实验，不代表共享网络文件系统或多机运行验收通过。
+- **以为“查到空闲再标记”可以分两步。** 两个进程会同时查到空闲；查和标记必须是一次原子操作，交给运行队列。
+- **把租约设得比最长的活还长。** 不必：心跳会续租。租约长短决定的是执行者死掉以后别人要等多久。但工具不能同步阻塞线程，否则心跳也停了。
+- **以为接管就是从头重做。** 接管方接着原来的会话做，没结果的写操作答成结果未知，不会再执行一次。
+- **以为框架挡住了旧执行者的所有写。** 它挡得住运行队列和会话事件；工具已经发出去的外部写入，要靠写入端认纪元。
+- **以为租约过期就作废。** 没人获取的过期租约还能续；只有纪元变了（别人获取或同一个所有者重新获取）或自己释放，旧租约才作废。
 :::
 
 <!-- transfer-thinking:start -->
 
 ## 迁移思考：所有权必须在写入处生效
 
-租约过期后旧 worker 醒来，应用层知道它过期就足够了吗？先给出你的判断，再展开下面的推演。
+工作者卡住、租约过期、别人已经接管，它醒来以后还能写进什么？先给出你的判断，再展开下面的推演。
 
 <details><summary>推演与应用</summary>
 
-在实际写入位置校验递增代次，让新 owner 接管后旧代次提交被拒；调度时检查一次不够。
+运行队列按纪元检查：旧纪元的结束、心跳被拒；框架还在每次模型调用和工具调用前后检查租约，过期就丢下这次尝试，会话里一条也写不进。但工具里已经开始的文件写入不经过这些检查，醒来的那一刻就落了地。要挡住它，写入端自己得认纪元：记下见过的最大纪元，比它小的一律拒绝。
 
-把所有权变成资源端可验证的条件，而非执行者自觉遵守的约定。
+分布式锁、主备切换、定时任务的领导者都一样：持有者以为自己还持有不算数，资源那一端能验证的纪元才算数。
 
 </details>
 
@@ -316,59 +239,56 @@ npm run docs:build
 
 <!-- transfer-thinking:end -->
 
-## 本章结论：把领取权和写入权一起约束
+## 本章结论
 
-本章用一个写事务决定谁成功领取，以执行者、代次和有效期约束后续续租与完成。租约给接管设置时间边界，代次让旧执行者的结果失效；有限领取次数保留故障现场，避免无限接管。
-
-任务所有权与业务结果分别核对。队列内只有一份当前凭证，外部动作仍可能在退出后重放；稳定业务身份需要在真正产生结果的一端生效。
+几个工作者进程各跑一个 `DurableWorker`，共用 SQLite 里的运行队列、会话和动作账本：认领是原子的，一次只给一个进程；活着的执行者靠心跳续租；被杀或卡住的执行者租约过期后，别的进程接管，接着原来的会话做，没结果的写操作答成结果未知。卡住的旧执行者醒来，会话事件写不进去，运行队列也只认新纪元，但它在工具里已经发出的外部写入照样落地。框架的纪元只管经过它的写；应用自己的资源要用 `LeaseStore` 的纪元，在写入端拒绝旧持有者。本章的租约场景单独演示了这一半，把它接到工具上是下一步。
 
 ## 检查理解
 
-1. 最后数据库只有一个 owner，为什么还不足以证明只有一个执行者开工？
+1. `race` 里四个进程为什么只有一个认领到？
 
    <details><summary>参考答案</summary>
 
-   两个进程可能都先查到 pending，分别写入并开工，后写者覆盖了前写者。本例把选取与更新放在同一写事务，并要求领取提交成功后再执行动作，验证的是只有一个成功领取者。
+   认领是运行队列的一次原子操作：查出可认领的运行和把它标成执行中、纪元加一在同一个事务里，SQLite 同一时刻只有一个写者。后来的进程查到的已经是执行中、租约未过期的运行，认领不到。
 
    </details>
 
-2. worker-a 重启后仍叫 worker-a，为什么还需要 token？
+2. `kill-takeover` 里 worker-b 第一次为什么认领不到？
 
    <details><summary>参考答案</summary>
 
-   同名执行者可能持有不同领取代次。只检查名字无法识别重启前的旧请求，token 单调增加可以区分新旧领取，完成和续租都必须匹配当前代次。
+   worker-a 的租约还没过期。框架无从知道它是死了还是只是慢，只能等租约到期；租约越长，执行者死掉以后别人等得越久。
 
    </details>
 
-3. 110 秒到期，A 在 110 秒续租，此时还没有 B 接管，可以允许吗？
+3. `stall-fenced` 里醒来的 worker-a 为什么能写报告文件，却写不进会话？
 
    <details><summary>参考答案</summary>
 
-   本例有效区间为 now 小于 lease_until，相等时已经失效。A 的迟到续租和完成都会被拒绝，即使 B 尚未接管。A 如果重新领取，也要获得新的代次并消耗一次额度。
+   报告是工具内部直接写的，发生在栅栏检查之前；会话事件要经过框架，框架在工具返回以后检查租约，发现最后一次心跳已经太久，就丢下这次尝试，不再写任何事件。它要是走到了结束运行那一步，这次写入带着旧纪元，也会被运行队列拒绝（本场景没有走到）。
 
    </details>
 
-4. 返回 empty 是否代表所有任务都已完成？
+4. `lease-same-owner` 里旧的那次启动第一次写报告为什么被接受了？
 
    <details><summary>参考答案</summary>
 
-   它只表示本次没有可领取候选。队列为空、有效租约仍在运行、任务已完成、领取次数耗尽都可能返回 empty。需要检查任务状态、截止时间与 token/max_claims 才能决定下一步。
+   写入端只认见过的最大纪元。新的那次启动（纪元 2）还没写过，写入端只见过 0，纪元 1 不比它小。等纪元 2 写过以后，纪元 1 再写就被拒绝了。
 
    </details>
 
-5. 把 token 放进业务去重键，能否避免接管后的重复报告？
+5. 过期 15 秒的租约为什么还能续？
 
    <details><summary>参考答案</summary>
 
-   接管会增加 token，带代次的去重键也会变化，从而被识别为另一项操作。本例业务身份是稳定的 report:task_id；token 负责识别执行代次，业务幂等键负责识别同一业务意图。
+   过期以后没有人获取，资源的纪元还是 1，原持有者手里的租约纪元和存储里的一致（虽然过期期间 `current()` 查不到持有者），续租就成功。只有纪元变了（别人获取、或者同一个所有者重新获取）或者自己释放，旧租约才作废。
 
    </details>
 
 ## 参考资料
 
-- [SQLite 事务与 BEGIN IMMEDIATE](https://www.sqlite.org/lang_transaction.html)、[原子提交与恢复](https://www.sqlite.org/atomiccommit.html)。
-- [rusqlite 0.37.0 TransactionBehavior](https://docs.rs/rusqlite/0.37.0/rusqlite/enum.TransactionBehavior.html)。
-- [本章学习包](/learn-agent-rust/autonomous-workers-lab.zip)：固定依赖、完整代码、输出和源码摘要。
-- [专题 1：PostgreSQL 检查点](./postgres-checkpoints.md)、[专题 2：外部操作的可靠性](./side-effect-reliability.md)：分别讨论会话快照与业务操作恢复。
+- [ADK-Rust 固定源码](https://github.com/zavora-ai/adk-rust/tree/98515241133d24f7e41f8fd272649035416a142f)：`DurableWorker` 的租约栅栏、`SqliteRunStore` 的认领、`LeaseStore` 与 SQLite 实现。
+- [Martin Kleppmann：How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)：用递增的令牌（本章的纪元）在存储端挡住停顿后醒来的旧持有者。
+- [专题 2：外部操作的可靠性](./side-effect-reliability.md)：结果未知以后的核对与业务去重。
 
 接下来阅读[第 31 章：工作区隔离](./worktree-isolation.md)，让并发代码任务拥有明确的文件与变更归属。

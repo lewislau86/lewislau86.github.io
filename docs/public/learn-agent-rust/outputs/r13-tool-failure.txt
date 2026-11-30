@@ -1,0 +1,9 @@
+[client] submitted → state=queued attempt=0 answer=-
+[worker] attempt ended → state=completed attempt=1 answer=扫描失败
+[session] [user] text    "扫描 missing 并写报告"
+[session] [reporter] call    id=scan-missing scan_repo {"repo":"missing"}
+[session] [reporter] result  id=scan-missing scan_repo status=failed code=tool.repo_not_found {"error":"tool 'scan_repo' failed: tool.not_found (tool.repo_not_found): 没有代码库 missing"}
+[session] [reporter] text    "扫描失败：missing"
+[session] [reporter] final
+[run] state=completed attempt=1 answer=扫描失败
+tool-failure: runs=[completed@1:扫描失败] model_calls=2 scans_started=0 scans_finished=0

@@ -1,0 +1,13 @@
+[manager] alpha: allocated workspaces/alpha on task/alpha, lease epoch=1
+[manager] beta: allocated workspaces/beta on task/beta, lease epoch=1
+--- alpha: 写笔记
+[agent_alpha] call    id=t1-1 write_file {"content":"alpha 越界写入\n","path":"../beta/README.md"}
+[agent_alpha] result  id=t1-1 write_file status=failed code=devtools.path_escape {"error":"tool 'write_file' failed: tool.forbidden (devtools.path_escape): path '../beta/README.md' escapes the workspace root"}
+[agent_alpha] call    id=t1-2 write_file {"content":"alpha 越界写入\n","path":"LAB/repository/README.md"}
+[agent_alpha] result  id=t1-2 write_file status=failed code=devtools.path_escape {"error":"tool 'write_file' failed: tool.forbidden (devtools.path_escape): path 'LAB/repository/README.md' escapes the workspace root"}
+[agent_alpha] call    id=t1-3 write_file {"content":"alpha 自己的笔记\n","path":"notes/alpha.md"}
+[agent_alpha] result  id=t1-3 write_file status=ok {"bytes_written":22,"message":"Wrote 22 bytes to notes/alpha.md","path":"notes/alpha.md"}
+[agent_alpha] text    "完成 3 步"
+[files] workspaces/beta/README.md: # demo
+[files] repository/README.md: # demo
+path-escape: calls=[write_file:devtools.path_escape,write_file:devtools.path_escape,write_file:ok] retire=- worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged

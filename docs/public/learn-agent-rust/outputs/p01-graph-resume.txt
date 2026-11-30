@@ -1,0 +1,7 @@
+$ step migrate  (exit 0)
+  migrated, session schema version 3
+$ step graph-init  (exit 0)
+  status=waiting interrupt=int_b39feaafaf0816d3f6aa227fc530ff71
+$ step graph-answer int_b39feaafaf0816d3f6aa227fc530ff71  (exit 0)
+  status=completed outcome=approved
+graph-resume: status=completed outcome=approved render_runs=1 checkpoints=4

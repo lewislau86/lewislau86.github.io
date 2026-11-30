@@ -1,0 +1,9 @@
+--- turn: 修复 src/lib.rs 的 values[0]
+[lead] call    id=lead-t1-1 core {"request":"看一下 src/lib.rs（第 1 次）"}
+[lead] result  id=lead-t1-1 core status=ok {"agent":"core","error":"model.unavailable: agent 'core' execution failed: core 的模型暂时不可用（第 1 次）"}
+[lead] call    id=lead-t1-2 core {"request":"看一下 src/lib.rs（第 2 次）"}
+[lead] result  id=lead-t1-2 core status=ok {"agent":"core","error":"model.unavailable: agent 'core' execution failed: core 的模型暂时不可用（第 2 次）"}
+[lead] call    id=lead-t1-3 core {"request":"看一下 src/lib.rs（第 3 次）"}
+[lead] result  id=lead-t1-3 core status=ok {"agent":"core","error":"delegation circuit from 'lead' to 'core' is open"}
+[lead] text    "lead：core=error:model.unavailable；core=error:model.unavailable；core=error:delegation circuit from 'lead' to 'core' is open"
+circuit-breaker: core_runs=2 approval=- requests=[] written=no

@@ -1,0 +1,7 @@
+--- submit scan
+[submit] scan: created
+--- submit scan
+[submit] scan: existing(queued)
+--- show
+[runs] scan:queued@0
+duplicate-submit: board=[] runs=[scan:queued@0] outputs=0

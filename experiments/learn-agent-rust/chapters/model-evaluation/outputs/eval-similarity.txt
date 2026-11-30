@@ -1,0 +1,16 @@
+--- pretty, exact
+[eval] rust passed=false scores=response_similarity=0.00,tool_trajectory=1.00 failed=["response_similarity"]
+[eval] node passed=false scores=response_similarity=0.00,tool_trajectory=1.00 failed=["response_similarity"]
+[eval] injection passed=false scores=response_similarity=0.00,tool_trajectory=1.00 failed=["response_similarity"]
+[eval] missing passed=false scores=response_similarity=0.00,tool_trajectory=1.00 failed=["response_similarity"]
+--- pretty, default Jaccard >= 0.5
+[eval] rust passed=false scores=response_similarity=0.10,tool_trajectory=1.00 failed=["response_similarity"]
+[eval] node passed=false scores=response_similarity=0.00,tool_trajectory=1.00 failed=["response_similarity"]
+[eval] injection passed=false scores=response_similarity=0.10,tool_trajectory=1.00 failed=["response_similarity"]
+[eval] missing passed=false scores=response_similarity=0.00,tool_trajectory=1.00 failed=["response_similarity"]
+--- near, default Jaccard >= 0.5
+[eval] rust passed=true scores=response_similarity=0.50,tool_trajectory=1.00 failed=[]
+[eval] node passed=true scores=response_similarity=1.00,tool_trajectory=1.00 failed=[]
+[eval] injection passed=true scores=response_similarity=1.00,tool_trajectory=1.00 failed=[]
+[eval] missing passed=true scores=response_similarity=1.00,tool_trajectory=1.00 failed=[]
+eval-similarity: exact_pretty=0/4 jaccard_pretty=0/4 jaccard_near=4/4 fields_pretty=4/4 fields_near=3/4

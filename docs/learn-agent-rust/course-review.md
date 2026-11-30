@@ -101,22 +101,22 @@ pageClass: learn-agent-rust-course
 | [第 21 章 · 评估、反思与有界修复](./evaluator-reflection.md) | 1 / 8 / 6 | 修复后重验完整合同 | ADK-Rust 3.0 RC 的 LoopAgent 与 adk-retry-reflect；写作者与读文件的模型都是规则替身，评估规则固定，没有模型质量结论。 |
 | [第 22 章 · 人工介入与审批恢复](./human-in-the-loop.md) | 1 / 8 / 6 | 需求变了，先撤回旧批准 | ADK-Rust 3.0 RC 的 SqliteSessionService 与 SqliteApprovalStore；模型是规则替身，单写者本地文件，没有用户认证与外部发布服务。 |
 | [第 23 章 · 模式组合与选型实战](./pattern-composition.md) | 1 / 11 / 6 | 组合验证接缝 | ADK-Rust 3.0 RC 的 workflow agents、审批记录与 OpenAI 兼容客户端；模型是规则替身或本地 fixture，真实服务未运行，没有模型质量结论。 |
-| [第 24 章 · 错误分类与恢复](./error-recovery.md) | 4 / 11 / 7 | 未知结果需要对账 | 进程内恢复与注入时钟；跨进程见 P01。 |
-| [第 25 章 · 持久化任务系统](./task-system.md) | 5 / 13 / 7 | 恢复数据与恢复执行权 | 任务元数据跨进程；实际领取见 R17。 |
-| [第 26 章 · 后台任务](./background-tasks.md) | 4 / 12 / 6 | 取消是一段生命周期 | 真实线程和文件；持久化后台服务另验。 |
-| [第 27 章 · 定时调度](./scheduling.md) | 5 / 10 / 6 | 时间事件需要稳定身份 | 具名时区与 SQLite；只入队，不执行外部业务。 |
-| [第 28 章 · Agent 团队](./agent-teams.md) | 6 / 12 / 6 | 并行是否值得其协调成本 | 单进程 Tokio 团队；真实模型协作质量另验。 |
-| [第 29 章 · 团队协作协议](./team-protocols.md) | 5 / 14 / 8 | 消息的含义来自状态 | 固定协议与真实 Tokio；外部身份认证另验。 |
-| [第 30 章 · 自主任务领取](./autonomous-workers.md) | 5 / 16 / 6 | 所有权必须在写入处生效 | 本机 SQLite 多进程；多机与共享存储另验。 |
-| [第 31 章 · 工作区隔离](./worktree-isolation.md) | 4 / 13 / 6 | 文件隔离没有隔离全部世界 | 真实 Git 工作区；容器与外部资源隔离另验。 |
-| [第 32 章 · MCP 外部工具](./mcp-tools.md) | 4 / 10 / 7 | 协议兼容与业务可靠性 | MCP 2025-11-25 的真实 stdio；新版与 HTTP 另验。 |
-| [第 33 章 · 完整 Agent 集成](./integrated-agent.md) | 4 / 14 / 6 | 接缝是新的故障位置 | 两库最小集成与脚本模型；完整生产系统另验。 |
-| [专题 1 · PostgreSQL 检查点](./postgres-checkpoints.md) | 4 / 12 / 6 | 检查点是可重建的承诺 | 真实 PostgreSQL 与进程恢复；物理断电另验。 |
-| [专题 2 · 外部操作的可靠性](./side-effect-reliability.md) | 4 / 12 / 7 | 业务身份比重试次数稳定 | 两份 SQLite 与独立进程，加 ADK-Rust 3.0 RC 动作账本的单机恢复；远程服务合同另验。 |
-| [专题 3 · 模型协议与质量评估](./model-evaluation.md) | 3 / 14 / 6 | 指标衡量的是哪个对象 | 本地 HTTP fixture；真实服务、费用与泛化另验。 |
-| [专题 4 · 生产准入与演练](./production-readiness.md) | 3 / 10 / 6 | 恢复演练要闭合业务链 | 双 PostgreSQL 集群演练；生产 RTO/RPO 另验。 |
-| [专题 5 · 固定工作流与目标控制](./workflow-and-goal-control.md) | 4 / 11 / 6 | 继续必须消耗有限资源 | 单进程脚本执行者；跨进程续跑与真实模型另验。 |
-| [专题 6 · Agent RSI 与受控自我改进](./agent-rsi.md) | 4 / 7 / 7 | 把分数变成目标，会失去什么？ | 有限策略门控与本地发布；递归元改进另验。 |
+| [第 24 章 · 错误分类与恢复](./error-recovery.md) | 1 / 8 / 6 | 未知结果需要对账 | ADK-Rust 3.0 RC 的 LlmAgent 重试、超时、熔断与 FallbackLlm；故障由工具注入，暂停的 Tokio 时钟，模型是规则替身。 |
+| [第 25 章 · 持久化任务系统](./task-system.md) | 1 / 7 / 6 | 恢复数据与恢复执行权 | ADK-Rust 3.0 RC 的 SqliteRunStore，任务板是应用的 JSON 文件；时间注入，每条 disk 命令一个进程；多个工作者见第 30 章。 |
+| [第 26 章 · 后台任务](./background-tasks.md) | 1 / 6 / 6 | 取消是一段生命周期 | ADK-Rust 3.0 RC 的 DurableWorker 与内存运行队列；暂停的 Tokio 时钟与注入的时钟，模型是规则替身；多个进程的工作者见第 30 章。 |
+| [第 27 章 · 定时调度](./scheduling.md) | 1 / 10 / 6 | 时间事件需要稳定身份 | ADK-Rust 3.0 RC 的 DurableScheduler、SQLite 调度与运行队列；时间由命令行注入，每条命令一个进程；只入队，不执行（执行见第 26 章）。 |
+| [第 28 章 · Agent 团队](./agent-teams.md) | 1 / 12 / 6 | 队友的边界要在数据流过的每条路上都成立 | ADK-Rust 3.0 RC 的 TeamSpec 与 BlackboardSpec；一个进程，模型是规则替身；转发事件写状态的问题已记为上游问题，绕法是应用自己的插件。 |
+| [第 29 章 · 团队协作协议](./team-protocols.md) | 1 / 10 / 6 | 消息的含义来自状态 | ADK-Rust 3.0 RC 的 TeamSpec 关系策略加本章自己写的应用协议；一个进程，模型是规则替身，协议时间由程序注入；身份取自框架给工具的调用者名字，没有外部认证。 |
+| [第 30 章 · 自主任务领取](./autonomous-workers.md) | 1 / 11 / 6 | 所有权必须在写入处生效 | ADK-Rust 3.0 RC 的 DurableWorker、SQLite 运行队列与会话、LeaseStore；同一台机器上的几个进程，真实时钟与 2 秒租约；多机与网络分区没有演示。 |
+| [第 31 章 · 工作区隔离](./worktree-isolation.md) | 1 / 14 / 6 | 文件隔离没有隔离全部世界 | ADK-Rust 3.0 RC 的 adk-devtools（Beta）与 LeaseStore，真实 git；一个进程，模型是规则替身，bash 关闭；容器与外部资源隔离没有演示。 |
+| [第 32 章 · MCP 外部工具](./mcp-tools.md) | 1 / 11 / 6 | 服务器说的话是数据，不是授权 | ADK-Rust 3.0 RC 的 McpToolset 与 rmcp 3.10；本机 stdio 子进程，模型是规则替身；HTTP 传输、OAuth、elicitation 没有演示。 |
+| [第 33 章 · 完整 Agent 集成](./integrated-agent.md) | 2 / 8 / 6 | 接缝是新的故障位置 | ADK-Rust 3.0 RC 的 Runner 组装、stdio MCP 子进程、SQLite 与 git worktree；规则模型；完整生产系统另验。 |
+| [专题 1 · PostgreSQL 检查点](./postgres-checkpoints.md) | 1 / 12 / 6 | 检查点是可重建的承诺 | 真实 PostgreSQL（临时集群）与独立进程的退出、immediate stop；物理断电、主从切换另验。 |
+| [专题 2 · 外部操作的可靠性](./side-effect-reliability.md) | 1 / 9 / 6 | 业务身份比重试次数稳定 | 两个 SQLite 文件与独立进程，ADK-Rust 3.0 RC 的动作账本与恢复；网络分区、跨主机投递与第三方服务合同另验。 |
+| [专题 3 · 模型协议与质量评估](./model-evaluation.md) | 1 / 12 / 6 | 指标衡量的是哪个对象 | 本机 HTTP 夹具与四项公开合成任务；真实服务、费用与泛化另验。 |
+| [专题 4 · 生产准入与演练](./production-readiness.md) | 1 / 10 / 6 | 恢复演练要闭合业务链 | 两个临时 PostgreSQL 集群与独立进程；ADK-Rust 3.0 RC 的急停与签名审计；生产 RTO/RPO、真实认证与流量切换另验。 |
+| [专题 5 · 固定工作流与目标控制](./workflow-and-goal-control.md) | 1 / 8 / 6 | 继续必须消耗有限资源 | ADK-Rust 3.0 RC 的 LoopAgent、RunBudget 与 adk-harness（Beta）目标引擎；一个进程，模型是规则替身；跨进程续跑没有演示。 |
+| [专题 6 · Agent RSI 与受控自我改进](./agent-rsi.md) | 2 / 11 / 7 | 把分数变成目标，会失去什么？ | 有限策略门控（ADK-Rust 3.0 RC 的 Evaluator 与 BaselineStore）与本地发布；递归元改进另验。 |
 
 <!-- review-coverage:end -->
 
@@ -141,12 +141,12 @@ pageClass: learn-agent-rust-course
 ```sh
 python3 scripts/review-learn-agent-rust.py --check
 python3 scripts/sync-learn-agent-rust-course.py --check
-python3 scripts/verify-agent-rsi.py --check
-python3 scripts/generate-learn-agent-rust-figures.py --lesson P06
+python3 scripts/verify-agent-capstone-adk.py --lesson P06 --check
+python3 scripts/generate-learn-agent-rust-figures.py --lesson review
 npm run docs:build
 ```
 
-覆盖脚本检查章结构、迁移题与当前生成表；站点构建检查引用、资源跟踪和死链。P06 验证器实际执行 Rust 测试、Clippy、九次运行、两个拒绝路径，以及最终下载包的独立解压复验。构建或结构检查通过，不等于重新运行了历史章节的全部运行时测试。
+覆盖脚本检查章结构、迁移题与当前生成表；站点构建检查引用、资源跟踪和死链。P06 验证器实际执行 Rust 测试、Clippy、10 个场景各两次，以及下载包在临时目录的独立解压复验。构建或结构检查通过，不等于重新运行了历史章节的全部运行时测试。
 
 ## 参考资料
 

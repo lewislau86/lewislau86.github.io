@@ -1,0 +1,15 @@
+[host] worker-a is stuck inside the scan; 2.5 s later
+[worker-b] attempt ended → completed@2:结果不确定 epoch=2
+[host] worker-a wakes up
+[worker-a] lease lost mid-attempt: the attempt was dropped
+[host] session events before/after worker-a woke: 5/5
+[host] reports/api.txt: api: written by worker-a
+[session] [user] text    "扫描 api 并写报告"
+[session] [reporter] call    id=scan-api scan_repo {"repo":"api"}
+[session] [reporter] result  id=scan-api scan_repo status=outcome_unknown {"detail":"the process running 'scan_repo' stopped before the call recorded an outcome, so it may have taken effect; check its result before calling it again","status":"outcome_unknown"}
+[session] [user] text    ""
+[session] [reporter] text    "结果不确定：api 的扫描可能已经写了报告，先核对再决定是否重做"
+[session] [reporter] final
+[effects] worker-a started api
+[effects] worker-a wrote api
+stall-fenced: runs=[completed@2:结果不确定] scans=1 reports=1 late_write=yes

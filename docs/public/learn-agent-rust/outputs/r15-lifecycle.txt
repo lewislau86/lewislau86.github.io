@@ -1,0 +1,19 @@
+--- turn: 背景：令牌 abc-secret 只给 lead 用，不要转给别人
+[lead] text    "lead：记下了。"
+--- turn: 审查 src/lib.rs 和 config.toml
+[lead] call    id=to-core core {"request":"审查 src/lib.rs"}
+[lead] call    id=to-config config {"request":"审查 config.toml"}
+[core] text    "core：src/lib.rs 第 3 行 values[0] 没有检查空"
+[lead] result  id=to-core core status=ok {"response":"core：src/lib.rs 第 3 行 values[0] 没有检查空"}
+[lead] result  id=to-config config status=failed code=agent.team.policy_denied {"error":"tool 'config' failed: agent.forbidden (agent.team.policy_denied): team policy denied delegation from 'lead' to 'config': 配置审查需要人工批准"}
+[lead] text    "lead 汇总：core：src/lib.rs 第 3 行 values[0] 没有检查空；config 失败（tool 'config' failed: agent.forbidden (agent.team.policy_denied): team policy denied delegation from 'lead' to 'config': 配置审查需要人工批准）"
+[core sees] user:审查 src/lib.rs
+[hook] before member lead
+[hook] before edge lead→core
+[hook] before member core
+[hook] after member core → succeeded
+[hook] after edge lead→core → succeeded
+[hook] before edge lead→config → terminate
+[hook] after edge lead→config → terminated
+[hook] after member lead → succeeded
+lifecycle: saw=[core:1msg:-] written=[] edges=[core:completed] stop=ok

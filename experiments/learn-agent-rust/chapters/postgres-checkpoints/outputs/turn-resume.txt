@@ -1,0 +1,18 @@
+$ step migrate  (exit 0)
+  migrated, session schema version 3
+$ step turn first  (exit 0)
+  [assistant] call    id=scripted_tc_0_0 read_file {"path":"README.md"}
+  [assistant] result  id=scripted_tc_0_0 read_file status=ok {"content":"# demo\n\n启动：cargo run\n"}
+  [assistant] call    id=scripted_tc_1_0 append_audit {"line":"report delivered"}
+  [assistant] result  id=scripted_tc_1_0 append_audit status=ok {"written":true}
+  [assistant] text    "启动命令是 cargo run，已记录交付。"
+  [assistant] final
+$ step inspect  (exit 0)
+  events=6 unanswered=[] audit_lines=1
+$ step turn second  (exit 0)
+  [assistant] text    "上一轮已经核对过：cargo run。"
+  [assistant] final
+  [model] the request carries 2 earlier tool results
+$ step inspect  (exit 0)
+  events=8 unanswered=[] audit_lines=1
+turn-resume: events=6->8 second_turn_saw_results=2 audit_lines=1

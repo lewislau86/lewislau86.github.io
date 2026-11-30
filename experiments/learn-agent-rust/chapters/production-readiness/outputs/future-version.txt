@@ -1,1 +1,0 @@
-{"error": "IncompatibleSnapshot", "passed": true, "scenario": "future-version"}

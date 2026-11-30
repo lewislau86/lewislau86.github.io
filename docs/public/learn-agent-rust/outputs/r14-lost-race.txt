@@ -1,0 +1,11 @@
+--- register @ 03-02T08:00-05:00
+registered, rev=1 next=03-02T09:00-05:00
+--- replica A reads the schedule
+rev=1
+--- replica B ticks
+enqueued=1 existing=0 rejected=0 advanced=1 lost_race=0 next=03-03T09:00-05:00
+--- replica A enqueues 03-02T09:00-05:00
+existing
+--- replica A advances with rev=1
+advanced=false
+lost-race: fired=[03-02T09:00-05:00] next=03-03T09:00-05:00

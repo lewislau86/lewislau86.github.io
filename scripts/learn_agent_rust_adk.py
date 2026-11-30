@@ -65,7 +65,7 @@ def workspace_crates(source: Path | None = None) -> list[str]:
 
 
 def patch_config(crates, depth: int = 0) -> str:
-    """depth：工程目录在章节目录下的层数（章节根目录为 0，例如 side-effect-reliability/adk 为 1）。
+    """depth：工程目录在章节目录下的层数（章节根目录为 0，章节下的子工程为 1）。
     源码始终放在章节目录旁边，所以路径前缀是 depth + 1 个 ../。"""
     up = "../" * (depth + 1)
     lines = [
@@ -121,7 +121,7 @@ def chapter_files(slug: str, names) -> dict[str, bytes]:
 @contextmanager
 def staged(slug: str, archive: bytes):
     """Extract a chapter archive into a temp dir and put adk-rust/ beside it, as a reader would.
-    slug may name a project inside a chapter, e.g. side-effect-reliability/adk."""
+    slug may name a project inside a chapter, e.g. some-chapter/sub-project."""
     with tempfile.TemporaryDirectory(prefix=f"lar-{slug.replace('/', '-')}-") as directory:
         with zipfile.ZipFile(io.BytesIO(archive)) as bundle:
             bundle.extractall(directory)

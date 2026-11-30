@@ -1,0 +1,8 @@
+--- init scan
+[board] scan:pending
+--- advance --crash
+[advance] enqueue scan: created
+[advance] process exits before saving the board
+--- advance
+[board] scan:queued
+advance-crash: board=[scan:queued] runs=[scan:queued@0] outputs=0

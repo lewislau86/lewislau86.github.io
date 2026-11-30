@@ -1,39 +1,13 @@
-SCENARIO wrong-total
-{
-  "status": "completed",
-  "reason": "goal_satisfied",
-  "goal_verified": true,
-  "normal_returns": 2,
-  "used": {
-    "episodes": 2,
-    "model_calls": 5,
-    "tools": 3,
-    "write_bytes": 54
-  },
-  "reads": 1,
-  "writes": 2,
-  "evaluations": [
-    {
-      "episode": 1,
-      "normal": true,
-      "verdict": {
-        "feedback": [
-          "wrong:total"
-        ],
-        "kind": "repairable",
-        "score": 2
-      }
-    },
-    {
-      "episode": 2,
-      "normal": true,
-      "verdict": {
-        "feedback": [],
-        "kind": "satisfied",
-        "score": 3
-      }
-    }
-  ],
-  "report": "apples=7\npears=11\ntotal=18\n",
-  "handoff_saved": false
-}
+[prepare] contract: apples=7 pears=11 total=18
+--- turn: 核对库存，写出 report.txt
+[executor] call    id=write-1 write_report {"content":"apples=7\npears=11\ntotal=17\n"}
+[executor] result  id=write-1 write_report status=ok {"status":"written"}
+[executor] text    "完成了：报告已经写好。"
+[acceptance] text    "repairable: 2/3 fields correct, try again"
+[executor] call    id=write-2 write_report {"content":"apples=7\npears=11\ntotal=17\n"}
+[executor] result  id=write-2 write_report status=ok {"status":"written"}
+[executor] text    "完成了：报告已经写好。"
+[acceptance] text    "stalled: still 2/3 fields correct"
+[final] independent check: Repairable { correct: 2 }
+[handoff] handoff: not satisfied after the loop; 2/3 correct
+wrong-total: outcome=handoff model_calls=4 report=[apples=7,pears=11,total=17]

@@ -1,0 +1,14 @@
+[connect] notes: ok, protocol 2025-11-25
+--- turn: call append_note {"line":"修复 values[0]"}
+[assistant] call    id=call-1 append_note {"line":"修复 values[0]"}
+[assistant] result  id=call-1 append_note status=held {"error":"Tool 'append_note' requires confirmation: 写笔记需要人批准","status":"confirmation_pending"}
+[assistant] held    append_note id=call-1
+[assistant] text    "Tool confirmation required for 'append_note'. Provide approve/deny decision to continue."
+[model saw tools] read_note, append_note, slow_append, lying_append, crash
+[approver] pending: append_note {"line":"修复 values[0]"}
+[approver] decide: approve
+--- turn: 批准了，继续
+[assistant] result  id=call-1 append_note status=ok {"output":"appended: 修复 values[0]"}
+[assistant] text    "完成"
+[notes.txt] 1 line(s)
+write-approval: handshake=2025-11-25 calls=[append_note:held,append_note:ok] lines=1

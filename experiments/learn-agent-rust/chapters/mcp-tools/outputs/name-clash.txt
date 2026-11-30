@@ -1,0 +1,6 @@
+[connect] notes: ok, protocol 2025-11-25
+--- turn: call read_note {}
+[error] agent.legacy Duplicate tool name 'read_note': conflict between toolset 'notes' and toolset 'other'
+[model saw tools] 
+[notes.txt] 0 line(s)
+name-clash: handshake=2025-11-25 calls=[error:agent.legacy] lines=0

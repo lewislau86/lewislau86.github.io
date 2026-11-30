@@ -1,0 +1,11 @@
+migrate-race: processes=4 migrated=4 session_schema=3
+turn-resume: events=6->8 second_turn_saw_results=2 audit_lines=1
+crash-in-tool: exit=75 unanswered=[append_audit] recovered=outcome_unknown then_unanswered=[] audit_lines=1
+crash-before-tool: exit=74 unanswered=[append_audit] recovered=outcome_unknown then_unanswered=[] audit_lines=0
+crash-after-tool: exit=76 unanswered=[append_audit] recovered=already_succeeded then_unanswered=[] audit_lines=1
+restart-mid-turn: turn_exit=3 unanswered=[append_audit] recovered=outcome_unknown audit_lines=1
+graph-resume: status=completed outcome=approved render_runs=1 checkpoints=4
+graph-conflict: completed=1 conflict=1 render_runs=1
+graph-version: status=refused reason=graph_version render_runs=0
+claim-race: workers=3 claimed=1
+db-restart: events_before=6 events_after=6 graph=completed

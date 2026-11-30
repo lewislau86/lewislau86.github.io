@@ -1,0 +1,2 @@
+[connect] legacy: failed: JSON-RPC error: -32601: server/discover
+discover-legacy: handshake=failed calls=[] lines=0

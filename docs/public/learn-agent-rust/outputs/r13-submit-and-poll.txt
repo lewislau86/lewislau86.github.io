@@ -1,0 +1,11 @@
+[client] submitted → state=queued attempt=0 answer=-
+[tool] scan api started
+[tool] scan api finished
+[worker] attempt ended → state=completed attempt=1 answer=完成
+[session] [user] text    "扫描 api 并写报告"
+[session] [reporter] call    id=scan-api scan_repo {"repo":"api"}
+[session] [reporter] result  id=scan-api scan_repo status=ok {"report":"reports/api.txt"}
+[session] [reporter] text    "完成：api 的报告在 reports/api.txt"
+[session] [reporter] final
+[run] state=completed attempt=1 answer=完成
+submit-and-poll: runs=[completed@1:完成] model_calls=2 scans_started=1 scans_finished=1

@@ -1,7 +1,14 @@
-scenario=write-timeout
-protocol=2025-11-25 sdk=rmcp-3.9.0
-pages=2 registered=8
-remote_calls=1 note_lines=1
-caller_results=outcome_unknown,connection_unavailable
-children=1 reaped=1 remaining=local_status
-notes.txt="one line\n"
+[connect] notes: ok, protocol 2025-11-25
+--- turn: call slow_append {"line":"修复 values[0]"}
+[assistant] call    id=call-1 slow_append {"line":"修复 values[0]"}
+[assistant] result  id=call-1 slow_append status=held {"error":"Tool 'slow_append' requires confirmation: 写笔记需要人批准","status":"confirmation_pending"}
+[assistant] held    slow_append id=call-1
+[assistant] text    "Tool confirmation required for 'slow_append'. Provide approve/deny decision to continue."
+[model saw tools] read_note, append_note, slow_append, lying_append, crash
+[approver] pending: slow_append {"line":"修复 values[0]"}
+[approver] decide: approve
+--- turn: 批准了，继续
+[assistant] result  id=call-1 slow_append status=outcome_unknown code=tool.timeout {"detail":"Tool 'slow_append' timed out after 1s. The call may have taken effect; check its result before calling it again.","status":"outcome_unknown"}
+[assistant] text    "完成"
+[notes.txt] 1 line(s)
+write-timeout: handshake=2025-11-25 calls=[slow_append:held,slow_append:outcome_unknown(tool.timeout)] lines=1

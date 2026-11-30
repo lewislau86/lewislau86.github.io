@@ -1,193 +1,126 @@
 {
-  "libraries": {
-    "postgres_major": 18,
-    "server_version_num": "180006",
-    "fsync": "on",
-    "synchronous_commit": "on",
-    "full_page_writes": "on"
+  "scope": "P04 on ADK-Rust 3.0 RC: two temporary PostgreSQL clusters (data plane: PostgresSessionService and PostgresAuditLogStore; control plane: PostgresGovernanceStateStore, also the restore target); a mirrored GovernanceControl frozen and unfrozen from another process, a freeze during a running tool, an unreadable control plane failing closed; AuditTrail in Block and Warn modes over an unavailable recorder; an adk-auth signed audit log verified offline before and after an edited record; an older build refusing a newer session schema; an application migration rolled back; pg_dump / pg_restore into another cluster and a truncated archive; every step a separate process; scripted model",
+  "adk_rust": {
+    "repository": "https://github.com/zavora-ai/adk-rust",
+    "rev": "98515241133d24f7e41f8fd272649035416a142f",
+    "rev_date": "2026-11-26",
+    "version": "3.0.0",
+    "release_status": "release candidate, not on crates.io"
   },
+  "adk_dependencies": {
+    "adk-agent": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-auth": {
+      "default_features": false,
+      "features": [
+        "signed-audit"
+      ]
+    },
+    "adk-core": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-model": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-runner": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-session": {
+      "default_features": false,
+      "features": [
+        "postgres"
+      ]
+    },
+    "adk-tool": {
+      "default_features": false,
+      "features": []
+    }
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "source_sha256": {
+    ".cargo/config.toml": "44b94217dfd834fa39132bc672c9b0a29e1d336a50d3af2c4b1d710ab96d7b93",
+    ".gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+    "Cargo.lock": "d332216ae38c28c9c0a81de253feb20628ab37fb10141ca1ede3a47977d69121",
+    "Cargo.toml": "5d9f3c2a9b93559f4181976bfb10bd91ee7672dae022295bec3ec0b34a2b54fa",
+    "README.md": "bfd7b8fa52b234d654220be2ca006d6698ae8b74ba6bbad24a8714685be1ebdd",
+    "fetch-adk-rust.py": "6db0e5a1a1031c19bf79148eb4169380688ba206d9072afafb7a77a91fcb8743",
+    "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
+    "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+    "src/cluster.rs": "ce020ffb081207d5f310e392983e2dcf6e05dc15c256647d0c74c3d4efa7b5a6",
+    "src/main.rs": "ce4890e4d63f7e02cb6673921b293e9214f69331fef260cdab5434caf2cda002",
+    "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae"
+  },
+  "archive_sha256": "e5dfd2699bc35ac449bd05e30fe292f2ac7d87c4a8862490638c9e6641c04f4c",
+  "rust_tests_passed": 3,
+  "repeated_identical_runs": 2,
   "scenarios": [
     {
-      "scenario": "old-session",
-      "passed": true,
-      "version": 1,
-      "spent": 3
+      "name": "kill-switch",
+      "runs": "[ok,refused(governance.frozen),ok]",
+      "reads": "2"
     },
     {
-      "scenario": "new-reader-old-session",
-      "passed": true,
-      "readable": true
+      "name": "freeze-mid-run",
+      "run": "refused(governance.frozen)",
+      "reads": "1"
     },
     {
-      "scenario": "untrusted-identity",
-      "passed": true,
-      "error": "Unauthenticated"
+      "name": "control-plane-lost",
+      "run": "refused(governance.stale)",
+      "then": "ok",
+      "reads": "2"
     },
     {
-      "scenario": "tenant-isolation",
-      "passed": true,
-      "error": "TenantDenied",
-      "private_spent": "9"
+      "name": "audit-block",
+      "block": "refused(audit.record_failed)",
+      "reads_after_block": "0",
+      "warn": "ok",
+      "reads": "1"
     },
     {
-      "scenario": "approval-role",
-      "passed": true,
-      "error": "RoleDenied",
-      "approved": false
+      "name": "audit-verify",
+      "records": "2",
+      "clean_valid": "true",
+      "tampered_valid": "false"
     },
     {
-      "scenario": "approval-tenant",
-      "passed": true,
-      "error": "TenantDenied"
+      "name": "schema-ahead",
+      "old_build_exit": "4"
     },
     {
-      "scenario": "approval-revision",
-      "passed": true,
-      "error": "ApprovalConflict"
+      "name": "app-migration",
+      "failed_exit": "0",
+      "after_failure": "[format=1,rows=2,status_column=0]",
+      "after": "[format=2,rows=2,status_column=1]"
     },
     {
-      "scenario": "approval-once",
-      "passed": true,
-      "accepted": 1,
-      "replay_error": "ApprovalConflict"
+      "name": "backup-restore",
+      "s1": "4_events",
+      "s2": "missing",
+      "audit_valid": "true"
     },
     {
-      "scenario": "migration-unsupported",
-      "passed": true,
-      "error": "UnmigratableSession",
-      "schema": 1
-    },
-    {
-      "scenario": "migration-rollback",
-      "passed": true,
-      "schema": 1,
-      "old_sessions": 2,
-      "workflow_columns": 0
-    },
-    {
-      "scenario": "migration-forward",
-      "passed": true,
-      "schema": 2,
-      "migrated_sessions": 2,
-      "spent": 3,
-      "status": "paused"
-    },
-    {
-      "scenario": "migration-replay",
-      "passed": true,
-      "replayed": true
-    },
-    {
-      "scenario": "old-reader-rejected",
-      "passed": true,
-      "error": "IncompatibleSnapshot",
-      "saved_version": 2
-    },
-    {
-      "scenario": "future-version",
-      "passed": true,
-      "error": "IncompatibleSnapshot"
-    },
-    {
-      "scenario": "readiness-gates",
-      "passed": true,
-      "schema": true,
-      "operator_approval": true,
-      "release": true,
-      "drain": true,
-      "recovery": true
-    },
-    {
-      "scenario": "load-burst",
-      "passed": true,
-      "attempted": 12,
-      "accepted": 4,
-      "rejected": 8,
-      "active": 4,
-      "capacity": 4,
-      "ready": true
-    },
-    {
-      "scenario": "duplicate-admission",
-      "passed": true,
-      "error": "DuplicateRequest",
-      "active": 4
-    },
-    {
-      "scenario": "drain-and-finish",
-      "passed": true,
-      "active": 0,
-      "finished": 4,
-      "rejected_new": true,
-      "duplicate_finish_rejected": true
-    },
-    {
-      "scenario": "worker-death-takeover",
-      "passed": true,
-      "killed": true,
-      "early_error": "LeaseBusy",
-      "takeover_epoch": 2,
-      "committed": 1
-    },
-    {
-      "scenario": "stale-worker-fenced",
-      "passed": true,
-      "stale_error": "Fenced",
-      "takeover_epoch": 2,
-      "committed": 1
-    },
-    {
-      "scenario": "backup-snapshot",
-      "passed": true,
-      "in_flight": 0,
-      "sessions": 2,
-      "completed_jobs": 4,
-      "results": 1,
-      "restore_blocked_by_default": true
-    },
-    {
-      "scenario": "database-outage",
-      "passed": true,
-      "live": true,
-      "ready": false,
-      "reason": "DatabaseUnavailable"
-    },
-    {
-      "scenario": "corrupt-backup",
-      "passed": true,
-      "restore_failed": true,
-      "ready": false
-    },
-    {
-      "scenario": "restore-separate-cluster",
-      "passed": true,
-      "source_stopped": true,
-      "logical_state_equal": true,
-      "missing_post_backup_commits": 1,
-      "ready_after_local_checks": true
+      "name": "corrupt-backup",
+      "restore": "failed",
+      "tables_in_target": "0"
     }
   ],
-  "cli_processes": 62,
-  "observation": {
-    "latency_definition": "one subprocess start to admission reply; accepted and rejected combined; 12 concurrent submissions, no completion until all replies",
-    "sample_count": 12,
-    "p50_ms": 11.999,
-    "p95_ms": 18.531,
-    "restore_check_ms": 61.137,
-    "recovery_definition": "pg_restore start to local SQL checks and readiness; excludes detection, provisioning, routing and remote reconciliation",
-    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
-    "host": "aarch64-apple-darwin",
-    "postgres_patch": "180006"
-  },
-  "rust_tests": 4,
-  "files_sha256": {
-    "Cargo.toml": "ddaab07a7b8d54d5e1a6e0c28259f898d8f775bdf1e9e49a67c08ba8b15781ab",
-    "Cargo.lock": "2bddbccb982b93d32355714bbff7af54ceeb7d781602947d6ab52f2be8e0b3eb",
-    ".gitignore": "635514137c414fe259dfd8dc36968d48acd0fe957accc1379173f737acbd315f",
-    "README.md": "26b7a42f8067a9cd8b7f059399782fab9e5517c8371033c9eaea29f99ecd95bf",
-    "lab.py": "fd22a9551e2e9b2355c4bebaf0cb309951163a8c802dbb2316883f05fea46f1e",
-    "src/main.rs": "f7228da28b53b58f55ba55da4300fe7ad006585a66c4fde9e6e13e651ef510ad",
-    "src/schema.sql": "b3cb477854714105ec007d8c14f827943dba12c14259cad7f70e827eaeeb034c"
-  },
-  "scope": "PostgreSQL18 local application harness; fixed authentication fixtures; admission reservations, transactional schema migration, process death and stale worker fencing, logical backup to separate cluster; no provider or remote side effects"
+  "outputs_sha256": {
+    "p04-app-migration.txt": "1b1103a4d276bf292ea3a0943d7225a6bdd2dc5d32c2480b2992afd4b79c906e",
+    "p04-audit-block.txt": "c3b1b7c6dcab4a25208c0ef6ab867a4af07eb6cabe88aada54f769b2d4222976",
+    "p04-audit-verify.txt": "cb5873fc0c6e289a707f0d648ed822123fc3f8eaafe2076eb053ffe6fadf872e",
+    "p04-backup-restore.txt": "939d498a7d37d378eb78be258051660a514a01687dd3f2d48e16911c005d259f",
+    "p04-control-plane-lost.txt": "c83a5b1c6b7d9dcefa1e86022a07e11774fd8436fffea92f0c3590fb6d3b7bd6",
+    "p04-corrupt-backup.txt": "8604430df559e478cb3483c16a127f9bca9bab257ef61df16897eb0f90efb00d",
+    "p04-freeze-mid-run.txt": "9f2818aec8f8f58f8ba21e178f1b86d2234408be8e9f1a298f3783ba75f07927",
+    "p04-kill-switch.txt": "d3349f05a8ee0f846ccf58a08b86d9ab12ec5eb3f3d6ea114f55267ce90bed4e",
+    "p04-schema-ahead.txt": "a05f879b6a0940d29176fa9fdb64efae8bc1dc30786422f22b6c09af17dbb43b",
+    "p04-summary.txt": "0d394fee12a02def6b57894a4a96a9affa2b3a117401f4fe09bd66a9cf26e47e"
+  }
 }

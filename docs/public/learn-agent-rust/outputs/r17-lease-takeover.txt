@@ -1,0 +1,21 @@
+--- a acquire @0s
+granted epoch=1
+--- b acquire @10s
+refused: held by a epoch=1
+--- a write @12s
+accepted: report written at epoch 1
+--- b acquire @31s
+granted epoch=2
+--- b write @32s
+accepted: report written at epoch 2
+--- a renew @33s
+refused: lease.stale_epoch
+--- a write @33s
+rejected: epoch 1 < 2 already written
+--- b release @40s
+released
+--- a release @40s
+no-op: epoch 1 is not current
+--- c acquire @41s
+granted epoch=3
+lease-takeover: grants=[a:1,b:2,c:3] refused=3 report=b@2

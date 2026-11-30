@@ -1,18 +1,3 @@
-SCENARIO already-satisfied
-{
-  "status": "completed",
-  "reason": "already_satisfied",
-  "goal_verified": true,
-  "normal_returns": 0,
-  "used": {
-    "episodes": 0,
-    "model_calls": 0,
-    "tools": 0,
-    "write_bytes": 0
-  },
-  "reads": 0,
-  "writes": 0,
-  "evaluations": [],
-  "report": "apples=7\npears=11\ntotal=18\n",
-  "handoff_saved": false
-}
+[prepare] contract: apples=7 pears=11 total=18
+[prepare] report.txt already satisfies the contract; nothing to run
+already-satisfied: outcome=satisfied model_calls=0 report=[apples=7,pears=11,total=18]

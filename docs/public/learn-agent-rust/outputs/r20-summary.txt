@@ -1,0 +1,10 @@
+normal: worker_exit=0 mcp_calls=1 write=ok accepted=yes report=yes state=completed
+mcp-retry: worker_exit=0 mcp_calls=2 write=ok accepted=yes report=yes state=completed
+tampered-source: worker_exit=0 mcp_calls=1 write=- accepted=no report=no state=failed
+approval-denied: worker_exit=0 mcp_calls=1 write=failed accepted=no report=no state=failed
+model-budget: worker_exit=0 mcp_calls=1 write=- accepted=no report=no state=failed
+false-finish: worker_exit=0 mcp_calls=0 write=- accepted=no report=no state=failed
+stale-owner: worker_exit=0 mcp_calls=1 write=failed accepted=no report=no state=running
+post-write-failure: worker_exit=0 mcp_calls=1 write=failed accepted=no report=yes state=failed
+crash-in-write: worker_exit=75 mcp_calls=1 write=held accepted=yes report=yes state=completed recovered=0
+terminal-save-failed: worker_exit=0 mcp_calls=1 write=ok accepted=yes report=yes state=running

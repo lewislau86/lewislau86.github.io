@@ -1,0 +1,13 @@
+[client] submitted → state=queued attempt=0 answer=-
+[worker] attempt ended → state=queued attempt=1 answer=-
+[tool] scan api started
+[tool] scan api finished
+[worker] attempt ended → state=completed attempt=2 answer=完成
+[session] [user] text    "扫描 api 并写报告"
+[session] [user] text    ""
+[session] [reporter] call    id=scan-api scan_repo {"repo":"api"}
+[session] [reporter] result  id=scan-api scan_repo status=ok {"report":"reports/api.txt"}
+[session] [reporter] text    "完成：api 的报告在 reports/api.txt"
+[session] [reporter] final
+[run] state=completed attempt=2 answer=完成
+model-retry: runs=[completed@2:完成] model_calls=3 scans_started=1 scans_finished=1

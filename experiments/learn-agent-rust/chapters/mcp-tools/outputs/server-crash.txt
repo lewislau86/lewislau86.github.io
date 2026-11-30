@@ -1,6 +1,13 @@
-scenario=server-crash
-protocol=2025-11-25 sdk=rmcp-3.9.0
-pages=2 registered=8
-remote_calls=1 note_lines=0
-caller_results=transport_error,connection_unavailable
-children=1 reaped=1 remaining=local_status
+[connect] notes: ok, protocol 2025-11-25
+--- turn: call crash {}
+[assistant] call    id=call-1 crash {}
+[assistant] result  id=call-1 crash status=failed code=tool.legacy {"error":"tool 'crash' failed: tool.internal (tool.legacy)"}
+[assistant] text    "完成"
+[model saw tools] read_note, append_note, slow_append, lying_append, crash
+[host] server process alive: false
+--- turn: call read_note {}
+[assistant] call    id=call-1 read_note {}
+[assistant] result  id=call-1 read_note status=failed code=tool.legacy {"error":"tool 'read_note' failed: tool.internal (tool.legacy)"}
+[assistant] text    "完成"
+[notes.txt] 0 line(s)
+server-crash: handshake=2025-11-25 calls=[crash:failed(tool.legacy),read_note:failed(tool.legacy)] lines=0

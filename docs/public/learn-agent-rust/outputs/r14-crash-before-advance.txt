@@ -1,0 +1,9 @@
+--- register @ 03-02T08:00-05:00
+registered, rev=1 next=03-02T09:00-05:00
+--- tick-crash @ 03-02T09:00-05:00
+enqueued 1 run(s) [schedule:daily_report:2026-03-02T14:00:00Z], process exits before advancing
+--- tick @ 03-02T09:00-05:00
+enqueued=0 existing=1 rejected=0 advanced=1 lost_race=0 next=03-03T09:00-05:00
+--- show @ 03-02T09:00-05:00
+rev=2 next=03-03T09:00-05:00 fired=[03-02T09:00-05:00]
+crash-before-advance: fired=[03-02T09:00-05:00] next=03-03T09:00-05:00

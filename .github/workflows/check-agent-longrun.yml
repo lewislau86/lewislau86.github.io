@@ -1,0 +1,57 @@
+name: Check Agent long-running work and teams (ADK-Rust 3.0)
+on:
+  push:
+    branches: [master]
+    paths: &paths
+      - 'docs/learn-agent-rust/**'
+      - 'docs/public/learn-agent-rust/code/error-recovery/**'
+      - 'docs/public/learn-agent-rust/code/task-system/**'
+      - 'docs/public/learn-agent-rust/code/background-tasks/**'
+      - 'docs/public/learn-agent-rust/code/scheduling/**'
+      - 'docs/public/learn-agent-rust/code/autonomous-workers/**'
+      - 'docs/public/learn-agent-rust/code/agent-teams/**'
+      - 'docs/public/learn-agent-rust/code/team-protocols/**'
+      - 'docs/public/learn-agent-rust/code/worktree-isolation/**'
+      - 'docs/public/learn-agent-rust/*.zip'
+      - 'docs/public/learn-agent-rust/outputs/r1*-*'
+      - 'docs/public/learn-agent-rust/figures/r1*-*.svg'
+      - 'scripts/verify-agent-longrun-adk.py'
+      - 'scripts/learn-agent-rust-longrun-adk-figures.py'
+      - 'scripts/learn_agent_rust_adk.py'
+      - 'scripts/fetch-adk-rust.py'
+      - 'scripts/learn-agent-rust-adk.json'
+      - 'scripts/snippets/adk-trace.rs'
+      - 'scripts/learn-agent-rust-lessons.json'
+      - 'scripts/data/learn-agent-rust/r1*-results.json'
+      - '.github/workflows/check-agent-longrun.yml'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  longrun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare Rust
+        run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
+      - uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            .cache/adk-rust
+          key: agent-longrun-${{ runner.os }}-${{ hashFiles('scripts/learn-agent-rust-adk.json', 'docs/public/learn-agent-rust/code/*/Cargo.lock') }}
+      - name: Fetch the pinned ADK-Rust 3.0 source
+        run: python3 scripts/fetch-adk-rust.py .cache/adk-rust
+      - name: Verify the migrated chapters (scenarios, tests, multi-process checks, archives)
+        run: python3 scripts/verify-agent-longrun-adk.py --check
+      - name: Check generated figures
+        run: |
+          python3 scripts/generate-learn-agent-rust-figures.py --lesson longrun
+          git diff --exit-code -- 'docs/public/learn-agent-rust/figures/r1*-*.svg'

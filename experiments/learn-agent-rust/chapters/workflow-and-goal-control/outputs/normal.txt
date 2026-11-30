@@ -1,28 +1,8 @@
-SCENARIO normal
-{
-  "status": "completed",
-  "reason": "goal_satisfied",
-  "goal_verified": true,
-  "normal_returns": 1,
-  "used": {
-    "episodes": 1,
-    "model_calls": 3,
-    "tools": 2,
-    "write_bytes": 27
-  },
-  "reads": 1,
-  "writes": 1,
-  "evaluations": [
-    {
-      "episode": 1,
-      "normal": true,
-      "verdict": {
-        "feedback": [],
-        "kind": "satisfied",
-        "score": 3
-      }
-    }
-  ],
-  "report": "apples=7\npears=11\ntotal=18\n",
-  "handoff_saved": false
-}
+[prepare] contract: apples=7 pears=11 total=18
+--- turn: 核对库存，写出 report.txt
+[executor] call    id=write-1 write_report {"content":"apples=7\npears=11\ntotal=18\n"}
+[executor] result  id=write-1 write_report status=ok {"status":"written"}
+[executor] text    "完成了：报告已经写好。"
+[acceptance] text    "satisfied"
+[final] independent check: Satisfied
+normal: outcome=satisfied model_calls=2 report=[apples=7,pears=11,total=18]

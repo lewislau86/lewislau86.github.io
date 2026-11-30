@@ -1,0 +1,13 @@
+--- register @ 03-02T08:00-05:00
+registered, rev=1 next=03-02T09:00-05:00
+--- pause @ 03-02T08:00-05:00
+paused=true next=03-02T09:00-05:00
+--- tick @ 03-02T09:00-05:00
+enqueued=0 existing=0 rejected=0 advanced=0 lost_race=0 next=03-02T09:00-05:00
+--- tick @ 03-03T09:00-05:00
+enqueued=0 existing=0 rejected=0 advanced=0 lost_race=0 next=03-02T09:00-05:00
+--- resume @ 03-04T09:00-05:00
+paused=false next=03-02T09:00-05:00
+--- tick @ 03-04T09:00-05:00
+enqueued=1 existing=0 rejected=0 advanced=1 lost_race=0 next=03-05T09:00-05:00
+paused: fired=[03-04T09:00-05:00] next=03-05T09:00-05:00

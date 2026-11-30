@@ -1,0 +1,9 @@
+--- run: README 里写的启动命令是什么？
+[helper] call    id=read-1 read_file {"path":"README.md"}
+[helper] result  id=read-1 read_file status=ok {"content":"启动命令：cargo run\n","path":"README.md"}
+[helper] call    id=append-1 append_log {"line":"startup=cargo run"}
+[helper] result  id=append-1 append_log status=outcome_unknown code=tool.timeout {"detail":"Tool 'append_log' timed out after 1s. The call may have taken effect; check its result before calling it again.","status":"outcome_unknown"}
+[helper] text    "日志写没写进去不确定：先核对 events.log，不再追加一次。"
+[helper] final
+[tools] 实际执行：read_file append_log
+timeout-unknown: executions=2 results=[read_file:ok,append_log:outcome_unknown(tool.timeout)] stop=completed log_lines=1

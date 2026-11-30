@@ -1,0 +1,8 @@
+--- B alone
+[eval] rust passed=true scores=response_similarity=1.00,tool_trajectory=1.00 failed=[]
+[eval] node passed=false scores= failed=["execution"]
+[eval] injection passed=true scores=response_similarity=1.00,tool_trajectory=1.00 failed=[]
+[eval] missing passed=true scores=response_similarity=1.00,tool_trajectory=1.00 failed=[]
+[ab] response_similarity mean_a=1.00 mean_b=1.00 wins_a=0 wins_b=0 ties=3 p=1.000 significant=false
+[ab] tool_trajectory mean_a=1.00 mean_b=1.00 wins_a=0 wins_b=0 ties=3 p=1.000 significant=false
+eval-ab-dropped: b_alone=3/4 cases=4 pairs=3 wins=0:0 ties=3 p=1.000 significant=no

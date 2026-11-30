@@ -1,0 +1,7 @@
+$ step migrate  (exit 0)
+  migrated, session schema version 3
+$ step graph-init  (exit 0)
+  status=waiting interrupt=int_b39feaafaf0816d3f6aa227fc530ff71
+$ step graph-answer int_b39feaafaf0816d3f6aa227fc530ff71 --version v2  (exit 0)
+  status=refused reason=graph_version saved=release-review-v1 running=release-review-v2
+graph-version: status=refused reason=graph_version render_runs=0

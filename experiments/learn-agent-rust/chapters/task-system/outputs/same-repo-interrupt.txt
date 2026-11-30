@@ -1,0 +1,9 @@
+--- init scan;lint --on-conflict interrupt
+[board] scan:pending,lint:pending
+--- advance
+[advance] enqueue scan: created
+[advance] enqueue lint: created
+[board] scan:queued,lint:queued
+--- advance
+[board] scan:cancelled,lint:queued
+same-repo-interrupt: board=[scan:cancelled,lint:queued] runs=[lint:queued@0,scan:cancelled@0] outputs=0

@@ -1,0 +1,6 @@
+[assistant] call    id=read-1 read_file {"path":"../secret.txt","project":"rust"}
+[assistant] result  id=read-1 read_file status=failed code=tool.path_denied {"error":"tool 'read_file' failed: tool.forbidden (tool.path_denied): only <project>/README.md can be read"}
+[assistant] text    "{\"command\":null,\"source\":\"README.md\"}"
+[http] #1 status=200 messages=2 tool_results=0
+[http] #2 status=200 messages=4 tool_results=1
+path-escape: http=2 reads=0 stop=answered answer=null usage=240

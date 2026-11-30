@@ -1,0 +1,13 @@
+[tool] scan api started
+[client] scan is running → state=running attempt=1 answer=-
+[host] worker-a crashed → state=running attempt=1 answer=-
+[worker-b] claim before the lease expires: false
+[worker-b] after moving the injected clock 31 s ahead: state=completed attempt=2 answer=结果不确定
+[session] [user] text    "扫描 api 并写报告"
+[session] [reporter] call    id=scan-api scan_repo {"repo":"api"}
+[session] [reporter] result  id=scan-api scan_repo status=outcome_unknown {"detail":"the process running 'scan_repo' stopped before the call recorded an outcome, so it may have taken effect; check its result before calling it again","status":"outcome_unknown"}
+[session] [user] text    ""
+[session] [reporter] text    "结果不确定：api 的扫描可能已经写了报告，先核对再决定是否重做"
+[session] [reporter] final
+[run] state=completed attempt=2 answer=结果不确定
+crash-resume: runs=[completed@2:结果不确定] model_calls=2 scans_started=1 scans_finished=0

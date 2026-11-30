@@ -1,0 +1,16 @@
+--- init scan
+[board] scan:pending
+--- advance
+[advance] enqueue scan: created
+[board] scan:queued
+--- work --fail retryable
+[work] claimed scan attempt=1 epoch=1
+[work] finished scan: queued
+--- work --at 5
+[work] nothing claimable
+--- work --at 10
+[work] claimed scan attempt=2 epoch=2
+[work] finished scan: completed
+--- advance --at 10
+[board] scan:done
+retry: board=[scan:done] runs=[scan:completed@2] outputs=1

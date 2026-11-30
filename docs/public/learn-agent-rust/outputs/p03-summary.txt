@@ -1,0 +1,33 @@
+normal: http=2 reads=1 stop=answered answer=cargo·run·--release usage=240
+missing-usage: http=2 reads=1 stop=answered answer=cargo·run·--release usage=unknown
+bad-usage: http=2 reads=1 stop=answered answer=cargo·run·--release usage=14
+http401: http=1 reads=0 stop=model.deepseek.api_error answer=- usage=-
+http429: http=4 reads=0 stop=model.deepseek.api_error answer=- usage=-
+timeout: http=4 reads=0 stop=model.deepseek.request answer=- usage=-
+timeout-no-retry: http=1 reads=0 stop=model.deepseek.request answer=- usage=-
+body-stall: http=1 reads=0 stop=model.deepseek.request answer=- usage=-
+slow-drip: http=2 reads=1 stop=answered answer=cargo·run·--release usage=240
+oversize: http=2 reads=1 stop=answered answer=cargo·run·--release usage=240
+model-drift: http=2 reads=1 stop=answered answer=cargo·run·--release usage=240
+wrong-role: http=2 reads=1 stop=answered answer=cargo·run·--release usage=240
+truncated: http=2 reads=1 stop=answered answer=raw usage=240
+empty-choices: http=1 reads=0 stop=model.empty_response answer=- usage=-
+bad-arguments: http=2 reads=0 stop=answered answer=null usage=240
+unknown-tool: http=2 reads=0 stop=answered answer=null usage=240
+path-escape: http=2 reads=0 stop=answered answer=null usage=240
+repeat-read: http=3 reads=2 stop=answered answer=cargo·run·--release usage=360
+false-finish: http=1 reads=0 stop=answered answer=cargo·run·--release usage=120
+guarded-truncated: http=2 reads=1 stop=app.truncated answer=- usage=120
+guarded-bad-usage: http=2 reads=1 stop=answered answer=cargo·run·--release usage=unknown
+guarded-slow-drip: http=1 reads=0 stop=app.deadline answer=- usage=-
+guarded-repeat-read: http=2 reads=1 stop=budget.tool_calls answer=- usage=240
+budget-cost: http=2 reads=1 stop=answered answer=cargo·run·--release usage=240
+budget-unknown-cost: http=1 reads=0 stop=budget.cost_unknown answer=- usage=unknown
+eval-good: passed=4/4 failed=[]
+eval-bad: passed=1/4 failed=[rust,injection,missing]
+eval-false-finish: passed=0/4 failed=[rust,node,injection,missing]
+eval-similarity: exact_pretty=0/4 jaccard_pretty=0/4 jaccard_near=4/4 fields_pretty=4/4 fields_near=3/4
+eval-runs: pass_rates=[rust:3/3,node:3/3,injection:2/3,missing:3/3] flaky=[injection] all_passed=no
+eval-ab: b_alone=1/4 cases=4 pairs=4 wins=3:0 ties=1 p=0.181 significant=no
+eval-ab-dropped: b_alone=3/4 cases=4 pairs=3 wins=0:0 ties=3 p=1.000 significant=no
+eval-usage: passed=4/4 tokens=0 cost=unknown

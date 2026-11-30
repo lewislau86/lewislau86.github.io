@@ -1,0 +1,15 @@
+[manager] alpha: allocated workspaces/alpha on task/alpha, lease epoch=1
+[manager] beta: allocated workspaces/beta on task/beta, lease epoch=1
+--- alpha: 改 README
+[agent_alpha] call    id=t1-1 write_file {"content":"# demo\nalpha 改了这一行\n","path":"README.md"}
+[agent_alpha] result  id=t1-1 write_file status=ok {"bytes_written":29,"message":"Wrote 29 bytes to README.md","path":"README.md"}
+[agent_alpha] text    "完成 1 步"
+--- beta: 改 README
+[agent_beta] call    id=t1-1 write_file {"content":"# demo\nbeta 改了这一行\n","path":"README.md"}
+[agent_beta] result  id=t1-1 write_file status=ok {"bytes_written":28,"message":"Wrote 28 bytes to README.md","path":"README.md"}
+[agent_beta] text    "完成 1 步"
+[files] workspaces/alpha/README.md: # demo⏎alpha 改了这一行
+[files] workspaces/beta/README.md: # demo⏎beta 改了这一行
+[files] repository/README.md: # demo
+[manager] retire alpha: kept: uncommitted changes ( M README.md)
+dirty: calls=[write_file:ok,write_file:ok] retire=kept:dirty worktrees=[repository,workspaces/alpha,workspaces/beta] branches=[main,task/alpha,task/beta] main_readme=unchanged
