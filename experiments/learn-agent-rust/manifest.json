@@ -1435,6 +1435,43 @@
       ],
       "binary": "agent-rsi",
       "run_scope": "全部场景摘要与一条详细轨迹"
+    },
+    {
+      "id": "X01",
+      "slug": "sandboxed-execution",
+      "title": "沙盒与代码执行",
+      "part": "frontier",
+      "domain": "工具与执行",
+      "status": "written",
+      "stack": "adk3",
+      "question": "模型写的代码在哪里运行，哪些边界是真正被强制的？",
+      "addition": "adk-sandbox 的 SandboxTool 交给三种后端：只管超时、环境与输出的 ProcessBackend，加上 bubblewrap / Seatbelt 强制的同一后端，以及进程内的 WasmBackend；宿主的文字审查、急停与运行预算作对照。",
+      "outcome": "分清清空环境、超时杀进程组、输出截断与文件、网络隔离各由谁保证；看清同一份策略在两个平台、两种网络模式下含义不同，执行失败以普通结果返回，按代码文字审查挡不住改写过的命令。",
+      "prerequisites": [
+        "R03",
+        "R11",
+        "P04"
+      ],
+      "chapter": 34,
+      "kind": "cargo",
+      "archive": "sandboxed-execution.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "enforced-files"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X01"
+      ],
+      "binary": "sandboxed-execution",
+      "run_scope": "本章正常路径演示"
     }
   ]
 }

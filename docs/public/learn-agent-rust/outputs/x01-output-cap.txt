@@ -1,0 +1,4 @@
+[coder] call    id=scripted_tc_0_0 sandbox_exec {"code":"head -c 3000000 /dev/zero | tr '\\0' a","language":"command","timeout_secs":5}
+[coder] result  id=scripted_tc_0_0 sandbox_exec status=ok {"duration_ms":…,"exit_code":0,"status":"success","stderr":"","stdout":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa…（共 1048763 字节）
+[coder] text    "代码已经运行完了。"
+output-cap: status=success produced=3000000 stdout_bytes=1048630 truncated=yes

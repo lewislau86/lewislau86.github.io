@@ -6,7 +6,7 @@
 > **怎样维护本文件：** 每完成一项工作，更新第 9 节状态表；每做出一个取舍，追加到第 10 节决策记录；每次查阅上游，更新第 2 节基线并在第 11 节记一笔。不要删除旧决策，改判时写新条目并注明替代了哪一条。
 
 - 创建日期：2026-11-27
-- 当前阶段：阶段 6 完成（6.7 节）。全书 40 章（第 0–33 章与专题 1–6）都已迁移到 ADK-Rust 3.0 RC；全书代码库已重新打包（`package-agent-experiments.py --check` 通过）。下一步是阶段 7（X01–X06）或阶段 8（3.0.0 正式版发布后切换）。阶段 6 的八章都已审查并修正（六章的审查在限流解除后补跑，见 6.7 节）。
+- 当前阶段：阶段 7 进行中（7.1 计划、7.2 记录；D-5 / D-6 已定）。阶段 0–6 完成：全书 40 章（第 0–33 章与专题 1–6）都已迁移到 ADK-Rust 3.0 RC 并审查修正。第十一部分已上线 X01（第 34 章，沙盒与代码执行），下一章 X02 浏览器操作；全书 41 章打包 `--check` 通过。阶段 8 等 3.0.0 正式版发布。
 - 上游基线：adk-rust `main` @ `98515241133d24f7e41f8fd272649035416a142f`（2026-11-26，workspace 版本 3.0.0，未发布）；唯一登记处是 `scripts/learn-agent-rust-adk.json`
 
 ---
@@ -445,6 +445,34 @@ R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线（按 6.6 的�
 
 建议顺序：X01 → X02 → X04 → X03 → X05 → X06。Beta 章节动笔前重新查看对应 crate 的稳定度和迁移说明。
 
+#### 7.1 计划（2026-11-30 制定）
+
+**已定：** D-5（第 34–39 章，排在专题 6 之后，X06 收官）、D-6（现在基于 RC 写，Stable 章先行）。新增 `lessons.json` 部分 `frontier`（“第十一部分 · 受控的外部行动与常驻运行”），第十部分的 `transition` 改为引向第十一部分。
+
+**共用设施：** 照阶段 6 的做法新建 `scripts/verify-agent-frontier-adk.py`（`LESSONS` 表、`extra=`、`files=`，机制与 `verify-agent-capstone-adk.py` 相同）、`scripts/learn-agent-rust-frontier-adk-figures.py`（`generate-learn-agent-rust-figures.py` 加 `FRONTIER_ADK` 元组）、CI `check-agent-frontier.yml`。每章仍走：调研与探针 → 工程 → 验证器 → 正文 → 配图 → 源码对照 → 登记 → 审查子代理 → 审计。这些是新章，没有旧版场景映射表，改为“本章验证了什么、没验证什么”。
+
+**调研方式：** 原计划三个调研子代理并行，2026-11-30 遇 API 限流（429，约 2.5 小时）全部中断，改为每章动笔前自己读源码并在 `/tmp` 做探针（`/tmp` 与 `/sessions` 是两块盘；探针工程拷 ADK 工作区的 `Cargo.lock` 可免去长时间的索引解析）。
+
+**逐章方案：**
+
+- **X01 沙盒与代码执行（第 34 章，`sandboxed-execution`，Stable）**：adk-sandbox（`process` + `sandbox-native` + `wasm`）。探针实测（Linux / bubblewrap）：`ProcessBackend` 清空环境（只剩 sh 的默认 PATH 与 PWD）、超时杀整个进程组（后台子进程留下的文件不出现）、输出在读取时截到 1 MB 并加标记；**不**限制文件与网络（能读实验目录里的“密钥”、能连回环端口）。加 bubblewrap：网络 `Denied` 时连不上回环端口、写策略外路径得到只读文件系统；Linux 上策略要允许 `/` 只读（merged-/usr，只允许 `/usr` 时 `execvp sh` 失败），这时 `/run`、`/tmp`、`/var/tmp`、`/dev/shm` 被空 tmpfs 盖住，**但只在网络 Denied 时**：同一策略改成 `allow_network()` 后 `/tmp` 下的密钥又能读到。macOS Seatbelt 的读规则不同（家目录、`/tmp`、`$TMPDIR` 默认不可读，与网络无关），策略要按平台写，结果表以 Linux 为准、正文注明 macOS 差异（沙盒里未实测）。`WasmBackend`：WAT 直接执行、epoch 超时、`memory.grow` 超限返回 -1（模块自己决定是否 trap）、初始内存过大得到 `MemoryExceeded`，没有 WASI 文件与网络。`SandboxTool`：名为 `sandbox_exec`、默认效果 NonIdempotent、需要 `code:execute` scope（只有 adk-auth 的 ScopeGuard 才检查）；执行失败与超时都以 `Ok({"status": ...})` 返回（账本记成功，与 P02 的教训对照）；冻结时拒绝并中途结束执行、超时被裁到运行预算剩余的墙钟时间；工具不能传 env 与内存上限。场景草案：plain-process、timeout-kills-group、output-cap、enforced-network、enforced-files、open-network-exposes-tmp、wasm-limits、freeze-mid-exec、budget-cut、approval、timeout-is-ok。CI 的 Ubuntu 24.04 限制非特权 user namespace，工作流要先 `sysctl kernel.apparmor_restrict_unprivileged_userns=0`。验证器只在 Linux 上生成证据。
+- **X02 浏览器操作（第 35 章，Stable）**：adk-browser（WebDriver）。动笔前调研：有没有可注入的假驱动；沙盒与 CI 没有 chromedriver，离线部分可能只能用进程内的假 WebDriver HTTP 服务（要在正文说明它测的是什么）。
+- **X04 Agent 间协议（第 37 章，Stable / Beta）**：adk-server A2A v1 为主（回环地址上两个进程互调、Agent Card、任务状态、取消、远端错误与超时、身份与预算不跨边界），adk-acp（Beta）为对照。
+- **X03 Computer Use（第 36 章，Beta）**：adk-computer-use 进程内 `ComputerUseRuntime` + 参考图 + 自写假桌面执行器（4.2 节的教学要点）。
+- **X05 常驻 Agent（第 38 章，Beta）**：adk-kernel 全内存、`InMemoryQueueSource`、`ManualClock`、本地 HMAC webhook、`Runner::steer`、`GovernanceControl`；与 R13 / R14 / P04 不重复。
+- **X06 编码 Agent Harness（第 39 章，Beta，全书收官）**：`HarnessAgent` + `ScriptedLlm`：模式、常设批准、沙盒 bash（接 X01）、AGENTS.md 信任、plan graph、持久目标、`/rewind`；与 D04 / K02 / P05 / R18 已用部分不重复。
+
+**风险：** wasmtime 与浏览器、A2A（axum）依赖让冷编译变慢、目标目录变大（X01 探针 target 1.3 GB）；`/sessions` 只剩约 5 GB，每章验证后删目标目录；平台差异章节（X01）只能以 Linux 证据为准。
+
+#### 7.2 阶段 7 的执行记录（2026-11-30 起）
+
+**X01 上线（第 34 章 `sandboxed-execution`）：** 13 个场景 × 2 次一致、3 项测试；新建共用验证器 `verify-agent-frontier-adk.py`（`x01_extra` 要求 Linux）、配图脚本 `learn-agent-rust-frontier-adk-figures.py`（`--lesson frontier`）、CI `check-agent-frontier.yml`（先装 bubblewrap、放开 AppArmor 的 userns 限制）；`lessons.json` 新增部分 `frontier`，X01 为第 34 章，专题 6 的“下一章”指向它；总览页状态表、setup 的准备表与常见问题补 bwrap。审查子代理（限流解除后）找出 13 处，已按实测修正：`/dev/null` 打不开的原因是 bwrap 普通挂载带 `nodev`（不是 user namespace）、网络命名空间里有自己的 `lo`、Seatbelt 的 Denied 网络靠 `(deny default)` 而非 `deny network*`、账本与 `already_succeeded` 的说法加限定（本章没配账本）、WASI 无预开目录与 `memory.grow` 返回 -1 改标“读源码”；并按它的推断补做实验：急停丢掉调用时只杀直接子进程，`ProcessBackend` 下后台子进程留下了文件，bubblewrap 下没有（`freeze-mid-exec` 改成两种后端对照）。新增 `setsid-escape`：`setsid` 逃得出进程组、逃不出 PID 命名空间。下载包离线检查通过；全书 41 章打包 `--check` 通过（911 个文件）。沙盒里 `npm run docs:build` 在未跟踪文件检查处停下（需先 `git add`），直接 `vitepress build` 内存不足，要在 Mac 上跑。
+
+**上游问题（续 6.6 节编号）：**
+20. adk-sandbox 的 bubblewrap 强制器只用 `--ro-bind` / `--bind`，不挂 `--dev`：沙盒里 `/dev/null`、`/dev/urandom` 等设备节点打不开（挂载带 `nodev`），模型常写的 `>/dev/null` 直接失败（X01 `dev-null`）。
+21. `SandboxTool` 在急停时丢掉执行的 future，只触发 `kill_on_drop` 杀直接子进程；整组杀只在超时与正常结束两条路径（`child_io.rs`），后台子进程在冻结后存活（X01 `freeze-mid-exec`）。
+22. `LinuxEnforcer::probe` 失败时提示检查 `kernel.unprivileged_userns_clone`，Ubuntu 24.04 的实际原因是 `kernel.apparmor_restrict_unprivileged_userns`（文档问题）。
+
 ### 阶段 8 · 切换到 3.0.0 正式版
 
 去掉全部 `[patch.crates-io]`，改 crates.io `=3.0.0`；全书运行 `verify-agent-experiments.py` 与 `check-agent-experiment-download.py`；技术跟踪页记录 RC → 正式版差异。若 3.0.0 发布时阶段 2–7 尚未完成，也立即切换，后续章节直接基于正式版。
@@ -522,7 +550,7 @@ R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线（按 6.6 的�
 | P04 | 完成（24 → 9：授权与审批、容量准入、租约 fencing 指向第 3 / 22 / 25 / 30 章；新增急停三场景、审计 Block / 签名篡改检测；按 D-15 保留 PG 演练） | 完成（GovernanceControl 镜像 + PostgresGovernanceStateStore；AuditTrail + adk-auth 签名日志；两个临时集群） | 完成（9 场景 × 2 次一致、3 测试） | 完成（已审查并修正） | 完成（1 张，旧 3 张删除） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`） |
 | P05 | 完成（22 → 12：工具、模型失败与取消类删除，指向第 24、26 章；新增 continue-budget 与三个目标引擎对照） | 完成（外层应用步骤 + LoopAgent（执行者 + 验收者）+ RunBudget；对照 adk-harness Beta 的 UntilCheckAgent） | 完成（12 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI `check-agent-capstone.yml`） |
 | P06 | 完成（7 类 × 9 次 → 10：顺序种子删除；新增逐题回归、PromptOptimizer 过拟合、显著性当发布门） | 完成（CustomAgent 候选 + adk-eval Evaluator / BaselineStore / PromptOptimizer / AbComparator；晋升门、修订文件、CURRENT 指针为应用代码） | 完成（10 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（2 张：概念图迁入新脚本、1 张数据图） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`；课程审查 CI 拆为 `check-agent-course-review.yml`，review 图改用 `--lesson review`） |
-| X01 | 不适用 | — | — | — | — | — |
+| X01 | 不适用（新章，13 场景：进程后端、进程组与 `setsid`、输出上限、bubblewrap 网络 / 文件 / `/dev/null` / 网络模式、文字审查、WebAssembly、急停、预算） | 完成（`SandboxTool` + `ProcessBackend` / bubblewrap / `WasmBackend`，`/tmp` 实验目录 + 回环服务） | 完成（13 场景 × 2 次一致、3 测试，只在 Linux 生成证据；共用 `verify-agent-frontier-adk.py`） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI `check-agent-frontier.yml`、部分 `frontier`） |
 | X02 | 不适用 | — | — | — | — | — |
 | X03 | 不适用 | — | — | — | — | — |
 | X04 | 不适用 | — | — | — | — | — |
@@ -559,14 +587,14 @@ R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线（按 6.6 的�
 - **D-15（2026-11-29）P04 保留真实 PostgreSQL 演练：** 前半用框架的准入设施（冻结、签名审计、预算、遥测），后半保留迁移前滚 / 回滚、旧读者拒绝、备份恢复到另一个集群的 PostgreSQL 演练（框架不管迁移与备份），`requires_postgres` 仍为真。
 - **D-16（2026-11-29）PostgreSQL 不锁主版本：** 验证器只记录版本、按用到的特性检查下限；沙盒用 14 验证，Mac 上是 18；CI 用 `postgres:17` 服务容器跑 P01 / P04。
   - **执行时调整（2026-11-29，P01）：** P01 要 `pg_ctl -m immediate` 停掉再重启数据库，服务容器做不到，所以改为程序自己用 `P01_PG_BIN` 的 `initdb` / `pg_ctl` 建临时集群；CI 用 runner 预装的服务端工具（`/usr/lib/postgresql/*/bin` 里最新的一个），不再用 `postgres:17` 服务容器。版本只打印在验证日志里，不写进受检的证据文件（否则不同机器的 `--check` 会对不上）。
+- **D-5（2026-11-30）第十一部分编号为第 34–39 章，排在专题 6 之后。** 新增“第十一部分 · 受控的外部行动与常驻运行”，接在第十部分（P06）后面；章号延续主线：X01 第 34 章、X02 第 35 章、X03 第 36 章、X04 第 37 章、X05 第 38 章、X06 第 39 章，X06 编码 Agent Harness 作为全书收官。已有章节与链接不动。
+- **D-6（2026-11-30）Beta 章节现在就基于 RC 写，Stable 章先行。** 顺序 X01 → X02 → X04 → X03 → X05 → X06；Beta 章（X03、X05、X06，X04 的 ACP 部分）正文标明层级，动笔前重新查看该 crate 的 STABILITY 说明与迁移记录；做法与 R18（DevToolset Beta，D-14）一致。
 
 ### 待决（需要 lewislau 拍板）
 
 - ~~**D-11 是否新增“联网搜索”专题**~~（已定，见上）：目前没有章节讲联网搜索。ADK-Rust 有服务商执行的 `GoogleSearchTool`（Gemini）、`WebSearchTool`（Anthropic）与各家原生搜索（都要 API key），以及 adk-harness 的 `web_search`（由应用实现 `SearchProvider`，结果放进标明不可信的区块）。建议：用 `web_search` 配一个假的 `SearchProvider` 写一章离线可复现的实验（不可信结果、带链接引用、结果里的注入），真实服务商搜索作为可选演示。
 
 
-- **D-5 新章编号与位置：** 暂用 X01–X06 作第十一部分；X06 是否作为全书收官放在 P06 之后。
-- **D-6 Beta 章节的时机：** 现在就基于 RC 写，还是等 harness 在 3.2.0 评审转 Stable。建议先写 Stable 部分，Beta 章节排在阶段 7，动笔前再评估。
 
 ## 11. 更新日志
 
@@ -603,6 +631,7 @@ R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线（按 6.6 的�
 - **2026-11-30** R20 迁移上线：一个任务走完 SqliteRunStore 入队（幂等键两次只一个）与认领 → git worktree → Runner（McpToolset 自服务、`AgentTool` 审查者共用 `RunBudget`、`write_report` 非幂等 + `ToolPolicy` 批准 + 心跳查纪元、SQLite 会话与账本）→ 应用验收 → `finish`。事实：`AgentTool` 子 Agent 的预算错误作为工具结果交回父 Agent，父 Agent 下一次调用同样被拦；写后检查失败时框架扣下结果（`result_withheld`，“不要为这个请求再调用它”）；丢了租约的工作者 `heartbeat` 与 `finish` 都返回 `run_store.stale_epoch`；新增上游问题 #19（批准占位让恢复看不到中途退出的调用）。偏离 6.6 计划：没有接入 K01 的 RAG、技能、记忆、清单与插件，本章只选能在一个任务里讲清接缝的部件；`RunRecord` 的 ID 字段是 `run_id`，`RunOutcome::Failed` 用 `backoff`。磁盘：/sessions 只有约 10 GB，`~/.cache/lar/dev` 涨到 3.4 GB 时写满，需随时清理。
 - **2026-11-30** 阶段 6 完成（6.7 节）：R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线并审查修正，审计逐章 PASS，全书 40 章都是 `adk3`，代码库重新打包并 `--check` 通过。事实补充：tool 错误用 `AdkError::tool` 时模型只看到 `tool.internal (tool.legacy)`，要让模型看到原因得用“拒绝”类别（`InvalidInput` / `Forbidden` / `NotFound` / `Unsupported` / `Conflict` / `ResourceExhausted`）；非幂等工具返回 `Ok` 会被账本记成成功；`ExecutionConfig::strict_resume` 只要求按暂停 ID 回答，不检查图版本；`DurableRunStore::heartbeat` 返回 `bool`（是否请求取消）。
 - **2026-11-30** 更新第 9 节进度表：R07 行改为实际状态（15 场景、8 测试、已审查并修正；此前这一行被误写进第 4 节章节表，第 4 节的 R07 行已恢复）；“导读与总览页”改为进行中，余下页面留到阶段 9。
+- **2026-11-30** 阶段 7 开始：D-5（第 34–39 章，排在专题 6 之后）、D-6（Beta 章现在写，Stable 先行）已定，7.1 节计划；X01 沙盒与代码执行上线（7.2 节），新增上游问题 #20–#22。调研子代理遇 429 中断，改为自己读源码 + `/tmp` 探针；审查子代理在限流解除后跑完。
 
 ## 12. 资料来源
 

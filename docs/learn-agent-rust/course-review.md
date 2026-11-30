@@ -117,6 +117,7 @@ pageClass: learn-agent-rust-course
 | [专题 4 · 生产准入与演练](./production-readiness.md) | 1 / 10 / 6 | 恢复演练要闭合业务链 | 两个临时 PostgreSQL 集群与独立进程；ADK-Rust 3.0 RC 的急停与签名审计；生产 RTO/RPO、真实认证与流量切换另验。 |
 | [专题 5 · 固定工作流与目标控制](./workflow-and-goal-control.md) | 1 / 8 / 6 | 继续必须消耗有限资源 | ADK-Rust 3.0 RC 的 LoopAgent、RunBudget 与 adk-harness（Beta）目标引擎；一个进程，模型是规则替身；跨进程续跑没有演示。 |
 | [专题 6 · Agent RSI 与受控自我改进](./agent-rsi.md) | 2 / 11 / 7 | 把分数变成目标，会失去什么？ | 有限策略门控（ADK-Rust 3.0 RC 的 Evaluator 与 BaselineStore）与本地发布；递归元改进另验。 |
+| [第 34 章 · 沙盒与代码执行](./sandboxed-execution.md) | 1 / 16 / 6 | 隔离要放在执行的那一层 | ADK-Rust 3.0 RC 的 adk-sandbox：Linux 上的 bubblewrap 与进程内 wasmtime；macOS Seatbelt 只读源码；规则模型；真实模型写的代码与沙盒逃逸另验。 |
 
 <!-- review-coverage:end -->
 

@@ -1,0 +1,4 @@
+[coder] call    id=scripted_tc_0_0 sandbox_exec {"code":"r=$( { echo hi > /dev/null; } 2>&1 ) && echo dev_null=ok || echo dev_null=denied","language":"command","timeout_secs":5}
+[coder] result  id=scripted_tc_0_0 sandbox_exec status=ok {"duration_ms":…,"exit_code":0,"status":"success","stderr":"","stdout":"dev_null=denied\n"}
+[coder] text    "代码已经运行完了。"
+dev-null: status=success dev_null=denied

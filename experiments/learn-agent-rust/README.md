@@ -94,10 +94,11 @@ python3 run.py test P04
 | P04 | [专题 4 · 生产准入与演练（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/production-readiness) | [chapters/production-readiness](chapters/production-readiness/README.md) | 全部场景摘要与一条详细轨迹 |
 | P05 | [专题 5 · 固定工作流与目标控制（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/workflow-and-goal-control) | [chapters/workflow-and-goal-control](chapters/workflow-and-goal-control/README.md) | 全部场景摘要与一条详细轨迹 |
 | P06 | [专题 6 · Agent RSI 与受控自我改进（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/agent-rsi) | [chapters/agent-rsi](chapters/agent-rsi/README.md) | 全部场景摘要与一条详细轨迹 |
+| X01 | [第 34 章 · 沙盒与代码执行（ADK-Rust 3.0）](https://lewislau86.github.io/learn-agent-rust/sandboxed-execution) | [chapters/sandboxed-execution](chapters/sandboxed-execution/README.md) | 本章正常路径演示 |
 
 ## 检查证据与范围
 
-发布前逐章原验证器：40/40 通过，记录见 [audit.json](audit.json)。
+发布前逐章原验证器：41/41 通过，记录见 [audit.json](audit.json)。
 原验证器检查正文引用、故障场景、实际产物及章节下载包；本代码库的 `test --all` 检查 Rust 测试、格式、Clippy 与运行表中的演示。两种检查分别记录。
 各章的统一入口运行本章的全部场景摘要与一条详细轨迹；更多故障场景见各章 README 和源码。
 各章 outputs/ 与 evidence.json 是发布时的记录，包含源码摘要与实验边界。时延、PID、平台路径等现场值不能逐字比较。

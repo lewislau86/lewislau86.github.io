@@ -827,6 +827,27 @@
         "--lesson",
         "P06"
       ]
+    },
+    {
+      "id": "X01",
+      "slug": "sandboxed-execution",
+      "kind": "cargo",
+      "archive": "sandboxed-execution.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "enforced-files"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X01"
+      ]
     }
   ]
 }

@@ -271,5 +271,15 @@
         "link": "/learn-agent-rust/agent-rsi"
       }
     ]
+  },
+  {
+    "text": "第十一部分 · 受控的外部行动与常驻运行",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 34 章 · 沙盒与代码执行",
+        "link": "/learn-agent-rust/sandboxed-execution"
+      }
+    ]
   }
 ]

@@ -79,6 +79,8 @@ P05 固定工作流与目标控制由 `verify-agent-capstone-adk.py --lesson P05
 
 P06 Agent RSI 由 `verify-agent-capstone-adk.py --lesson P06` 检查：候选策略是 `CustomAgent`，判分用 adk-eval（feature `statistics`）与 `evals/` 下的三个 `.test.json`，逐题回归用 `BaselineStore`；晋升门、修订文件与 `CURRENT` 指针是应用代码。概念图 `p06-improvement-levels.svg` 与数据图都由 `learn-agent-rust-capstone-adk-figures.py` 生成；课程审查的 `review-*.svg` 改由 `generate-learn-agent-rust-figures.py --lesson review` 生成（CI `check-agent-course-review.yml`）。
 
+第十一部分（X01–X06，第 34–39 章）是 ADK-Rust 3.0 新增章节，没有旧版场景，章节里的“与旧版场景的对应”换成“本章验证了什么、没验证什么”；共用验证器 `verify-agent-frontier-adk.py`、配图脚本 `learn-agent-rust-frontier-adk-figures.py`（`generate-learn-agent-rust-figures.py --lesson frontier`）与 CI `check-agent-frontier.yml`。X01 沙盒与代码执行由 `verify-agent-frontier-adk.py --lesson X01` 检查：adk-sandbox 开 `process`、`sandbox-native`、`wasm` 三个 feature；实验目录建在 `/tmp` 下，主控在 127.0.0.1 上开一个小服务；证据只在 Linux（bubblewrap）上生成，macOS Seatbelt 的差异写在正文第 4 节；CI 先放开 Ubuntu 的非特权 user namespace 限制。
+
 全书教学覆盖表用 `python3 scripts/review-learn-agent-rust.py` 更新，`--check` 检查章结构、配图 / 片段入口、折叠格式及逐章迁移题；这些检查不运行历史章节实验。迁移题作者数据在 `scripts/data/learn-agent-rust/review-prompts.json`，修改相应内容时两处同步。技术更新记录一手资料、查阅日期、版本和未验收边界，见课程技术跟踪页。
 
 RAG 主线章（稳定实验标识 K01）基于 ADK-Rust 3.0 的 adk-rag，使用 `python3 scripts/verify-agent-rag.py` 生成独立工程包、16 个场景的轨迹与证据；`--check` 在解压目录重跑 9 项 Rust 测试、Clippy 与两次逐字节一致的场景。切块入库、向量检索、范围隔离、`RagTool` 与 `CitationRequired` 真实执行，embedding 是自写词袋向量，生成器是固定摘录夹具；真实模型、语义 embedding 与 MCP 接线另验。配图用 `python3 scripts/generate-learn-agent-rust-figures.py --lesson K01`。主线章号由清单的 `chapter` 字段连续定义（从 0 开始），R/G/K 是稳定实验标识，不能据此前缀推断章节分类；P 为可靠性 / 演进专题。阅读位置由清单顺序和 part 决定，主题网址和实验命令保持稳定。

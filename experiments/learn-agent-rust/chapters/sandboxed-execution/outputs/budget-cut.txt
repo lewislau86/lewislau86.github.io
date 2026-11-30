@@ -1,0 +1,5 @@
+[coder] call    id=scripted_tc_0_0 sandbox_exec {"code":"sleep 10","language":"command","timeout_secs":30}
+[coder] result  id=scripted_tc_0_0 sandbox_exec status=ok {"duration_ms":…,"status":"timeout","stderr":"execution timed out after …"}
+[coder] stop    code=budget.wall_time
+[error] budget.wall_time
+budget-cut: status=timeout requested_timeout=30 cut=true stop=budget.wall_time

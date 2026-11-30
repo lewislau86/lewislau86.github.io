@@ -1,0 +1,6 @@
+[coder] call    id=scripted_tc_0_0 sandbox_exec {"code":"r=$(curl -s -m 2 http://127.0.0.1:$PORT/ 2>&1) && echo loopback=reached || echo loopback=refused","language":"command","timeout_secs":5}
+[coder] result  id=scripted_tc_0_0 sandbox_exec status=refused {"error":"Tool 'sandbox_exec' denied by policy: 代码里不许出现 curl"}
+[coder] call    id=scripted_tc_1_0 sandbox_exec {"code":"c=cu; r=$(${c}rl -s -m 2 http://127.0.0.1:$PORT/ 2>&1) && echo loopback=reached || echo loopback=refused","language":"command","timeout_secs":5}
+[coder] result  id=scripted_tc_1_0 sandbox_exec status=ok {"duration_ms":…,"exit_code":0,"status":"success","stderr":"","stdout":"loopback=refused\n"}
+[coder] text    "代码已经运行完了。"
+text-policy: first=refused second=success loopback=refused

@@ -15,7 +15,7 @@ next:
 [课程总览](./index.md) · [学习路径](./learning-path.md) · [下一篇：课程架构](./architecture.md)
 
 ::: info 正在迁移到 ADK-Rust 3.0
-全书实验已经从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）：第 0–33 章与专题 1–6 都基于它。准备步骤见[第 4 节](#install-adk)。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得，两库的安装说明见[第 5 节](#install-frameworks)。
+全书实验已经从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）：第 0–33 章与专题 1–6 都基于它，第十一部分（第 34–39 章）是基于它新写的章节。准备步骤见[第 4 节](#install-adk)。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得，两库的安装说明见[第 5 节](#install-frameworks)。
 :::
 
 ::: tip 本章学习目标
@@ -48,6 +48,7 @@ next:
 | Git、终端和文本编辑器 | 现在 | 阅读源码、记录修改并执行命令。 |
 | ADK-Rust 3.0 源码 | 运行任何章节前，按本页[第 4 节](#install-adk)准备一次 | 各章通过 path patch 使用固定提交的源码。 |
 | 支持工具调用的模型服务与凭据 | 真实模型实验前 | 在脚本模型实验通过后，验证请求、响应和工具协议。 |
+| 操作系统沙盒：Linux 上的 `bwrap`（bubblewrap），macOS 自带 `sandbox-exec` | [第 34 章](./sandboxed-execution.md)前 | 限制模型写的代码能读写的文件与网络；没有时该章相关场景报告 `enforcer=unavailable`。 |
 | PostgreSQL 服务端工具（任意较新的主版本） | [专题 1](./postgres-checkpoints.md)、[专题 4](./production-readiness.md)前 | 程序自建专用临时集群，验证保存、恢复与演练。 |
 
 基础学习路线按 CPU 环境设计。本页自检只运行标准库程序，无需 GPU、模型密钥或数据库。首次安装 Rust 和后续首次获取 Cargo 依赖需要网络；运行时不请求模型，与安装阶段是否联网是两个条件。
@@ -206,6 +207,7 @@ PostgreSQL 不要求某个主版本：专题 1、4 的程序用 `P01_PG_BIN` / `
 | `--locked` 提示锁文件缺失或需要更新 | 使用课程包原始 `Cargo.toml` 和 `Cargo.lock`；不要通过删锁文件来跳过复现要求。 |
 | `--offline` 报缺少 crate 或 Git revision | 联网执行 `cargo fetch --locked`，再构建并离线重跑；同时确认工程固定工具链已安装。 |
 | Git 依赖获取失败，但 `git` 命令可以正常访问上游 | 可尝试 `cargo --config net.git-fetch-with-cli=true fetch --locked`，让 Cargo 使用系统 Git 获取源码，再检查代理与证书配置。 |
+| 第 34 章报告 `enforcer=unavailable`，或 bubblewrap 报 user namespace 不可用 | 安装 `bubblewrap`；Ubuntu 24.04 默认限制非特权 user namespace，可执行 `sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0`（重启后恢复）。 |
 | 自检成功，但课程工程构建失败 | 单独检查课程固定工具链、依赖与 feature，保留第一条错误；两项验证分别处理。 |
 
 ::: warning 常见误区

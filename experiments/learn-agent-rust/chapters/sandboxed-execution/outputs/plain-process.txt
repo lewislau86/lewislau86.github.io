@@ -1,0 +1,4 @@
+[coder] call    id=scripted_tc_0_0 sandbox_exec {"code":"echo home=${HOME:-unset}; s=$(cat $LAB/secret.txt 2>&1) && echo secret=read || echo secret=hidden; r=$(curl -s -m 2 http://127.0.0.1:$PORT/ 2>&1) && echo loopback=reached || echo loopback=refused","language":"command","timeout_secs":5}
+[coder] result  id=scripted_tc_0_0 sandbox_exec status=ok {"duration_ms":…,"exit_code":0,"status":"success","stderr":"","stdout":"home=unset\nsecret=read\nloopback=reached\n"}
+[coder] text    "代码已经运行完了。"
+plain-process: status=success home=unset secret=read loopback=reached

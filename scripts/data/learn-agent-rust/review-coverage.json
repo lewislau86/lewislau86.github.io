@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "scope": "documentation structure only; not runtime verification",
-  "lessons": 40,
-  "written_lessons": 40,
+  "lessons": 41,
+  "written_lessons": 41,
   "planned_lessons": 0,
   "all_structure_checks_passed": true,
   "rows": [
@@ -845,6 +845,27 @@
       "teaching_focus": "把分数变成目标，会失去什么？",
       "evidence_boundary": "有限策略门控（ADK-Rust 3.0 RC 的 Evaluator 与 BaselineStore）与本地发布；递归元改进另验。",
       "document_path": "docs/learn-agent-rust/agent-rsi.md"
+    },
+    {
+      "id": "X01",
+      "slug": "sandboxed-execution",
+      "status": "written",
+      "checks": {
+        "frontmatter": true,
+        "objectives": true,
+        "map": true,
+        "pitfalls": true,
+        "conclusion": true,
+        "questions": true,
+        "references": true,
+        "transfer": true
+      },
+      "images": 1,
+      "snippets": 16,
+      "details": 6,
+      "teaching_focus": "隔离要放在执行的那一层",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 adk-sandbox：Linux 上的 bubblewrap 与进程内 wasmtime；macOS Seatbelt 只读源码；规则模型；真实模型写的代码与沙盒逃逸另验。",
+      "document_path": "docs/learn-agent-rust/sandboxed-execution.md"
     }
   ],
   "planning_rows": []

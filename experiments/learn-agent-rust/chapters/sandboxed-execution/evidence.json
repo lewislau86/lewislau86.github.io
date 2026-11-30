@@ -1,0 +1,152 @@
+{
+  "scope": "X01 on ADK-Rust 3.0 RC: adk-sandbox SandboxTool run by Runner over three backends: ProcessBackend (cleared environment, process-group timeout, 1 MB output cap, no file or network limits), ProcessBackend::with_sandbox with the platform enforcer (bubblewrap on Linux, evidence generated there; Seatbelt on macOS) and a per-platform SandboxPolicy (network denied or open, one writable directory), and WasmBackend (WAT modules, epoch timeout, memory cap); a lab directory under /tmp with a secret file and a loopback HTTP listener; a host ToolPolicy that screens code text; GovernanceControl freeze during execution; RunBudget wall time; scripted model",
+  "adk_rust": {
+    "repository": "https://github.com/zavora-ai/adk-rust",
+    "rev": "98515241133d24f7e41f8fd272649035416a142f",
+    "rev_date": "2026-11-26",
+    "version": "3.0.0",
+    "release_status": "release candidate, not on crates.io"
+  },
+  "adk_dependencies": {
+    "adk-agent": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-core": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-model": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-runner": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-sandbox": {
+      "default_features": false,
+      "features": [
+        "process",
+        "sandbox-native",
+        "wasm"
+      ]
+    },
+    "adk-session": {
+      "default_features": false,
+      "features": []
+    }
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "source_sha256": {
+    ".cargo/config.toml": "2ba19cc809359f0de09ac8f5050d5f74d5846f7bc7161f26cdad47a95a512f85",
+    ".gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+    "Cargo.lock": "82f9c37c300257fd90fabadc5c796bee9e8e7081560ef838601637fd6a35fabe",
+    "Cargo.toml": "9ab30870f408d18c53d8b83c38f33106f1521629b34b24a9a73fdd968b8a570d",
+    "README.md": "95bb2390c4509aad630567bfbfd41fcf8c54e38b32c8083f9c0b594887ea443e",
+    "fetch-adk-rust.py": "6db0e5a1a1031c19bf79148eb4169380688ba206d9072afafb7a77a91fcb8743",
+    "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
+    "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+    "src/main.rs": "c69c9876021952428a9d025cc39b8eae7348dbcb4af2f4ea7339a31992b09f56",
+    "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae"
+  },
+  "archive_sha256": "638b2c0949d5ae57cfed4d52061259bc1822b5986679bab9a64790390311ec6f",
+  "rust_tests_passed": 3,
+  "repeated_identical_runs": 2,
+  "scenarios": [
+    {
+      "name": "plain-process",
+      "status": "success",
+      "home": "unset",
+      "secret": "read",
+      "loopback": "reached"
+    },
+    {
+      "name": "nonzero-exit",
+      "status": "success",
+      "exit_code": "3",
+      "tool_status": "ok"
+    },
+    {
+      "name": "timeout-kills-group",
+      "status": "timeout",
+      "tool_status": "ok",
+      "leaked": "no"
+    },
+    {
+      "name": "setsid-escape",
+      "plain": "timeout,leaked:yes",
+      "enforced": "timeout,leaked:no"
+    },
+    {
+      "name": "output-cap",
+      "status": "success",
+      "produced": "3000000",
+      "stdout_bytes": "1048630",
+      "truncated": "yes"
+    },
+    {
+      "name": "enforced-network",
+      "status": "success",
+      "loopback": "refused"
+    },
+    {
+      "name": "enforced-files",
+      "status": "success",
+      "outside": "refused",
+      "work": "written",
+      "secret": "hidden"
+    },
+    {
+      "name": "dev-null",
+      "status": "success",
+      "dev_null": "denied"
+    },
+    {
+      "name": "open-network",
+      "status": "success",
+      "loopback": "reached",
+      "secret": "read"
+    },
+    {
+      "name": "text-policy",
+      "first": "refused",
+      "second": "success",
+      "loopback": "refused"
+    },
+    {
+      "name": "wasm-limits",
+      "hello": "success:hi",
+      "loop": "timeout",
+      "big_memory": "memory_exceeded"
+    },
+    {
+      "name": "freeze-mid-exec",
+      "plain": "governance.frozen,early:true,leaked:yes",
+      "enforced": "governance.frozen,early:true,leaked:no"
+    },
+    {
+      "name": "budget-cut",
+      "status": "timeout",
+      "requested_timeout": "30",
+      "cut": "true",
+      "stop": "budget.wall_time"
+    }
+  ],
+  "outputs_sha256": {
+    "x01-budget-cut.txt": "6b1e9810f12d24c9b08449fa22e9961531ca728b7366e4e7413649a2f3a3f0b8",
+    "x01-dev-null.txt": "d644d4b149981c5b8b9b776abd257aabc342c1b54145b97be6362ade990d0a00",
+    "x01-enforced-files.txt": "f251840060cf6ac959092724b9798858948bf41528f3ec122253bb40488cf67e",
+    "x01-enforced-network.txt": "516345ffdd6d7a3c54ca920381b886f88dc463700397b9dff576d4768f43b2c7",
+    "x01-freeze-mid-exec.txt": "d82ffc488481c123a34167635e2eed045d7aa377b3678e7c03c08806d3145ef3",
+    "x01-open-network.txt": "b301ddb9fca36119084f088d7e058f572f7e577e50f538b410299b8a9e56d831",
+    "x01-output-cap.txt": "7bfb057fc67c732f963a4aae43a69d497bcb9163b13e69e9eda9a444aed5b232",
+    "x01-plain-process.txt": "879ff9879c3d6be65036502da25f74e8634b83e8ca56f271bf30e9f4459f7e9a",
+    "x01-setsid-escape.txt": "6c5b9e0477ecaf0808199dc05c2916f9584e0d2ca39e3d5c230dc0c32b6c09b3",
+    "x01-summary.txt": "ed3534604e7867ffec2aa29282ea2ea253d7245820bb3bff217132f5a2270397",
+    "x01-text-policy.txt": "5a50416d9c3095f78107505353eedce56a1633363e9e0147e116012b41fd28ec",
+    "x01-timeout-kills-group.txt": "0a3d306507fb246cd58aff484bfd3bb4ca859ef2f37d82939b5493d10e0bd1ed",
+    "x01-wasm-limits.txt": "5e412f54e9523f95a0bacebd6f7824161e1e52db6ad3cbfb4227df349709365e"
+  }
+}

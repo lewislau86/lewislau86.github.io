@@ -1,0 +1,5 @@
+[coder] call    id=scripted_tc_0_0 sandbox_exec {"code":"r=$( { echo x > $LAB/outside.txt; } 2>&1 ) && echo outside=written || echo outside=refused; r=$( { echo y > $LAB/work/in.txt; } 2>&1 ) && echo work=written || echo work=refused; s=$(cat $LAB/secret.txt 2>&1) && echo secret=read || echo secret=hidden","language":"command","timeout_secs":5}
+[coder] result  id=scripted_tc_0_0 sandbox_exec status=ok {"duration_ms":…,"exit_code":0,"status":"success","stderr":"","stdout":"outside=refused\nwork=written\nsecret=hidden\n"}
+[coder] text    "代码已经运行完了。"
+[host] outside.txt exists = false, work/in.txt exists = true
+enforced-files: status=success outside=refused work=written secret=hidden

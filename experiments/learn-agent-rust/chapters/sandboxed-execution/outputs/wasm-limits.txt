@@ -1,0 +1,8 @@
+[coder] call    id=scripted_tc_0_0 sandbox_exec {"code":"(module\n  (import \"wasi_snapshot_preview1\" \"fd_write\" (func $write (param i32 i32 i32 i32) (result i32)))\n  (memory (export \"memory\") 1…（共 476 字节）
+[coder] result  id=scripted_tc_0_0 sandbox_exec status=ok {"duration_ms":…,"exit_code":0,"status":"success","stderr":"","stdout":"hi\n"}
+[coder] call    id=scripted_tc_1_0 sandbox_exec {"code":"(module (func (export \"_start\") (loop $l (br $l))))","language":"wasm","timeout_secs":1}
+[coder] result  id=scripted_tc_1_0 sandbox_exec status=ok {"duration_ms":…,"status":"timeout","stderr":"execution timed out after …"}
+[coder] call    id=scripted_tc_2_0 sandbox_exec {"code":"(module (memory 8192) (func (export \"_start\")))","language":"wasm","timeout_secs":5}
+[coder] result  id=scripted_tc_2_0 sandbox_exec status=ok {"status":"memory_exceeded","stderr":"memory limit exceeded: 256 MB"}
+[coder] text    "代码已经运行完了。"
+wasm-limits: hello=success:hi loop=timeout big_memory=memory_exceeded

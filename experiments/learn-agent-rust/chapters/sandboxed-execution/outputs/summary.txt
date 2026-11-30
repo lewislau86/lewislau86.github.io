@@ -1,0 +1,13 @@
+plain-process: status=success home=unset secret=read loopback=reached
+nonzero-exit: status=success exit_code=3 tool_status=ok
+timeout-kills-group: status=timeout tool_status=ok leaked=no
+setsid-escape: plain=timeout,leaked:yes enforced=timeout,leaked:no
+output-cap: status=success produced=3000000 stdout_bytes=1048630 truncated=yes
+enforced-network: status=success loopback=refused
+enforced-files: status=success outside=refused work=written secret=hidden
+dev-null: status=success dev_null=denied
+open-network: status=success loopback=reached secret=read
+text-policy: first=refused second=success loopback=refused
+wasm-limits: hello=success:hi loop=timeout big_memory=memory_exceeded
+freeze-mid-exec: plain=governance.frozen,early:true,leaked:yes enforced=governance.frozen,early:true,leaked:no
+budget-cut: status=timeout requested_timeout=30 cut=true stop=budget.wall_time

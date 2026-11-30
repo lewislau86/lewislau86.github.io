@@ -1,7 +1,9 @@
 ---
 title: "专题 6：Agent RSI 与受控自我改进"
 description: "从开发集过拟合到候选晋升、逐题回归检查、发布与回滚，区分任务策略搜索与递归元改进。候选策略用 ADK-Rust 3.0 的 Agent 表示，判分交给 adk-eval，晋升门、版本指针与回滚仍是应用代码。"
-next: false
+next:
+  text: 第 34 章 · 沙盒与代码执行
+  link: /learn-agent-rust/sandboxed-execution
 pageClass: learn-agent-rust-course
 prev:
   text: 专题 5 · 固定工作流与目标控制
@@ -10,7 +12,7 @@ prev:
 
 # 专题 6：Agent RSI 与受控自我改进
 
-[课程总览](./index.md) · [学习路径](./learning-path.md) · [技术跟踪](./technology-radar.md)
+[课程总览](./index.md) · [上一章](./workflow-and-goal-control.md) · [学习路径](./learning-path.md#p06) · [下一章](./sandboxed-execution.md)
 
 ::: tip 本章学习目标
 - 区分反馈修复、持久化策略改进与 Recursive Self-Improvement（RSI，递归自我改进）。
@@ -326,4 +328,4 @@ python3 scripts/verify-agent-capstone-adk.py --lesson P06 --check
 - [ADK-Rust 固定源码](https://github.com/zavora-ai/adk-rust/tree/98515241133d24f7e41f8fd272649035416a142f)：adk-eval 的 `Evaluator`、`BaselineStore`、`PromptOptimizer`、`AbComparator`。
 - [Agent Skills 规范](https://agentskills.io/specification)；[Agent 评估实践](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)。
 
-继续阅读[技术跟踪与迁移边界](./technology-radar.md)，或回到[学习路径](./learning-path.md#p06)，选一项尚未验证的能力设计你的下一次实验。
+下一章：[第 34 章：沙盒与代码执行](./sandboxed-execution.md)。第十一部分把 Agent 的行动范围扩大到代码执行、浏览器、桌面、其他 Agent 与常驻运行；也可以先读[技术跟踪与迁移边界](./technology-radar.md)，选一项尚未验证的能力设计你的下一次实验。

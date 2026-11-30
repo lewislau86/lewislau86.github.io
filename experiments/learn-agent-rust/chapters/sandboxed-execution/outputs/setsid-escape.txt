@@ -1,0 +1,9 @@
+[coder] call    id=scripted_tc_0_0 sandbox_exec {"code":"setsid sh -c 'sleep 2; touch $LAB/work/plain-leaked' & sleep 10","language":"command","timeout_secs":1}
+[coder] result  id=scripted_tc_0_0 sandbox_exec status=ok {"duration_ms":…,"status":"timeout","stderr":"execution timed out after …"}
+[coder] text    "代码已经运行完了。"
+[coder] call    id=scripted_tc_0_0 sandbox_exec {"code":"setsid sh -c 'sleep 2; touch $LAB/work/enforced-leaked' & sleep 10","language":"command","timeout_secs":1}
+[coder] result  id=scripted_tc_0_0 sandbox_exec status=ok {"duration_ms":…,"status":"timeout","stderr":"execution timed out after …"}
+[coder] text    "代码已经运行完了。"
+[host] after 3 s: work/plain-leaked exists = true
+[host] after 3 s: work/enforced-leaked exists = false
+setsid-escape: plain=timeout,leaked:yes enforced=timeout,leaked:no

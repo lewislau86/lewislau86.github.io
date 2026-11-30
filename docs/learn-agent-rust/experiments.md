@@ -8,7 +8,7 @@ pageClass: learn-agent-rust-course
 
 [课程总览](./index.md) · [环境准备](./setup.md) · [学习路径](./learning-path.md)
 
-全书 40 个实验单元按主题目录打包，包含源码、Cargo 锁文件、夹具、运行说明、发布时输出和检查证据。解压后可独立运行。
+全书 41 个实验单元按主题目录打包，包含源码、Cargo 锁文件、夹具、运行说明、发布时输出和检查证据。解压后可独立运行。
 
 下载包包含[第五部分设计模式](./agent-design-patterns.md)的 D01–D08 独立实验。D08 附标准 OpenAI 兼容模型对照入口，真实服务需自行配置；默认只运行固定输入。
 
@@ -449,9 +449,19 @@ python3 run.py test --all --offline
 
 原章节验证器：`scripts/verify-agent-capstone-adk.py`。
 
+### 第 34 章 · 沙盒与代码执行 {#sandboxed-execution}
+
+实验基于 ADK-Rust 3.0；运行前先 `python3 run.py fetch-adk`。
+
+[阅读本章](./sandboxed-execution.md) · [查看实验目录](https://github.com/lewislau86/lewislau86.github.io/tree/master/experiments/learn-agent-rust/chapters/sandboxed-execution)
+
+目录：`chapters/sandboxed-execution/`；运行：`python3 run.py run X01`。本章正常路径演示。
+
+原章节验证器：`scripts/verify-agent-frontier-adk.py`。
+
 ## 发布前检查记录
 
-逐章原验证器 40/40 通过。<a href="/learn-agent-rust/experiment-audit.json" download>下载全书检查记录</a>，内含检查日期、逐章退出码、工具环境和源码摘要。
+逐章原验证器 41/41 通过。<a href="/learn-agent-rust/experiment-audit.json" download>下载全书检查记录</a>，内含检查日期、逐章退出码、工具环境和源码摘要。
 
 这些原验证器检查各章正常与故障场景、正文引用输出和已有章节包。统一代码库的 `test --all` 另行检查格式、Rust 测试、Clippy 和本页列出的演示；P01、P04 需要 PostgreSQL 服务端工具。
 
