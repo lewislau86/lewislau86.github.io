@@ -1,0 +1,11 @@
+card: card=reviewer endpoint=http://127.0.0.1:$PORT/a2a skills=3
+delegate: stop=answered answered=true remote_model_calls=3
+context-private: stop=answered remote_saw_secret=false remote_user_messages=1
+context-leak: stop=answered remote_saw_secret=true remote_user_messages=1
+budget-boundary: stop=answered caller_budget=2 caller_model_calls=2 remote_model_calls=3
+remote-failure: stop=answered tool_status=ok tool_result=error_text
+server-down: stop=answered direct_error=yes tool_result=no_response
+host-refused: loopback=200 other_host=403
+card-endpoint-refused: stop=answered remote_model_calls=0 refused=true tool_result=no_response
+acp-deny-default: stop=answered tool_result=ok notes_lines=0
+acp-allow: stop=answered tool_result=ok notes_lines=1

@@ -848,6 +848,69 @@
         "--lesson",
         "X01"
       ]
+    },
+    {
+      "id": "X02",
+      "slug": "browser-automation",
+      "kind": "cargo",
+      "archive": "browser-automation.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "injection"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X02"
+      ]
+    },
+    {
+      "id": "X03",
+      "slug": "computer-use",
+      "kind": "cargo",
+      "archive": "computer-use.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "approval-resume"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X03"
+      ]
+    },
+    {
+      "id": "X04",
+      "slug": "agent-protocols",
+      "kind": "cargo",
+      "archive": "agent-protocols.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "context-private"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X04"
+      ]
     }
   ]
 }

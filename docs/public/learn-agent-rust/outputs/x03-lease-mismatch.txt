@@ -1,0 +1,4 @@
+[desktop] preview {"app":"notes","text":"部署前先跑 cargo test","tool":"type_text"} → allow
+[desktop] lease granted to someone-else
+[graph] run: Node 'acquire_lease' execution failed: computer-use identity mismatch: control lease returned by the computer-use runtime is not bound to this request: principal_id is "someone-else", expected "operator". The response was rejected rather than stored.
+lease-mismatch: ending=refused@acquire_lease status=- executions=0

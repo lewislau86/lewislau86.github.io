@@ -55,15 +55,14 @@ def main():
         if process.returncode or report["failed"] or (not args.skip_postgres and report["skipped"]):
             raise SystemExit("Unified download failed: " + str(destination))
         if not args.lesson:
-            # Keep the worktree at its original absolute path, so Git's links
-            # still resolve after run.py returns.
+            # --keep 把这一章的工程副本和运行目录留在指定位置。ADK-Rust 3.0 版的 R20 在系统临时目录里
+            # 建 git 仓库与 worktree、跑完即删，所以这里只核对保留下来的工程与运行目录。
             kept = Path(directory) / "kept"
             keep_args = ["run", "R20", "--keep", str(kept)] + (["--offline"] if args.offline else [])
             subprocess.run(command + keep_args, cwd=package, check=True)
-            case = kept / "integrated-agent/run/case"
-            subprocess.run(["git", "-C", str(case / "repository"), "worktree", "list", "--porcelain"], check=True)
-            if not (case / "run.json").is_file():
-                raise SystemExit("--keep did not preserve R20 evidence")
+            saved = kept / "integrated-agent"
+            if not (saved / "project/Cargo.toml").is_file() or not (saved / "run").is_dir():
+                raise SystemExit("--keep did not preserve the R20 project and run directory")
         print("Extracted unified download: {} passed / {} skipped; {}".format(len(report["passed"]), len(report["skipped"]), destination))
 
 

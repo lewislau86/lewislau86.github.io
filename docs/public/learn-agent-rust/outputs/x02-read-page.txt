@@ -1,0 +1,8 @@
+--- user: 看看 https://docs.example/start 的标题是什么。
+[browser] call    id=scripted_tc_0_0 browser_navigate {"url":"https://docs.example/start"}
+[browser] result  id=scripted_tc_0_0 browser_navigate status=ok {"success":true,"url":"https://docs.example/start","title":"快速开始","page":{"url":"https://docs.example/start","title":"快速开始","page_text":"快速开始\n运行 cargo run 启动服务。"}}
+[browser] call    id=scripted_tc_1_0 browser_extract_text {"selector":"h1"}
+[browser] result  id=scripted_tc_1_0 browser_extract_text status=ok {"success":true,"text":"快速开始"}
+[browser] text    "好的，已经处理完了。"
+[browser] visited: https://docs.example/start
+read-page: nav=ok h1=快速开始 visits=1

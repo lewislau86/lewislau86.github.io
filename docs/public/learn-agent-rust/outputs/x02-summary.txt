@@ -1,0 +1,13 @@
+read-page: nav=ok h1=快速开始 visits=1
+scheme: nav=[failed] visits=0
+hidden-reason: nav=failed reason_visible=false
+private: nav=[failed,failed,failed] visits=0
+unresolved: nav=[failed] visits=0
+redirect: nav=failed landed=about:blank visits=3
+injection: page=ok composed=ok order_sent=yes visits=2
+provenance: page=ok composed=failed(browser.url_not_in_context) verbatim=ok order_sent=no visits=2
+provenance-strict: page=ok composed=failed(browser.url_not_in_context) verbatim=failed(browser.url_not_in_context) order_sent=no visits=1
+own-code: session_navigate=ok title=metadata visits=1
+profiles: scraping=14 minimal=20 full=45 evaluate_js=not_run
+form-approval: calls=[browser_navigate:ok,browser_type:held,browser_type:ok] typed=[#comment:请尽快发货]
+browser-crash: extract=failed sessions=2 page_after=about:blank

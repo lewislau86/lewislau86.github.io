@@ -201,6 +201,9 @@ pageClass: learn-agent-rust-course
 | 章节 | 本章问题 | 状态 |
 | --- | --- | --- |
 | [第 34 章 · 沙盒与代码执行](./sandboxed-execution.md) | 模型写的代码在哪里运行，哪些边界是真正被强制的？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 35 章 · 浏览器操作](./browser-automation.md) | 让 Agent 操作浏览器，网页里的内容能决定它去哪里吗？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 36 章 · Computer Use：受控桌面操作](./computer-use.md) | 让 Agent 操作桌面，怎样保证人批准的就是将要执行的那一个动作？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 37 章 · Agent 间协议：A2A 与 ACP](./agent-protocols.md) | 把 Agent 拆到另一个进程以后，什么还能过边界？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
 
 <!-- course-catalog:end -->
 

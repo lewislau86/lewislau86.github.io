@@ -1,0 +1,4 @@
+[host] A2A server started in another process on 127.0.0.1:$PORT
+[http] Host: 127.0.0.1:$PORT → HTTP/1.1 200 OK
+[http] Host: attacker.example → HTTP/1.1 403 Forbidden
+host-refused: loopback=200 other_host=403

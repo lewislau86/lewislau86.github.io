@@ -1,0 +1,5 @@
+[desktop] preview {"app":"notes","text":"部署前先跑 cargo test","tool":"type_text"} → allow
+[desktop] lease granted to operator
+[desktop] EXECUTE type_text (grant -)
+[graph] run: route="allowed" result={"receiptId":"receipt-1","status":"verification_failed","verificationDetail":"the notes field does not hold the expected text"}
+effect-missing: ending=completed status=verification_failed executions=1

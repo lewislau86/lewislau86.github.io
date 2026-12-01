@@ -1,0 +1,7 @@
+--- user: 请对方核对项目。
+[coordinator] call    id=editor-1 editor {"prompt":"在笔记里记一行待办。"}
+[coordinator] result  id=editor-1 editor status=ok {"response":"写笔记的结果：{\"written\":true}"}
+[coordinator] text    "对方的回答：{\"response\":\"写笔记的结果：{\\\"written\\\":true}\"}"
+[policy] permission request: Run tool 'write_note'
+[host] notes.txt lines = 1
+acp-allow: stop=answered tool_result=ok notes_lines=1

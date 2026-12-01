@@ -1,0 +1,6 @@
+[host] A2A server started in another process on 127.0.0.1:$PORT
+[card] name=reviewer url=http://127.0.0.1:$PORT/a2a streaming=true skills=model,check_startup,check_license
+[card] skill model: 核对项目的启动命令与许可证 先查启动命令和许可证，再回答。
+[card] skill check_startup: 读出项目的启动命令。
+[card] skill check_license: 读出项目的许可证。
+card: card=reviewer endpoint=http://127.0.0.1:$PORT/a2a skills=3

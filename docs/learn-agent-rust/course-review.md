@@ -118,6 +118,9 @@ pageClass: learn-agent-rust-course
 | [专题 5 · 固定工作流与目标控制](./workflow-and-goal-control.md) | 1 / 8 / 6 | 继续必须消耗有限资源 | ADK-Rust 3.0 RC 的 LoopAgent、RunBudget 与 adk-harness（Beta）目标引擎；一个进程，模型是规则替身；跨进程续跑没有演示。 |
 | [专题 6 · Agent RSI 与受控自我改进](./agent-rsi.md) | 2 / 11 / 7 | 把分数变成目标，会失去什么？ | 有限策略门控（ADK-Rust 3.0 RC 的 Evaluator 与 BaselineStore）与本地发布；递归元改进另验。 |
 | [第 34 章 · 沙盒与代码执行](./sandboxed-execution.md) | 1 / 16 / 6 | 隔离要放在执行的那一层 | ADK-Rust 3.0 RC 的 adk-sandbox：Linux 上的 bubblewrap 与进程内 wasmtime；macOS Seatbelt 只读源码；规则模型；真实模型写的代码与沙盒逃逸另验。 |
+| [第 35 章 · 浏览器操作](./browser-automation.md) | 1 / 21 / 6 | 能读到的内容不能决定能去的地方 | ADK-Rust 3.0 RC 的 adk-browser 工具层与网址策略；浏览器是讲 WebDriver 协议的替身，真实浏览器的渲染、脚本、点击与网络另验；规则模型。 |
+| [第 36 章 · Computer Use：受控桌面操作](./computer-use.md) | 1 / 8 / 6 | 批准的是一个动作，不是一类动作 | ADK-Rust 3.0 RC 的 adk-computer-use 参考图；桌面是自写的 ComputerUseRuntime，真实桌面、computer-use-mcp 与 ComputerUseToolset 另验；没有模型。 |
+| [第 37 章 · Agent 间协议：A2A 与 ACP](./agent-protocols.md) | 1 / 18 / 6 | 跨进程以后，边界上只剩消息 | ADK-Rust 3.0 RC 的 adk-server（A2A 0.3）与 adk-acp；回环地址上的真实进程与 stdio 子进程，规则模型；A2A v1、认证与真实编辑器另验。 |
 
 <!-- review-coverage:end -->
 

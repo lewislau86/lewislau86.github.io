@@ -1,0 +1,129 @@
+{
+  "scope": "X03 on ADK-Rust 3.0 RC: adk-computer-use (Beta) build_reference_graph_with_checkpointer over an in-memory fake desktop implementing ComputerUseRuntime (notes, mail, files; a runtime policy that allows typing, requires approval for mail and denies deletion): parallel observation, preview, digest-bound approval interrupt and resume from the checkpoint, control lease, the single execute node with freshness, lease, approval and ScopeAuthorizer checks, receipt binding and independent verification; injected faults (no postcondition, lost input, short expiry, foreign lease and receipt, swapped preview); no model",
+  "adk_rust": {
+    "repository": "https://github.com/zavora-ai/adk-rust",
+    "rev": "98515241133d24f7e41f8fd272649035416a142f",
+    "rev_date": "2026-11-26",
+    "version": "3.0.0",
+    "release_status": "release candidate, not on crates.io"
+  },
+  "adk_dependencies": {
+    "adk-computer-use": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-core": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-graph": {
+      "default_features": false,
+      "features": []
+    }
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "source_sha256": {
+    ".cargo/config.toml": "85862272aad61ad19ce03b8b771d6de7b8074b2ec9bdd8421cfe4c74be9f7a99",
+    ".gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+    "Cargo.lock": "bd3c555288a91ca23b213efad4ac59cba5fc0bb53d2b583a8ca63063696175b9",
+    "Cargo.toml": "c22ce208051732df7489b4341d4c57a5e0a089b5b266d10ec50ee6e0b1333c9b",
+    "README.md": "c0ddd1f307afd9be197abbb1579dca3f589321d72bbb4d2ec70dd1a76de405c2",
+    "fetch-adk-rust.py": "6db0e5a1a1031c19bf79148eb4169380688ba206d9072afafb7a77a91fcb8743",
+    "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
+    "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+    "src/main.rs": "47bcf3b4812a14920b6d202040b511d0fd878b02e048ff9953b8c3311ad6aa02",
+    "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae"
+  },
+  "archive_sha256": "ebaf5d536f9a2a5e61473d96eb56d16e07f0277c2e2e2ba5128b5b04169667d1",
+  "rust_tests_passed": 3,
+  "repeated_identical_runs": 2,
+  "scenarios": [
+    {
+      "name": "allowed-verified",
+      "ending": "completed",
+      "status": "completed",
+      "executions": "1"
+    },
+    {
+      "name": "committed-unverified",
+      "ending": "completed",
+      "status": "committed_unverified",
+      "executions": "1"
+    },
+    {
+      "name": "effect-missing",
+      "ending": "completed",
+      "status": "verification_failed",
+      "executions": "1"
+    },
+    {
+      "name": "blocked",
+      "ending": "completed",
+      "status": "blocked",
+      "executions": "0"
+    },
+    {
+      "name": "approval-interrupt",
+      "ending": "interrupted",
+      "class": "communicate_external",
+      "executions": "0"
+    },
+    {
+      "name": "approval-resume",
+      "ending": "completed",
+      "executions": "1",
+      "outbox": "1"
+    },
+    {
+      "name": "approval-wrong-digest",
+      "ending": "refused@request_approval",
+      "executions": "0",
+      "outbox": "0"
+    },
+    {
+      "name": "preview-swap",
+      "ending": "refused@request_approval",
+      "executions": "0"
+    },
+    {
+      "name": "approval-expired",
+      "ending": "refused@execute",
+      "executions": "0",
+      "outbox": "0"
+    },
+    {
+      "name": "lease-mismatch",
+      "ending": "refused@acquire_lease",
+      "status": "-",
+      "executions": "0"
+    },
+    {
+      "name": "receipt-mismatch",
+      "ending": "refused@execute",
+      "status": "-",
+      "executions": "1"
+    },
+    {
+      "name": "missing-scope",
+      "ending": "refused@execute",
+      "status": "-",
+      "executions": "0"
+    }
+  ],
+  "outputs_sha256": {
+    "x03-allowed-verified.txt": "84b4f18060b7cabc4bc35af41879ceb4123562c2600839cd4e41289e64d71ba4",
+    "x03-approval-expired.txt": "0f3b3e61e6b4826364f1eb0b5797137c98b6499d72e083729b8efd577a2cd147",
+    "x03-approval-interrupt.txt": "37274fec1836152c6f4fc5aa5a720f59cfa7e3ad2f025e1b2ff7d8dc7eab2b1f",
+    "x03-approval-resume.txt": "445988fc337d0c7995a788c60328f13ddcea3ec2534570c179914f1ea333723d",
+    "x03-approval-wrong-digest.txt": "aa474b17fc32606e2ac217bf8582c541d50f04a4f55422e31e988057e5fbf470",
+    "x03-blocked.txt": "8eedcaab454b798356794cae1acd777156e83e9ccc09f62885b7b43cd3409a8a",
+    "x03-committed-unverified.txt": "5f2d5434e6580943e37e6e0b5135c841ee78e2d69d44743af6dc4d72693d11ac",
+    "x03-effect-missing.txt": "0801b8da68bd8bd1c6476ca2cd52e9d6a8b90a6de1ef7e5ab30f7617815c76f0",
+    "x03-lease-mismatch.txt": "6db3133aceea3062a4c22134e4eeb58aced29f2407df288e9e919ed7ab1dcf2e",
+    "x03-missing-scope.txt": "fc47e01fd1e47445ca410c43c0e49170f9beb9a5ad9de84998493a706ff201e0",
+    "x03-preview-swap.txt": "3259190708c5f2ee4191eab572059f9081495f279063f076ff245672f4900141",
+    "x03-receipt-mismatch.txt": "4e803f767c9cf1df9b988ba5659f25bd932871b3a99b81ed2edbf827d24f8d2e",
+    "x03-summary.txt": "8e6467f343ac9605e6e0d4c0da1d823197ac14263302092dc1b73de2a1bf900c"
+  }
+}

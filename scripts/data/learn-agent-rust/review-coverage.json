@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "scope": "documentation structure only; not runtime verification",
-  "lessons": 41,
-  "written_lessons": 41,
+  "lessons": 44,
+  "written_lessons": 44,
   "planned_lessons": 0,
   "all_structure_checks_passed": true,
   "rows": [
@@ -866,6 +866,69 @@
       "teaching_focus": "隔离要放在执行的那一层",
       "evidence_boundary": "ADK-Rust 3.0 RC 的 adk-sandbox：Linux 上的 bubblewrap 与进程内 wasmtime；macOS Seatbelt 只读源码；规则模型；真实模型写的代码与沙盒逃逸另验。",
       "document_path": "docs/learn-agent-rust/sandboxed-execution.md"
+    },
+    {
+      "id": "X02",
+      "slug": "browser-automation",
+      "status": "written",
+      "checks": {
+        "frontmatter": true,
+        "objectives": true,
+        "map": true,
+        "pitfalls": true,
+        "conclusion": true,
+        "questions": true,
+        "references": true,
+        "transfer": true
+      },
+      "images": 1,
+      "snippets": 21,
+      "details": 6,
+      "teaching_focus": "能读到的内容不能决定能去的地方",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 adk-browser 工具层与网址策略；浏览器是讲 WebDriver 协议的替身，真实浏览器的渲染、脚本、点击与网络另验；规则模型。",
+      "document_path": "docs/learn-agent-rust/browser-automation.md"
+    },
+    {
+      "id": "X03",
+      "slug": "computer-use",
+      "status": "written",
+      "checks": {
+        "frontmatter": true,
+        "objectives": true,
+        "map": true,
+        "pitfalls": true,
+        "conclusion": true,
+        "questions": true,
+        "references": true,
+        "transfer": true
+      },
+      "images": 1,
+      "snippets": 8,
+      "details": 6,
+      "teaching_focus": "批准的是一个动作，不是一类动作",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 adk-computer-use 参考图；桌面是自写的 ComputerUseRuntime，真实桌面、computer-use-mcp 与 ComputerUseToolset 另验；没有模型。",
+      "document_path": "docs/learn-agent-rust/computer-use.md"
+    },
+    {
+      "id": "X04",
+      "slug": "agent-protocols",
+      "status": "written",
+      "checks": {
+        "frontmatter": true,
+        "objectives": true,
+        "map": true,
+        "pitfalls": true,
+        "conclusion": true,
+        "questions": true,
+        "references": true,
+        "transfer": true
+      },
+      "images": 1,
+      "snippets": 18,
+      "details": 6,
+      "teaching_focus": "跨进程以后，边界上只剩消息",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 adk-server（A2A 0.3）与 adk-acp；回环地址上的真实进程与 stdio 子进程，规则模型；A2A v1、认证与真实编辑器另验。",
+      "document_path": "docs/learn-agent-rust/agent-protocols.md"
     }
   ],
   "planning_rows": []

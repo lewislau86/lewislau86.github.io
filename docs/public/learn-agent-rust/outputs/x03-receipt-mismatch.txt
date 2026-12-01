@@ -1,0 +1,5 @@
+[desktop] preview {"app":"notes","text":"部署前先跑 cargo test","tool":"type_text"} → allow
+[desktop] lease granted to operator
+[desktop] EXECUTE type_text (grant -)
+[graph] run: Node 'execute' execution failed: computer-use identity mismatch: execution receipt returned by the computer-use runtime is not bound to this request: action_id is "action-other", expected "action-4df0a1a7e885095b". The response was rejected rather than stored.
+receipt-mismatch: ending=refused@execute status=- executions=1

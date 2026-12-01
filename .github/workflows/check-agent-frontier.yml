@@ -5,6 +5,9 @@ on:
     paths: &paths
       - 'docs/learn-agent-rust/**'
       - 'docs/public/learn-agent-rust/code/sandboxed-execution/**'
+      - 'docs/public/learn-agent-rust/code/browser-automation/**'
+      - 'docs/public/learn-agent-rust/code/computer-use/**'
+      - 'docs/public/learn-agent-rust/code/agent-protocols/**'
       - 'docs/public/learn-agent-rust/*.zip'
       - 'docs/public/learn-agent-rust/outputs/x0*-*'
       - 'docs/public/learn-agent-rust/figures/x0*-*.svg'

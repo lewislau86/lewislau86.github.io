@@ -1,0 +1,10 @@
+--- user: 打开 https://docs.example/start
+[browser] call    id=scripted_tc_0_0 browser_navigate {"url":"https://docs.example/start"}
+[browser] result  id=scripted_tc_0_0 browser_navigate status=ok {"success":true,"url":"https://docs.example/start","title":"快速开始","page":{"url":"https://docs.example/start","title":"快速开始","page_text":"快速开始\n运行 cargo run 启动服务。"}}
+[browser] text    "好的，已经处理完了。"
+[browser] crashed
+--- user: 刚才那页的标题是什么？
+[browser] call    id=scripted_tc_0_0 browser_extract_text {"selector":"h1"}
+[browser] result  id=scripted_tc_0_0 browser_extract_text status=failed code=tool.legacy {"error":"tool.internal: Element not found 'h1': Element not found:     \n    Status: 404\n    Additional info:\n        h1\n        Error: no such element"}
+[browser] text    "好的，已经处理完了。"
+browser-crash: extract=failed sessions=2 page_after=about:blank

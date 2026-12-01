@@ -1,0 +1,3 @@
+[app] BrowserSession::navigate → title "metadata"
+[browser] visited: http://169.254.169.254/latest/meta-data/
+own-code: session_navigate=ok title=metadata visits=1

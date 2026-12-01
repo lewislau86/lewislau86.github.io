@@ -5,11 +5,14 @@ pageClass: learn-agent-rust-course
 prev:
   text: 专题 6 · Agent RSI 与受控自我改进
   link: /learn-agent-rust/agent-rsi
+next:
+  text: 第 35 章 · 浏览器操作
+  link: /learn-agent-rust/browser-automation
 ---
 
 # 第 34 章：沙盒与代码执行
 
-[课程总览](./index.md) · [上一章](./agent-rsi.md) · [学习路径](./learning-path.md#x01)
+[课程总览](./index.md) · [上一章](./agent-rsi.md) · [学习路径](./learning-path.md#x01) · [下一章](./browser-automation.md)
 
 ::: tip 本章学习目标
 - 把“让模型运行代码”拆成两件事：执行工具怎样把代码交给后端，后端到底限制了什么。
@@ -344,4 +347,4 @@ python3 scripts/verify-agent-frontier-adk.py --lesson X01 --check
 - [wasmtime：中断执行](https://docs.wasmtime.dev/examples-interrupting-wasm.html)：epoch 中断与燃料计量。
 - [第 3 章：工具权限与审批](./permissions.md)、[专题 4：生产准入与演练](./production-readiness.md)：策略、审批与急停。
 
-下一步：第十一部分的其余章节（浏览器操作、Computer Use、Agent 间协议、常驻 Agent、编码 Agent Harness）正在编写，见[学习路径](./learning-path.md#x01)。
+下一章：[第 35 章：浏览器操作](./browser-automation.md)。

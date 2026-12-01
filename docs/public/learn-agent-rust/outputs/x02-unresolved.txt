@@ -1,0 +1,6 @@
+--- user: 打开 https://docs.example/start
+[browser] call    id=scripted_tc_0_0 browser_navigate {"url":"https://docs.example/start"}
+[browser] result  id=scripted_tc_0_0 browser_navigate status=failed code=tool.legacy {"error":"tool.internal: URL 'https://docs.example/start' was refused: its host 'docs.example' does not resolve on the agent host, so it cannot be checked against the private network policy. Configure BrowserToolset::with_unresolved_hosts to let the browser resolve it."}
+[browser] text    "好的，已经处理完了。"
+[browser] visited: 
+unresolved: nav=[failed] visits=0

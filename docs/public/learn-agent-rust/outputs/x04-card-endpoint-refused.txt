@@ -1,0 +1,7 @@
+[host] A2A server started in another process on 127.0.0.1:$PORT
+--- user: 请对方核对项目。
+[coordinator] call    id=reviewer-1 reviewer {"request":"请核对这个项目的启动命令和许可证。"}
+[coordinator] result  id=reviewer-1 reviewer status=ok {"response":"No response from agent"}
+[coordinator] text    "对方的回答：{\"response\":\"No response from agent\"}"
+[direct] error event: server.forbidden: the agent card from http://127.0.0.1:$PORT names an endpoint on http://127.0.0.1:9; messages are sent only to the card's origin unless the endpoint's origin is allowed explicitly
+card-endpoint-refused: stop=answered remote_model_calls=0 refused=true tool_result=no_response

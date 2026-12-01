@@ -3,7 +3,7 @@ generated from verified evidence (scripts/data/learn-agent-rust/<lesson>-results
 import hashlib
 import json
 
-SLUGS = {"X01": "sandboxed-execution"}
+SLUGS = {"X01": "sandboxed-execution", "X02": "browser-automation", "X03": "computer-use", "X04": "agent-protocols"}
 
 
 def evidence(root, lesson):
@@ -46,7 +46,97 @@ def x01(root, text, panel, arrow, save):
          "左边是三种执行后端各自强制的边界：ProcessBackend 只清空环境、超时时杀掉整个进程组、把输出截到 1 MB，不限制文件和网络；加上操作系统强制（Linux 上是 bubblewrap，macOS 上是 Seatbelt）以后才限制网络、写入和读取，策略要按平台写，Linux 上的读限制还随网络模式改变；WasmBackend 在进程内执行模块，有内存上限和 epoch 超时，没有文件和网络。右边是宿主仍要自己把关的部分：按代码文字审查挡不住改写过的命令，只能靠隔离；超时和内存超限都以普通结果返回，调用算成功，要读结果里的 status 字段；急停会中途结束执行，但只用进程后端时后台子进程会留下，超时会被裁到运行预算剩余的墙钟时间。", 540, body)
 
 
+def x02(root, text, panel, arrow, save):
+    rows = evidence(root, "X02")
+    left = [
+        ("工具集（档位）", ["Scraping 14 / Minimal 20 / Full 45", "执行脚本、上传文件默认不给"], "#2563eb"),
+        ("网址策略", ["导航前：协议、私有地址、解析不到的主机", "导航后：落点是私有地址就换成空白页"], "#0f766e"),
+        ("网址来源限制", ["只打开对话里出现过的网址", "排除浏览器工具结果，页面里的网址也不行"], "#7c3aed"),
+    ]
+    body = text(240, 72, "工具层守住的边界", 18, "#2563eb", True)
+    for index, (title, lines, color) in enumerate(left):
+        y = 90 + index * 128
+        body += panel(30, y, 420, 108, title, lines, color)
+        if index:
+            body += arrow("M240 {} V{}".format(y - 18, y - 2))
+    body += text(240, 488, "private：浏览器去过 " + rows["private"]["visits"] + " 个网址", 15, "#475569")
+    body += text(240, 512, "provenance：订单号送出 = " + rows["provenance"]["order_sent"], 15, "#475569")
+    right = [
+        ("跳转", ["落点检查在浏览器跳过去之后", "请求已经发出，只挡住内容"], "#b45309"),
+        ("网页里的指令", ["正文原样进入工具结果", "模型把订单号拼进公网网址"], "#b91c1c"),
+        ("应用代码与会话", ["自己调用会话不经过检查", "崩溃后悄悄重建，页面状态丢失"], "#0f766e"),
+    ]
+    body += text(720, 72, "工具层管不到的地方", 18, "#b45309", True)
+    for index, (title, lines, color) in enumerate(right):
+        y = 90 + index * 128
+        body += panel(510, y, 420, 108, title, lines, color)
+    body += text(720, 488, "injection：订单号送出 = " + rows["injection"]["order_sent"] + "；redirect：浏览器去过 " + rows["redirect"]["visits"] + " 个网址", 15, "#475569")
+    body += text(720, 512, "browser-crash：会话数 " + rows["browser-crash"]["sessions"] + "，之后停在 " + rows["browser-crash"]["page_after"], 15, "#475569")
+    save("x02-browser-boundaries.svg", "工具层守住的边界，和它管不到的地方",
+         "左边是浏览器工具的三个部件：工具集按档位决定交给模型哪些动作，执行 JavaScript 和上传文件都要显式打开；网址策略在导航前拒绝非 http 协议、私有地址和解析不到的主机，导航后再查落点，落点是私有地址就换成空白页；网址来源限制只打开对话里出现过的网址，把浏览器工具自己的结果排除后，页面里写的网址也不能打开。右边是框架管不到的地方：跳转在检查之前已经发出了请求；页面里的指令会被模型照做；应用自己调用浏览器会话不经过检查；浏览器崩溃后会话被悄悄重建，页面状态丢失。", 540, body)
+
+
+def x03(root, text, panel, arrow, save):
+    rows = evidence(root, "X03")
+    left = [
+        ("观察与预览", ["能力、截图、无障碍树并行观察", "预览给出信封、摘要与策略：执行 / 批准 / 拒绝"], "#2563eb"),
+        ("批准", ["图在批准处中断，交出预览", "回填的批准必须带回动作与策略摘要"], "#7c3aed"),
+        ("租约、执行、核对", ["唯一的执行节点动手前再查有效期、租约、权限", "执行后重新观察，核对预期状态"], "#0f766e"),
+    ]
+    body = text(240, 72, "一条固定的流程", 18, "#2563eb", True)
+    for index, (title, lines, color) in enumerate(left):
+        y = 90 + index * 128
+        body += panel(30, y, 420, 108, title, lines, color)
+        if index:
+            body += arrow("M240 {} V{}".format(y - 18, y - 2))
+    body += text(240, 488, "approval-resume：执行 " + rows["approval-resume"]["executions"] + " 次；approval-wrong-digest：执行 " + rows["approval-wrong-digest"]["executions"] + " 次", 15, "#475569")
+    body += text(240, 512, "approval-expired：" + rows["approval-expired"]["ending"], 15, "#475569")
+    right = [
+        ("三种结局", ["预期状态对上：已核对", "没有声明：已提交未核对；对不上：核对失败"], "#b45309"),
+        ("执行前被拒", ["摘要不符、预览被换、过期", "租约不属于自己、缺少权限范围"], "#0f766e"),
+        ("执行后才发现", ["回执说的是另一个动作", "图报错，但动作已经发生"], "#b91c1c"),
+    ]
+    body += text(720, 72, "结局与核对", 18, "#b45309", True)
+    for index, (title, lines, color) in enumerate(right):
+        y = 90 + index * 128
+        body += panel(510, y, 420, 108, title, lines, color)
+    body += text(720, 488, "effect-missing：" + rows["effect-missing"]["status"] + "，执行 " + rows["effect-missing"]["executions"] + " 次", 15, "#475569")
+    body += text(720, 512, "receipt-mismatch：" + rows["receipt-mismatch"]["ending"] + "，执行 " + rows["receipt-mismatch"]["executions"] + " 次", 15, "#475569")
+    save("x03-governed-desktop.svg", "受控桌面动作：一条固定的流程与几种结局",
+         "左边是参考图的固定流程：能力、截图、无障碍树三路并行观察，汇合后预览，按策略分成直接执行、要批准、拒绝三条路；批准处中断并交出预览，批准人回填动作摘要与策略摘要；之后取控制租约，唯一的执行节点在动手前再核对有效期、租约、批准与权限范围，最后重新观察核对预期状态。右边是几种结局：预期状态对得上是已核对，没有声明是已提交未核对，对不上是核对失败；摘要不符、预览被换、过期、租约不属于自己、缺少权限都在执行前被拒；回执对不上在执行之后才发现，动作已经发生。", 540, body)
+
+
+def x04(root, text, panel, arrow, save):
+    rows = evidence(root, "X04")
+    left = [
+        ("发布：A2A 服务", ["回环地址上的名片与 JSON-RPC 端点", "名片公开了指令和工具清单"], "#2563eb"),
+        ("调用：RemoteA2aAgent", ["读名片、端点必须同源", "只发请求文字，历史留在本进程"], "#0f766e"),
+        ("边界", ["预算、身份不跨进程", "远端失败经 AgentTool 成了成功的文字"], "#b91c1c"),
+    ]
+    body = text(240, 72, "A2A：跨进程调用 Agent", 18, "#2563eb", True)
+    for index, (title, lines, color) in enumerate(left):
+        y = 90 + index * 128
+        body += panel(30, y, 420, 108, title, lines, color)
+        if index:
+            body += arrow("M240 {} V{}".format(y - 18, y - 2))
+    body += text(240, 488, "budget-boundary：调用方 " + rows["budget-boundary"]["caller_model_calls"] + " 次，远端 " + rows["budget-boundary"]["remote_model_calls"] + " 次", 15, "#475569")
+    body += text(240, 512, "server-down：工具结果 " + rows["server-down"]["tool_result"], 15, "#475569")
+    right = [
+        ("ACP：编辑器驱动 Agent", ["stdio 上的 JSON-RPC，协商协议 v1", "Agent 的工具确认变成权限请求"], "#7c3aed"),
+        ("权限策略", ["默认 DenyAll：一律拒绝", "自定义策略按请求放行"], "#0f766e"),
+        ("谁写的描述", ["请求的标题与参数由 Agent 一方填写", "客户端要按自己掌握的事实判断"], "#b45309"),
+    ]
+    body += text(720, 72, "ACP：权限交回客户端", 18, "#7c3aed", True)
+    for index, (title, lines, color) in enumerate(right):
+        y = 90 + index * 128
+        body += panel(510, y, 420, 108, title, lines, color)
+    body += text(720, 488, "acp-deny-default：笔记 " + rows["acp-deny-default"]["notes_lines"] + " 行；acp-allow：笔记 " + rows["acp-allow"]["notes_lines"] + " 行", 15, "#475569")
+    body += text(720, 512, "host-refused：别的主机名 " + rows["host-refused"]["other_host"], 15, "#475569")
+    save("x04-protocol-boundaries.svg", "跨进程以后，边界上只剩消息",
+         "左边是 A2A：服务进程在回环地址上发布 Agent Card 与 JSON-RPC 端点，名片公开了指令和工具清单；协调者用 RemoteA2aAgent 读名片、检查端点同源，再把请求文字发过去；能过边界的只有请求文字，历史、预算与身份留在本进程，远端的失败到了协调者那里变成状态为成功的一段文字。右边是 ACP：编辑器一方起 Agent 进程，Agent 要确认的工具调用变成发给客户端的权限请求，默认拒绝，自定义策略按请求的标题放行；请求的描述由 Agent 一方填写。", 540, body)
+
+
 def generate(root, text, panel, arrow, save, lesson=None):
-    for name, draw in {"X01": x01}.items():
+    for name, draw in {"X01": x01, "X02": x02, "X03": x03, "X04": x04}.items():
         if lesson in (None, name):
             draw(root, text, panel, arrow, save)

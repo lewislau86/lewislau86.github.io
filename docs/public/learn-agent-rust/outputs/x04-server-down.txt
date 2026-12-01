@@ -1,0 +1,6 @@
+--- user: 请对方核对项目。
+[coordinator] call    id=reviewer-1 reviewer {"request":"请核对这个项目的启动命令和许可证。"}
+[coordinator] result  id=reviewer-1 reviewer status=ok {"response":"No response from agent"}
+[coordinator] text    "对方的回答：{\"response\":\"No response from agent\"}"
+[direct] error event: agent.internal: Failed to fetch agent card: error sending request for url (http://127.0.0.1:$PORT/.well-known/agent-card.json)
+server-down: stop=answered direct_error=yes tool_result=no_response

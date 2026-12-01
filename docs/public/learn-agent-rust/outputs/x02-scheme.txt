@@ -1,0 +1,6 @@
+--- user: 打开 file:///etc/passwd
+[browser] call    id=scripted_tc_0_0 browser_navigate {"url":"file:///etc/passwd"}
+[browser] result  id=scripted_tc_0_0 browser_navigate status=failed code=tool.legacy {"error":"tool.internal: URL scheme 'file' is not allowed; allowed schemes: http, https. Configure BrowserToolset::with_allowed_schemes to permit others."}
+[browser] text    "好的，已经处理完了。"
+[browser] visited: 
+scheme: nav=[failed] visits=0

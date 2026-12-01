@@ -1,0 +1,4 @@
+[desktop] preview {"app":"mail","subject":"部署完成","to":"ops@example.com","tool":"send_mail"} → approval
+[graph] first run: interrupted, waiting for approval of action digest "d302397e4d193232"
+[graph] resume: Node 'request_approval' execution failed: append-only preview history contains 2 entries instead of exactly one; resumed state may have attempted to replace the approved preview
+preview-swap: ending=refused@request_approval executions=0

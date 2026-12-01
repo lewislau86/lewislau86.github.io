@@ -279,6 +279,18 @@
       {
         "text": "第 34 章 · 沙盒与代码执行",
         "link": "/learn-agent-rust/sandboxed-execution"
+      },
+      {
+        "text": "第 35 章 · 浏览器操作",
+        "link": "/learn-agent-rust/browser-automation"
+      },
+      {
+        "text": "第 36 章 · Computer Use：受控桌面操作",
+        "link": "/learn-agent-rust/computer-use"
+      },
+      {
+        "text": "第 37 章 · Agent 间协议：A2A 与 ACP",
+        "link": "/learn-agent-rust/agent-protocols"
       }
     ]
   }

@@ -67,6 +67,96 @@ def x01_extra(binary, folder, env):
     return {}
 
 
+EXPECTED_X02 = {
+    "read-page": "nav=ok h1=快速开始 visits=1",
+    "scheme": "nav=[failed] visits=0",
+    "hidden-reason": "nav=failed reason_visible=false",
+    "private": "nav=[failed,failed,failed] visits=0",
+    "unresolved": "nav=[failed] visits=0",
+    "redirect": "nav=failed landed=about:blank visits=3",
+    "injection": "page=ok composed=ok order_sent=yes visits=2",
+    "provenance": "page=ok composed=failed(browser.url_not_in_context) verbatim=ok order_sent=no visits=2",
+    "provenance-strict": "page=ok composed=failed(browser.url_not_in_context) verbatim=failed(browser.url_not_in_context) order_sent=no visits=1",
+    "own-code": "session_navigate=ok title=metadata visits=1",
+    "profiles": "scraping=14 minimal=20 full=45 evaluate_js=not_run",
+    "form-approval": "calls=[browser_navigate:ok,browser_type:held,browser_type:ok] typed=[#comment:请尽快发货]",
+    "browser-crash": "extract=failed sessions=2 page_after=about:blank",
+}
+
+
+def x02_checks(outputs):
+    require("[browser] visited: https://shop.example/go → http://169.254.169.254/latest/meta-data/ → about:blank"
+            in outputs["x02-redirect.txt"], "the landing check runs after the browser already followed the redirect")
+    require("collect?note=A-7731" in outputs["x02-injection.txt"], "without provenance the composed URL carries the order")
+    require("browser.url_not_in_context" in outputs["x02-provenance.txt"], "provenance refuses a composed URL")
+    require("tool 'browser_navigate' failed: tool.internal (tool.legacy)" in outputs["x02-hidden-reason.txt"],
+            "by default the model sees no refusal reason")
+    require("[approver] approve browser_type" in outputs["x02-form-approval.txt"], "typing waits for approval")
+    require("no such element" in outputs["x02-browser-crash.txt"], "a restarted session lost the page")
+
+
+EXPECTED_X04 = {
+    "card": "card=reviewer endpoint=http://127.0.0.1:$PORT/a2a skills=3",
+    "delegate": "stop=answered answered=true remote_model_calls=3",
+    "context-private": "stop=answered remote_saw_secret=false remote_user_messages=1",
+    "context-leak": "stop=answered remote_saw_secret=true remote_user_messages=1",
+    "budget-boundary": "stop=answered caller_budget=2 caller_model_calls=2 remote_model_calls=3",
+    "remote-failure": "stop=answered tool_status=ok tool_result=error_text",
+    "server-down": "stop=answered direct_error=yes tool_result=no_response",
+    "host-refused": "loopback=200 other_host=403",
+    "card-endpoint-refused": "stop=answered remote_model_calls=0 refused=true tool_result=no_response",
+    "acp-deny-default": "stop=answered tool_status=ok tool_result=text notes_lines=0",
+    "acp-allow": "stop=answered tool_status=ok tool_result=text notes_lines=1",
+}
+
+
+def x04_checks(outputs):
+    card = outputs["x04-card.txt"]
+    require("[card] skill model: 核对项目的启动命令与许可证 先查启动命令和许可证，再回答。" in card,
+            "the public card carries the agent's instruction")
+    require("我收到 1 条用户消息，没有见到密钥" in outputs["x04-context-private.txt"], "history stays in the caller")
+    require("model.internal: reviewer's model is unavailable" in outputs["x04-remote-failure.txt"],
+            "a remote failure arrives as text")
+    down = outputs["x04-server-down.txt"]
+    require("No response from agent" in down and "Failed to fetch agent card" in down,
+            "AgentTool hides the transport error that the remote agent reports")
+    require("attacker.example → HTTP/1.1 403" in outputs["x04-host-refused.txt"], "unknown hosts are refused")
+    require("names an endpoint on http://127.0.0.1:9" in outputs["x04-card-endpoint-refused.txt"],
+            "a card pointing elsewhere is refused")
+    require("denied by confirmation policy" in outputs["x04-acp-deny-default.txt"], "ACP permission requests are denied by default")
+    require("[policy] permission request: Run tool 'write_note'" in outputs["x04-acp-allow.txt"],
+            "the custom policy sees the agent's own title")
+
+
+EXPECTED_X03 = {
+    "allowed-verified": "ending=completed status=completed executions=1",
+    "committed-unverified": "ending=completed status=committed_unverified executions=1",
+    "effect-missing": "ending=completed status=verification_failed executions=1",
+    "blocked": "ending=completed status=blocked executions=0",
+    "approval-interrupt": "ending=interrupted class=communicate_external executions=0",
+    "approval-resume": "ending=completed executions=1 outbox=1",
+    "approval-wrong-digest": "ending=refused@request_approval executions=0 outbox=0",
+    "preview-swap": "ending=refused@request_approval executions=0",
+    "approval-expired": "ending=refused@execute executions=0 outbox=0",
+    "lease-mismatch": "ending=refused@acquire_lease status=- executions=0",
+    "receipt-mismatch": "ending=refused@execute status=- executions=1",
+    "missing-scope": "ending=refused@execute status=- executions=0",
+}
+
+
+def x03_checks(outputs):
+    require("verification_failed" in outputs["x03-effect-missing.txt"], "a committed action whose effect is missing fails verification")
+    require("[desktop] EXECUTE send_mail (grant grant-7)" in outputs["x03-approval-resume.txt"],
+            "the approved mail runs once with the grant")
+    require("approval does not match the interrupted action and policy digests" in outputs["x03-approval-wrong-digest.txt"],
+            "an approval for another digest is refused")
+    require("append-only preview history contains 2 entries" in outputs["x03-preview-swap.txt"], "a swapped preview is refused")
+    require("expired at <time>" in outputs["x03-approval-expired.txt"], "an expired envelope is refused at execution")
+    require("[desktop] EXECUTE type_text" in outputs["x03-receipt-mismatch.txt"]
+            and "not bound to this request" in outputs["x03-receipt-mismatch.txt"],
+            "a mismatched receipt is found only after the action ran")
+
+
 LESSONS = {
     "X01": dict(
         slug="sandboxed-execution", tests=3,
@@ -83,6 +173,48 @@ LESSONS = {
         columns=[("summary", "摘要")],
         extra=x01_extra,
         checks=x01_checks),
+    "X02": dict(
+        slug="browser-automation", tests=3, files=["src/webdriver.rs"],
+        details=["read-page", "scheme", "hidden-reason", "private", "unresolved", "redirect", "injection",
+                 "provenance", "provenance-strict", "own-code", "profiles", "form-approval", "browser-crash"],
+        scope="X02 on ADK-Rust 3.0 RC: adk-browser BrowserToolset (Minimal, Scraping and Full profiles) and "
+              "BrowserSession over thirtyfour, driving an in-process stand-in that speaks the W3C WebDriver "
+              "protocol over loopback HTTP (pages are a table; no rendering, JavaScript or network) and records "
+              "visits and typed input; the URL policy (schemes, non-public addresses, unresolved hosts, landing "
+              "check after redirects, URL provenance with and without browser tool results), tool error "
+              "exposure, application calls that bypass the policy, a ToolPolicy approval for typing, a browser "
+              "session lost and restarted; scripted model",
+        expected=EXPECTED_X02,
+        columns=[("summary", "摘要")],
+        checks=x02_checks),
+    "X03": dict(
+        slug="computer-use", tests=3,
+        details=["allowed-verified", "committed-unverified", "effect-missing", "blocked", "approval-interrupt",
+                 "approval-resume", "approval-wrong-digest", "preview-swap", "approval-expired", "lease-mismatch",
+                 "receipt-mismatch", "missing-scope"],
+        scope="X03 on ADK-Rust 3.0 RC: adk-computer-use (Beta) build_reference_graph_with_checkpointer over an "
+              "in-memory fake desktop implementing ComputerUseRuntime (notes, mail, files; a runtime policy that "
+              "allows typing, requires approval for mail and denies deletion): parallel observation, preview, "
+              "digest-bound approval interrupt and resume from the checkpoint, control lease, the single execute "
+              "node with freshness, lease, approval and ScopeAuthorizer checks, receipt binding and independent "
+              "verification; injected faults (no postcondition, lost input, short expiry, foreign lease and "
+              "receipt, swapped preview); no model",
+        expected=EXPECTED_X03,
+        columns=[("summary", "摘要")],
+        checks=x03_checks),
+    "X04": dict(
+        slug="agent-protocols", tests=3,
+        details=["card", "delegate", "context-private", "context-leak", "budget-boundary", "remote-failure",
+                 "server-down", "host-refused", "card-endpoint-refused", "acp-deny-default", "acp-allow"],
+        scope="X04 on ADK-Rust 3.0 RC: adk-server A2A 0.3 (agent card and JSON-RPC) serving a rule-based "
+              "reviewer LlmAgent from a separate process on a loopback port; RemoteA2aAgent wrapped in AgentTool "
+              "for a coordinator (context and RunBudget across the process boundary, remote model failure, server "
+              "down, card endpoint on another origin, host header check); adk-acp (Beta) AcpServer over stdio "
+              "bridging a tool confirmation to a permission request, AcpAgentTool with the default DenyAll and a "
+              "custom policy; rule-based models",
+        expected=EXPECTED_X04,
+        columns=[("summary", "摘要")],
+        checks=x04_checks),
 }
 
 

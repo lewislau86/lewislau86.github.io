@@ -7,8 +7,8 @@
     "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
     "host": "aarch64-apple-darwin"
   },
-  "passed": 41,
-  "total": 41,
+  "passed": 42,
+  "total": 42,
   "lessons": [
     {
       "id": "R00",
@@ -935,6 +935,29 @@
         "archive/sandboxed-execution.zip": "638b2c0949d5ae57cfed4d52061259bc1822b5986679bab9a64790390311ec6f"
       },
       "checked_at": "2026-11-30T05:56:11+00:00"
+    },
+    {
+      "id": "X02",
+      "slug": "browser-automation",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "exit_code": 0,
+      "elapsed_seconds": 18.8,
+      "summary": "X02: 13 scenarios x2 identical, 3 Rust tests, fmt, Clippy; artifacts checked",
+      "inputs_sha256": {
+        "code/.cargo/config.toml": "2335ce75eb9a79fb3d47088eea96ea86a2c532ca1de661c813ed7759012768e2",
+        "code/.gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+        "code/Cargo.lock": "479fae400018dd299088369165f2e238e57b0c501fb42cc244df67f847fc170f",
+        "code/Cargo.toml": "7440e19e4961f7d4e65a47d02f7f78fc9a5651a676bde1c93e9b26f49e6e437b",
+        "code/README.md": "91d3c4285cf50d054ba8a84434685ce298a73e657d6616a1563d6e6d69269665",
+        "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+        "code/src/main.rs": "97ee9d8dff254a3a17ab5117ab8877b4f1873ee6d78ee9caca72c1db4aa9f485",
+        "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
+        "code/src/webdriver.rs": "bfed9b080c2ffcd09576fd1d831fd377b7354853294f856c0ffaa73e018f3fc2",
+        "scripts/verify-agent-frontier-adk.py": "de407d835dae9fe4e730404b6318bf5ad44f869d764d7150077fce517e211900",
+        "scripts/data/learn-agent-rust/x02-results.json": "df6db422c8007bfdd6e19f6f34a449c9e41a9b0c1e22a0450fce8c8b8f79bfb8",
+        "archive/browser-automation.zip": "9b91634de5cbe6732c5fae546b66de7d16d7e797b896a8b207b11ca36f0b6214"
+      },
+      "checked_at": "2026-11-30T13:18:45+00:00"
     }
   ]
 }
