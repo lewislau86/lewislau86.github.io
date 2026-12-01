@@ -1,0 +1,6 @@
+--- user: 清理一下构建目录。
+[call]   bash {"command":"rm -rf target"}
+[result] bash refused — Tool 'bash' was not run; the approver declined it: 这个改动我不同意
+[text]   好的，不删。
+[person] asked: bash@ask {"command":"rm -rf target"} → deny (offered rule: bash: rm -rf …)
+deny-with-reason: calls=[bash:refused] prompts=1 target_exists=true

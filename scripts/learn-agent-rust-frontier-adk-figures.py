@@ -3,7 +3,7 @@ generated from verified evidence (scripts/data/learn-agent-rust/<lesson>-results
 import hashlib
 import json
 
-SLUGS = {"X01": "sandboxed-execution", "X02": "browser-automation", "X03": "computer-use", "X04": "agent-protocols"}
+SLUGS = {"X01": "sandboxed-execution", "X02": "browser-automation", "X03": "computer-use", "X04": "agent-protocols", "X05": "resident-agents", "X06": "coding-harness"}
 
 
 def evidence(root, lesson):
@@ -136,7 +136,67 @@ def x04(root, text, panel, arrow, save):
          "左边是 A2A：服务进程在回环地址上发布 Agent Card 与 JSON-RPC 端点，名片公开了指令和工具清单；协调者用 RemoteA2aAgent 读名片、检查端点同源，再把请求文字发过去；能过边界的只有请求文字，历史、预算与身份留在本进程，远端的失败到了协调者那里变成状态为成功的一段文字。右边是 ACP：编辑器一方起 Agent 进程，Agent 要确认的工具调用变成发给客户端的权限请求，默认拒绝，自定义策略按请求的标题放行；请求的描述由 Agent 一方填写。", 540, body)
 
 
+def x05(root, text, panel, arrow, save):
+    rows = evidence(root, "X05")
+    left = [
+        ("睡着：spawn 带唤醒集合", ["没有租约，不调用模型", "等时刻、cron、队列、webhook、文件……"], "#2563eb"),
+        ("唤醒：按事件键去重", ["同一个键只路由一次", "唤醒原因作为用户消息，内容框成数据"], "#0f766e"),
+        ("生命周期", ["kill：变成 cancelled，不再唤醒", "resume：不等事件跑一轮"], "#7c3aed"),
+    ]
+    body = text(240, 72, "常驻进程", 18, "#2563eb", True)
+    for index, (title, lines, color) in enumerate(left):
+        y = 90 + index * 128
+        body += panel(30, y, 420, 108, title, lines, color)
+        if index:
+            body += arrow("M240 {} V{}".format(y - 18, y - 2))
+    body += text(240, 488, "duplicate-delivery：模型调用 " + rows["duplicate-delivery"]["model_calls"] + " 次", 15, "#475569")
+    body += text(240, 512, "other-source：进程 " + rows["other-source"]["state"], 15, "#475569")
+    right = [
+        ("急停", ["冻结期间到达的事件不执行", "解冻后照常处理"], "#b91c1c"),
+        ("跳过的整点", ["只把最近一个交给策略", "Skip：晚过 60 秒不触发；FireOnce：触发一次"], "#b45309"),
+        ("插话", ["送进进行中的一轮", "下一次模型调用时出现，不打断工具"], "#0f766e"),
+    ]
+    body += text(720, 72, "运维的把手", 18, "#b91c1c", True)
+    for index, (title, lines, color) in enumerate(right):
+        y = 90 + index * 128
+        body += panel(510, y, 420, 108, title, lines, color)
+    body += text(720, 488, "cron-skip：调用 " + rows["cron-skip"]["model_calls"] + " 次；cron-fire-once：调用 " + rows["cron-fire-once"]["model_calls"] + " 次", 15, "#475569")
+    body += text(720, 512, "steer-mid-turn：插话出现在第 " + rows["steer-mid-turn"]["steering_seen_at_call"] + " 次模型调用", 15, "#475569")
+    save("x05-kernel-processes.svg", "常驻进程与运维的把手",
+         "左边是常驻进程的生命周期：spawn 时带唤醒集合的进程睡着，没有租约、不调用模型；事件经唤醒路由按事件键去重后唤醒匹配的进程，唤醒原因作为用户消息、事件内容框在数据分隔符里交给模型；kill 让它变成 cancelled，resume 让它不等事件跑一轮。右边是运维的把手：急停期间到达的事件不执行，解冻后照常处理；运行中跳过的整点只把最近一个交给策略，Skip 晚过 60 秒宽限就不触发，FireOnce 触发一次；正在进行的一轮可以被插话，插话在下一次模型调用时作为用户消息出现。", 540, body)
+
+
+def x06(root, text, panel, arrow, save):
+    rows = evidence(root, "X06")
+    left = [
+        ("工具类别", ["读、编辑、宿主命令、受保护路径……", "来自 harness 自己的登记"], "#2563eb"),
+        ("会话的模式", ["只读 / 计划 / 询问 / 自动", "同一份模式表决定放行、询问、拒绝"], "#0f766e"),
+        ("常设规则，然后问人", ["规则只能把询问变成放行", "受保护路径、组合命令不能豁免"], "#7c3aed"),
+    ]
+    body = text(240, 72, "一次工具调用经过的检查点", 18, "#2563eb", True)
+    for index, (title, lines, color) in enumerate(left):
+        y = 90 + index * 128
+        body += panel(30, y, 420, 108, title, lines, color)
+        if index:
+            body += arrow("M240 {} V{}".format(y - 18, y - 2))
+    body += text(240, 488, "read-only：询问 " + rows["read-only"]["prompts"] + " 次；auto-protected：询问 " + rows["auto-protected"]["prompts"] + " 次", 15, "#475569")
+    body += text(240, 512, "standing-rule：3 次调用，询问 " + rows["standing-rule"]["prompts"] + " 次", 15, "#475569")
+    right = [
+        ("模型读过的文件", ["记着读到时的摘要", "文件变了：编辑以过期拒绝"], "#b45309"),
+        ("工作区信任", ["绑定在说明文件的内容上", "构建时读一次；改过重新构建就不加载"], "#b91c1c"),
+        ("人记住的决定", ["绑定在人、工具、工具声明上", "声明变了，规则作废"], "#0f766e"),
+    ]
+    body += text(720, 72, "harness 记住的东西", 18, "#b45309", True)
+    for index, (title, lines, color) in enumerate(right):
+        y = 90 + index * 128
+        body += panel(510, y, 420, 108, title, lines, color)
+    body += text(720, 488, "stale-edit：改动生效 = " + rows["stale-edit"]["changed"], 15, "#475569")
+    body += text(720, 512, "untrusted-instructions：重新构建后加载 = " + rows["untrusted-instructions"]["rebuilt_after_edit"], 15, "#475569")
+    save("x06-harness-checkpoint.svg", "一个检查点，和它记住的东西",
+         "左边是一个工具调用经过的检查点：harness 先看工具的类别（读、编辑、宿主命令、受保护路径），再看会话的模式，模式要问的再看有没有覆盖它的常设规则，最后才问人；受保护路径与组合命令不能被规则豁免。右边是 harness 记住的几样东西：模型读过的文件摘要，文件变了就拒绝编辑；工作区信任绑定在说明文件的内容上，构建时读一次，改过以后重新构建就不再加载；常设规则绑定在人、工具和工具的声明上。", 540, body)
+
+
 def generate(root, text, panel, arrow, save, lesson=None):
-    for name, draw in {"X01": x01, "X02": x02, "X03": x03, "X04": x04}.items():
+    for name, draw in {"X01": x01, "X02": x02, "X03": x03, "X04": x04, "X05": x05, "X06": x06}.items():
         if lesson in (None, name):
             draw(root, text, panel, arrow, save)

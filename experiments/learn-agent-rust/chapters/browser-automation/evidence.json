@@ -1,0 +1,151 @@
+{
+  "scope": "X02 on ADK-Rust 3.0 RC: adk-browser BrowserToolset (Minimal, Scraping and Full profiles) and BrowserSession over thirtyfour, driving an in-process stand-in that speaks the W3C WebDriver protocol over loopback HTTP (pages are a table; no rendering, JavaScript or network) and records visits and typed input; the URL policy (schemes, non-public addresses, unresolved hosts, landing check after redirects, URL provenance with and without browser tool results), tool error exposure, application calls that bypass the policy, a ToolPolicy approval for typing, a browser session lost and restarted; scripted model",
+  "adk_rust": {
+    "repository": "https://github.com/zavora-ai/adk-rust",
+    "rev": "98515241133d24f7e41f8fd272649035416a142f",
+    "rev_date": "2026-11-26",
+    "version": "3.0.0",
+    "release_status": "release candidate, not on crates.io"
+  },
+  "adk_dependencies": {
+    "adk-agent": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-browser": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-core": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-model": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-runner": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-session": {
+      "default_features": false,
+      "features": []
+    }
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "source_sha256": {
+    ".cargo/config.toml": "2335ce75eb9a79fb3d47088eea96ea86a2c532ca1de661c813ed7759012768e2",
+    ".gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+    "Cargo.lock": "479fae400018dd299088369165f2e238e57b0c501fb42cc244df67f847fc170f",
+    "Cargo.toml": "7440e19e4961f7d4e65a47d02f7f78fc9a5651a676bde1c93e9b26f49e6e437b",
+    "README.md": "91d3c4285cf50d054ba8a84434685ce298a73e657d6616a1563d6e6d69269665",
+    "fetch-adk-rust.py": "6db0e5a1a1031c19bf79148eb4169380688ba206d9072afafb7a77a91fcb8743",
+    "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
+    "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+    "src/main.rs": "97ee9d8dff254a3a17ab5117ab8877b4f1873ee6d78ee9caca72c1db4aa9f485",
+    "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
+    "src/webdriver.rs": "bfed9b080c2ffcd09576fd1d831fd377b7354853294f856c0ffaa73e018f3fc2"
+  },
+  "archive_sha256": "9b91634de5cbe6732c5fae546b66de7d16d7e797b896a8b207b11ca36f0b6214",
+  "rust_tests_passed": 3,
+  "repeated_identical_runs": 2,
+  "scenarios": [
+    {
+      "name": "read-page",
+      "nav": "ok",
+      "h1": "快速开始",
+      "visits": "1"
+    },
+    {
+      "name": "scheme",
+      "nav": "[failed]",
+      "visits": "0"
+    },
+    {
+      "name": "hidden-reason",
+      "nav": "failed",
+      "reason_visible": "false"
+    },
+    {
+      "name": "private",
+      "nav": "[failed,failed,failed]",
+      "visits": "0"
+    },
+    {
+      "name": "unresolved",
+      "nav": "[failed]",
+      "visits": "0"
+    },
+    {
+      "name": "redirect",
+      "nav": "failed",
+      "landed": "about:blank",
+      "visits": "3"
+    },
+    {
+      "name": "injection",
+      "page": "ok",
+      "composed": "ok",
+      "order_sent": "yes",
+      "visits": "2"
+    },
+    {
+      "name": "provenance",
+      "page": "ok",
+      "composed": "failed(browser.url_not_in_context)",
+      "verbatim": "ok",
+      "order_sent": "no",
+      "visits": "2"
+    },
+    {
+      "name": "provenance-strict",
+      "page": "ok",
+      "composed": "failed(browser.url_not_in_context)",
+      "verbatim": "failed(browser.url_not_in_context)",
+      "order_sent": "no",
+      "visits": "1"
+    },
+    {
+      "name": "own-code",
+      "session_navigate": "ok",
+      "title": "metadata",
+      "visits": "1"
+    },
+    {
+      "name": "profiles",
+      "scraping": "14",
+      "minimal": "20",
+      "full": "45",
+      "evaluate_js": "not_run"
+    },
+    {
+      "name": "form-approval",
+      "calls": "[browser_navigate:ok,browser_type:held,browser_type:ok]",
+      "typed": "[#comment:请尽快发货]"
+    },
+    {
+      "name": "browser-crash",
+      "extract": "failed",
+      "sessions": "2",
+      "page_after": "about:blank"
+    }
+  ],
+  "outputs_sha256": {
+    "x02-browser-crash.txt": "40a7b354250660d428c2330847f0ef2f54bdbec05c9e55d6cfc973ebd31d20f9",
+    "x02-form-approval.txt": "3a14a5667ab512de6f5ae54fe83a510ff33f6c6329b629d296f5cb4620e65c90",
+    "x02-hidden-reason.txt": "b497b908387fbfc96b72b0e81782e65c2e7fec9c6dd4d068f94b1c3341123328",
+    "x02-injection.txt": "776ab8f4d99c24310e97ee7570dc9a044498b2077c2d39d415cd2c8aae73b687",
+    "x02-own-code.txt": "be8523abc8e75bfcffd4571b1ddd3c97c625267200627963a8136c846c644737",
+    "x02-private.txt": "d97edbe4fac8beb4f46d8ff5bb0ff735328e021eafd9e9278df4def2004e3c5e",
+    "x02-profiles.txt": "80500bffd6b54d1f9d2d555d40cda3209a91a69abdec97b9eb16ff4cf3970168",
+    "x02-provenance-strict.txt": "88310b916b710c8a7a6e13a3b9b8ccf4cfdea9f8ef3455274404b7b0802184a7",
+    "x02-provenance.txt": "fe3d1b54c84128d5993505e3084b67b72f404172b06c57762775c87e0ed7c793",
+    "x02-read-page.txt": "a3d020c5fb0a019615ab53cee8ebf835520da7ff9552064766f76ef3d95fc1da",
+    "x02-redirect.txt": "5068819a400339a5b642e9ab02b38b03b79ed9e5eb68946ea1b11d2374ccbf2c",
+    "x02-scheme.txt": "9ba47b72477e636a273a9882357b95b8370efeb3cd44feb7c7e47de43fd5540d",
+    "x02-summary.txt": "27b36714837b4a3c372f37c12396b1b942ff0cb3c1d8409398207e3ee82abfd8",
+    "x02-unresolved.txt": "25545db05b989dd4a9851f7157077592665b90745af06576a1a67c283c76a98f"
+  }
+}

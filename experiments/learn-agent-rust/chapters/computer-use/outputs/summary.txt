@@ -1,0 +1,12 @@
+allowed-verified: ending=completed status=completed executions=1
+committed-unverified: ending=completed status=committed_unverified executions=1
+effect-missing: ending=completed status=verification_failed executions=1
+blocked: ending=completed status=blocked executions=0
+approval-interrupt: ending=interrupted class=communicate_external executions=0
+approval-resume: ending=completed executions=1 outbox=1
+approval-wrong-digest: ending=refused@request_approval executions=0 outbox=0
+preview-swap: ending=refused@request_approval executions=0
+approval-expired: ending=refused@execute executions=0 outbox=0
+lease-mismatch: ending=refused@acquire_lease status=- executions=0
+receipt-mismatch: ending=refused@execute status=- executions=1
+missing-scope: ending=refused@execute status=- executions=0

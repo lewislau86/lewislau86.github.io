@@ -1472,6 +1472,194 @@
       ],
       "binary": "sandboxed-execution",
       "run_scope": "本章正常路径演示"
+    },
+    {
+      "id": "X02",
+      "slug": "browser-automation",
+      "title": "浏览器操作",
+      "part": "frontier",
+      "domain": "工具与执行",
+      "status": "written",
+      "stack": "adk3",
+      "question": "让 Agent 操作浏览器，网页里的内容能决定它去哪里吗？",
+      "addition": "adk-browser 的 BrowserToolset（档位与网址策略）与 BrowserSession，驱动一个讲 W3C WebDriver 协议的替身浏览器；网址来源限制、要批准的输入与会话重建。",
+      "outcome": "分清导航前后的检查各挡住了什么；看清网页里的指令会被照做，网址来源限制要排除浏览器工具集所有工具的结果、且管不到点击；认识应用自己的调用、跳转已经发出的请求、DNS 重绑定与会话重建这些工具层管不到的地方。",
+      "prerequisites": [
+        "X01",
+        "K02",
+        "R03"
+      ],
+      "chapter": 35,
+      "kind": "cargo",
+      "archive": "browser-automation.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "injection"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X02"
+      ],
+      "binary": "browser-automation",
+      "run_scope": "本章正常路径演示"
+    },
+    {
+      "id": "X03",
+      "slug": "computer-use",
+      "title": "Computer Use：受控桌面操作",
+      "part": "frontier",
+      "domain": "工具与执行",
+      "status": "written",
+      "stack": "adk3",
+      "question": "让 Agent 操作桌面，怎样保证人批准的就是将要执行的那一个动作？",
+      "addition": "adk-computer-use（Beta）的参考图对着一个假桌面运行：并行观察、预览、批准绑定动作与策略摘要、控制租约、唯一的执行节点与核对。",
+      "outcome": "分清已核对、已提交未核对、核对失败；看清摘要不符、预览被换、过期、租约与权限不符都在执行前被拒，回执对不上则在执行之后才发现。",
+      "prerequisites": [
+        "X02",
+        "D07",
+        "P02"
+      ],
+      "chapter": 36,
+      "kind": "cargo",
+      "archive": "computer-use.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "approval-resume"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X03"
+      ],
+      "binary": "computer-use",
+      "run_scope": "本章正常路径演示"
+    },
+    {
+      "id": "X04",
+      "slug": "agent-protocols",
+      "title": "Agent 间协议：A2A 与 ACP",
+      "part": "frontier",
+      "domain": "多 Agent 平台",
+      "status": "written",
+      "stack": "adk3",
+      "question": "把 Agent 拆到另一个进程以后，什么还能过边界？",
+      "addition": "adk-server 用 A2A 发布 Agent、RemoteA2aAgent 跨进程调用；adk-acp（Beta）用 ACP 让编辑器驱动 Agent，工具确认变成发给客户端的权限请求。",
+      "outcome": "看清名片公开了指令与工具清单，本章的调用方式下历史、预算与身份不跨进程，远端的失败经 AgentTool 成了状态为成功的文字；认识主机名检查（防重绑定，不是访问控制）、端点同源与 ACP 客户端默认拒绝。",
+      "prerequisites": [
+        "X03",
+        "R06",
+        "R19"
+      ],
+      "chapter": 37,
+      "kind": "cargo",
+      "archive": "agent-protocols.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "context-private"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X04"
+      ],
+      "binary": "agent-protocols",
+      "run_scope": "本章正常路径演示"
+    },
+    {
+      "id": "X05",
+      "slug": "resident-agents",
+      "title": "常驻 Agent：Kernel、唤醒与引导",
+      "part": "frontier",
+      "domain": "并发与调度",
+      "status": "written",
+      "stack": "adk3",
+      "question": "Agent 常驻以后，什么时候醒、醒来知道什么、怎样停下？",
+      "addition": "adk-kernel（Beta）把任务当成进程：带唤醒集合的进程睡着不花钱，事件按键去重后唤醒，唤醒原因作为数据交给模型；急停、跳过的定时与进行中的插话。",
+      "outcome": "看清睡着不调用模型、同一事件只唤醒一次、事件内容框成数据但仍被读到；分清急停期间的事件怎样处理、Skip 与 FireOnce 的差别、插话在哪一刻出现。",
+      "prerequisites": [
+        "X04",
+        "R13",
+        "R14",
+        "P04"
+      ],
+      "chapter": 38,
+      "kind": "cargo",
+      "archive": "resident-agents.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "sleep-then-wake"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X05"
+      ],
+      "binary": "resident-agents",
+      "run_scope": "本章正常路径演示"
+    },
+    {
+      "id": "X06",
+      "slug": "coding-harness",
+      "title": "编码 Agent Harness",
+      "part": "frontier",
+      "domain": "工具与执行",
+      "status": "written",
+      "stack": "adk3",
+      "question": "一个现成的编码 Agent 怎样决定放行、询问还是拒绝？",
+      "addition": "adk-harness（Beta）的 HarnessAgent 在临时工作区里运行：模式、常设规则、受保护路径、过期编辑与工作区信任汇到同一个检查点；回看全书各部件。",
+      "outcome": "看清四种模式对编辑的决定、自动模式也要问的路径、“总是允许”记住的范围、过期编辑与说明文件信任；把 harness 的每个部件对应到前面的章节。",
+      "prerequisites": [
+        "X05",
+        "R03",
+        "D04",
+        "R18",
+        "X01"
+      ],
+      "chapter": 39,
+      "kind": "cargo",
+      "archive": "coding-harness.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "standing-rule"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X06"
+      ],
+      "binary": "coding-harness",
+      "run_scope": "本章正常路径演示"
     }
   ]
 }

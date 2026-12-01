@@ -911,6 +911,48 @@
         "--lesson",
         "X04"
       ]
+    },
+    {
+      "id": "X05",
+      "slug": "resident-agents",
+      "kind": "cargo",
+      "archive": "resident-agents.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "sleep-then-wake"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X05"
+      ]
+    },
+    {
+      "id": "X06",
+      "slug": "coding-harness",
+      "kind": "cargo",
+      "archive": "coding-harness.zip",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "requires_postgres": false,
+      "demo": [
+        [
+          "{binary}"
+        ],
+        [
+          "{binary}",
+          "standing-rule"
+        ]
+      ],
+      "verifier_args": [
+        "--lesson",
+        "X06"
+      ]
     }
   ]
 }

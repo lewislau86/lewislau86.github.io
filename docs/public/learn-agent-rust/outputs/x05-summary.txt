@@ -1,0 +1,9 @@
+sleep-then-wake: asleep_calls=0 delivery=accepted,- state=completed model_calls=1 payload_fenced=true
+duplicate-delivery: asleep_calls=0 delivery=accepted,duplicate state=completed model_calls=1 payload_fenced=true
+other-source: asleep_calls=0 delivery=accepted,- state=waiting model_calls=0 payload_fenced=false
+kill-sleeper: state=cancelled model_calls=0
+resume-sleeper: state=completed model_calls=1 told_why=false
+frozen-wake: while_frozen=waiting/0_calls after=completed model_calls=1
+cron-skip: first_state=waiting model_calls=0 processes=1
+cron-fire-once: first_state=completed model_calls=1 processes=2
+steer-mid-turn: steer=delivered model_calls=2 steering_seen_at_call=2

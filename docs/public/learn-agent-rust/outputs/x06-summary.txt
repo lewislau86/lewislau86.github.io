@@ -1,0 +1,8 @@
+ask-edit: calls=[read_file:ok,edit_file:ok] prompts=1 changed=true
+read-only: calls=[read_file:ok,edit_file:refused] prompts=0 changed=false
+auto-edit: calls=[read_file:ok,edit_file:ok] prompts=0 changed=true
+auto-protected: calls=[edit_file:refused] prompts=1 changed=false
+standing-rule: calls=[bash:ok,bash:ok,bash:ok] prompts=2 rules=1
+deny-with-reason: calls=[bash:refused] prompts=1 target_exists=true
+stale-edit: calls=[read_file:ok,edit_file:failed(devtools.stale)] changed=false
+untrusted-instructions: before_trust=false after_trust=true running_after_edit=old:true,new:false rebuilt_after_edit=false

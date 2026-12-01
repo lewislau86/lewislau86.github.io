@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
   "scope": "documentation structure only; not runtime verification",
-  "lessons": 44,
-  "written_lessons": 44,
+  "lessons": 46,
+  "written_lessons": 46,
   "planned_lessons": 0,
   "all_structure_checks_passed": true,
   "rows": [
@@ -929,6 +929,48 @@
       "teaching_focus": "跨进程以后，边界上只剩消息",
       "evidence_boundary": "ADK-Rust 3.0 RC 的 adk-server（A2A 0.3）与 adk-acp；回环地址上的真实进程与 stdio 子进程，规则模型；A2A v1、认证与真实编辑器另验。",
       "document_path": "docs/learn-agent-rust/agent-protocols.md"
+    },
+    {
+      "id": "X05",
+      "slug": "resident-agents",
+      "status": "written",
+      "checks": {
+        "frontmatter": true,
+        "objectives": true,
+        "map": true,
+        "pitfalls": true,
+        "conclusion": true,
+        "questions": true,
+        "references": true,
+        "transfer": true
+      },
+      "images": 1,
+      "snippets": 11,
+      "details": 6,
+      "teaching_focus": "唤醒的理由也是输入",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 adk-kernel，内存里的运行队列与进程表、手动时钟、直接投递的事件；规则模型；adk-rust up、停机补发、真实事件来源与多副本另验。",
+      "document_path": "docs/learn-agent-rust/resident-agents.md"
+    },
+    {
+      "id": "X06",
+      "slug": "coding-harness",
+      "status": "written",
+      "checks": {
+        "frontmatter": true,
+        "objectives": true,
+        "map": true,
+        "pitfalls": true,
+        "conclusion": true,
+        "questions": true,
+        "references": true,
+        "transfer": true
+      },
+      "images": 1,
+      "snippets": 13,
+      "details": 6,
+      "teaching_focus": "一个检查点，一份规则",
+      "evidence_boundary": "ADK-Rust 3.0 RC 的 adk-harness 与 adk-devtools，临时工作区、宿主 bash；规则模型与规则批准者；沙盒、审计、计划图、目标、快照与团队另验。",
+      "document_path": "docs/learn-agent-rust/coding-harness.md"
     }
   ],
   "planning_rows": []

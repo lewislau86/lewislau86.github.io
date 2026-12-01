@@ -1,0 +1,3 @@
+[desktop] preview {"path":"report.docx","tool":"delete_file"} → deny
+[graph] run: route="blocked" result={"reason":"policy_denied","status":"blocked"}
+blocked: ending=completed status=blocked executions=0

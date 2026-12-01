@@ -1,0 +1,15 @@
+--- user: 跑一下测试。
+[call]   bash {"command":"echo tests-passed"}
+[result] bash ok
+[text]   测试过了。
+--- user: 再跑一次测试。
+[call]   bash {"command":"echo tests-passed"}
+[result] bash ok
+[text]   又过了一次。
+--- user: 列一下目录。
+[call]   bash {"command":"echo other && ls"}
+[result] bash ok
+[text]   列了目录。
+[person] asked: bash@ask {"command":"echo tests-passed"} → always (offered rule: bash: echo tests-passed …)
+[person] asked: bash@ask {"command":"echo other && ls"} → always (offered rule: -)
+standing-rule: calls=[bash:ok,bash:ok,bash:ok] prompts=2 rules=1

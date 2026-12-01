@@ -121,6 +121,8 @@ pageClass: learn-agent-rust-course
 | [第 35 章 · 浏览器操作](./browser-automation.md) | 1 / 21 / 6 | 能读到的内容不能决定能去的地方 | ADK-Rust 3.0 RC 的 adk-browser 工具层与网址策略；浏览器是讲 WebDriver 协议的替身，真实浏览器的渲染、脚本、点击与网络另验；规则模型。 |
 | [第 36 章 · Computer Use：受控桌面操作](./computer-use.md) | 1 / 8 / 6 | 批准的是一个动作，不是一类动作 | ADK-Rust 3.0 RC 的 adk-computer-use 参考图；桌面是自写的 ComputerUseRuntime，真实桌面、computer-use-mcp 与 ComputerUseToolset 另验；没有模型。 |
 | [第 37 章 · Agent 间协议：A2A 与 ACP](./agent-protocols.md) | 1 / 18 / 6 | 跨进程以后，边界上只剩消息 | ADK-Rust 3.0 RC 的 adk-server（A2A 0.3）与 adk-acp；回环地址上的真实进程与 stdio 子进程，规则模型；A2A v1、认证与真实编辑器另验。 |
+| [第 38 章 · 常驻 Agent：Kernel、唤醒与引导](./resident-agents.md) | 1 / 11 / 6 | 唤醒的理由也是输入 | ADK-Rust 3.0 RC 的 adk-kernel，内存里的运行队列与进程表、手动时钟、直接投递的事件；规则模型；adk-rust up、停机补发、真实事件来源与多副本另验。 |
+| [第 39 章 · 编码 Agent Harness](./coding-harness.md) | 1 / 13 / 6 | 一个检查点，一份规则 | ADK-Rust 3.0 RC 的 adk-harness 与 adk-devtools，临时工作区、宿主 bash；规则模型与规则批准者；沙盒、审计、计划图、目标、快照与团队另验。 |
 
 <!-- review-coverage:end -->
 

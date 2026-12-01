@@ -7,8 +7,8 @@
     "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
     "host": "aarch64-apple-darwin"
   },
-  "passed": 42,
-  "total": 42,
+  "passed": 46,
+  "total": 46,
   "lessons": [
     {
       "id": "R00",
@@ -919,7 +919,7 @@
       "slug": "sandboxed-execution",
       "verifier": "scripts/verify-agent-frontier-adk.py",
       "exit_code": 0,
-      "elapsed_seconds": 95.2,
+      "elapsed_seconds": 156.2,
       "summary": "X01: 13 scenarios x2 identical, 3 Rust tests, fmt, Clippy; artifacts checked",
       "inputs_sha256": {
         "code/.cargo/config.toml": "2ba19cc809359f0de09ac8f5050d5f74d5846f7bc7161f26cdad47a95a512f85",
@@ -930,18 +930,18 @@
         "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
         "code/src/main.rs": "c69c9876021952428a9d025cc39b8eae7348dbcb4af2f4ea7339a31992b09f56",
         "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
-        "scripts/verify-agent-frontier-adk.py": "ffebe785fe953970e8d6a0b6182e904a3a0f85b818d616582db628850192dd81",
+        "scripts/verify-agent-frontier-adk.py": "60335e1a426615d5191bdd1c0cc6acd02b768c7e892ab62b4c57646db00496a7",
         "scripts/data/learn-agent-rust/x01-results.json": "70be552f5f036c149684ebd27c219f4bdc82ebde26f3ccd45b3045c8cf890078",
         "archive/sandboxed-execution.zip": "638b2c0949d5ae57cfed4d52061259bc1822b5986679bab9a64790390311ec6f"
       },
-      "checked_at": "2026-11-30T05:56:11+00:00"
+      "checked_at": "2026-12-01T11:25:00+00:00"
     },
     {
       "id": "X02",
       "slug": "browser-automation",
       "verifier": "scripts/verify-agent-frontier-adk.py",
       "exit_code": 0,
-      "elapsed_seconds": 18.8,
+      "elapsed_seconds": 63.5,
       "summary": "X02: 13 scenarios x2 identical, 3 Rust tests, fmt, Clippy; artifacts checked",
       "inputs_sha256": {
         "code/.cargo/config.toml": "2335ce75eb9a79fb3d47088eea96ea86a2c532ca1de661c813ed7759012768e2",
@@ -953,11 +953,99 @@
         "code/src/main.rs": "97ee9d8dff254a3a17ab5117ab8877b4f1873ee6d78ee9caca72c1db4aa9f485",
         "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
         "code/src/webdriver.rs": "bfed9b080c2ffcd09576fd1d831fd377b7354853294f856c0ffaa73e018f3fc2",
-        "scripts/verify-agent-frontier-adk.py": "de407d835dae9fe4e730404b6318bf5ad44f869d764d7150077fce517e211900",
+        "scripts/verify-agent-frontier-adk.py": "60335e1a426615d5191bdd1c0cc6acd02b768c7e892ab62b4c57646db00496a7",
         "scripts/data/learn-agent-rust/x02-results.json": "df6db422c8007bfdd6e19f6f34a449c9e41a9b0c1e22a0450fce8c8b8f79bfb8",
         "archive/browser-automation.zip": "9b91634de5cbe6732c5fae546b66de7d16d7e797b896a8b207b11ca36f0b6214"
       },
-      "checked_at": "2026-11-30T13:18:45+00:00"
+      "checked_at": "2026-12-01T11:14:30+00:00"
+    },
+    {
+      "id": "X03",
+      "slug": "computer-use",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "exit_code": 0,
+      "elapsed_seconds": 80.4,
+      "summary": "X03: 12 scenarios x2 identical, 3 Rust tests, fmt, Clippy; artifacts checked",
+      "inputs_sha256": {
+        "code/.cargo/config.toml": "85862272aad61ad19ce03b8b771d6de7b8074b2ec9bdd8421cfe4c74be9f7a99",
+        "code/.gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+        "code/Cargo.lock": "bd3c555288a91ca23b213efad4ac59cba5fc0bb53d2b583a8ca63063696175b9",
+        "code/Cargo.toml": "c22ce208051732df7489b4341d4c57a5e0a089b5b266d10ec50ee6e0b1333c9b",
+        "code/README.md": "c0ddd1f307afd9be197abbb1579dca3f589321d72bbb4d2ec70dd1a76de405c2",
+        "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+        "code/src/main.rs": "47bcf3b4812a14920b6d202040b511d0fd878b02e048ff9953b8c3311ad6aa02",
+        "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
+        "scripts/verify-agent-frontier-adk.py": "60335e1a426615d5191bdd1c0cc6acd02b768c7e892ab62b4c57646db00496a7",
+        "scripts/data/learn-agent-rust/x03-results.json": "ac49ae82ccc4eeba987c5ceccf017965d55c7feb7657ef40abc3e60235eacbd5",
+        "archive/computer-use.zip": "ebaf5d536f9a2a5e61473d96eb56d16e07f0277c2e2e2ba5128b5b04169667d1"
+      },
+      "checked_at": "2026-12-01T11:15:51+00:00"
+    },
+    {
+      "id": "X04",
+      "slug": "agent-protocols",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "exit_code": 0,
+      "elapsed_seconds": 69.2,
+      "summary": "X04: 11 scenarios x2 identical, 3 Rust tests, fmt, Clippy; artifacts checked",
+      "inputs_sha256": {
+        "code/.cargo/config.toml": "b1e7ed7c75486afaae24337d6997f30b469b7ab31a48b35d05d197c781dff378",
+        "code/.gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+        "code/Cargo.lock": "36f77d49368d3bd820a9e9bff0c586b486643351af6150d022197b81822a7235",
+        "code/Cargo.toml": "3d984e5d54e902672ce941b7410e5591f5390a6070c1682dea69c52f8329ae10",
+        "code/README.md": "feacfff015e6fa13ca0d91fbf1b50d10a80a37a47e994ad7276e4ee5440f1e98",
+        "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+        "code/src/main.rs": "ef196973d6e420782b76baf370d452c6947d4e079cd1f5557846178c37b0f705",
+        "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
+        "scripts/verify-agent-frontier-adk.py": "60335e1a426615d5191bdd1c0cc6acd02b768c7e892ab62b4c57646db00496a7",
+        "scripts/data/learn-agent-rust/x04-results.json": "4c4d57feeb7fdc28ad8860ff7350ba92a75c173fc2349de4cdb037f882e371e0",
+        "archive/agent-protocols.zip": "e50acaa64a20e3733ed0dc77bd16da757a0b8dfcb6dae61627613d310e583d90"
+      },
+      "checked_at": "2026-12-01T11:20:28+00:00"
+    },
+    {
+      "id": "X05",
+      "slug": "resident-agents",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "exit_code": 0,
+      "elapsed_seconds": 127.6,
+      "summary": "X05: 9 scenarios x2 identical, 3 Rust tests, fmt, Clippy; artifacts checked",
+      "inputs_sha256": {
+        "code/.cargo/config.toml": "9642938f6488c729406fce28f85b5d07d2267d5c42251612de808c6c7b8413b4",
+        "code/.gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+        "code/Cargo.lock": "d6b236edbfc7b4bdd9478d26dde1cec2d3cf6f58041f3ec9d1930344723a55f8",
+        "code/Cargo.toml": "573a0f4c8ee8296dc9a6eb3dbe10e731fa6b460b148e7a174d523f115ed6c249",
+        "code/README.md": "dd004c7d699a785d437c794a759f40da943e4554cf31344f5caede5cc596a697",
+        "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+        "code/src/main.rs": "bb4d6f0938626db1e251714bc0426964f529f0a089bc9d7a2d9fbad7a9deda04",
+        "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
+        "scripts/verify-agent-frontier-adk.py": "60335e1a426615d5191bdd1c0cc6acd02b768c7e892ab62b4c57646db00496a7",
+        "scripts/data/learn-agent-rust/x05-results.json": "2e1ea207dd645e687e12ce08e30e7fe4deaa527fc1b6d87d8aeac151ccf7049c",
+        "archive/resident-agents.zip": "e1b6e2f84825122d0c0015035a663f5f17c48f4dacaa3c0224b687bcafab4a00"
+      },
+      "checked_at": "2026-12-01T11:18:40+00:00"
+    },
+    {
+      "id": "X06",
+      "slug": "coding-harness",
+      "verifier": "scripts/verify-agent-frontier-adk.py",
+      "exit_code": 0,
+      "elapsed_seconds": 20.6,
+      "summary": "X06: 8 scenarios x2 identical, 3 Rust tests, fmt, Clippy; artifacts checked",
+      "inputs_sha256": {
+        "code/.cargo/config.toml": "75c2c615c9603dbff4b1f8b660fc9d0d1df4ab9d075fc04efb416f6fc0b1f0b8",
+        "code/.gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+        "code/Cargo.lock": "fd146a0a1d06b63f33058ac69b1a05e0cf3cbeedd8ba7a9107d34fbdf3c2602a",
+        "code/Cargo.toml": "91bdeb89180f4de6b4b151b86717412e0c6bcb73fd73c34bae7ef46a22c3fd85",
+        "code/README.md": "f8a30f74aa27d3ae752f6be7191d276a0464aaea85976a30fc3bc382150e223e",
+        "code/rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+        "code/src/main.rs": "34b4feff6b5cbefe0adbcf27bf65c0bab77d9f71b7ea4dafe1f1b64feaf965f7",
+        "code/src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae",
+        "scripts/verify-agent-frontier-adk.py": "60335e1a426615d5191bdd1c0cc6acd02b768c7e892ab62b4c57646db00496a7",
+        "scripts/data/learn-agent-rust/x06-results.json": "331fe06d8ac1511532d44a2d111183b2031dc792b22d38fa33b3753daafce8a5",
+        "archive/coding-harness.zip": "0b4b8185063b8ca4352d5514a1435f133faed4bcc5d29d15da60c6d8e8bfcc14"
+      },
+      "checked_at": "2026-12-01T11:10:11+00:00"
     }
   ]
 }

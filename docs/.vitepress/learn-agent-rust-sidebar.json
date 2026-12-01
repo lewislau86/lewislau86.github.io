@@ -291,6 +291,14 @@
       {
         "text": "第 37 章 · Agent 间协议：A2A 与 ACP",
         "link": "/learn-agent-rust/agent-protocols"
+      },
+      {
+        "text": "第 38 章 · 常驻 Agent：Kernel、唤醒与引导",
+        "link": "/learn-agent-rust/resident-agents"
+      },
+      {
+        "text": "第 39 章 · 编码 Agent Harness",
+        "link": "/learn-agent-rust/coding-harness"
       }
     ]
   }

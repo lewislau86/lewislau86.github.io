@@ -1,0 +1,108 @@
+{
+  "scope": "X06 on ADK-Rust 3.0 RC: adk-harness (Beta) HarnessAgent over a temporary workspace (devtools read, edit and host bash) with a rule-based approver: the four modes' decisions on edits, a protected path asking in Auto, a standing rule from an approval and a compound command it does not cover, a denial with a reason, a stale edit refused, and workspace trust for AGENTS.md (untrusted, trusted, edited while running, rebuilt after the edit); no OS sandbox; scripted model",
+  "adk_rust": {
+    "repository": "https://github.com/zavora-ai/adk-rust",
+    "rev": "98515241133d24f7e41f8fd272649035416a142f",
+    "rev_date": "2026-11-26",
+    "version": "3.0.0",
+    "release_status": "release candidate, not on crates.io"
+  },
+  "adk_dependencies": {
+    "adk-core": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-harness": {
+      "default_features": false,
+      "features": [
+        "runner"
+      ]
+    },
+    "adk-model": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-session": {
+      "default_features": false,
+      "features": []
+    }
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "source_sha256": {
+    ".cargo/config.toml": "75c2c615c9603dbff4b1f8b660fc9d0d1df4ab9d075fc04efb416f6fc0b1f0b8",
+    ".gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+    "Cargo.lock": "fd146a0a1d06b63f33058ac69b1a05e0cf3cbeedd8ba7a9107d34fbdf3c2602a",
+    "Cargo.toml": "91bdeb89180f4de6b4b151b86717412e0c6bcb73fd73c34bae7ef46a22c3fd85",
+    "README.md": "f8a30f74aa27d3ae752f6be7191d276a0464aaea85976a30fc3bc382150e223e",
+    "fetch-adk-rust.py": "6db0e5a1a1031c19bf79148eb4169380688ba206d9072afafb7a77a91fcb8743",
+    "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
+    "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+    "src/main.rs": "34b4feff6b5cbefe0adbcf27bf65c0bab77d9f71b7ea4dafe1f1b64feaf965f7",
+    "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae"
+  },
+  "archive_sha256": "0b4b8185063b8ca4352d5514a1435f133faed4bcc5d29d15da60c6d8e8bfcc14",
+  "rust_tests_passed": 3,
+  "repeated_identical_runs": 2,
+  "scenarios": [
+    {
+      "name": "ask-edit",
+      "calls": "[read_file:ok,edit_file:ok]",
+      "prompts": "1",
+      "changed": "true"
+    },
+    {
+      "name": "read-only",
+      "calls": "[read_file:ok,edit_file:refused]",
+      "prompts": "0",
+      "changed": "false"
+    },
+    {
+      "name": "auto-edit",
+      "calls": "[read_file:ok,edit_file:ok]",
+      "prompts": "0",
+      "changed": "true"
+    },
+    {
+      "name": "auto-protected",
+      "calls": "[edit_file:refused]",
+      "prompts": "1",
+      "changed": "false"
+    },
+    {
+      "name": "standing-rule",
+      "calls": "[bash:ok,bash:ok,bash:ok]",
+      "prompts": "2",
+      "rules": "1"
+    },
+    {
+      "name": "deny-with-reason",
+      "calls": "[bash:refused]",
+      "prompts": "1",
+      "target_exists": "true"
+    },
+    {
+      "name": "stale-edit",
+      "calls": "[read_file:ok,edit_file:failed(devtools.stale)]",
+      "changed": "false"
+    },
+    {
+      "name": "untrusted-instructions",
+      "before_trust": "false",
+      "after_trust": "true",
+      "running_after_edit": "old:true,new:false",
+      "rebuilt_after_edit": "false"
+    }
+  ],
+  "outputs_sha256": {
+    "x06-ask-edit.txt": "9c2389d1090a9ab5674b61032891dac3d12ba064ddaabccb043f3b0aebd2987b",
+    "x06-auto-edit.txt": "8745b70147c93e673eefadd832e69d6dc999e0ec38ad4a7fed1a6ff93d8995c4",
+    "x06-auto-protected.txt": "25982a8bf01dd8fa9562dc68e1d78732443d58810aeae7fccaf404216276eaf2",
+    "x06-deny-with-reason.txt": "a671e0cc7f36cbbc873eeec664d137fbbbe89a05ed036eb6008dc998e5b07726",
+    "x06-read-only.txt": "97431bdf3881fdb53dde72ac01ccd26f8d9c620c197ff0b454eb888a441a5521",
+    "x06-stale-edit.txt": "5dd4c027e55a6de6ec23f0db6d54b8472c064813c07d0a8444a5dac8d8a3b8f6",
+    "x06-standing-rule.txt": "6670e394bd68c2e124ca5c1e37df8bf2351fa43416f530a75cf5e4304e96fd13",
+    "x06-summary.txt": "f02549e0c55da231ee098855980a56831b6ac4caaba9876bd34a173d1f78e4a1",
+    "x06-untrusted-instructions.txt": "ccbea3a0c815fb090bf9306f174c85dec38bda04709bd31704505964593aaa24"
+  }
+}

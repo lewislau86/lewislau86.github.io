@@ -23,7 +23,7 @@ pageClass: learn-agent-rust-course
 先按“一个具体问题 → 预测 → 观察轨迹 → 破坏条件 → 迁移思考”阅读一章。看到程序成功，再问：成功的是消息协议、实际文件、恢复行为，还是用户目标？这条追问贯穿全书。
 
 ::: info 正在迁移到 ADK-Rust 3.0
-全书实验已经从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交，尚未发布到 crates.io）：第 0–33 章与专题 1–6 都基于它，各章开头的“本章已迁移”说明列出了与旧版场景的对应。第十一部分（第 34–39 章）是基于 ADK-Rust 3.0 新写的章节，正在逐章上线，已完成第 34 章。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得。
+全书实验已经从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交，尚未发布到 crates.io）：第 0–33 章与专题 1–6 都基于它，各章开头的“本章已迁移”说明列出了与旧版场景的对应。第十一部分（第 34–39 章）是基于 ADK-Rust 3.0 新写的章节，没有旧版场景。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得。
 :::
 
 ## 从一个工作区助手开始
@@ -204,6 +204,8 @@ pageClass: learn-agent-rust-course
 | [第 35 章 · 浏览器操作](./browser-automation.md) | 让 Agent 操作浏览器，网页里的内容能决定它去哪里吗？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
 | [第 36 章 · Computer Use：受控桌面操作](./computer-use.md) | 让 Agent 操作桌面，怎样保证人批准的就是将要执行的那一个动作？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
 | [第 37 章 · Agent 间协议：A2A 与 ACP](./agent-protocols.md) | 把 Agent 拆到另一个进程以后，什么还能过边界？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 38 章 · 常驻 Agent：Kernel、唤醒与引导](./resident-agents.md) | Agent 常驻以后，什么时候醒、醒来知道什么、怎样停下？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
+| [第 39 章 · 编码 Agent Harness](./coding-harness.md) | 一个现成的编码 Agent 怎样决定放行、询问还是拒绝？ | 正文已成文；实验见章内说明；实验基于 ADK-Rust 3.0 |
 
 <!-- course-catalog:end -->
 
@@ -242,6 +244,11 @@ pageClass: learn-agent-rust-course
 | 章节学习包 | 各章分别提供源码、输出与 zip | 按各章说明解压运行；[全书审查](./course-review.md)区分资源覆盖检查与运行验证。 |
 | P06 Agent RSI | 已验证 10 个场景（各连跑两次一致）与 4 个 Rust 测试 | [正文与独立工程](./agent-rsi.md)：候选策略是 ADK-Rust 3.0 的 Agent，adk-eval 判分与逐题基线，应用的晋升门、发布与回滚；对照 PromptOptimizer 与 AbComparator；递归元改进另验。 |
 | X01 沙盒与代码执行 | 已验证 13 个场景（各连跑两次一致）与 3 个 Rust 测试，证据在 Linux（bubblewrap）上生成 | [正文与独立工程](./sandboxed-execution.md)：adk-sandbox 的 `SandboxTool` 交给 `ProcessBackend`、操作系统强制与 `WasmBackend`；macOS Seatbelt 只读了源码 |
+| X02 浏览器操作 | 已验证 13 个场景（各连跑两次一致）与 3 个 Rust 测试 | [正文与独立工程](./browser-automation.md)：adk-browser 的工具档位与网址策略，驱动一个讲 WebDriver 协议的替身浏览器；真实浏览器未实测 |
+| X03 Computer Use：受控桌面操作 | 已验证 12 个场景（各连跑两次一致）与 3 个 Rust 测试 | [正文与独立工程](./computer-use.md)：adk-computer-use（Beta）参考图对着一个假桌面；真实桌面未实测 |
+| X04 Agent 间协议：A2A 与 ACP | 已验证 11 个场景（各连跑两次一致）与 3 个 Rust 测试 | [正文与独立工程](./agent-protocols.md)：adk-server 的 A2A（回环地址上的两个进程）与 adk-acp（Beta）的权限请求 |
+| X05 常驻 Agent：Kernel、唤醒与引导 | 已验证 9 个场景（各连跑两次一致）与 3 个 Rust 测试 | [正文与独立工程](./resident-agents.md)：内存里的 adk-kernel（Beta），手动时钟；`adk-rust up` 未演示 |
+| X06 编码 Agent Harness | 已验证 8 个场景（各连跑两次一致）与 3 个 Rust 测试 | [正文与独立工程](./coding-harness.md)：adk-harness（Beta）的模式、常设规则、受保护路径、过期编辑与工作区信任 |
 
 首次动手按[环境准备](./setup.md)检查 Rust 工具链。各章分别说明网络、数据库与模型条件；所有新增能力都沿本站的唯一源码独立实现和验证。
 

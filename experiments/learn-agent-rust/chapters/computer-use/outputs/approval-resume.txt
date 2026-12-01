@@ -1,0 +1,6 @@
+[desktop] preview {"app":"mail","subject":"部署完成","to":"ops@example.com","tool":"send_mail"} → approval
+[graph] first run: interrupted, waiting for approval of action digest "d302397e4d193232"
+[desktop] lease granted to operator
+[desktop] EXECUTE send_mail (grant grant-7)
+[graph] resume: route="approval" result={"receiptId":"receipt-1","status":"committed_unverified","verificationDetail":"no postcondition declared"}
+approval-resume: ending=completed executions=1 outbox=1

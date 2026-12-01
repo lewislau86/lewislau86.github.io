@@ -50,10 +50,10 @@
     "fetch-adk-rust.py": "6db0e5a1a1031c19bf79148eb4169380688ba206d9072afafb7a77a91fcb8743",
     "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
     "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
-    "src/main.rs": "008f50a1df240cd3be6547dd479bcc950ffee86503ee18f8eacbd679afd873ac",
+    "src/main.rs": "ef196973d6e420782b76baf370d452c6947d4e079cd1f5557846178c37b0f705",
     "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae"
   },
-  "archive_sha256": "869c11295a4c1c2e25bef72fc1c661fc2e1189abb3012e60000eb4ebcf2e3c1a",
+  "archive_sha256": "e50acaa64a20e3733ed0dc77bd16da757a0b8dfcb6dae61627613d310e583d90",
   "rust_tests_passed": 3,
   "repeated_identical_runs": 2,
   "scenarios": [
@@ -115,19 +115,21 @@
     {
       "name": "acp-deny-default",
       "stop": "answered",
-      "tool_result": "ok",
+      "tool_status": "ok",
+      "tool_result": "text",
       "notes_lines": "0"
     },
     {
       "name": "acp-allow",
       "stop": "answered",
-      "tool_result": "ok",
+      "tool_status": "ok",
+      "tool_result": "text",
       "notes_lines": "1"
     }
   ],
   "outputs_sha256": {
-    "x04-acp-allow.txt": "26fc6c40b4b4c83f0fef55bd3a529acd2300a7c30a21425a9003d2faabd92251",
-    "x04-acp-deny-default.txt": "43ff0ead9b636a9f5524eaf976ac15068003ed9c7160e64bd0deeb7f2e6279cf",
+    "x04-acp-allow.txt": "c372cff72302cb5520aa706ea96403b903d210bb79984582a9da614f9304e109",
+    "x04-acp-deny-default.txt": "708198d7dd7f31dbcc18e8d78ed8cc5a179ab105f8523d4eb10cf00f413b3c39",
     "x04-budget-boundary.txt": "c1acd3d6896e2713f885705bc71cc18c0bd5caf11ae17211492f145b21155df4",
     "x04-card-endpoint-refused.txt": "d1b19adf8a52686ed4a6cfd7d587cc03e345a21bc2e1f54572a5e4f1cf28ec18",
     "x04-card.txt": "a293f3558aedcd9e9c095846a539e544790006adc3ddf9897570cdd91921ff7a",
@@ -137,6 +139,6 @@
     "x04-host-refused.txt": "a318644641bf89814ff068827dfe461b45e0cdab97887c3500c3b2bc614dbe06",
     "x04-remote-failure.txt": "61a31bfefb4e61dffd6febe2928c3ebdcab0ec375588dd4897267a6b8268768c",
     "x04-server-down.txt": "c114d0b5e39c46fad607866aec8c7ca58b2ebc3ee937ed99738e6a093ff17887",
-    "x04-summary.txt": "1ab2d06815309d6ca2b5466f5af1e4f8d710b313c0f6921991d0f4797746c489"
+    "x04-summary.txt": "4e6bab37efa46939260556937cd7d6556eeaf319eb43e6473fe6a71ec779f977"
   }
 }

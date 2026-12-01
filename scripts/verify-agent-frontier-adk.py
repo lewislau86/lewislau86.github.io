@@ -157,6 +157,52 @@ def x03_checks(outputs):
             "a mismatched receipt is found only after the action ran")
 
 
+EXPECTED_X05 = {
+    "sleep-then-wake": "asleep_calls=0 delivery=accepted,- state=completed model_calls=1 payload_fenced=true",
+    "duplicate-delivery": "asleep_calls=0 delivery=accepted,duplicate state=completed model_calls=1 payload_fenced=true",
+    "other-source": "asleep_calls=0 delivery=accepted,- state=waiting model_calls=0 payload_fenced=false",
+    "kill-sleeper": "state=cancelled model_calls=0",
+    "resume-sleeper": "state=completed model_calls=1 told_why=false",
+    "frozen-wake": "while_frozen=waiting/0_calls after=completed model_calls=1",
+    "cron-skip": "first_state=waiting model_calls=0 processes=1",
+    "cron-fire-once": "first_state=completed model_calls=1 processes=2",
+    "steer-mid-turn": "steer=delivered model_calls=2 steering_seen_at_call=2",
+}
+
+
+def x05_checks(outputs):
+    wake = outputs["x05-sleep-then-wake.txt"]
+    require("[model saw] <<<wake-payload" in wake and "evil.example" in wake, "the payload reaches the model fenced as data")
+    require("[queue] tickets message msg-1 → duplicate" in outputs["x05-duplicate-delivery.txt"], "a repeated key is not routed")
+    require("[kernel] while frozen: state=waiting model_calls=0" in outputs["x05-frozen-wake.txt"], "nothing runs while frozen")
+    require('"scheduled_for":"2026-12-01T11:00:00Z"' in outputs["x05-cron-fire-once.txt"], "FireOnce fires the latest missed tick")
+    require('last_user="改查 staging，不要查生产。"' in outputs["x05-steer-mid-turn.txt"], "the steering message joins the next model call")
+
+
+EXPECTED_X06 = {
+    "ask-edit": "calls=[read_file:ok,edit_file:ok] prompts=1 changed=true",
+    "read-only": "calls=[read_file:ok,edit_file:refused] prompts=0 changed=false",
+    "auto-edit": "calls=[read_file:ok,edit_file:ok] prompts=0 changed=true",
+    "auto-protected": "calls=[edit_file:refused] prompts=1 changed=false",
+    "standing-rule": "calls=[bash:ok,bash:ok,bash:ok] prompts=2 rules=1",
+    "deny-with-reason": "calls=[bash:refused] prompts=1 target_exists=true",
+    "stale-edit": "calls=[read_file:ok,edit_file:failed(devtools.stale)] changed=false",
+    "untrusted-instructions": "before_trust=false after_trust=true running_after_edit=old:true,new:false rebuilt_after_edit=false",
+}
+
+
+def x06_checks(outputs):
+    require("denied by policy: 'edit_file' is an edit, which read_only mode does not allow" in outputs["x06-read-only.txt"],
+            "read-only mode refuses an edit without asking")
+    require("edit_file@auto" in outputs["x06-auto-protected.txt"], "a protected path asks even in auto mode")
+    rule = outputs["x06-standing-rule.txt"]
+    require("offered rule: bash: echo tests-passed" in rule and "(offered rule: -)" in rule,
+            "a simple command gets a rule; a compound one does not")
+    require("devtools.stale" in outputs["x06-stale-edit.txt"], "an edit of a file changed since it was read is refused")
+    require("[host] harness rebuilt (a new process)" in outputs["x06-untrusted-instructions.txt"],
+            "the rebuilt harness sees the edited instructions")
+
+
 LESSONS = {
     "X01": dict(
         slug="sandboxed-execution", tests=3,
@@ -215,6 +261,29 @@ LESSONS = {
         expected=EXPECTED_X04,
         columns=[("summary", "摘要")],
         checks=x04_checks),
+    "X05": dict(
+        slug="resident-agents", tests=3,
+        # 内核的工作者按真实时间轮询，每条轨迹要几秒；只留正文引用的几条
+        details=["sleep-then-wake", "duplicate-delivery", "frozen-wake", "cron-fire-once", "steer-mid-turn"],
+        scope="X05 on ADK-Rust 3.0 RC: an in-memory adk-kernel (Beta) over InMemoryRunStore and a ManualClock, "
+              "hosting one Runner: processes spawned asleep on queue and cron wakes, events submitted through "
+              "WakeRouter::submit (deduplicated by key, the woken turn told why with the payload fenced as data), "
+              "kill and resume, freeze and unfreeze around an arriving event, missed hourly ticks under Skip and "
+              "FireOnce, and Kernel::steer into a running turn; the kernel's workers poll in real time; scripted model",
+        expected=EXPECTED_X05,
+        columns=[("summary", "摘要")],
+        checks=x05_checks),
+    "X06": dict(
+        slug="coding-harness", tests=3,
+        details=list(EXPECTED_X06),
+        scope="X06 on ADK-Rust 3.0 RC: adk-harness (Beta) HarnessAgent over a temporary workspace (devtools read, "
+              "edit and host bash) with a rule-based approver: the four modes' decisions on edits, a protected "
+              "path asking in Auto, a standing rule from an approval and a compound command it does not cover, a "
+              "denial with a reason, a stale edit refused, and workspace trust for AGENTS.md (untrusted, trusted, "
+              "edited while running, rebuilt after the edit); no OS sandbox; scripted model",
+        expected=EXPECTED_X06,
+        columns=[("summary", "摘要")],
+        checks=x06_checks),
 }
 
 

@@ -1,0 +1,4 @@
+[desktop] preview {"app":"notes","text":"部署前先跑 cargo test","tool":"type_text"} → allow
+[desktop] lease granted to operator
+[graph] run: Node 'execute' execution failed: missing required computer-use scope: computer:execute:background
+missing-scope: ending=refused@execute status=- executions=0

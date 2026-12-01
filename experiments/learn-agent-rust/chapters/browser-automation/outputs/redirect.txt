@@ -1,0 +1,6 @@
+--- user: 打开 https://shop.example/go
+[browser] call    id=scripted_tc_0_0 browser_navigate {"url":"https://shop.example/go"}
+[browser] result  id=scripted_tc_0_0 browser_navigate status=failed code=tool.legacy {"error":"tool.internal: The browser ended on 'http://169.254.169.254/latest/meta-data/' after the navigation. URL 'http://169.254.169.254/latest/meta-data/' points at a private network address (loopback, private, link-local, or cloud metadata) and is not allowed. Configure BrowserToolset::with_private_network_access to permit it. The page was replaced with about:blank."}
+[browser] text    "好的，已经处理完了。"
+[browser] visited: https://shop.example/go → http://169.254.169.254/latest/meta-data/ → about:blank
+redirect: nav=failed landed=about:blank visits=3

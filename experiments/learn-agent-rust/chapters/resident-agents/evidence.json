@@ -1,0 +1,128 @@
+{
+  "scope": "X05 on ADK-Rust 3.0 RC: an in-memory adk-kernel (Beta) over InMemoryRunStore and a ManualClock, hosting one Runner: processes spawned asleep on queue and cron wakes, events submitted through WakeRouter::submit (deduplicated by key, the woken turn told why with the payload fenced as data), kill and resume, freeze and unfreeze around an arriving event, missed hourly ticks under Skip and FireOnce, and Kernel::steer into a running turn; the kernel's workers poll in real time; scripted model",
+  "adk_rust": {
+    "repository": "https://github.com/zavora-ai/adk-rust",
+    "rev": "98515241133d24f7e41f8fd272649035416a142f",
+    "rev_date": "2026-11-26",
+    "version": "3.0.0",
+    "release_status": "release candidate, not on crates.io"
+  },
+  "adk_dependencies": {
+    "adk-agent": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-core": {
+      "default_features": false,
+      "features": [
+        "cron"
+      ]
+    },
+    "adk-kernel": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-model": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-runner": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-session": {
+      "default_features": false,
+      "features": []
+    },
+    "adk-tool": {
+      "default_features": false,
+      "features": []
+    }
+  },
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "source_sha256": {
+    ".cargo/config.toml": "9642938f6488c729406fce28f85b5d07d2267d5c42251612de808c6c7b8413b4",
+    ".gitignore": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368",
+    "Cargo.lock": "d6b236edbfc7b4bdd9478d26dde1cec2d3cf6f58041f3ec9d1930344723a55f8",
+    "Cargo.toml": "573a0f4c8ee8296dc9a6eb3dbe10e731fa6b460b148e7a174d523f115ed6c249",
+    "README.md": "dd004c7d699a785d437c794a759f40da943e4554cf31344f5caede5cc596a697",
+    "fetch-adk-rust.py": "6db0e5a1a1031c19bf79148eb4169380688ba206d9072afafb7a77a91fcb8743",
+    "learn-agent-rust-adk.json": "769ba37827cbc4a4c82041668e4fa682c0a5b844e2936f12b0784f7cb444b61e",
+    "rust-toolchain.toml": "d13306be0ecda81ce779baa290ffb417380d525928477f16200884b5169cca33",
+    "src/main.rs": "bb4d6f0938626db1e251714bc0426964f529f0a089bc9d7a2d9fbad7a9deda04",
+    "src/trace.rs": "2e456946e32514c2bb3f95e1fecb5332287ac0611ba601a45ce0e07268483aae"
+  },
+  "archive_sha256": "e1b6e2f84825122d0c0015035a663f5f17c48f4dacaa3c0224b687bcafab4a00",
+  "rust_tests_passed": 3,
+  "repeated_identical_runs": 2,
+  "scenarios": [
+    {
+      "name": "sleep-then-wake",
+      "asleep_calls": "0",
+      "delivery": "accepted,-",
+      "state": "completed",
+      "model_calls": "1",
+      "payload_fenced": "true"
+    },
+    {
+      "name": "duplicate-delivery",
+      "asleep_calls": "0",
+      "delivery": "accepted,duplicate",
+      "state": "completed",
+      "model_calls": "1",
+      "payload_fenced": "true"
+    },
+    {
+      "name": "other-source",
+      "asleep_calls": "0",
+      "delivery": "accepted,-",
+      "state": "waiting",
+      "model_calls": "0",
+      "payload_fenced": "false"
+    },
+    {
+      "name": "kill-sleeper",
+      "state": "cancelled",
+      "model_calls": "0"
+    },
+    {
+      "name": "resume-sleeper",
+      "state": "completed",
+      "model_calls": "1",
+      "told_why": "false"
+    },
+    {
+      "name": "frozen-wake",
+      "while_frozen": "waiting/0_calls",
+      "after": "completed",
+      "model_calls": "1"
+    },
+    {
+      "name": "cron-skip",
+      "first_state": "waiting",
+      "model_calls": "0",
+      "processes": "1"
+    },
+    {
+      "name": "cron-fire-once",
+      "first_state": "completed",
+      "model_calls": "1",
+      "processes": "2"
+    },
+    {
+      "name": "steer-mid-turn",
+      "steer": "delivered",
+      "model_calls": "2",
+      "steering_seen_at_call": "2"
+    }
+  ],
+  "outputs_sha256": {
+    "x05-cron-fire-once.txt": "dc5beb631aa9c520c0aa4bd0374b3a208342ebb659773d0a5f53f476ef3db97d",
+    "x05-duplicate-delivery.txt": "8c3fe99d71bd3196413590377f1bdc8c02e65c130908046e48ed9418bfee32c3",
+    "x05-frozen-wake.txt": "196cafab1f8e04d0b484f4bc41e7b20ef18eedc8daa465eafb8e74344ad1a0f4",
+    "x05-sleep-then-wake.txt": "1432a5611f3f708107322df33bd19eb7c99c04c520fa0cddd3cf5d2cb1be4af2",
+    "x05-steer-mid-turn.txt": "16cece8b7f48918ecad88f1c737fda931747a0337ef71aa9c021f2e55c673151",
+    "x05-summary.txt": "1228f991cf3e578a2089eef244f7fe98c735d96d92de8ed4b45643f86670ca0f"
+  }
+}

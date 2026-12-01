@@ -7,5 +7,5 @@ remote-failure: stop=answered tool_status=ok tool_result=error_text
 server-down: stop=answered direct_error=yes tool_result=no_response
 host-refused: loopback=200 other_host=403
 card-endpoint-refused: stop=answered remote_model_calls=0 refused=true tool_result=no_response
-acp-deny-default: stop=answered tool_result=ok notes_lines=0
-acp-allow: stop=answered tool_result=ok notes_lines=1
+acp-deny-default: stop=answered tool_status=ok tool_result=text notes_lines=0
+acp-allow: stop=answered tool_status=ok tool_result=text notes_lines=1

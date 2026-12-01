@@ -3,4 +3,4 @@
 [coordinator] result  id=editor-1 editor status=ok {"response":"写笔记的结果：{\"error\":\"Tool 'write_note' execution denied by confirmation policy\"}"}
 [coordinator] text    "对方的回答：{\"response\":\"写笔记的结果：{\\\"error\\\":\\\"Tool 'write_note' execution denied by confirmation policy\\\"}\"}"
 [host] notes.txt lines = 0
-acp-deny-default: stop=answered tool_result=ok notes_lines=0
+acp-deny-default: stop=answered tool_status=ok tool_result=text notes_lines=0

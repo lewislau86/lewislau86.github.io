@@ -833,6 +833,45 @@
         "R19"
       ],
       "chapter": 37
+    },
+    {
+      "id": "X05",
+      "slug": "resident-agents",
+      "title": "常驻 Agent：Kernel、唤醒与引导",
+      "part": "frontier",
+      "domain": "并发与调度",
+      "status": "written",
+      "stack": "adk3",
+      "question": "Agent 常驻以后，什么时候醒、醒来知道什么、怎样停下？",
+      "addition": "adk-kernel（Beta）把任务当成进程：带唤醒集合的进程睡着不花钱，事件按键去重后唤醒，唤醒原因作为数据交给模型；急停、跳过的定时与进行中的插话。",
+      "outcome": "看清睡着不调用模型、同一事件只唤醒一次、事件内容框成数据但仍被读到；分清急停期间的事件怎样处理、Skip 与 FireOnce 的差别、插话在哪一刻出现。",
+      "prerequisites": [
+        "X04",
+        "R13",
+        "R14",
+        "P04"
+      ],
+      "chapter": 38
+    },
+    {
+      "id": "X06",
+      "slug": "coding-harness",
+      "title": "编码 Agent Harness",
+      "part": "frontier",
+      "domain": "工具与执行",
+      "status": "written",
+      "stack": "adk3",
+      "question": "一个现成的编码 Agent 怎样决定放行、询问还是拒绝？",
+      "addition": "adk-harness（Beta）的 HarnessAgent 在临时工作区里运行：模式、常设规则、受保护路径、过期编辑与工作区信任汇到同一个检查点；回看全书各部件。",
+      "outcome": "看清四种模式对编辑的决定、自动模式也要问的路径、“总是允许”记住的范围、过期编辑与说明文件信任；把 harness 的每个部件对应到前面的章节。",
+      "prerequisites": [
+        "X05",
+        "R03",
+        "D04",
+        "R18",
+        "X01"
+      ],
+      "chapter": 39
     }
   ]
 }

@@ -1,0 +1,12 @@
+--- user: 你好。
+[text]   第一轮。
+[person] trust workspace
+--- user: 你好。
+[text]   第二轮。
+[host] AGENTS.md edited after the trust decision
+--- user: 你好。
+[text]   第三轮。
+[host] harness rebuilt (a new process)
+--- user: 你好。
+[text]   重启后的第一轮。
+untrusted-instructions: before_trust=false after_trust=true running_after_edit=old:true,new:false rebuilt_after_edit=false

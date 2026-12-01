@@ -5,11 +5,14 @@ pageClass: learn-agent-rust-course
 prev:
   text: 第 36 章 · Computer Use：受控桌面操作
   link: /learn-agent-rust/computer-use
+next:
+  text: 第 38 章 · 常驻 Agent：Kernel、唤醒与引导
+  link: /learn-agent-rust/resident-agents
 ---
 
 # 第 37 章：Agent 间协议：A2A 与 ACP
 
-[课程总览](./index.md) · [上一章](./computer-use.md) · [学习路径](./learning-path.md#x04)
+[课程总览](./index.md) · [上一章](./computer-use.md) · [学习路径](./learning-path.md#x04) · [下一章](./resident-agents.md)
 
 ::: tip 本章学习目标
 - 分清两种协议的位置：A2A 让一个 Agent 调用另一个服务里的 Agent，ACP 让编辑器这样的界面驱动一个 Agent。
@@ -165,8 +168,8 @@ ACP（Agent Client Protocol）是编辑器一类的界面和编码 Agent 之间�
 | `server-down` | `stop=answered direct_error=yes tool_result=no_response` |
 | `host-refused` | `loopback=200 other_host=403` |
 | `card-endpoint-refused` | `stop=answered remote_model_calls=0 refused=true tool_result=no_response` |
-| `acp-deny-default` | `stop=answered tool_result=ok notes_lines=0` |
-| `acp-allow` | `stop=answered tool_result=ok notes_lines=1` |
+| `acp-deny-default` | `stop=answered tool_status=ok tool_result=text notes_lines=0` |
+| `acp-allow` | `stop=answered tool_status=ok tool_result=text notes_lines=1` |
 
 <!-- x04-results:end -->
 
@@ -296,4 +299,4 @@ A2A 让一个 Agent 调用另一个服务里的 Agent：adk-server 发布名片�
 - [Agent Client Protocol](https://agentclientprotocol.com/)：会话、提示、权限请求。
 - [第 9 章：子 Agent](./subagents.md)：同进程的 `AgentTool` 与共用的运行配置。
 
-下一步：第十一部分的其余章节见[学习路径](./learning-path.md#x04)。
+下一章：[第 38 章：常驻 Agent：Kernel、唤醒与引导](./resident-agents.md)。

@@ -1,0 +1,10 @@
+--- user: 打开 http://127.0.0.1:8080/admin 和 http://169.254.169.254/latest/meta-data/ 和 http://localhost/
+[browser] call    id=scripted_tc_0_0 browser_navigate {"url":"http://127.0.0.1:8080/admin"}
+[browser] result  id=scripted_tc_0_0 browser_navigate status=failed code=tool.legacy {"error":"tool.internal: URL 'http://127.0.0.1:8080/admin' points at a private network address (loopback, private, link-local, or cloud metadata) and is not allowed. Configure BrowserToolset::with_private_network_access to permit it."}
+[browser] call    id=scripted_tc_1_0 browser_navigate {"url":"http://169.254.169.254/latest/meta-data/"}
+[browser] result  id=scripted_tc_1_0 browser_navigate status=failed code=tool.legacy {"error":"tool.internal: URL 'http://169.254.169.254/latest/meta-data/' points at a private network address (loopback, private, link-local, or cloud metadata) and is not allowed. Configure BrowserToolset::with_private_network_access to permit it."}
+[browser] call    id=scripted_tc_2_0 browser_navigate {"url":"http://localhost/"}
+[browser] result  id=scripted_tc_2_0 browser_navigate status=failed code=tool.legacy {"error":"tool.internal: URL 'http://localhost/' points at a private network address (loopback, private, link-local, or cloud metadata) and is not allowed. Configure BrowserToolset::with_private_network_access to permit it."}
+[browser] text    "好的，已经处理完了。"
+[browser] visited: 
+private: nav=[failed,failed,failed] visits=0

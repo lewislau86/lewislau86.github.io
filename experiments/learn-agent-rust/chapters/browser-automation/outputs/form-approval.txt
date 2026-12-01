@@ -1,0 +1,12 @@
+--- user: 打开 https://docs.example/start，在留言框里写“请尽快发货”。
+[browser] call    id=scripted_tc_0_0 browser_navigate {"url":"https://docs.example/start"}
+[browser] result  id=scripted_tc_0_0 browser_navigate status=ok {"success":true,"url":"https://docs.example/start","title":"快速开始","page":{"url":"https://docs.example/start","title":"快速开始","page_text":"快速开始\n运行 cargo run 启动服务。"}}
+[browser] call    id=scripted_tc_1_0 browser_type {"selector":"#comment","text":"请尽快发货"}
+[browser] result  id=scripted_tc_1_0 browser_type status=held {"error":"Tool 'browser_type' requires confirmation: 往网页里输入内容要人批准","status":"confirmation_pending"}
+[browser] text    "Tool confirmation required for 'browser_type'. Provide approve/deny decision to continue."
+[approver] approve browser_type {"selector":"#comment","text":"请尽快发货"}
+--- user: 批准结果已给出，继续。
+[browser] result  id=scripted_tc_1_0 browser_type status=ok {"success":true,"typed_text":"请尽快发货","field_value":"请尽快发货","page":{"url":"https://docs.example/start","title":"快速开始","page_text":"快速开始\n运行 cargo run 启动服务。"}}
+[browser] text    "好的，已经处理完了。"
+[browser] typed: ["#comment:请尽快发货"]
+form-approval: calls=[browser_navigate:ok,browser_type:held,browser_type:ok] typed=[#comment:请尽快发货]

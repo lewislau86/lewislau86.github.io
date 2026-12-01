@@ -1,0 +1,4 @@
+[operator] steer → delivered
+[model call 1] roles=system,user last_user="检查一下部署状态。"
+[model call 2] roles=system,user,model,function,user last_user="改查 staging，不要查生产。"
+steer-mid-turn: steer=delivered model_calls=2 steering_seen_at_call=2

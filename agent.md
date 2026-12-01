@@ -6,7 +6,7 @@
 > **怎样维护本文件：** 每完成一项工作，更新第 9 节状态表；每做出一个取舍，追加到第 10 节决策记录；每次查阅上游，更新第 2 节基线并在第 11 节记一笔。不要删除旧决策，改判时写新条目并注明替代了哪一条。
 
 - 创建日期：2026-11-27
-- 当前阶段：阶段 7 进行中（7.1 计划、7.2 记录；D-5 / D-6 已定）。阶段 0–6 完成：全书 40 章（第 0–33 章与专题 1–6）都已迁移到 ADK-Rust 3.0 RC 并审查修正。第十一部分已上线 X01（第 34 章，沙盒与代码执行），下一章 X02 浏览器操作；全书 41 章打包 `--check` 通过。阶段 8 等 3.0.0 正式版发布。
+- 当前阶段：阶段 7 完成（7.1 计划、7.2 记录；D-5 / D-6 已定）。阶段 0–7 完成：全书 46 章（第 0–39 章与专题 1–6）都基于 ADK-Rust 3.0 RC，第十一部分 X01–X06（第 34–39 章）新写并审查修正；全书 46 章打包 `--check` 通过（1021 个文件）。下一步：阶段 8（3.0.0 正式版发布后切换）、阶段 9（收尾）。
 - 上游基线：adk-rust `main` @ `98515241133d24f7e41f8fd272649035416a142f`（2026-11-26，workspace 版本 3.0.0，未发布）；唯一登记处是 `scripts/learn-agent-rust-adk.json`
 
 ---
@@ -473,6 +473,13 @@ R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线（按 6.6 的�
 21. `SandboxTool` 在急停时丢掉执行的 future，只触发 `kill_on_drop` 杀直接子进程；整组杀只在超时与正常结束两条路径（`child_io.rs`），后台子进程在冻结后存活（X01 `freeze-mid-exec`）。
 22. `LinuxEnforcer::probe` 失败时提示检查 `kernel.unprivileged_userns_clone`，Ubuntu 24.04 的实际原因是 `kernel.apparmor_restrict_unprivileged_userns`（文档问题）。
 
+**X02–X06 上线（2026-11-30 ~ 12-01）：** 第 35–39 章依次上线，每章一轮审查子代理并按源码修正，审计逐章 PASS；第十一部分全部完成，全书 46 章打包 `--check` 通过（1021 个文件）。要点：X02 的浏览器是讲 W3C WebDriver 的替身（thirtyfour 的元素键是 `element-6066-11e4-a52e-…`），网址来源限制要排除浏览器工具集所有工具的结果，点击不经过来源检查与落点检查；X03 参考图对着假桌面，执行后才发现的回执不符撤不回，`ComputerUseRuntime` 没有释放租约的方法；X04 的 0.3 版 `RemoteA2aAgent` 只发本轮第一段文字、把传输错误当成普通事件交出，经 `AgentTool` 成了状态为成功的 `No response from agent`，远端 `Failed` 的消息被当成回答文字；X05 的内核工作者按真实时间轮询（2 s / 5 s），在线跳过的整点只把最近一个交给策略，Skip 有 60 秒宽限；X06 的说明文件在构建时读入，信任绑定内容摘要。CI：commit `4ed6167` 在 X03 / X04 审计与 X04 产物更新之前提交，导致 `package --check` 与 frontier `--check` 失败，现已重新生成；`check-agent-experiment-download.py` 的 R20 `--keep` 检查改为核对保留的工程与运行目录。
+
+**上游问题（续）：**
+23. adk-server 0.3 `RemoteA2aAgent` 不区分任务的 `Completed` 与 `Failed`，把失败消息当成回答文字；错误原文不经脱敏传给调用方（X04）。
+24. `RemoteA2aAgent` 把传输错误交成 `Ok(事件)`，`AgentTool` 的失败模式不触发，只剩 `No response from agent`（X04）。
+25. adk-computer-use 的 `ComputerUseRuntime` 没有释放控制租约的方法，执行前失败的路径留下占用中的单写者租约（X03）。
+
 ### 阶段 8 · 切换到 3.0.0 正式版
 
 去掉全部 `[patch.crates-io]`，改 crates.io `=3.0.0`；全书运行 `verify-agent-experiments.py` 与 `check-agent-experiment-download.py`；技术跟踪页记录 RC → 正式版差异。若 3.0.0 发布时阶段 2–7 尚未完成，也立即切换，后续章节直接基于正式版。
@@ -551,11 +558,11 @@ R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线（按 6.6 的�
 | P05 | 完成（22 → 12：工具、模型失败与取消类删除，指向第 24、26 章；新增 continue-budget 与三个目标引擎对照） | 完成（外层应用步骤 + LoopAgent（执行者 + 验收者）+ RunBudget；对照 adk-harness Beta 的 UntilCheckAgent） | 完成（12 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI `check-agent-capstone.yml`） |
 | P06 | 完成（7 类 × 9 次 → 10：顺序种子删除；新增逐题回归、PromptOptimizer 过拟合、显著性当发布门） | 完成（CustomAgent 候选 + adk-eval Evaluator / BaselineStore / PromptOptimizer / AbComparator；晋升门、修订文件、CURRENT 指针为应用代码） | 完成（10 场景 × 2 次一致、4 测试） | 完成（已审查并修正） | 完成（2 张：概念图迁入新脚本、1 张数据图） | 完成（`adk3`、CI 并入 `check-agent-capstone.yml`；课程审查 CI 拆为 `check-agent-course-review.yml`，review 图改用 `--lesson review`） |
 | X01 | 不适用（新章，13 场景：进程后端、进程组与 `setsid`、输出上限、bubblewrap 网络 / 文件 / `/dev/null` / 网络模式、文字审查、WebAssembly、急停、预算） | 完成（`SandboxTool` + `ProcessBackend` / bubblewrap / `WasmBackend`，`/tmp` 实验目录 + 回环服务） | 完成（13 场景 × 2 次一致、3 测试，只在 Linux 生成证据；共用 `verify-agent-frontier-adk.py`） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI `check-agent-frontier.yml`、部分 `frontier`） |
-| X02 | 不适用 | — | — | — | — | — |
-| X03 | 不适用 | — | — | — | — | — |
-| X04 | 不适用 | — | — | — | — | — |
-| X05 | 不适用 | — | — | — | — | — |
-| X06 | 不适用 | — | — | — | — | — |
+| X02 | 不适用（新章，13 场景：读页、协议 / 私有地址 / 解析不到、隐藏原因、跳转落点、网页注入、网址来源限制两档、应用直调、档位、输入审批、会话重建） | 完成（BrowserToolset + 自写 WebDriver 替身 `src/webdriver.rs`） | 完成（13 场景 × 2 次一致、3 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
+| X03 | 不适用（新章，12 场景：三种结局、拒绝、批准中断 / 恢复 / 摘要不符 / 换预览 / 过期、租约与回执不符、缺权限） | 完成（参考图 + 自写假桌面 `ComputerUseRuntime`，无模型） | 完成（12 场景 × 2 次一致、3 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
+| X04 | 不适用（新章，11 场景：名片、委派、上下文隔离与泄露、预算边界、远端失败、服务不在、主机名检查、名片端点、ACP 默认拒绝与放行） | 完成（adk-server A2A 0.3 子进程 + RemoteA2aAgent；adk-acp AcpServer / AcpAgentTool） | 完成（11 场景 × 2 次一致、3 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
+| X05 | 不适用（新章，9 场景：睡眠与唤醒、重复投递、不匹配、kill、resume、冻结、Skip / FireOnce、插话） | 完成（内存 adk-kernel + ManualClock + WakeRouter::submit） | 完成（9 场景 × 2 次一致、3 测试，只录 5 条轨迹） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
+| X06 | 不适用（新章，8 场景：三种模式、受保护路径、常设规则、拒绝附理由、过期编辑、工作区信任） | 完成（HarnessAgent + 临时工作区 + 规则批准者） | 完成（8 场景 × 2 次一致、3 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI；全书收官，`next: false`） |
 | 导读与总览页 | 不适用 | 不适用 | 不适用 | 进行中（`index`、`architecture`、`setup`、`graph-orchestration`、`tools-and-graph`、`knowledge-and-capabilities`、第五部分导读已改为“全书已迁移”；`course-review`、`learning-path`、`experiments`、`technology-radar` 与 AGENTS.md 的课程描述、旧字样清理留到阶段 9） | 不适用 | 进行中（总览页实践状态表已补齐 40 章） |
 | 切换 3.0.0 正式版 | 不适用 | — | — | — | 不适用 | — |
 
@@ -632,6 +639,7 @@ R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线（按 6.6 的�
 - **2026-11-30** 阶段 6 完成（6.7 节）：R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线并审查修正，审计逐章 PASS，全书 40 章都是 `adk3`，代码库重新打包并 `--check` 通过。事实补充：tool 错误用 `AdkError::tool` 时模型只看到 `tool.internal (tool.legacy)`，要让模型看到原因得用“拒绝”类别（`InvalidInput` / `Forbidden` / `NotFound` / `Unsupported` / `Conflict` / `ResourceExhausted`）；非幂等工具返回 `Ok` 会被账本记成成功；`ExecutionConfig::strict_resume` 只要求按暂停 ID 回答，不检查图版本；`DurableRunStore::heartbeat` 返回 `bool`（是否请求取消）。
 - **2026-11-30** 更新第 9 节进度表：R07 行改为实际状态（15 场景、8 测试、已审查并修正；此前这一行被误写进第 4 节章节表，第 4 节的 R07 行已恢复）；“导读与总览页”改为进行中，余下页面留到阶段 9。
 - **2026-11-30** 阶段 7 开始：D-5（第 34–39 章，排在专题 6 之后）、D-6（Beta 章现在写，Stable 先行）已定，7.1 节计划；X01 沙盒与代码执行上线（7.2 节），新增上游问题 #20–#22。调研子代理遇 429 中断，改为自己读源码 + `/tmp` 探针；审查子代理在限流解除后跑完。
+- **2026-12-01** 阶段 7 完成：X02–X06（第 35–39 章）上线并审查修正，全书 46 章；新增上游问题 #23–#25；修复两个 CI 失败（提交时产物与审计未更新）。
 
 ## 12. 资料来源
 

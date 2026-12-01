@@ -1,0 +1,6 @@
+[kernel] spawned inbox: asleep
+[operator] freeze
+[queue] tickets message msg-1 → accepted
+[kernel] while frozen: state=waiting model_calls=0
+[operator] unfreeze
+frozen-wake: while_frozen=waiting/0_calls after=completed model_calls=1

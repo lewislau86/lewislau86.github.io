@@ -1,0 +1,7 @@
+--- user: 把启动命令改成 release 构建。
+[call]   read_file {"path":"README.md"}
+[result] read_file ok
+[call]   edit_file {"new_string":"cargo run --release","old_string":"cargo run","path":"README.md"}
+[result] edit_file ok
+[text]   改好了。
+auto-edit: calls=[read_file:ok,edit_file:ok] prompts=0 changed=true
