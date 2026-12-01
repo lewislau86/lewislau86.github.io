@@ -6,7 +6,7 @@
 > **怎样维护本文件：** 每完成一项工作，更新第 9 节状态表；每做出一个取舍，追加到第 10 节决策记录；每次查阅上游，更新第 2 节基线并在第 11 节记一笔。不要删除旧决策，改判时写新条目并注明替代了哪一条。
 
 - 创建日期：2026-11-27
-- 当前阶段：阶段 7 完成（7.1 计划、7.2 记录；D-5 / D-6 已定）。阶段 0–7 完成：全书 46 章（第 0–39 章与专题 1–6）都基于 ADK-Rust 3.0 RC，第十一部分 X01–X06（第 34–39 章）新写并审查修正；全书 46 章打包 `--check` 通过（1021 个文件）。下一步：阶段 8（3.0.0 正式版发布后切换）、阶段 9（收尾）。
+- 当前阶段：阶段 9 完成（9.1 记录）。阶段 0–7、9 完成：全书 46 章（第 0–39 章与专题 1–6）都基于 ADK-Rust 3.0 RC，导读、总览、学习路径、审查与技术跟踪页的课程描述已统一，旧字样只留在历史对照段落；全书 46 章打包 `--check` 通过（1021 个文件）。剩下阶段 8：等 3.0.0 正式版发布到 crates.io 后切换并全书重跑。
 - 上游基线：adk-rust `main` @ `98515241133d24f7e41f8fd272649035416a142f`（2026-11-26，workspace 版本 3.0.0，未发布）；唯一登记处是 `scripts/learn-agent-rust-adk.json`
 
 ---
@@ -488,6 +488,22 @@ R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线（按 6.6 的�
 
 全站搜索并清除 `graph-flow`、`langchain-rust`、`FanOutTask`、`AgentExecutor` 等旧字样（历史对照段落除外）；更新 `course-review.md`、`learning-path.md`、`experiments.md`、`technology-radar.md`、AGENTS.md 中的课程描述；重新打包全书实验代码库。
 
+#### 9.1 阶段 9 的执行记录（2026-12-01）
+
+**完成。** 课程描述统一为“十一部分、46 个学习节点（第 0–39 章与专题 1–6）、实验标识到 X01–X06、基于 ADK-Rust 3.0 RC 固定提交”：
+
+- `index.md`：节点数、信息框标题、主线说明、第十一部分学习要点、实验标识列表、阶段表新增“受控的外部行动与常驻运行 · 第 34–39 章”。
+- `learning-path.md`：说明与当前状态改为 46 个节点、十一个阶段；设计模式一行去掉 graph-flow；新增第 34–39 章一行。
+- `setup.md`：说明、信息框与学习目标改为取 ADK-Rust 源码；OpenSSL 一段改为“各章依赖走 rustls，`libssl-dev` 只在旧版或自有工程用得到”；自检段落不再说“两库集成”。
+- `graph-orchestration.md`：“全书第 0–39 章与专题 1–6 都基于它”。站点首页 `docs/index.md` 的 Learn Agent 简介重写。AGENTS.md 第 5 行改为“已基于 ADK-Rust 3.0”。
+- `technology-radar.md`：“两库接线”一行换成“框架基线”；MCP 一行写明 R19/R20 都用 `McpToolset`；新增第 5 节“第十一部分：行动范围扩大以后验证到了哪一层”（逐章：验证了 / 只读源码 / 没验证），维护一节顺延为第 6 节。
+- `course-review.md`：抬头改为 46 个节点、2026-12-01 更新；说明全书已在固定提交上重跑并有审计（`course-audit.json` 46/46）；第 1 节表格 MCP 一行写明迁移结果，新增两行（框架迁移、第十一部分的证据层）；第 5 节“下一轮最值得补的证据”改为 MCP 新规范其余部分、第十一部分真实环境、3.0.0 正式版复验。生成的覆盖区块未手改。
+- `scripts/review-learn-agent-rust.py`：规划中设计模式章的必需小节 `## graph-flow 实现方向` 改为 `## ADK-Rust 实现方向`（目前没有规划中的章，只影响以后新增）。
+
+**保留的旧字样（历史对照，按计划不删）：** 各章“与旧版场景的对应”表、`architecture.md` 末尾“旧版的两库分工”、`setup.md` 第 5 节、`index.md` / `graph-orchestration.md` / `setup.md` 开头一句迁移说明、`technology-radar.md` 的 v1 标签、代码库 README 与打包脚本里指向 `learn-agent-rust-v1` 的说明、`sync-learn-agent-rust-course.py` 的 `stack` 注释、`verify-learn-agent-rust-r02.py` 的注释。`experiments.md` 由打包脚本生成，已是 46 个实验单元，无需手改。
+
+**检查：** `sync-learn-agent-rust-course.py --check`、`review-learn-agent-rust.py --check`、`learn-agent-rust-adk-refs.py --check`（46 章 0 问题）、`check-learn-agent-rust-snippets.py`（46 章 0 问题）、`generate-learn-agent-rust-figures.py --lesson review`（无变化）、`package-agent-experiments.py --check`（1021 个文件）全部通过。站点构建（`npm run docs:build`）没有在沙盒里跑，留到 Mac 上验证。
+
 ## 7. 风险与对策
 
 | 风险 | 对策 |
@@ -563,7 +579,7 @@ R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线（按 6.6 的�
 | X04 | 不适用（新章，11 场景：名片、委派、上下文隔离与泄露、预算边界、远端失败、服务不在、主机名检查、名片端点、ACP 默认拒绝与放行） | 完成（adk-server A2A 0.3 子进程 + RemoteA2aAgent；adk-acp AcpServer / AcpAgentTool） | 完成（11 场景 × 2 次一致、3 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
 | X05 | 不适用（新章，9 场景：睡眠与唤醒、重复投递、不匹配、kill、resume、冻结、Skip / FireOnce、插话） | 完成（内存 adk-kernel + ManualClock + WakeRouter::submit） | 完成（9 场景 × 2 次一致、3 测试，只录 5 条轨迹） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI） |
 | X06 | 不适用（新章，8 场景：三种模式、受保护路径、常设规则、拒绝附理由、过期编辑、工作区信任） | 完成（HarnessAgent + 临时工作区 + 规则批准者） | 完成（8 场景 × 2 次一致、3 测试） | 完成（已审查并修正） | 完成（1 张） | 完成（`adk3`、CI；全书收官，`next: false`） |
-| 导读与总览页 | 不适用 | 不适用 | 不适用 | 进行中（`index`、`architecture`、`setup`、`graph-orchestration`、`tools-and-graph`、`knowledge-and-capabilities`、第五部分导读已改为“全书已迁移”；`course-review`、`learning-path`、`experiments`、`technology-radar` 与 AGENTS.md 的课程描述、旧字样清理留到阶段 9） | 不适用 | 进行中（总览页实践状态表已补齐 40 章） |
+| 导读与总览页 | 不适用 | 不适用 | 不适用 | 完成（阶段 9：`index`、`architecture`、`setup`、`graph-orchestration`、`learning-path`、`course-review`、`technology-radar`、站点首页与 AGENTS.md 的课程描述统一为 46 个节点；旧字样只留在历史对照段落，见 9.1 节） | 不适用 | 完成（总览页实践状态表 46 章） |
 | 切换 3.0.0 正式版 | 不适用 | — | — | — | 不适用 | — |
 
 ## 10. 决策记录
@@ -640,6 +656,7 @@ R19、P05、P03、P06、P01、P02、P04、R20 全部迁移上线（按 6.6 的�
 - **2026-11-30** 更新第 9 节进度表：R07 行改为实际状态（15 场景、8 测试、已审查并修正；此前这一行被误写进第 4 节章节表，第 4 节的 R07 行已恢复）；“导读与总览页”改为进行中，余下页面留到阶段 9。
 - **2026-11-30** 阶段 7 开始：D-5（第 34–39 章，排在专题 6 之后）、D-6（Beta 章现在写，Stable 先行）已定，7.1 节计划；X01 沙盒与代码执行上线（7.2 节），新增上游问题 #20–#22。调研子代理遇 429 中断，改为自己读源码 + `/tmp` 探针；审查子代理在限流解除后跑完。
 - **2026-12-01** 阶段 7 完成：X02–X06（第 35–39 章）上线并审查修正，全书 46 章；新增上游问题 #23–#25；修复两个 CI 失败（提交时产物与审计未更新）。
+- **2026-12-01** 阶段 9 完成（9.1 节）：导读、学习路径、环境、审查、技术跟踪（新增第十一部分证据层一节）、站点首页与 AGENTS.md 的课程描述统一为 46 个节点；旧字样只留在历史对照段落；全部检查与打包 `--check` 通过。只剩阶段 8（等 3.0.0 正式版）。
 
 ## 12. 资料来源
 

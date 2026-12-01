@@ -1,6 +1,6 @@
 ---
 title: 环境准备
-description: 安装 Rust、graph-flow 与 langchain-rust，获取课程固定依赖，分别验证基础工具链与两库集成。
+description: 安装 Rust 工具链，取得课程固定的 ADK-Rust 3.0 源码，按章节准备 PostgreSQL、bubblewrap 等可选依赖，并验证基础工具链。
 pageClass: learn-agent-rust-course
 prev:
   text: 学习路径 · 能力演化
@@ -14,14 +14,14 @@ next:
 
 [课程总览](./index.md) · [学习路径](./learning-path.md) · [下一篇：课程架构](./architecture.md)
 
-::: info 正在迁移到 ADK-Rust 3.0
+::: info 基于 ADK-Rust 3.0
 全书实验已经从 `graph-flow + langchain-rust` 迁移到 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0（发布候选版，固定提交）：第 0–33 章与专题 1–6 都基于它，第十一部分（第 34–39 章）是基于它新写的章节。准备步骤见[第 4 节](#install-adk)。迁移前的完整旧版可从 git 标签 `learn-agent-rust-v1` 取得，两库的安装说明见[第 5 节](#install-frameworks)。
 :::
 
 ::: tip 本章学习目标
 - 准备 Rust、Cargo、格式化工具、Clippy 和系统链接器。
 - 编译运行一个没有第三方依赖的小程序，确认基础工具链可用。
-- 获取并编译 `graph-flow` 与 `langchain-rust`，核对课程固定版本与两库运行结果。
+- 取得课程固定提交的 ADK-Rust 3.0 源码，并用一章实验核对它能编译运行。
 - 说明模型服务与数据库分别在什么时候准备。
 
 **前置：** 能打开终端、切换目录；Rust 语法可在后续章节中补齐。
@@ -89,7 +89,7 @@ sudo apt update
 sudo apt install build-essential git curl ca-certificates unzip pkg-config libssl-dev
 ```
 
-`unzip` 用于解压课程工程；`pkg-config` 与 `libssl-dev` 用于两库传递依赖中 OpenSSL 的发现和编译。然后执行上面的 rustup 安装命令，完成后重新打开终端。其他发行版按其包管理器安装 GCC 或 Clang 与链接器，具体参照 [Rust 安装章节](https://doc.rust-lang.org/book/ch01-01-installation.html)。
+`unzip` 用于解压课程工程；ADK-Rust 3.0 各章的依赖都走 rustls，不需要系统 OpenSSL；`pkg-config` 与 `libssl-dev` 只在运行旧版课程（标签 `learn-agent-rust-v1`）或你自己的工程依赖 `openssl-sys` 时才用得到，装上也无妨。然后执行上面的 rustup 安装命令，完成后重新打开终端。其他发行版按其包管理器安装 GCC 或 Clang 与链接器，具体参照 [Rust 安装章节](https://doc.rust-lang.org/book/ch01-01-installation.html)。
 
 ### Windows 原生环境
 
@@ -211,7 +211,7 @@ PostgreSQL 不要求某个主版本：专题 1、4 的程序用 `P01_PG_BIN` / `
 | 自检成功，但课程工程构建失败 | 单独检查课程固定工具链、依赖与 feature，保留第一条错误；两项验证分别处理。 |
 
 ::: warning 常见误区
-基础自检只证明 Rust 小程序可以在当前机器上编译运行。Agent 的工具协议、两库集成、真实服务和数据库恢复需要在对应章节另行验证。进入正式工程后，以工程工具链为准，避免用全局 stable 覆盖课程固定版本。
+基础自检只证明 Rust 小程序可以在当前机器上编译运行。Agent 的工具协议、ADK-Rust 各 crate 的集成、真实服务和数据库恢复需要在对应章节另行验证。进入正式工程后，以工程工具链为准，避免用全局 stable 覆盖课程固定版本。
 :::
 
 ## 本章结论

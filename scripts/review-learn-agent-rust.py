@@ -91,7 +91,7 @@ def main():
                              f'<LearnAgentRustMap active="{lesson["slug"]}" />']
         if lesson['part'] == 'patterns':
             planning_sections.extend(['## 适用与不适用', '## 场景与流程', '## 状态与控制契约',
-                                      '## graph-flow 实现方向', '## 已有基础与待补证据'])
+                                      '## ADK-Rust 实现方向', '## 已有基础与待补证据'])
         for item in planning_sections:
             if item not in s:
                 errors.append(lesson['id'] + ': missing planning section ' + item)

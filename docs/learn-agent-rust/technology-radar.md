@@ -1,6 +1,6 @@
 ---
 title: 技术跟踪与迁移边界
-description: 截至 2026-11-08 的一手资料核对：MCP、Agent Skills、长任务 Harness、独立评估与 Agent RSI。
+description: 截至 2026-11-08 的一手资料核对（框架基线与第十一部分更新于 2026-12-01）：ADK-Rust 3.0 基线、MCP、Agent Skills、长任务 Harness、独立评估、Agent RSI，以及沙盒、浏览器、Computer Use、A2A / ACP、Kernel 与 Harness 的验证边界。
 prev: false
 next: false
 pageClass: learn-agent-rust-course
@@ -10,7 +10,7 @@ pageClass: learn-agent-rust-course
 
 [课程总览](./index.md) · [全书审查](./course-review.md) · [Agent RSI](./agent-rsi.md)
 
-**资料核对日期：2026-11-08；MCP 迁移状态更新于 2026-11-29。** 本页记录查阅到的规范版本、研究版本和对本书的具体影响；它是一个有日期的快照。下次更新需要重新打开一手来源，不能把这里的“当前”理解成永久结论。
+**资料核对日期：2026-11-08；MCP 迁移状态更新于 2026-11-29；框架基线与第十一部分更新于 2026-12-01。** 本页记录查阅到的规范版本、研究版本和对本书的具体影响；它是一个有日期的快照。下次更新需要重新打开一手来源，不能把这里的“当前”理解成永久结论。
 
 本书保留两条线：固定版本的实验用于复现，技术跟踪用于判断哪些假设需要重新检验。升级依赖、切换模型和增添新机制，都应该留下前后对照证据。
 
@@ -22,8 +22,8 @@ pageClass: learn-agent-rust-course
 
 | 主题 | 本书可复现基线 | 本次核对的一手资料 | 影响与处理 |
 | --- | --- | --- | --- |
-| 两库接线 | graph-flow 源码 `9bbca193…`、langchain-rust 源码 `5fc3f5ac…`，各包保留 Cargo.lock | [graph-flow 仓库](https://github.com/a-agmon/rs-graph-llm)、[langchain-rust 仓库](https://github.com/Abraxas-365/langchain-rust) | 本次没有升级依赖，也没有将 README 版本等同于最新 crate 版本；版本选择与重跑要求见[环境准备](./setup.md#install-frameworks)。 |
-| MCP | R19 已迁移到 ADK-Rust 3.0 的 `McpToolset`（rmcp 3.10.0），验证了 2025-11-25 的 `initialize` 与 2026-07-28 的 `server/discover` 两种握手；R20 尚待迁移 | [规范 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)、[变更清单](https://modelcontextprotocol.io/specification/2026-07-28/changelog) | 生命周期与回退已在 R19 验证（仅 stdio）；HTTP 状态、`resultType` / `input_required`、订阅与 tasks 扩展尚未验证，见下一节。 |
+| 框架基线 | ADK-Rust 3.0 发布候选版，固定提交 `98515241…`（2026-11-26），各章通过 path patch 使用源码，各包保留 Cargo.lock；迁移前的 graph-flow `9bbca193…` 与 langchain-rust `5fc3f5ac…` 版本保留在 git 标签 `learn-agent-rust-v1` | [ADK-Rust 仓库](https://github.com/zavora-ai/adk-rust)、[STABILITY.md](https://github.com/zavora-ai/adk-rust/blob/main/STABILITY.md) | 3.0.0 正式版发布前，全书锁在同一提交；正式版发布后改用 crates.io 版本，全书重跑验证与审计（迁移计划的阶段 8）。Beta 的 crate（adk-harness、adk-kernel、adk-computer-use、adk-acp、adk-devtools）在正文里标明层级。准备步骤见[环境准备](./setup.md#install-adk)。 |
+| MCP | R19 与 R20 都基于 ADK-Rust 3.0 的 `McpToolset`（rmcp 3.10.0），R19 验证了 2025-11-25 的 `initialize` 与 2026-07-28 的 `server/discover` 两种握手 | [规范 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)、[变更清单](https://modelcontextprotocol.io/specification/2026-07-28/changelog) | 生命周期与回退已在 R19 验证（仅 stdio）；HTTP 状态、`resultType` / `input_required`、订阅与 tasks 扩展尚未验证，见下一节。 |
 | Agent Skills | R07 验证目录发现、版本、正文注入与宿主权限 | [Agent Skills 规范](https://agentskills.io/specification)，于本页日期查阅的可变页面 | 把格式兼容、按需加载和宿主执行权分别验收；allowed-tools 仍标注 Experimental。 |
 | 长任务 Harness | R08 压缩、R09 事实记忆、P01 检查点、P05 目标控制 | Anthropic [2025-11-26 长任务实践](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)、[2026-03-24 Harness 设计](https://www.anthropic.com/research/harness-design-long-running-apps) | 关注交接材料、独立验收以及新模型下哪些支架仍有必要；不要把全部机制默认打开。 |
 | Agent 评估 | P03 的本地协议与固定任务夹具 | Anthropic [2026-01-09 Agent evals](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) | 保留任务、试验、判分器、轨迹和最终效果；协议通过与真实模型完成率分别报告。 |
@@ -69,7 +69,22 @@ Anthropic 的 [2025 长任务文章](https://www.anthropic.com/research/effectiv
 
 研究细节及其与 Rust 实验的区别见[专题 6](./agent-rsi.md)。本书选择这些资料，是因为它们明确指出了改进对象、搜索方式与评估边界；这份清单不声称覆盖全部最新论文。
 
-## 5. 下一次更新怎样进入正文 {#maintenance}
+## 5. 第十一部分：行动范围扩大以后验证到了哪一层 {#frontier}
+
+第 34–39 章用到的 ADK-Rust 能力，有一半是 Beta 层级，而且很多行为依赖平台和外部服务。下表记录每章的证据停在哪一层，没写进“已验证”的就不能当作结论。
+
+| 章节 | 已在本书环境验证（Linux，固定提交） | 只读了源码或文档 | 没有验证 |
+| --- | --- | --- | --- |
+| [第 34 章 沙盒](./sandboxed-execution.md) | `ProcessBackend`、bubblewrap 强制、`WasmBackend`、急停与预算 | macOS Seatbelt 的读写与网络规则 | Windows 受限令牌、出网代理、Docker 与远程沙盒 |
+| [第 35 章 浏览器](./browser-automation.md) | 工具档位、网址策略、网址来源限制（对一个讲 WebDriver 协议的替身） | 点击之后不查来源与落点 | 真实浏览器的渲染、脚本、跳转与 DNS 重绑定 |
+| [第 36 章 Computer Use](./computer-use.md)（Beta） | 参考图的分路、批准绑定摘要、执行前后的核对（对一个假桌面） | `ComputerUseToolset` 与 `McpComputerActuator` | 真实桌面；`computer-use-mcp` 尚未发布参考图需要的受控工具 |
+| [第 37 章 A2A 与 ACP](./agent-protocols.md)（ACP 为 Beta） | A2A 0.3 跨进程调用、名片、主机名检查；ACP v1 权限请求 | A2A v1 会转发会话历史 | A2A v1、认证桥、推送通知；真实编辑器 |
+| [第 38 章 常驻 Agent](./resident-agents.md)（Beta） | 内存里的内核：睡眠与唤醒、去重、急停、在线跳过的整点、插话 | 停机补发、多副本急停 | `adk-rust up` 的后台服务、真实事件来源、议程与分区 |
+| [第 39 章 编码 Harness](./coding-harness.md)（Beta） | 模式、常设规则、受保护路径、过期编辑、工作区信任 | 审计记录、拒绝规则 | OS 沙盒里的 shell、计划图、目标、快照与回退、团队；真实模型完成编码任务 |
+
+这几章还记下了一批上游问题（比如 bubblewrap 强制器不挂 `/dev`、急停只结束直接子进程、0.3 版 A2A 客户端把远端失败当成回答文字），记录在网站仓库的迁移计划 `agent.md` 里。3.0.0 正式版发布以后要逐项重验：问题修好了，对应章节的结论也要跟着改。
+
+## 6. 下一次更新怎样进入正文 {#maintenance}
 
 先记录来源 URL、查阅日期、规范或论文版本及影响章节，再写出“旧机制会在哪个具体输入下失效”的迁移假设。在独立实验中固定任务与预算，保留旧结果，运行新版正常和故障路径。最后更新源码、锁文件、输出、配图、正文与下载包，并在这里标明迁移是否已经验收。
 
