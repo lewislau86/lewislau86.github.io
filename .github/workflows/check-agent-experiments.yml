@@ -30,11 +30,16 @@ permissions:
 jobs:
   download:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # 全书 46 章逐章从解压后的代码库编译、测试和运行；第十一部分加入后冷编译超过了 30 分钟
+    timeout-minutes: 75
     env:
       P01_PG_BIN: /usr/lib/postgresql/18/bin
       P04_PG_BIN: /usr/lib/postgresql/18/bin
       CARGO_BUILD_JOBS: "4"
+      # 只检查行为，不需要调试信息与增量编译：编译更快，缓存也小得多
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -42,7 +47,11 @@ jobs:
           python-version: "3.12"
       - name: Install pinned Rust toolchain
         run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
-      - uses: actions/cache@v5
+      # 缓存拆成恢复与保存两步：超时或失败时也保存已经编译好的依赖，同一组锁文件的下一次运行不再从头编译。
+      # 不加 restore-keys：各章的 ADK-Rust 路径在随机临时目录里，旧缓存里的这部分产物用不上，跨键恢复只会让缓存越积越大。
+      - name: Restore Cargo cache
+        id: cargo-cache
+        uses: actions/cache/restore@v5
         with:
           path: |
             ~/.cargo/registry
@@ -60,3 +69,12 @@ jobs:
         run: python3 scripts/package-agent-experiments.py --check
       - name: Run all chapters from the extracted final zip
         run: python3 scripts/check-agent-experiment-download.py
+      - name: Save Cargo cache
+        if: always() && steps.cargo-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            .cache/agent-download-target
+          key: agent-book-${{ runner.os }}-${{ hashFiles('docs/public/learn-agent-rust/code/**/Cargo.lock', 'scripts/learn-agent-rust-adk.json') }}

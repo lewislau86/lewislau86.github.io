@@ -30,7 +30,12 @@ permissions:
 jobs:
   frontier:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # 六章各用独立的编译目录冷编译（含 wasmtime、axum、adk-kernel、adk-harness），40 分钟不够稳
+    timeout-minutes: 60
+    env:
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+      CARGO_INCREMENTAL: "0"
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
