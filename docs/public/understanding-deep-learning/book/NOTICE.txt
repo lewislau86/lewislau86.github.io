@@ -12,3 +12,4 @@ https://creativecommons.org/licenses/by-nc-nd/4.0/
 发布路径为 /understanding-deep-learning/book/，导航增加本站目录链接，
 页脚补充译本来源和许可链接，图标使用本站 favicon。
 阅读页附加 reader.css，使窄屏上的较宽公式可以单独横向滚动。
+阅读器和本站目录共用知识库的配色、字体与配图样式，阅读页提供返回全书目录的固定入口。

@@ -5,13 +5,15 @@ prev: false
 next: false
 ---
 
+<a class="reading-link" href="/"><span aria-hidden="true">←</span> 返回知识库首页</a>
+
 # 理解深度学习
 
 Simon J. D. Prince 著，MIT Press 出版。全书从监督学习与神经网络训练讲起，随后介绍卷积网络、Transformer、图神经网络、生成模型和强化学习。
 
 本站转载 happydog-intj 翻译项目的中文版，保留译文、插图和公式。译本采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)，仅供非商业学习交流。作者官网提供英文开放版 PDF、勘误和配套 Python notebook。
 
-<a href="/understanding-deep-learning/book/" target="_self">进入中文版阅读器</a> · [上游译本站点](https://understanding-deep-learning-zh.vercel.app/) · [译文仓库](https://github.com/happydog-intj/understanding-deep-learning-zh) · <a href="/understanding-deep-learning/book/LICENSE.txt">许可文件</a> · [作者官网与配套练习](https://udlbook.github.io/udlbook/) · [出版信息](https://mitpress.mit.edu/9780262048644/understanding-deep-learning/)
+<a class="reading-link" href="/understanding-deep-learning/book/preface.html" target="_self">从前言开始阅读 <span aria-hidden="true">→</span></a>
 
 ## 前言
 
@@ -59,3 +61,11 @@ Simon J. D. Prince 著，MIT Press 出版。全书从监督学习与神经网络
 - <a href="/understanding-deep-learning/book/appendices/a-notation.html" target="_self">附录 A · 符号表</a>
 - <a href="/understanding-deep-learning/book/appendices/b-mathematics.html" target="_self">附录 B · 数学基础</a>
 - <a href="/understanding-deep-learning/book/appendices/c-probability.html" target="_self">附录 C · 概率论基础</a>
+
+## 译本来源与配套资源
+
+- [上游译本站点](https://understanding-deep-learning-zh.vercel.app/)
+- [译文仓库](https://github.com/happydog-intj/understanding-deep-learning-zh)
+- <a href="/understanding-deep-learning/book/LICENSE.txt">许可文件</a>
+- [作者官网与配套练习](https://udlbook.github.io/udlbook/)
+- [出版信息](https://mitpress.mit.edu/9780262048644/understanding-deep-learning/)

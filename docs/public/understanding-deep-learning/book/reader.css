@@ -1,13 +1,32 @@
+@import url('/reading-theme.css');
+
+/* Keep the directory within reach while reading and clear of the footer at the end. */
+body:has(.book-return) {
+  padding-bottom: calc(64px + env(safe-area-inset-bottom));
+}
+
+.book-return {
+  position: fixed;
+  z-index: var(--vp-z-index-layout-top);
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  box-shadow: var(--vp-shadow-2);
+}
+
 /* Keep wide SVG equations scrollable on narrow screens. */
 .vp-doc mjx-container[jax="SVG"] {
   min-width: 0 !important;
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
 }
 
 .vp-doc mjx-container[jax="SVG"]:not([display="true"]) {
   display: inline-block;
   vertical-align: middle;
+  /* Inline formulas can scroll on touch screens without adding a bar to each line. */
+  scrollbar-width: none;
 }
 
 .vp-doc mjx-container[jax="SVG"][display="true"] > svg {
