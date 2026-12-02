@@ -1,0 +1,15 @@
+/* Keep wide SVG equations scrollable on narrow screens. */
+.vp-doc mjx-container[jax="SVG"] {
+  min-width: 0 !important;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.vp-doc mjx-container[jax="SVG"]:not([display="true"]) {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.vp-doc mjx-container[jax="SVG"][display="true"] > svg {
+  flex-shrink: 0;
+}

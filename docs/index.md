@@ -22,6 +22,12 @@ Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按�
 
 <a href="/moe-handbook-zh/" target="_self">阅读终极 MoE 训练手册 →</a>
 
+### [理解深度学习 · 中文译本](./understanding-deep-learning/index.md)
+
+Simon J. D. Prince 的深度学习教材，涵盖神经网络基础、模型训练、Transformer、生成模型与强化学习。本站收录 happydog-intj 项目的完整中文译本，可逐章阅读、搜索全书，也可查阅原书的配套练习。
+
+[查看全书目录 →](./understanding-deep-learning/index.md)
+
 ### [Learn Agent by Rust · 构建可理解、可恢复的 Agent](./learn-agent-rust/index.md)
 
 围绕一个工作区助手，基于 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0 学习模型工具循环、图编排、权限、Skills、RAG、联网搜索、上下文、任务、团队和 MCP，再用恢复、幂等与目标验收实验检查运行边界，最后讨论沙盒、浏览器、桌面、Agent 间协议、常驻运行与编码 Agent Harness。课程分十一部分，46 个节点都已成文并有独立 Rust 实验；[常见 Agent 设计模式](./learn-agent-rust/agent-design-patterns.md)独立成部分（第 16–23 章）。各章明确区分固定夹具、真实效果与待验证范围。
