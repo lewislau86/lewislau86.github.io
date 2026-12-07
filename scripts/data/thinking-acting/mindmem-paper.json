@@ -1,0 +1,117 @@
+{
+  "source": {
+    "title": "We Are What We Remember: Mental-State-Driven Memory for Long-Term Character Dialogue",
+    "authors": "Zhicheng Jia, Shuchen Wu, Zhuoshi Tong, Haisen Liao, Sicheng Zhou, Jianhua Liao, Chao Yang",
+    "affiliations": "Livo Team, Kuaikan World; China Agricultural University; University of Chinese Academy of Sciences; Nanyang Technological University",
+    "arxiv": "2611.16223",
+    "version": "v4 (2026-12-02)",
+    "url": "https://arxiv.org/abs/2611.16223",
+    "html": "https://arxiv.org/html/2611.16223v4",
+    "license": "CC BY 4.0",
+    "retrieved": "2026-12-04",
+    "note": "全部数值摘自论文 v4 的正文表格与附录；本文件只做转录，不含任何本站实验结果。arXiv 摘要页与项目仓库写 DQA 领先 9.19 个百分点，论文正文写 9.20；按题数 422/511 − 375/511 = 47/511 ≈ 9.198，9.20 正确，9.19 是两个已四舍五入的百分数相减所致。"
+  },
+  "schema": {
+    "figure": "附录 A 表 A1–A2：40 个核心状态维度，七个家族",
+    "families": [
+      {"group": "参与者状态", "name": "user", "label": "用户（真实的人）", "dims": 12,
+       "examples": ["现实背景", "生活偏好", "目标与进展", "有效的支持方式"]},
+      {"group": "参与者状态", "name": "avatar", "label": "用户扮演的化身", "dims": 3,
+       "examples": ["虚构身份", "虚构能力", "虚构目标"]},
+      {"group": "参与者状态", "name": "role", "label": "角色", "dims": 10,
+       "examples": ["身份", "价值与原则", "内心动机", "表达风格", "社交网络"]},
+      {"group": "双方关系", "name": "relationship", "label": "关系", "dims": 10,
+       "examples": ["关系阶段", "规则与边界", "转折点", "礼物", "未了结的事"]},
+      {"group": "共享情境", "name": "memory", "label": "情感事件", "dims": 1,
+       "examples": ["情感上重要的事件"]},
+      {"group": "共享情境", "name": "collective", "label": "群体", "dims": 1,
+       "examples": ["群体关系与联盟"]},
+      {"group": "共享情境", "name": "storyworld", "label": "故事世界", "dims": 3,
+       "examples": ["世界事实与规则", "因果事件史", "未了结的剧情线"]}
+    ]
+  },
+  "config": {
+    "consolidator": "deepseek-v4-flash",
+    "consolidate_every_new_records": 10,
+    "consolidate_recent_turns": 20,
+    "vector_candidates_K": 20,
+    "final_evidence_cap": 16,
+    "generator": "deepseek-v4-pro",
+    "judge": "deepseek-v4-flash",
+    "mind_backbones": ["Qwen3.5-0.8B", "Qwen3.5-2B"],
+    "sft_examples": 2000,
+    "reference_traces_by": "Claude Opus 5.5（人工核验）",
+    "reward_judge": "claude-sonnet-5.5",
+    "grpo": {"group_size": 8, "lr": 5e-6, "steps": 200, "kl_beta": 0.04},
+    "sft": {"lr": 1e-5, "global_batch": 32, "epochs": 3},
+    "reward_weights": {"fmt": 0.10, "acc": 0.30, "qual": 0.60}
+  },
+  "benchmark": {
+    "figure": "附录 C 表 A5",
+    "dialogue_turns": 4617,
+    "dialogue_tokens_cl100k": 443994,
+    "smr_probes": 310,
+    "dqa_questions": 511,
+    "max_cutoff_session": 43,
+    "smr_denominators": {"FR": 143, "WC": 33, "RR": 47, "RoR": 52, "PI": 35},
+    "linked_fr_wc_probes": 176
+  },
+  "main_results": {
+    "figure": "表 2：SMR 各维度、SMR 总体、DQA（%）；标准基准（%）",
+    "dims": ["FR", "WC", "RR", "RoR", "PI"],
+    "systems": [
+      {"name": "NoMem", "kind": "reference", "smr_dims": [7.69, 3.03, 6.38, 15.38, 11.43], "smr": 8.71, "dqa": 0.00, "locomo": null, "longmemeval_s": null},
+      {"name": "GroundTruth", "kind": "reference", "smr_dims": [53.85, 63.64, 42.55, 61.54, 20.00], "smr": 50.65, "dqa": 96.67, "locomo": null, "longmemeval_s": null},
+      {"name": "Mem0", "kind": "memory", "smr_dims": [32.87, 33.33, 25.53, 32.69, 8.57], "smr": 29.03, "dqa": 71.04, "locomo": 85.19, "longmemeval_s": 75.40},
+      {"name": "A-Mem", "kind": "memory", "smr_dims": [34.97, 42.42, 27.66, 48.08, 17.14], "smr": 34.84, "dqa": 73.39, "locomo": 93.18, "longmemeval_s": 71.40},
+      {"name": "SimpleMem", "kind": "memory", "smr_dims": [36.36, 39.39, 23.40, 44.23, 17.14], "smr": 33.87, "dqa": 72.80, "locomo": 93.70, "longmemeval_s": 72.20},
+      {"name": "MindMem", "kind": "memory", "smr_dims": [61.54, 66.67, 55.32, 61.54, 42.86], "smr": 59.03, "dqa": 82.58, "locomo": 91.95, "longmemeval_s": 87.20}
+    ],
+    "paired_permutation_vs_amem": {
+      "by_cutoff_session": {"smr_p": 4.66e-10, "dqa_p": 0.00650, "sessions_smr": 42, "sessions_dqa": 39},
+      "blocks_of_four_sessions": {"smr_p": 0.00098, "dqa_p": 0.0244}
+    }
+  },
+  "diagnostics": {
+    "figure": "表 3：Real.（%）、Gap（pp）、按截止会话分桶的 SMR（%）",
+    "buckets": [{"label": "第 1–15 次会话", "n": 84}, {"label": "第 16–30 次", "n": 112}, {"label": "第 31–43 次", "n": 114}],
+    "systems": [
+      {"name": "GroundTruth", "real": 55.6, "gap": 41.0, "history": [51.2, 52.7, 48.2]},
+      {"name": "Mem0", "real": 32.5, "gap": 38.1, "history": [32.1, 28.6, 27.2]},
+      {"name": "A-Mem", "real": 32.6, "gap": 37.0, "history": [38.1, 33.9, 33.3]},
+      {"name": "SimpleMem", "real": 30.0, "gap": 35.9, "history": [36.9, 32.1, 33.3]},
+      {"name": "MindMem", "real": 62.6, "gap": 20.1, "history": [58.3, 53.6, 64.9]}
+    ],
+    "shared_targets": {"probes": 36, "mindmem_margin_pp": 19.4},
+    "failure_audit": {"failed_total": 127, "audited": 100,
+      "by_dim": {"FR": 44, "WC": 11, "RR": 11, "RoR": 15, "PI": 19},
+      "recall_miss": 36, "realization_failure": 64},
+    "groundtruth_failures": {"smr": 153, "pi": 28}
+  },
+  "ablation": {
+    "figure": "表 4 与附录表 A7",
+    "variants": [
+      {"name": "完整 MindMem（SFT+GRPO-2B）", "smr": 59.03, "dqa": 82.58},
+      {"name": "去掉 GRPO（SFT-2B）", "smr": 54.19, "dqa": 82.00},
+      {"name": "换成通用推理器（deepseek-v4-flash）", "smr": 41.94, "dqa": 80.43},
+      {"name": "去掉主动回忆（只用 16 条向量检索）", "smr": 29.68, "dqa": 66.34}
+    ],
+    "selectors": [
+      {"name": "deepseek-v4-flash（未训练）", "smr": 41.94, "dqa": 80.43, "latency_s": 3.5},
+      {"name": "Qwen3.5-0.8B SFT", "smr": 48.71, "dqa": 81.21, "latency_s": 1.1},
+      {"name": "Qwen3.5-0.8B SFT+GRPO", "smr": 50.97, "dqa": 81.02, "latency_s": 1.1},
+      {"name": "Qwen3.5-2B SFT", "smr": 54.19, "dqa": 82.00, "latency_s": 1.7},
+      {"name": "Qwen3.5-2B SFT+GRPO", "smr": 59.03, "dqa": 82.58, "latency_s": 1.7}
+    ]
+  },
+  "human_eval": {
+    "responses": 90, "smr_responses": 60, "dqa_responses": 30, "annotators": 10,
+    "judge_agreement": {"smr": 0.80, "smr_kappa": 0.60, "dqa": 0.933, "dqa_kappa": 0.86},
+    "fleiss_kappa": {"smr": 0.61, "dqa": 0.85}
+  },
+  "release": {
+    "repo": "https://github.com/kkmh-org/MindMem",
+    "checked": "2026-12-04",
+    "status": "仓库只有 README 与方法图；README 写明代码与 MemReal-Bench 在论文录用后公开"
+  }
+}

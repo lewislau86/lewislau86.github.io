@@ -26,7 +26,7 @@ next:
 
 **前置：** 能打开终端、切换目录；Rust 语法可在后续章节中补齐。
 
-**实践方式：** 下载<a href="/learn-agent-rust/code/check-environment.sh" download>环境自检脚本</a>，在 macOS、Linux 或 WSL 的 Bash 中运行。Windows 原生安装说明见下文。
+**实践方式：** 下载环境自检脚本运行：macOS、Linux 或 WSL 用 Bash 版 <a href="/learn-agent-rust/code/check-environment.sh" download>check-environment.sh</a>，Windows 原生环境用 PowerShell 版 <a href="/learn-agent-rust/code/check-environment.ps1" download>check-environment.ps1</a>。
 :::
 
 先让电脑编译出一个能打印文字的程序。这个过程会经过 Rust 编译器、Cargo 和系统链接器，能够尽早发现安装与路径问题。完成这一步后，再进入模型与工具循环的学习。
@@ -95,7 +95,9 @@ sudo apt install build-essential git curl ca-certificates unzip pkg-config libss
 
 从 [Rust 官方安装页](https://www.rust-lang.org/tools/install)下载适合机器架构的 `rustup-init.exe`，按提示准备 MSVC 的 C++ 构建工具与 Windows SDK。详细步骤见 [MSVC prerequisites](https://rust-lang.github.io/rustup/installation/windows-msvc.html)。
 
-本页自动自检脚本使用 Bash。Windows 原生环境可检查下节的版本命令；自动自检请在 WSL 内使用同一套 Linux 工具链。Windows 与 WSL 的 Rust 安装分别管理。
+再安装 [Git for Windows](https://git-scm.com/download/win)。装完后重新打开 PowerShell，让新的 PATH 生效。
+
+本页自检在 Windows 原生环境用 PowerShell 版脚本，Windows 10/11 自带的 Windows PowerShell 5.1 和另装的 PowerShell 7 都能运行，见[第 3 节](#self-check)。也可以在 WSL 里按上面的 Linux 步骤准备，再运行 Bash 版。Windows 与 WSL 的 Rust 安装分别管理，在哪边学习就在哪边自检。
 
 ### 已有 rustup：准备 stable 工具链
 
@@ -107,25 +109,51 @@ rustup toolchain install stable --profile minimal --component rustfmt --componen
 
 编辑器使用自己熟悉的即可；需要补全、跳转和诊断时，可以启用其 Rust 支持。
 
-## 3. 用一个临时工程做自检
+## 3. 用一个临时工程做自检 {#self-check}
 
 ::: info 源码与运行范围
-完整代码只有一份：<a href="/learn-agent-rust/code/check-environment.sh" download>check-environment.sh</a>。下文片段直接从该脚本导入。脚本检查已有工具，创建临时工程，退出时清理临时目录；它不安装工具、不读取模型凭据，也不调用模型服务。
+自检脚本有两份，检查步骤相同：<a href="/learn-agent-rust/code/check-environment.sh" download>check-environment.sh</a> 用于 macOS、Linux 与 WSL 的 Bash，<a href="/learn-agent-rust/code/check-environment.ps1" download>check-environment.ps1</a> 用于 Windows 原生环境的 PowerShell。下文片段直接从这两份脚本导入。脚本检查已有工具，创建临时工程，退出时清理临时目录；它不安装工具、不读取模型凭据，也不调用模型服务。
 :::
 
 将脚本下载到本地后，在保存它的目录运行：
 
-```sh
+::: code-group
+
+```sh [macOS / Linux / WSL（Bash）]
 RUSTUP_TOOLCHAIN=stable bash check-environment.sh
 ```
 
+```powershell [Windows（PowerShell）]
+powershell -NoProfile -ExecutionPolicy Bypass -File .\check-environment.ps1 -Toolchain stable
+```
+
+:::
+
+PowerShell 版的 `-Toolchain stable` 对应 Bash 版的 `RUSTUP_TOOLCHAIN=stable`，只在脚本运行期间生效。`-ExecutionPolicy Bypass` 也只对这一次运行有效，不改系统设置：Windows 默认不运行从网上下载、没有签名的脚本，直接双击或输入 `.\check-environment.ps1` 会被拦下。装了 PowerShell 7 的读者把开头的 `powershell` 换成 `pwsh` 即可。
+
 先看脚本打印的工具版本。下面的命令在脚本进程选定的同一工具链下执行；单独排查时，也可以运行 `rustup show active-toolchain` 查看当前选择：
 
-<<< @/public/learn-agent-rust/code/check-environment.sh#versions
+::: code-group
+
+<<< @/public/learn-agent-rust/code/check-environment.sh#versions [Bash]
+
+<<< @/public/learn-agent-rust/code/check-environment.ps1#versions [PowerShell]
+
+:::
+
+PowerShell 版把每条命令包在 `Invoke-Checked { ... }` 里。Bash 的 `set -e` 会在任一命令失败时停下；PowerShell 遇到外部程序返回非零退出码并不会报错，所以由这个小函数检查 `$LASTEXITCODE`，失败时抛出错误并停在该命令处。
 
 接下来创建一个 edition 2024 的 Cargo 程序，检查格式、编译运行并执行 Clippy。程序由 `cargo new` 生成，没有第三方 crate，适合用 `--offline` 检查基础编译链：
 
-<<< @/public/learn-agent-rust/code/check-environment.sh#smoke
+::: code-group
+
+<<< @/public/learn-agent-rust/code/check-environment.sh#smoke [Bash]
+
+<<< @/public/learn-agent-rust/code/check-environment.ps1#smoke [PowerShell]
+
+:::
+
+两份脚本的差别只在写法上：临时目录放在系统临时文件夹里，Bash 用 `trap ... EXIT` 在退出时删除，PowerShell 用 `try` / `finally`，中途失败也会清理。
 
 成功时，除各工具版本外，可以看到以下两行：
 
@@ -198,6 +226,7 @@ PostgreSQL 不要求某个主版本：专题 1、4 的程序用 `P01_PG_BIN` / `
 | 现象 | 先检查什么 |
 | --- | --- |
 | 找不到 `rustc` / `cargo` / `rustup` | 重新打开终端，确认 Unix 的 `~/.cargo/bin` 或 Windows 的 `%USERPROFILE%\.cargo\bin` 在 PATH 中。 |
+| PowerShell 提示无法加载 `check-environment.ps1`，因为在此系统上禁止运行脚本 | 按第 3 节的命令用 `-ExecutionPolicy Bypass -File` 运行，它只对这一次运行生效；不要为此长期放宽系统的执行策略。 |
 | `linker cc not found` 或缺少 `link.exe` | 回到操作系统安装步骤，完成 C 工具链与链接器安装。 |
 | 找不到 `fmt` 或 `clippy` 子命令 | 为实际使用的工具链安装 `rustfmt` 与 `clippy`，核对 `rustup show active-toolchain`。 |
 | edition 2024 不受支持 | 核对是否选中了旧工具链，按本页命令准备 stable 后重跑自检。 |

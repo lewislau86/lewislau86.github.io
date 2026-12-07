@@ -3,7 +3,11 @@
 Run from any directory: python scripts/generate-thinking-acting-figures.py
   --only transformer    只生成第 1 章配图（纯 Python，不需要第三方包）
   --only agent-memory   只生成第 11 章配图（数据图需要 matplotlib）
+  --only mindmem        只生成第 11 章 MindMem 案例的配图（数据图需要 matplotlib）
 Figures are written to docs/public/thinking-and-acting/figures/.
+
+MindMem 案例的数字读取自 scripts/data/thinking-acting/mindmem-paper.json，
+转录自论文 arXiv:2611.16223 v4 的表格与附录；“推算”值由本脚本从这些数字计算。
 
 第 1 章：手写 SVG，风格沿用 scripts/generate-mini-redis-figures.py，
 计算与 docs/public/thinking-and-acting/code/transformer.py 保持一致。
@@ -650,6 +654,324 @@ def derived_numbers(d):
     print(f"contract kept {c['shared_page']['facts_kept'] / c['total_facts']:.1%}")
 
 
+# ---------- 第 11 章案例 MindMem：示意图（手写 SVG） ----------
+
+MINDMEM_DATA = ROOT / "scripts/data/thinking-acting/mindmem-paper.json"
+MINDMEM_NOTE = "数据：Jia 等《We Are What We Remember》arXiv:2611.16223 v4（2026-12-02）"
+
+
+def mindmem_interview():
+    body = text(480, 42, "同一段历史，两种取法：“今天有点低落”该接哪段旧事？", 22, weight="bold")
+    # 左：共同历史（时间自上而下）
+    body += box(30, 70, 300, 360, GRAY, "#ffffff")
+    body += text(180, 100, "共同历史（原始对话片段）", 17, INK, "bold")
+    episodes = [
+        ("e1", "早期", "“心情不好时，我想一个人待着”", ORANGE),
+        ("e2", "中期", "一起聊别的话题、日常闲谈", GRAY),
+        ("e3", "最近", "说起即将到来的面试，很焦虑", TEAL),
+        ("e4", "最近", "提到面试的时间，一起准备过", TEAL),
+    ]
+    for i, (eid, when, line, color) in enumerate(episodes):
+        y = 124 + i * 72
+        body += box(48, y, 264, 58, color, "#f8fafc", rx=8)
+        body += text(62, y + 24, f"{eid} · {when}", 15, color, "bold", "start")
+        body += text(62, y + 46, line, 14, SOFT, anchor="start")
+    body += path("M24 130 V420", GRAY, 2)
+    body += text(180, 446, "时间 ↓", 13, GRAY)
+    # 中：当前输入
+    body += box(360, 200, 170, 74, INK, "#eef2ff")
+    body += text(445, 230, "用户此刻：", 15, INK, "bold")
+    body += text(445, 256, "“今天有点低落……”", 16, BLUE, "bold")
+    # 上路：相似度
+    body += box(570, 72, 360, 150, RED, "#fff7f7")
+    body += text(750, 100, "只按相似度检索", 18, RED, "bold")
+    body += text(750, 128, "“低落”与 e1 的“心情不好”字面最近", 14, SOFT)
+    body += text(750, 152, "→ 取回 e1：难过时想独处", 14, SOFT)
+    body += text(750, 184, "回复：“那我先不打扰你。”", 15, RED, "bold")
+    body += text(750, 208, "退开了，恰好错过最近最要紧的事", 13, GRAY)
+    body += path("M530 222 C548 222 548 150 566 150", RED, 2.4)
+    # 下路：心理状态
+    body += box(570, 246, 360, 184, TEAL, "#f0fdfa")
+    body += text(750, 274, "先读心理状态，再取证据（MindMem）", 18, TEAL, "bold")
+    body += text(750, 302, "状态 s1：进行中的面试目标 → 链接 e3、e4", 14, SOFT)
+    body += text(750, 326, "状态 s2：难过时偏好独处（仍保留，但有适用情境）", 14, SOFT)
+    body += text(750, 350, "推测：低落可能与面试有关，需要的是陪伴", 14, SOFT)
+    body += text(750, 382, "回复：试探着问一句面试准备得怎么样", 15, TEAL, "bold")
+    body += text(750, 406, "意图是“试探”，交给生成器用证据核对", 13, GRAY)
+    body += path("M530 252 C548 252 548 330 566 330", TEAL, 2.4)
+    body += path("M312 153 C336 153 340 120 566 118", RED, 1.6, dash=True, marker=False)
+    body += path("M312 300 C440 300 470 300 566 300", TEAL, 1.6, dash=True, marker=False)
+    body += text(480, 476, "依原文图 1、图 2 的例子改写成示意；片段编号与 s1、s2 沿用原文附录 A 的写法，具体措辞为本站转述。", 13, GRAY)
+    svg("mindmem-interview.svg", "面试例子：相似度检索与心理状态驱动的两种回忆",
+        "用户早期说过心情不好时想独处，最近又说起面试焦虑。今天说有点低落时，只按相似度检索会取回独处偏好并退开；"
+        "MindMem 先读到进行中的面试目标，沿来源链接取回面试相关片段，再试探着关心面试。", 495, body)
+
+
+def mindmem_pipeline(d):
+    c = d["config"]
+    body = text(480, 40, "MindMem 的两条时间线：后台整理状态，前台每轮推理", 22, weight="bold")
+    # 后台
+    body += box(24, 62, 912, 120, PURPLE, "#faf5ff", dash=True)
+    body += text(40, 86, "后台 · 异步", 15, PURPLE, "bold", "start")
+    body += card(52, 98, 210, 72, "原文片段库 E", ["每段对话原样保存"], BLUE, 17, 13)
+    body += card(352, 98, 250, 72, "整理器 C（LLM）", [f"每满 {c['consolidate_every_new_records']} 条新记录、看最近 {c['consolidate_recent_turns']} 轮"], PURPLE, 17, 13)
+    body += card(692, 98, 230, 72, "心理状态 M · 40 维", ["每条带来源链接、时间范围"], ORANGE, 17, 13)
+    body += arrow(262, 134, 348, 134, PURPLE, dash=True) + arrow(602, 134, 688, 134, PURPLE, dash=True)
+    # 前台
+    body += text(40, 218, "前台 · 每一轮", 15, BLUE, "bold", "start")
+    body += card(40, 232, 200, 78, "当前话语 + 场景", ["角色设定 p、最近对话"], INK, 17, 13)
+    body += card(40, 340, 200, 78, "向量检索", [f"取 top-{c['vector_candidates_K']} 候选片段"], BLUE, 17, 13)
+    body += arrow(140, 310, 140, 336, BLUE)
+    body += path("M157 170 V200 H90 V336", BLUE, 1.6, dash=True)
+    body += box(300, 250, 300, 150, TEAL, "#f0fdfa", width=3)
+    body += text(450, 278, "Mind（可训练，Qwen3.5-2B）", 17, TEAL, "bold")
+    body += text(450, 304, "一次调用读入：话语、场景、设定、", 13, SOFT)
+    body += text(450, 324, "全部 40 维状态、20 个候选", 13, SOFT)
+    body += text(450, 352, "输出 τ：Thinking（需要与意图）", 14, TEAL)
+    body += text(450, 374, "S：选中的状态条目 · V：选中的候选", 14, TEAL)
+    body += arrow(240, 271, 296, 290, INK) + arrow(240, 379, 296, 360, BLUE)
+    body += path("M807 170 V226 H450 V246", ORANGE, 2)
+    body += card(660, 232, 260, 78, "沿 S 的来源链接取回 L", ["向量候选里没有的片段也能进来"], ORANGE, 16, 13)
+    body += card(660, 340, 260, 78, f"合并 V ∪ L，至多 {c['final_evidence_cap']} 条", ["去重、排序"], BLUE, 16, 13)
+    body += arrow(600, 290, 656, 271, ORANGE) + arrow(600, 362, 656, 379, BLUE) + arrow(790, 310, 790, 336, ORANGE)
+    body += box(300, 452, 620, 70, INK, "#ffffff")
+    body += text(610, 480, "生成器 G（冻结，deepseek-v4-pro）", 17, INK, "bold")
+    body += text(610, 506, "读 τ、S 与合并后的证据；先用证据和用户的明确要求核对试探性意图，再写回复", 13, SOFT)
+    body += arrow(790, 418, 790, 448, BLUE) + arrow(450, 400, 450, 448, TEAL)
+    body += text(150, 470, "Thinking 只用于本轮，", 13, GRAY)
+    body += text(150, 490, "不写回成历史证据", 13, GRAY)
+    body += text(480, 552, "依原文图 2、第 3 节与附录表 A4 绘制；虚线为异步更新。评测时每个探针前先补完待整理的记录。", 13, GRAY)
+    svg("mindmem-pipeline.svg", "MindMem 的整体流程",
+        "后台的整理器每积累 10 条新记录，就根据最近 20 轮对话修订 40 维心理状态，每条状态保留指向原文片段的链接。"
+        "前台每轮先做向量检索取 20 个候选，再由可训练的 Mind 一次调用输出 Thinking、选中的状态和候选；"
+        "检索管线沿状态的来源链接取回片段，与选中候选合并为至多 16 条证据，交给冻结的生成器。", 570, body)
+
+
+def mindmem_schema(d):
+    fams = d["schema"]["families"]
+    colors = {"参与者状态": BLUE, "双方关系": ORANGE, "共享情境": TEAL}
+    body = text(480, 40, "40 个状态维度：把“我们之间”也当成要记住的东西", 22, weight="bold")
+    y = 78
+    cell, gap, x0 = 18, 4, 250
+    last_group = None
+    for f in fams:
+        color = colors[f["group"]]
+        if f["group"] != last_group:
+            if last_group is not None:
+                y += 12
+            body += text(30, y + 6, f["group"], 15, color, "bold", "start")
+            y += 18
+            last_group = f["group"]
+        body += text(x0 - 14, y + 16, f"{f['label']} · {f['name']}.", 15, INK, "bold", "end")
+        for k in range(f["dims"]):
+            body += (f'<rect x="{x0 + k * (cell + gap)}" y="{y + 1}" width="{cell}" height="{cell}" rx="3" '
+                     f'fill="{color}" opacity="0.8"/>')
+        body += text(x0 + 12 * (cell + gap) + 10, y + 16, f"{f['dims']} 维 · " + "、".join(f["examples"]), 13, SOFT, anchor="start")
+        y += 38
+    total = sum(f["dims"] for f in fams)
+    body += text(480, y + 24, f"合计 {total} 维。每一维要么是一段叙述（text），要么是一组带键的记录（structured）；"
+                 "每条都保留归属、时间范围和来源链接。", 14, INK)
+    body += text(480, y + 52, "依原文附录 A 表 A1–A2 绘制；每个方块是一个维度，右侧举例为本站对字段名的中文转述。", 13, GRAY)
+    svg("mindmem-schema.svg", "MindMem 的 40 个状态维度",
+        "参与者状态 25 维（用户 12、化身 3、角色 10），双方关系 10 维，共享情境 5 维（情感事件 1、群体 1、故事世界 3）。"
+        "关系一族记录阶段、边界、转折点、礼物与未了结的事。", y + 72, body)
+
+
+# ---------- 第 11 章案例 MindMem：数据图（matplotlib） ----------
+
+MINDMEM_COLORS = {"Mem0": "#94a3b8", "A-Mem": "#64748b", "SimpleMem": "#cbd5e1", "MindMem": TEAL,
+                  "GroundTruth": ORANGE, "NoMem": "#e2e8f0"}
+
+
+def mindmem_counts(d):
+    """把表 2 的百分比还原成题数（推算），并检查能否整除回原数。"""
+    den = list(d["benchmark"]["smr_denominators"].values())
+    out = {}
+    for s in d["main_results"]["systems"]:
+        counts = [round(p * n / 100) for p, n in zip(s["smr_dims"], den)]
+        for c_, p, n in zip(counts, s["smr_dims"], den):
+            assert abs(c_ * 100 / n - p) < 0.006, (s["name"], p, n)
+        total = sum(counts)
+        assert abs(total * 100 / sum(den) - s["smr"]) < 0.006, s["name"]
+        fr_wc = counts[0] + counts[1]
+        out[s["name"]] = {"counts": counts, "total": total, "fr_wc": fr_wc,
+                          "smr_p": fr_wc * 100 / d["benchmark"]["linked_fr_wc_probes"],
+                          "dqa_n": round(s["dqa"] * d["benchmark"]["dqa_questions"] / 100)}
+    return out
+
+
+def mindmem_know_use(d):
+    res = d["main_results"]
+    dims = res["dims"]
+    den = d["benchmark"]["smr_denominators"]
+    by = {s["name"]: s for s in res["systems"]}
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 5), gridspec_kw={"width_ratios": [1.45, 1]})
+    names = ["Mem0", "A-Mem", "SimpleMem", "MindMem"]
+    w = 0.2
+    for k, n in enumerate(names):
+        xs = [i + (k - 1.5) * w for i in range(len(dims))]
+        a1.bar(xs, by[n]["smr_dims"], w, color=MINDMEM_COLORS[n], label=n,
+               edgecolor="white", linewidth=0.6)
+    for i, v in enumerate(by["MindMem"]["smr_dims"]):
+        a1.text(i + 1.5 * w, v + 1.2, f"{v:.1f}", ha="center", fontsize=9.5, color=TEAL)
+    gt = by["GroundTruth"]["smr_dims"]
+    a1.scatter(range(len(dims)), gt, marker="_", s=900, color=ORANGE, linewidths=2.6, zorder=5,
+               label="GroundTruth（直接给标准记忆）")
+    a1.set_xticks(range(len(dims)), [f"{x}\n({den[x]} 题)" for x in dims])
+    a1.set_ylim(0, 92)
+    a1.set_ylabel("SMR（%）")
+    a1.set_title("五个维度上的“用上”率", fontsize=13)
+    a1.legend(loc="upper center", fontsize=9, ncol=3, framealpha=0.95)
+    a1.grid(axis="y", alpha=0.25)
+    for s in res["systems"]:
+        color = MINDMEM_COLORS[s["name"]]
+        edge = INK if s["name"] in ("NoMem", "SimpleMem") else color
+        a2.scatter(s["dqa"], s["smr"], s=110, color=color, edgecolor=edge, zorder=4)
+    offsets = {"NoMem": (4, 3), "GroundTruth": (-3, -7), "Mem0": (-12, -5.5), "A-Mem": (4, -9),
+               "SimpleMem": (-27, 6), "MindMem": (-11, 3.5)}
+    for s in res["systems"]:
+        dx, dy = offsets[s["name"]]
+        a2.annotate(f"{s['name']}\nDQA {s['dqa']:.1f} · SMR {s['smr']:.1f}", (s["dqa"], s["smr"]),
+                    (s["dqa"] + dx, s["smr"] + dy), fontsize=9.5, color=INK,
+                    arrowprops={"arrowstyle": "-", "color": "#94a3b8", "lw": 0.8})
+    a2.set_xlim(-5, 105)
+    a2.set_ylim(0, 72)
+    a2.set_xlabel("DQA（%）：直接问，答得出事实吗（511 题）")
+    a2.set_ylabel("SMR 总体（%，310 个探针）")
+    a2.set_title("“知道”和“用上”是两根轴", fontsize=13)
+    a2.grid(alpha=0.25)
+    fig.text(0.5, 0.005, MINDMEM_NOTE + " 表 2。", ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    save_plot(fig, "mindmem-know-use.svg", "MemReal-Bench 主结果：知道与用上",
+              "左：五个 SMR 维度上 MindMem 都高于三个记忆基线，并在 FR、WC、RR、PI 上高于直接给标准记忆的 GroundTruth，RoR 持平。"
+              f"右：GroundTruth 的 DQA 为 {by['GroundTruth']['dqa']:.2f}% 但 SMR 只有 {by['GroundTruth']['smr']:.2f}%；"
+              f"MindMem 为 DQA {by['MindMem']['dqa']:.2f}%、SMR {by['MindMem']['smr']:.2f}%；三个基线集中在 DQA 71–73%、SMR 29–35%。")
+
+
+def mindmem_gap_history(d, counts):
+    diag = d["diagnostics"]
+    by = {s["name"]: s for s in d["main_results"]["systems"]}
+    order = ["GroundTruth", "Mem0", "A-Mem", "SimpleMem", "MindMem"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 4.8), gridspec_kw={"width_ratios": [1.15, 1]})
+    ys = range(len(order))
+    for y, n in zip(ys, order):
+        dqa, smr = by[n]["dqa"], counts[n]["smr_p"]
+        color = MINDMEM_COLORS[n] if n not in ("SimpleMem",) else GRAY
+        a1.plot([smr, dqa], [y, y], color=color, lw=3, alpha=0.55, solid_capstyle="round")
+        a1.scatter([smr], [y], s=80, color="white", edgecolor=color, linewidths=2, zorder=4)
+        a1.scatter([dqa], [y], s=80, color=color, zorder=4)
+        a1.text((smr + dqa) / 2, y - 0.28, f"差 {dqa - smr:.1f}", ha="center", fontsize=10.5, color=color, fontweight="bold")
+    a1.set_yticks(list(ys), order)
+    a1.set_ylim(len(order) - 0.5, -0.75)
+    a1.set_xlim(20, 100)
+    a1.set_xlabel("%（实心：DQA，511 题；空心：176 个 FR/WC 探针上的 SMR，推算）")
+    a1.set_title("问得出，却没用上：Gap = DQA − SMR", fontsize=13)
+    a1.grid(axis="x", alpha=0.25)
+    labels = [b["label"] for b in diag["buckets"]]
+    for s in diag["systems"]:
+        n = s["name"]
+        style = {"lw": 2.8 if n == "MindMem" else 1.8, "marker": "o",
+                 "ls": "--" if n == "GroundTruth" else "-"}
+        color = MINDMEM_COLORS[n] if n != "SimpleMem" else "#a8b3c2"
+        a2.plot(range(3), s["history"], color=color, label=n, **style)
+        a2.text(2.08, s["history"][2], f"{s['history'][2]:.1f}", va="center", fontsize=9.5, color=color)
+    a2.set_xticks(range(3), [f"{l}\n(n={b['n']})" for l, b in zip(labels, diag["buckets"])])
+    a2.set_xlim(-0.2, 2.45)
+    a2.set_ylim(14, 70)
+    a2.set_ylabel("SMR（%）")
+    a2.set_title("历史越长：基线略降，MindMem 没有掉", fontsize=13)
+    a2.legend(loc="lower center", fontsize=8.5, ncol=5, framealpha=0.95, handlelength=1.6, columnspacing=0.8)
+    a2.grid(alpha=0.25)
+    fig.text(0.5, 0.005, MINDMEM_NOTE + " 表 2、表 3；左图空心点由表 2 的 FR、WC 百分比还原题数后推算，与表 3 的 Gap 一致。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    save_plot(fig, "mindmem-gap-history.svg", "知道与用上的差距，以及按历史长度分桶的 SMR",
+              "左：在 176 个与事实题相连的探针上，GroundTruth、Mem0、A-Mem、SimpleMem 的 DQA 比 SMR 高 36 到 41 个百分点，"
+              "MindMem 只高 20.1 个百分点。右：截止会话越靠后，Mem0 从 32.1% 降到 27.2%，MindMem 为 58.3%、53.6%、64.9%。")
+
+
+def mindmem_ablation(d, by_name):
+    ab = d["ablation"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 4.6), gridspec_kw={"width_ratios": [1.3, 1]})
+    v = ab["variants"]
+    ys = range(len(v))
+    colors = [TEAL, "#5eaaa0", BLUE, GRAY]
+    a1.barh(list(ys), [x["smr"] for x in v], color=colors, height=0.55)
+    for y, x in zip(ys, v):
+        a1.text(x["smr"] + 0.8, y, f"SMR {x['smr']:.2f}  ·  DQA {x['dqa']:.2f}", va="center", fontsize=10.5)
+    for n, ls in (("A-Mem", "--"), ("Mem0", ":")):
+        a1.axvline(by_name[n]["smr"], color=GRAY, ls=ls, lw=1.3)
+        a1.text(by_name[n]["smr"] + (0.6 if n == "A-Mem" else -0.6), -0.5, f"{n} {by_name[n]['smr']:.2f}",
+                fontsize=9.5, color=GRAY, ha="left" if n == "A-Mem" else "right", va="center")
+    a1.set_yticks(list(ys), [x["name"] for x in v], fontsize=10.5)
+    a1.set_ylim(len(v) - 0.5, -0.8)
+    a1.set_xlim(0, 88)
+    a1.set_xlabel("SMR（%）")
+    a1.set_title("拆掉哪一环，“用上”率掉多少", fontsize=13)
+    a1.grid(axis="x", alpha=0.25)
+    s = ab["selectors"]
+    xs = range(len(s))
+    a2.bar(list(xs), [x["smr"] for x in s], color=[BLUE, "#7dd3c0", "#2dd4bf", "#5eaaa0", TEAL], width=0.6)
+    for x, r in zip(xs, s):
+        a2.text(x, r["smr"] + 1, f"{r['smr']:.1f}\n{r['latency_s']} 秒", ha="center", fontsize=9.5)
+    a2.set_xticks(list(xs), ["v4-flash\n未训练", "0.8B\nSFT", "0.8B\n+GRPO", "2B\nSFT", "2B\n+GRPO"], fontsize=10)
+    a2.set_ylim(0, 72)
+    a2.set_ylabel("SMR（%）")
+    a2.set_title("换推理器：小模型训练后反超（数字下为中位延迟）", fontsize=12)
+    a2.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, MINDMEM_NOTE + " 表 4、附录表 A7。", ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    save_plot(fig, "mindmem-ablation.svg", "MindMem 消融与推理器对比",
+              "左：完整系统 SMR 59.03%；去掉 GRPO 为 54.19%；换成未训练的 deepseek-v4-flash 为 41.94%；去掉主动回忆只剩向量检索为 29.68%，"
+              "与 Mem0 的 29.03% 相当，DQA 也降到 66.34%。右：Qwen3.5-0.8B 经 SFT 已达 48.71%，2B 加 GRPO 达 59.03%，中位延迟 1.7 秒。")
+
+
+def mindmem_derived(d, counts):
+    """打印正文引用的推算数字，便于核对。"""
+    print("\n-- MindMem 正文引用的推算数字 --")
+    for n, c_ in counts.items():
+        print(f"{n:<11} SMR 题数 {c_['counts']} 合计 {c_['total']}/310 · FR+WC {c_['fr_wc']}/176 = {c_['smr_p']:.2f}% · DQA 约 {c_['dqa_n']}/511")
+    by = {s["name"]: s for s in d["main_results"]["systems"]}
+    base = max(("Mem0", "A-Mem", "SimpleMem"), key=lambda n: by[n]["smr"])
+    n_smr, n_dqa = d["benchmark"]["smr_probes"], d["benchmark"]["dqa_questions"]
+    ds = counts["MindMem"]["total"] - counts[base]["total"]
+    dq = counts["MindMem"]["dqa_n"] - counts[base]["dqa_n"]
+    print(f"SMR 领先最强基线 {base}: {ds} 个探针 = {ds * 100 / n_smr:.2f} pp")
+    print(f"DQA 领先 {base}: {dq} 题 = {dq * 100 / n_dqa:.3f} pp（按题数；百分数直接相减为 "
+          f"{by['MindMem']['dqa'] - by[base]['dqa']:.2f}）")
+    dg = counts["MindMem"]["total"] - counts["GroundTruth"]["total"]
+    print(f"SMR 领先 GroundTruth: {dg} 个探针 = {dg * 100 / n_smr:.2f} pp")
+    for i, dim in enumerate(d["main_results"]["dims"]):
+        best = max(by[n]["smr_dims"][i] for n in ("Mem0", "A-Mem", "SimpleMem"))
+        print(f"  {dim}: MindMem − 最强基线 = {by['MindMem']['smr_dims'][i] - best:+.2f} pp；"
+              f"MindMem − GroundTruth = {by['MindMem']['smr_dims'][i] - by['GroundTruth']['smr_dims'][i]:+.2f} pp")
+    ab = {x["name"]: x for x in d["ablation"]["variants"]}
+    full, keys = d["ablation"]["variants"][0], [x["name"] for x in d["ablation"]["variants"]]
+    for k in keys[1:]:
+        print(f"  消融 {k}: SMR {ab[k]['smr'] - full['smr']:+.2f}，DQA {ab[k]['dqa'] - full['dqa']:+.2f}")
+    sessions = d["main_results"]["paired_permutation_vs_amem"]["by_cutoff_session"]["sessions_smr"]
+    blocks = -(-sessions // 4)
+    print(f"四会话一块：{sessions} 个会话约 {blocks} 块，精确双侧置换检验的最小 p = 2/2^{blocks} = {2 / 2 ** blocks:.5f}")
+    print(f"正文 SMR p = 4.66e-10，2^-31 = {2 ** -31:.3e}")
+    b = d["diagnostics"]["buckets"]
+    hist = next(s for s in d["diagnostics"]["systems"] if s["name"] == "MindMem")["history"]
+    print("  MindMem 分桶题数：" + "、".join(f"{h * x['n'] / 100:.2f}/{x['n']}" for h, x in zip(hist, b)))
+
+
+def mindmem_figures():
+    OUT.mkdir(parents=True, exist_ok=True)
+    data = json.loads(MINDMEM_DATA.read_text(encoding="utf-8"))
+    mindmem_interview()
+    mindmem_pipeline(data)
+    mindmem_schema(data)
+    counts = mindmem_counts(data)
+    configure_plots()
+    mindmem_know_use(data)
+    mindmem_gap_history(data, counts)
+    mindmem_ablation(data, {s["name"]: s for s in data["main_results"]["systems"]})
+    mindmem_derived(data, counts)
+
+
 # ---------- 第 1 章 Transformer：手写 SVG（无第三方依赖） ----------
 # 与上面的 svg()/text() 分开：这一组不加箭头标记、字号下限 14，保持原有输出不变。
 
@@ -748,13 +1070,15 @@ def agent_memory_figures():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--only", choices=["transformer", "agent-memory"])
+    parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem"])
     args = parser.parse_args()
     if args.only in (None, "transformer"):
         transformer_n_vs_d()
         print("wrote", OUT / "transformer-n-vs-d.svg")
     if args.only in (None, "agent-memory"):
         agent_memory_figures()
+    if args.only in (None, "mindmem"):
+        mindmem_figures()
 
 
 if __name__ == "__main__":

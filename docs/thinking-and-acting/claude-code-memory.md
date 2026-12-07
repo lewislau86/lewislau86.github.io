@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 11 章案例：Claude Code 为什么用 Markdown 做记忆
 
-[全书总览](./index.md) · [上一篇：Agent 记忆的四层结构与实验](./agent-memory.md)
+[全书总览](./index.md) · [上一篇：Agent 记忆的四层结构与实验](./agent-memory.md) · [下一篇：MindMem 角色记忆](./mindmem.md)
 
 ::: tip 本章学习目标
 沿着人工交接、外部检索和模型主动读写三条路线，解释为什么同样是 Markdown，产生的效果会不同。读完后，你能判断长上下文何时足以替代一层检索或摘要，以及哪些记忆决策适合交给模型。
@@ -233,4 +233,4 @@ OpenAI 的两个例子补上了另一半。ChatGPT 用后台综合持续修订�
 - ForceInjection 的三篇案例。[Claude Code Markdown 记忆](https://github.com/ForceInjection/AI-fundamentals/blob/main/08_agentic_system/memory/research/case-studies/claude-code-memory-analysis.md)、[Claude-Mem 系统](https://github.com/ForceInjection/AI-fundamentals/blob/main/08_agentic_system/memory/research/case-studies/claude-mem-system-analysis.md)、[Supermemory Agent 集成](https://github.com/ForceInjection/AI-fundamentals/blob/main/08_agentic_system/memory/research/case-studies/supermemory-agent-integration-analysis.md)。
 - 《御舆》的实现分析。[第 6 章 · 长期记忆](https://lintsinghua.github.io/#ch06)、[第 7 章 · 工作记忆](https://lintsinghua.github.io/#ch07)。
 
-[返回全书总览](./index.md) · [回看第 11 章：Agent 记忆的四层结构与实验](./agent-memory.md) · [工程实践：跨会话记忆](/learn-agent-rust/memory)
+[返回全书总览](./index.md) · [回看第 11 章：Agent 记忆的四层结构与实验](./agent-memory.md) · [下一篇：MindMem 角色记忆](./mindmem.md) · [工程实践：跨会话记忆](/learn-agent-rust/memory)
