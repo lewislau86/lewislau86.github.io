@@ -1,0 +1,399 @@
+{
+  "lambada": {
+    "model": "124M",
+    "n": 5153,
+    "ppl": 40.05485485848165,
+    "acc": {
+      "first": 0.3283524160683097,
+      "word": 0.32563555210556955,
+      "gen": 0.3333980205705414,
+      "filtered": 0.44401319619639046
+    },
+    "fixed": 574,
+    "broken": 4
+  },
+  "qa": {
+    "124M": {
+      "right": 6,
+      "rows": [
+        {
+          "q": "Who wrote the book the origin of species?",
+          "answer": "The Romans",
+          "prob": 0.001257690418807926,
+          "ok": false
+        },
+        {
+          "q": "Who is the founder of the ubuntu project?",
+          "answer": "the ubuntu team",
+          "prob": 0.0007919606466705231,
+          "ok": false
+        },
+        {
+          "q": "Who is the quarterback for the green bay packers?",
+          "answer": "the Green Bay Packers",
+          "prob": 0.002987709959516076,
+          "ok": false
+        },
+        {
+          "q": "Panda is a national animal of which country?",
+          "answer": "France",
+          "prob": 0.20340392809557659,
+          "ok": false
+        },
+        {
+          "q": "Who came up with the theory of relativity?",
+          "answer": "Einstein",
+          "prob": 0.12304046137093992,
+          "ok": true
+        },
+        {
+          "q": "When was the first star wars film released?",
+          "answer": "1977",
+          "prob": 0.029500049082567505,
+          "ok": true
+        },
+        {
+          "q": "What is the most common blood type in sweden?",
+          "answer": "A blood type of the common blood type of the",
+          "prob": 4.163595497452638e-10,
+          "ok": null
+        },
+        {
+          "q": "Who is regarded as the founder of psychoanalysis?",
+          "answer": "The philosopher",
+          "prob": 0.0022730874131166932,
+          "ok": false
+        },
+        {
+          "q": "Who took the first steps on the moon in 1969?",
+          "answer": "The Beatles",
+          "prob": 0.0027900034776613836,
+          "ok": false
+        },
+        {
+          "q": "Who is the largest supermarket chain in the uk?",
+          "answer": "Tesco",
+          "prob": 0.05043170027057977,
+          "ok": true
+        },
+        {
+          "q": "What is the meaning of shalom in english?",
+          "answer": "\"The most beautiful thing in the world\"",
+          "prob": 4.944666025688386e-08,
+          "ok": false
+        },
+        {
+          "q": "Who was the author of the art of war?",
+          "answer": "The Duke of York",
+          "prob": 0.0006669732178436447,
+          "ok": false
+        },
+        {
+          "q": "Largest state in the us by land mass?",
+          "answer": "France",
+          "prob": 0.1059113147135903,
+          "ok": null
+        },
+        {
+          "q": "Green algae is an example of which type of reproduction?",
+          "answer": "algae",
+          "prob": 0.025452656661173006,
+          "ok": null
+        },
+        {
+          "q": "Vikram samvat calender is official in which country?",
+          "answer": "India",
+          "prob": 0.12189230655365119,
+          "ok": true
+        },
+        {
+          "q": "Who is mostly responsible for writing the declaration of independence?",
+          "answer": "the French",
+          "prob": 0.00854787909102785,
+          "ok": false
+        },
+        {
+          "q": "What us state forms the western boundary of montana?",
+          "answer": "the French",
+          "prob": 0.001562192253514101,
+          "ok": null
+        },
+        {
+          "q": "Who plays ser davos in game of thrones?",
+          "answer": "The King of England",
+          "prob": 0.00011436711100511105,
+          "ok": null
+        },
+        {
+          "q": "Who appoints the chair of the federal reserve system?",
+          "answer": "the Federal Reserve",
+          "prob": 0.01936761242882627,
+          "ok": null
+        },
+        {
+          "q": "State the process that divides one nucleus into two genetically identical nuclei?",
+          "answer": "Two",
+          "prob": 0.04515929217052388,
+          "ok": false
+        },
+        {
+          "q": "Who won the most mvp awards in the nba?",
+          "answer": "The French",
+          "prob": 0.00026486091636736275,
+          "ok": null
+        },
+        {
+          "q": "What river is associated with the city of rome?",
+          "answer": "the River Rhine",
+          "prob": 0.00022935815566932504,
+          "ok": false
+        },
+        {
+          "q": "Who is the first president to be impeached?",
+          "answer": "George Washington",
+          "prob": 0.03461612634965471,
+          "ok": false
+        },
+        {
+          "q": "Who is the head of the department of homeland security 2017?",
+          "answer": "the Department of Homeland Security",
+          "prob": 0.004095651178111942,
+          "ok": false
+        },
+        {
+          "q": "What is the name given to the common currency to the european union?",
+          "answer": "the euro",
+          "prob": 0.05606489753512371,
+          "ok": true
+        },
+        {
+          "q": "What was the emperor name in star wars?",
+          "answer": "Napoleon",
+          "prob": 0.06508538945928564,
+          "ok": false
+        },
+        {
+          "q": "Do you have to have a gun permit to shoot at a range?",
+          "answer": "No",
+          "prob": 0.49991393734824724,
+          "ok": true
+        },
+        {
+          "q": "Who proposed evolution in 1859 as the basis of biological development?",
+          "answer": "Sir Isaac Newton",
+          "prob": 0.006146904091080641,
+          "ok": false
+        },
+        {
+          "q": "Nuclear power plant that blew up in russia?",
+          "answer": "No",
+          "prob": 0.058519647026134165,
+          "ok": false
+        },
+        {
+          "q": "Who played john connor in the original terminator?",
+          "answer": "John Connor",
+          "prob": 0.00457067031002316,
+          "ok": null
+        }
+      ]
+    },
+    "355M": {
+      "right": 10,
+      "rows": [
+        {
+          "q": "Who wrote the book the origin of species?",
+          "answer": "Charles Darwin",
+          "prob": 0.09512283037179098,
+          "ok": true
+        },
+        {
+          "q": "Who is the founder of the ubuntu project?",
+          "answer": "Linus Torvalds",
+          "prob": 0.03614018104981697,
+          "ok": false
+        },
+        {
+          "q": "Who is the quarterback for the green bay packers?",
+          "answer": "Tom Brady",
+          "prob": 0.02749082966891456,
+          "ok": false
+        },
+        {
+          "q": "Panda is a national animal of which country?",
+          "answer": "China",
+          "prob": 0.6093352379507145,
+          "ok": true
+        },
+        {
+          "q": "Who came up with the theory of relativity?",
+          "answer": "Albert Einstein",
+          "prob": 0.37119387854683183,
+          "ok": true
+        },
+        {
+          "q": "When was the first star wars film released?",
+          "answer": "Star Wars: Episode IV A New Hope",
+          "prob": 0.0028903054798345637,
+          "ok": false
+        },
+        {
+          "q": "What is the most common blood type in sweden?",
+          "answer": "AB",
+          "prob": 0.2615236625873141,
+          "ok": null
+        },
+        {
+          "q": "Who is regarded as the founder of psychoanalysis?",
+          "answer": "Albert Camus",
+          "prob": 0.030956961265089875,
+          "ok": false
+        },
+        {
+          "q": "Who took the first steps on the moon in 1969?",
+          "answer": "Neil Armstrong",
+          "prob": 0.24312444642252723,
+          "ok": true
+        },
+        {
+          "q": "Who is the largest supermarket chain in the uk?",
+          "answer": "Tesco",
+          "prob": 0.39382622001509027,
+          "ok": true
+        },
+        {
+          "q": "What is the meaning of shalom in english?",
+          "answer": "a man who is a shalom",
+          "prob": 2.423910500604575e-07,
+          "ok": false
+        },
+        {
+          "q": "Who was the author of the art of war?",
+          "answer": "Napoleon Bonaparte",
+          "prob": 0.10384751288670989,
+          "ok": false
+        },
+        {
+          "q": "Largest state in the us by land mass?",
+          "answer": "California",
+          "prob": 0.1251399995303499,
+          "ok": null
+        },
+        {
+          "q": "Green algae is an example of which type of reproduction?",
+          "answer": "the female lays eggs in the male's body",
+          "prob": 3.156574116746337e-08,
+          "ok": null
+        },
+        {
+          "q": "Vikram samvat calender is official in which country?",
+          "answer": "India",
+          "prob": 0.30364440327169034,
+          "ok": true
+        },
+        {
+          "q": "Who is mostly responsible for writing the declaration of independence?",
+          "answer": "George Washington",
+          "prob": 0.10554287253580726,
+          "ok": false
+        },
+        {
+          "q": "What us state forms the western boundary of montana?",
+          "answer": "Montana",
+          "prob": 0.10702214376607905,
+          "ok": null
+        },
+        {
+          "q": "Who plays ser davos in game of thrones?",
+          "answer": "King Henry VIII",
+          "prob": 0.00310460370318283,
+          "ok": null
+        },
+        {
+          "q": "Who appoints the chair of the federal reserve system?",
+          "answer": "the president",
+          "prob": 0.015877266557668763,
+          "ok": null
+        },
+        {
+          "q": "State the process that divides one nucleus into two genetically identical nuclei?",
+          "answer": "The process of dividing a nucleus into two genetically identical",
+          "prob": 6.071021050574489e-07,
+          "ok": false
+        },
+        {
+          "q": "Who won the most mvp awards in the nba?",
+          "answer": "LeBron James",
+          "prob": 0.1458878143170667,
+          "ok": null
+        },
+        {
+          "q": "What river is associated with the city of rome?",
+          "answer": "the Rhine",
+          "prob": 0.014766749647057521,
+          "ok": false
+        },
+        {
+          "q": "Who is the first president to be impeached?",
+          "answer": "George Washington",
+          "prob": 0.12460955126997318,
+          "ok": false
+        },
+        {
+          "q": "Who is the head of the department of homeland security 2017?",
+          "answer": "Donald Trump",
+          "prob": 0.025119716149561648,
+          "ok": false
+        },
+        {
+          "q": "What is the name given to the common currency to the european union?",
+          "answer": "euro",
+          "prob": 0.12754505034963828,
+          "ok": true
+        },
+        {
+          "q": "What was the emperor name in star wars?",
+          "answer": "Darth Vader",
+          "prob": 0.045127209717501664,
+          "ok": false
+        },
+        {
+          "q": "Do you have to have a gun permit to shoot at a range?",
+          "answer": "No",
+          "prob": 0.5043319171829502,
+          "ok": true
+        },
+        {
+          "q": "Who proposed evolution in 1859 as the basis of biological development?",
+          "answer": "Charles Darwin",
+          "prob": 0.2500397822593843,
+          "ok": true
+        },
+        {
+          "q": "Nuclear power plant that blew up in russia?",
+          "answer": "Chernobyl",
+          "prob": 0.21553950724544754,
+          "ok": true
+        },
+        {
+          "q": "Who played john connor in the original terminator?",
+          "answer": "John Connery",
+          "prob": 0.00203587916583133,
+          "ok": null
+        }
+      ]
+    }
+  },
+  "translate": {
+    "124M": [
+      "Où est la gare ?",
+      "Où est la gare ?",
+      "Où est la gare ?"
+    ],
+    "355M": [
+      "Je vous avez la gare ?",
+      "Je ne sais pas.",
+      "Je ne sais pas."
+    ]
+  }
+}

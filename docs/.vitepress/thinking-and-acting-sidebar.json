@@ -18,6 +18,10 @@
       {
         "text": "第 1 章 · Transformer：重读 Attention Is All You Need",
         "link": "/thinking-and-acting/transformer"
+      },
+      {
+        "text": "第 2 章 · GPT-2：从语言建模到零样本任务",
+        "link": "/thinking-and-acting/gpt2"
       }
     ]
   },
@@ -46,9 +50,6 @@
         "text": "第一部分 · Transformer 与 GPT",
         "collapsed": false,
         "items": [
-          {
-            "text": "GPT-2：从语言建模到零样本任务"
-          },
           {
             "text": "GPT-3：上下文学习与少样本任务"
           }

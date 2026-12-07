@@ -1,0 +1,41 @@
+{
+  "source": "Radford et al., Language Models are Unsupervised Multitask Learners, 2019 (OpenAI PDF)",
+  "note": "转录自论文表 2、表 3、表 4、表 6 与正文；参数量另附 OpenAI 在 gpt-2 README 中更正后的数字。",
+  "sizes": [
+    {"paper": "117M", "corrected_m": 124, "layers": 12, "d_model": 768},
+    {"paper": "345M", "corrected_m": 355, "layers": 24, "d_model": 1024},
+    {"paper": "762M", "corrected_m": 774, "layers": 36, "d_model": 1280},
+    {"paper": "1542M", "corrected_m": 1558, "layers": 48, "d_model": 1600}
+  ],
+  "table3": {
+    "columns": ["LAMBADA PPL", "LAMBADA ACC", "CBT-CN ACC", "CBT-NE ACC", "WikiText2 PPL", "PTB PPL", "enwik8 BPB", "text8 BPC", "WikiText103 PPL", "1BW PPL"],
+    "lower_is_better": [true, false, false, false, true, true, true, true, true, true],
+    "sota": [99.8, 59.23, 85.7, 82.3, 39.14, 46.54, 0.99, 1.08, 18.3, 21.8],
+    "117M": [35.13, 45.99, 87.65, 83.4, 29.41, 65.85, 1.16, 1.17, 37.50, 75.20],
+    "345M": [15.60, 55.48, 92.35, 87.1, 22.76, 47.33, 1.01, 1.06, 26.37, 55.72],
+    "762M": [10.87, 60.12, 93.45, 88.0, 19.93, 40.31, 0.97, 1.02, 22.05, 44.575],
+    "1542M": [8.63, 63.24, 93.30, 89.05, 18.34, 35.76, 0.93, 0.98, 17.48, 42.16]
+  },
+  "lambada_text": {"acc_no_filter_1542M": 52.66, "acc_stop_filter_1542M": 63.24, "previous_lm_acc": 19, "previous_ppl": 99.8},
+  "table4_rouge": {
+    "columns": ["R-1", "R-2", "R-L", "R-AVG"],
+    "Bottom-Up Sum": [41.22, 18.68, 38.34, 32.75],
+    "Lede-3": [40.38, 17.66, 36.62, 31.55],
+    "Seq2Seq + Attn": [31.33, 11.81, 28.83, 23.99],
+    "GPT-2 TL;DR:": [29.34, 8.27, 26.58, 21.40],
+    "Random-3": [28.78, 8.63, 25.52, 20.98],
+    "GPT-2 no hint": [21.58, 4.03, 19.47, 15.03]
+  },
+  "table6_overlap_pct": {
+    "datasets": ["PTB", "WikiText-2", "enwik8", "text8", "Wikitext-103", "1BW"],
+    "dataset_train": [2.67, 0.66, 7.50, 2.34, 9.09, 13.19],
+    "webtext_train": [0.88, 1.63, 6.31, 3.94, 2.42, 3.75]
+  },
+  "other": {
+    "coqa_f1": 55, "winograd_acc": 70.70, "winograd_examples": 273,
+    "wmt14_en_fr_bleu": 5, "wmt14_fr_en_bleu": 11.5, "unsup_mt_sota_bleu": 33.5, "webtext_french_mb": 10,
+    "nq_exact_match_pct": 4.1, "nq_top1pct_acc": 63.1, "nq_baseline_pct": 1.0, "nq_ratio_vs_smallest": 5.3,
+    "webtext_docs_million": 8, "webtext_gb": 40, "reddit_links_million": 45, "reddit_karma_min": 3,
+    "bloom_false_positive": 1e-8
+  }
+}

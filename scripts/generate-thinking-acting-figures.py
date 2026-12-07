@@ -4,7 +4,12 @@ Run from any directory: python scripts/generate-thinking-acting-figures.py
   --only transformer    只生成第 1 章配图（纯 Python，不需要第三方包）
   --only agent-memory   只生成第 11 章配图（数据图需要 matplotlib）
   --only mindmem        只生成第 11 章 MindMem 案例的配图（数据图需要 matplotlib）
+  --only gpt2           只生成第 2 章 GPT-2 的配图（数据图需要 matplotlib）
 Figures are written to docs/public/thinking-and-acting/figures/.
+
+第 2 章 GPT-2：论文数字转录在 scripts/data/thinking-acting/gpt2-paper.json；
+本站实验结果在 scripts/data/thinking-acting/gpt2-zero-shot.json，由
+docs/public/thinking-and-acting/code/gpt2-zero-shot.py --export 生成。
 
 MindMem 案例的数字读取自 scripts/data/thinking-acting/mindmem-paper.json，
 转录自论文 arXiv:2611.16223 v4 的表格与附录；“推算”值由本脚本从这些数字计算。
@@ -972,6 +977,157 @@ def mindmem_figures():
     mindmem_derived(data, counts)
 
 
+# ---------- 第 2 章 GPT-2：示意图（手写 SVG）与数据图（matplotlib） ----------
+
+GPT2_PAPER = ROOT / "scripts/data/thinking-acting/gpt2-paper.json"
+GPT2_RUN = ROOT / "scripts/data/thinking-acting/gpt2-zero-shot.json"
+GPT2_NOTE = "数据：Radford 等《Language Models are Unsupervised Multitask Learners》（2019）"
+
+
+def gpt2_task_as_text():
+    """§2–§3：同一个语言模型，靠文本里的提示推断要做什么任务。"""
+    body = text(480, 40, "任务也写成文本：模型只做一件事——续写", 22, weight="bold")
+    body += text(480, 68, "橙色是“任务提示”，蓝色是给定的输入，绿色是模型续写出来、被当作答案的部分", 14, GRAY)
+    rows = [
+        ("翻译（§3.7）", [("示例对：english sentence = french sentence …", ORANGE),
+                          ("The weather is nice today.", BLUE), (" =", ORANGE), (" 续写一句法语", TEAL)]),
+        ("摘要（§3.6）", [("一整篇新闻……", BLUE), (" TL;DR:", ORANGE), (" 续写 100 个词元，取前 3 句", TEAL)]),
+        ("阅读理解（§3.5）", [("文章 + 之前的问答", BLUE), (" Q: 新问题", BLUE), (" A:", ORANGE), (" 续写答案", TEAL)]),
+        ("问答（§3.8）", [("示例问答对 …", ORANGE), (" Q: Who wrote …?", BLUE), (" A:", ORANGE), (" 续写答案", TEAL)]),
+    ]
+    y = 100
+    for label, parts in rows:
+        body += text(40, y + 30, label, 16, INK, "bold", "start")
+        x = 190
+        for value, color in parts:
+            w = 24 + sum(14.5 if ord(ch) > 0x2E80 else 7.8 for ch in value.strip())
+            fill = {ORANGE: "#fff7ed", BLUE: "#eff6ff", TEAL: "#f0fdfa"}[color]
+            body += box(x, y + 8, w, 36, color, fill, dash=(color == TEAL), rx=8)
+            body += text(x + w / 2, y + 32, value.strip(), 14, color, "bold" if color != BLUE else "normal")
+            x += w + 8
+        y += 62
+    body += box(40, y + 10, 880, 70, GRAY, "#ffffff", rx=10)
+    body += text(480, y + 38, "训练时看不到这些格式的标注：模型只是在 WebText 上预测下一个词元。", 15, SOFT)
+    body += text(480, y + 62, "论文的赌注是，网页里本来就有足够多“自然出现的示范”，模型为了预测得更准会顺带学会这些任务。", 15, SOFT)
+    svg("gpt2-task-as-text.svg", "GPT-2 把任务写成文本续写",
+        "翻译、摘要、阅读理解、问答四种任务都写成一段文本：任务提示（如“=”、“TL;DR:”、“A:”）放在输入后面，"
+        "模型续写出的部分被当作答案。训练时只做下一个词元预测，没有这些任务的标注。", y + 100, body)
+
+
+def gpt2_scaling_plot(paper, run):
+    t3 = paper["table3"]
+    xs = [s["corrected_m"] for s in paper["sizes"]]
+    names = [s["paper"] for s in paper["sizes"]]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 5))
+    ppl_cols = ["LAMBADA PPL", "WikiText2 PPL", "PTB PPL", "enwik8 BPB", "text8 BPC", "WikiText103 PPL", "1BW PPL"]
+    colors = [ORANGE, BLUE, PURPLE, TEAL, "#0891b2", GRAY, RED]
+    for col, color in zip(ppl_cols, colors):
+        i = t3["columns"].index(col)
+        ratio = [t3[n][i] / t3["sota"][i] for n in names]
+        a1.plot(xs, ratio, "o-", color=color, lw=2, ms=5, label=col.replace(" PPL", "").replace(" BPB", "（BPB）").replace(" BPC", "（BPC）"))
+    a1.axhline(1, color=INK, lw=1, ls="--", label="= 此前最好成绩（SOTA）")
+    a1.set_xscale("log")
+    a1.set_yscale("log")
+    a1.set_xticks(xs, [f"{x}M" for x in xs])
+    a1.minorticks_off()
+    a1.set_ylim(0.025, 4)
+    a1.set_yticks([0.05, 0.1, 0.2, 0.5, 1, 2, 3], ["0.05", "0.1", "0.2", "0.5", "1", "2", "3"])
+    a1.set_xlabel("参数量（OpenAI 更正后的数字，对数坐标）")
+    a1.set_ylabel("GPT-2 ÷ SOTA（越低越好，对数坐标）")
+    a1.set_title("困惑度类指标：除 1BW 外都在 1542M 时降到 1 以下", fontsize=13)
+    a1.legend(fontsize=9, ncol=2, loc="lower left", framealpha=0.95)
+    a1.grid(alpha=0.25)
+    acc_cols = [("LAMBADA ACC", ORANGE, "LAMBADA（加停用词过滤）"), ("CBT-CN ACC", BLUE, "CBT 普通名词"),
+                ("CBT-NE ACC", PURPLE, "CBT 命名实体")]
+    for col, color, label in acc_cols:
+        i = t3["columns"].index(col)
+        a2.plot(xs, [t3[n][i] for n in names], "o-", color=color, lw=2, ms=5, label=label)
+        a2.axhline(t3["sota"][i], color=color, lw=1, ls=":")
+    lam = run["lambada"]["acc"]
+    a2.scatter([124], [lam["filtered"] * 100], marker="*", s=180, color=ORANGE, edgecolor=INK, zorder=5,
+               label=f"本站复现 124M（近似过滤）{lam['filtered']:.1%}")
+    a2.scatter([124], [lam["word"] * 100], marker="X", s=90, color="#fdba74", edgecolor=INK, zorder=5,
+               label=f"本站复现 124M（整词贪心）{lam['word']:.1%}")
+    a2.set_xscale("log")
+    a2.set_xticks(xs, [f"{x}M" for x in xs])
+    a2.minorticks_off()
+    a2.set_ylim(25, 100)
+    a2.set_xlabel("参数量（对数坐标）")
+    a2.set_ylabel("准确率（%）；点线为各自的 SOTA")
+    a2.set_title("准确率类指标：LAMBADA 一路上升，CBT 接近饱和", fontsize=13)
+    a2.legend(fontsize=9, loc="lower right", framealpha=0.95)
+    a2.grid(alpha=0.25)
+    fig.text(0.5, 0.005, GPT2_NOTE + " 表 3；本站复现见 gpt2-zero-shot.py。", ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    save_plot(fig, "gpt2-scaling.svg", "论文表 3：零样本语言建模指标随参数量的变化",
+              "左：七个困惑度类指标除以此前 SOTA，1542M 时除 1BW 外都低于 1。右：LAMBADA 与 CBT 的准确率随参数量上升；"
+              "星号和叉号是本站用 GPT-2 124M 在 OpenAI 版 LAMBADA 上的两种计分结果。")
+
+
+def gpt2_lambada_plot(run):
+    lam = run["lambada"]
+    acc = lam["acc"]
+    labels = [("first", "计分一：只看第一个词元"), ("word", "计分二：整个词逐词元贪心都对"),
+              ("gen", "计分三：5 个候选词，不过滤"), ("filtered", "计分三：5 个候选词，过滤停用词")]
+    fig, ax = plt.subplots(figsize=(10.5, 4.2))
+    ys = list(range(len(labels)))[::-1]
+    for y, (key, label) in zip(ys, labels):
+        color = ORANGE if key == "filtered" else BLUE
+        ax.barh(y, acc[key] * 100, color=color, height=0.55)
+        ax.text(acc[key] * 100 + 0.6, y, f"{acc[key]:.2%}", va="center", fontsize=11, color=INK)
+    ax.set_yticks(ys, [label for _, label in labels])
+    ax.axvline(45.99, color=RED, ls="--", lw=1.5)
+    ax.text(46.6, 1.5, "论文表 3 的 117M：45.99%\n（论文说加了停用词过滤）", color=RED, fontsize=10.5, va="center")
+    ax.set_xlim(0, 60)
+    ax.set_xlabel(f"准确率（%），GPT-2 124M，OpenAI 版 LAMBADA 全部 {lam['n']} 条")
+    ax.set_title("同一个模型、同一份数据，只换计分方式，准确率相差约 12 个百分点", fontsize=13)
+    ax.grid(axis="x", alpha=0.25)
+    fig.text(0.5, 0.01, "本站实验（gpt2-zero-shot.py）；停用词过滤是本站的近似，论文没有公布细节。", ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save_plot(fig, "gpt2-lambada-scoring.svg", "GPT-2 124M 在 LAMBADA 上的四种计分",
+              "同一个 124M 模型在 OpenAI 版 LAMBADA 全部 5153 条上："
+              + "；".join(f"{label} {acc[key]:.2%}" for key, label in labels) + "。红色虚线是论文表 3 的 45.99%。")
+
+
+def gpt2_summary_plot(paper):
+    t4 = paper["table4_rouge"]
+    order = ["Bottom-Up Sum", "Lede-3", "Seq2Seq + Attn", "GPT-2 TL;DR:", "Random-3", "GPT-2 no hint"]
+    names = {"Bottom-Up Sum": "Bottom-Up Sum（有监督 SOTA）", "Lede-3": "Lede-3（取文章前 3 句）",
+             "Seq2Seq + Attn": "Seq2Seq + 注意力（有监督）", "GPT-2 TL;DR:": "GPT-2，文末加 TL;DR:",
+             "Random-3": "随机抽文章里 3 句", "GPT-2 no hint": "GPT-2，不加提示"}
+    vals = [t4[n][3] for n in order]
+    colors = [GRAY, GRAY, GRAY, ORANGE, "#94a3b8", "#fdba74"]
+    fig, ax = plt.subplots(figsize=(10.5, 4.4))
+    ys = list(range(len(order)))[::-1]
+    ax.barh(ys, vals, color=colors, height=0.6)
+    for y, v in zip(ys, vals):
+        ax.text(v + 0.4, y, f"{v:.2f}", va="center", fontsize=11)
+    ax.set_yticks(ys, [names[n] for n in order])
+    i_tldr, i_rand, i_none = order.index("GPT-2 TL;DR:"), order.index("Random-3"), order.index("GPT-2 no hint")
+    ax.text(24.6, ys[i_tldr], f"← 比随机抽 3 句只高 {vals[i_tldr] - vals[i_rand]:.2f}", va="center", fontsize=10.5, color=ORANGE)
+    ax.text(18.4, ys[i_none], f"← 去掉 TL;DR: 后低了 {vals[i_tldr] - vals[i_none]:.2f}", va="center", fontsize=10.5, color=RED)
+    ax.set_xlim(0, 38)
+    ax.set_xlabel("ROUGE F1 三项平均（R-AVG），CNN / Daily Mail")
+    ax.set_title("摘要：真正的发现是“一句提示能切换行为”，不是分数", fontsize=13)
+    ax.grid(axis="x", alpha=0.25)
+    fig.text(0.5, 0.01, GPT2_NOTE + " 表 4。", ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save_plot(fig, "gpt2-summarization.svg", "论文表 4：摘要任务的 ROUGE",
+              "R-AVG：Bottom-Up Sum 32.75，Lede-3 31.55，Seq2Seq + 注意力 23.99，GPT-2 加 TL;DR: 21.40，"
+              "随机抽 3 句 20.98，GPT-2 不加提示 15.03。")
+
+
+def gpt2_figures():
+    OUT.mkdir(parents=True, exist_ok=True)
+    paper = json.loads(GPT2_PAPER.read_text(encoding="utf-8"))
+    run = json.loads(GPT2_RUN.read_text(encoding="utf-8"))
+    gpt2_task_as_text()
+    configure_plots()
+    gpt2_scaling_plot(paper, run)
+    gpt2_lambada_plot(run)
+    gpt2_summary_plot(paper)
+
+
 # ---------- 第 1 章 Transformer：手写 SVG（无第三方依赖） ----------
 # 与上面的 svg()/text() 分开：这一组不加箭头标记、字号下限 14，保持原有输出不变。
 
@@ -1070,7 +1226,7 @@ def agent_memory_figures():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem"])
+    parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem", "gpt2"])
     args = parser.parse_args()
     if args.only in (None, "transformer"):
         transformer_n_vs_d()
@@ -1079,6 +1235,8 @@ def main():
         agent_memory_figures()
     if args.only in (None, "mindmem"):
         mindmem_figures()
+    if args.only in (None, "gpt2"):
+        gpt2_figures()
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 1 章：Transformer——重读 Attention Is All You Need
 
-[全书总览](./index.md) · 下一章：GPT-2（规划中）
+[全书总览](./index.md) · [下一章：GPT-2](./gpt2.md)
 
 ::: tip 本章学习目标
 读完后，你能说出论文的核心论证（第 4 节表 1 的三把尺子）以及它依赖的前提 $n<d$；能读懂表 2、表 3 实际支持了什么、哪些差距不能当真；能列出作者在 2017 年下的几个判断，并说出后来哪些应验了、哪些被推翻了。
@@ -318,4 +318,4 @@ d_k=1024  点积标准差 32.2（√d_k=32.0）  最大权重：不缩放 0.967�
 - Parmar 等，[Image Transformer](https://arxiv.org/abs/1802.05751)，ICML 2018——其他模态与局部注意力。
 - 本章计算代码：<a href="/thinking-and-acting/code/transformer.py" download>transformer.py</a>（[在 GitHub 上查看](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/thinking-and-acting/code/transformer.py)）；配图脚本：`scripts/generate-thinking-acting-figures.py`。
 
-[返回全书总览](./index.md) · 下一章：GPT-2（规划中）
+[返回全书总览](./index.md) · [下一章：GPT-2——从语言建模到零样本任务](./gpt2.md)

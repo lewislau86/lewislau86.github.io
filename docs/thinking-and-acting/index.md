@@ -10,7 +10,7 @@ description: 从 Transformer 到自我进化 Agent 的论文研读。
 本书沿两条相互交织的主线阅读论文：大语言模型的结构、效率与推理，以及 Agent 的行动、反馈与自我改进。每个专题关注论文要解决的问题、方法、实验和结论边界。
 
 ::: tip 当前进度
-本书正在编写：已成文 Transformer 论文解读（第 1 章）与 Agent 记忆精读（第 11 章，以及 Claude Code、Codex、ChatGPT 的案例对照和 MindMem 角色记忆论文），其余章节仍在规划中，顺序与范围可能调整。
+本书正在编写：已成文 Transformer 与 GPT-2 两篇论文解读（第 1、2 章）与 Agent 记忆精读（第 11 章，以及 Claude Code、Codex、ChatGPT 的案例对照和 MindMem 角色记忆论文），其余章节仍在规划中，顺序与范围可能调整。
 :::
 
 ## 阅读路线
@@ -20,7 +20,7 @@ description: 从 Transformer 到自我进化 Agent 的论文研读。
 ## 第一部分 · Transformer 与 GPT
 
 - [第 1 章 · Transformer：重读 Attention Is All You Need](./transformer.md)（已成文）：表 1 的核心论证与 $n<d$ 前提、表 2/表 3 的证据边界、作者的判断九年后的结果
-- GPT-2：从语言建模到零样本任务（规划中）
+- [第 2 章 · GPT-2：从语言建模到零样本任务](./gpt2.md)（已成文）：“监督目标是语言建模的一部分”的论证与两个前提、LAMBADA 一格数字的三次换口径、用 GPT-2 124M/355M 真跑零样本问答与翻译
 - GPT-3：上下文学习与少样本任务（规划中）
 
 ## 第二部分 · 模型效率与推理

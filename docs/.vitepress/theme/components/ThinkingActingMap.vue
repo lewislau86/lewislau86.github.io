@@ -9,7 +9,7 @@ const props = withDefaults(defineProps<{ active?: number; label?: string }>(), {
 
 // 每部分已成文的章节；新章节成文后在这里登记。
 const parts = [
-  { name: 'Transformer 与 GPT', written: ['Transformer'] },
+  { name: 'Transformer 与 GPT', written: ['Transformer', 'GPT-2'] },
   { name: '模型效率与推理', written: [] as string[] },
   { name: 'Agent 基础', written: ['Agent 记忆', 'Claude Code 记忆案例', 'MindMem 角色记忆案例'] },
   { name: 'Agent 自我改进', written: [] as string[] },
