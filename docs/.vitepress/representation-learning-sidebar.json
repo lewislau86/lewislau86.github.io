@@ -1,0 +1,195 @@
+[
+  {
+    "text": "深度表征学习工程实践",
+    "items": [
+      {
+        "text": "全书目录",
+        "link": "/representation-learning/"
+      },
+      {
+        "text": "阅读指南",
+        "link": "/representation-learning/reading-guide"
+      },
+      {
+        "text": "实验约定",
+        "link": "/representation-learning/experiment-protocol"
+      },
+      {
+        "text": "参考资料与来源",
+        "link": "/representation-learning/references"
+      }
+    ]
+  },
+  {
+    "text": "第七部分 · 前沿与开放问题",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 31 章 · 前沿研究：表征学习尚未解决的六个问题",
+        "link": "/representation-learning/frontier-research"
+      }
+    ]
+  },
+  {
+    "text": "规划中（尚未成文）",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第一部分 · 理解表征",
+        "collapsed": false,
+        "items": [
+          {
+            "text": "第 1 章 · 从原始数据到可用表征",
+            "link": "/representation-learning/what-is-a-representation"
+          },
+          {
+            "text": "第 2 章 · 向量空间、距离与相似度",
+            "link": "/representation-learning/geometry-and-similarity"
+          },
+          {
+            "text": "第 3 章 · 低维结构与 PCA",
+            "link": "/representation-learning/low-dimensional-structure"
+          },
+          {
+            "text": "第 4 章 · 怎样判断表征是否有用",
+            "link": "/representation-learning/evaluating-representations"
+          }
+        ]
+      },
+      {
+        "text": "第二部分 · 学习表征的核心方法",
+        "collapsed": false,
+        "items": [
+          {
+            "text": "第 5 章 · 自编码器与重构表征",
+            "link": "/representation-learning/autoencoders"
+          },
+          {
+            "text": "第 6 章 · 去噪与鲁棒表征",
+            "link": "/representation-learning/denoising-representations"
+          },
+          {
+            "text": "第 7 章 · 掩码建模与上下文学习",
+            "link": "/representation-learning/masked-modeling"
+          },
+          {
+            "text": "第 8 章 · 预测式表征与潜在空间",
+            "link": "/representation-learning/predictive-learning"
+          },
+          {
+            "text": "第 9 章 · 对比学习：什么应该靠近",
+            "link": "/representation-learning/contrastive-learning"
+          },
+          {
+            "text": "第 10 章 · 非对比学习与表征坍塌",
+            "link": "/representation-learning/noncontrastive-learning"
+          },
+          {
+            "text": "第 11 章 · 压缩、信息与编码率",
+            "link": "/representation-learning/compression-and-coding"
+          },
+          {
+            "text": "第 12 章 · 展开优化与白盒 Transformer",
+            "link": "/representation-learning/unrolled-white-box-models"
+          }
+        ]
+      },
+      {
+        "text": "第三部分 · 语言与大模型语义表征",
+        "collapsed": false,
+        "items": [
+          {
+            "text": "第 13 章 · 词元与嵌入空间",
+            "link": "/representation-learning/token-embeddings"
+          },
+          {
+            "text": "第 14 章 · 大模型内部的上下文表征",
+            "link": "/representation-learning/contextual-representations"
+          },
+          {
+            "text": "第 15 章 · 句向量与语义对比学习",
+            "link": "/representation-learning/sentence-embeddings"
+          },
+          {
+            "text": "第 16 章 · 领域语义与表征适配",
+            "link": "/representation-learning/domain-adaptation"
+          },
+          {
+            "text": "第 17 章 · 用检索验证语义表征",
+            "link": "/representation-learning/semantic-retrieval"
+          }
+        ]
+      },
+      {
+        "text": "第四部分 · 时间序列与 L1／L2",
+        "collapsed": false,
+        "items": [
+          {
+            "text": "第 18 章 · 从 L1／L2 数据到预测任务",
+            "link": "/representation-learning/market-data-and-targets"
+          },
+          {
+            "text": "第 19 章 · 盘口、订单流与人工表征",
+            "link": "/representation-learning/order-book-features"
+          },
+          {
+            "text": "第 20 章 · 序列编码与自监督预训练",
+            "link": "/representation-learning/sequence-representations"
+          },
+          {
+            "text": "第 21 章 · 跨日期、跨资产与市场状态",
+            "link": "/representation-learning/temporal-generalization"
+          }
+        ]
+      },
+      {
+        "text": "第五部分 · 其他数据类型的表征",
+        "collapsed": false,
+        "items": [
+          {
+            "text": "第 22 章 · 视觉表征：从像素到语义",
+            "link": "/representation-learning/visual-representations"
+          },
+          {
+            "text": "第 23 章 · 表格表征：从字段到特征空间",
+            "link": "/representation-learning/tabular-representations"
+          },
+          {
+            "text": "第 24 章 · 图表征：把关系编码进去",
+            "link": "/representation-learning/graph-representations"
+          },
+          {
+            "text": "第 25 章 · 音频表征：从波形到声音特征",
+            "link": "/representation-learning/audio-representations"
+          },
+          {
+            "text": "第 26 章 · 多模态表征：连接不同的数据世界",
+            "link": "/representation-learning/multimodal-representations"
+          },
+          {
+            "text": "第 27 章 · 状态与动态表征：表示变化的系统",
+            "link": "/representation-learning/state-and-dynamics"
+          }
+        ]
+      },
+      {
+        "text": "第六部分 · 实验与工程实践",
+        "collapsed": false,
+        "items": [
+          {
+            "text": "第 28 章 · 可复现的表征学习实验",
+            "link": "/representation-learning/reproducible-experiments"
+          },
+          {
+            "text": "第 29 章 · 训练性能、显存与计算成本",
+            "link": "/representation-learning/performance-and-cost"
+          },
+          {
+            "text": "第 30 章 · 从编码器到持续更新的表征系统",
+            "link": "/representation-learning/representation-systems"
+          }
+        ]
+      }
+    ]
+  }
+]

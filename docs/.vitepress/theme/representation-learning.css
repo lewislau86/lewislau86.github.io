@@ -1,0 +1,44 @@
+/* Book-specific typography; other courses keep their existing layout. */
+.representation-learning-course .vp-doc h1 {
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.representation-learning-course .vp-doc h2 {
+  line-height: 1.55;
+  margin-top: 2.8rem;
+}
+.representation-learning-course .vp-doc h3 { line-height: 1.65; }
+.representation-learning-course .vp-doc p { overflow-wrap: anywhere; }
+.representation-learning-course .vp-doc > div > p,
+.representation-learning-course .vp-doc li { line-height: 1.95; }
+.representation-learning-course .vp-doc .chapter-subtitle {
+  margin: .7rem 0 1.5rem;
+  color: var(--vp-c-text-2);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+.representation-learning-course .vp-doc table { font-size: .86rem; }
+.representation-learning-course .vp-doc th,
+.representation-learning-course .vp-doc td { line-height: 1.8; vertical-align: top; }
+.representation-learning-course .vp-doc details {
+  margin: .6rem 0 1.25rem;
+  padding: .7rem 1rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 7px;
+  background: var(--vp-c-bg-soft);
+}
+.representation-learning-course .vp-doc summary { cursor: pointer; font-size: .85rem; color: var(--vp-c-brand-1); }
+.representation-learning-course .vp-doc details p:last-child { margin-bottom: .2rem; }
+.representation-learning-home.VPDoc .container { max-width: 1000px; }
+.representation-learning-home.VPDoc .content-container { max-width: none; }
+.representation-learning-home .vp-doc .book-hero h1 { line-height: 1.35; }
+.representation-learning-home .vp-doc .contents-heading h2 { margin-top: .4rem; }
+.representation-learning-home .vp-doc .chapter-list li { line-height: inherit; }
+.representation-learning-home .vp-doc .chapter-copy > span { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .representation-learning-course .vp-doc th,
+  .representation-learning-course .vp-doc td { min-width: 9rem; }
+  .representation-learning-course .vp-doc th:first-child,
+  .representation-learning-course .vp-doc td:first-child { min-width: 6rem; }
+  .representation-learning-course .vp-doc h1 { font-size: 1.7rem; }
+}

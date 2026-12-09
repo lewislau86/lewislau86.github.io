@@ -1,0 +1,72 @@
+{
+  "title": "深度表征学习工程实践",
+  "subtitle": "从原理到 PyTorch 系统",
+  "parts": [
+    {
+      "id": "foundations", "name": "理解表征", "label": "第一部分", "description": "先明确什么值得保留、怎样度量相似，以及如何验证一组向量。",
+      "chapters": [
+        {"slug":"what-is-a-representation","title":"从原始数据到可用表征","status":"planned","question":"同一份数据，为什么换一种表示会改变模型的学习难度？","topics":["区分输入、人工特征、学习表征与预测头","用信息保留与任务需求解释表征选择","建立原始输入、人工特征和学习表征三条基线"],"experiment":"用含信号和干扰因素的合成数据，对比三种输入表示；明确哪些变换利用了生成先验。","prerequisites":[]},
+        {"slug":"geometry-and-similarity","title":"向量空间、距离与相似度","status":"planned","question":"距离近究竟意味着什么，归一化又改变了什么？","topics":["张量形状、批次与向量化计算","欧氏距离、内积、余弦相似度与尺度","归一化、近邻与高维空间的读图边界"],"experiment":"在同一组向量上改变尺度与归一化方式，检查近邻排序如何变化。","prerequisites":["what-is-a-representation"]},
+        {"slug":"low-dimensional-structure","title":"低维结构与 PCA","status":"planned","question":"高维数据中的主要变化，是否就是任务需要的变化？","topics":["线性子空间、投影与奇异值","PCA 的重构目标及其信息取舍","方差、标签信息与可视化的不同口径"],"experiment":"构造高方差干扰和低方差信号，比较重构误差与留出样本分类效果。","prerequisites":["geometry-and-similarity"]},
+        {"slug":"evaluating-representations","title":"怎样判断表征是否有用","status":"planned","question":"一个表征的好坏，应该由什么实验来判断？","topics":["冻结编码器、线性探针、近邻与微调","检索指标、预测指标与表征几何指标","训练、验证、测试与迁移任务的分工"],"experiment":"让同一编码器接受多种固定读出，比较指标变化，并检查数据泄漏。","prerequisites":["low-dimensional-structure"]}
+      ]
+    },
+    {
+      "id":"methods", "name":"学习表征的核心方法", "label":"第二部分", "description":"围绕重构、预测、一致性与压缩，把学习目标落实为可以比较的实验。",
+      "chapters":[
+        {"slug":"autoencoders","title":"自编码器与重构表征","status":"planned","question":"能够重构输入的向量，保留了哪些任务信息？","topics":["编码器、瓶颈与解码器","重构目标与容量限制","重构质量和下游效果的分别评估"],"experiment":"固定网络预算，改变瓶颈维度，同时记录重构和冻结表征评估。","prerequisites":["evaluating-representations"]},
+        {"slug":"denoising-representations","title":"去噪与鲁棒表征","status":"planned","question":"通过去除扰动学习表征时，哪些变化应该被忽略？","topics":["噪声模型与干净目标","去噪目标和任务不变性","训练噪声与真实扰动的偏差"],"experiment":"固定数据，改变噪声类型与强度，分别测量去噪和下游鲁棒性。","prerequisites":["autoencoders"]},
+        {"slug":"masked-modeling","title":"掩码建模与上下文学习","status":"planned","question":"遮住一部分输入，会迫使模型利用什么上下文？","topics":["掩码位置、比例与目标空间","局部重构与全局信息","图像、文本和序列中的掩码设计"],"experiment":"固定编码器与计算预算，比较随机掩码、连续块掩码和不同读出。","prerequisites":["denoising-representations"]},
+        {"slug":"predictive-learning","title":"预测式表征与潜在空间","status":"planned","question":"预测输入与预测特征，分别要求表征保留什么？","topics":["上下文、目标分支与预测器","观测空间与潜在空间的预测目标","退化解与未来信息边界"],"experiment":"在合成动态数据中比较重构和预测目标，检验对未见轨迹的迁移。","prerequisites":["masked-modeling"]},
+        {"slug":"contrastive-learning","title":"对比学习：什么应该靠近","status":"planned","question":"正负样本的选择，怎样塑造模型认为的相似？","topics":["多视图、正负样本与温度","增强方式和语义保持假设","投影头、批次与负样本偏差"],"experiment":"实现小型对比学习基线，固定批次后比较增强策略和温度。","prerequisites":["evaluating-representations"]},
+        {"slug":"noncontrastive-learning","title":"非对比学习与表征坍塌","status":"planned","question":"不依赖显式负样本，怎样学习有差异的表征？","topics":["常数解与维度退化","教师学生、预测器与统计正则化","一致性、方差和协方差的分工"],"experiment":"分别移除防退化组件，记录训练轨迹、表征谱与留出任务效果。","prerequisites":["contrastive-learning","predictive-learning"]},
+        {"slug":"compression-and-coding","title":"压缩、信息与编码率","status":"planned","question":"压缩掉什么，才能让剩下的信息更有用？","topics":["有损压缩、失真与任务相关信息","编码率与结构化表征的直觉","统计量与实际任务之间的验证"],"experiment":"固定同一组数据与读出，比较压缩强度、结构指标和预测信息。","prerequisites":["low-dimensional-structure","noncontrastive-learning"]},
+        {"slug":"unrolled-white-box-models","title":"展开优化与白盒 Transformer","status":"planned","question":"能否从一个明确的优化目标出发设计网络层？","topics":["迭代算法展开与可学习参数","从目标函数到网络结构的对应","白盒解释与经验验证的边界"],"experiment":"实现一个小型迭代展开模型，与相同预算的基线比较；逐步检查目标值和输出。","prerequisites":["compression-and-coding"]}
+      ]
+    },
+    {
+      "id":"language", "name":"语言与大模型语义表征", "label":"第三部分", "description":"从 token 向量进入上下文、句向量与领域适配，最后用语义检索检验。",
+      "chapters":[
+        {"slug":"token-embeddings","title":"词元与嵌入空间","status":"planned","question":"词元向量与我们想表达的语义，之间隔着什么？","topics":["分词、词表与嵌入查表","位置、频率和上下文的影响","词元相似性与句子语义的差别"],"experiment":"固定分词器和模型，比较词元切分、词向量近邻与短句含义。","prerequisites":["geometry-and-similarity"]},
+        {"slug":"contextual-representations","title":"大模型内部的上下文表征","status":"planned","question":"提取哪一层、哪个位置的向量，才对应当前任务？","topics":["隐藏状态、层与位置的含义","注意力掩码、池化和长度处理","探针与跨层表征比较"],"experiment":"对同一个固定模型逐层提取表征，在同一留出任务上比较层与池化方式。","prerequisites":["token-embeddings","evaluating-representations"]},
+        {"slug":"sentence-embeddings","title":"句向量与语义对比学习","status":"planned","question":"怎样让整句话的向量适合语义比较？","topics":["双编码器与句子级训练信号","正负句对、难负例和伪负例","从语言模型到句子表征的适配"],"experiment":"固定评估集合，比较基础模型池化与句子级训练，并记录训练数据来源。","prerequisites":["contextual-representations","contrastive-learning"]},
+        {"slug":"domain-adaptation","title":"领域语义与表征适配","status":"planned","question":"通用语义向量进入专业领域后，该怎样调整？","topics":["领域术语、分布差异与目标定义","领域继续训练与少量监督","负样本构造、遗忘与通用能力检查"],"experiment":"用明确隔离的领域训练集适配编码器，同时评估领域与通用留出任务。","prerequisites":["sentence-embeddings"]},
+        {"slug":"semantic-retrieval","title":"用检索验证语义表征","status":"planned","question":"相似度看起来合理，为什么检索结果仍然可能不好？","topics":["查询、文档、切块与相关性标注","召回、排序与重排的职责","离线检索评估和错误分析"],"experiment":"固定查询与标注，比较池化、切块和训练目标；将编码器与重排增益分开记录。","prerequisites":["domain-adaptation"]}
+      ]
+    },
+    {
+      "id":"time-series", "name":"时间序列与 L1／L2", "label":"第四部分", "description":"让盘口与订单流成为贯穿案例，围绕未来方向或收益预测建立严格的时间评估。",
+      "chapters":[
+        {"slug":"market-data-and-targets","title":"从 L1／L2 数据到预测任务","status":"planned","question":"模型在什么时候看到了什么，又要预测哪个未来？","topics":["快照、事件与字段语义的核对","时间对齐、窗口和标签期限","数据质量与训练边界"],"experiment":"先用公开或合成样例构造窗口与标签，检查输入截止时刻和跨界样本。","prerequisites":["evaluating-representations"]},
+        {"slug":"order-book-features","title":"盘口、订单流与人工表征","status":"planned","question":"人工特征究竟给模型补充了哪些结构？","topics":["价格尺度、数量尺度与相对化","盘口层级和时间聚合","原始输入、人工特征与组合基线"],"experiment":"在同一时间切分、标签与预测器下比较三条基线；快照和事件样例分开解释。","prerequisites":["market-data-and-targets"]},
+        {"slug":"sequence-representations","title":"序列编码与自监督预训练","status":"planned","question":"能否从大量无标签行情中学到预测所需的状态？","topics":["卷积、循环与注意力编码器的统一输入输出","序列池化与局部事件保留","掩码、预测与对比目标的时间语义"],"experiment":"固定计算预算和评估窗口，比较从头训练、冻结预训练编码器与微调。","prerequisites":["order-book-features","predictive-learning","contrastive-learning"]},
+        {"slug":"temporal-generalization","title":"跨日期、跨资产与市场状态","status":"planned","question":"学到的是可迁移的信息，还是某段行情的偶然规律？","topics":["滚动验证、重叠窗口与标签边界","跨资产、跨阶段与分布变化","预测质量、稳定性和交易效果的分开报告"],"experiment":"先固定所有选择，再在未来日期和未见资产上评估，按市场状态拆解误差。","prerequisites":["sequence-representations"]}
+      ]
+    },
+    {
+      "id":"modalities", "name":"其他数据类型的表征", "label":"第五部分", "description":"每种类型一章，建立概念、跑一个小实验，再了解进一步研究的入口。",
+      "chapters":[
+        {"slug":"visual-representations","title":"视觉表征：从像素到语义","status":"planned","question":"整图向量与局部特征，分别适合什么问题？","topics":["视觉编码器与预训练特征","全局池化和局部 patch 表征","图像检索与局部任务评估"],"experiment":"提取预训练图像向量做相似检索，并比较整图与局部特征的读出。","prerequisites":["evaluating-representations"]},
+        {"slug":"tabular-representations","title":"表格表征：从字段到特征空间","status":"planned","question":"数值、类别与字段交互该怎样共同表示？","topics":["类别嵌入与数值变换","缺失值、字段交互与输入约定","传统特征和学习表征的公平对照"],"experiment":"在同一留出划分上比较人工编码和学习表征，并设置简单模型基线。","prerequisites":["autoencoders","evaluating-representations"]},
+        {"slug":"graph-representations","title":"图表征：把关系编码进去","status":"planned","question":"关系信息能否提供单个样本没有的信息？","topics":["节点、边、邻居与图级读出","消息聚合与结构先验","归纳、传导设置和关系泄漏"],"experiment":"在小型公开关系网络中比较只用节点属性与加入连接关系的读出。","prerequisites":["geometry-and-similarity","evaluating-representations"]},
+        {"slug":"audio-representations","title":"音频表征：从波形到声音特征","status":"planned","question":"声音中的时间、频率和语义该怎样保留？","topics":["波形、时频表示与采样约定","局部片段和整段音频向量","预训练特征与声音分类"],"experiment":"在小型音频数据上比较时频特征和预训练向量，保持数据划分一致。","prerequisites":["evaluating-representations"]},
+        {"slug":"multimodal-representations","title":"多模态表征：连接不同的数据世界","status":"planned","question":"不同形式的数据，怎样进入可以比较的空间？","topics":["配对数据、共享空间与模态独有信息","对齐、融合与交互的差别","跨模态检索和错误分析"],"experiment":"用预训练模型完成文字检索图片，检查配对、相似度和模态偏差。","prerequisites":["sentence-embeddings","visual-representations"]},
+        {"slug":"state-and-dynamics","title":"状态与动态表征：表示变化的系统","status":"planned","question":"怎样用历史观测概括当前状态，并支持未来预测？","topics":["观测、潜在状态与动态模型","状态压缩与预测期限","模拟环境中的真值与迁移边界"],"experiment":"在简单模拟系统里学习状态并预测下一步，改变动力学后重新评估。","prerequisites":["predictive-learning"]}
+      ]
+    },
+    {
+      "id":"engineering", "name":"实验与工程实践", "label":"第六部分", "description":"把实验做得可复核，把表征交付为有输入约定、版本和评估记录的系统。",
+      "chapters":[
+        {"slug":"reproducible-experiments","title":"可复现的表征学习实验","status":"planned","question":"怎样让一次比较能够被别人独立复核？","topics":["数据清单、配置、随机性和批次计划","编码器、预测头与评估协议的版本","脚本、notebook、结果和图表的一致来源"],"experiment":"在独立目录重跑一个小型实验，核对配置、数据摘要、输出与产物。","prerequisites":["evaluating-representations"]},
+        {"slug":"performance-and-cost","title":"训练性能、显存与计算成本","status":"planned","question":"瓶颈在哪里，提速是否改变了比较口径？","topics":["数据加载、计算和设备同步的计时","批次、精度与显存峰值","固定时间、步数或数据量的不同预算"],"experiment":"对同一小模型逐项测量优化，并同时记录吞吐、内存和评估差异。","prerequisites":["reproducible-experiments"]},
+        {"slug":"representation-systems","title":"从编码器到持续更新的表征系统","status":"planned","question":"模型向量进入实际系统后，怎样保证可追溯和可更新？","topics":["预处理、编码器与向量版本契约","离线编码、索引与服务接口","更新、回归、监控与回滚"],"experiment":"搭建小型向量检索流程，演示模型升级后重新编码、索引切换和回归检查。","prerequisites":["semantic-retrieval","reproducible-experiments"]}
+      ]
+    },
+    {
+      "id":"frontier", "name":"前沿与开放问题", "label":"第七部分", "description":"用六组研究把学习目标、空间结构、机制与因果问题连接起来。",
+      "chapters":[
+        {"slug":"frontier-research","title":"前沿研究：表征学习尚未解决的六个问题","status":"written","question":"预测、几何、通用性、趋同、解释与因果，还留下了哪些问题？","topics":["V-JEPA 2.1、LeJEPA 与 DINOv3","表征趋同及重新检验","电路追踪与因果表征"],"experiment":"论文导读已成文；配有概念图和待执行的实验设计，尚未复现论文模型或性能。","prerequisites":["evaluating-representations","predictive-learning","noncontrastive-learning"]}
+      ]
+    }
+  ]
+}

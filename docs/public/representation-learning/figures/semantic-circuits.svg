@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 235" role="img" aria-labelledby="title desc">
+<title id="title">语义机制：从发现特征走向检验计算路径</title>
+<desc id="desc">概念图：归因图来自近似模型，需回到原模型验证；并非完整思维记录。</desc>
+<rect width="1000" height="235" rx="12" fill="#f8fafc"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker></defs>
+<g font-family="system-ui, -apple-system, sans-serif">
+<text x="28" y="37" font-size="22" font-weight="600" fill="#0f172a">语义机制：从发现特征走向检验计算路径</text>
+<rect x="28" y="69" width="212" height="104" rx="10" fill="white" stroke="#2563eb" stroke-width="2"/>
+<text x="134" y="110" text-anchor="middle" font-size="19" font-weight="600" fill="#2563eb">模型内部激活</text>
+<text x="134" y="143" text-anchor="middle" font-size="15" fill="#334155">指定输入与输出行为</text>
+<line x1="244" y1="121" x2="266" y2="121" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="272" y="69" width="212" height="104" rx="10" fill="white" stroke="#0f766e" stroke-width="2"/>
+<text x="378" y="110" text-anchor="middle" font-size="19" font-weight="600" fill="#0f766e">跨层 transcoder</text>
+<text x="378" y="143" text-anchor="middle" font-size="15" fill="#334155">学习可解释的近似</text>
+<line x1="488" y1="121" x2="510" y2="121" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="516" y="69" width="212" height="104" rx="10" fill="white" stroke="#2563eb" stroke-width="2"/>
+<text x="622" y="110" text-anchor="middle" font-size="19" font-weight="600" fill="#2563eb">归因图</text>
+<text x="622" y="143" text-anchor="middle" font-size="15" fill="#334155">提出特征间的路径假说</text>
+<line x1="732" y1="121" x2="754" y2="121" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="760" y="69" width="212" height="104" rx="10" fill="white" stroke="#0f766e" stroke-width="2"/>
+<text x="866" y="110" text-anchor="middle" font-size="19" font-weight="600" fill="#0f766e">干预与对照</text>
+<text x="866" y="143" text-anchor="middle" font-size="15" fill="#334155">检验假说及近似误差</text>
+<text x="28" y="210" font-size="15" fill="#475569">概念图：归因图来自近似模型，需回到原模型验证；并非完整思维记录。</text>
+</g></svg>

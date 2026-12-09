@@ -28,6 +28,12 @@ Simon J. D. Prince 的深度学习教材，涵盖神经网络基础、模型训�
 
 [查看全书目录 →](./understanding-deep-learning/index.md)
 
+### [深度表征学习工程实践 · 从原理到 PyTorch 系统](./representation-learning/index.md)
+
+围绕表征的学习、理解与验证，连接基本原理、大模型语义、L1／L2 时间序列与 PyTorch 实践。全书分七个部分、31 章，已建立完整目录和章节提纲；[第 31 章：前沿研究](./representation-learning/frontier-research.md)已成文，其余正文与实验逐章编写。视觉、表格、图、音频、多模态与动态状态各用一章概览。
+
+[进入课程 →](./representation-learning/index.md) · [阅读前沿研究 →](./representation-learning/frontier-research.md)
+
 ### [Learn Agent by Rust · 构建可理解、可恢复的 Agent](./learn-agent-rust/index.md)
 
 围绕一个工作区助手，基于 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0 学习模型工具循环、图编排、权限、Skills、RAG、联网搜索、上下文、任务、团队和 MCP，再用恢复、幂等与目标验收实验检查运行边界，最后讨论沙盒、浏览器、桌面、Agent 间协议、常驻运行与编码 Agent Harness。课程分十一部分，46 个节点都已成文并有独立 Rust 实验；[常见 Agent 设计模式](./learn-agent-rust/agent-design-patterns.md)独立成部分（第 16–23 章）。各章明确区分固定夹具、真实效果与待验证范围。

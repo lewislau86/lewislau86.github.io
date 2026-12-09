@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 235" role="img" aria-labelledby="title desc">
+<title id="title">因果表征：辅助信息能帮助识别哪些潜在因素？</title>
+<desc id="desc">概念图：这是一条分析路线；图中箭头不代表论文的真实因果图。</desc>
+<rect width="1000" height="235" rx="12" fill="#f8fafc"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/></marker></defs>
+<g font-family="system-ui, -apple-system, sans-serif">
+<text x="28" y="37" font-size="22" font-weight="600" fill="#0f172a">因果表征：辅助信息能帮助识别哪些潜在因素？</text>
+<rect x="28" y="69" width="212" height="104" rx="10" fill="white" stroke="#2563eb" stroke-width="2"/>
+<text x="134" y="110" text-anchor="middle" font-size="19" font-weight="600" fill="#2563eb">观测与可观测源</text>
+<text x="134" y="143" text-anchor="middle" font-size="15" fill="#334155">区分输入和辅助信息</text>
+<line x1="244" y1="121" x2="266" y2="121" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="272" y="69" width="212" height="104" rx="10" fill="white" stroke="#0f766e" stroke-width="2"/>
+<text x="378" y="110" text-anchor="middle" font-size="19" font-weight="600" fill="#0f766e">结构与条件假设</text>
+<text x="378" y="143" text-anchor="middle" font-size="15" fill="#334155">约束允许的数据机制</text>
+<line x1="488" y1="121" x2="510" y2="121" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="516" y="69" width="212" height="104" rx="10" fill="white" stroke="#2563eb" stroke-width="2"/>
+<text x="622" y="110" text-anchor="middle" font-size="19" font-weight="600" fill="#2563eb">潜在因素恢复</text>
+<text x="622" y="143" text-anchor="middle" font-size="15" fill="#334155">允许子空间变换与置换</text>
+<line x1="732" y1="121" x2="754" y2="121" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="760" y="69" width="212" height="104" rx="10" fill="white" stroke="#0f766e" stroke-width="2"/>
+<text x="866" y="110" text-anchor="middle" font-size="19" font-weight="600" fill="#0f766e">假设外检查</text>
+<text x="866" y="143" text-anchor="middle" font-size="15" fill="#334155">改变机制，检验边界</text>
+<text x="28" y="210" font-size="15" fill="#475569">概念图：这是一条分析路线；图中箭头不代表论文的真实因果图。</text>
+</g></svg>

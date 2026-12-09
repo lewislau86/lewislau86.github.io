@@ -6,6 +6,7 @@ import burnSidebar from './burn-sidebar.json'
 import learnAgentRustSidebar from './learn-agent-rust-sidebar.json'
 import thinkingAndActingSidebar from './thinking-and-acting-sidebar.json'
 import nautilusTraderSidebar from './nautilus-trader-sidebar.json'
+import representationLearningSidebar from './representation-learning-sidebar.json'
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -20,18 +21,38 @@ export default defineConfig({
     logo: '/favicon.svg',
     nav: [
       { text: '文档', link: '/' },
-      { text: 'TinyLLM', link: '/tinyllm/' },
-      { text: 'MoE 手册', link: '/moe-handbook-zh/', target: '_self' },
-      { text: '理解深度学习', link: '/understanding-deep-learning/' },
-      { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' },
-      { text: '思考与行动之间', link: '/thinking-and-acting/' },
-      { text: 'Burn', link: '/burn/' },
-      { text: 'mini-redis', link: '/mini-redis/' },
-      { text: 'NautilusTrader', link: '/nautilus-trader/' },
+      {
+        text: '深度学习',
+        activeMatch: '^/(tinyllm|moe-handbook-zh|understanding-deep-learning|representation-learning|burn)/',
+        items: [
+          { text: 'TinyLLM', link: '/tinyllm/' },
+          { text: 'MoE 手册', link: '/moe-handbook-zh/', target: '_self' },
+          { text: '理解深度学习', link: '/understanding-deep-learning/' },
+          { text: '表征学习', link: '/representation-learning/' },
+          { text: 'Burn', link: '/burn/' }
+        ]
+      },
+      {
+        text: 'Agent',
+        activeMatch: '^/(learn-agent-rust|thinking-and-acting)/',
+        items: [
+          { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' },
+          { text: '思考与行动之间', link: '/thinking-and-acting/' }
+        ]
+      },
+      {
+        text: '工程实践',
+        activeMatch: '^/(mini-redis|nautilus-trader)/',
+        items: [
+          { text: 'mini-redis', link: '/mini-redis/' },
+          { text: 'NautilusTrader', link: '/nautilus-trader/' }
+        ]
+      },
       { text: '讨论', link: '/discuss' },
       { text: '关于', link: '/about' }
     ],
     sidebar: {
+      '/representation-learning/': representationLearningSidebar,
       '/thinking-and-acting/': thinkingAndActingSidebar,
       '/nautilus-trader/': nautilusTraderSidebar,
       '/learn-agent-rust/': learnAgentRustSidebar,
@@ -47,6 +68,7 @@ export default defineConfig({
           { text: 'TinyLLM 教程', link: '/tinyllm/' },
           { text: '终极 MoE 训练手册', link: '/moe-handbook-zh/', target: '_self' },
           { text: '理解深度学习', link: '/understanding-deep-learning/' },
+          { text: '深度表征学习工程实践', link: '/representation-learning/' },
           { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' },
           { text: '思考与行动之间', link: '/thinking-and-acting/' },
           { text: '深入理解 Burn', link: '/burn/' },
