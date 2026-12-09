@@ -1,0 +1,4 @@
+# CPU teaching experiments; verified with Python 3.13.5 on macOS arm64.
+torch==2.11.0
+plotly==5.24.1
+numpy>=1.26,<3

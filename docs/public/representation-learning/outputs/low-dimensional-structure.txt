@@ -1,0 +1,6 @@
+pc1_variance: 99.57% [99.55, 99.60]
+pca1_accuracy: 50.49% [49.61, 51.66]
+pca2_accuracy: 98.73% [97.95, 99.80]
+pca1 test elementwise MSE: 0.080154 [0.075849, 0.084054]
+PCA2 reconstructs both coordinates: verified
+Protocol: 3 data seeds; PCA and ridge probe fitted on training only; no iterative training.

@@ -14,7 +14,7 @@ next:
 
 [全书目录](./index.md#book-contents) · [阅读指南](./reading-guide.md) · [课程写作规范](../guide/course-conventions.md)
 
-本页规定本书后续实验怎样实现和报告。目前尚无本书的模型训练脚本、notebook 或运行结果；这些约定用于约束后续交付。
+本页规定本书实验怎样实现和报告。第 1～5 章已按这些约定完成合成实验、独立脚本、notebook、真实输出与配图；运行和验证范围见[实验环境](./setup.md)。其他章的实验状态分别记录。
 
 ## 1. 一个实验先写清楚五件事
 
@@ -45,13 +45,13 @@ next:
 | 产物 | 本书约定 |
 | --- | --- |
 | 正文 | `docs/representation-learning/<主题>.md` |
-| 完整脚本 | 成文时放入 `docs/public/representation-learning/code/<主题>.py` |
+| 完整脚本 | `docs/public/representation-learning/code/<主题>.py`，前五章已实现 |
 | 代码片段 | 从完整脚本的 region 导入，正文不另抄可运行代码 |
-| notebook | 从完整脚本生成，保存真实输出，再生成站内预览页 |
-| 配图 | 修改生成脚本；实验图只读取真实运行数据 |
-| 环境 | 实验实现时记录实际验证的 Python、PyTorch、依赖版本和设备 |
+| notebook | `scripts/build-representation-learning-code.py` 从完整脚本生成并执行，预览页位于 `docs/representation-learning/notebooks/` |
+| 配图 | `generate-representation-learning-experiment-figures.py` 读取 `scripts/data/representation-learning/` 的真实记录；前沿概念图由原生成脚本维护 |
+| 环境 | `docs/public/representation-learning/outputs/environment.json` 记录实际验证版本与设备 |
 
-这里列的是交付位置约定；尚未实现的代码、notebook、依赖清单和生成器不提供空下载入口。后续先完成一个可运行章节，再固定对应环境与生成流程。
+前五章的完整下载包、依赖与复核命令见[实验环境](./setup.md)。未实现章节不提供空下载入口。正文片段与保存输出均由唯一脚本生成，修改后重新执行独立脚本和 notebook，再刷新数据图。
 
 ## 5. 每章分别报告正文与实验状态
 

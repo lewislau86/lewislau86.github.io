@@ -1,0 +1,11 @@
+candidate | dot | euclidean | cosine
+A | 0.9000 | 0.1414 | 0.9939
+B | 10.0000 | 9.8489 | 0.9285
+C | 0.6000 | 0.8944 | 0.6000
+dot ranking: B > A > C
+euclidean ranking: A > C > B
+cosine ranking: A > B > C
+Unit-sphere identity verified: True
+Positive rescaling preserves cosine: True
+Zero-vector input: rejected
+Standardizer fitted on: training only

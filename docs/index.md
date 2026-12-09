@@ -30,7 +30,7 @@ Simon J. D. Prince 的深度学习教材，涵盖神经网络基础、模型训�
 
 ### [深度表征学习工程实践 · 从原理到 PyTorch 系统](./representation-learning/index.md)
 
-围绕表征的学习、理解与验证，连接基本原理、大模型语义、L1／L2 时间序列与 PyTorch 实践。全书分七个部分、31 章，已建立完整目录和章节提纲；[第 31 章：前沿研究](./representation-learning/frontier-research.md)已成文，其余正文与实验逐章编写。视觉、表格、图、音频、多模态与动态状态各用一章概览。
+围绕表征的学习、理解与验证，连接基本原理、大模型语义、L1／L2 时间序列与 PyTorch 实践。全书分七个部分、31 章；第 1～5 章已成文并提供可运行的合成实验、notebook 和真实输出，[第 31 章：前沿研究](./representation-learning/frontier-research.md)为论文导读，其余 25 章为提纲。视觉、表格、图、音频、多模态与动态状态各用一章概览。
 
 [进入课程 →](./representation-learning/index.md) · [阅读前沿研究 →](./representation-learning/frontier-research.md)
 

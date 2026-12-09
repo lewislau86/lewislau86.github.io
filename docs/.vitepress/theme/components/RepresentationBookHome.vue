@@ -8,6 +8,7 @@ const parts = course.parts.map(part => ({
 }))
 const chapters = parts.flatMap(part => part.chapters)
 const written = chapters.filter(chapter => chapter.status === 'written')
+const verified = chapters.filter(chapter => 'experiment_status' in chapter && chapter.experiment_status === 'verified')
 const chapterHref = (slug: string) => withBase(`/representation-learning/${slug}`)
 </script>
 
@@ -28,7 +29,7 @@ const chapterHref = (slug: string) => withBase(`/representation-learning/${slug}
 
     <aside class="book-progress" aria-label="当前写作状态">
       <span class="status-dot" aria-hidden="true"></span>
-      <div><strong>目录与章节提纲已建立，正文逐章编写。</strong><p>目前可阅读第 31 章“前沿研究”；其余 {{ chapters.length - written.length }} 章为规划提纲，配套 PyTorch 实验尚未实现。</p></div>
+      <div><strong>{{ written.length }} 章正文已成文，{{ verified.length }} 章配套实验已验证。</strong><p>第 1～5 章可连贯阅读并运行 PyTorch 实验；第 31 章为前沿论文导读。其余 {{ chapters.length - written.length }} 章为规划提纲。</p></div>
     </aside>
 
     <section class="book-routes" aria-label="按问题选择阅读路线">
@@ -58,7 +59,7 @@ const chapterHref = (slug: string) => withBase(`/representation-learning/${slug}
 
     <footer class="book-home-footer">
       <strong>每章围绕一个可以检验的问题。</strong><p>具体问题 → 必要原理 → PyTorch 实现 → 受控实验 → 结果与局限。</p>
-      <div><a :href="withBase('/representation-learning/experiment-protocol')">实验约定</a><a :href="withBase('/representation-learning/references')">参考资料与来源</a><a :href="chapterHref('frontier-research')">阅读第 31 章</a></div>
+      <div><a :href="withBase('/representation-learning/setup')">实验环境与下载</a><a :href="chapterHref('what-is-a-representation')">从第 1 章开始</a><a :href="withBase('/representation-learning/references')">参考资料与来源</a><a :href="chapterHref('frontier-research')">阅读第 31 章</a></div>
     </footer>
   </div>
 </template>

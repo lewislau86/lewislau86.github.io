@@ -1,0 +1,11 @@
+signal   id_test       : 78.32% [76.95, 79.39]
+signal   shift_test    : 78.45% [77.15, 79.39]
+signal   shift_test_knn: 75.65% [74.71, 76.86]
+shortcut id_test       : 100.00% [100.00, 100.00]
+shortcut shift_test    : 0.00% [0.00, 0.00]
+shortcut shift_test_knn: 0.00% [0.00, 0.00]
+both     id_test       : 100.00% [100.00, 100.00]
+both     shift_test    : 0.00% [0.00, 0.00]
+both     shift_test_knn: 0.00% [0.00, 0.00]
+Training input endpoints removed at boundary 70: [65, 66, 67, 68, 69]
+Protocol: 3 data seeds; frozen features; training-only statistics and probes; k=5 fixed.

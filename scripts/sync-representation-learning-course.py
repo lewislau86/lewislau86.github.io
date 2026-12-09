@@ -93,6 +93,7 @@ def sidebar(data):
         {"text": "阅读指南", "link": "/representation-learning/reading-guide"},
         {"text": "实验约定", "link": "/representation-learning/experiment-protocol"},
         {"text": "参考资料与来源", "link": "/representation-learning/references"},
+        {"text": "实验环境与代码下载", "link": "/representation-learning/setup"},
     ]}]
     number = 0
     planned = []

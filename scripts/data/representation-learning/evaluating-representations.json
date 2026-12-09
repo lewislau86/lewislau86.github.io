@@ -1,0 +1,146 @@
+{
+  "rows": {
+    "signal": [
+      {
+        "seed": 200,
+        "train_accuracy": 0.7685546875,
+        "validation": 0.775390625,
+        "validation_balanced": 0.7764044943820225,
+        "id_test": 0.7939453125,
+        "id_test_balanced": 0.7939102564102564,
+        "id_test_knn": 0.74609375,
+        "shift_test": 0.7939453125,
+        "shift_test_balanced": 0.7934971826469376,
+        "shift_test_knn": 0.75390625,
+        "covariance_rank": 1
+      },
+      {
+        "seed": 201,
+        "train_accuracy": 0.7802734375,
+        "validation": 0.78125,
+        "validation_balanced": 0.7787893283132995,
+        "id_test": 0.7861328125,
+        "id_test_balanced": 0.7865168324918042,
+        "id_test_knn": 0.7373046875,
+        "shift_test": 0.771484375,
+        "shift_test_balanced": 0.7714606150078391,
+        "shift_test_knn": 0.7470703125,
+        "covariance_rank": 1
+      },
+      {
+        "seed": 202,
+        "train_accuracy": 0.7939453125,
+        "validation": 0.7578125,
+        "validation_balanced": 0.7578892754684734,
+        "id_test": 0.76953125,
+        "id_test_balanced": 0.7700118036694514,
+        "id_test_knn": 0.75390625,
+        "shift_test": 0.7880859375,
+        "shift_test_balanced": 0.7881416064241707,
+        "shift_test_knn": 0.7685546875,
+        "covariance_rank": 1
+      }
+    ],
+    "shortcut": [
+      {
+        "seed": 200,
+        "train_accuracy": 1.0,
+        "validation": 1.0,
+        "validation_balanced": 1.0,
+        "id_test": 1.0,
+        "id_test_balanced": 1.0,
+        "id_test_knn": 1.0,
+        "shift_test": 0.0,
+        "shift_test_balanced": 0.0,
+        "shift_test_knn": 0.0,
+        "covariance_rank": 1
+      },
+      {
+        "seed": 201,
+        "train_accuracy": 1.0,
+        "validation": 1.0,
+        "validation_balanced": 1.0,
+        "id_test": 1.0,
+        "id_test_balanced": 1.0,
+        "id_test_knn": 1.0,
+        "shift_test": 0.0,
+        "shift_test_balanced": 0.0,
+        "shift_test_knn": 0.0,
+        "covariance_rank": 1
+      },
+      {
+        "seed": 202,
+        "train_accuracy": 1.0,
+        "validation": 1.0,
+        "validation_balanced": 1.0,
+        "id_test": 1.0,
+        "id_test_balanced": 1.0,
+        "id_test_knn": 1.0,
+        "shift_test": 0.0,
+        "shift_test_balanced": 0.0,
+        "shift_test_knn": 0.0,
+        "covariance_rank": 1
+      }
+    ],
+    "both": [
+      {
+        "seed": 200,
+        "train_accuracy": 1.0,
+        "validation": 1.0,
+        "validation_balanced": 1.0,
+        "id_test": 1.0,
+        "id_test_balanced": 1.0,
+        "id_test_knn": 1.0,
+        "shift_test": 0.0,
+        "shift_test_balanced": 0.0,
+        "shift_test_knn": 0.0,
+        "covariance_rank": 2
+      },
+      {
+        "seed": 201,
+        "train_accuracy": 1.0,
+        "validation": 1.0,
+        "validation_balanced": 1.0,
+        "id_test": 1.0,
+        "id_test_balanced": 1.0,
+        "id_test_knn": 1.0,
+        "shift_test": 0.0,
+        "shift_test_balanced": 0.0,
+        "shift_test_knn": 0.0,
+        "covariance_rank": 2
+      },
+      {
+        "seed": 202,
+        "train_accuracy": 1.0,
+        "validation": 1.0,
+        "validation_balanced": 1.0,
+        "id_test": 1.0,
+        "id_test_balanced": 1.0,
+        "id_test_knn": 1.0,
+        "shift_test": 0.0,
+        "shift_test_balanced": 0.0,
+        "shift_test_knn": 0.0,
+        "covariance_rank": 2
+      }
+    ]
+  },
+  "crossing_endpoints": [
+    65,
+    66,
+    67,
+    68,
+    69
+  ],
+  "protocol": {
+    "data_seeds": [
+      200,
+      201,
+      202
+    ],
+    "ridge": 0.001,
+    "knn_k": 5,
+    "train_n": 1024,
+    "validation_n": 512,
+    "test_n": 1024
+  }
+}

@@ -17,6 +17,42 @@
       {
         "text": "参考资料与来源",
         "link": "/representation-learning/references"
+      },
+      {
+        "text": "实验环境与代码下载",
+        "link": "/representation-learning/setup"
+      }
+    ]
+  },
+  {
+    "text": "第一部分 · 理解表征",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 1 章 · 从原始数据到可用表征",
+        "link": "/representation-learning/what-is-a-representation"
+      },
+      {
+        "text": "第 2 章 · 向量空间、距离与相似度",
+        "link": "/representation-learning/geometry-and-similarity"
+      },
+      {
+        "text": "第 3 章 · 低维结构与 PCA",
+        "link": "/representation-learning/low-dimensional-structure"
+      },
+      {
+        "text": "第 4 章 · 怎样判断表征是否有用",
+        "link": "/representation-learning/evaluating-representations"
+      }
+    ]
+  },
+  {
+    "text": "第二部分 · 学习表征的核心方法",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 5 章 · 自编码器与重构表征",
+        "link": "/representation-learning/autoencoders"
       }
     ]
   },
@@ -35,35 +71,9 @@
     "collapsed": true,
     "items": [
       {
-        "text": "第一部分 · 理解表征",
-        "collapsed": false,
-        "items": [
-          {
-            "text": "第 1 章 · 从原始数据到可用表征",
-            "link": "/representation-learning/what-is-a-representation"
-          },
-          {
-            "text": "第 2 章 · 向量空间、距离与相似度",
-            "link": "/representation-learning/geometry-and-similarity"
-          },
-          {
-            "text": "第 3 章 · 低维结构与 PCA",
-            "link": "/representation-learning/low-dimensional-structure"
-          },
-          {
-            "text": "第 4 章 · 怎样判断表征是否有用",
-            "link": "/representation-learning/evaluating-representations"
-          }
-        ]
-      },
-      {
         "text": "第二部分 · 学习表征的核心方法",
         "collapsed": false,
         "items": [
-          {
-            "text": "第 5 章 · 自编码器与重构表征",
-            "link": "/representation-learning/autoencoders"
-          },
           {
             "text": "第 6 章 · 去噪与鲁棒表征",
             "link": "/representation-learning/denoising-representations"

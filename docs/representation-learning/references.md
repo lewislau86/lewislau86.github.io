@@ -6,8 +6,8 @@ prev:
   text: 实验约定
   link: /representation-learning/experiment-protocol
 next:
-  text: 第 31 章 · 前沿研究
-  link: /representation-learning/frontier-research
+  text: 实验环境
+  link: /representation-learning/setup
 ---
 
 # 参考资料与来源
@@ -45,4 +45,4 @@ next:
 
 资料入口核对日期：2026 年 12 月 9 日。
 
-继续阅读：[第 31 章：前沿研究 →](./frontier-research.md)
+继续阅读：[实验环境与代码下载 →](./setup.md) · [第 31 章：前沿研究](./frontier-research.md)

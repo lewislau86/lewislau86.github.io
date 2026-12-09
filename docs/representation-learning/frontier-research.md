@@ -3,8 +3,8 @@ title: 第 31 章：前沿研究——表征学习尚未解决的六个问题
 description: 从 V-JEPA 2.1、LeJEPA、DINOv3、表征趋同、电路追踪与因果表征出发，理解研究问题、方法、证据与实践边界。
 pageClass: representation-learning-course
 prev:
-  text: 参考资料与来源
-  link: /representation-learning/references
+  text: 第 5 章 · 自编码器与重构表征
+  link: /representation-learning/autoencoders
 next: false
 ---
 
@@ -303,4 +303,4 @@ Anthropic 的 [Circuit Tracing](https://transformer-circuits.pub/2025/attributio
 8. Anthropic. **Tracing the thoughts of a large language model**。[研究导读](https://www.anthropic.com/research/tracing-thoughts-language-model)，2025-03-27；概览共享概念处理、规划案例与方法局限。
 9. Kim et al. **Towards Causal Representation Learning with Observable Sources as Auxiliaries**。[arXiv v1](https://arxiv.org/abs/2509.19058v1)，2025-09-23；重点看可辨识命题、体积保持条件与合成实验。
 
-本章为全书最后一章。第 1～30 章目前为规划提纲；继续阅读可[返回全书目录选择主线](./index.md#book-contents)，或从上面的原始论文进入研究细节。
+本章为全书最后一章。第 1～5 章已完成正文与合成 PyTorch 实验，第 6～30 章仍为规划提纲；继续阅读可[返回全书目录选择主线](./index.md#book-contents)，或从上面的原始论文进入研究细节。

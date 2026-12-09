@@ -1,0 +1,4 @@
+raw        test accuracy: 47.49% [46.19, 48.54]; parameters=3
+engineered test accuracy: 99.74% [99.61, 99.80]; parameters=3
+learned    test accuracy: 99.97% [99.90, 100.00]; parameters=85
+Protocol: fixed data; 3 initialization seeds; 400 updates; batch=128; final checkpoint.

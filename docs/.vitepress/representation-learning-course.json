@@ -5,16 +5,16 @@
     {
       "id": "foundations", "name": "理解表征", "label": "第一部分", "description": "先明确什么值得保留、怎样度量相似，以及如何验证一组向量。",
       "chapters": [
-        {"slug":"what-is-a-representation","title":"从原始数据到可用表征","status":"planned","question":"同一份数据，为什么换一种表示会改变模型的学习难度？","topics":["区分输入、人工特征、学习表征与预测头","用信息保留与任务需求解释表征选择","建立原始输入、人工特征和学习表征三条基线"],"experiment":"用含信号和干扰因素的合成数据，对比三种输入表示；明确哪些变换利用了生成先验。","prerequisites":[]},
-        {"slug":"geometry-and-similarity","title":"向量空间、距离与相似度","status":"planned","question":"距离近究竟意味着什么，归一化又改变了什么？","topics":["张量形状、批次与向量化计算","欧氏距离、内积、余弦相似度与尺度","归一化、近邻与高维空间的读图边界"],"experiment":"在同一组向量上改变尺度与归一化方式，检查近邻排序如何变化。","prerequisites":["what-is-a-representation"]},
-        {"slug":"low-dimensional-structure","title":"低维结构与 PCA","status":"planned","question":"高维数据中的主要变化，是否就是任务需要的变化？","topics":["线性子空间、投影与奇异值","PCA 的重构目标及其信息取舍","方差、标签信息与可视化的不同口径"],"experiment":"构造高方差干扰和低方差信号，比较重构误差与留出样本分类效果。","prerequisites":["geometry-and-similarity"]},
-        {"slug":"evaluating-representations","title":"怎样判断表征是否有用","status":"planned","question":"一个表征的好坏，应该由什么实验来判断？","topics":["冻结编码器、线性探针、近邻与微调","检索指标、预测指标与表征几何指标","训练、验证、测试与迁移任务的分工"],"experiment":"让同一编码器接受多种固定读出，比较指标变化，并检查数据泄漏。","prerequisites":["low-dimensional-structure"]}
+        {"slug":"what-is-a-representation","title":"从原始数据到可用表征","status":"written","experiment_status":"verified","question":"同一份数据，为什么换一种表示会改变模型的学习难度？","topics":["区分输入、人工特征、学习表征与预测头","用信息保留与任务需求解释表征选择","建立原始输入、人工特征和学习表征三条基线"],"experiment":"已验证：固定四象限数据与批次，三个初始化种子比较原始、人工和监督学习表征；非等参数量比较。","prerequisites":[]},
+        {"slug":"geometry-and-similarity","title":"向量空间、距离与相似度","status":"written","experiment_status":"verified","question":"距离近究竟意味着什么，归一化又改变了什么？","topics":["张量形状、批次与向量化计算","欧氏距离、内积、余弦相似度与尺度","归一化、近邻与高维空间的读图边界"],"experiment":"已验证：确定性向量算例，核对三种排序、单位球面恒等式、正缩放与零向量检查。","prerequisites":["what-is-a-representation"]},
+        {"slug":"low-dimensional-structure","title":"低维结构与 PCA","status":"written","experiment_status":"verified","question":"高维数据中的主要变化，是否就是任务需要的变化？","topics":["线性子空间、投影与奇异值","PCA 的重构目标及其信息取舍","方差、标签信息与可视化的不同口径"],"experiment":"已验证：三个数据种子比较一维和二维 PCA，分别记录方差、重构与岭回归探针。","prerequisites":["geometry-and-similarity"]},
+        {"slug":"evaluating-representations","title":"怎样判断表征是否有用","status":"written","experiment_status":"verified","question":"一个表征的好坏，应该由什么实验来判断？","topics":["冻结编码器、线性探针、近邻与微调","检索指标、预测指标与表征几何指标","训练、验证、测试与迁移任务的分工"],"experiment":"已验证：三个数据种子比较线性探针与近邻分类，加入相关性反转和时间标签边界检查。","prerequisites":["low-dimensional-structure"]}
       ]
     },
     {
       "id":"methods", "name":"学习表征的核心方法", "label":"第二部分", "description":"围绕重构、预测、一致性与压缩，把学习目标落实为可以比较的实验。",
       "chapters":[
-        {"slug":"autoencoders","title":"自编码器与重构表征","status":"planned","question":"能够重构输入的向量，保留了哪些任务信息？","topics":["编码器、瓶颈与解码器","重构目标与容量限制","重构质量和下游效果的分别评估"],"experiment":"固定网络预算，改变瓶颈维度，同时记录重构和冻结表征评估。","prerequisites":["evaluating-representations"]},
+        {"slug":"autoencoders","title":"自编码器与重构表征","status":"written","experiment_status":"verified","question":"能够重构输入的向量，保留了哪些任务信息？","topics":["编码器、瓶颈与解码器","重构目标与容量限制","重构质量和下游效果的分别评估"],"experiment":"已验证：固定数据与批次，三个初始化种子训练一维和二维瓶颈，分开报告重构与冻结探针，并与 PCA 对照。","prerequisites":["evaluating-representations"]},
         {"slug":"denoising-representations","title":"去噪与鲁棒表征","status":"planned","question":"通过去除扰动学习表征时，哪些变化应该被忽略？","topics":["噪声模型与干净目标","去噪目标和任务不变性","训练噪声与真实扰动的偏差"],"experiment":"固定数据，改变噪声类型与强度，分别测量去噪和下游鲁棒性。","prerequisites":["autoencoders"]},
         {"slug":"masked-modeling","title":"掩码建模与上下文学习","status":"planned","question":"遮住一部分输入，会迫使模型利用什么上下文？","topics":["掩码位置、比例与目标空间","局部重构与全局信息","图像、文本和序列中的掩码设计"],"experiment":"固定编码器与计算预算，比较随机掩码、连续块掩码和不同读出。","prerequisites":["denoising-representations"]},
         {"slug":"predictive-learning","title":"预测式表征与潜在空间","status":"planned","question":"预测输入与预测特征，分别要求表征保留什么？","topics":["上下文、目标分支与预测器","观测空间与潜在空间的预测目标","退化解与未来信息边界"],"experiment":"在合成动态数据中比较重构和预测目标，检验对未见轨迹的迁移。","prerequisites":["masked-modeling"]},
