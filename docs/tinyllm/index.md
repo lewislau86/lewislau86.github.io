@@ -27,6 +27,7 @@ pageClass: tinyllm-course
 3. **然后顺着总图从上往下搭模型（第 4～9 章）。** 文字变编号、编号变向量、注意力让向量互相看见、前馈层各自加工，最后装进 Block。
 4. **把 Block 叠深，它会训不动；第 10～12 章修好它。** 残差、初始化、归一化三件工具让深层网络稳定，再组装出完整的 TinyLLM；第 13 章把同一份代码搬到 GPU 上放大训练。
 5. **之后是预训练（第 14～26 章）、推理（第 27～34 章）、中训练（第 35～37 章）、后训练（第 38～43 章）和应用（第 44 章）。** 一个模型从零到能对话，要依次经过预训练、中训练、后训练三段；[30 分钟快速体验](./quickstart.md#base-and-chat)用 Hugging Face 上 Qwen 的一组模型说明了每一段产出的是什么。
+6. **想知道真实大模型会踩哪些 TinyLLM 踩不到的坑，读附录。** [附录 A](./incidents.md) 按事故讲经过与修法，附录 B～D 在小模型上复现能复现的部分。
 
 不要求现在就认识每个名词。遇到 MoE、μP 等，先知道它们是后续专题即可。
 
@@ -78,6 +79,10 @@ pageClass: tinyllm-course
 | [第 42 章 · DPO：直接偏好优化](./preference-alignment.md) | 从 RLHF 目标推出 DPO 损失；同一份偏好数据上和 PPO 对照；β 太小时评审分一路掉到 0、选中回答的概率一起下降；加 NLL 保住首字；隐含奖励的准确率 | [查看](/tinyllm/notebooks/preference-alignment) |
 | [第 43 章 · GRPO 与可验证奖励](./grpo.md) | 用拼音判定押韵当奖励；组内平均当基线的 GRPO；3 个种子的合格率都是先平台、后突变，从 0.16 到 0.75～0.92，却全靠同字押韵；补严规则后平台更长，学会的是“只押 eng 一个韵”；强化学习放大已有倾向，首字和原有能力一起丢掉 | [查看](/tinyllm/notebooks/grpo) |
 | [第 44 章 · LLM 和 Agent 的交互](./llm-agent-interaction.md) | 把从零训练的 TinyLLM 接到 learn-agent-rust 专题 3 的 Agent 上：对话模板加 `<system>`/`<tool>`/`<call>`，服务端把 `<call>` 后的 JSON 解析成 `tool_calls`，照 Rust 代码写的 Agent 校验协议、参数和预算；经真 HTTP 跑通两次往返；工具结果换键顺序、系统策略多一句时小模型会坏在哪里；上下文预算与外部记忆 | [查看](/tinyllm/notebooks/llm-agent-interaction) |
+| [附录 A · 真实大模型事故簿](./incidents.md) | TinyLLM 为什么踩不到大模型的坑（六个“放大器”）；PaLM 的损失尖峰、OPT 的训练日志、Llama 3 的 419 次中断、Kimi K2 的 QK-Clip、DeepSeek-V3 的 FP8 累加、梯度累积的分母、BF16 下的 RoPE、温度为 0 也不可复现、MiniMax-M1 的训推不一致、MoE 路由与熵坍缩，各自的经过、原因、修法和对应章节 | — |
+| [附录 B · 小模型复现：数值与表示](./incidents-numerics.md) | BF16 下 RoPE 的位置失真；残差流里的“标点维度”（中位数的 17～28 倍）与落在标点上的注意力；189 个从没见过的 token 的嵌入挤在一起；单独算和拼批算差最后几位，多近的平局会被翻过来 | [查看](/tinyllm/notebooks/incidents-numerics) |
+| [附录 C · 小模型复现：训练过程](./incidents-training.md) | Adam 的 ε 要和梯度的典型大小比；嵌入做不做 weight decay 在小模型上看不出差别；在权重、梯度、激活上翻转一位会留下什么痕迹，“跳过非有限步”能救哪一种 | [查看](/tinyllm/notebooks/incidents-training) |
+| [附录 D · 小模型复现：强化学习](./incidents-rl.md) | GRPO 里熵几十步塌到接近 0、模型学会“年年年年”；采样端用 BF16 输出层、INT8、INT4 时两边概率差多少，回答变长后怎样连乘放大；不一致的采样端加不加 TIS | [查看](/tinyllm/notebooks/incidents-rl) |
 
 ## 课程路线 {#roadmap}
 
@@ -169,6 +174,15 @@ Block 一叠深就训不动。残差、初始化、归一化三件工具解决�
 模型参数不动，靠往上下文里放信息让它更有用。
 
 - [第 44 章 · LLM 和 Agent 的交互](./llm-agent-interaction.md)
+
+### 附录 · 真实大模型的坑
+
+TinyLLM 太小，真实大模型训练和部署里的很多坑它踩不到。附录 A 按事故讲经过与修法，B～D 在小模型上把能复现的部分量出来。
+
+- [附录 A · 真实大模型事故簿](./incidents.md)
+- [附录 B · 小模型复现：数值与表示](./incidents-numerics.md)
+- [附录 C · 小模型复现：训练过程](./incidents-training.md)
+- [附录 D · 小模型复现：强化学习](./incidents-rl.md)
 
 ## 贯穿全书的主线选择 {#mainline-choices}
 

@@ -276,6 +276,8 @@ scheduler 先：前 3 步用的学习率 6.67e-04  1.00e-03  1.33e-03；PyTorch 
 - **多卡检查点。** 模型和优化器状态切在多张卡上时，每张卡只存自己那一份，恢复时再按同样的切法装回去（PyTorch 的 `torch.distributed.checkpoint`）。这部分放在[第 25 章](./large-model-stability.md)。
 - **多久存一次。** 存得太勤，保存本身占用训练时间；存得太稀，崩溃时丢掉的进度多。一个经典的估算是：保存一次要 $C$ 秒，平均每 $M$ 秒出一次故障，最佳间隔约为 $\sqrt{2CM}$（[Young，1974](https://dl.acm.org/doi/10.1145/361147.361115)）。大模型训练还常常把保存放到后台线程里做，训练不用停下来等。
 
+这些事在真实训练里每天都在发生。Llama 3 405B 在 16,384 张卡上训练，54 天里意外中断了 419 次，约 78% 与硬件有关，平均每 3 小时一次；OPT-175B 两个月手动重启了 35 次以上。[附录 A](./incidents.md#infrastructure) 讲了这些事故的经过，[附录 C](./incidents-training.md#sdc) 用一位翻转演示了为什么保存检查点之前要先检查参数是否都是有限数。
+
 ## 动手实验
 
 1. **换成 `shuffle=True`。** 把 `EpochShuffle` 换成 `DataLoader(..., shuffle=True, generator=g)`。要逐位恢复，检查点里要多存什么？恢复时怎样跳过这个 epoch 已经用过的 batch？

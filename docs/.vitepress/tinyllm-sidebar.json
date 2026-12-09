@@ -255,5 +255,27 @@
       }
     ],
     "collapsed": false
+  },
+  {
+    "text": "附录 · 真实大模型的坑",
+    "items": [
+      {
+        "text": "附录 A · 真实大模型事故簿",
+        "link": "/tinyllm/incidents"
+      },
+      {
+        "text": "附录 B · 小模型复现：数值与表示",
+        "link": "/tinyllm/incidents-numerics"
+      },
+      {
+        "text": "附录 C · 小模型复现：训练过程",
+        "link": "/tinyllm/incidents-training"
+      },
+      {
+        "text": "附录 D · 小模型复现：强化学习",
+        "link": "/tinyllm/incidents-rl"
+      }
+    ],
+    "collapsed": false
   }
 ]

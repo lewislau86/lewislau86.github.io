@@ -84,6 +84,9 @@ ARTIFACTS = {
     ("preference-alignment", "preference_alignment_log.json"): ROOT / "scripts/data/tinyllm-preference-alignment-log.json",
     ("grpo", "grpo_log.json"): ROOT / "scripts/data/tinyllm-grpo-log.json",
     ("llm-agent-interaction", "llm-agent-interaction_log.json"): ROOT / "scripts/data/tinyllm-llm-agent-interaction-log.json",
+    ("incidents-numerics", "incidents_numerics_log.json"): ROOT / "scripts/data/tinyllm-incidents-numerics-log.json",
+    ("incidents-training", "incidents_training_log.json"): ROOT / "scripts/data/tinyllm-incidents-training-log.json",
+    ("incidents-rl", "incidents_rl_log.json"): ROOT / "scripts/data/tinyllm-incidents-rl-log.json",
     ("initialization-and-residuals", "initialization_residuals_log.json"): ROOT / "scripts/data/tinyllm-initialization-residuals-log.json",
 }
 

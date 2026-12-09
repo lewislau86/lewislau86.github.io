@@ -292,6 +292,8 @@ pageClass: tinyllm-course
 
 这个实验的边界：训练集只有 300 多首、训练 200 步，是专门造出来的“能背下来”的设定；每个评估集的损失是在整个集合上算一遍得到的，3 个种子。第 12 章的基线（5419 首、300 步、还没开始背）验证集 291 首里只有 2 首近亲，约占 0.7%；即使按本实验第 200 步那样 5.3 nats 的差距估算，也最多拉低 0.04，而第 12 章的模型还没开始背书，实际影响应该小得多。模型越大、训练遍数越多，泄漏的影响越大，这也是[第 13 章](./gpu-training.md)在 GPU 上放大之前要先把数据查一遍的原因。
 
+放到真实的大模型上，这件事有一个专门的名字：**基准污染**（benchmark contamination）。预训练语料从整个网页上抓取，公开评测集的题目和答案早就被人贴到了论坛、题库和代码仓库里，于是“验证集”的近亲混进了训练集，和本节的设定一模一样。区别只在于规模放大了两件事：大模型背得更多（[Carlini 等，2022](https://arxiv.org/abs/2202.07646)发现模型越大，能逐字复述的训练数据越多），而语料大到没人能逐条看。所以大模型的技术报告通常要附一节污染分析，例如 [GPT-3](https://arxiv.org/abs/2005.14165) 用 13 个词的重合去查。这种查法只抓得到逐字相同的片段，会漏掉近亲：[Yang 等（2023）](https://arxiv.org/abs/2311.04850)把测试题换个说法、翻译一遍再混进训练集，n-gram 检查全部查不出来，一个 130 亿参数的模型就能在 MMLU 上刷出接近 GPT-4 的分数。第 5 节查出的那些同一首诗的不同版本，就是唐诗版的“换个说法”。
+
 ## 7. 从诗到 batch
 
 数据干净了，下面回到第 12 章的基线数据（前 6000 首里的训练集），看看诗怎么变成模型吃的 batch。先看每首诗切成 token 有多长：
@@ -508,6 +510,7 @@ TinyLLM 的数据管线是：从 chinese-poetry 固定版本的《全唐诗》�
 
 - [Deduplicating Training Data Makes Language Models Better，Lee 等，2021](https://arxiv.org/abs/2107.06499)（精确与近重复去重、训练集与验证集之间的重叠）
 - [On the Resemblance and Containment of Documents，Broder，1997](https://doi.org/10.1109/SEQUEN.1997.666900)（用 shingle 重合度定义“相似”和“包含”，MinHash 的起点）
+- [Rethinking Benchmark and Contamination for Language Models with Rephrased Samples，Yang 等，2023](https://arxiv.org/abs/2311.04850)（改写过的测试题能绕过 n-gram 去污染）· [Quantifying Memorization Across Neural Language Models，Carlini 等，2022](https://arxiv.org/abs/2202.07646)（模型越大，背下的训练数据越多）
 - [The Llama 3 Herd of Models，Llama 团队，2024](https://arxiv.org/abs/2407.21783)（预训练时的文档掩码、数据清洗与混合）
 - [Scaling Data-Constrained Language Models，Muennighoff 等，2023](https://arxiv.org/abs/2305.16264)（数据重复多少遍还划算）
 - [Unsupervised Cross-lingual Representation Learning at Scale，Conneau 等，2019](https://arxiv.org/abs/1911.02116)（多语言数据的温度采样）

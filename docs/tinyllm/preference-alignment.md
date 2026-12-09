@@ -109,7 +109,7 @@ DPO 的损失只要求“选中比落选的对数概率比值大”，并不要�
 DPO β=0.1 + NLL 评审 1.94  意象字 1.61  堆砌 3%  首字对 0.24  KL  11.1
 ```
 
-- **两边都在降，只是落选的降得更多。** 300 步后，选中回答的对数概率比 SFT 低了 48.8（一首绝句二三十个 token，平均每个 token 低约 2），落选的低了 57.2，差从 0 拉开到 8.4，损失确实在下降。可是“选中”的回答在模型看来也越来越不可能了：概率被挪到了偏好数据里根本没有的回答上，第 3 节那些句子长短错乱的回答就是从这里来的。[Smaug（DPO-Positive）](https://arxiv.org/abs/2402.13228)从理论上说明了标准 DPO 会降低选中回答的概率，并发现选中、落选两个回答越相近，这种现象越严重。
+- **两边都在降，只是落选的降得更多。** 300 步后，选中回答的对数概率比 SFT 低了 48.8（一首绝句二三十个 token，平均每个 token 低约 2），落选的低了 57.2，差从 0 拉开到 8.4，损失确实在下降。可是“选中”的回答在模型看来也越来越不可能了：概率被挪到了偏好数据里根本没有的回答上，第 3 节那些句子长短错乱的回答就是从这里来的。[Smaug（DPO-Positive）](https://arxiv.org/abs/2402.13228)从理论上说明了标准 DPO 会降低选中回答的概率，并发现选中、落选两个回答越相近，这种现象越严重。[Razin 等（2024）](https://arxiv.org/abs/2410.08847)把它叫作 likelihood displacement，并给出了一个更危险的后果：被挪走的概率可能落到**意思相反**的回答上。他们用 DPO 训练模型拒绝不安全的请求，拒绝率反而下降了；按隐藏表示的相似度找出“选中、落选太像”的样本并去掉，就能缓解。在唐诗上，概率挪到的是“句子长短错乱”的回答；在安全对齐里，挪到的可能是“照做”。
 - **加上 NLL：拴住选中回答的概率。** 选中只降了 8.0，落选降了 9.8，评审分 1.94，几乎不堆砌（3%），首字对 0.24，KL 11.1。它比 β=1 保守：评审分没有 β=1 高，但其他能力保住得多。[Iterative RPO](https://arxiv.org/abs/2404.19733)在推理任务上用的就是“DPO + NLL”，作者说这一项是关键；TRL 里写成 `loss_type=["sigmoid", "sft"]`。
 
 ## 5. 常见变体
@@ -200,6 +200,7 @@ TinyLLM 做偏好对齐用<strong>DPO</strong>：从 SFT 模型出发，参考�
 - [Direct Preference Optimization: Your Language Model is Secretly a Reward Model，Rafailov 等，2023](https://arxiv.org/abs/2305.18290)
 - [A General Theoretical Paradigm to Understand Learning from Human Preferences（IPO），Azar 等，2023](https://arxiv.org/abs/2310.12036) · [KTO，Ethayarajh 等，2024](https://arxiv.org/abs/2402.01306) · [SimPO，Meng 等，2024](https://arxiv.org/abs/2405.14734)
 - [Smaug: Fixing Failure Modes of Preference Optimisation with DPO-Positive，Pal 等，2024](https://arxiv.org/abs/2402.13228)
+- [Unintentional Unalignment: Likelihood Displacement in Direct Preference Optimization，Razin 等，2024](https://arxiv.org/abs/2410.08847)
 - [Iterative Reasoning Preference Optimization，Pang 等，2024](https://arxiv.org/abs/2404.19733)
 - [TRL 文档：DPO Trainer](https://github.com/huggingface/trl/blob/v1.18.2/docs/source/dpo_trainer.md)
 

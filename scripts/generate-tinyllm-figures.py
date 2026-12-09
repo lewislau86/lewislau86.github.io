@@ -5418,6 +5418,153 @@ def agent_results():
               "系统策略多一句，两个种子通过率为 0。后两根不改格式，把这 100 份按有没有备注拆开：有备注的 27 份平均 0.67，没备注的 73 份 0.93。")
 
 
+# ---------- 附录：真实大模型的坑 ----------
+
+def incidents_overview():
+    cols = [("预训练：数值与稳定", BLUE, [("PaLM 540B，2022", "约 20 次损失尖峰：回滚 100 步、跳过 200～500 个 batch"),
+                                       ("Kimi K2，2025", "Muon 下注意力分数破千，MLA 加不了 QK Norm → QK-Clip"),
+                                       ("DeepSeek-V3，2024", "FP8 矩阵乘只累加约 14 位 → 每 128 个数提到 FP32")]),
+            ("基础设施与工程", TEAL, [("OPT-175B，2022", "两个月 35 次以上手动重启，换下 100 多台机器"),
+                                  ("Llama 3 405B，2024", "54 天 419 次意外中断，约 78% 与硬件有关"),
+                                  ("transformers，2024", "梯度累积的分母放错，损失照降、不报错")]),
+            ("推理与部署", ORANGE, [("长上下文训练，2024", "BF16 里算 RoPE，相对位置失真，大海捞针失败"),
+                                ("推理服务，2025", "温度为 0 仍不可复现：内核随批大小换归约顺序"),
+                                ("LLM.int8()，2022", "约 6.7B 起离群特征成片出现，朴素 INT8 失效")]),
+            ("后训练：强化学习", RED, [("MiniMax-M1，2025", "训练端与推理端概率对不上，LM head 提到 FP32"),
+                                  ("GSPO（Qwen），2025", "MoE 更新一步路由就变，GRPO 要靠路由重放"),
+                                  ("推理模型的 RL，2025", "熵在训练早期迅速塌到接近 0，探索停止")])]
+    body = text(480, 36, "真实大模型事故簿：每一件都对应一个放大器（规模、时长、卡数、精度、系统不一致）", 18, weight="bold")
+    for i, (title, color, cards) in enumerate(cols):
+        x = 18 + i * 236
+        body += box(x, 58, 222, 40, SOFT[color], color) + text(x + 111, 84, title, 15, color, "bold")
+        for j, (who, what) in enumerate(cards):
+            y = 112 + j * 104
+            body += box(x, y, 222, 92, "#ffffff", "#cbd5e1")
+            body += text(x + 12, y + 24, who, 13.5, color, "bold", anchor="start")
+            words, lines, cur = what, [], ""
+            for ch in words:
+                cur += ch
+                if len(cur) >= 15 and ch in "，、：→ " or len(cur) >= 17:
+                    lines.append(cur); cur = ""
+            if cur:
+                lines.append(cur)
+            for k, ln in enumerate(lines[:3]):
+                body += text(x + 12, y + 48 + k * 19, ln, 12.5, INK, anchor="start")
+    body += text(480, 438, "附录 B～D 在 16 万参数的代理模型上复现其中可复现的部分；附录 A 讲每件事的经过，并链接回各章的原理", 13, GRAY)
+    svg("incidents-overview.svg", "真实大模型事故簿总览",
+        "四列：预训练数值（PaLM 损失尖峰、Kimi K2 QK-Clip、DeepSeek-V3 FP8 累加精度），基础设施（OPT-175B 重启、Llama 3 中断统计、梯度累积分母 bug），"
+        "推理（BF16 RoPE、批不变性、INT8 离群特征），后训练（MiniMax-M1 训推不一致、GSPO 的 MoE 路由、RL 熵坍缩）。", 456, body)
+
+
+def incidents_rope():
+    log = _p8_log("incidents-numerics")
+    if log is None:
+        return
+    r = log["rope"]
+    fig, ax = plt.subplots(figsize=(9.5, 4.7), layout="constrained")
+    for (name, errs), color in zip(r["error"].items(), (TEAL, ORANGE, RED)):
+        label = name + "（低于 1e-4 的画在 1e-4）" if name == "全程 FP32" else name
+        ax.plot(r["positions"], [max(e, 1e-4) for e in errs], "o-", color=color, lw=2, label=label)
+    ax.axhline(r["ref_abs"], color=GRAY, ls="--", lw=1)
+    ax.text(r["positions"][0], r["ref_abs"] * 1.35, f"注意力分数本身的平均大小 {r['ref_abs']:.1f}", color=GRAY, fontsize=11)
+    ax.set_xscale("log", base=2)
+    ax.set_xticks([16, 256, 4096, 65536], ["16", "256", "4096", "65536"])
+    ax.set_yscale("log")
+    ax.set_ylim(5e-5, 20)
+    ax.set_xlabel("绝对位置（相对距离固定为 3）")
+    ax.set_ylabel("分数的平均误差（对数刻度）")
+    ax.set_title("同一对 q、k 放到越来越远的位置：分数本该不变", fontsize=13)
+    ax.legend(fontsize=11, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=3, frameon=False)
+    ax.grid(alpha=0.2)
+    e = r["error"]
+    save_plot(fig, "incidents-rope-bf16.svg", "BF16 下的 RoPE",
+              f"256 对随机 q、k，相对距离 3，绝对位置从 16 到 131072。全程 FP32 的误差在 0.001 以下；角度用 FP32、旋转用 BF16 时误差稳定在约 0.02；"
+              f"位置本身也用 BF16 时，256 以后误差迅速变大，1024 以后约 3.06，和分数本身的平均大小 {r['ref_abs']:.1f} 同一量级，相对距离的信息基本丢了。")
+
+
+def incidents_massive():
+    log = _p8_log("incidents-numerics")
+    if log is None:
+        return
+    m = log["massive"]
+    fig, ax = plt.subplots(figsize=(10, 4.0), layout="constrained")
+    dims = range(len(m["per_dim_punct"]))
+    ax.bar([d - 0.2 for d in dims], m["per_dim_other"], width=0.4, color=BLUE, label="普通的字")
+    ax.bar([d + 0.2 for d in dims], m["per_dim_punct"], width=0.4, color=ORANGE, label="，。和 <eos>")
+    ax.annotate(f"第 {m['dim']} 维", (m["dim"] + 0.2, m["per_dim_punct"][m["dim"]]), xytext=(m["dim"] + 6, m["per_dim_punct"][m["dim"]] * 0.9),
+                arrowprops={"arrowstyle": "->", "color": INK}, fontsize=12)
+    ax.set_xlabel("残差流的维度（最后一层之后，种子 0）")
+    ax.set_ylabel("平均绝对值")
+    ax.legend(fontsize=11)
+    ax.grid(alpha=0.2, axis="y")
+    top = m["per_dim_punct"][m["dim"]]
+    save_plot(fig, "incidents-massive.svg", "残差流里的一个大维度",
+              f"种子 0 的代理模型，最后一层之后残差流 64 个维度的平均绝对值，蓝色是普通的字，橙色是逗号、句号和 <eos>。"
+              f"标点的残差向量在大多数维度上都比普通的字大，第 {m['dim']} 维最突出，平均绝对值约 {top:.0f}；普通的字在这一维约 {m['per_dim_other'][m['dim']]:.0f}。")
+
+
+def incidents_sdc():
+    log = _p8_log("incidents-training")
+    if log is None:
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(13, 4.2), layout="constrained")
+    names = ["不注入", "权重 第 30 位", "激活 第 30 位", "梯度 第 30 位", "激活 第 30 位 + 跳过非有限步", "权重 第 30 位 + 跳过非有限步"]
+    colors = [GRAY, RED, ORANGE, BLUE, TEAL, PURPLE]
+    lo, hi = 100, 160
+    for name, color in zip(names, colors):
+        h = log["sdc"][name]
+        ys = [v if v == v and abs(v) < 50 else None for v in h["loss"][lo:hi]]
+        axes[0].plot(range(lo, hi), [np.nan if v is None else v for v in ys], "-", color=color, lw=1.8, label=name)
+        g = [np.nan if v is None else v for v in h["grad_norm"][lo:hi]]
+        axes[1].plot(range(lo, hi), g, "-", color=color, lw=1.8)
+        bad = [i for i, v in enumerate(h["grad_norm"][lo:hi]) if v is None]
+        if bad:
+            row = names.index(name)
+            axes[1].plot([lo + bad[0]], [2.5 - 0.13 * row], "x", color=color, ms=9, mew=2.5)
+            axes[1].text(lo + bad[0] + 1.5, 2.5 - 0.13 * row, name, color=color, fontsize=9.5, va="center")
+    for ax in axes:
+        ax.axvline(120, color=GRAY, ls=":", lw=1)
+        ax.set_xlabel("训练步数")
+        ax.grid(alpha=0.2)
+    axes[0].set_ylim(4.8, 7.2)
+    axes[0].set_title("训练损失（断开的地方是 NaN）", fontsize=12)
+    axes[0].legend(fontsize=9.5, loc="upper left")
+    axes[1].set_ylim(0, 2.6)
+    axes[1].set_title("梯度范数（× 标在第一次出现 NaN 或 inf 的那一步）", fontsize=12)
+    save_plot(fig, "incidents-sdc.svg", "第 120 步翻转一位以后",
+              "左：训练损失。权重指数最高位翻转后损失在第 120 步跳到 6.93，下一步变成 NaN；激活翻转时第 120 步损失正常，下一步变成 NaN；"
+              "梯度翻转时损失几乎不变；激活翻转加上“梯度范数不是有限数就跳过这一步”后，曲线和不注入几乎重合；权重翻转加跳过，损失停在 6.93 不动。"
+              "右：梯度范数，× 标出各情况第一次不是有限数的那一步，都在第 120 步：梯度翻转得到 inf，被裁剪吞掉；激活翻转和权重翻转得到 NaN。")
+
+
+def incidents_rl():
+    log = _p8_log("incidents-rl")
+    if log is None:
+        return
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4.7), layout="constrained")
+    for seed, h in log["entropy"].items():
+        xs = list(range(10, len(h) + 1, 10))
+        axes[0].plot(xs, _smooth([x["reward"] for x in h]), "-", color=TEAL, alpha=0.5 + 0.2 * int(seed), lw=1.8, label=f"种子 {seed}")
+        axes[1].plot(range(len(h)), [x["entropy"] for x in h], "-", color=BLUE, alpha=0.5 + 0.2 * int(seed), lw=1.8, label=f"种子 {seed}")
+    axes[0].set_title("采样端和训练端一致：训练时的奖励", fontsize=12)
+    axes[1].set_title("同一批训练的策略熵（nats）", fontsize=12)
+    for seed, h in enumerate(log["offpolicy"]["INT4 + TIS"]):
+        color = RED if seed == 2 else GRAY
+        xs = list(range(10, len(h) + 1, 10))
+        axes[2].plot(xs, _smooth([x["reward"] for x in h]), "-", color=color, lw=2, label=f"INT4 + TIS 种子 {seed}：奖励")
+        if seed == 2:
+            axes[2].plot(xs, _smooth([x["mismatch"] * 4 for x in h]), "--", color=color, lw=1.5, label="种子 2：每个 token 的不一致 × 4")
+    axes[2].set_title("采样端 INT4、加 TIS：训练时（采样端）的奖励", fontsize=12)
+    for ax in axes:
+        ax.set_xlabel("GRPO 步数")
+        ax.grid(alpha=0.2)
+    axes[0].legend(fontsize=9, loc="lower right")
+    axes[1].legend(fontsize=9, loc="upper right")
+    axes[2].legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, frameon=False)
+    save_plot(fig, "incidents-rl.svg", "GRPO 的熵与训推不一致",
+              "左：采样端与训练端一致时 3 个种子的训练奖励，60 步以后都接近 1。中：策略熵从约 5 降到 0.03～1.4。"
+              "右：采样端用 INT4、加截断重要性采样时 3 个种子的训练奖励；种子 2（红）在 90 步附近到 0.95 以后迅速回落，红色虚线是它每个 token 的不一致（放大 4 倍），在 90 步以后跟着上升。")
+
 # ---------- 2026-11 评审补充的结构示意图 ----------
 
 def line(x1, y1, x2, y2, color=GRAY, width=2, dash=False):
@@ -6542,7 +6689,8 @@ def main():
                lm_targets_mask, adam_step, wsd_branches, bf16_rounding, rng_timeline,
                eval_checklist_flow, tensor_parallel_swiglu, activation_recompute, expert_parallel, sampling_pipeline,
                roofline, chunked_prefill_timeline, gpu_memory_hierarchy, quant_grouping, quant_mapping,
-               residual_scaling):
+               residual_scaling,
+               incidents_overview, incidents_rope, incidents_massive, incidents_sdc, incidents_rl):
         fn()
     print("figures written to", OUT)
 

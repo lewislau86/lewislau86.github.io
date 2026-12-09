@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 44 章：LLM 和 Agent 的交互
 
-[课程总览](./index.md) · [上一章](./grpo.md)
+[课程总览](./index.md) · [上一章](./grpo.md) · [下一篇：附录 A](./incidents.md)
 
 ::: tip 本章学习目标
 能说清一次工具调用里哪些事归模型、哪些归 Agent、哪些归推理服务；能写出服务端的四步：用对话模板渲染消息、生成、把 `<call>` 开头的输出解析成 `tool_calls`、按协议返回；能对照 learn-agent-rust 的 Agent 循环，说出调用 id 怎样配对、参数在哪里校验、什么时候停；能用实验说明“格式”对小模型有多要紧；知道跨会话的记忆为什么要存在模型外、怎样回到上下文。
@@ -341,4 +341,4 @@ TinyLLM 和 Agent 之间<strong>只通过 Chat Completions 的 JSON 消息交互
 - [Model Context Protocol](https://modelcontextprotocol.io/)（learn-agent-rust [第 32 章](/learn-agent-rust/mcp-tools)把 MCP 工具接进 Agent）
 - [MemGPT，Packer 等，2023](https://arxiv.org/abs/2310.08560) · [LongMemEval，Wu 等，2024](https://arxiv.org/abs/2410.10813)
 
-TinyLLM 课程到这里结束：从第 1 章的一个能续写的小模型出发，拆开了分词、注意力、训练、推理、中训练和后训练，最后接上了 Agent。模型这一侧始终只做一件事：读 token、写 token；能做多少事，取决于训练教会了它什么格式，以及包在外面的程序怎样用它。想继续往 Agent 一侧走，可以接着读 [learn-agent-rust](/learn-agent-rust/)；回到[课程总览](./index.md)。
+TinyLLM 课程到这里结束：从第 1 章的一个能续写的小模型出发，拆开了分词、注意力、训练、推理、中训练和后训练，最后接上了 Agent。模型这一侧始终只做一件事：读 token、写 token；能做多少事，取决于训练教会了它什么格式，以及包在外面的程序怎样用它。想继续往 Agent 一侧走，可以接着读 [learn-agent-rust](/learn-agent-rust/)；想知道真实的大模型在训练和部署中会踩哪些 TinyLLM 踩不到的坑，读[附录 A：真实大模型事故簿](./incidents.md)；或者回到[课程总览](./index.md)。

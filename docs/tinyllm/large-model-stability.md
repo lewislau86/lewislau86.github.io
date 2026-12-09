@@ -90,6 +90,13 @@ pageClass: tinyllm-course
 
 这对大模型意味着什么？大模型上最佳学习率是多少，事先并不知道；而且同样的学习率，模型越大越容易越界（Wortsman 等人发现，模型越大，出现这种失控的学习率越小）。把“能用的学习率范围”拓宽，就是给大模型训练留出安全余量。这也是很多新模型都加 QK Norm 的原因：[ViT-22B](https://arxiv.org/abs/2302.05442) 加它就是为了解决注意力分数发散；OLMo 2 把 QK Norm、z-loss 以及其他几项改动一起用上，把一条满是损失尖峰的训练曲线变得平滑（[OLMo 团队，2024](https://arxiv.org/abs/2501.00656)）。
 
+QK Norm 并不是唯一的办法，真实模型里还有两种做法值得知道：
+
+- **软截断（soft-capping）。** [Gemma 2](https://arxiv.org/abs/2408.00118) 不去管 q、k 的长度，而是直接把分数压进一个范围：$s \mapsto c\cdot\tanh(s/c)$，注意力分数用 $c=50$，最终的输出 logits 用 $c=30$。分数小时几乎不变，分数大时被平滑地压在 $\pm c$ 以内。它同时管了本节的两种失控，但要在 softmax 之前多做一步逐元素运算，和 FlashAttention 这类融合内核（[第 29 章](./attention-kernels.md)）配合起来麻烦；到了 [Gemma 3](https://arxiv.org/abs/2503.19786)，它被换回了 QK Norm。
+- **训练时直接裁剪权重（QK-Clip）。** [Kimi K2](https://arxiv.org/abs/2507.20534) 用 Muon 优化器代替 AdamW，发现注意力分数失控得更厉害：一个激活 90 亿、总共 530 亿参数的中等规模实验里，最大分数很快超过 1000，随之出现损失尖峰。它用的 MLA 注意力在推理时不显式存每个头的 K，没法直接加 QK Norm。于是他们换了个位置下手：每一步更新之后，量每个头的最大注意力分数，超过阈值 $\tau=100$ 的头，把它的 $W_q$、$W_k$ 按比例缩小，让分数回到阈值以内。整个预训练（15.5 万亿 token）前 7 万步里，有 12.7% 的头至少被裁过一次；之后分数自己回落，裁剪不再触发，全程没有出现损失尖峰。
+
+这两个例子说明的是同一件事：注意力分数会不会失控，和学习率、优化器、注意力结构都有关，换了其中一样，原来的对策可能就不适用，要重新量一遍本节的两个“尺度”。
+
 TinyLLM 的主线仍然**不加** QK Norm（[第 6 章](./self-attention.md#qk-norm)讲过原因：它会改变注意力的表达方式，对长上下文有影响）；把模型放大、或者学习率不得不往上推时，再加上它，并重新评估。
 
 ## 3. 深度：残差缩放与 DeepNorm
@@ -259,8 +266,8 @@ ZeRO-3 / FSDP：再切参数    参数    1.8 GB  梯度    1.8 GB  优化器   
 
 | 现象 | 常见对策 | 本课在哪里讲过 |
 | --- | --- | --- |
-| 注意力分数越来越大 | QK Norm | 本章第 2 节，[第 6 章](./self-attention.md#qk-norm) |
-| 输出 logits 漂移 | z-loss | [第 15 章](./language-model-loss.md)，本章第 2 节 |
+| 注意力分数越来越大 | QK Norm；不能加 QK Norm 时用软截断或 QK-Clip | 本章第 2 节，[第 6 章](./self-attention.md#qk-norm) |
+| 输出 logits 漂移 | z-loss；软截断 | [第 15 章](./language-model-loss.md)，本章第 2 节 |
 | 损失偶尔尖峰 | 梯度裁剪；较小的 $\beta_2$（如 0.95）；退回检查点、跳过附近的数据 | [第 20 章](./gradient-stability.md)，[第 21 章](./training-loop.md) |
 | 训练初期发散 | 更长的 warmup；较小的峰值学习率 | [第 17 章](./learning-rate.md) |
 | 换尺寸后学习率不对 | μP；或者按随规模变化的经验规律重新扫 | 本章第 4 节，[第 23 章](./hyperparameter-tuning.md) |
@@ -269,6 +276,8 @@ ZeRO-3 / FSDP：再切参数    参数    1.8 GB  梯度    1.8 GB  优化器   
 | 数据里有大量重复片段 | 训练前过滤 | [第 14 章](./data-pipeline.md) |
 
 最重要的一条仍然是监测（[第 20 章](./gradient-stability.md)第 9 节）：梯度范数、注意力分数和输出 logits 的大小、各层激活的大小，都应该随训练一起记录。很多失控在损失尖峰出现之前，就已经在这些量上露出了苗头。
+
+这张表里的每一行，背后都有真实训练里踩过的坑：PaLM 的二十次损失尖峰、OLMo 2 的重复片段、Kimi K2 在 Muon 下破千的注意力分数……[附录 A](./incidents.md) 按事故把它们讲了一遍，附录 B～D 在小模型上复现了其中能复现的部分。
 
 ## 动手实验
 
@@ -350,6 +359,8 @@ TinyLLM 的主线保持基础的 Pre-RMSNorm 配置和第 10 章的残差输出�
 - [Scaling Vision Transformers to 22 Billion Parameters，Dehghani 等，2023](https://arxiv.org/abs/2302.05442)（用 QK Norm 解决注意力分数发散）
 - [2 OLMo 2 Furious，OLMo 团队，2024](https://arxiv.org/abs/2501.00656)（QK Norm、z-loss 等一整套稳定性配方）
 - [PaLM: Scaling Language Modeling with Pathways，Chowdhery 等，2022](https://arxiv.org/abs/2204.02311)（z-loss 与损失尖峰）
+- [Gemma 2，Gemma 团队，2024](https://arxiv.org/abs/2408.00118)（注意力分数与输出 logits 的软截断）· [Gemma 3，2025](https://arxiv.org/abs/2503.19786)（换回 QK Norm）
+- [Kimi K2: Open Agentic Intelligence，Kimi 团队，2025](https://arxiv.org/abs/2507.20534)（Muon 下的注意力分数失控与 QK-Clip）
 - [DeepNet: Scaling Transformers to 1,000 Layers，Wang 等，2022](https://arxiv.org/abs/2203.00555)
 - [Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer，Yang 等，2022](https://arxiv.org/abs/2203.03466)（μP）
 - [MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies，Hu 等，2024](https://arxiv.org/abs/2404.06395)（用 μP 在小模型上确定超参数）

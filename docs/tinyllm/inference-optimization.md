@@ -94,6 +94,8 @@ INT8 只把权重压到原来的 0.55，而不是四分之一：TinyLLM 的词�
 
 INT8 的验证损失几乎不变（差 0.0001），但贪心输出有 16 个请求和 FP32 不完全一样：只要某一步最可能的两个 token 分数很接近，量化误差就可能让它们换位，后面的文本就分岔了（第 30 章的“一致率”）。所以 INT8 这一项不能要求“输出不变”，它对齐的是 INT8 模型自己的贪心输出，质量另外看验证损失。
 
+不量化也会有同样的事。推理服务里，一个请求和谁拼在同一批，会改变矩阵乘、注意力内核的切分和归约顺序，logits 差最后几位；某一步前两名分数恰好很近，就换了一个 token。Thinking Machines 用 Qwen3-235B 在温度 0 下请求同一个提示 1000 次，得到 80 种不同的回答（[附录 A](./incidents.md#nondeterminism)）。本章的引擎用 FP32、在 CPU 上，[附录 B](./incidents-numerics.md#batch-invariance) 量到单独算和拼批算只差约 1e-6，翻不动任何 token；误差一旦到 BF16 的量级，长回答几乎一定会分叉。
+
 指标和第 32、33 章相同：TTFT 中位、TPOT 中位、最长卡顿（一个请求相邻两个 token 的最长间隔）、吞吐、goodput（TTFT 不超过 20 个单位、TPOT 不超过 1.5 个单位的请求才算），再加上 KV 平均占用的位置数和每份请求流的前向次数。
 
 <<< @/public/tinyllm/code/inference-optimization.py#metrics
