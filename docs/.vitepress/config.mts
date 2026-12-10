@@ -25,7 +25,7 @@ export default defineConfig({
         text: '深度学习',
         activeMatch: '^/(tinyllm|moe-handbook-zh|understanding-deep-learning|representation-learning)/',
         items: [
-          { text: '理解深度学习', link: '/understanding-deep-learning/' },
+          { text: '理解深度学习', link: '/understanding-deep-learning/book/', target: '_self' },
           { text: 'TinyLLM', link: '/tinyllm/' },
           { text: '表征学习', link: '/representation-learning/' },
           { text: 'MoE 手册', link: '/moe-handbook-zh/', target: '_self' }
@@ -72,7 +72,7 @@ export default defineConfig({
         text: '深度学习 · 从基础到进阶',
         collapsed: false,
         items: [
-          { text: '理解深度学习', link: '/understanding-deep-learning/' },
+          { text: '理解深度学习', link: '/understanding-deep-learning/book/', target: '_self' },
           { text: 'TinyLLM · 从零搭建语言模型', link: '/tinyllm/' },
           { text: '深度表征学习工程实践', link: '/representation-learning/' },
           { text: '终极 MoE 训练手册', link: '/moe-handbook-zh/', target: '_self' }
