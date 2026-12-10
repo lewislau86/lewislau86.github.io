@@ -142,5 +142,13 @@
     "train_n": 1024,
     "validation_n": 512,
     "test_n": 1024
+  },
+  "reader_walkthrough": {
+    "validation_loss": {
+      "0": 0.6931471805599453,
+      "20": 0.22306396783846846
+    },
+    "selected_steps": 20,
+    "final_test_accuracy": 1.0
   }
 }

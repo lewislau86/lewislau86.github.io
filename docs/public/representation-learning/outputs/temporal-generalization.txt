@@ -1,0 +1,9 @@
+入门核对：{"input": [-1.0, 1.0], "mse": 4.0, "prediction": [-1.0, 1.0], "target": [1.0, -1.0]}
+walk-forward val=3, test=4, chosen=400: MSE 3.256312 [3.240234, 3.265904]; balanced direction 0.776950 [0.773991, 0.782867]
+walk-forward val=4, test=5, chosen=100: MSE 2.730214 [2.715437, 2.751605]; balanced direction 0.696569 [0.687979, 0.702833]
+walk-forward val=5, test=6, chosen=400: MSE 3.741961 [3.737725, 3.744817]; balanced direction 0.715293 [0.711074, 0.720567]
+asset_A_day6: MSE(bps^2) 3.741961 [3.737725, 3.744817]; balanced direction 0.715293 [0.711074, 0.720567]; flat=68/369
+asset_B_day6: MSE(bps^2) 2.384977 [2.381338, 2.392096]; balanced direction 0.775521 [0.775348, 0.775867]; flat=77/369
+high_noise_day7: MSE(bps^2) 13.056189 [13.044686, 13.073376]; balanced direction 0.591168 [0.578962, 0.598046]; flat=36/369
+reversed_day8: MSE(bps^2) 9.526109 [9.499302, 9.546598]; balanced direction 0.260281 [0.259162, 0.262451]; flat=68/369
+Protocol: expanding train, validation-only choice100/400; 3 initializations; held-out assetB uses seed2800; final model fixed for all stresses; no refitting on test, no trading PnL

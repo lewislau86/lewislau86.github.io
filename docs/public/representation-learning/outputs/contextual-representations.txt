@@ -1,0 +1,6 @@
+入门核对：{"masked_mean": [0.5, 0.5], "naive_mean": [3.3333333333333335, 3.3333333333333335]}
+layer0: bank=0.500000, cls=0.500000, mean=1.000000, naive_mean=1.000000
+layer1: bank=1.000000, cls=1.000000, mean=1.000000, naive_mean=1.000000
+layer2: bank=1.000000, cls=1.000000, mean=1.000000, naive_mean=1.000000
+Padding composition: masked mean max difference=8.345e-07; naive mean max difference=0.791697
+Protocol: 12 labeled train / 8 held-out template sentences; fixed ridge1.0; layer0 includes position/type/LayerNorm; single frozen checkpoint

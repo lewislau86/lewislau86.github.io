@@ -1,0 +1,8 @@
+入门核对：{"final_state": 4.25, "states": [1.0, 2.5, 4.25]}
+random_frozen: MSE(bps^2) 3.688697 [3.520272, 3.921588]; balanced direction 0.678233 [0.661938, 0.688257]; pre/supervised updates=0/150
+scratch150: MSE(bps^2) 3.647192 [3.549277, 3.705775]; balanced direction 0.681796 [0.677957, 0.689072]; pre/supervised updates=0/150
+scratch300: MSE(bps^2) 4.456363 [4.062299, 5.132945]; balanced direction 0.662008 [0.643449, 0.677789]; pre/supervised updates=0/300
+pre_frozen: MSE(bps^2) 3.406665 [3.357488, 3.454238]; balanced direction 0.701282 [0.696758, 0.710242]; pre/supervised updates=150/150
+pre_finetune: MSE(bps^2) 3.477753 [3.441007, 3.549340]; balanced direction 0.699290 [0.693731, 0.703617]; pre/supervised updates=150/150
+Labels: 185 of 1476 training windows; encoder/head parameters=949; frozen head parameters=13
+Protocol: same day split as chapter19; pretrain targets train-only t+1 features; final checkpoints; 3 seeds; equal updates do NOT imply equal FLOPs; not a TS2Vec reproduction

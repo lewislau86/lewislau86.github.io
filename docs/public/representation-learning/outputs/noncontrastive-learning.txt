@@ -1,0 +1,7 @@
+入门核对：{"effective_ranks": [1.0, 2.0], "raw": [-0.001, 0.001], "standardized": [-1.0, 1.0]}
+invariance: mean std 0.055913 [0.045538, 0.063396]; effective rank 1.476956 [1.302200, 1.796502]; probe 0.957031 [0.943359, 0.980469]
+no_variance: mean std 0.041839 [0.036604, 0.048337]; effective rank 1.711674 [1.365813, 2.050595]; probe 0.959635 [0.947266, 0.982422]
+no_covariance: mean std 1.292817 [1.251399, 1.352197]; effective rank 1.513310 [1.333765, 1.786368]; probe 0.990885 [0.984375, 0.996094]
+full: mean std 1.048349 [1.003756, 1.128353]; effective rank 2.839995 [2.125973, 3.899307]; probe 0.988932 [0.986328, 0.994141]
+Constant output: zero invariance, rank0; duplicated output: rank1; checks passed
+Protocol: splits1024/256/512; 500 updates; batch128; Adam0.003; 3 seeds; shared encoder, no teacher/predictor/projector

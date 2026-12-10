@@ -1,0 +1,6 @@
+入门核对：{"first": [0.5349225401878357, 0.19880318641662598], "next_value": 0.6592116951942444, "replayed": 0.6592116951942444, "sha256": "e1d70a18cc129fcc812ebbe309bc5197df6ffa2228c77a4a7b98653ec5605354"}
+seed 11: full/resume test accuracy 0.851562/0.851562; bitwise equal=True; incomplete parameter delta=0.086490
+seed 22: full/resume test accuracy 0.843750/0.843750; bitwise equal=True; incomplete parameter delta=0.068931
+seed 33: full/resume test accuracy 0.832031/0.832031; bitwise equal=True; incomplete parameter delta=0.118127
+Manifest 7c81e1d70d6f6ac580d77de20740679a58a22017e9880e946e5ffb7f3280298a; modified manifest rejected=True
+Same CPU/PyTorch only; bitwise replay is not cross-platform or statistical reproducibility

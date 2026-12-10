@@ -1,0 +1,136 @@
+{
+  "rows": {
+    "0": {
+      "bank": 0.5,
+      "cls": 0.5,
+      "mean": 1.0,
+      "naive_mean": 1.0
+    },
+    "1": {
+      "bank": 1.0,
+      "cls": 1.0,
+      "mean": 1.0,
+      "naive_mean": 1.0
+    },
+    "2": {
+      "bank": 1.0,
+      "cls": 1.0,
+      "mean": 1.0,
+      "naive_mean": 1.0
+    }
+  },
+  "padding": {
+    "masked_error": 8.344650268554688e-07,
+    "naive_error": 0.7916971445083618
+  },
+  "texts": {
+    "train": [
+      "the bank approved my loan",
+      "the bank accepted the deposit",
+      "the bank opened a savings account",
+      "the bank issued a debit card",
+      "the bank transferred funds",
+      "the bank charged interest",
+      "the bank beside the river is steep",
+      "the bank was covered with wet grass",
+      "the bank collapsed into the stream",
+      "the bank of the river flooded",
+      "the bank supports nesting birds",
+      "the bank was muddy after rain"
+    ],
+    "test": [
+      "the bank handles international payments",
+      "the bank manages a mortgage",
+      "the bank has cash reserves",
+      "the bank offers credit to customers",
+      "the bank slopes down to the water",
+      "the bank near the stream has trees",
+      "the bank eroded during the flood",
+      "the bank forms the edge of the river"
+    ]
+  },
+  "panels": [
+    {
+      "title": "Frozen bank-sense probe; 8 held-out sentences",
+      "ylabel": "Accuracy",
+      "xlabel": "Hidden-state index",
+      "traces": [
+        {
+          "name": "bank",
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "y": [
+            0.5,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "cls",
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "y": [
+            0.5,
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "name": "mean",
+          "x": [
+            0,
+            1,
+            2
+          ],
+          "y": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Same sentence; different padding batch",
+      "ylabel": "Max coordinate difference",
+      "labels": [
+        "masked mean",
+        "naive mean"
+      ],
+      "groups": [
+        [
+          8.344650268554688e-07
+        ],
+        [
+          0.7916971445083618
+        ]
+      ]
+    }
+  ],
+  "reader_walkthrough": {
+    "masked_mean": [
+      0.5,
+      0.5
+    ],
+    "naive_mean": [
+      3.3333333333333335,
+      3.3333333333333335
+    ]
+  },
+  "model": {
+    "id": "prajjwal1/bert-tiny",
+    "revision": "6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837",
+    "sha256": {
+      "config.json": "cf3179684f7c360dd6185962d480e7d426ceb8fe49f5db7b64bdc15dba0b8798",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "pytorch_model.bin": "dab2c2bddcfb48ea430ef63fd76d46d67d704487844d967256a50dd7d7fd0a66"
+    },
+    "parameters": 4385920
+  }
+}

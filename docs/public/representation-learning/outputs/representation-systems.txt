@@ -1,0 +1,5 @@
+入门核对：{"current_pointer_example": "index-v2.pt", "mixed": [-1.0, 1.0], "v1": [1.0, -1.0], "v2_complete": [1.0, -1.0]}
+seed11: raw=0.558594; v1=0.988281; unsafe mixed=0.000000; rebuilt v2=0.988281; rollback=0.988281; contracts/gate rejected=True/True
+seed22: raw=0.558594; v1=1.000000; unsafe mixed=0.000000; rebuilt v2=1.000000; rollback=1.000000; contracts/gate rejected=True/True
+seed33: raw=0.558594; v1=0.996094; unsafe mixed=0.000000; rebuilt v2=0.996094; rollback=0.996094; contracts/gate rejected=True/True
+Validation-only gate >=0.90; test queried after releases fixed. Atomic pointer is local single-writer; no concurrent-service or durability claim

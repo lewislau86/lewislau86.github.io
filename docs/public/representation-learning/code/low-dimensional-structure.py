@@ -4,6 +4,51 @@
 # 运行：python low-dimensional-structure.py
 # 正文：https://lewislau86.github.io/representation-learning/low-dimensional-structure
 
+# %% [markdown]
+# ## 入门手算：投影一组三点再重构
+# 先读正文的入门例子，写下预期输出，再运行函数定义与下一格。
+# 这是确定性机制演示；后面的完整实验仍按本章原来的数据、批次与评价协议执行。
+
+# %%
+# region walkthrough
+import json
+import torch
+
+torch.set_num_threads(1)
+def reader_walkthrough(axis):
+    x = torch.tensor([[1.,0.],[0.,1.],[-1.,-1.]], dtype=torch.float64)
+    mean = x.mean(0)
+    direction = torch.tensor(axis, dtype=x.dtype)
+    assert direction.norm() > 0
+    direction = direction/direction.norm()
+    coordinates = (x-mean) @ direction
+    reconstructed = coordinates[:,None]*direction + mean
+    covariance = (x-mean).T @ (x-mean)/(len(x)-1)
+    eigenvalues = torch.linalg.eigvalsh(covariance)
+    return dict(mean=mean.tolist(), covariance=covariance.tolist(), eigenvalues=eigenvalues.tolist(),
+                coordinates=coordinates.tolist(), reconstruction=reconstructed.tolist(),
+                elementwise_mse=(reconstructed-x).square().mean().item())
+# endregion walkthrough
+
+# %% [markdown]
+# ## 运行与修改
+# 先用默认参数核对手算，然后只改下面这一处参数：把 axis 改为 (0.,1.) 或 (1.,1.)，先预测重构误差。
+# 函数内使用局部变量；重复运行这一格不会更新后面的实验模型。
+
+# %%
+reader_axis = (1.,0.)
+reader_rng_before = torch.get_rng_state().clone()
+reader_example = reader_walkthrough(reader_axis)
+assert torch.equal(reader_rng_before, torch.get_rng_state()), '入门示范不得改变全局 RNG'
+print('入门核对：' + json.dumps(reader_example, ensure_ascii=False, sort_keys=True))
+
+# %% [markdown]
+# ## 解释结果，再进入完整实验
+# 把 axis 改为 (0.,1.) 或 (1.,1.)，先预测重构误差。
+# 请写下：改变的输入或参数、实际数值变化、这项变化能支持的结论。
+# 只读二维图不能代替留出指标；完整实验中的训练/验证/测试与预算继续分别报告。
+# 接下来的 imports 与工具函数为完整实验准备环境；正文 region 片段和本 notebook 同源。
+
 # %%
 import json
 import math
@@ -18,6 +63,7 @@ torch.set_num_threads(1)
 torch.use_deterministic_algorithms(True)
 
 # region data
+# 高方差坐标与标签信号有意分离，用来检验“方差大”和“任务有用”的区别。
 angle = math.pi / 4
 rotation = torch.tensor([[math.cos(angle), -math.sin(angle)],
                          [math.sin(angle), math.cos(angle)]], dtype=torch.float64)
@@ -34,7 +80,9 @@ def make_data(n, seed):
 
 # %%
 # region pca
+# 只在训练集拟合中心和主轴；测试投影复用这组参数。
 def fit_pca(x):
+    # 中心化和 SVD 只拟合传入训练数据；主轴存下后用于留出数据。
     mean = x.mean(0)
     _, singular_values, vh = torch.linalg.svd(x - mean, full_matrices=False)
     variance = singular_values.square() / (x.shape[0] - 1)
@@ -56,6 +104,7 @@ def reconstruct(z, mean, vh):
 
 # %%
 # region probe
+# 冻结 PCA 后拟合带偏置的线性读出，标签只用于读出训练。
 def probe_accuracy(train_z, train_y, test_z, test_y):
     mean = train_z.mean(0)
     std = train_z.std(0, unbiased=False).clamp_min(1e-8)
@@ -97,6 +146,7 @@ print("Protocol: 3 data seeds; PCA and ridge probe fitted on training only; no i
 results = {"rows": records, "example": example,
            "protocol": {"data_seeds": [100, 101, 102], "train_n": 1024, "test_n": 1024,
                         "ridge": 1e-3, "latent_scales": [6.0, 0.4]}}
+results['reader_walkthrough'] = reader_example
 
 # %%
 figure = go.Figure()

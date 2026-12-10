@@ -1,0 +1,5 @@
+入门核对：{"first_row_probabilities": [0.0, 0.21194155761708547, 0.5761168847658291, 0.21194155761708547], "mean_loss": 0.5514447139320511, "positive_indices": [2, 3, 0, 1]}
+preserve_t0.1: encoder probe 0.947266 [0.939453, 0.962891]; projector probe 0.935547 [0.898438, 0.978516]; positive cosine 0.982130 [0.976878, 0.985983]
+preserve_t0.5: encoder probe 0.880859 [0.724609, 0.960938]; projector probe 0.841146 [0.669922, 0.943359]; positive cosine 0.976413 [0.968825, 0.981277]
+destroy_t0.1: encoder probe 0.589844 [0.570312, 0.613281]; projector probe 0.541016 [0.503906, 0.564453]; positive cosine 0.977248 [0.973451, 0.979214]
+Protocol: 1024 unlabeled / 256 validation / 512 test; 256 training probe labels; 400 updates; batch64; Adam0.003; 3 seeds

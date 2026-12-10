@@ -1,0 +1,9 @@
+入门核对：{"mrr_at_5": 0.5, "ndcg_at_5": 0.5436432511904858, "parent_max_score": 0.8999999761581421, "recall_at_5": 0.6666666666666666}
+tfidf: recall1 0.583333 [0.583333, 0.583333]; recall5 0.687500 [0.687500, 0.687500]; mrr5 0.623958 [0.623958, 0.623958]; ndcg5 0.639798 [0.639798, 0.639798]
+mean_whole: recall1 0.041667 [0.041667, 0.041667]; recall5 0.208333 [0.208333, 0.208333]; mrr5 0.095139 [0.095139, 0.095139]; ndcg5 0.122852 [0.122852, 0.122852]
+adapted_whole: recall1 0.041667 [0.041667, 0.041667]; recall5 0.208333 [0.208333, 0.208333]; mrr5 0.095139 [0.095139, 0.095139]; ndcg5 0.122852 [0.122852, 0.122852]
+mean_chunks: recall1 0.416667 [0.416667, 0.416667]; recall5 0.729167 [0.729167, 0.729167]; mrr5 0.544097 [0.544097, 0.544097]; ndcg5 0.590776 [0.590776, 0.590776]
+adapted_chunks: recall1 0.451389 [0.437500, 0.479167]; recall5 0.743056 [0.708333, 0.770833]; mrr5 0.563773 [0.545486, 0.586458]; ndcg5 0.608586 [0.586222, 0.632480]
+rerank_top5: recall1 0.486111 [0.479167, 0.500000]; recall5 0.743056 [0.708333, 0.770833]; mrr5 0.589236 [0.571181, 0.598611]; ndcg5 0.627950 [0.605784, 0.641946]
+Protocol: 24 parent documents;72 train/24 reserved validation/48 test questions; max64 tokens; parent max chunk score; top5 reranking cannot change Recall@5; 3 projection and pair-scorer seeds
+Candidate check and analytic metric fixture passed; reranker is an MLP on frozen separate embeddings, NOT a token cross-encoder

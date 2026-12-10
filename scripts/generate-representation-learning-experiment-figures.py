@@ -3,6 +3,7 @@
 import argparse
 import io
 import json
+import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -123,13 +124,100 @@ def autoencoders():
     return fig
 
 
+def method_experiment(slug, key="panels"):
+    """Render the exact plot specification saved by the standalone experiment."""
+    panels = read(slug)[key]
+    columns = min(2,len(panels))
+    rows = (len(panels)+columns-1)//columns
+    fig, axes = plt.subplots(rows, columns, figsize=(6.4*columns,4.0*rows),
+                             squeeze=False, layout="constrained")
+    for ax,panel in zip(axes.flat,panels):
+        if panel.get('kind') == 'heatmap':
+            image=np.asarray(panel['z'])
+            extent=None
+            if panel.get('x') is not None and panel.get('y') is not None:
+                # Numeric spectra use physical units, categorical matrices retain labels.
+                if all(isinstance(x,(int,float)) for x in panel['x']+panel['y']):
+                    xs,ys=panel['x'],panel['y']
+                    dx=(xs[1]-xs[0])/2 if len(xs)>1 else .5
+                    dy=(ys[1]-ys[0])/2 if len(ys)>1 else .5
+                    extent=(xs[0]-dx,xs[-1]+dx,ys[0]-dy,ys[-1]+dy)
+                else:
+                    ax.set_xticks(range(len(panel['x'])),panel['x'],rotation=45,ha='right',fontsize=8)
+                    ax.set_yticks(range(len(panel['y'])),panel['y'],fontsize=8)
+            im=ax.imshow(image,aspect='auto',cmap='viridis',origin='upper' if panel.get('image') else 'lower',extent=extent,vmin=panel.get('vmin'),vmax=panel.get('vmax'))
+            fig.colorbar(im,ax=ax,shrink=.75,pad=.02)
+        elif panel.get('kind') == 'scatter':
+            xy,labels=np.asarray(panel['points']),np.asarray(panel['labels'])
+            for edge in panel.get('edges',[]):
+                points=xy[edge];ax.plot(points[:,0],points[:,1],color='#cbd5e1',linewidth=.7,zorder=1)
+            for k in sorted(set(labels.tolist())):
+                points=xy[labels==k]
+                ax.scatter(points[:,0],points[:,1],label=f'class {k}',s=12,alpha=.65,
+                           color=plt.get_cmap('tab10')(int(k)%10),zorder=2)
+            ax.legend(fontsize=7,ncol=2,loc='best')
+            ax.grid(alpha=.15)
+        elif 'groups' in panel:
+            colors=[BLUE,TEAL,ORANGE,'#64748b','#7c3aed','#be185d']
+            range_bars(ax,panel['groups'],panel['labels'],colors[:len(panel['groups'])],panel['ylabel'])
+            ax.tick_params(axis='x',labelrotation=20)
+            if 'accuracy' in panel['ylabel'].lower() or 'top-1' in panel['ylabel'].lower() or 'match' in panel['ylabel'].lower():
+                ax.set_ylim(0,1.05)
+            ax.grid(axis='y',alpha=.18)
+        else:
+            for trace in panel['traces']:
+                ax.plot(trace['x'],trace['y'],label=trace['name'],linewidth=1.2,alpha=.85)
+            ax.legend(fontsize=8)
+            ax.grid(alpha=.15)
+        ax.set_title(textwrap.fill(panel['title'],width=53),fontsize=11)
+        ax.set_ylabel(panel.get('ylabel',''))
+        ax.set_xlabel(panel.get('xlabel',''))
+        if 'yscale' in panel:ax.set_yscale(panel['yscale'])
+    for ax in list(axes.flat)[len(panels):]:ax.axis('off')
+    return fig
+
+
+def market_timeline():
+    """Draw the actual first window support saved by the chapter experiment."""
+    example = read("market-data-and-targets")["example"]
+    start, decision, target = example["input_start"], example["t"], example["target"]
+    fig, ax = plt.subplots(figsize=(10, 2.5), layout="constrained")
+    ax.plot([start, target], [0, 0], color="#94a3b8", linewidth=2)
+    ax.plot([start, decision], [0, 0], color=TEAL, linewidth=10, solid_capstyle="butt")
+    ax.plot([decision, target], [0, 0], color=ORANGE, linewidth=2, linestyle="--")
+    for x, label, color in ((start, "input begins", TEAL), (decision, "decision after receipt", BLUE),
+                             (target, "future label only", ORANGE)):
+        ax.scatter([x], [0], s=70, color=color, zorder=3)
+        ax.text(x, .18, label, ha="center", fontsize=11, color=color)
+    ax.set_xticks([start, decision, target], [f"row {start}", f"row {decision}", f"row {target}"])
+    ax.set(ylim=(-.4, .65), yticks=[], xlabel="Snapshot row within the synthetic session",
+           title="Observed input ends before the future target")
+    ax.spines[["left", "bottom"]].set_visible(False)
+    ax.margins(x=.14)
+    return fig
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     figures = {"what-is-a-representation": representations, "geometry-and-similarity": geometry,
                "low-dimensional-structure": pca, "evaluating-representations": evaluation,
-               "autoencoders": autoencoders}
+               "autoencoders": autoencoders, "market-data-timeline": market_timeline}
+    for slug in ("denoising-representations", "masked-modeling", "predictive-learning",
+                 "contrastive-learning", "noncontrastive-learning", "compression-and-coding",
+                 "unrolled-white-box-models", "token-embeddings", "contextual-representations",
+                 "sentence-embeddings", "domain-adaptation", "semantic-retrieval",
+                 "market-data-and-targets", "order-book-features",
+                 "sequence-representations", "temporal-generalization",
+                 "visual-representations", "tabular-representations", "graph-representations",
+                 "audio-representations", "multimodal-representations", "state-and-dynamics",
+                 "reproducible-experiments", "performance-and-cost", "representation-systems",
+                 "frontier-research"):
+        figures[slug] = lambda slug=slug: method_experiment(slug)
+    for path in sorted(DATA.glob('*.json')):
+        if 'views' in json.loads(path.read_text()):
+            figures[path.stem + '-before-after'] = lambda slug=path.stem: method_experiment(slug,'views')
     OUT.mkdir(parents=True, exist_ok=True)
     for slug, draw in figures.items():
         fig = draw()
@@ -137,7 +225,7 @@ def main():
         fig.savefig(buffer, format="svg", metadata={"Date": None, "Creator": "Representation learning chapter experiments"})
         plt.close(fig)
         svg = "\n".join(line.rstrip() for line in buffer.getvalue().splitlines()) + "\n"
-        target = OUT / f"{slug}-experiment.svg"
+        target = OUT / (f"{slug}.svg" if slug == "market-data-timeline" or slug.endswith('-before-after') else f"{slug}-experiment.svg")
         if args.check:
             if not target.is_file() or target.read_text() != svg:
                 raise ValueError(f"Stale figure: {slug}")

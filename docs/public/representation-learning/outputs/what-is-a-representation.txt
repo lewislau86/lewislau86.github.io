@@ -1,3 +1,7 @@
+Python 可执行文件： /Users/lewislau/miniconda3/bin/python3.13
+PyTorch 版本： 2.11.0
+张量形状： [1, 2]
+入门核对：{"features": [2.0, 5.0], "gradients": [-1.0, -0.5], "logit": 0.25, "loss_after": 0.575939416885376, "loss_before": 0.6931471824645996, "parameters": [0.1, 0.05], "probability": 0.5621765008857981}
 raw        test accuracy: 47.49% [46.19, 48.54]; parameters=3
 engineered test accuracy: 99.74% [99.61, 99.80]; parameters=3
 learned    test accuracy: 99.97% [99.90, 100.00]; parameters=85

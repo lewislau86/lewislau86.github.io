@@ -1,0 +1,6 @@
+入门核对：{"flattened_width": 192, "kernel": [[1.0, 0.0], [0.0, -1.0]], "patch": [[1.0, 2.0], [3.0, 4.0]], "single_output": -3.0}
+Digits split: train=1000, validation=300, test=497; CNN+head parameters=4214
+mean_pixel: test probe 0.122736 [0.122736, 0.122736]; retrieval top1 0.114688 [0.114688, 0.114688]
+flat_pixels: test probe 0.923541 [0.923541, 0.923541]; retrieval top1 0.981891 [0.981891, 0.981891]
+learned_16: test probe 0.914822 [0.897384, 0.923541]; retrieval top1 0.960429 [0.953722, 0.971831]
+Protocol: 350 updates, batch64, Adam0.003, 3 initializations; supervised encoder; raw baselines deterministic

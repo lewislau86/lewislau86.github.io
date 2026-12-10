@@ -25,7 +25,73 @@ next: false
 正文：https://lewislau86.github.io/representation-learning/evaluating-representations
 :::
 
+::: v-pre
+## 入门手算：只用验证损失选择更新数
+先读正文的入门例子，写下预期输出，再运行函数定义与下一格。
+这是确定性机制演示；后面的完整实验仍按本章原来的数据、批次与评价协议执行。
+:::
+
 ## 代码格 1
+
+```python
+import json
+import torch
+
+torch.set_num_threads(1)
+def reader_walkthrough(candidates):
+    train_x = torch.tensor([-2.,-1.,1.,2.], dtype=torch.float64)
+    train_y = (train_x>0).double()
+    validation_x = torch.tensor([-1.5,1.5], dtype=torch.float64)
+    validation_y = (validation_x>0).double()
+    records, weights = {}, {}
+    for steps in candidates:
+        w = torch.tensor(0., dtype=torch.float64, requires_grad=True)
+        optimizer = torch.optim.SGD([w],lr=.1)
+        for _ in range(steps):
+            optimizer.zero_grad()
+            loss = torch.nn.functional.binary_cross_entropy_with_logits(w*train_x,train_y)
+            loss.backward()
+            optimizer.step()
+        with torch.no_grad():
+            records[steps] = torch.nn.functional.binary_cross_entropy_with_logits(
+                w*validation_x,validation_y).item()
+            weights[steps] = w.detach().clone()
+    selected = min(candidates,key=lambda steps:records[steps])
+    # 选择结束后才读取测试；不逐候选查看测试结果。
+    test_x = torch.tensor([-3.,-.5,.5,3.], dtype=torch.float64)
+    accuracy = ((weights[selected]*test_x>0)==(test_x>0)).double().mean().item()
+    return dict(validation_loss=records, selected_steps=selected, final_test_accuracy=accuracy)
+```
+
+::: v-pre
+## 运行与修改
+先用默认参数核对手算，然后只改下面这一处参数：把候选改为 (0,10,20)，选择仍只能依据 validation_loss。
+函数内使用局部变量；重复运行这一格不会更新后面的实验模型。
+:::
+
+## 代码格 2
+
+```python
+reader_candidates = (0,20)
+reader_rng_before = torch.get_rng_state().clone()
+reader_example = reader_walkthrough(reader_candidates)
+assert torch.equal(reader_rng_before, torch.get_rng_state()), '入门示范不得改变全局 RNG'
+print('入门核对：' + json.dumps(reader_example, ensure_ascii=False, sort_keys=True))
+```
+
+```text
+入门核对：{"final_test_accuracy": 1.0, "selected_steps": 20, "validation_loss": {"0": 0.6931471805599453, "20": 0.22306396783846846}}
+```
+
+::: v-pre
+## 解释结果，再进入完整实验
+把候选改为 (0,10,20)，选择仍只能依据 validation_loss。
+请写下：改变的输入或参数、实际数值变化、这项变化能支持的结论。
+只读二维图不能代替留出指标；完整实验中的训练/验证/测试与预算继续分别报告。
+接下来的 imports 与工具函数为完整实验准备环境；正文 region 片段和本 notebook 同源。
+:::
+
+## 代码格 3
 
 ```python
 import json
@@ -39,6 +105,7 @@ import plotly.graph_objects as go
 torch.set_num_threads(1)
 torch.use_deterministic_algorithms(True)
 
+# 额外坐标含可翻转的捷径相关性；改变它可以检查表示是否依赖脆弱线索。
 def make_data(n, seed, correlation=1):
     generator = torch.Generator().manual_seed(seed)
     y = torch.randint(0, 2, (n,), generator=generator).double()
@@ -56,9 +123,10 @@ def encode(x, kind):
     return x  # 两个输入坐标都保留
 ```
 
-## 代码格 2
+## 代码格 4
 
 ```python
+# 标准化与读出只拟合训练数据；测试标签仅用于最后计分。
 def fit_probe(z, y):
     mean, std = z.mean(0), z.std(0, unbiased=False).clamp_min(1e-8)
     a = torch.cat(((z - mean) / std, torch.ones(len(z), 1)), dim=1)
@@ -92,7 +160,7 @@ def knn_accuracy(train_z, train_y, test_z, test_y, k=5):
 三个种子改变数据。这里没有可训练编码器，不能称为微调实验。
 :::
 
-## 代码格 3
+## 代码格 5
 
 ```python
 rows = {kind: [] for kind in ("signal", "shortcut", "both")}
@@ -138,9 +206,10 @@ both     shift_test_knn: 0.00% [0.00, 0.00]
 输入截止 t，标签需要 t+5。训练与验证在时刻 70 分界，训练标签必须严格早于 70。
 :::
 
-## 代码格 4
+## 代码格 6
 
 ```python
+# 标签覆盖未来区间，因此按决策时刻切分后仍需剔除标签越界的样本。
 input_end = torch.arange(8, 90)
 target_end = input_end + 5
 naive_train = input_end < 70
@@ -153,6 +222,7 @@ print("Protocol: 3 data seeds; frozen features; training-only statistics and pro
 results = {"rows": rows, "crossing_endpoints": crossing,
            "protocol": {"data_seeds": [200, 201, 202], "ridge": 1e-3, "knn_k": 5,
                         "train_n": 1024, "validation_n": 512, "test_n": 1024}}
+results['reader_walkthrough'] = reader_example
 ```
 
 ```text
@@ -160,7 +230,7 @@ Training input endpoints removed at boundary 70: [65, 66, 67, 68, 69]
 Protocol: 3 data seeds; frozen features; training-only statistics and probes; k=5 fixed.
 ```
 
-## 代码格 5
+## 代码格 7
 
 ```python
 figure = go.Figure()

@@ -1,0 +1,6 @@
+入门核对：{"adjacency": [[0.0, 1.0, 0.0], [1.0, 0.0, 1.0], [0.0, 1.0, 0.0]], "aggregation": [1.3164965809277263, 2.2996598285221186, 2.3164965809277263], "degree": [2.0, 3.0, 2.0], "normalized": [[0.5, 0.4082482904638631, 0.0], [0.4082482904638631, 0.3333333333333333, 0.4082482904638631], [0.0, 0.4082482904638631, 0.5]]}
+node_mlp: test node accuracy 0.500000 [0.500000, 0.500000]; validation 0.500000 [0.500000, 0.500000]
+gcn: test node accuracy 0.954545 [0.954545, 0.954545]; validation 1.000000 [1.000000, 1.000000]
+shuffled_edges: test node accuracy 0.545455 [0.500000, 0.636364]; validation 0.750000 [0.750000, 0.750000]
+Graph: 34 nodes /78 undirected unweighted edges; train/val/test=[8, 4, 22]; parameters=298
+Protocol: transductive full graph; 300 full-batch updates using 8 train labels, Adam0.01, weight_decay0.005; same initialization per seed; not inductive testing

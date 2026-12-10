@@ -1,0 +1,224 @@
+{
+  "rows": {
+    "0.125": [
+      {
+        "data_seed": 1100,
+        "test_mse": 0.0013181600952520967,
+        "train_marginal_bits": 10.506938316645543,
+        "probe": 0.900390625
+      },
+      {
+        "data_seed": 1101,
+        "test_mse": 0.0012786936713382602,
+        "train_marginal_bits": 10.635188698855789,
+        "probe": 0.8984375
+      },
+      {
+        "data_seed": 1102,
+        "test_mse": 0.0012977960286661983,
+        "train_marginal_bits": 10.617245421205144,
+        "probe": 0.892578125
+      }
+    ],
+    "0.5": [
+      {
+        "data_seed": 1100,
+        "test_mse": 0.014267019927501678,
+        "train_marginal_bits": 5.75472543827758,
+        "probe": 0.6796875
+      },
+      {
+        "data_seed": 1101,
+        "test_mse": 0.014066279865801334,
+        "train_marginal_bits": 5.866546842750386,
+        "probe": 0.623046875
+      },
+      {
+        "data_seed": 1102,
+        "test_mse": 0.014080255292356014,
+        "train_marginal_bits": 5.9326713372597215,
+        "probe": 0.634765625
+      }
+    ],
+    "2.0": [
+      {
+        "data_seed": 1100,
+        "test_mse": 0.12911976873874664,
+        "train_marginal_bits": 2.5986914048827603,
+        "probe": 0.515625
+      },
+      {
+        "data_seed": 1101,
+        "test_mse": 0.13588285446166992,
+        "train_marginal_bits": 2.6420280846890964,
+        "probe": 0.4609375
+      },
+      {
+        "data_seed": 1102,
+        "test_mse": 0.13975077867507935,
+        "train_marginal_bits": 2.732013602919647,
+        "probe": 0.435546875
+      }
+    ]
+  },
+  "geometry": {
+    "orthogonal": [
+      {
+        "data_seed": 1100,
+        "known_partition": 0.5108256237659905,
+        "shuffled_partition": 1.953163147949688e-05,
+        "rate": 1.6094379124341003
+      },
+      {
+        "data_seed": 1101,
+        "known_partition": 0.5108256237659905,
+        "shuffled_partition": 0.0001758121562915882,
+        "rate": 1.6094379124341003
+      },
+      {
+        "data_seed": 1102,
+        "known_partition": 0.5108256237659905,
+        "shuffled_partition": 0.0009579483292314617,
+        "rate": 1.6094379124341003
+      }
+    ],
+    "shared": [
+      {
+        "data_seed": 1100,
+        "known_partition": 0.0,
+        "shuffled_partition": 0.0,
+        "rate": 1.0986122886681098
+      },
+      {
+        "data_seed": 1101,
+        "known_partition": 0.0,
+        "shuffled_partition": 0.0,
+        "rate": 1.0986122886681098
+      },
+      {
+        "data_seed": 1102,
+        "known_partition": 0.0,
+        "shuffled_partition": 0.0,
+        "rate": 1.0986122886681098
+      }
+    ],
+    "collapsed": [
+      {
+        "data_seed": 1100,
+        "known_partition": 0.0,
+        "shuffled_partition": 0.0,
+        "rate": 0.0
+      },
+      {
+        "data_seed": 1101,
+        "known_partition": 0.0,
+        "shuffled_partition": 0.0,
+        "rate": 0.0
+      },
+      {
+        "data_seed": 1102,
+        "known_partition": 0.0,
+        "shuffled_partition": 0.0,
+        "rate": 0.0
+      }
+    ]
+  },
+  "protocol": {
+    "data_seeds": [
+      1100,
+      1101,
+      1102
+    ],
+    "epsilon": 0.5
+  },
+  "panels": [
+    {
+      "title": "Quantization discards different information",
+      "ylabel": "Held-out probe accuracy",
+      "labels": [
+        "0.125",
+        "0.5",
+        "2.0"
+      ],
+      "groups": [
+        [
+          0.900390625,
+          0.8984375,
+          0.892578125
+        ],
+        [
+          0.6796875,
+          0.623046875,
+          0.634765625
+        ],
+        [
+          0.515625,
+          0.4609375,
+          0.435546875
+        ]
+      ]
+    },
+    {
+      "title": "Geometry and the supplied partition",
+      "ylabel": "Rate reduction (nats)",
+      "labels": [
+        "orthogonal",
+        "shared",
+        "collapsed"
+      ],
+      "groups": [
+        [
+          0.5108256237659905,
+          0.5108256237659905,
+          0.5108256237659905
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "title": "Same geometry; shuffled partition",
+      "ylabel": "Rate reduction (nats)",
+      "labels": [
+        "orthogonal",
+        "shared",
+        "collapsed"
+      ],
+      "groups": [
+        [
+          1.953163147949688e-05,
+          0.0001758121562915882,
+          0.0009579483292314617
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "reader_walkthrough": {
+    "entropy_bits": 1.0,
+    "entropy_nats": 0.6931471805599453,
+    "quantized": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "logdet": 1.791759469228055
+  }
+}

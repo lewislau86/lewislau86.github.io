@@ -4,6 +4,44 @@
 # 运行：python geometry-and-similarity.py
 # 正文：https://lewislau86.github.io/representation-learning/geometry-and-similarity
 
+# %% [markdown]
+# ## 入门手算：两行查询的相似度表
+# 先读正文的入门例子，写下预期输出，再运行函数定义与下一格。
+# 这是确定性机制演示；后面的完整实验仍按本章原来的数据、批次与评价协议执行。
+
+# %%
+# region walkthrough
+import json
+import torch
+
+torch.set_num_threads(1)
+def reader_walkthrough(second_query):
+    queries = torch.tensor([[1.,0.],list(second_query)])
+    candidates = torch.tensor([[1.,2.],[3.,4.],[-1.,0.]])
+    scores = queries @ candidates.T  # [2,2] @ [2,3] -> [2,3]
+    assert scores.shape == (2,3)
+    return dict(query_shape=list(queries.shape), scores=scores.tolist())
+# endregion walkthrough
+
+# %% [markdown]
+# ## 运行与修改
+# 先用默认参数核对手算，然后只改下面这一处参数：改成 second_query=(1.,1.)，第二行应为 [3,7,-1]。
+# 函数内使用局部变量；重复运行这一格不会更新后面的实验模型。
+
+# %%
+reader_second_query = (0.,1.)
+reader_rng_before = torch.get_rng_state().clone()
+reader_example = reader_walkthrough(reader_second_query)
+assert torch.equal(reader_rng_before, torch.get_rng_state()), '入门示范不得改变全局 RNG'
+print('入门核对：' + json.dumps(reader_example, ensure_ascii=False, sort_keys=True))
+
+# %% [markdown]
+# ## 解释结果，再进入完整实验
+# 改成 second_query=(1.,1.)，第二行应为 [3,7,-1]。
+# 请写下：改变的输入或参数、实际数值变化、这项变化能支持的结论。
+# 只读二维图不能代替留出指标；完整实验中的训练/验证/测试与预算继续分别报告。
+# 接下来的 imports 与工具函数为完整实验准备环境；正文 region 片段和本 notebook 同源。
+
 # %%
 import json
 import os
@@ -18,6 +56,7 @@ torch.set_num_threads(1)
 torch.use_deterministic_algorithms(True)
 
 # region metrics
+# 下面对同一查询分别计算内积、欧氏距离和余弦；先观察候选向量的长度。
 query = torch.tensor([[1.0, 0.0]], dtype=torch.float64)  # [查询数, 维度]
 items = torch.tensor([[0.9, 0.1], [10.0, 4.0], [0.6, 0.8]], dtype=torch.float64)
 names = ["A", "B", "C"]
@@ -43,6 +82,7 @@ for name, score, descending in (("dot", dot, True), ("euclidean", distance, Fals
 
 # %%
 # region checks
+# 性质检查用于验证公式，不能代替真实任务上的相关性标注。
 torch.testing.assert_close(unit_distance.square(), 2 - 2 * cosine)
 scaled = items * torch.tensor([[7.0], [0.2], [3.0]], dtype=items.dtype)
 torch.testing.assert_close(cosine, unit_query @ F.normalize(scaled, dim=1).T)
@@ -52,6 +92,7 @@ print("Positive rescaling preserves cosine: True")
 
 
 def checked_normalize(z):
+    # 零向量没有定义余弦方向，先检查再做单位长度归一化。
     if not torch.isfinite(z).all() or (torch.linalg.vector_norm(z, dim=1) < 1e-12).any():
         raise ValueError("Embedding must be finite and nonzero")
     return F.normalize(z, dim=1)
@@ -69,6 +110,7 @@ except ValueError:
 
 # %%
 # region standardize
+# 均值和标准差只来自训练样本，再原样应用到待评价数据。
 training = torch.tensor([[1., 10.], [2., 20.], [3., 30.]], dtype=torch.float64)
 held_out = torch.tensor([[100., 1000.]], dtype=torch.float64)
 mean = training.mean(0)
@@ -81,6 +123,7 @@ results = {"query": query.tolist(), "items": items.tolist(), "names": names,
            "dot": dot[0].tolist(), "distance": distance[0].tolist(),
            "cosine": cosine[0].tolist(), "unit_distance": unit_distance[0].tolist(),
            "standardizer_mean": mean.tolist(), "standardizer_std": std.tolist()}
+results['reader_walkthrough'] = reader_example
 
 # %%
 figure = go.Figure()

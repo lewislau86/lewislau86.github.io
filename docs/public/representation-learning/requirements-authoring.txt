@@ -1,4 +1,5 @@
--r requirements.txt
+-r requirements-modalities.txt
+-r requirements-language.txt
 nbformat==5.10.4
 nbclient==0.10.2
 ipykernel>=6.29,<7

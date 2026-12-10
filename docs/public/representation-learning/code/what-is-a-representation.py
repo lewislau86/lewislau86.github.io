@@ -6,6 +6,65 @@
 # 运行：python what-is-a-representation.py
 # 完整正文：https://lewislau86.github.io/representation-learning/what-is-a-representation
 
+# %% [markdown]
+# ## 确认当前内核
+# 路径应指向你安装依赖的环境；若 import 失败，先回正文“实验环境”核对内核。
+
+# %%
+# region environment
+import sys
+import torch
+print('Python 可执行文件：', sys.executable)
+print('PyTorch 版本：', torch.__version__)
+print('张量形状：', list(torch.tensor([[2., 1.]]).shape))
+# endregion environment
+
+# %% [markdown]
+# ## 入门手算：一条样本如何更新参数
+# 先读正文的入门例子，写下预期输出，再运行函数定义与下一格。
+# 这是确定性机制演示；后面的完整实验仍按本章原来的数据、批次与评价协议执行。
+
+# %%
+# region walkthrough
+import json
+import torch
+
+torch.set_num_threads(1)
+def reader_walkthrough(learning_rate):
+    x = torch.tensor([2., 1.], dtype=torch.float64)
+    z = torch.stack((x.prod(), x.square().sum()))
+    w = torch.tensor(0., dtype=torch.float64, requires_grad=True)
+    b = torch.tensor(0., dtype=torch.float64, requires_grad=True)
+    before = torch.nn.functional.binary_cross_entropy_with_logits(w*z[0]+b, torch.tensor(1.))
+    before.backward()  # 此刻只有梯度，参数还没改变。
+    with torch.no_grad():
+        new_w, new_b = w-learning_rate*w.grad, b-learning_rate*b.grad
+        score = new_w*z[0]+new_b
+        after = torch.nn.functional.binary_cross_entropy_with_logits(score, torch.tensor(1.))
+    return dict(features=z.tolist(), gradients=[w.grad.item(),b.grad.item()],
+                parameters=[new_w.item(),new_b.item()], logit=score.item(),
+                probability=score.sigmoid().item(), loss_before=before.item(), loss_after=after.item())
+# endregion walkthrough
+
+# %% [markdown]
+# ## 运行与修改
+# 先用默认参数核对手算，然后只改下面这一处参数：把 learning_rate 改为 0，分数与损失应保持初值。
+# 函数内使用局部变量；重复运行这一格不会更新后面的实验模型。
+
+# %%
+reader_learning_rate = 0.1
+reader_rng_before = torch.get_rng_state().clone()
+reader_example = reader_walkthrough(reader_learning_rate)
+assert torch.equal(reader_rng_before, torch.get_rng_state()), '入门示范不得改变全局 RNG'
+print('入门核对：' + json.dumps(reader_example, ensure_ascii=False, sort_keys=True))
+
+# %% [markdown]
+# ## 解释结果，再进入完整实验
+# 把 learning_rate 改为 0，分数与损失应保持初值。
+# 请写下：改变的输入或参数、实际数值变化、这项变化能支持的结论。
+# 只读二维图不能代替留出指标；完整实验中的训练/验证/测试与预算继续分别报告。
+# 接下来的 imports 与工具函数为完整实验准备环境；正文 region 片段和本 notebook 同源。
+
 # %%
 import json
 import os
@@ -20,6 +79,7 @@ torch.set_num_threads(1)
 torch.use_deterministic_algorithms(True)
 
 # region data
+# 合成数据与批次各用独立随机源，模型初始化不会改变对照组的输入。
 def make_data(n, seed):
     generator = torch.Generator().manual_seed(seed)
     if n % 4:
@@ -46,6 +106,7 @@ batch_plan = torch.randint(1024, (400, 128),
 
 # %%
 # region model
+# 三种表示交给分类头；学习表示分支参数更多，比较不是等参数量比较。
 class Features(nn.Module):
     def forward(self, x):
         return torch.stack((x[:, 0] * x[:, 1], x.square().sum(1)), dim=1)
@@ -68,6 +129,7 @@ class Classifier(nn.Module):
 
 # %%
 # region train
+# 每个种子重置模型；所有分支复用同一批次表，留出数据只用于评价。
 def train(kind, seed):
     torch.manual_seed(seed)  # 只负责模型初始化；数据和 batch 已经生成
     model = Classifier(kind)
@@ -115,6 +177,7 @@ results = {"rows": rows, "raw": x_test[:160].tolist(),
            "labels": y_test[:160, 0].tolist(),
            "protocol": {"data_seeds": [100, 101, 102], "initialization_seeds": [11, 22, 33],
                         "updates": 400, "batch_size": 128, "learning_rate": 0.02}}
+results['reader_walkthrough'] = reader_example
 
 # %% [markdown]
 # ## 3. 看一次变换后的坐标

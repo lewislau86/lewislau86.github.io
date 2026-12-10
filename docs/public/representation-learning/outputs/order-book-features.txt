@@ -1,0 +1,7 @@
+入门核对：{"features": [-0.9999999999990905, -1.999999999999602, -2.9999999999986926, 1.0000000000005116, 2.000000000001023, 3.0000000000015348, 0.5, 0.0, 0.0, -0.916290731874155, -0.916290731874155, -1.6094379124341003], "microprice": 100.015, "same_price_ofi": 5.0}
+Snapshot OFI fixture: [0.0, 3.0, 20.0]; engineered scaling max difference=0.000610
+raw: MSE(bps^2) 3.794233 [3.791909, 3.798201]; balanced direction 0.668700 [0.665267, 0.675075]; parameters=145
+engineered: MSE(bps^2) 3.403607 [3.402791, 3.404157]; balanced direction 0.714513 [0.710890, 0.717101]; parameters=145
+combined: MSE(bps^2) 3.471541 [3.467597, 3.476142]; balanced direction 0.719495 [0.716933, 0.724373]; parameters=289
+Zero-return baseline: test MSE=4.622659; test up/down/flat=278/322/138
+Protocol: days0-3 train /4-5 validation /6-7 test; 1476/738/738 windows; 400 updates; batch64; Adam0.003; 3 initialization seeds; no test selection

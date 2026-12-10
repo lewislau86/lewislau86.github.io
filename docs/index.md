@@ -6,21 +6,11 @@ title: 文档首页
 
 记录技术研究，整理项目文档，沉淀学习笔记。
 
-这里按主题和章节组织内容。每篇文档都可以持续补充，让零散的记录逐渐成为可以查阅、复用的知识。
+这里按知识类别组织内容，同一类别按从基础到进阶的建议顺序排列。每篇文档都可以持续补充，让零散的记录逐渐成为可以查阅、复用的知识。
 
-## 文档集
+## 深度学习 · 从基础到进阶
 
-### [TinyLLM · 从零学习语言模型](./tinyllm/index.md)
-
-先用不到 100 行代码跑通一个会写唐诗的小模型，再顺着数据流从分词、词嵌入、注意力一路搭出模型，接着用残差、初始化和归一化让深层网络训得动，最后是预训练、推理、中训练、后训练与应用。课程分九部分 44 章，都已有完整教案、配图和配套 notebook，另有四篇附录讲真实大模型会踩、TinyLLM 踩不到的坑；每章开头的架构总图会标出本章负责的零件。只有半小时的话，从[30 分钟快速体验](./tinyllm/quickstart.md)开始。
-
-[进入 TinyLLM 教程 →](./tinyllm/index.md)
-
-### <a href="/moe-handbook-zh/" target="_self">终极 MoE 训练手册（中文译本）</a>
-
-Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按路由器、负载均衡、专家配置、训练稳定性和系统性能逐项讲解，并保留原有的交互图表。原作者为 Nouamane Tazi、Leandro von Werra、Thomas Wolf；中文译者为 [leonyuhe](https://github.com/leonyuhe/moe-handbook-zh)。译本按 CC BY 4.0 许可转载，详见[原文](https://huggingface.co/spaces/huggingface/moe-blogpost)与[译文仓库](https://github.com/leonyuhe/moe-handbook-zh)。
-
-<a href="/moe-handbook-zh/" target="_self">阅读终极 MoE 训练手册 →</a>
+建议顺序：理解深度学习的基本概念 → 动手搭建语言模型 → 学习表征与评估 → 深入 MoE 训练专题。
 
 ### [理解深度学习 · 中文译本](./understanding-deep-learning/index.md)
 
@@ -28,11 +18,27 @@ Simon J. D. Prince 的深度学习教材，涵盖神经网络基础、模型训�
 
 [查看全书目录 →](./understanding-deep-learning/index.md)
 
+### [TinyLLM · 从零学习语言模型](./tinyllm/index.md)
+
+先用不到 100 行代码跑通一个会写唐诗的小模型，再顺着数据流从分词、词嵌入、注意力一路搭出模型，接着用残差、初始化和归一化让深层网络训得动，最后是预训练、推理、中训练、后训练与应用。课程分九部分 44 章，都已有完整教案、配图和配套 notebook，另有四篇附录讲真实大模型会踩、TinyLLM 踩不到的坑；每章开头的架构总图会标出本章负责的零件。只有半小时的话，从[30 分钟快速体验](./tinyllm/quickstart.md)开始。
+
+[进入 TinyLLM 教程 →](./tinyllm/index.md)
+
 ### [深度表征学习工程实践 · 从原理到 PyTorch 系统](./representation-learning/index.md)
 
-围绕表征的学习、理解与验证，连接基本原理、大模型语义、L1／L2 时间序列与 PyTorch 实践。全书分七个部分、31 章；第 1～5 章已成文并提供可运行的合成实验、notebook 和真实输出，[第 31 章：前沿研究](./representation-learning/frontier-research.md)为论文导读，其余 25 章为提纲。视觉、表格、图、音频、多模态与动态状态各用一章概览。
+围绕表征的学习、理解与验证，连接基本原理、大模型语义、L1／L2 时间序列与 PyTorch 实践。全书分七个部分、31 章，正文与配套实践均已完成，逐章提供独立脚本、已执行 notebook、真实输出与图表。工程部分覆盖复现、性能及向量系统更新；[第 31 章：前沿研究](./representation-learning/frontier-research.md)结合六组论文导读与三个机制诊断，不声称完整复现论文模型。视觉、表格、图、音频、多模态与动态状态各用一章概览。
 
 [进入课程 →](./representation-learning/index.md) · [阅读前沿研究 →](./representation-learning/frontier-research.md)
+
+### <a href="/moe-handbook-zh/" target="_self">终极 MoE 训练手册（中文译本）</a>
+
+Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按路由器、负载均衡、专家配置、训练稳定性和系统性能逐项讲解，并保留原有的交互图表。原作者为 Nouamane Tazi、Leandro von Werra、Thomas Wolf；中文译者为 [leonyuhe](https://github.com/leonyuhe/moe-handbook-zh)。译本按 CC BY 4.0 许可转载，详见[原文](https://huggingface.co/spaces/huggingface/moe-blogpost)与[译文仓库](https://github.com/leonyuhe/moe-handbook-zh)。
+
+<a href="/moe-handbook-zh/" target="_self">阅读终极 MoE 训练手册 →</a>
+
+## Agent 工程实践
+
+通过 Rust 实验学习 Agent 的运行机制、工具、编排、记忆与可靠性。
 
 ### [Learn Agent by Rust · 构建可理解、可恢复的 Agent](./learn-agent-rust/index.md)
 
@@ -40,11 +46,25 @@ Simon J. D. Prince 的深度学习教材，涵盖神经网络基础、模型训�
 
 [进入课程 →](./learn-agent-rust/index.md) · [开始第 0 章 →](./learn-agent-rust/architecture-and-setup.md) · [查看学习路径 →](./learn-agent-rust/learning-path.md) · [环境准备 →](./learn-agent-rust/setup.md)
 
+## 论文研读 · 从经典到前沿
+
+以《思考与行动之间》为论文研读主线，从 Transformer、GPT 等经典工作，逐步进入大模型推理、Agent 记忆与自我改进研究。
+
 ### [思考与行动之间 · Agent 与大模型论文研读](./thinking-and-acting/index.md)
 
 从 Transformer、GPT 和 FlashAttention 出发，沿着推理、行动、反馈与自我改进，研读大模型和 Agent 的经典论文与近期研究。第 1 章重读 Transformer 论文：它的核心论证依赖什么前提、实验证明了什么，以及作者在 2017 年下的判断九年后哪些应验了。第 2 章读 GPT-2：只训练语言模型凭什么会做任务，并用 124M、355M 小模型真跑零样本问答与翻译。第 11 章精读 Anthropic 的《The components of agent memory》：Agent 该记什么、记错了怎么办、离线“做梦”如何整理记忆。后续案例对照 Claude Code、Codex 与 ChatGPT 的记忆演进。其余章节正在规划。
 
 [进入论文研读 →](./thinking-and-acting/index.md) · [阅读第 1 章：重读 Transformer →](./thinking-and-acting/transformer.md) · [阅读第 2 章：GPT-2 →](./thinking-and-acting/gpt2.md) · [阅读第 11 章：Agent 记忆 →](./thinking-and-acting/agent-memory.md)
+
+## Rust 与系统工程
+
+先沿一条 Redis 请求学习异步服务与共享状态，再进入深度学习框架、GPU 与训练系统。
+
+### [mini-redis · 从源码学习 Rust 与 Redis 架构](./mini-redis/index.md)
+
+沿着一条 SET/GET 请求，学习 Rust 所有权、Tokio 异步任务、共享存储、过期清理、发布订阅与优雅停机。包含整体架构导读、13 章教程、28 篇逐文件源码分析、Rust 源码阅读说明、6 个可运行实验、源码学习包及原始验证记录。第 13 章记录 TTL 测试挂起的定位与修复过程。
+
+[进入 mini-redis 教程 →](./mini-redis/index.md)
 
 ### [深入理解 Burn 深度学习框架](./burn/index.md)
 
@@ -54,25 +74,15 @@ Simon J. D. Prince 的深度学习教材，涵盖神经网络基础、模型训�
 
 [进入 Burn 教程 →](./burn/index.md)
 
-### [mini-redis · 从源码学习 Rust 与 Redis 架构](./mini-redis/index.md)
+## 量化交易
 
-沿着一条 SET/GET 请求，学习 Rust 所有权、Tokio 异步任务、共享存储、过期清理、发布订阅与优雅停机。包含整体架构导读、13 章教程、28 篇逐文件源码分析、Rust 源码阅读说明、6 个可运行实验、源码学习包及原始验证记录。第 13 章记录 TTL 测试挂起的定位与修复过程。
-
-[进入 mini-redis 教程 →](./mini-redis/index.md)
+在具备 Rust、Python 和事件驱动系统基础后，从源码理解交易平台的领域模型、回测与实盘运行。
 
 ### [深入理解 NautilusTrader](./nautilus-trader/index.md)
 
 从源码读开源量化交易平台 NautilusTrader，结构和官方文档的概念划分对齐。开篇带你从零编译 Rust 和 Python 两部分（附一次完整编译的实测记录），第 0 章给出静态地图（节点分层、源码目录、核心数据结构、PyO3 绑定），第 1 章给出运行全景（内核、消息总线、一条报价和一笔订单的完整路径、回测/沙盒/实盘三种模式）。第一部分交易领域模型七章：数值类型与标识符、品种、行情数据与订单簿、订单状态机与条件单、成交仓位与盈亏、账户与保证金、事件与事件溯源，每章都有一条贯穿的手算例子。“写策略”一部分四章：Rust 策略的框架与运行机制、回调的完整流程、K 线聚合器（附真实成交数据的实验）、指标（注册表、Python 边界的开销、预热，以及一个从零实现、写单元测试、在回测里验证数值的动手教程），以及 Actor、执行算法与配置。第三部分内核组件十章：NautilusKernel 的组装与启动关闭、MessageBus 的路由与可重入派发、Cache 的索引与持久化、Clock 与回测时间线，DataEngine 的订阅计数与历史请求、RiskEngine 的检查与限流、ExecutionEngine 的路由与成交处理、订单仿真与联动、Portfolio 的盈亏与账户重算、Trader 的组件生命周期。第四部分回测五章：回测引擎的主循环与命令结清、Parquet 数据目录、模拟交易所的撮合与成交价规则、成交手续费延迟保证金四类行为模型、回测统计与报告。第五部分实盘与 Tokio 运行时九章：全局运行时与线程分布、节点的事件循环与启动关闭顺序、任务组的有界关闭、实时计时器、网络层的限流与重连、执行对账、订单簿断档恢复、Redis 与 PostgreSQL 外部后端、确定性仿真测试，每章都附一组在本机实际运行过的实验（对账用一个脚本化的假交易所，外部后端用本机的 Redis，确定性仿真对照真 Tokio 和 madsim 两种构建）。第 38 章以富途为例接入一个券商，正文是官方适配器开发指南的中文全译，逐节附富途的做法。第七部分讲 Python 层：第 39 章说明 Python 的 `Strategy` 是 Rust 策略框架的一个绑定，回调怎样穿过 PyO3 边界、代价多大；第 40 章讲 Python 的 DataActor、执行算法和 Controller，以及信号、自定义数据穿过边界时的不同待遇，都附实验。第 41 章在 Python 里跑回测（引擎与数据目录两条路、报表与业绩报告），第 42 章在 Python 里跑实盘（`run()` 与托管在 asyncio 上的 `run_async()`），第 43 章用 Python 写一个对接假 OpenD 的完整适配器，第 44 章总结 Python 与 Rust 的边界和从 v1 迁移时的陷阱，都附实验。
 
 [进入全书 →](./nautilus-trader/index.md) · [从零编译 →](./nautilus-trader/build-from-source.md) · [第 0 章：NautilusTrader 架构 →](./nautilus-trader/nautilus-architecture.md)
-
-## 从这里开始
-
-更多文档将逐步整理。你可以通过左侧目录浏览文档，通过右侧目录定位当前章节，也可以使用顶部搜索查找内容。
-
-- **技术研究**：记录概念、原理、方案比较与实验结论。
-- **项目文档**：整理架构设计、使用说明和实践经验。
-- **学习笔记**：按学习路径组织知识点、示例和问题。
 
 ## 阅读与查找
 

@@ -8,5 +8,19 @@
   "threads": 1,
   "numpy": "1.26.4",
   "platform": "Darwin arm64",
-  "verified_on": "2026-12-09"
+  "verified_on": "2026-12-10",
+  "language_packages": {
+    "transformers": "4.57.3",
+    "tokenizers": "0.22.2",
+    "huggingface-hub": "0.36.2",
+    "safetensors": "0.8.0"
+  },
+  "language_checkpoint": {
+    "id": "prajjwal1/bert-tiny",
+    "revision": "6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837"
+  },
+  "modality_packages": {
+    "scikit-learn": "1.7.1",
+    "networkx": "3.6.1"
+  }
 }

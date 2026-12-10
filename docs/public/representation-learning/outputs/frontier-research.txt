@@ -1,0 +1,11 @@
+入门核对：{"max_gram_difference": 2.220446049250313e-16, "rotated_points": [[6.123233995736766e-17, -1.0], [1.0, 6.123233995736766e-17], [1.0, -0.9999999999999999]]}
+seed11: rank collapse/noise/raw/white=[0.0, 3.9845831394195557, 1.569142460823059, 4.000000476837158]; test probes=0.507812,0.503906,0.960938,0.960938
+  CKA aligned/null=1.000000/0.016641; neighbor aligned/null=1.000000/0.019629; independent512 CKA/null=0.894158/0.888823
+  Unused feature probe=1.000000, ablation flip=0.000000; used ablation flip=0.535156, donor patch agreement=1.000000
+seed22: rank collapse/noise/raw/white=[0.0, 3.9853925704956055, 1.577553153038025, 4.0]; test probes=0.546875,0.542969,0.976562,0.976562
+  CKA aligned/null=1.000000/0.016921; neighbor aligned/null=1.000000/0.019775; independent512 CKA/null=0.894202/0.890602
+  Unused feature probe=1.000000, ablation flip=0.000000; used ablation flip=0.500000, donor patch agreement=1.000000
+seed33: rank collapse/noise/raw/white=[0.0, 3.9888033866882324, 1.556034803390503, 4.0]; test probes=0.492188,0.476562,0.980469,0.980469
+  CKA aligned/null=1.000000/0.015422; neighbor aligned/null=1.000000/0.019458; independent512 CKA/null=0.892056/0.891188
+  Unused feature probe=1.000000, ablation flip=0.000000; used ablation flip=0.484375, donor patch agreement=1.000000
+Diagnostics only: whitening is not SIGReg; biased linear CKA/simple permutations are not the 2026 paper method; constructed circuit is not LLM circuit tracing

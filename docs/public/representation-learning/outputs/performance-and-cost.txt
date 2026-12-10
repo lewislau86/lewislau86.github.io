@@ -1,0 +1,6 @@
+入门核对：{"accumulated_gradient": 15.0, "full_gradient": 15.0, "hypothetical_device_cost_yuan": 24, "wrong_sum_of_means": 30.0}
+microbatch16: test accuracy 0.907552 [0.902344, 0.910156]; test loss 0.283136 [0.243753, 0.319601]; parameter delta max=0.000000089
+microbatch64: test accuracy 0.907552 [0.902344, 0.910156]; test loss 0.283136 [0.243753, 0.319601]; parameter delta max=0.000000060
+microbatch128: test accuracy 0.907552 [0.902344, 0.910156]; test loss 0.283136 [0.243753, 0.319601]; parameter delta max=0.000000000
+CPU timings measured: 3 initializations x 5 repeats x 12 updates after 12 warmups; see saved JSON and notebook plots
+Budget: 80 optimizer updates x 128 examples = 10240 exposures per branch; no GPU peak measured

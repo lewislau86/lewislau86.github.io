@@ -6,11 +6,13 @@ prev:
   text: 第 4 章 · 怎样判断表征是否有用
   link: /representation-learning/evaluating-representations
 next:
-  text: 第 31 章 · 前沿研究
-  link: /representation-learning/frontier-research
+  text: 第 6 章 · 去噪与鲁棒表征
+  link: /representation-learning/denoising-representations
 ---
 
 # 第 5 章：自编码器与重构表征
+
+<a href="/representation-learning/notebooks/autoencoders.ipynb" download>下载 .ipynb</a> · [在线预览 notebook](./notebooks/autoencoders.md)
 
 [全书目录](./index.md#book-contents) · [上一章](./evaluating-representations.md) · [实验 notebook](./notebooks/autoencoders.md)
 
@@ -29,6 +31,14 @@ PCA 通过一个线性子空间压缩再重构输入。现在把编码和解码�
 训练不需要分类标签，监督目标就是输入本身。这样是否就会自动留下未来预测所需的信息？先别急着回答。我们让一个大幅度的无关字段与一个小幅度的标签信号竞争有限容量，分别检查重构和分类。
 
 <RepresentationLearningMap active="autoencoders" />
+
+## 入门例子：经过窄通道后，还能还原什么
+
+把输入 $(2,4)$ 编成一个数 $z=(2+4)/2=3$，再解码成 $(3,3)$。往返的逐元素平方误差是 1。如果任务只关心“两数之和”，$z$ 已经够用；若任务关心“第一个数是否大于第二个”，两数互换仍得到同一个 $z$，所需信息丢失了。
+
+这个固定平均只是帮助理解瓶颈。后面的自编码器用可训练矩阵寻找更合适的编码和解码，训练输出是重构，交付给下游的是中间向量。先在 notebook 核对上述例子，再比较 $(4,2)$；解释为什么重构目标与分类任务可能出现不同排序。
+
+**动手判断：**保留本章 PCA 胜过当前网络的结果。如果数据的关键结构本来就是线性的，优先选 PCA；若怀疑弯曲结构，再设计非线性任务的对照。先说清需要保留的任务信息，再决定是否增加网络容量。
 
 ## 1. 一个往返映射怎样提供训练信号
 
@@ -125,6 +135,16 @@ $$
 - 本实验线性数据适合 PCA。有限步数的小型 AE 结果不能推广成所有非线性数据上的方法排名。
 :::
 
+## 实验补充：观察处理前后的数据
+
+![原始数据与处理后的特征，来自脚本实际保存的同一批实验记录。](/representation-learning/figures/autoencoders-before-after.svg)
+
+[打开前后对照原图](/representation-learning/figures/autoencoders-before-after.svg)
+
+左上展示原始三维输入的二维投影，右上是同一批测试样本经二维瓶颈后的投影。下排直接核对输入与重构的两个坐标：大尺度重构与小尺度任务信息可能并不同步。编码器固定为种子 11 的二维瓶颈；定量结论仍看原有三种子表。
+
+涉及 PCA 的坐标轴只在训练特征拟合，不同空间各自拟合，不能跨图直接比较距离。二维图只展示部分信息，效果仍由留出指标核验。绘图代码已放入完整脚本与可下载 notebook 的 `plotting` 区域。
+
 ## 本章结论
 
 自编码器把输入自身变成训练目标，通过受约束的往返映射学习表示。重构误差衡量输入保留，冻结探针衡量当前标签的线性可读性；两者需要分开验证，并保留强简单基线与初始化差异。
@@ -162,6 +182,6 @@ $$
 - [PyTorch：MSELoss](https://docs.pytorch.org/docs/2.11/generated/torch.nn.MSELoss.html)：默认对全部元素求平均的损失定义。
 - [PyTorch：no_grad](https://docs.pytorch.org/docs/2.11/generated/torch.no_grad.html)：关闭梯度记录。
 
-后续第 6 章将研究[去噪与鲁棒表征](./denoising-representations.md)（目前为规划提纲）：改变输入和目标的关系，怎样改变保留的信息？
+第 6 章研究[去噪与鲁棒表征](./denoising-representations.md)：改变输入和目标的关系，怎样改变保留的信息？
 
-继续阅读已成文内容：[第 31 章：前沿研究 →](./frontier-research.md)。其中的目标、几何与可解释性问题，可以用前五章的评估语言重新阅读。
+继续阅读：[第 6 章：去噪与鲁棒表征 →](./denoising-representations.md)。

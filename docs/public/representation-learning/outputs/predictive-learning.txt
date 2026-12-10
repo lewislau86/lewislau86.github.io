@@ -1,0 +1,6 @@
+入门核对：{"loss": 1.0, "student_gradient": -2.0, "teacher_gradient": null}
+reconstruct: own-target MSE 5.620477 [5.578541, 5.649363]; future probe 0.496094 [0.482422, 0.505859]; changed-dynamics probe 0.493490 [0.486328, 0.498047]; parameters=240
+future_observation: own-target MSE 7.517666 [7.502565, 7.527453]; future probe 0.749349 [0.724609, 0.789062]; changed-dynamics probe 0.598307 [0.574219, 0.632812]; parameters=240
+fixed_teacher: own-target MSE 0.001345 [0.000826, 0.002056]; future probe 0.979818 [0.974609, 0.982422]; changed-dynamics probe 0.645182 [0.638672, 0.650391]; parameters=216
+Zero-output latent matching loss=0; teacher gradients absent: verified
+Protocol: independent trajectory pairs1024/256/512; 600 updates; batch128; Adam0.005; fixed oracle teacher is NOT learned JEPA

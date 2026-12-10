@@ -12,6 +12,8 @@ next:
 
 # 第 1 章：从原始数据到可用表征
 
+<a href="/representation-learning/notebooks/what-is-a-representation.ipynb" download>下载 .ipynb</a> · [在线预览 notebook](./notebooks/what-is-a-representation.md)
+
 [全书目录](./index.md#book-contents) · [实验环境](./setup.md) · [下一章](./geometry-and-similarity.md)
 
 ::: tip 本章学习目标
@@ -29,6 +31,32 @@ next:
 我们先用一个能画出来的问题拆解这种差异。给定两个数 $x_1,x_2$，当它们同号时标签为 1，异号时为 0。先想一下：在平面上画一条直线，能否把这两类点完全分开？如果先把两个数相乘，预测还一样困难吗？
 
 <RepresentationLearningMap active="what-is-a-representation" />
+
+## 入门例子：让一条样本走完一次训练
+
+先只看一条输入 $x=(2,1)$，它的标签 $y=1$ 表示两个数同号。人工编码器输出 $z=(x_1x_2,x_1^2+x_2^2)=(2,5)$。这个计算没有学习参数；训练的是接在后面的预测头。
+
+取一个最小的头 $a=wz_1+b$，暂设 $w=b=0$。$a$ 是 **logit，也就是尚未转成概率的分数**。sigmoid 把它变成 $p=1/(1+e^{-a})=0.5$；二元交叉熵为 $-\log p\approx0.693147$。当标签为 1 时，我们希望这个概率上升。
+
+用学习率 0.1 做一次最简单的梯度下降：$\partial L/\partial a=p-y=-0.5$，所以 $\partial L/\partial w=-0.5\times2=-1$，$\partial L/\partial b=-0.5$。更新后 $w=0.1,b=0.05$，新分数为 0.25，概率约 0.562177，损失约 0.575939。参数朝着让这条样本更容易判断的方向移动了。下面的独立脚本会实际核对这次计算；它是一次确定性手算检查，后面的三组训练仍采用 Adam。
+
+<<< @/public/representation-learning/code/what-is-a-representation.py#walkthrough
+
+![前向计算从输入经过编码器和预测头得到损失，反向传播计算可训练参数的梯度。](/representation-learning/figures/reader-training-flow.svg)
+
+**怎么读这张图：** 正向箭头传数值，下面的箭头表示梯度回传。人工编码器的公式固定；学习编码器的参数与头参数都可接收梯度。训练结束后，编码器输出的向量可以单独用于其他任务。
+
+| 代码动作 | 一次更新里做什么 |
+| --- | --- |
+| `model(x)` | 用当前参数计算分数，叫前向计算 |
+| `loss` | 衡量当前分数与标签是否匹配 |
+| `zero_grad()` | 清除上一轮累积的梯度 |
+| `backward()` | 按链式法则计算本轮梯度，暂未改变参数 |
+| `step()` | 优化器依据梯度改变参数 |
+
+`nn.Module` 是 PyTorch 管理模型参数的基类，`forward` 定义前向计算。激活函数 Tanh 为网络增加非线性；Adam 是利用梯度历史调整更新的优化器，先把它理解为执行 `step()` 的一种规则即可。完整实验的参数数目也可逐层核对：$2\to16$ 有 $2\times16+16=48$ 个，$16\to2$ 有 $16\times2+2=34$ 个，最后 $2\to1$ 有 3 个，共 85 个。
+
+**先做一个小修改：**在 notebook 的“入门手算”单元，把学习率 0.1 改成 0；重新从头运行，观察新分数、概率与损失。预期参数不动、损失保持约 0.693147。这里修改的是手算演示，完整三组对照的超参数保持不变。
 
 ## 1. 同一任务，换一种坐标
 

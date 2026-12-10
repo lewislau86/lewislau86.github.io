@@ -1,0 +1,6 @@
+入门核对：{"future_positions": [[0.17723927769156594, -0.17723927769156594], [0.3452639760329157, -0.3452639760329157], [0.498865638565024, -0.498865638565024], [0.633402284950956, -0.633402284950956]], "observed_positions": [0.0, 0.0]}
+current_only: test future MSE 0.112942 [0.112942, 0.112942]; shifted dynamics MSE 0.513470 [0.513470, 0.513470]; hidden-state probe MSE 0.561345 [0.561345, 0.561345]
+history_linear: test future MSE 0.001685 [0.001685, 0.001685]; shifted dynamics MSE 1.268077 [1.268077, 1.268077]; hidden-state probe MSE 0.002242 [0.002242, 0.002242]
+learned_3: test future MSE 0.002874 [0.002700, 0.003203]; shifted dynamics MSE 1.076898 [1.033350, 1.100571]; hidden-state probe MSE 0.005646 [0.005290, 0.006259]
+Trajectory split 48/12/16 +16 shift; windows=[2928, 732, 976, 976]; input8 ->future4; train angle0.18, shift0.42
+Protocol: 300 updates, batch64, Adam0.003, 3 initializations; train-only normalization; simulator state used for diagnostic probe, never encoder input

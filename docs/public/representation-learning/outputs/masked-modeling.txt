@@ -1,0 +1,6 @@
+入门核对：{"hidden_mask": [false, true, false, true], "input": [2.0, 0.0, 6.0, 0.0], "masked_mse": 2.5}
+random25: random50 masked MSE 0.245441 [0.226496, 0.255951]; block50 masked MSE 0.601355 [0.583957, 0.624031]; full-input probe 0.960938 [0.929688, 0.980469]
+random50: random50 masked MSE 0.059029 [0.057336, 0.060918]; block50 masked MSE 0.505467 [0.503643, 0.506612]; full-input probe 0.970052 [0.960938, 0.982422]
+block50: random50 masked MSE 0.908027 [0.703932, 1.160857]; block50 masked MSE 0.495690 [0.494001, 0.496560]; full-input probe 0.777995 [0.750000, 0.822266]
+random75: random50 masked MSE 0.183040 [0.173571, 0.192688]; block50 masked MSE 0.546950 [0.537238, 0.565200]; full-input probe 0.966146 [0.958984, 0.970703]
+Protocol: splits1024/256/512; 500 updates; batch128; Adam0.005; 3 initialization seeds; masked-only loss

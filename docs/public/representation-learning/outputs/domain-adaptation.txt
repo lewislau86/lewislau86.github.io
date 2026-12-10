@@ -1,0 +1,5 @@
+入门核对：{"domain_weight": 0.5, "mixed_loss": 1.25}
+before: general R@1 0.625000 [0.541667, 0.708333]; domain R@1 0.388889 [0.333333, 0.500000]; general MRR 0.771792 [0.732639, 0.812897]; domain MRR 0.560595 [0.536364, 0.608120]
+domain_only: general R@1 0.541667 [0.500000, 0.583333]; domain R@1 0.541667 [0.541667, 0.541667]; general MRR 0.694786 [0.682110, 0.702546]; domain MRR 0.668040 [0.661890, 0.671528]
+replay: general R@1 0.597222 [0.583333, 0.625000]; domain R@1 0.555556 [0.541667, 0.583333]; general MRR 0.745751 [0.721974, 0.782986]; domain MRR 0.669456 [0.657955, 0.686476]
+Protocol: each domain12 intents,36 train/12 validation/24 test queries; shared 200-update general pretraining; then200 domain updates; replay adds a separate12-pair general loss per update; BERT frozen; 3 seeds

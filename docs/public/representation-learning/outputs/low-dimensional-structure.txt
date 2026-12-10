@@ -1,3 +1,4 @@
+入门核对：{"coordinates": [1.0, 0.0, -1.0], "covariance": [[1.0, 0.5], [0.5, 1.0]], "eigenvalues": [0.5, 1.5], "elementwise_mse": 0.3333333333333333, "mean": [0.0, 0.0], "reconstruction": [[1.0, 0.0], [0.0, 0.0], [-1.0, 0.0]]}
 pc1_variance: 99.57% [99.55, 99.60]
 pca1_accuracy: 50.49% [49.61, 51.66]
 pca2_accuracy: 98.73% [97.95, 99.80]

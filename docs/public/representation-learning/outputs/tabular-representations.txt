@@ -1,0 +1,6 @@
+入门核对：{"input_widths": {"learned": 12, "one_hot": 9, "ordinal": 5}, "one_hot": [0.0, 1.0, 0.0], "vector": [3.0, 4.0]}
+ordinal: test accuracy 0.765000 [0.765000, 0.765000]; unknown bucket 0.407407 [0.407407, 0.407407]
+one_hot: test accuracy 0.787500 [0.787500, 0.787500]; unknown bucket 0.574074 [0.574074, 0.574074]
+learned_12: test accuracy 0.885833 [0.870000, 0.897500]; unknown bucket 0.740741 [0.685185, 0.796296]
+Test known/unknown=346/54; missing entries=113; train-only imputation=[4986.45703125, 0.00016459684411529452]
+Protocol: independent synthetic rows 800/200/400; 300 updates, batch64, Adam0.003; 3 initializations; MLP adds nonlinear capacity

@@ -12,6 +12,8 @@ next:
 
 # 第 2 章：向量空间、距离与相似度
 
+<a href="/representation-learning/notebooks/geometry-and-similarity.ipynb" download>下载 .ipynb</a> · [在线预览 notebook](./notebooks/geometry-and-similarity.md)
+
 [全书目录](./index.md#book-contents) · [上一章](./what-is-a-representation.md) · [下一章](./low-dimensional-structure.md)
 
 ::: tip 本章学习目标
@@ -29,6 +31,20 @@ next:
 查询是 $q=(1,0)$，三个候选是 $A=(0.9,0.1)$、$B=(10,4)$、$C=(0.6,0.8)$。先不要运行代码：按“点积最大”“直线距离最小”和“方向最接近”，各写一个排序。它们会一样吗？
 
 <RepresentationLearningMap active="geometry-and-similarity" />
+
+## 入门例子：把两个查询排成一张表
+
+令两个查询为 $(1,0)$、$(0,1)$，候选为 $(1,2)$、$(3,4)$、$(-1,0)$。查询矩阵有两行两列，候选矩阵有三行两列。把候选转置后，每一列就对应一个候选：
+
+$$
+\begin{bmatrix}1&0\\0&1\end{bmatrix}
+\begin{bmatrix}1&3&-1\\2&4&0\end{bmatrix}
+=\begin{bmatrix}1&3&-1\\2&4&0\end{bmatrix}.
+$$
+
+结果的第一行是第一个查询对三个候选的点积，第二行是第二个查询的结果。矩阵乘法的一个格子，就是左边一行与右边一列对应相乘后相加。`dim=1` 表示沿列方向处理每一行内部的特征，`dim=0` 则把不同样本的同一列放在一起处理。
+
+先在 notebook 的入门单元核对这张表，再把第二个查询改为 $(1,1)$；预期第二行变成 $(3,7,-1)$。后面的长度、距离和余弦都是在这套行列约定上计算。
 
 ## 1. 先分清长度、方向和距离
 

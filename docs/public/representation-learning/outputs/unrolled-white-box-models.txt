@@ -1,0 +1,8 @@
+入门核对：{"one_step": 1.5, "thresholded": [-1.5, -0.0, 0.30000000000000004]}
+learned_ista: test energy 0.165194 [0.165077, 0.165378]; true-code MSE 0.017000 [0.016843, 0.017147]; parameters=252
+mlp: test energy 0.231043 [0.230796, 0.231230]; true-code MSE 0.065063 [0.063981, 0.065706]; parameters=684
+ista5: test energy=0.211311; true-code MSE=0.059491
+ista100: test energy=0.154257; true-code MSE=0.007475
+Exact ISTA test energy by layer: 0.993053, 0.362771, 0.275892, 0.241526, 0.222984, 0.211311
+Projected-rate gradient maximum error=2.776e-17; attention rows sum to1; sparse block nonnegative: verified
+Protocol: fixed dictionary; train1024/val256/test512; 400 updates; batch128; Adam0.003; 3 seeds; true sparse codes used ONLY for evaluation

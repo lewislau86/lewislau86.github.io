@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import io
 import json
+import math
 import os
 from pathlib import Path
 import platform
@@ -88,7 +89,11 @@ def preview(nb, slug):
                 elif out.output_type == "error":
                     raise ValueError(f"Notebook error: {slug}")
                 elif any(k.startswith("application/vnd.plotly") for k in out.get("data", {})):
-                    parts += [f"![实验数据的静态汇总；完整交互图可在 notebook 中查看。](/representation-learning/figures/{slug}-experiment.svg)", ""]
+                    plot = next(v for k,v in out['data'].items() if k.startswith('application/vnd.plotly'))
+                    artifact = plot.get('layout', {}).get('meta', {}).get('artifact', f'{slug}-experiment.svg')
+                    if artifact not in {f'{slug}-experiment.svg', f'{slug}-before-after.svg'}:
+                        raise ValueError(f'Unexpected plot artifact: {slug}: {artifact}')
+                    parts += [f"![实验数据的静态汇总；完整交互图可在 notebook 中查看。](/representation-learning/figures/{artifact})", ""]
                 else:
                     raise ValueError(f"Unsupported notebook output: {slug}: {out.output_type}")
     return "\n".join(parts).rstrip() + "\n"
@@ -133,6 +138,62 @@ def chapter_output_check(slug, output):
                 raise ValueError(f"Unverified chapter output: {slug}: {line}")
 
 
+def comparable_data(slug, data):
+    """Keep numerical checks exact; explicitly validate and exclude wall-clock samples.
+
+    Performance evidence comes from the executed notebook, not a fixed timing
+    fixture. Re-execution must match all training results/byte counts/protocols;
+    the 45 positive measurements may vary. Their two plots must be derived from
+    those measurements, so excluded fields cannot silently carry arbitrary data.
+    """
+    if slug != 'performance-and-cost':
+        return data
+    import numpy as np
+    records = data['timing']
+    if len(data['views']) != 2 or len(data['views'][0]['traces']) != 3 or len(data['views'][1]['traces']) != 2:
+        raise ValueError('Incomplete performance plot specification')
+    if {(r['seed'], r['microbatch']) for r in records} != {
+            (s, m) for s in (11, 22, 33) for m in (16, 64, 128)} or len(records) != 9:
+        raise ValueError('Incomplete performance timing protocol')
+    for row in records:
+        for key in ('step_ms', 'gather_ms', 'compute_ms'):
+            if len(row[key]) != 5 or not all(math.isfinite(v) and v > 0 for v in row[key]):
+                raise ValueError('Invalid actual timing samples')
+        if any(abs(a-b-c) > 1e-9 for a,b,c in zip(row['step_ms'],row['gather_ms'],row['compute_ms'])):
+            raise ValueError('Timing components do not sum to total')
+    for i, micro in enumerate((16, 64, 128)):
+        values = [v for r in records if r['microbatch'] == micro for v in r['step_ms']]
+        plotted = data['views'][0]['traces'][i]
+        if plotted['x'] != list(range(15)) or plotted['y'] != values:
+            raise ValueError('Performance distribution plot differs from samples')
+    for i, key in enumerate(('gather_ms', 'compute_ms')):
+        medians = [float(np.median([v for r in records if r['microbatch']==m for v in r[key]]))
+                   for m in (16, 64, 128)]
+        plotted = data['views'][1]['traces'][i]
+        if plotted['x'] != [16,64,128] or plotted['y'] != medians:
+            raise ValueError('Performance decomposition plot differs from samples')
+    return {key:value for key,value in data.items() if key not in ('timing','views')}
+
+
+def update_timing_table(data, check):
+    """Publish the table from the same notebook measurements as both figures."""
+    import numpy as np
+    path = ROOT / 'docs/representation-learning/performance-and-cost.md'
+    rows = ['本次已执行 notebook 的 CPU 记录（macOS arm64、float32、单线程）：', '',
+            '| microbatch | 每逻辑步中位耗时（ms） | 15 次最小～最大（ms） | 按中位步时换算曝光／秒 |',
+            '| --- | --- | --- | --- |']
+    for micro in (16,64,128):
+        values = [v for row in data['timing'] if row['microbatch']==micro for v in row['step_ms']]
+        median = float(np.median(values))
+        rows.append(f'| {micro} | {median:.3f} | {min(values):.3f}～{max(values):.3f} | {128000/median:,.0f} |')
+    text = path.read_text()
+    pattern = r'<!-- timing-results:start -->.*?<!-- timing-results:end -->'
+    if len(re.findall(pattern,text,flags=re.S)) != 1:
+        raise ValueError('Missing unique generated timing-table markers')
+    replacement = '<!-- timing-results:start -->\n'+'\n'.join(rows)+'\n<!-- timing-results:end -->'
+    write_or_check(path,re.sub(pattern,replacement,text,flags=re.S),check)
+
+
 def run(path, check):
     slug = path.stem
     target = PUBLIC / "notebooks" / f"{slug}.ipynb"
@@ -144,7 +205,10 @@ def run(path, check):
         if result.stderr:
             raise ValueError(f"Unexpected stderr: {slug}: {result.stderr}")
         data = json.loads((workdir / f"{slug}.json").read_text())
-        write_or_check(DATA / f"{slug}.json", json.dumps(data, ensure_ascii=False, indent=2) + "\n", check)
+        if check:
+            saved_data = json.loads((DATA / f'{slug}.json').read_text())
+            if comparable_data(slug, data) != comparable_data(slug, saved_data):
+                raise ValueError(f'Stale experiment data: {slug}')
         write_or_check(PUBLIC / "outputs" / f"{slug}.txt", result.stdout, check)
         if check:
             nb = nbformat.read(target, as_version=4)
@@ -166,10 +230,28 @@ def run(path, check):
                     else:
                         os.environ["REPRESENTATION_OUTPUT_DIR"] = old
                 notebook_data = json.loads((Path(nbtmp) / f"{slug}.json").read_text())
-                if notebook_data != data:
+                if comparable_data(slug, notebook_data) != comparable_data(slug, data):
                     raise ValueError(f"Standalone and notebook data differ: {slug}")
+                # Publish the notebook's actual timing values together with its plots.
+                data = notebook_data
             target.parent.mkdir(parents=True, exist_ok=True)
             nbformat.write(nb, target)
+        if not check:
+            write_or_check(DATA / f"{slug}.json", json.dumps(data, ensure_ascii=False, indent=2) + "\n", False)
+        if slug == 'performance-and-cost':
+            # Tie archived measurements to executed Plotly output, including on --check.
+            evidence = saved_data if check else data
+            plots = [out['data']['application/vnd.plotly.v1+json']
+                     for cell in nb.cells if cell.cell_type == 'code'
+                     for out in cell.get('outputs', [])
+                     if 'application/vnd.plotly.v1+json' in out.get('data', {})]
+            if len(plots) != 2 or len(plots[0]['data']) != 5:
+                raise ValueError('Missing performance notebook plots')
+            for actual, expected in zip(plots[0]['data'],
+                                       evidence['views'][0]['traces']+evidence['views'][1]['traces']):
+                if actual['x'] != expected['x'] or actual['y'] != expected['y']:
+                    raise ValueError('Notebook timing plot differs from archived evidence')
+            update_timing_table(evidence, check)
         if notebook_stdout(nb) != result.stdout:
             raise ValueError(f"Standalone and notebook stdout differ: {slug}")
         write_or_check(PAGES / f"{slug}.md", preview(nb, slug), check)
@@ -183,7 +265,7 @@ def package(check):
         for p in sorted((PUBLIC / folder).glob("*")):
             if p.is_file():
                 files[str(p.relative_to(PUBLIC))] = p.read_bytes()
-    for name in ("README.md", "requirements.txt", "requirements-authoring.txt"):
+    for name in ("README.md", "requirements.txt", "requirements-authoring.txt", "requirements-language.txt", "requirements-modalities.txt"):
         files[name] = (PUBLIC / name).read_bytes()
     for p in sorted(DATA.glob("*.json")):
         files["data/" + p.name] = p.read_bytes()
@@ -229,7 +311,24 @@ def main():
                        "nbclient": nbclient.__version__, "device": "cpu", "threads": 1,
                        "numpy": numpy.__version__,
                        "platform": f"{platform.system()} {platform.machine()}",
-                       "verified_on": "2026-12-09"}
+                       "verified_on": "2026-12-10"}
+        previous_path = PUBLIC / "outputs" / "environment.json"
+        if previous_path.is_file():
+            previous = json.loads(previous_path.read_text())
+            for key in ("language_packages", "language_checkpoint", "modality_packages"):
+                if key in previous:
+                    environment[key] = previous[key]
+        if any(path.stem in {"token-embeddings", "contextual-representations", "sentence-embeddings",
+                              "domain-adaptation", "semantic-retrieval"} for path in paths):
+            from importlib.metadata import version
+            environment["language_packages"] = {name: version(name) for name in
+                ("transformers", "tokenizers", "huggingface-hub", "safetensors")}
+            environment["language_checkpoint"] = {
+                "id": "prajjwal1/bert-tiny", "revision": "6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837"}
+        if any(path.stem in {'visual-representations','tabular-representations','graph-representations',
+                              'audio-representations','multimodal-representations','state-and-dynamics'} for path in paths):
+            from importlib.metadata import version
+            environment['modality_packages'] = {name: version(name) for name in ('scikit-learn','networkx')}
         (PUBLIC / "outputs" / "environment.json").write_text(json.dumps(environment, indent=2) + "\n")
     if not args.pages:
         package(args.check)

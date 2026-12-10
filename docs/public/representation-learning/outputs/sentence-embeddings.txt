@@ -1,0 +1,6 @@
+入门核对：{"mrr": 0.5555555555555556, "recall_at_1": 0.3333333333333333, "recall_at_3": 0.6666666666666666}
+Frozen mean baseline: recall1=0.541667, recall3=0.875000, mrr=0.689236
+Trained shared projection recall1: 0.625000 [0.541667, 0.708333]
+Trained shared projection recall3: 0.930556 [0.916667, 0.958333]
+Trained shared projection mrr: 0.771792 [0.732639, 0.812897]
+Protocol: 12 candidate intents; 36 train / 12 validation / 24 held-out queries; 200 updates; batch12; Adam0.003; temperature0.1; 3 projection seeds; BERT frozen

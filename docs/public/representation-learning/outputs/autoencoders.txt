@@ -1,3 +1,4 @@
+入门核对：{"code": 3.0, "input": [2.0, 4.0], "mse": 1.0, "reconstruction": [3.0, 3.0]}
 ae1 test MSE: 0.084282 [0.084080, 0.084658]; probe accuracy: 51.53% [51.37, 51.76]; parameters=164
 ae2 test MSE: 0.004972 [0.003748, 0.007229]; probe accuracy: 69.40% [55.57, 80.08]; parameters=197
 pca1 test MSE: 0.083627; probe accuracy: 51.76%

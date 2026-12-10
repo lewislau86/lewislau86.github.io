@@ -1,0 +1,6 @@
+# Chapters 13-17; one fixed pretrained English BERT checkpoint (~17.8 MB).
+-r requirements.txt
+transformers==4.57.3
+tokenizers==0.22.2
+huggingface-hub==0.36.2
+safetensors==0.8.0

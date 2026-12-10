@@ -15,6 +15,7 @@ const chapterHref = (slug: string) => withBase(`/representation-learning/${slug}
 <template>
   <div class="representation-book-home">
     <header class="book-hero">
+      <a class="book-back-link" :href="withBase('/')"><span aria-hidden="true">←</span> 返回知识库</a>
       <div class="book-eyebrow">表征学习 · PyTorch · 工程实践</div>
       <h1>{{ course.title }}<span>{{ course.subtitle }}</span></h1>
       <p class="book-deck">从一份原始数据出发，理解模型保留了什么、怎样学到它，以及如何用实验判断它是否有用。</p>
@@ -29,7 +30,12 @@ const chapterHref = (slug: string) => withBase(`/representation-learning/${slug}
 
     <aside class="book-progress" aria-label="当前写作状态">
       <span class="status-dot" aria-hidden="true"></span>
-      <div><strong>{{ written.length }} 章正文已成文，{{ verified.length }} 章配套实验已验证。</strong><p>第 1～5 章可连贯阅读并运行 PyTorch 实验；第 31 章为前沿论文导读。其余 {{ chapters.length - written.length }} 章为规划提纲。</p></div>
+      <div><strong>{{ written.length }} 章正文已成文，{{ verified.length }} 章配套实验已验证。</strong><p>全书可连续阅读，逐章提供独立脚本与已执行 notebook。第 31 章包含六组论文导读与三个机制诊断，完整论文模型未复现。</p></div>
+    </aside>
+
+    <aside class="book-starter" aria-label="新手入门">
+      <strong>第一次接触机器学习，从这里开始</strong>
+      <p>先做<a :href="withBase('/representation-learning/reading-guide#prerequisite-check')">五题先修自测</a>，再按<a :href="withBase('/representation-learning/setup#first-notebook')">首次运行步骤</a>打开第 1 章 notebook。每章用一组手算和单参数练习搭起台阶；第 11～12 章推导与第 31 章研究理论可以第二遍回读。</p>
     </aside>
 
     <section class="book-routes" aria-label="按问题选择阅读路线">
@@ -39,7 +45,7 @@ const chapterHref = (slug: string) => withBase(`/representation-learning/${slug}
     </section>
 
     <section id="book-contents" class="book-contents" aria-labelledby="contents-title">
-      <div class="contents-heading"><div><span class="book-eyebrow">学习路线</span><h2 id="contents-title">全书目录</h2></div><p>按学习顺序排列 · 提纲与正文分别标记</p></div>
+      <div class="contents-heading"><div><span class="book-eyebrow">学习路线</span><h2 id="contents-title">全书目录</h2></div><p>按学习顺序排列 · 正文与实验入口齐备</p></div>
       <section v-for="(part, index) in parts" :id="`part-${part.id}`" :key="part.id" class="book-part" :aria-labelledby="`part-title-${part.id}`">
         <header class="part-heading">
           <span class="part-index" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
@@ -67,6 +73,8 @@ const chapterHref = (slug: string) => withBase(`/representation-learning/${slug}
 <style scoped>
 .representation-book-home { --book-accent: var(--vp-c-brand-1); }
 .book-hero { padding: 2rem 0 2.5rem; }
+.book-back-link { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: 1.5rem; padding: .45rem .8rem; border: 1px solid var(--vp-c-divider); border-radius: 6px; font-size: .85rem; font-weight: 550; color: var(--vp-c-text-2); text-decoration: none; }
+.book-back-link:hover { color: var(--book-accent); border-color: var(--book-accent); background: var(--vp-c-bg-soft); }
 .book-eyebrow { font-size: .75rem; font-weight: 650; letter-spacing: .14em; color: var(--book-accent); }
 .book-hero h1 { max-width: 20em; margin: 1.2rem 0; font-size: clamp(1.85rem, 3.2vw, 2.75rem); line-height: 1.35; letter-spacing: -.035em; font-weight: 750; text-wrap: balance; }
 .book-hero h1 span { display: block; margin-top: .6rem; font-size: .61em; font-weight: 450; letter-spacing: .01em; color: var(--vp-c-text-2); }
@@ -83,6 +91,9 @@ const chapterHref = (slug: string) => withBase(`/representation-learning/${slug}
 .book-progress strong { font-size: .88rem; }
 .book-progress p { margin: .35rem 0 0; font-size: .83rem; line-height: 1.75; color: var(--vp-c-text-2); }
 .status-dot { width: 7px; height: 7px; margin-top: .55rem; flex-shrink: 0; border-radius: 50%; background: var(--book-accent); }
+.book-starter { margin-top: 1rem; padding: 1.1rem 1.3rem; border: 1px solid var(--vp-c-divider); border-radius: 8px; }
+.book-starter strong { font-size: .9rem; }
+.book-starter p { margin: .5rem 0 0; color: var(--vp-c-text-2); font-size: .83rem; line-height: 1.9; }
 .book-routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1.5rem 0 3.5rem; }
 .book-routes a { display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem; border: 1px solid var(--vp-c-divider); border-radius: 8px; text-decoration: none; color: var(--vp-c-text-1); }
 .book-routes a:hover { border-color: var(--book-accent); background: var(--vp-c-bg-soft); }

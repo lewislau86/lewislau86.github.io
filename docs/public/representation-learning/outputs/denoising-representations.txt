@@ -1,0 +1,5 @@
+入门核对：{"mean": 1.5, "mse_predict_first": 0.5, "mse_predict_mean": 0.25, "truth": [1.0, 2.0]}
+clean: gaussian MSE 0.161858 [0.144494, 0.174813]; aligned MSE 0.130436 [0.130436, 0.130436]; gaussian probe 0.820312 [0.810547, 0.837891]
+noise0.5: gaussian MSE 0.097565 [0.097547, 0.097591]; aligned MSE 0.103274 [0.103177, 0.103383]; gaussian probe 0.836589 [0.812500, 0.884766]
+noise1.0: gaussian MSE 0.157045 [0.156471, 0.157965]; aligned MSE 0.157781 [0.157137, 0.158777]; gaussian probe 0.816406 [0.791016, 0.835938]
+Protocol: fixed splits 1024/256/512; 400 updates; batch128; Adam0.02; 3 initialization seeds; final checkpoint

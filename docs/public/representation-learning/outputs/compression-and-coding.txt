@@ -1,0 +1,8 @@
+入门核对：{"entropy_bits": 1.0, "entropy_nats": 0.6931471805599453, "logdet": 1.791759469228055, "quantized": [0.0, 0.5, 1.0]}
+quantization step=0.125: test MSE 0.001298 [0.001279, 0.001318]; train marginal bits 10.586457 [10.506938, 10.635189]; probe 0.897135 [0.892578, 0.900391]
+quantization step=0.5: test MSE 0.014138 [0.014066, 0.014267]; train marginal bits 5.851315 [5.754725, 5.932671]; probe 0.645833 [0.623047, 0.679688]
+quantization step=2.0: test MSE 0.134918 [0.129120, 0.139751]; train marginal bits 2.657578 [2.598691, 2.732014]; probe 0.470703 [0.435547, 0.515625]
+orthogonal: rate reduction known 0.510826 [0.510826, 0.510826]; shuffled 0.000384 [0.000020, 0.000958]
+shared: rate reduction known 0.000000 [0.000000, 0.000000]; shuffled 0.000000 [0.000000, 0.000000]
+collapsed: rate reduction known 0.000000 [0.000000, 0.000000]; shuffled 0.000000 [0.000000, 0.000000]
+Protocol: 3 data seeds; quantization train1024/test512; no model selection; rate uses natural log (nats), entropy uses log2 (bits)

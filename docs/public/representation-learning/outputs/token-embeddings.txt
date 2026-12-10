@@ -1,0 +1,10 @@
+入门核对：{"ids": [1, 0, 1], "shape": [3, 2], "vectors": [[3.0, 4.0], [1.0, 2.0], [3.0, 4.0]]}
+'the bank accepted deposits': ['the', 'bank', 'accepted', 'deposits']
+'the bank borders a river': ['the', 'bank', 'borders', 'a', 'river']
+'representations are contextual': ['representations', 'are', 'context', '##ual']
+'liquidity microstructure': ['liquid', '##ity', 'micro', '##st', '##ru', '##cture']
+'流动性 风险': ['[UNK]', '[UNK]', '[UNK]', '[UNK]', '[UNK]']
+bank input-embedding neighbors: deposit, banking, banks, currency, banker, branch, shelf, bankers
+Input-embedding mean, reversed roles: max difference=1.118e-08
+Contextual last-layer mean, reversed roles: cosine=0.999175
+Protocol: fixed pretrained model; one deterministic mechanism check; no training or semantic benchmark

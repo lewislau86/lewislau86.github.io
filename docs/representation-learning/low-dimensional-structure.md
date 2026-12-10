@@ -12,6 +12,8 @@ next:
 
 # 第 3 章：低维结构与 PCA
 
+<a href="/representation-learning/notebooks/low-dimensional-structure.ipynb" download>下载 .ipynb</a> · [在线预览 notebook](./notebooks/low-dimensional-structure.md)
+
 [全书目录](./index.md#book-contents) · [上一章](./geometry-and-similarity.md) · [下一章](./evaluating-representations.md)
 
 ::: tip 本章学习目标
@@ -29,6 +31,24 @@ next:
 但如果标签恰好由窄方向的正负决定呢？在运行前先判断：保留超过 99% 的变化量，是否也能保留超过 99% 的分类能力？
 
 <RepresentationLearningMap active="low-dimensional-structure" />
+
+## 入门例子：先手算投影，再理解 PCA
+
+取三个点 $(1,0),(0,1),(-1,-1)$，它们的均值为 $(0,0)$。先不寻找最优方向，只把方向固定成 $w=(1,0)^\top$。编码就是取横坐标，得到 $z=1,0,-1$；重构回二维得到 $(1,0),(0,0),(-1,0)$。第一点没有损失，第二点丢掉纵坐标 1，第三点丢掉纵坐标 −1，逐元素 MSE 为 $2/6=1/3$。
+
+协方差描述各方向怎样共同变化。这三个中心化点的样本协方差是
+
+$$
+C=\frac{X^\top X}{3-1}=\begin{bmatrix}1&0.5\\0.5&1\end{bmatrix}.
+$$
+
+对角线是横、纵坐标各自的方差，非对角线表示二者共同变化。沿 $(1,1)/\sqrt2$ 的方差为 1.5，沿 $(1,-1)/\sqrt2$ 的方差为 0.5；这些方向和方差分别是特征向量与特征值。保留第一条方向后，逐元素重构 MSE 降到 $1/6$。**PCA 要找的是使平均重构误差更小的方向，标签是否保留还要另外检查。**
+
+<<< @/public/representation-learning/code/low-dimensional-structure.py#walkthrough
+
+**第一遍读法：**先掌握中心化 → 投影 → 重构 → 检查标签。下面第 2～3 节解释为何特征分解或 SVD 能找到这些方向；完整证明可以第二遍再读。SVD 是一种矩阵分解，代码用它直接求主方向，并非在循环里训练神经网络。
+
+第 4 节的岭回归可先理解为“带限制的线性拟合”。设计矩阵 $A$ 的前几列是训练表征，最后一列全为 1，用于学习偏置；$t$ 是映射到 −1/+1 的标签，$P$ 的最后一格为零表示不限制偏置。读者可在 notebook 改用纵轴投影，先预测 MSE，再执行核对。
 
 ## 1. 从二维点云看线性子空间
 

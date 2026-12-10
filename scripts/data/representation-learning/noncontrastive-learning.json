@@ -1,0 +1,615 @@
+{
+  "rows": {
+    "invariance": [
+      {
+        "seed": 11,
+        "mean_std": 0.04553840681910515,
+        "effective_rank": 1.3321653973134413,
+        "covariance_penalty": 2.9815323614457157e-06,
+        "probe": 0.943359375,
+        "spectrum": [
+          1.6477934438001218e-05,
+          0.00015041197664825585,
+          0.0007834910583862506,
+          0.01283640069709504
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 0.056087784469127655,
+            "validation_rank": 1.9578470973545234
+          },
+          {
+            "step": 200,
+            "validation_std": 0.05239976942539215,
+            "validation_rank": 1.6621912791530538
+          },
+          {
+            "step": 300,
+            "validation_std": 0.04998309910297394,
+            "validation_rank": 1.5615156811704078
+          },
+          {
+            "step": 400,
+            "validation_std": 0.04554326832294464,
+            "validation_rank": 1.4679575918034455
+          },
+          {
+            "step": 500,
+            "validation_std": 0.0424828939139843,
+            "validation_rank": 1.4107803536387484
+          }
+        ]
+      },
+      {
+        "seed": 22,
+        "mean_std": 0.06339552253484726,
+        "effective_rank": 1.7965019629991907,
+        "covariance_penalty": 2.350776776438579e-05,
+        "probe": 0.947265625,
+        "spectrum": [
+          6.758193946825497e-05,
+          8.303350657854872e-05,
+          0.003584486753654037,
+          0.012438213034781449
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 0.07224768400192261,
+            "validation_rank": 2.698656288045801
+          },
+          {
+            "step": 200,
+            "validation_std": 0.06255356967449188,
+            "validation_rank": 2.2988421809622803
+          },
+          {
+            "step": 300,
+            "validation_std": 0.06123638153076172,
+            "validation_rank": 2.148924204217078
+          },
+          {
+            "step": 400,
+            "validation_std": 0.060347720980644226,
+            "validation_rank": 2.0663227270204545
+          },
+          {
+            "step": 500,
+            "validation_std": 0.05942296236753464,
+            "validation_rank": 1.9870573563949918
+          }
+        ]
+      },
+      {
+        "seed": 33,
+        "mean_std": 0.058804452419281006,
+        "effective_rank": 1.3022000074360067,
+        "covariance_penalty": 2.8620816010516137e-05,
+        "probe": 0.98046875,
+        "spectrum": [
+          2.6283786247755553e-06,
+          1.4522758719669305e-05,
+          0.0010336168621235486,
+          0.013638064685883383
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 0.11032533645629883,
+            "validation_rank": 1.6276580026764822
+          },
+          {
+            "step": 200,
+            "validation_std": 0.07896070182323456,
+            "validation_rank": 1.5561702718280879
+          },
+          {
+            "step": 300,
+            "validation_std": 0.06463216990232468,
+            "validation_rank": 1.4468458634591845
+          },
+          {
+            "step": 400,
+            "validation_std": 0.05858268588781357,
+            "validation_rank": 1.3954323961008759
+          },
+          {
+            "step": 500,
+            "validation_std": 0.05483220890164375,
+            "validation_rank": 1.3669979951223492
+          }
+        ]
+      }
+    ],
+    "no_variance": [
+      {
+        "seed": 11,
+        "mean_std": 0.040575869381427765,
+        "effective_rank": 1.36581341941321,
+        "covariance_penalty": 2.7795735491054074e-07,
+        "probe": 0.94921875,
+        "spectrum": [
+          1.4783817613781741e-05,
+          0.00012122542250469744,
+          0.0007567208878961966,
+          0.010526716952683188
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 0.053381018340587616,
+            "validation_rank": 2.0258051754859374
+          },
+          {
+            "step": 200,
+            "validation_std": 0.048556338995695114,
+            "validation_rank": 1.7182151948195765
+          },
+          {
+            "step": 300,
+            "validation_std": 0.04538661241531372,
+            "validation_rank": 1.6110487543650203
+          },
+          {
+            "step": 400,
+            "validation_std": 0.0408795103430748,
+            "validation_rank": 1.5161475676818945
+          },
+          {
+            "step": 500,
+            "validation_std": 0.03788338601589203,
+            "validation_rank": 1.4563709064492552
+          }
+        ]
+      },
+      {
+        "seed": 22,
+        "mean_std": 0.048336710780858994,
+        "effective_rank": 2.050594802011967,
+        "covariance_penalty": 5.1092260946461465e-06,
+        "probe": 0.947265625,
+        "spectrum": [
+          6.750828917916917e-05,
+          7.794849475308383e-05,
+          0.0031504733503966227,
+          0.006227547853057409
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 0.07004337012767792,
+            "validation_rank": 2.7341545005572447
+          },
+          {
+            "step": 200,
+            "validation_std": 0.05769098922610283,
+            "validation_rank": 2.3694539641042494
+          },
+          {
+            "step": 300,
+            "validation_std": 0.05343252792954445,
+            "validation_rank": 2.244828730070429
+          },
+          {
+            "step": 400,
+            "validation_std": 0.049794599413871765,
+            "validation_rank": 2.1954155044875567
+          },
+          {
+            "step": 500,
+            "validation_std": 0.04639391601085663,
+            "validation_rank": 2.1696659633187863
+          }
+        ]
+      },
+      {
+        "seed": 33,
+        "mean_std": 0.036604300141334534,
+        "effective_rank": 1.7186140702249009,
+        "covariance_penalty": 1.8323050881008385e-06,
+        "probe": 0.982421875,
+        "spectrum": [
+          3.2382973189002433e-06,
+          7.28422494067467e-05,
+          0.001113727009697798,
+          0.004919604824769223
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 0.08029212802648544,
+            "validation_rank": 1.879616028669068
+          },
+          {
+            "step": 200,
+            "validation_std": 0.05362178385257721,
+            "validation_rank": 1.9274485548125944
+          },
+          {
+            "step": 300,
+            "validation_std": 0.0432642325758934,
+            "validation_rank": 1.8822038531420935
+          },
+          {
+            "step": 400,
+            "validation_std": 0.03853921219706535,
+            "validation_rank": 1.8274554795157931
+          },
+          {
+            "step": 500,
+            "validation_std": 0.035483360290527344,
+            "validation_rank": 1.8199385099307015
+          }
+        ]
+      }
+    ],
+    "no_covariance": [
+      {
+        "seed": 11,
+        "mean_std": 1.2748560905456543,
+        "effective_rank": 1.3337648889966482,
+        "covariance_penalty": 6.344899654388428,
+        "probe": 0.9921875,
+        "spectrum": [
+          0.001343096498824416,
+          0.0038359367993072574,
+          0.5281738752423003,
+          5.98892456586295
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 1.2471249103546143,
+            "validation_rank": 1.466129651159994
+          },
+          {
+            "step": 200,
+            "validation_std": 1.2219730615615845,
+            "validation_rank": 1.442155068056575
+          },
+          {
+            "step": 300,
+            "validation_std": 1.2026867866516113,
+            "validation_rank": 1.428896919447278
+          },
+          {
+            "step": 400,
+            "validation_std": 1.1868665218353271,
+            "validation_rank": 1.4172431316020533
+          },
+          {
+            "step": 500,
+            "validation_std": 1.1752948760986328,
+            "validation_rank": 1.4058463266868477
+          }
+        ]
+      },
+      {
+        "seed": 22,
+        "mean_std": 1.2513988018035889,
+        "effective_rank": 1.7863679683876852,
+        "covariance_penalty": 3.673827648162842,
+        "probe": 0.99609375,
+        "spectrum": [
+          0.0038315358204033642,
+          0.017509423750326252,
+          1.5370499452593078,
+          4.7144969211358445
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 1.278773546218872,
+            "validation_rank": 1.8287083427367055
+          },
+          {
+            "step": 200,
+            "validation_std": 1.2634961605072021,
+            "validation_rank": 1.7845381546492278
+          },
+          {
+            "step": 300,
+            "validation_std": 1.2596160173416138,
+            "validation_rank": 1.7483843978119598
+          },
+          {
+            "step": 400,
+            "validation_std": 1.256209135055542,
+            "validation_rank": 1.7252972882958248
+          },
+          {
+            "step": 500,
+            "validation_std": 1.250511884689331,
+            "validation_rank": 1.7090930667508006
+          }
+        ]
+      },
+      {
+        "seed": 33,
+        "mean_std": 1.3521971702575684,
+        "effective_rank": 1.419796424626794,
+        "covariance_penalty": 7.421278953552246,
+        "probe": 0.984375,
+        "spectrum": [
+          0.000961896751021941,
+          0.0042456136983557505,
+          0.7995034994053044,
+          6.530836556559195
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 1.3144114017486572,
+            "validation_rank": 1.4893479742374371
+          },
+          {
+            "step": 200,
+            "validation_std": 1.2772377729415894,
+            "validation_rank": 1.499931214420461
+          },
+          {
+            "step": 300,
+            "validation_std": 1.2550272941589355,
+            "validation_rank": 1.503095167574848
+          },
+          {
+            "step": 400,
+            "validation_std": 1.2440955638885498,
+            "validation_rank": 1.5016928362967814
+          },
+          {
+            "step": 500,
+            "validation_std": 1.2382640838623047,
+            "validation_rank": 1.5006580104241298
+          }
+        ]
+      }
+    ],
+    "full": [
+      {
+        "seed": 11,
+        "mean_std": 1.0129369497299194,
+        "effective_rank": 2.494704652383396,
+        "covariance_penalty": 0.8104251623153687,
+        "probe": 0.986328125,
+        "spectrum": [
+          0.0412873937087532,
+          0.2283162248397336,
+          1.7477952130342893,
+          2.0911974337332344
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 0.9809386730194092,
+            "validation_rank": 2.005048692685929
+          },
+          {
+            "step": 200,
+            "validation_std": 0.960028350353241,
+            "validation_rank": 2.0510380243825903
+          },
+          {
+            "step": 300,
+            "validation_std": 0.9837989807128906,
+            "validation_rank": 2.0971389332624595
+          },
+          {
+            "step": 400,
+            "validation_std": 1.0043132305145264,
+            "validation_rank": 2.2183899198158645
+          },
+          {
+            "step": 500,
+            "validation_std": 0.9818927049636841,
+            "validation_rank": 2.5859823432409415
+          }
+        ]
+      },
+      {
+        "seed": 22,
+        "mean_std": 1.1283529996871948,
+        "effective_rank": 3.8993065652145757,
+        "covariance_penalty": 0.07204694300889969,
+        "probe": 0.986328125,
+        "spectrum": [
+          0.9170194043159391,
+          1.0880976581073398,
+          1.4560872584600608,
+          1.6387570791487034
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 1.0029296875,
+            "validation_rank": 2.1988311053154828
+          },
+          {
+            "step": 200,
+            "validation_std": 0.9585123062133789,
+            "validation_rank": 2.552286612036449
+          },
+          {
+            "step": 300,
+            "validation_std": 1.0348080396652222,
+            "validation_rank": 3.4568693193261986
+          },
+          {
+            "step": 400,
+            "validation_std": 1.1200542449951172,
+            "validation_rank": 3.92338309460756
+          },
+          {
+            "step": 500,
+            "validation_std": 1.10434889793396,
+            "validation_rank": 3.964679626790429
+          }
+        ]
+      },
+      {
+        "seed": 33,
+        "mean_std": 1.0037562847137451,
+        "effective_rank": 2.1259732648121337,
+        "covariance_penalty": 0.9661506414413452,
+        "probe": 0.994140625,
+        "spectrum": [
+          0.0016589037741983046,
+          0.05027071925881427,
+          1.9149588495970873,
+          2.0631151346430032
+        ],
+        "history": [
+          {
+            "step": 100,
+            "validation_std": 0.9732866287231445,
+            "validation_rank": 1.9644658800941155
+          },
+          {
+            "step": 200,
+            "validation_std": 0.9585889577865601,
+            "validation_rank": 2.0059218062295385
+          },
+          {
+            "step": 300,
+            "validation_std": 0.9551481604576111,
+            "validation_rank": 2.019408706096525
+          },
+          {
+            "step": 400,
+            "validation_std": 0.990989089012146,
+            "validation_rank": 2.045923922749496
+          },
+          {
+            "step": 500,
+            "validation_std": 0.9659621715545654,
+            "validation_rank": 2.1285201307696604
+          }
+        ]
+      }
+    ]
+  },
+  "protocol": {
+    "data_seeds": [
+      1010,
+      1011,
+      1012
+    ],
+    "batch_seed": 1020,
+    "steps": 500,
+    "batch_size": 128,
+    "parameters": 292
+  },
+  "panels": [
+    {
+      "title": "Scale is separate from usefulness",
+      "ylabel": "Mean coordinate standard deviation",
+      "labels": [
+        "invariance",
+        "no_variance",
+        "no_covariance",
+        "full"
+      ],
+      "groups": [
+        [
+          0.04553840681910515,
+          0.06339552253484726,
+          0.058804452419281006
+        ],
+        [
+          0.040575869381427765,
+          0.048336710780858994,
+          0.036604300141334534
+        ],
+        [
+          1.2748560905456543,
+          1.2513988018035889,
+          1.3521971702575684
+        ],
+        [
+          1.0129369497299194,
+          1.1283529996871948,
+          1.0037562847137451
+        ]
+      ]
+    },
+    {
+      "title": "Covariance spectrum; 4 output coordinates",
+      "ylabel": "Entropy effective rank",
+      "labels": [
+        "invariance",
+        "no_variance",
+        "no_covariance",
+        "full"
+      ],
+      "groups": [
+        [
+          1.3321653973134413,
+          1.7965019629991907,
+          1.3022000074360067
+        ],
+        [
+          1.36581341941321,
+          2.050594802011967,
+          1.7186140702249009
+        ],
+        [
+          1.3337648889966482,
+          1.7863679683876852,
+          1.419796424626794
+        ],
+        [
+          2.494704652383396,
+          3.8993065652145757,
+          2.1259732648121337
+        ]
+      ]
+    },
+    {
+      "title": "Train-standardized ridge readout",
+      "ylabel": "Held-out probe accuracy",
+      "labels": [
+        "invariance",
+        "no_variance",
+        "no_covariance",
+        "full"
+      ],
+      "groups": [
+        [
+          0.943359375,
+          0.947265625,
+          0.98046875
+        ],
+        [
+          0.94921875,
+          0.947265625,
+          0.982421875
+        ],
+        [
+          0.9921875,
+          0.99609375,
+          0.984375
+        ],
+        [
+          0.986328125,
+          0.986328125,
+          0.994140625
+        ]
+      ]
+    }
+  ],
+  "reader_walkthrough": {
+    "raw": [
+      -0.001,
+      0.001
+    ],
+    "standardized": [
+      -1.0,
+      1.0
+    ],
+    "effective_ranks": [
+      1.0,
+      2.0
+    ]
+  }
+}

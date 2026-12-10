@@ -1,0 +1,5 @@
+入门核对：{"image_queries": 2, "image_to_name": 1.0, "name_queries": 2, "name_to_image": 1.0, "scores": [[1.0, 0.0], [0.0, 1.0]]}
+random: image-to-name 0.128102 [0.096579, 0.173038]; name-to-image 0.166667 [0.100000, 0.300000]
+paired: image-to-name 0.966465 [0.961771, 0.971831]; name-to-image 1.000000 [1.000000, 1.000000]
+shuffled_pairs: image-to-name 0.065728 [0.054326, 0.072435]; name-to-image 0.066667 [0.000000, 0.200000]
+Protocol: digits image split 1000/300/497; 350 updates except random baseline, batch64, Adam0.003, temperature0.1; same initial weights and batches; 10 known text IDs

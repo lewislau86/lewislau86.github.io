@@ -1,0 +1,504 @@
+{
+  "rows": {
+    "tfidf": [
+      {
+        "seed": 11,
+        "recall1": 0.5833333333333334,
+        "recall5": 0.6875,
+        "mrr5": 0.6239583333333333,
+        "ndcg5": 0.6397983047087981
+      },
+      {
+        "seed": 22,
+        "recall1": 0.5833333333333334,
+        "recall5": 0.6875,
+        "mrr5": 0.6239583333333333,
+        "ndcg5": 0.6397983047087981
+      },
+      {
+        "seed": 33,
+        "recall1": 0.5833333333333334,
+        "recall5": 0.6875,
+        "mrr5": 0.6239583333333333,
+        "ndcg5": 0.6397983047087981
+      }
+    ],
+    "mean_whole": [
+      {
+        "seed": 11,
+        "recall1": 0.041666666666666664,
+        "recall5": 0.20833333333333334,
+        "mrr5": 0.09513888888888888,
+        "ndcg5": 0.12285246328664134
+      },
+      {
+        "seed": 22,
+        "recall1": 0.041666666666666664,
+        "recall5": 0.20833333333333334,
+        "mrr5": 0.09513888888888888,
+        "ndcg5": 0.12285246328664134
+      },
+      {
+        "seed": 33,
+        "recall1": 0.041666666666666664,
+        "recall5": 0.20833333333333334,
+        "mrr5": 0.09513888888888888,
+        "ndcg5": 0.12285246328664134
+      }
+    ],
+    "adapted_whole": [
+      {
+        "seed": 11,
+        "recall1": 0.041666666666666664,
+        "recall5": 0.20833333333333334,
+        "mrr5": 0.09513888888888888,
+        "ndcg5": 0.12285246328664134
+      },
+      {
+        "seed": 22,
+        "recall1": 0.041666666666666664,
+        "recall5": 0.20833333333333334,
+        "mrr5": 0.09513888888888888,
+        "ndcg5": 0.12285246328664134
+      },
+      {
+        "seed": 33,
+        "recall1": 0.041666666666666664,
+        "recall5": 0.20833333333333334,
+        "mrr5": 0.09513888888888888,
+        "ndcg5": 0.12285246328664134
+      }
+    ],
+    "mean_chunks": [
+      {
+        "seed": 11,
+        "recall1": 0.4166666666666667,
+        "recall5": 0.7291666666666666,
+        "mrr5": 0.5440972222222222,
+        "ndcg5": 0.5907760471582884
+      },
+      {
+        "seed": 22,
+        "recall1": 0.4166666666666667,
+        "recall5": 0.7291666666666666,
+        "mrr5": 0.5440972222222222,
+        "ndcg5": 0.5907760471582884
+      },
+      {
+        "seed": 33,
+        "recall1": 0.4166666666666667,
+        "recall5": 0.7291666666666666,
+        "mrr5": 0.5440972222222222,
+        "ndcg5": 0.5907760471582884
+      }
+    ],
+    "adapted_chunks": [
+      {
+        "seed": 11,
+        "recall1": 0.4791666666666667,
+        "recall5": 0.7708333333333334,
+        "mrr5": 0.5864583333333333,
+        "ndcg5": 0.6324798112583284
+      },
+      {
+        "seed": 22,
+        "recall1": 0.4375,
+        "recall5": 0.7083333333333334,
+        "mrr5": 0.5454861111111111,
+        "ndcg5": 0.5862223543405974
+      },
+      {
+        "seed": 33,
+        "recall1": 0.4375,
+        "recall5": 0.75,
+        "mrr5": 0.5593750000000001,
+        "ndcg5": 0.6070556876739308
+      }
+    ],
+    "rerank_top5": [
+      {
+        "seed": 11,
+        "recall1": 0.4791666666666667,
+        "recall5": 0.7708333333333334,
+        "mrr5": 0.5986111111111111,
+        "ndcg5": 0.6419463856824789
+      },
+      {
+        "seed": 22,
+        "recall1": 0.4791666666666667,
+        "recall5": 0.7083333333333334,
+        "mrr5": 0.5711805555555555,
+        "ndcg5": 0.6057835040760192
+      },
+      {
+        "seed": 33,
+        "recall1": 0.5,
+        "recall5": 0.75,
+        "mrr5": 0.5979166666666667,
+        "ndcg5": 0.6361205092668766
+      }
+    ]
+  },
+  "errors_seed11": [
+    {
+      "query": "I cannot find my payment card",
+      "relevant": "card",
+      "dense_top1": "card",
+      "reranked_top1": "withdraw",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "stop anyone using my stolen card",
+      "relevant": "card",
+      "dense_top1": "flight",
+      "reranked_top1": "balance",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "can I recover the amount I paid for this product",
+      "relevant": "refund",
+      "dense_top1": "limit",
+      "reranked_top1": "limit",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "reverse the charge for my returned goods",
+      "relevant": "refund",
+      "dense_top1": "cancel",
+      "reranked_top1": "refund",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "I need a document showing what I paid",
+      "relevant": "invoice",
+      "dense_top1": "refund",
+      "reranked_top1": "refund",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "obtain a copy of the invoice",
+      "relevant": "invoice",
+      "dense_top1": "refund",
+      "reranked_top1": "invoice",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "permanently remove my membership",
+      "relevant": "delete",
+      "dense_top1": "liquidation",
+      "reranked_top1": "refund",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "I need to purchase an air ticket",
+      "relevant": "flight",
+      "dense_top1": "limit",
+      "reranked_top1": "refund",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "find me a seat on a plane",
+      "relevant": "flight",
+      "dense_top1": "spread",
+      "reranked_top1": "card",
+      "relevant_in_top5": false
+    },
+    {
+      "query": "I need somewhere to stay tonight",
+      "relevant": "hotel",
+      "dense_top1": "invoice",
+      "reranked_top1": "fees",
+      "relevant_in_top5": false
+    },
+    {
+      "query": "my suitcase never arrived at the carousel",
+      "relevant": "baggage",
+      "dense_top1": "baggage",
+      "reranked_top1": "refund",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "how do I recover a bag lost during my flight",
+      "relevant": "baggage",
+      "dense_top1": "baggage",
+      "reranked_top1": "password",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "what is the way to cook dried noodles",
+      "relevant": "pasta",
+      "dense_top1": "short",
+      "reranked_top1": "pasta",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "what temperature is used to bake dough",
+      "relevant": "bread",
+      "dense_top1": "spread",
+      "reranked_top1": "bread",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "I want to buy now without a price limit",
+      "relevant": "market",
+      "dense_top1": "transfer",
+      "reranked_top1": "limit",
+      "relevant_in_top5": false
+    },
+    {
+      "query": "I refuse to pay more than my specified amount",
+      "relevant": "limit",
+      "dense_top1": "refund",
+      "reranked_top1": "limit",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "my order is waiting and I want to cancel it",
+      "relevant": "cancel",
+      "dense_top1": "cancel",
+      "reranked_top1": "refund",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "prevent the pending buy from being filled",
+      "relevant": "cancel",
+      "dense_top1": "cancel",
+      "reranked_top1": "status",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "did the exchange complete my buy",
+      "relevant": "status",
+      "dense_top1": "bread",
+      "reranked_top1": "withdraw",
+      "relevant_in_top5": false
+    },
+    {
+      "query": "how do I know whether the trade is still pending",
+      "relevant": "status",
+      "dense_top1": "baggage",
+      "reranked_top1": "refund",
+      "relevant_in_top5": false
+    },
+    {
+      "query": "how do I top up the cash used for trading",
+      "relevant": "deposit",
+      "dense_top1": "rice",
+      "reranked_top1": "rice",
+      "relevant_in_top5": false
+    },
+    {
+      "query": "move money from my bank to my broker",
+      "relevant": "deposit",
+      "dense_top1": "transfer",
+      "reranked_top1": "transfer",
+      "relevant_in_top5": false
+    },
+    {
+      "query": "how can I transfer my trading cash back to the bank",
+      "relevant": "withdraw",
+      "dense_top1": "transfer",
+      "reranked_top1": "transfer",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "what amount is free for buying shares",
+      "relevant": "balance",
+      "dense_top1": "short",
+      "reranked_top1": "short",
+      "relevant_in_top5": false
+    },
+    {
+      "query": "display my uncommitted investment account cash",
+      "relevant": "balance",
+      "dense_top1": "balance",
+      "reranked_top1": "cancel",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "how much will the broker charge for execution",
+      "relevant": "fees",
+      "dense_top1": "fees",
+      "reranked_top1": "market",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "find the fee schedule for buying shares",
+      "relevant": "fees",
+      "dense_top1": "invoice",
+      "reranked_top1": "invoice",
+      "relevant_in_top5": false
+    },
+    {
+      "query": "what funds must I pledge before borrowing to trade",
+      "relevant": "margin",
+      "dense_top1": "withdraw",
+      "reranked_top1": "withdraw",
+      "relevant_in_top5": false
+    },
+    {
+      "query": "why did inadequate margin trigger an automatic sale",
+      "relevant": "liquidation",
+      "dense_top1": "baggage",
+      "reranked_top1": "liquidation",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "can I sell borrowed shares and buy them back later",
+      "relevant": "short",
+      "dense_top1": "transfer",
+      "reranked_top1": "transfer",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "why is the offer price above the bid",
+      "relevant": "spread",
+      "dense_top1": "limit",
+      "reranked_top1": "spread",
+      "relevant_in_top5": true
+    },
+    {
+      "query": "calculate the gap between the best buying and selling price",
+      "relevant": "spread",
+      "dense_top1": "bread",
+      "reranked_top1": "short",
+      "relevant_in_top5": false
+    }
+  ],
+  "protocol": {
+    "max_length": 64,
+    "rerank_plan": 1710,
+    "rerank_steps": 150,
+    "rerank_parameters": 16449,
+    "test_query_count": 48,
+    "candidate_count": 24,
+    "validation_used_for_selection": false,
+    "tie_policy": "stable candidate ID order"
+  },
+  "panels": [
+    {
+      "title": "Held-out Recall@1; fixed parent corpus",
+      "ylabel": "Recall@1",
+      "labels": [
+        "TFIDF",
+        "mean/full",
+        "proj/full",
+        "mean/chunk",
+        "proj/chunk",
+        "+rerank"
+      ],
+      "groups": [
+        [
+          0.5833333333333334,
+          0.5833333333333334,
+          0.5833333333333334
+        ],
+        [
+          0.041666666666666664,
+          0.041666666666666664,
+          0.041666666666666664
+        ],
+        [
+          0.041666666666666664,
+          0.041666666666666664,
+          0.041666666666666664
+        ],
+        [
+          0.4166666666666667,
+          0.4166666666666667,
+          0.4166666666666667
+        ],
+        [
+          0.4791666666666667,
+          0.4375,
+          0.4375
+        ],
+        [
+          0.4791666666666667,
+          0.4791666666666667,
+          0.5
+        ]
+      ]
+    },
+    {
+      "title": "Candidate coverage and final ordering",
+      "ylabel": "Score",
+      "traces": [
+        {
+          "name": "recall5",
+          "x": [
+            "TFIDF",
+            "mean/full",
+            "proj/full",
+            "mean/chunk",
+            "proj/chunk",
+            "+rerank"
+          ],
+          "y": [
+            0.6875,
+            0.20833333333333334,
+            0.20833333333333334,
+            0.7291666666666666,
+            0.7430555555555557,
+            0.7430555555555557
+          ]
+        },
+        {
+          "name": "mrr5",
+          "x": [
+            "TFIDF",
+            "mean/full",
+            "proj/full",
+            "mean/chunk",
+            "proj/chunk",
+            "+rerank"
+          ],
+          "y": [
+            0.6239583333333333,
+            0.09513888888888888,
+            0.09513888888888888,
+            0.5440972222222222,
+            0.5637731481481482,
+            0.5892361111111111
+          ]
+        },
+        {
+          "name": "ndcg5",
+          "x": [
+            "TFIDF",
+            "mean/full",
+            "proj/full",
+            "mean/chunk",
+            "proj/chunk",
+            "+rerank"
+          ],
+          "y": [
+            0.6397983047087981,
+            0.12285246328664134,
+            0.12285246328664134,
+            0.5907760471582884,
+            0.6085859510909523,
+            0.6279501330084583
+          ]
+        }
+      ]
+    }
+  ],
+  "reader_walkthrough": {
+    "parent_max_score": 0.8999999761581421,
+    "recall_at_5": 0.6666666666666666,
+    "mrr_at_5": 0.5,
+    "ndcg_at_5": 0.5436432511904858
+  },
+  "model": {
+    "id": "prajjwal1/bert-tiny",
+    "revision": "6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837",
+    "sha256": {
+      "config.json": "cf3179684f7c360dd6185962d480e7d426ceb8fe49f5db7b64bdc15dba0b8798",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "pytorch_model.bin": "dab2c2bddcfb48ea430ef63fd76d46d67d704487844d967256a50dd7d7fd0a66"
+    },
+    "parameters": 4385920
+  },
+  "fixture_sha256": "5ca1765df50affa2d520cf83d0ec4dd485a29812fcdba972f796e1100e509f62"
+}

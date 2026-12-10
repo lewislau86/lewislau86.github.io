@@ -1,3 +1,4 @@
+入门核对：{"final_test_accuracy": 1.0, "selected_steps": 20, "validation_loss": {"0": 0.6931471805599453, "20": 0.22306396783846846}}
 signal   id_test       : 78.32% [76.95, 79.39]
 signal   shift_test    : 78.45% [77.15, 79.39]
 signal   shift_test_knn: 75.65% [74.71, 76.86]

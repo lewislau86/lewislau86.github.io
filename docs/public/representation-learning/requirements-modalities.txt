@@ -1,0 +1,4 @@
+-r requirements.txt
+# Digits data loader and public Zachary graph; CPU-only small experiments.
+scikit-learn==1.7.1
+networkx==3.6.1

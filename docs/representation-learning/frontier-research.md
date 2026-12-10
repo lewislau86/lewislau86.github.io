@@ -3,8 +3,8 @@ title: 第 31 章：前沿研究——表征学习尚未解决的六个问题
 description: 从 V-JEPA 2.1、LeJEPA、DINOv3、表征趋同、电路追踪与因果表征出发，理解研究问题、方法、证据与实践边界。
 pageClass: representation-learning-course
 prev:
-  text: 第 5 章 · 自编码器与重构表征
-  link: /representation-learning/autoencoders
+  text: 第 30 章 · 从编码器到持续更新的表征系统
+  link: /representation-learning/representation-systems
 next: false
 ---
 
@@ -12,16 +12,18 @@ next: false
 
 <p class="chapter-subtitle">表征学习尚未解决的六个问题</p>
 
-[全书总览](./index.md) · [研究与实验的对应](#research-to-practice) · [参考资料](#references)
+[全书总览](./index.md) · [研究与实验的对应](#research-to-practice) · [本章诊断实验](#frontier-lab) · [参考资料](#references)
+
+<a href="/representation-learning/notebooks/frontier-research.ipynb" download>下载 .ipynb</a> · [在线预览 notebook](./notebooks/frontier-research.md) · <a href="/representation-learning/code/frontier-research.py" download>下载完整 .py</a>
 
 ::: tip 本章学习目标
 - 用自己的话说明六个研究方向分别在解决什么问题。
 - 区分训练目标、表征性质、下游效果和机制解释这几种证据。
 - 为自己的数据选择一个可检验的研究问题，并写出对照与失败条件。
 
-**前置：** 理解编码器把输入变成向量、损失用于训练模型的基本概念；尚不熟悉 Transformer 时，可先读 [TinyLLM 的自注意力章节](../tinyllm/self-attention.md)。
+**前置：** 导读先掌握[第 1 章](./what-is-a-representation.md)与[第 4 章](./evaluating-representations.md)；运行诊断前补齐[第 3 章](./low-dimensional-structure.md)的投影与岭读出、[第 10 章](./noncontrastive-learning.md)的协方差谱。Transformer 相关研究可补读 [TinyLLM 的自注意力章节](../tinyllm/self-attention.md)。
 
-**实践方式：** 本章为论文导读，提供原始资料、作者代码入口与实验设计建议。没有附带本书的 PyTorch 实现，也没有复现论文模型、训练或性能；下文“动手切入”均为待执行的设计。
+**实践方式：** 六组论文导读配三个已执行的 PyTorch 机制诊断，见[第 9 节](#frontier-lab)。基础依赖即可；独立脚本、notebook 与真实图表齐备。论文模型、训练及性能没有完整复现；各研究小节的“动手切入”仍是进一步设计。
 :::
 
 你有一批 L1／L2 行情：直接给模型原始盘口，效果一般；经过表征处理后，未来价格方向或收益预测有所改善。接下来，值得追问的是：改善来自去除了尺度差异、补充了领域知识，还是学到了能够跨时间复用的结构？
@@ -33,8 +35,29 @@ next: false
 <RepresentationLearningMap active="frontier-research" />
 
 ::: info 资料范围与日期
-资料核对日期为 **2026 年 12 月 9 日**。这里选择的是与本书主线相关的代表工作，并非完整的最新论文榜单。时间表写首次公开日期；正文按所列版本阅读。论文结果、作者提出的假说和本书建议的实验分别标注。
+资料核对日期为 **2026 年 12 月 10 日**。这里选择的是与本书主线相关的代表工作，并非完整的最新论文榜单。时间表写首次公开日期；正文按所列版本阅读。论文结果、作者提出的假说和本书建议的实验分别标注。
 :::
+
+## 先选阅读层次，再进入六个研究方向
+
+| 阅读层次 | 本次需要掌握什么 | 具体前置 |
+| --- | --- | --- |
+| 第一遍导读 | 六个问题、生活例子、证据种类与结论边界 | 编码器、损失和下游评价；先读第 1、4 章 |
+| 第二遍诊断 | 跑通第 9 节，解释几何、关系和干预指标 | [PCA 与投影](./low-dimensional-structure.md)、[冻结读出](./evaluating-representations.md)、[坍塌与谱](./noncontrastive-learning.md) |
+| 研究选读 | 核对论文算法、假设和证明 | 按方向补概率统计、矩阵微分、优化与因果理论 |
+
+遇到术语时可以先用下面的直觉继续读：各向同性表示各方向的变化程度相同；白化用训练统计把协方差变得接近单位阵；特征函数把分布映射成可比较的数学函数，与神经网络中一条“特征”不是同一概念；CKA 比较两套向量形成的样本关系；transcoder 是近似原网络内部计算的可解释替代模块；雅可比描述局部微小变化怎样被映射；可辨识性追问不同潜在解释能否由观测区分。
+
+先在 notebook 看两个向量整体旋转后点积保持的入门例子，再根据下表选择诊断。第一遍无需先推完 CKA 与雅可比公式。
+
+| 研究方向 | 本章三组诊断提供什么帮助 | 与完整算法的距离 |
+| --- | --- | --- |
+| 预测式表征 | 几何与任务读出提醒同时检查预测信息 | 未运行 V-JEPA 训练 |
+| 几何与坍塌 | 对照全零、噪声、原始和白化表示 | 白化不是 SIGReg |
+| 通用视觉 | 提供几何与任务分别评价的原则 | 未验证密集视觉或 Gram anchoring |
+| 表征趋同 | 正交变换、CKA、邻居和置换基线 | 教学基线不等于论文正式校准 |
+| 电路追踪 | 已知小电路区分可读出与实际使用 | 未训练 transcoder 或追踪 LLM |
+| 因果表征 | 坐标变换说明恢复可能有歧义 | 未实现可辨识算法或验证其假设 |
 
 ## 1. 先分清六个问题
 
@@ -230,7 +253,83 @@ Anthropic 的 [Circuit Tracing](https://transformer-circuits.pub/2025/attributio
 
 想研究自己的数据如何预训练，可以先读 LeJEPA 和 V-JEPA 2.1；想使用通用视觉编码器，先读 DINOv3；想分析大模型语义，先读表征趋同与电路追踪；想追问潜在因素的含义，再进入因果表征的假设和证明。
 
-本章配图是独立绘制的概念导图，由 `scripts/generate-representation-learning-figures.py` 生成，不含论文性能数值，也没有复制原论文图片。只有本章介绍的研究与阅读路线已成文；模型复现和上表实验均未执行。
+前面的概念导图由 `scripts/generate-representation-learning-figures.py` 生成，不含论文性能数值，也没有复制原论文图片。下面的实验图另由实际脚本输出的 JSON 生成。上表的金融研究设计尚未执行，不能用机制诊断代替金融结果。
+
+## 9. 动手：先把诊断工具跑通 {#frontier-lab}
+
+这一节不下载大模型，用三组可控机制检查前文反复出现的证据问题。它们分别是几何与任务信息、关系相似度及置换基线、可读出信息及实际使用。V-JEPA、LeJEPA、DINOv3 的完整预训练、论文中的正式校准框架、LLM 电路追踪和因果可辨识算法均未复现。
+
+| 诊断 | 保持什么不变 | 改变什么 | 可以支持的结论 |
+| --- | --- | --- | --- |
+| 几何与信息 | 同一合成标签与留出划分 | 坍塌、独立噪声、原始坐标、训练集白化 | 满秩不保证有目标信息；白化不必然提高读出 |
+| 表征关系 | 同一批留出样本 | 正交旋转或打乱一侧样本对应 | 坐标变化与关系变化不同；原始相似度需要机会基线 |
+| 已知小电路 | 相同输入、固定输出权重 | 屏蔽或替换指定通道 | 可读取的概念可能没有参与输出 |
+
+本节使用三个**数据与诊断随机种子** 11／22／33，没有迭代训练中的初始化对照。每次生成 768 条四维合成潜变量，512 条用于拟合白化与岭读出，256 条为测试。三次重复报告均值与范围；确定性解析检查不伪称大模型训练实验。
+
+### 9.1 坍塌、满秩与任务信息分开记录
+
+先生成各向异性的四维向量，标签依赖第一维与第二维。构造四组表示：全部为零；与标签独立的高斯噪声；原始四维向量；按训练集拟合的白化向量。最后统一拟合带截距的岭读出，在测试集判别标签。
+
+中心化表示 $Z_c$ 的协方差为 $C=Z_c^\top Z_c/(n-1)$。本节用其非负特征值归一化为 $p_i$，定义熵有效秩：
+
+$$
+r_{\mathrm{eff}}=\exp\left(-\sum_{i:p_i>0}p_i\log p_i\right).
+$$
+
+全零协方差的有效秩约定为零。这个定义使用**协方差特征值**，并非所有论文都使用相同谱定义。白化矩阵 $W=V\Lambda^{-1/2}V^\top$ 只在训练集拟合，用同一训练均值和 $W$ 处理测试集。
+
+<<< @/public/representation-learning/code/frontier-research.py#geometry
+
+![同一批数据在白化前后的坐标与训练协方差；不是学习后的语义聚类。](/representation-learning/figures/frontier-research-before-after.svg)
+
+[打开前后对照原图](/representation-learning/figures/frontier-research-before-after.svg)
+
+上排显示种子 11 的同一批测试样本前两维，下排显示训练协方差。白化可旋转与混合坐标，颜色未必在这两个轴上变得更分离；完整任务指标使用全部四维。图中的协方差接近单位阵，不能单独证明语义改善。
+
+三个种子的独立噪声有效秩约 3.985～3.989，接近满秩 4，测试读出却约为机会水平。原始表示的有效秩仅约 1.56～1.58，但有明确任务信息；白化后有效秩接近 4，读出准确率仍分别为 0.960938、0.976562、0.980469，与原始表示在本次判分完全一致。
+
+这既不是“白化无用”的一般结论，也不是 LeJEPA 的训练消融。它只否定“有效秩变大就一定学到更多标签信息”的推断。白化不是 SIGReg，后者的目标、算法及理论条件应按原文实现。
+
+### 9.2 相似度要有样本对应与基线
+
+对同一测试矩阵 $A$，构造 $B=AQ$，其中 $Q$ 是正交矩阵。坐标改变，Gram 矩阵、余弦与邻居应保持。本节计算中心化线性 CKA：
+
+$$
+\operatorname{CKA}(A,B)=
+\frac{\|A_c^\top B_c\|_F^2}
+{\|A_c^\top A_c\|_F\,\|B_c^\top B_c\|_F}.
+$$
+
+这是有偏线性 CKA，不是 2026 年论文的正式校准指标。邻居指标取每个样本余弦 top-5，排除自身，计算两组邻居的交集比例。将 $B$ 的样本行打乱 32 次，得到简单的机会水平。
+
+同样本正交变换的 CKA 与邻居重合均约为 1；打乱后，CKA 均值约 0.016，邻居重合约 0.020。随后用另一组 64 个样本、512 维的相互独立噪声作反例：原始 CKA 约 0.89，置换基线也约 0.89。一个很高的原始数值，在这个条件下不足以支持共享语义。
+
+这些是教学诊断，不给出正式显著性声明；32 次置换均值不是论文的统计保证。实际比较还应匹配样本、归一化、层、模态、维数及选择过程。
+
+### 9.3 可读出的概念，也可能没有被使用
+
+构造已知隐藏通道 $h=(a,a,b)$，输出为 $o=h_0$。第二个通道与第一个完全重复，所以用固定规则判断 $h_1>0$，可以 100% 读出目标概念；但输出权重明确为 $(1,0,0)$，根本没有读取第二通道。
+
+屏蔽第二通道，输出翻转率为 0；屏蔽真正使用的第一通道，翻转约一半样本；把第一通道替换为预先确定的 donor 样本激活，结果与 donor 标签完全对应。屏蔽无关通道提供对照，替换测试进一步检查预期方向。
+
+这里的“探针”是已知解析读取规则，没有训练 LLM 探针；通道语义、权重和计算图都由构造已知。真实模型存在冗余、非线性、分布外干预和近似误差，需要更细致的副作用与忠实性检查。不能把这个小反例称为已发现大模型的真实因果电路。
+
+<<< @/public/representation-learning/code/frontier-research.py#experiment
+
+<<< @/public/representation-learning/outputs/frontier-research.txt
+
+![几何与读出、CKA与机会基线、已知电路的读取与干预诊断。](/representation-learning/figures/frontier-research-experiment.svg)
+
+前两图均为三个数据种子的均值与范围，CKA 的每次置换原值保存在 JSON。右下图为四组训练协方差的熵有效秩；它与左上任务读出要分开解释。电路图中“unused probe”为解析读取准确率，“flip”为对原输出的翻转比例，“donor agreement”为替换后与 donor 标签一致的比例；这些指标不是一种统一的解释评分。
+
+### 9.4 诊断之后，怎样进入六个研究方向？
+
+预测研究接着回到[第 8 章](./predictive-learning.md)和[第 27 章](./state-and-dynamics.md)，加入严格的未来支持和预测期限；几何研究回到[第 10 章](./noncontrastive-learning.md)并按原算法实现正则项。通用视觉研究从[第 22 章](./visual-representations.md)的整图和局部读出出发，再固定真实预训练模型的版本。
+
+趋同研究把本节的样本对齐与机会基线扩展到真实图文；机制研究需要可访问的内部激活、预先规定行为和干预对照。因果研究则先明确生成模型、辅助变量与允许恢复的等价类。正交旋转保留预测关系只是坐标歧义的例子，不证明因果因素可被识别。
+
+至此，六组研究的阅读入口和三个诊断实验已完成。把它们迁移到真实 L1／L2、复现论文规模的模型或建立生产机制解释，仍需另建可复核的研究任务。
 
 ::: warning 常见误区
 - **把学习目标当成表征能力。** 需要在未参与训练的数据与明确的下游协议中检验。
@@ -238,7 +337,7 @@ Anthropic 的 [Circuit Tracing](https://transformer-circuits.pub/2025/attributio
 - **把趋同当作可互换。** 相似的邻居关系，还需要额外证据才能支持坐标对齐或任务迁移。
 - **把探针结果当作计算机制。** 读出信息后，还要验证模型是否使用它。
 - **把因果表征当作自动发现真因。** 可观测信息、结构假设与允许的变换都影响结论。
-- **把“动手切入”当成已复现结果。** 本章的实验建议尚未运行，不提供性能承诺。
+- **把机制诊断当成论文复现。** 第 9 节已运行；各论文的“动手切入”、金融迁移和完整预训练尚未执行。
 :::
 
 ## 本章结论
@@ -291,7 +390,7 @@ Anthropic 的 [Circuit Tracing](https://transformer-circuits.pub/2025/attributio
 
 ## 参考资料 {#references}
 
-以下资料均为作者论文、研究页面或作者实现。查阅日期：2026-12-09。
+以下资料均为作者论文、研究页面或作者实现。查阅日期：2026-12-10。
 
 1. Mur-Labadia et al. **V-JEPA 2.1: Unlocking Dense Features in Video Self-Supervised Learning**。首次公开 2026-03-15；本章阅读 [arXiv v3](https://arxiv.org/abs/2603.14482v3)（2026-06-11），重点看方法、组件消融与各任务评估协议。[作者代码](https://github.com/facebookresearch/vjepa2)。
 2. Balestriero & LeCun. **LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics**。首次公开 2025-11-11；本章阅读 [arXiv v3](https://arxiv.org/abs/2511.08544v3)（2025-11-14），重点看理论条件、SIGReg 与训练目标。[作者代码](https://github.com/galilai-group/lejepa)。
@@ -303,4 +402,6 @@ Anthropic 的 [Circuit Tracing](https://transformer-circuits.pub/2025/attributio
 8. Anthropic. **Tracing the thoughts of a large language model**。[研究导读](https://www.anthropic.com/research/tracing-thoughts-language-model)，2025-03-27；概览共享概念处理、规划案例与方法局限。
 9. Kim et al. **Towards Causal Representation Learning with Observable Sources as Auxiliaries**。[arXiv v1](https://arxiv.org/abs/2509.19058v1)，2025-09-23；重点看可辨识命题、体积保持条件与合成实验。
 
-本章为全书最后一章。第 1～5 章已完成正文与合成 PyTorch 实验，第 6～30 章仍为规划提纲；继续阅读可[返回全书目录选择主线](./index.md#book-contents)，或从上面的原始论文进入研究细节。
+10. Kornblith et al. **Similarity of Neural Network Representations Revisited**。[原论文](https://arxiv.org/abs/1905.00414)：CKA 的研究入口，本节按所示公式实现有偏线性版本。
+
+本章为全书最后一章。七个部分、31 章均已成文并有配套可运行实践；第 31 章的三组机制诊断不代替前沿论文复现。继续阅读可[返回全书目录选择主线](./index.md#book-contents)，或从上面的原始论文进入研究细节。

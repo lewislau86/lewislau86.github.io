@@ -1,0 +1,9 @@
+入门核对：{"future_mid": 100.02, "mid": 100.00999999999999, "return_bps": 0.9999000099991662, "spread_ticks": 1.999999999999602}
+CSV roundtrip: rows=16; x=[1, 12, 12]; input=[0,11]; target=15; return_bps=3.995206
+Rejected CSV fixtures: missing_column, mixed_session, nan, bad_tick, duplicate_seq
+Window: W=12, H=4; input [t-11,t], target t+4; tensor=[177, 12, 12]
+Strict same-session split counts: 177/81/81
+Decision-only split would keep 4 training labels crossing the first boundary
+Four-event horizon duration (ms): min=186.526, median=359.594, max=576.303
+Rejected quality fixtures: crossed, negative_qty, unsorted_level, duplicate_seq, nan
+Protocol: synthetic 384 snapshots, 3 levels; fixed data seed1800; boundary/label/receipt assertions passed; no model training

@@ -1,0 +1,7 @@
+入门核对：{"duration_seconds": 0.128, "frequency_spacing_hz": 62.5, "stft_shape": [65, 29], "window_ms": 16.0}
+energy: test accuracy 0.353333 [0.353333, 0.353333]
+raw_wave: test accuracy 0.366667 [0.366667, 0.366667]
+log_stft: test accuracy 1.000000 [1.000000, 1.000000]
+learned_12: test accuracy 1.000000 [1.000000, 1.000000]
+Signal: 8kHz /1024 samples; STFT Hann128, hop32, center=False; 32x29 log-power ->16x8 pooling
+Protocol: synthetic independent sounds 360/90/150, 250 updates, batch64, Adam0.003; 3 initializations; not speech semantics or pretrained features

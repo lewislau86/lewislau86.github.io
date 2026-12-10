@@ -14,7 +14,7 @@ next:
 
 [全书目录](./index.md#book-contents) · [阅读指南](./reading-guide.md) · [课程写作规范](../guide/course-conventions.md)
 
-本页规定本书实验怎样实现和报告。第 1～5 章已按这些约定完成合成实验、独立脚本、notebook、真实输出与配图；运行和验证范围见[实验环境](./setup.md)。其他章的实验状态分别记录。
+本页规定本书实验怎样实现和报告。全书 31 章已完成独立脚本、已执行 notebook、真实输出与配图；运行和验证范围见[实验环境](./setup.md)。第 29 章保存可变化的真实计时，第 31 章是机制诊断，不代替论文模型复现。
 
 ## 1. 一个实验先写清楚五件事
 
@@ -27,6 +27,12 @@ next:
 | 预算 | 数据用量、更新步数、批次、参数量、运行时间和设备 |
 
 表征的几何指标、预测指标和运行成本分别报告。讨论迁移时，明确目标数据是否在任何阶段被使用。
+
+### 入门手算与正式实验分别看
+
+每章 `reader_walkthrough` 是缩小到几个数的机制检查，用来核对形状、手算及单参数修改；结果保存在同一 JSON 的 `reader_walkthrough` 字段中。它不构成新的模型基准，不替代后面的留出指标。小例子使用确定性张量或局部随机数生成器，运行时断言全局 RNG 状态不变，避免改变完整实验的初始化和批次。
+
+新手概念图由 `scripts/generate-representation-learning-reader-figures.py` 生成；图中手算数字与对应章的小例子核对，不充当实测性能数据。正文和 notebook 继续共用唯一脚本。
 
 ## 2. 对照保持同一口径
 
@@ -45,13 +51,15 @@ next:
 | 产物 | 本书约定 |
 | --- | --- |
 | 正文 | `docs/representation-learning/<主题>.md` |
-| 完整脚本 | `docs/public/representation-learning/code/<主题>.py`，前五章已实现 |
+| 完整脚本 | `docs/public/representation-learning/code/<主题>.py`，全书 31 章已实现 |
 | 代码片段 | 从完整脚本的 region 导入，正文不另抄可运行代码 |
 | notebook | `scripts/build-representation-learning-code.py` 从完整脚本生成并执行，预览页位于 `docs/representation-learning/notebooks/` |
 | 配图 | `generate-representation-learning-experiment-figures.py` 读取 `scripts/data/representation-learning/` 的真实记录；前沿概念图由原生成脚本维护 |
 | 环境 | `docs/public/representation-learning/outputs/environment.json` 记录实际验证版本与设备 |
 
-前五章的完整下载包、依赖与复核命令见[实验环境](./setup.md)。未实现章节不提供空下载入口。正文片段与保存输出均由唯一脚本生成，修改后重新执行独立脚本和 notebook，再刷新数据图。
+全书的完整下载包、依赖与复核命令见[实验环境](./setup.md)。各章均提供实际生成的下载文件。正文片段与保存输出均由唯一脚本生成，修改后重新执行独立脚本和 notebook，再刷新数据图。
+
+第 28～31 章还检查完整检查点恢复、实际计时证据、版本拒绝与回滚、几何/置换/干预诊断。性能计时按实际重复分布报告，不作逐字节相等承诺；训练结果、测量协议、字节账本以及图与记录的一致性仍严格检查。
 
 ## 5. 每章分别报告正文与实验状态
 

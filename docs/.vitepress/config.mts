@@ -23,28 +23,28 @@ export default defineConfig({
       { text: '文档', link: '/' },
       {
         text: '深度学习',
-        activeMatch: '^/(tinyllm|moe-handbook-zh|understanding-deep-learning|representation-learning|burn)/',
+        activeMatch: '^/(tinyllm|moe-handbook-zh|understanding-deep-learning|representation-learning)/',
         items: [
-          { text: 'TinyLLM', link: '/tinyllm/' },
-          { text: 'MoE 手册', link: '/moe-handbook-zh/', target: '_self' },
           { text: '理解深度学习', link: '/understanding-deep-learning/' },
+          { text: 'TinyLLM', link: '/tinyllm/' },
           { text: '表征学习', link: '/representation-learning/' },
-          { text: 'Burn', link: '/burn/' }
+          { text: 'MoE 手册', link: '/moe-handbook-zh/', target: '_self' }
         ]
       },
       {
         text: 'Agent',
-        activeMatch: '^/(learn-agent-rust|thinking-and-acting)/',
+        activeMatch: '^/learn-agent-rust/',
         items: [
-          { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' },
-          { text: '思考与行动之间', link: '/thinking-and-acting/' }
+          { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' }
         ]
       },
+      { text: '论文研读', link: '/thinking-and-acting/', activeMatch: '^/thinking-and-acting/' },
       {
         text: '工程实践',
-        activeMatch: '^/(mini-redis|nautilus-trader)/',
+        activeMatch: '^/(mini-redis|burn|nautilus-trader)/',
         items: [
           { text: 'mini-redis', link: '/mini-redis/' },
+          { text: 'Burn', link: '/burn/' },
           { text: 'NautilusTrader', link: '/nautilus-trader/' }
         ]
       },
@@ -65,16 +65,46 @@ export default defineConfig({
         text: '知识库',
         items: [
           { text: '文档首页', link: '/' },
-          { text: 'TinyLLM 教程', link: '/tinyllm/' },
-          { text: '终极 MoE 训练手册', link: '/moe-handbook-zh/', target: '_self' },
-          { text: '理解深度学习', link: '/understanding-deep-learning/' },
-          { text: '深度表征学习工程实践', link: '/representation-learning/' },
-          { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' },
-          { text: '思考与行动之间', link: '/thinking-and-acting/' },
-          { text: '深入理解 Burn', link: '/burn/' },
-          { text: 'mini-redis 源码分析', link: '/mini-redis/' },
-          { text: '深入理解 NautilusTrader', link: '/nautilus-trader/' },
           { text: '关于', link: '/about' }
+        ]
+      },
+      {
+        text: '深度学习 · 从基础到进阶',
+        collapsed: false,
+        items: [
+          { text: '理解深度学习', link: '/understanding-deep-learning/' },
+          { text: 'TinyLLM · 从零搭建语言模型', link: '/tinyllm/' },
+          { text: '深度表征学习工程实践', link: '/representation-learning/' },
+          { text: '终极 MoE 训练手册', link: '/moe-handbook-zh/', target: '_self' }
+        ]
+      },
+      {
+        text: 'Agent 工程实践',
+        collapsed: false,
+        items: [
+          { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' }
+        ]
+      },
+      {
+        text: '论文研读 · 从经典到前沿',
+        collapsed: false,
+        items: [
+          { text: '思考与行动之间 · 论文研读', link: '/thinking-and-acting/' }
+        ]
+      },
+      {
+        text: 'Rust 与系统工程',
+        collapsed: false,
+        items: [
+          { text: 'mini-redis 源码分析', link: '/mini-redis/' },
+          { text: 'Burn · 深度学习框架', link: '/burn/' }
+        ]
+      },
+      {
+        text: '量化交易',
+        collapsed: false,
+        items: [
+          { text: '深入理解 NautilusTrader', link: '/nautilus-trader/' }
         ]
       },
       {
