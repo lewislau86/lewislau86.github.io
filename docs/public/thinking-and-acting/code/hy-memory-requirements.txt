@@ -1,0 +1,2 @@
+# Demo runtime, Python 3.11–3.13
+hy-memory==2.0.17

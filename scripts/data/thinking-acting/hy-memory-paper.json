@@ -1,0 +1,257 @@
+{
+  "checked_on": "2026-12-10",
+  "kind": "Transcribed author-reported results; not local reproductions",
+  "dcpm": {
+    "paper": "https://arxiv.org/html/2606.09483v1",
+    "version_date": "2026-06-08",
+    "table": "Table 1; accuracy percent; extraction and inference backbones paired, no-think",
+    "benchmarks": [
+      "PersonaMem (32k)",
+      "LongMemEval (S)",
+      "PersonaMem-v2 (32k)"
+    ],
+    "backbones": [
+      {
+        "name": "DeepSeek V4 Flash",
+        "lite": [
+          69.15,
+          84.73,
+          46.85
+        ],
+        "full": [
+          70.46,
+          85.17,
+          49.36
+        ],
+        "long_context": [
+          72.07,
+          88.43,
+          50.82
+        ]
+      },
+      {
+        "name": "Kimi 2.5",
+        "lite": [
+          74.32,
+          85.81,
+          54.1
+        ],
+        "full": [
+          76.73,
+          86.14,
+          59.3
+        ],
+        "long_context": [
+          77.59,
+          80.61,
+          58.46
+        ]
+      }
+    ],
+    "caution": "Section 3.3 and Figure 3 use a long-context baseline of 58.20 for PersonaMem-v2 Kimi, whereas Table 1 lists 58.46. Do not merge these baselines or infer significance."
+  },
+  "writer": {
+    "paper": "https://arxiv.org/html/2610.22196v1",
+    "version_date": "2026-10-15",
+    "table": "Table 6; fixed 20 percent benchmark subsamples; six metrics equally weighted in each harness; four harnesses equally weighted overall",
+    "harnesses": [
+      "Mem0",
+      "Hy-Memory",
+      "MemOS",
+      "EverMemOS"
+    ],
+    "held_out_harness": "EverMemOS",
+    "rows": [
+      {
+        "model": "Hy-Memory-30B-A3B",
+        "scores": [
+          54.02,
+          60.55,
+          50.51,
+          56.89
+        ],
+        "reported_overall": 55.49
+      },
+      {
+        "model": "Claude Opus 5",
+        "scores": [
+          53.43,
+          60.53,
+          50.5,
+          54.04
+        ],
+        "reported_overall": 54.62
+      },
+      {
+        "model": "DeepSeek V4.1 Flash",
+        "scores": [
+          49.73,
+          60.2,
+          49.17,
+          55.47
+        ],
+        "reported_overall": 53.64
+      },
+      {
+        "model": "Hy3",
+        "scores": [
+          45.99,
+          58.06,
+          50.19,
+          52.3
+        ],
+        "reported_overall": 51.63
+      },
+      {
+        "model": "Qwen3.6-35B-A3B",
+        "scores": [
+          47.51,
+          55.87,
+          47.36,
+          50.75
+        ],
+        "reported_overall": 50.37
+      },
+      {
+        "model": "Hy3-A3B Base",
+        "scores": [
+          40.2,
+          50.39,
+          49.05,
+          50.98
+        ],
+        "reported_overall": 47.66
+      },
+      {
+        "model": "Qwen3-30B-A3B",
+        "scores": [
+          39.81,
+          45.67,
+          45.44,
+          46.57
+        ],
+        "reported_overall": 44.37
+      }
+    ],
+    "reward_equation": {
+      "prm_weight": 1,
+      "orm_weight": 2,
+      "penalty_weight": 0.3,
+      "gamma": 0
+    },
+    "caution": "Writer-only evaluation, fixed reader/retrieval/judge within each comparison. No controlled component ablations or repeated-training-seed results in this report."
+  },
+  "code": {
+    "repository": "https://github.com/Tencent-Hunyuan/Hy-Memory",
+    "commit": "d8138b501a755f662a024f7e8eb879613eabf1d3",
+    "sdk_version_in_source": "2.0.17",
+    "memhub_source_version": "1.0.8",
+    "caution": "Source versions, not a claim about latest published binaries or local integration acceptance."
+  },
+  "cmb": {
+    "paper": "https://github.com/Tencent-Hunyuan/Hy-Memory/blob/d8138b501a755f662a024f7e8eb879613eabf1d3/docs/papers/CMB_A_Coding_Memory_Benchmark_for_Long_Horizon_and_Interleaved_Coding_Agents.pdf",
+    "pdf_sha256": "46365d4f12709e08951701413f352b910afb5675155e156edb61e4e8ef81e99c",
+    "table": "Table 2; author-reported results; 216 executable tasks; 750 diagnostic QA; Code Resolved requires both F2P and P2P",
+    "tasks": 216,
+    "qa": 750,
+    "turns": 5595,
+    "repos": 9,
+    "languages": 4,
+    "backbones": [
+      {
+        "name": "Claude Sonnet-5",
+        "rows": [
+          {
+            "method": "FullContext",
+            "resolved_count": 127,
+            "code": 58.8,
+            "qa": 56.1
+          },
+          {
+            "method": "RAG",
+            "resolved_count": 75,
+            "code": 34.7,
+            "qa": 48.0
+          },
+          {
+            "method": "Mem0",
+            "resolved_count": 79,
+            "code": 36.6,
+            "qa": 37.8
+          },
+          {
+            "method": "MemOS",
+            "resolved_count": 75,
+            "code": 34.7,
+            "qa": 51.9
+          },
+          {
+            "method": "OpenViking",
+            "resolved_count": 63,
+            "code": 29.2,
+            "qa": 46.8
+          },
+          {
+            "method": "RepoMemory",
+            "resolved_count": 38,
+            "code": 17.6,
+            "qa": 18.7
+          },
+          {
+            "method": "TriLink",
+            "resolved_count": 93,
+            "code": 43.1,
+            "qa": 58.2
+          }
+        ]
+      },
+      {
+        "name": "DeepSeek v4-flash",
+        "rows": [
+          {
+            "method": "FullContext",
+            "resolved_count": 61,
+            "code": 28.2,
+            "qa": 53.4
+          },
+          {
+            "method": "RAG",
+            "resolved_count": 58,
+            "code": 26.9,
+            "qa": 62.2
+          },
+          {
+            "method": "Mem0",
+            "resolved_count": 47,
+            "code": 21.8,
+            "qa": 40.0
+          },
+          {
+            "method": "MemOS",
+            "resolved_count": 61,
+            "code": 28.2,
+            "qa": 51.4
+          },
+          {
+            "method": "OpenViking",
+            "resolved_count": 28,
+            "code": 13.0,
+            "qa": 38.6
+          },
+          {
+            "method": "RepoMemory",
+            "resolved_count": 25,
+            "code": 11.6,
+            "qa": 9.6
+          },
+          {
+            "method": "TriLink",
+            "resolved_count": 77,
+            "code": 35.6,
+            "qa": 64.2
+          }
+        ]
+      }
+    ]
+  }
+}

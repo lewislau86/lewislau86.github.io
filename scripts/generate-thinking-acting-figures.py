@@ -4,6 +4,7 @@ Run from any directory: python scripts/generate-thinking-acting-figures.py
   --only transformer    只生成第 1 章配图（纯 Python，不需要第三方包）
   --only agent-memory   只生成第 11 章配图（数据图需要 matplotlib）
   --only mindmem        只生成第 11 章 MindMem 案例的配图（数据图需要 matplotlib）
+  --only hy-memory      只生成第 11 章 Hy-Memory 案例的配图（数据图需要 matplotlib）
   --only gpt2           只生成第 2 章 GPT-2 的配图（数据图需要 matplotlib）
 Figures are written to docs/public/thinking-and-acting/figures/.
 
@@ -13,6 +14,11 @@ docs/public/thinking-and-acting/code/gpt2-zero-shot.py --export 生成。
 
 MindMem 案例的数字读取自 scripts/data/thinking-acting/mindmem-paper.json，
 转录自论文 arXiv:2611.16223 v4 的表格与附录；“推算”值由本脚本从这些数字计算。
+
+Hy-Memory 案例的作者数字读取自 scripts/data/thinking-acting/hy-memory-paper.json，
+转录自 DCPM 表 1、写入技术报告表 6、固定仓库 CMB 论文表 2；不运行上游基准。
+接入实验配图另读取 docs/public/thinking-and-acting/outputs/hy-memory-agent*.json，
+由 scripts/build-hy-memory-agent.py 执行本地 SDK 与规则替身生成。
 
 第 1 章：手写 SVG，风格沿用 scripts/generate-mini-redis-figures.py，
 计算与 docs/public/thinking-and-acting/code/transformer.py 保持一致。
@@ -30,7 +36,7 @@ import argparse
 import json
 import xml.etree.ElementTree as ET
 
-# matplotlib 只在第 11 章的数据图里用到，按需导入（见 configure_plots）。
+# 数据图按需导入 matplotlib（见 configure_plots）。
 matplotlib = plt = font_manager = None
 
 
@@ -109,6 +115,7 @@ def configure_plots():
     from matplotlib import font_manager as _font_manager
     matplotlib, plt, font_manager = _matplotlib, _plt, _font_manager
     candidates = [Path("C:/Windows/Fonts/msyh.ttc"), Path("/System/Library/Fonts/PingFang.ttc"),
+                  Path("/System/Library/Fonts/STHeiti Light.ttc"),
                   *Path("/usr/share/fonts").rglob("NotoSansCJK-Regular.ttc")]
     family = "sans-serif"
     for preferred in candidates:
@@ -1224,9 +1231,214 @@ def agent_memory_figures():
     derived_numbers(data)
 
 
+def hy_memory_revisions():
+    """Author-created budget example illustrating the paper's revision links."""
+    body = text(480, 38, "同一事实的修订，与相近事实的保留", 24, weight="bold")
+    body += text(480, 68, "本站构造的预算例子 · 非模型实测输出", 15, GRAY)
+    body += card(35, 100, 360, 128, "旧范围", ["曾计划一次覆盖交易平台开发", "状态：被后续范围修订"], GRAY)
+    body += card(565, 100, 360, 128, "当前范围", ["首期：整体架构 + IB", "后续券商：第二期逐个报价"], BLUE)
+    body += arrow(560, 141, 402, 141, BLUE)
+    body += text(480, 125, "Supersedes", 15, BLUE)
+    body += arrow(400, 195, 558, 195, TEAL)
+    body += text(480, 183, "SupersededBy", 15, TEAL)
+    body += text(480, 269, "修订对应的范围；其他事实继续单独维护", 18, SOFT)
+    body += card(35, 293, 425, 106, "金额事实", ["首期预算：33 万元"], TEAL)
+    body += card(500, 293, 425, 106, "持续费用规则", ["运维：上线后持续发生"], ORANGE)
+    body += text(480, 439, "问现在 → 使用有效状态     问为什么 → 恢复修订过程与来源", 18, INK, "bold")
+    svg("hy-memory-revisions.svg", "修订链保留旧状态，同时区分不同事实的范围",
+        "旧开发范围与首期架构和 IB、二期新增券商的当前范围双向连接；金额和运维规则是独立事实。教学示意，非实验。", 470, body)
+
+
+def hy_memory_dual_process():
+    body = text(480, 38, "先记变化，再在后台整理规律", 24, weight="bold")
+    body += text(480, 69, "DCPM 论文架构示意 · 两条时间线共享事实与证据", 15, GRAY)
+    body += text(35, 105, "在线 System 1：应用发起 add_memory 时", 17, BLUE, "bold", "start")
+    body += card(35, 126, 240, 112, "保存原始输入", ["先留存来源"], BLUE)
+    body += card(355, 126, 250, 112, "抽取与协调", ["事实、身份、修订指针"], BLUE)
+    body += card(685, 126, 240, 112, "持久事实库", ["新旧状态均可追溯"], TEAL)
+    body += arrow(280, 182, 348, 182, BLUE)
+    body += arrow(610, 182, 678, 182, BLUE)
+    body += text(35, 286, "异步 System 2：空闲或定时整理", 17, PURPLE, "bold", "start")
+    body += card(35, 310, 240, 166, "筛选与聚类", ["找尚未整理的事实", "此步骤不调 LLM"], PURPLE)
+    body += card(355, 310, 250, 166, "领域图式 / 前瞻意图", ["两类节点并列", "归纳模型 + 证据边"], PURPLE, title_size=18)
+    body += card(685, 310, 240, 166, "跨域核心图式", ["行为相近、语义较远", "进一步归纳共同模式"], ORANGE)
+    body += path("M805 241 V267 H15 V393 H28", TEAL)
+    body += arrow(280, 393, 348, 393, PURPLE)
+    body += arrow(610, 393, 678, 393, ORANGE)
+    body += path("M480 478 V518 H945 V254 H805 V242", TEAL, dash=True)
+    body += text(465, 549, "高层节点沿 evidence_vdb_ref 回到支持它的事实", 17, TEAL)
+    body += text(480, 586, "论文读取：向量查找 + 修订链 + 证据边；回答生成另行调用模型", 16, GRAY)
+    svg("hy-memory-dual-process.svg", "DCPM 的在线写入与离线归纳",
+        "在线先保存原文、抽取协调并保存事实；离线筛选聚类，归纳并列的领域图式和前瞻意图，再从领域图式寻找跨域核心图式。证据边回指事实。", 616, body)
+
+
+def hy_memory_writer_reward():
+    body = text(480, 38, "学写入：奖励未来能恢复的信息", 24, weight="bold")
+    body += text(480, 69, "技术报告的奖励路径示意 · 仅写入模型更新参数", 15, GRAY)
+    stages = [
+        (25, "写入模型", ["待训练策略"], BLUE),
+        (265, "框架与记忆库", ["执行写入操作"], TEAL),
+        (505, "检索与回答", ["固定设置 / 模型"], GRAY),
+        (745, "判分器", ["参考答案 + 规则"], ORANGE),
+    ]
+    for x, title, lines, color in stages:
+        body += card(x, 108, 190, 115, title, lines, color, title_size=19)
+    for start in (220, 460, 700):
+        body += arrow(start, 167, start + 38, 167)
+    body += text(480, 260, "回答模型只看问题和检索结果；参考答案只给判分器", 16, SOFT)
+    body += card(25, 305, 280, 130, "PRM：每片段探针", ["关键事实能否恢复", "陷阱题检查误存"], BLUE)
+    body += card(340, 305, 280, 130, "ORM：跨片段结果", ["标准事实对应来源片段", "按证据分配收益"], TEAL)
+    body += card(655, 305, 280, 130, "Penalty：库增长", ["记忆 token / 输入 token", "限制过度存储"], ORANGE)
+    body += path("M840 226 V280 H165 V298", ORANGE)
+    body += path("M840 280 H480 V298", ORANGE)
+    body += path("M360 226 V237 H240 V291 H795 V298", TEAL)
+    body += path("M165 438 V467 H10 V245 H120 V230", BLUE, dash=True)
+    body += path("M480 438 V467 H165", BLUE, dash=True, marker=False)
+    body += path("M795 438 V467 H480", BLUE, dash=True, marker=False)
+    body += text(510, 500, "片段分数 → 同位置候选组内比较 → 更新写入策略", 18, BLUE, "bold")
+    body += text(480, 539, "另一步：窗口结束后选一条完整候选的最终库，传给下一窗口", 16, GRAY)
+    svg("hy-memory-writer-reward.svg", "记忆写入模型的奖励来源与固定评估组件",
+        "写入策略改变框架中的记忆，经固定检索和回答组件后评分。每片段回忆、跨片段结果和库增长三项信号分配到片段，训练只更新写入模型。", 570, body)
+
+
+def hy_memory_system2_gains(data):
+    dcpm = data["dcpm"]
+    fig, ax = plt.subplots(figsize=(10.2, 4.7), layout="constrained")
+    for i, row in enumerate(dcpm["backbones"]):
+        gains = [round(full - lite, 2) for lite, full in zip(row["lite"], row["full"])]
+        positions = [j + (i - .5) * .34 for j in range(len(gains))]
+        bars = ax.bar(positions, gains, width=.31, label=row["name"], color=[BLUE, TEAL][i])
+        ax.bar_label(bars, labels=[f"+{g:.2f}" for g in gains], padding=4, fontsize=12)
+    ax.set_xticks(range(3), dcpm["benchmarks"])
+    ax.set_ylim(0, 6.5)
+    ax.set_ylabel("开启 System 2 的准确率增量（百分点）")
+    ax.set_title("DCPM：增量更集中在隐式偏好推断", pad=16)
+    ax.legend(frameon=False, loc="upper left")
+    ax.grid(axis="y", alpha=.15)
+    ax.set_axisbelow(True)
+    fig.get_layout_engine().set(rect=(0, .09, 1, .91))
+    fig.text(.01, .015, "来源：DCPM v1 表 1；full − lite，由本站计算。作者实验，本站未复现。", fontsize=10, color=GRAY)
+    save_plot(fig, "hy-memory-system2-gains.svg", "启用离线 System 2 后的准确率增量",
+              "两种模型下，PersonaMem、LongMemEval、PersonaMem-v2 的 full 减 lite。最大增量均在 PersonaMem-v2。")
+
+
+def hy_memory_writer_results(data):
+    writer = data["writer"]
+    rows = writer["rows"][:3]
+    fig, ax = plt.subplots(figsize=(10.2, 6.3), layout="constrained")
+    ax.axhspan(2.5, 3.5, color="#e2e8f0", alpha=.55)
+    for i, row in enumerate(rows):
+        positions = [j + (i - 1) * .24 for j in range(4)]
+        ax.scatter(row["scores"], positions, s=72, color=[BLUE, ORANGE, TEAL][i],
+                   marker=["o", "s", "^"][i], label=row["model"], zorder=3)
+        for x, y in zip(row["scores"], positions):
+            ax.annotate(f"{x:.2f}", (x, y), xytext=(6, -3), textcoords="offset points", fontsize=10)
+    ax.set_yticks(range(4), ["Mem0", "Hy-Memory", "MemOS", "EverMemOS（训练未见）"])
+    ax.set_ylim(3.5, -.6)
+    ax.set_xlim(48, 63.5)
+    ax.set_xlabel("六项指标等权均分（固定 20% 子样本）")
+    ax.set_title("换写入模型：部分框架接近，训练未见框架差距更大", pad=16)
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(.5, -.19), ncol=3, fontsize=10)
+    ax.grid(axis="x", alpha=.15)
+    ax.set_axisbelow(True)
+    fig.get_layout_engine().set(rect=(0, .12, 1, .88))
+    fig.text(.01, .015, "来源：记忆写入技术报告 v1 表 6。框架内固定检索与回答设置；作者实验，本站未复现。", fontsize=10, color=GRAY)
+    save_plot(fig, "hy-memory-writer-results.svg", "三种记忆写入模型在四套框架内的分数",
+              "每套框架中比较 Hy-Memory-30B-A3B、Claude Opus 5 与 DeepSeek V4.1 Flash。灰底为训练未见的 EverMemOS；数值取自论文表 6。")
+
+
+def hy_memory_figures():
+    data = json.loads((ROOT / "scripts/data/thinking-acting/hy-memory-paper.json").read_text())
+    OUT.mkdir(parents=True, exist_ok=True)
+    hy_memory_revisions()
+    hy_memory_dual_process()
+    hy_memory_writer_reward()
+    hy_memory_agent_loop()
+    configure_plots()
+    hy_memory_system2_gains(data)
+    hy_memory_writer_results(data)
+    hy_memory_cmb_results(data)
+    hy_memory_agent_eval()
+    # matplotlib 的路径行末含空格；仅规范本案例产物，保持 Git 检查干净。
+    for target in OUT.glob("hy-memory-*.svg"):
+        target.write_text("\n".join(line.rstrip() for line in target.read_text().splitlines()) + "\n")
+
+
+def hy_memory_agent_loop():
+    body = text(480, 38, "记忆提供证据，Agent 决定并执行下一步", 24, weight="bold")
+    body += text(480, 69, "本站接入流程示意 · 原始轨迹与检索注入分开", 15, GRAY)
+    for x, title, lines, color in [
+        (25, "应用绑定身份", ["user / agent", "当前用户问题"], BLUE),
+        (265, "search", ["带范围过滤", "返回历史证据"], TEAL),
+        (505, "Agent + tools", ["证据进入上下文", "计算 → 结果 → 回答"], BLUE),
+        (745, "add", ["原始交互轨迹", "写入下一次可读的库"], ORANGE),
+    ]:
+        body += card(x, 110, 190, 140, title, lines, color, title_size=19)
+    for start in (220, 460, 700):
+        body += arrow(start, 180, start + 38, 180)
+    body += card(40, 300, 410, 112, "可以写回", ["本轮 user / assistant / tool", "包含已执行工具的观察结果"], TEAL)
+    body += card(510, 300, 410, 112, "从写回中排除", ["system 与召回注入块", "避免旧记忆被反复当作新来源"], RED)
+    body += text(480, 460, "离线实验：真实 SDK / 数据库 / 工具；embedding 与回答策略使用替身", 16, GRAY)
+    svg("hy-memory-agent-loop.svg", "Hy-Memory 与带工具 Agent 的召回和写回边界",
+        "宿主绑定身份后先检索，Agent 使用证据并执行工具，最后只写回原始交互，排除系统指令与检索注入。", 490, body)
+
+
+def hy_memory_cmb_results(data):
+    fig, axes = plt.subplots(1, 2, figsize=(10.4, 5.6), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.09, right=.98, bottom=.22, top=.80, wspace=.10)
+    offsets = {"FullContext": (-8, 7), "RAG": (-8, -14), "Mem0": (6, -5),
+               "MemOS": (6, 6), "OpenViking": (6, 0), "RepoMemory": (6, -4), "TriLink": (-8, 7)}
+    for ax, backbone in zip(axes, data["cmb"]["backbones"]):
+        for row in backbone["rows"]:
+            method = row["method"]
+            color = TEAL if method == "TriLink" else ORANGE if method == "FullContext" else BLUE
+            ax.scatter(row["qa"], row["code"], c=color, s=80, marker="*" if method == "TriLink" else "o", zorder=3)
+            offset = offsets[method]
+            ax.annotate(method, (row["qa"], row["code"]), xytext=offset,
+                        textcoords="offset points", ha="right" if offset[0] < 0 else "left", fontsize=10, color=color)
+        ax.set_title(backbone["name"], fontsize=14)
+        ax.set_xlabel("历史问答 QA score（%）")
+        ax.set_xlim(3, 76)
+        ax.set_ylim(5, 65)
+        ax.grid(alpha=.15)
+        ax.set_axisbelow(True)
+    axes[0].set_ylabel("代码任务 Resolved（%）")
+    fig.suptitle("记得住与做得成：分开看两条轨道", fontsize=18, y=.97)
+    fig.text(.015, .045, "来源：CMB 表 2；作者报告，本站未复现。橙色：完整历史；绿色：TriLink。", fontsize=10, color=GRAY)
+    fig.text(.015, .01, "QA 与 Code 的任务和分母不同；分数相减不是实现失败率。", fontsize=10, color=GRAY)
+    save_plot(fig, "hy-memory-cmb-results.svg", "CMB 问答评分与可执行任务解决率",
+              "两种模型下七种方法在 QA 与代码执行两轨道的结果。Sonnet-5 的完整历史代码解决率高于 TriLink；v4-flash 则相反。")
+
+
+def hy_memory_agent_eval():
+    reports = [json.loads((ROOT / "docs/public/thinking-and-acting/outputs" / name).read_text())
+               for name in ("hy-memory-agent.json", "hy-memory-agent-top1.json")]
+    rows = [reports[0]["summary"][name] for name in ("NoMemory", "FullHistory", "HyMemory")]
+    rows.append(reports[1]["summary"]["HyMemory"])
+    labels = ["NoMemory", "FullHistory", "HyMemory k=6", "HyMemory k=1"]
+    fig, ax = plt.subplots(figsize=(10.2, 4.9))
+    fig.subplots_adjust(left=.19, right=.97, bottom=.24, top=.84)
+    scores = [100 * row["correct"] / row["total"] for row in rows]
+    bars = ax.barh(labels, scores, color=[GRAY, ORANGE, TEAL, BLUE], height=.55)
+    ax.bar_label(bars, labels=[f"{row['correct']}/{row['total']} ({score:.1f}%)" for row, score in zip(rows, scores)],
+                 padding=7, fontsize=12)
+    ax.set_xlim(0, 128)
+    ax.set_xticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("教学合成问题答对比例（%）")
+    ax.invert_yaxis()
+    ax.grid(axis="x", alpha=.15)
+    ax.set_axisbelow(True)
+    ax.set_title("减少召回：省下上下文，也可能漏掉费用组成", pad=16)
+    fig.text(.015, .045, "本站实测：hy-memory 2.0.17 / lite；规则回答器 + 散列 embedding；六题各重复三次。", fontsize=10, color=GRAY)
+    fig.text(.015, .01, "仅验证数据通路与漏证据；k=6 覆盖全部历史，不衡量语义泛化或 DCPM 修订能力。", fontsize=10, color=GRAY)
+    save_plot(fig, "hy-memory-agent-eval.svg", "Hy-Memory 本地流程实验的三组对照与检索预算变化",
+              "；".join(f"{label} 答对 {row['correct']}/{row['total']}" for label, row in zip(labels, rows))
+              + "。重复的是同组六道确定性题，不是独立训练种子。")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem", "gpt2"])
+    parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem", "hy-memory", "gpt2"])
     args = parser.parse_args()
     if args.only in (None, "transformer"):
         transformer_n_vs_d()
@@ -1235,6 +1447,8 @@ def main():
         agent_memory_figures()
     if args.only in (None, "mindmem"):
         mindmem_figures()
+    if args.only in (None, "hy-memory"):
+        hy_memory_figures()
     if args.only in (None, "gpt2"):
         gpt2_figures()
 

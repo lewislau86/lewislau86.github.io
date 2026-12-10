@@ -1,0 +1,2304 @@
+{
+  "mode": "offline-lite-fixture",
+  "sdk_version": "2.0.17",
+  "python": "3.13.5",
+  "checked_at": "2026-12-10T07:06:37.701134+00:00",
+  "models": {
+    "answer": "FixturePolicy",
+    "embedding": "128-dim hashed bigrams"
+  },
+  "checks": {
+    "reopen_has_memories": true,
+    "other_user_is_empty": true,
+    "other_agent_is_empty": true,
+    "tool_calculation": true,
+    "agent_executed_tool": true,
+    "captured_answer_is_current": true,
+    "writeback_excludes_injected_context": true
+  },
+  "top_k": 1,
+  "repeats": 3,
+  "write_ms": [
+    4.35937499787542,
+    2.759457998763537,
+    2.3485839992645197,
+    2.3545419971924275,
+    2.5053749996004626,
+    2.6469999975233804
+  ],
+  "rows": [
+    {
+      "case": "cost",
+      "repeat": 0,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 330000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0007920025382190943,
+      "total_ms": 0.02300000051036477,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "cost",
+      "repeat": 0,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 330000,
+      "actual": 330000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.002459000825183466,
+      "total_ms": 0.03212499723304063,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "cost",
+      "repeat": 0,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": 330000,
+      "actual": 330000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 161,
+      "recall_ms": 0.9754169986990746,
+      "total_ms": 0.9988329984480515,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "207702db-b018-4f0c-b25f-58ea25e035ac",
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "scope",
+      "repeat": 0,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": "separate",
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0005000001692678779,
+      "total_ms": 0.010792002285597846,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "scope",
+      "repeat": 0,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": "separate",
+      "actual": "separate",
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0017499987734481692,
+      "total_ms": 0.02620899977046065,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "scope",
+      "repeat": 0,
+      "condition": "HyMemory",
+      "correct": false,
+      "expected": "separate",
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 161,
+      "recall_ms": 0.9996250009862706,
+      "total_ms": 1.0158750010305084,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "207702db-b018-4f0c-b25f-58ea25e035ac",
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "current",
+      "repeat": 0,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 8000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.00033299875212833285,
+      "total_ms": 0.01016599708236754,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "current",
+      "repeat": 0,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 8000,
+      "actual": 8000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0014159995771478862,
+      "total_ms": 0.024416000087512657,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "current",
+      "repeat": 0,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": 8000,
+      "actual": 8000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 162,
+      "recall_ms": 0.9706659984658472,
+      "total_ms": 0.991416000033496,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "b082f894-5a8e-4632-9e16-605b9b7e2792",
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "total",
+      "repeat": 0,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 216000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0004159992386121303,
+      "total_ms": 0.012500000593718141,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "total",
+      "repeat": 0,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 216000,
+      "actual": 216000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0014159995771478862,
+      "total_ms": 0.03429099888307974,
+      "usage": [
+        {},
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 1
+    },
+    {
+      "case": "total",
+      "repeat": 0,
+      "condition": "HyMemory",
+      "correct": false,
+      "expected": 216000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.5,
+      "evidence_traceable": true,
+      "context_chars": 162,
+      "recall_ms": 0.9100419993046671,
+      "total_ms": 0.9283749968744814,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "b082f894-5a8e-4632-9e16-605b9b7e2792",
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "duration",
+      "repeat": 0,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 3,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.00033400283427909017,
+      "total_ms": 0.009292001777794212,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "duration",
+      "repeat": 0,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 3,
+      "actual": 3,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.00112499765236862,
+      "total_ms": 0.02183399919886142,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "duration",
+      "repeat": 0,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": 3,
+      "actual": 3,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 144,
+      "recall_ms": 0.8667080001032446,
+      "total_ms": 0.8802499978628475,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "2022fe2b-92aa-47b7-831a-a11d2bb717ab",
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "absent",
+      "repeat": 0,
+      "condition": "NoMemory",
+      "correct": true,
+      "expected": null,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": null,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.00016700141713954508,
+      "total_ms": 0.007624999852851033,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "absent",
+      "repeat": 0,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": null,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": null,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0010420008038636297,
+      "total_ms": 0.0195419997908175,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "absent",
+      "repeat": 0,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": null,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": null,
+      "evidence_traceable": true,
+      "context_chars": 161,
+      "recall_ms": 0.9261659979529213,
+      "total_ms": 0.9475000006204937,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "207702db-b018-4f0c-b25f-58ea25e035ac",
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "cost",
+      "repeat": 1,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 330000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.00045900014811195433,
+      "total_ms": 0.011416999768698588,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "cost",
+      "repeat": 1,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 330000,
+      "actual": 330000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0017909987946040928,
+      "total_ms": 0.027999998565064743,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "cost",
+      "repeat": 1,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": 330000,
+      "actual": 330000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 161,
+      "recall_ms": 0.9177079991786741,
+      "total_ms": 0.9336250004707836,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "207702db-b018-4f0c-b25f-58ea25e035ac",
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "scope",
+      "repeat": 1,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": "separate",
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0002499982656445354,
+      "total_ms": 0.008250000973930582,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "scope",
+      "repeat": 1,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": "separate",
+      "actual": "separate",
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.001167001755675301,
+      "total_ms": 0.02083400249830447,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "scope",
+      "repeat": 1,
+      "condition": "HyMemory",
+      "correct": false,
+      "expected": "separate",
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 161,
+      "recall_ms": 0.8542499999748543,
+      "total_ms": 0.8705000000190921,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "207702db-b018-4f0c-b25f-58ea25e035ac",
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "current",
+      "repeat": 1,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 8000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0002910019247792661,
+      "total_ms": 0.00937500226427801,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "current",
+      "repeat": 1,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 8000,
+      "actual": 8000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0012919990695081651,
+      "total_ms": 0.024707998818485066,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "current",
+      "repeat": 1,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": 8000,
+      "actual": 8000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 162,
+      "recall_ms": 1.0291670005244669,
+      "total_ms": 1.047124998876825,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "b082f894-5a8e-4632-9e16-605b9b7e2792",
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "total",
+      "repeat": 1,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 216000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0002910019247792661,
+      "total_ms": 0.010666000889614224,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "total",
+      "repeat": 1,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 216000,
+      "actual": 216000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0013749995559919626,
+      "total_ms": 0.03099999958067201,
+      "usage": [
+        {},
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 1
+    },
+    {
+      "case": "total",
+      "repeat": 1,
+      "condition": "HyMemory",
+      "correct": false,
+      "expected": 216000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.5,
+      "evidence_traceable": true,
+      "context_chars": 162,
+      "recall_ms": 0.9619580014259554,
+      "total_ms": 0.9810420015128329,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "b082f894-5a8e-4632-9e16-605b9b7e2792",
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "duration",
+      "repeat": 1,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 3,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0002910019247792661,
+      "total_ms": 0.008416001946898177,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "duration",
+      "repeat": 1,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 3,
+      "actual": 3,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.001290998625336215,
+      "total_ms": 0.021249998098937795,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "duration",
+      "repeat": 1,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": 3,
+      "actual": 3,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 144,
+      "recall_ms": 0.9108750018640421,
+      "total_ms": 0.9224580026057083,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "2022fe2b-92aa-47b7-831a-a11d2bb717ab",
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "absent",
+      "repeat": 1,
+      "condition": "NoMemory",
+      "correct": true,
+      "expected": null,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": null,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.00020899824448861182,
+      "total_ms": 0.007124999683583155,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "absent",
+      "repeat": 1,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": null,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": null,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0009590003173798323,
+      "total_ms": 0.017834001482697204,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "absent",
+      "repeat": 1,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": null,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": null,
+      "evidence_traceable": true,
+      "context_chars": 161,
+      "recall_ms": 1.1919169992324896,
+      "total_ms": 1.2117499973101076,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "207702db-b018-4f0c-b25f-58ea25e035ac",
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "cost",
+      "repeat": 2,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 330000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0004169996827840805,
+      "total_ms": 0.011125001037726179,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "cost",
+      "repeat": 2,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 330000,
+      "actual": 330000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0017080019460991025,
+      "total_ms": 0.02666600266820751,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "cost",
+      "repeat": 2,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": 330000,
+      "actual": 330000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 161,
+      "recall_ms": 0.9274160001950804,
+      "total_ms": 0.9446250005566981,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "207702db-b018-4f0c-b25f-58ea25e035ac",
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "scope",
+      "repeat": 2,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": "separate",
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.00029199873097240925,
+      "total_ms": 0.009125000360654667,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "scope",
+      "repeat": 2,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": "separate",
+      "actual": "separate",
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.001333999534836039,
+      "total_ms": 0.02216700158896856,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "scope",
+      "repeat": 2,
+      "condition": "HyMemory",
+      "correct": false,
+      "expected": "separate",
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 161,
+      "recall_ms": 0.9260839979106095,
+      "total_ms": 0.9375839981657919,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "207702db-b018-4f0c-b25f-58ea25e035ac",
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "current",
+      "repeat": 2,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 8000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0002499982656445354,
+      "total_ms": 0.008290997357107699,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "current",
+      "repeat": 2,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 8000,
+      "actual": 8000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0010419971658848226,
+      "total_ms": 0.021249998098937795,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "current",
+      "repeat": 2,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": 8000,
+      "actual": 8000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 162,
+      "recall_ms": 0.9251250012312084,
+      "total_ms": 0.9439589994144626,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "b082f894-5a8e-4632-9e16-605b9b7e2792",
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "total",
+      "repeat": 2,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 216000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0003749992174562067,
+      "total_ms": 0.012041000445606187,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "total",
+      "repeat": 2,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 216000,
+      "actual": 216000,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0015000005078036338,
+      "total_ms": 0.03533299968694337,
+      "usage": [
+        {},
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 1
+    },
+    {
+      "case": "total",
+      "repeat": 2,
+      "condition": "HyMemory",
+      "correct": false,
+      "expected": 216000,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.5,
+      "evidence_traceable": true,
+      "context_chars": 162,
+      "recall_ms": 0.8745000013732351,
+      "total_ms": 0.9017919983307365,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "b082f894-5a8e-4632-9e16-605b9b7e2792",
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "duration",
+      "repeat": 2,
+      "condition": "NoMemory",
+      "correct": false,
+      "expected": 3,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 0.0,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0004169996827840805,
+      "total_ms": 0.011167001503054053,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "duration",
+      "repeat": 2,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": 3,
+      "actual": 3,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0017500024114269763,
+      "total_ms": 0.02591700103948824,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "duration",
+      "repeat": 2,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": 3,
+      "actual": 3,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": 1.0,
+      "evidence_traceable": true,
+      "context_chars": 144,
+      "recall_ms": 0.8849580008245539,
+      "total_ms": 0.9017499978654087,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "2022fe2b-92aa-47b7-831a-a11d2bb717ab",
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "absent",
+      "repeat": 2,
+      "condition": "NoMemory",
+      "correct": true,
+      "expected": null,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": null,
+      "evidence_traceable": true,
+      "context_chars": 32,
+      "recall_ms": 0.0002910019247792661,
+      "total_ms": 0.008375001925742254,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "absent",
+      "repeat": 2,
+      "condition": "FullHistory",
+      "correct": true,
+      "expected": null,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": null,
+      "evidence_traceable": true,
+      "context_chars": 605,
+      "recall_ms": 0.0012500022421590984,
+      "total_ms": 0.021708001440856606,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": [
+              {
+                "record_id": "r1"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-02T09:00:00+00:00 后续新增券商放在第二期，每个券商单独报价。",
+            "meta": [
+              {
+                "record_id": "r2"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-03T09:00:00+00:00 目前服务器预算 6000 元/月。",
+            "meta": [
+              {
+                "record_id": "r3"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-04T09:00:00+00:00 上线后的运维预算 10000 元/月。",
+            "meta": [
+              {
+                "record_id": "r4"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-05T09:00:00+00:00 更新：服务器预算改为 8000 元/月，替代之前的服务器预算。",
+            "meta": [
+              {
+                "record_id": "r5"
+              }
+            ]
+          },
+          {
+            "content": "2026-12-06T09:00:00+00:00 第一期预计开发 3 个月。",
+            "meta": [
+              {
+                "record_id": "r6"
+              }
+            ]
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    },
+    {
+      "case": "absent",
+      "repeat": 2,
+      "condition": "HyMemory",
+      "correct": true,
+      "expected": null,
+      "actual": null,
+      "error": null,
+      "error_stage": null,
+      "evidence_recall": null,
+      "evidence_traceable": true,
+      "context_chars": 161,
+      "recall_ms": 1.0169579982175492,
+      "total_ms": 1.0329169999749865,
+      "usage": [
+        {}
+      ],
+      "evidence": {
+        "items": [
+          {
+            "id": "207702db-b018-4f0c-b25f-58ea25e035ac",
+            "content": "2026-12-01T09:00:00+00:00 第一期是整体架构和 IB 接入，开发预算 330000 元。",
+            "meta": []
+          }
+        ],
+        "chain_block": ""
+      },
+      "tool_calls": 0
+    }
+  ],
+  "summary": {
+    "NoMemory": {
+      "correct": 3,
+      "total": 18,
+      "evidence_recall": 0.0,
+      "context_chars_mean": 32,
+      "errors": 0,
+      "tool_calls": 0,
+      "recall_ms_p50": 0.00031249874155037105,
+      "recall_ms_p95": 0.00054380052461056,
+      "total_ms_p50": 0.009770499673322774,
+      "total_ms_p95": 0.01407500058121512
+    },
+    "FullHistory": {
+      "correct": 18,
+      "total": 18,
+      "evidence_recall": 1.0,
+      "context_chars_mean": 605,
+      "errors": 0,
+      "tool_calls": 3,
+      "recall_ms_p50": 0.0013544995454140007,
+      "recall_ms_p95": 0.001891199099190998,
+      "total_ms_p50": 0.02456199945299886,
+      "total_ms_p95": 0.03444729900365928
+    },
+    "HyMemory": {
+      "correct": 12,
+      "total": 18,
+      "evidence_recall": 0.7,
+      "context_chars_mean": 158.5,
+      "errors": 0,
+      "tool_calls": 0,
+      "recall_ms_p50": 0.9261249979317654,
+      "recall_ms_p95": 1.05357950033067,
+      "total_ms_p50": 0.9442919999855803,
+      "total_ms_p95": 1.0718187486418171
+    }
+  }
+}

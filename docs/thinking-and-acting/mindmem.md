@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 11 章案例：MindMem——角色从记得到用上
 
-[全书总览](./index.md) · [上一篇：Claude Code 为什么用 Markdown 做记忆](./claude-code-memory.md) · [回看第 11 章：Agent 记忆的四层结构](./agent-memory.md)
+[全书总览](./index.md) · [上一篇：Claude Code 为什么用 Markdown 做记忆](./claude-code-memory.md) · [下一篇：Hy-Memory，记住变化与写入学习](./hy-memory.md)
 
 ::: tip 本章学习目标
 读完后，你能画出 MindMem 的两条时间线（后台整理状态、前台每轮推理），说清“状态选择”为什么能找回向量检索漏掉的片段；能用 MemReal-Bench 的 DQA 与 SMR 两种分数解释“知道”和“用上”的差别；还能指出论文里“超过标准答案注入”这一结果实际比较了什么。
@@ -249,4 +249,6 @@ MindMem 处理的是记忆的最后一段：东西已经存下了，此刻该用
 - 对照的记忆系统与基准。[Mem0](https://doi.org/10.3233/FAIA251160)、[A-Mem](https://doi.org/10.52202/085713-0593)、[SimpleMem](https://proceedings.mlr.press/v306/liu26dx.html)、[LoCoMo](https://doi.org/10.18653/v1/2024.acl-long.747)、[LongMemEval](https://arxiv.org/abs/2410.10813)、[MemGPT](https://arxiv.org/abs/2310.08560)、[Generative Agents](https://arxiv.org/abs/2304.03442)。
 - 本书相关章节。[第 11 章 · Agent 记忆](./agent-memory.md)、[Claude Code 为什么用 Markdown 做记忆](./claude-code-memory.md)；工程实现见 [Learn Agent by Rust 的跨会话记忆](/learn-agent-rust/memory)。
 
-[返回全书总览](./index.md) · [上一篇：Claude Code 为什么用 Markdown 做记忆](./claude-code-memory.md) · [回看第 11 章：Agent 记忆的四层结构与实验](./agent-memory.md)
+下一篇读[腾讯混元 Hy-Memory](./hy-memory.md)：从“已经存下来的记忆怎样用上”，往前看事实修订、后台归纳，以及写入本身怎样通过训练改进。
+
+[返回全书总览](./index.md) · [上一篇：Claude Code 为什么用 Markdown 做记忆](./claude-code-memory.md) · [下一篇：Hy-Memory，记住变化与写入学习](./hy-memory.md)

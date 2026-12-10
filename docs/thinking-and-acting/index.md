@@ -10,7 +10,7 @@ description: 从 Transformer 到自我进化 Agent 的论文研读。
 本书沿两条相互交织的主线阅读论文：大语言模型的结构、效率与推理，以及 Agent 的行动、反馈与自我改进。每个专题关注论文要解决的问题、方法、实验和结论边界。
 
 ::: tip 当前进度
-本书正在编写：已成文 Transformer 与 GPT-2 两篇论文解读（第 1、2 章）与 Agent 记忆精读（第 11 章，以及 Claude Code、Codex、ChatGPT 的案例对照和 MindMem 角色记忆论文），其余章节仍在规划中，顺序与范围可能调整。
+本书正在编写：已成文 Transformer 与 GPT-2 两篇论文解读（第 1、2 章）与 Agent 记忆精读（第 11 章，以及 Claude Code、Codex、ChatGPT 的案例对照、MindMem 角色记忆和 Hy-Memory 双系统与写入学习），其余章节仍在规划中，顺序与范围可能调整。
 :::
 
 ## 阅读路线
@@ -38,6 +38,7 @@ description: 从 Transformer 到自我进化 Agent 的论文研读。
 - [第 11 章 · Agent 记忆：笔记、做梦与记忆层级](./agent-memory.md)。精读 Anthropic 的四层记忆、记忆写入、做梦纠错和 wiki 实验
 - [第 11 章案例 · Claude Code 为什么用 Markdown 做记忆](./claude-code-memory.md)。从人工笔记和外部检索讲到模型主动读写，并对照本地 Codex 与 ChatGPT 的记忆演进
 - [第 11 章案例 · MindMem：角色从记得到用上](./mindmem.md)。精读 Livo 团队的陪伴角色记忆论文：40 维心理状态与来源链接、“知道”与“用上”两种分数，以及“超过标准答案注入”实际比较了什么
+- [第 11 章案例 · Hy-Memory：记忆演化与写入学习](./hy-memory.md)。研读腾讯混元两代工作：双向修订链与后台归纳，工作和代码记忆，以及专用写入模型的归因奖励、跨框架评估与尚缺的消融；附 Agent 接入脚本、可下载 notebook、小型评估和 CMB 基准解读
 
 ## 第四部分 · Agent 自我改进
 
