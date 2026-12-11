@@ -1,12 +1,12 @@
 ---
-title: "第 1 章：Transformer——重读 Attention Is All You Need"
+title: "第 1.1 章：Transformer——重读 Attention Is All You Need"
 description: "把 Transformer 论文当成一篇论证来读：2017 年的作者主张了什么、用什么证据、押了哪些注，九年后哪些应验了。"
 pageClass: tinyllm-course
 ---
 
-# 第 1 章：Transformer——重读 Attention Is All You Need
+# 第 1.1 章：Transformer——重读 Attention Is All You Need
 
-[全书总览](./index.md) · [下一章：GPT-2](./gpt2.md)
+[全书总览](./index.md) · 下一章：1.2 FlashAttention（规划中） · [专题二：2.1 GPT-2](./gpt2.md)
 
 ::: tip 本章学习目标
 读完后，你能说出论文的核心论证（第 4 节表 1 的三把尺子）以及它依赖的前提 $n<d$；能读懂表 2、表 3 实际支持了什么、哪些差距不能当真；能列出作者在 2017 年下的几个判断，并说出后来哪些应验了、哪些被推翻了。
@@ -106,9 +106,9 @@ n=1,048,576  d=8,192  n/d=128.00  n² 项占比 95.5%（因果 91.4%）  同一�
 
 前提翻转以后，后来的许多工作都可以看成在补这一处：
 
-- **不改计算量，只改读写方式**：FlashAttention 分块计算，不把 $n\times n$ 的分数表写回显存。这是本书第二部分的主题，TinyLLM [第 29 章](/tinyllm/attention-kernels)已经按字节数过一遍。
-- **退回表 1 的最后一行**：滑动窗口、稀疏注意力，用 $O(rnd)$ 换来更长的路径。
-- **把循环请回来**：线性注意力和状态空间模型（如 Mamba）把前文压成固定大小的状态。这里有一个反讽：表 1 的“串行步数”只对**训练**成立。生成时 Transformer 本来就要一个 token 一个 token 地算，还要背着越来越大的 KV cache；循环模型只需一个固定大小的状态。所以不少新的混合架构把大部分层换成线性注意力，只留少数层做完整注意力（见 TinyLLM [第 3 章](/tinyllm/architecture-evolution)）。
+- **不改计算量，只改读写方式**：FlashAttention 分块计算，不把 $n\times n$ 的分数表写回显存。这是本书专题一 1.2、1.3 两章的主题，TinyLLM [第 29 章](/tinyllm/attention-kernels)已经按字节数过一遍。
+- **退回表 1 的最后一行**：滑动窗口、稀疏注意力，用 $O(rnd)$ 换来更长的路径（专题一 1.8）。
+- **把循环请回来**：线性注意力和状态空间模型（如 Mamba）把前文压成固定大小的状态。这里有一个反讽：表 1 的“串行步数”只对**训练**成立。生成时 Transformer 本来就要一个 token 一个 token 地算，还要背着越来越大的 KV cache；循环模型只需一个固定大小的状态。所以不少新的混合架构把大部分层换成线性注意力，只留少数层做完整注意力（见 TinyLLM [第 3 章](/tinyllm/architecture-evolution)，以及本书 1.7、1.9 两章）。
 
 这不是说作者错了。他们明确写出了条件，只是这个条件后来不成立了。读论文时，**找到结论依赖的那个前提**，比记住结论本身更有用。
 
@@ -247,7 +247,7 @@ d_k=1024  点积标准差 32.2（√d_k=32.0）  最大权重：不缩放 0.967�
 
 **训练是并行的，生成是串行的。** 论文用表 1 赢下了训练并行；生成仍然要一步一步来，作者把“让生成不那么串行”列为下一个目标。
 
-后来的发展走向了一个有点反讽的方向。推理模型（第二部分的 DeepSeek-R1）**有意让生成更长**：把更多串行步骤花在“思考”上，以此换取能力。Agent（第三、四部分）在串行步骤之间再插入工具调用和环境反馈，让模型的每一步可以是一次“行动”。这条串行生成的链，正是后面各章研究的对象。
+后来的发展走向了一个有点反讽的方向。推理模型（专题三的 DeepSeek-R1）**有意让生成更长**：把更多串行步骤花在“思考”上，以此换取能力。Agent（专题四到专题六）在串行步骤之间再插入工具调用和环境反馈，让模型的每一步可以是一次“行动”。这条串行生成的链，正是后面各章研究的对象。
 
 ::: warning 常见误区
 - **“Transformer 发明了注意力。”** 注意力 2014 年已用于翻译；本文的贡献是去掉循环，只靠注意力。
@@ -318,4 +318,4 @@ d_k=1024  点积标准差 32.2（√d_k=32.0）  最大权重：不缩放 0.967�
 - Parmar 等，[Image Transformer](https://arxiv.org/abs/1802.05751)，ICML 2018——其他模态与局部注意力。
 - 本章计算代码：<a href="/thinking-and-acting/code/transformer.py" download>transformer.py</a>（[在 GitHub 上查看](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/thinking-and-acting/code/transformer.py)）；配图脚本：`scripts/generate-thinking-acting-figures.py`。
 
-[返回全书总览](./index.md) · [下一章：GPT-2——从语言建模到零样本任务](./gpt2.md)
+[返回全书总览](./index.md) · 下一章：1.2 FlashAttention（规划中） · [专题二：2.1 GPT-2——从语言建模到零样本任务](./gpt2.md)

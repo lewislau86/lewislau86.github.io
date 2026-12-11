@@ -13,4 +13,4 @@ head:
 
 # 页面已移动
 
-原文编译中的案例与数据已并入[第 11 章 · Agent 记忆](./agent-memory.md)。
+原文编译中的案例与数据已并入[第 5.1 章 · Agent 记忆](./agent-memory.md)。

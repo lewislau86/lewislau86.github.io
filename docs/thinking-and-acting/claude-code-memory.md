@@ -1,22 +1,22 @@
 ---
-title: "第 11 章案例：Claude Code 为什么用 Markdown 做记忆"
+title: "第 5.2 章：Claude Code 为什么用 Markdown 做记忆"
 description: "从人工笔记、检索式记忆到模型主动读写，分析长上下文改变了什么，以及 Claude Code、Codex 和 ChatGPT 怎样分配记忆的提取、整理与召回。"
 pageClass: tinyllm-course
 ---
 
-# 第 11 章案例：Claude Code 为什么用 Markdown 做记忆
+# 第 5.2 章：Claude Code 为什么用 Markdown 做记忆
 
-[全书总览](./index.md) · [上一篇：Agent 记忆的四层结构与实验](./agent-memory.md) · [下一篇：MindMem 角色记忆](./mindmem.md)
+[全书总览](./index.md) · [上一章：5.1 Agent 记忆的四层结构与实验](./agent-memory.md) · [下一章：5.3 MindMem 角色记忆](./mindmem.md)
 
 ::: tip 本章学习目标
 沿着人工交接、外部检索和模型主动读写三条路线，解释为什么同样是 Markdown，产生的效果会不同。读完后，你能判断长上下文何时足以替代一层检索或摘要，以及哪些记忆决策适合交给模型。
 
-**前置**　知道上下文窗口和工具调用的基本概念即可。记忆的四层结构见[第 11 章](./agent-memory.md)，工程实现见 [Learn Agent by Rust 的跨会话记忆](/learn-agent-rust/memory)。
+**前置**　知道上下文窗口和工具调用的基本概念即可。记忆的四层结构见[第 5.1 章](./agent-memory.md)，工程实现见 [Learn Agent by Rust 的跨会话记忆](/learn-agent-rust/memory)。
 
 **资料范围**　Claude Code、ChatGPT 和本地 Codex 的产品行为以 2026 年 11 月 27 日核对的官方资料为准。第三方源码解读、Anthropic 的 Managed Agents 实验和本文的设计推论各有适用范围。文中实验数据来自原始资料。
 :::
 
-<ThinkingActingMap :active="2" label="案例：Claude Code 记忆" />
+<ThinkingActingMap :active="4" label="本章：5.2 Claude Code 记忆" />
 
 ## 1. 同一份 Markdown，谁决定下一轮看什么？
 
@@ -94,7 +94,7 @@ pageClass: tinyllm-course
 
 存一条记忆，其实是在预测未来。Agent 如果只写「连接池排查失败」，未来读到它的模型还得猜失败原因。如果它写下「这次是夹具继承了开发环境配置，切换连接串后测试通过，适用于该夹具仍读取同一配置的情况」，下一轮就有了可验证的假设。它需要综合失败、成功以及用户反馈。固定要求「只记失败」会把证明修复有效的证据排除在外。
 
-Anthropic 的 CL-Bench 数据库任务直接比较了这一点。实验在 Managed Agents 上运行，每道题从新会话开始，模型可通过同一个持久目录复用笔记。Sonnet 4.6 有记忆时的平均奖励为 **0.364**，增加「先读笔记、再验证猜测」的引导后为 **0.641**。在没有这种引导时，Sonnet 5 大约十次里有九次会先读记忆，Sonnet 4.6 则不到一半。另一组实验中，要求只记录失败，削弱了 Opus 5 和 Opus 4.7 原来从记忆获得的收益。见 [Anthropic 原文图 3 和图 5](https://www.anthropic.com/research/components-of-agent-memory)与[第 11 章的读图说明](./agent-memory.md)。
+Anthropic 的 CL-Bench 数据库任务直接比较了这一点。实验在 Managed Agents 上运行，每道题从新会话开始，模型可通过同一个持久目录复用笔记。Sonnet 4.6 有记忆时的平均奖励为 **0.364**，增加「先读笔记、再验证猜测」的引导后为 **0.641**。在没有这种引导时，Sonnet 5 大约十次里有九次会先读记忆，Sonnet 4.6 则不到一半。另一组实验中，要求只记录失败，削弱了 Opus 5 和 Opus 4.7 原来从记忆获得的收益。见 [Anthropic 原文图 3 和图 5](https://www.anthropic.com/research/components-of-agent-memory)与[第 5.1 章的读图说明](./agent-memory.md)。
 
 ![同一个数据库任务中，显式引导帮助 Sonnet 4.6 使用记忆，而只记失败的规则使几个模型从记忆中得到的收益下降。](/thinking-and-acting/figures/agent-memory-steering.svg)
 
@@ -155,7 +155,7 @@ OpenAI 公布过一条可以核对日期的演进线。**2024 年 2 月 13 日**
 
 ### 7.2 当同一种跨文档调查会反复发生
 
-将经验整理成 wiki，就是提前做一部分将来可能重复的调查。Anthropic 研究中的一组并购问题经常需要跨文档判断或计算，使用 wiki 的得分为 **87%**，只用搜索为 **73%**。另一组法律任务多数条件可在一份文档找到，wiki 没有显示同样收益。这个差异解释了什么时候值得为整理支付成本：反复回答的难点在跨来源连接时，预先组织有机会省掉重复劳动。偶尔查一条明确事实，可以直接定位原文。见 [Anthropic 原文图 11](https://www.anthropic.com/research/components-of-agent-memory)与[第 11 章](./agent-memory.md)。
+将经验整理成 wiki，就是提前做一部分将来可能重复的调查。Anthropic 研究中的一组并购问题经常需要跨文档判断或计算，使用 wiki 的得分为 **87%**，只用搜索为 **73%**。另一组法律任务多数条件可在一份文档找到，wiki 没有显示同样收益。这个差异解释了什么时候值得为整理支付成本：反复回答的难点在跨来源连接时，预先组织有机会省掉重复劳动。偶尔查一条明确事实，可以直接定位原文。见 [Anthropic 原文图 11](https://www.anthropic.com/research/components-of-agent-memory)与[第 5.1 章](./agent-memory.md)。
 
 ![Anthropic 的不同任务显示，wiki 的收益随问题需要的跨文档推理与任务类型而变化。](/thinking-and-acting/figures/agent-memory-wiki-when.svg)
 
@@ -233,4 +233,4 @@ OpenAI 的两个例子补上了另一半。ChatGPT 用后台综合持续修订�
 - ForceInjection 的三篇案例。[Claude Code Markdown 记忆](https://github.com/ForceInjection/AI-fundamentals/blob/main/08_agentic_system/memory/research/case-studies/claude-code-memory-analysis.md)、[Claude-Mem 系统](https://github.com/ForceInjection/AI-fundamentals/blob/main/08_agentic_system/memory/research/case-studies/claude-mem-system-analysis.md)、[Supermemory Agent 集成](https://github.com/ForceInjection/AI-fundamentals/blob/main/08_agentic_system/memory/research/case-studies/supermemory-agent-integration-analysis.md)。
 - 《御舆》的实现分析。[第 6 章 · 长期记忆](https://lintsinghua.github.io/#ch06)、[第 7 章 · 工作记忆](https://lintsinghua.github.io/#ch07)。
 
-[返回全书总览](./index.md) · [回看第 11 章：Agent 记忆的四层结构与实验](./agent-memory.md) · [下一篇：MindMem 角色记忆](./mindmem.md) · [工程实践：跨会话记忆](/learn-agent-rust/memory)
+[返回全书总览](./index.md) · [上一章：5.1 Agent 记忆的四层结构与实验](./agent-memory.md) · [下一章：5.3 MindMem 角色记忆](./mindmem.md) · [工程实践：跨会话记忆](/learn-agent-rust/memory)

@@ -1,26 +1,26 @@
 ---
-title: "第 2 章：GPT-2——从语言建模到零样本任务"
+title: "第 2.1 章：GPT-2——从语言建模到零样本任务"
 description: "把 GPT-2 论文当成一篇论证来读：只训练语言模型，凭什么会做翻译、摘要和问答？证据里哪些数字能直接比较，哪些要换个口径才成立；再用 GPT-2 124M 和 355M 真跑一遍。"
 pageClass: tinyllm-course
 ---
 
-# 第 2 章：GPT-2——从语言建模到零样本任务
+# 第 2.1 章：GPT-2——从语言建模到零样本任务
 
-[全书总览](./index.md) · [上一章：Transformer](./transformer.md) · 下一章：GPT-3（规划中）
+[全书总览](./index.md) · [前置：1.1 Transformer](./transformer.md) · 下一章：2.2 GPT-3（规划中）
 
 ::: tip 本章学习目标
 读完后，你能说出论文的核心论证（“监督目标只是语言建模目标的一部分”）以及它依赖的两个前提；能读懂表 3、表 4 实际支持了什么，尤其是 LAMBADA 那一格换了几次口径；能用 GPT-2 124M 和 355M 亲手复现零样本做法，并说出作者在 2019 年下的判断后来哪些应验了。
 
-**前置：** 读过[第 1 章](./transformer.md)，知道仅解码器 Transformer 怎样逐个预测下一个词元。困惑度和交叉熵不熟的话，先读 [TinyLLM 第 15 章：语言模型损失](/tinyllm/language-model-loss)。
+**前置：** 读过[第 1.1 章](./transformer.md)，知道仅解码器 Transformer 怎样逐个预测下一个词元。困惑度和交叉熵不熟的话，先读 [TinyLLM 第 15 章：语言模型损失](/tinyllm/language-model-loss)。
 
 **实践方式：** 对照[原论文](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)的表 1–6 阅读。本章有两份代码：<a href="/thinking-and-acting/code/gpt2.py" download>gpt2.py</a> 只用 Python 标准库，一秒跑完，把论文里两处数字重算一遍；<a href="/thinking-and-acting/code/gpt2-zero-shot.py" download>gpt2-zero-shot.py</a> 需要 `torch` 和 `transformers`，下载 GPT-2 124M 与 355M，在 CPU 上真跑分词、LAMBADA、问答和翻译（全量 LAMBADA 在 2 核 CPU 上约半小时，可以先用 `--limit 500` 试跑）。
 :::
 
-<ThinkingActingMap :active="0" label="本章：GPT-2" />
+<ThinkingActingMap :active="1" label="本章：2.1 GPT-2" />
 
-第 1 章读的是一篇讲**结构**的论文。GPT-2 论文几乎不谈结构，它的模型“大体沿用 GPT”，改动只有一段话。这篇论文要说服读者的是另一件事：**只训练一个语言模型，不给任何任务标注，它也会开始做任务。**
+第 1.1 章读的是一篇讲**结构**的论文。GPT-2 论文几乎不谈结构，它的模型“大体沿用 GPT”，改动只有一段话。这篇论文要说服读者的是另一件事：**只训练一个语言模型，不给任何任务标注，它也会开始做任务。**
 
-这句话今天听起来理所当然，提示词、对话模型都建立在它上面。但在 2019 年，它是一个需要证据的主张。本章照第 1 章的读法：先找出论证和它依赖的前提，再看证据实际支持到哪一步，最后用 GPT-2 小模型真跑一遍，看看这些现象在小模型上是什么样子。
+这句话今天听起来理所当然，提示词、对话模型都建立在它上面。但在 2019 年，它是一个需要证据的主张。本章照第 1.1 章的读法：先找出论证和它依赖的前提，再看证据实际支持到哪一步，最后用 GPT-2 小模型真跑一遍，看看这些现象在小模型上是什么样子。
 
 ## 0. 三分钟补齐：从 GPT-1 到 GPT-2 改了什么
 
@@ -334,7 +334,7 @@ GPT-2 355M 英译法：
 
 几条展开说：
 
-**零样本：对了一半。** GPT-2 证明了“语言模型会做任务”，但第 5 节的数字也说明，零样本在 2019 年离可用还很远（论文 §6 原话：“就实际应用而言，GPT-2 的零样本表现仍远不可用”）。后来的进展分两步：GPT-3 发现给几个示例（少样本、上下文学习）比零样本好得多，这是下一章（规划中）的主题；再往后，指令微调和 RLHF 让模型直接听懂“请把这段话翻译成法语”，零样本才真正好用。所以 GPT-2 的赌注是“任务可以写成文本”，这一点完全应验；“只靠预训练就够了”这一半，没有应验。
+**零样本：对了一半。** GPT-2 证明了“语言模型会做任务”，但第 5 节的数字也说明，零样本在 2019 年离可用还很远（论文 §6 原话：“就实际应用而言，GPT-2 的零样本表现仍远不可用”）。后来的进展分两步：GPT-3 发现给几个示例（少样本、上下文学习）比零样本好得多，这是下一章 2.2（规划中）的主题；再往后，指令微调和 RLHF 让模型直接听懂“请把这段话翻译成法语”，零样本才真正好用。所以 GPT-2 的赌注是“任务可以写成文本”，这一点完全应验；“只靠预训练就够了”这一半，没有应验。
 
 **欠拟合：作者看到了，但没走到底。** 论文反复说模型仍在欠拟合、困惑度还在随训练时间下降。今天回头看，这是缩放定律最早的一个信号：模型、数据和算力都还远没到头。两年后的 Chinchilla 进一步说明，当时的大模型普遍训练得**太短**，参数太多、词元太少。
 
@@ -342,9 +342,9 @@ GPT-2 355M 英译法：
 
 ## 8. 和这本书的关系
 
-第 1 章结尾说，贯穿全书的矛盾是“训练并行、生成串行”。GPT-2 给这条串行生成的链加上了一个新含义：**链上的文本可以是指令。**
+第 1.1 章结尾说，贯穿全书的矛盾是“训练并行、生成串行”。GPT-2 给这条串行生成的链加上了一个新含义：**链上的文本可以是指令。**
 
-论文把任务写成 $p(\text{output}\mid\text{input},\text{task})$，再把 task 写成一段文本。从这里出发，GPT-3 把示例也放进文本（少样本），推理模型把“思考过程”写进文本（第二部分），Agent 把“行动”和“环境反馈”也写进文本：ReAct 的每一步“想一想、调一个工具、读回结果”，在模型看来仍然是续写一段文本（第三部分）。$p(\text{action}\mid\text{history},\text{goal})$ 和 $p(\text{output}\mid\text{input},\text{task})$ 是同一个形状。
+论文把任务写成 $p(\text{output}\mid\text{input},\text{task})$，再把 task 写成一段文本。从这里出发，GPT-3 把示例也放进文本（少样本），推理模型把“思考过程”写进文本（专题三），Agent 把“行动”和“环境反馈”也写进文本：ReAct 的每一步“想一想、调一个工具、读回结果”，在模型看来仍然是续写一段文本（专题四）。$p(\text{action}\mid\text{history},\text{goal})$ 和 $p(\text{output}\mid\text{input},\text{task})$ 是同一个形状。
 
 GPT-2 的 `TL;DR:` 让摘要分数涨了 6.37，今天一个 Agent 的系统提示词有几千个词元。两者本质上是同一种操作：**用文本告诉一个续写机器，接下来该续写成什么。**
 
@@ -421,4 +421,4 @@ GPT-2 论文的核心论证很短：监督任务只是语言建模在一部分�
 - Jay Alammar，[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/)——结构图解。
 - 本章代码：<a href="/thinking-and-acting/code/gpt2.py" download>gpt2.py</a>、<a href="/thinking-and-acting/code/gpt2-zero-shot.py" download>gpt2-zero-shot.py</a>（[在 GitHub 上查看](https://github.com/lewislau86/lewislau86.github.io/tree/master/docs/public/thinking-and-acting/code)）；实验汇总 `scripts/data/thinking-acting/gpt2-zero-shot.json`；配图脚本：`scripts/generate-thinking-acting-figures.py --only gpt2`。
 
-[返回全书总览](./index.md) · [上一章：Transformer](./transformer.md) · 下一章：GPT-3（规划中）
+[返回全书总览](./index.md) · [前置：1.1 Transformer](./transformer.md) · 下一章：2.2 GPT-3（规划中）

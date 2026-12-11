@@ -1,22 +1,24 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
-// active：本章所在部分的序号（从 0 开始）；label：在高亮框里显示的本章说明。
+// active：本章所在专题的序号（从 0 开始）；label：在高亮框里显示的本章说明。
 const props = withDefaults(defineProps<{ active?: number; label?: string }>(), {
   active: 0,
-  label: '本章：Transformer',
+  label: '本章：1.1 Transformer',
 })
 
-// 每部分已成文的章节；新章节成文后在这里登记。
+// 每个专题已成文的章节；新章节成文后在这里登记，顺序与 thinking-and-acting-sidebar.json 一致。
 const parts = [
-  { name: 'Transformer 与 GPT', written: ['Transformer', 'GPT-2'] },
-  { name: '模型效率与推理', written: [] as string[] },
-  { name: 'Agent 基础', written: ['Agent 记忆', 'Claude Code 记忆案例', 'MindMem 角色记忆案例', 'Hy-Memory 双系统与写入学习'] },
+  { name: '注意力机制', written: ['1.1 Transformer'] },
+  { name: 'Scaling Law 与规模化', written: ['2.1 GPT-2'] },
+  { name: '推理模型', written: [] as string[] },
+  { name: 'Agent 行动与反馈', written: [] as string[] },
+  { name: 'Agent 记忆', written: ['5.1 Agent 记忆', '5.2 Claude Code 记忆', '5.3 MindMem', '5.4 Hy-Memory'] },
   { name: 'Agent 自我改进', written: [] as string[] },
   { name: '评测与开放问题', written: [] as string[] },
 ]
 
-const ariaLabel = computed(() => `全书学习路线，本章位于${parts[props.active]?.name ?? ''}`)
+const ariaLabel = computed(() => `全书专题，本章位于专题${props.active + 1}：${parts[props.active]?.name ?? ''}`)
 
 function status(i: number) {
   if (i === props.active) return props.label
@@ -27,21 +29,21 @@ function status(i: number) {
 
 <template>
   <figure class="paper-map" :aria-label="ariaLabel">
-    <div class="paper-map-title">全书学习路线 · 本章位置</div>
+    <div class="paper-map-title">全书专题 · 本章位置</div>
     <div class="paper-map-path">
       <div v-for="(part, i) in parts" :key="part.name" class="paper-map-step" :class="{ active: i === props.active }">
         <span>{{ i + 1 }}</span><strong>{{ part.name }}</strong>
         <small>{{ status(i) }}</small>
       </div>
     </div>
-    <figcaption>从模型架构出发，逐步走向推理、行动、自我改进与评测。</figcaption>
+    <figcaption>从注意力与规模化出发，经过推理模型，走向 Agent 的行动、记忆、自我改进与评测。</figcaption>
   </figure>
 </template>
 
 <style scoped>
 .paper-map { margin: 1.5rem 0 2rem; padding: 1rem; border: 1px solid var(--vp-c-divider); border-radius: 12px; background: var(--vp-c-bg-soft); }
 .paper-map-title { font-weight: 600; margin-bottom: .8rem; }
-.paper-map-path { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .5rem; }
+.paper-map-path { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .5rem; }
 .paper-map-step { display: flex; flex-direction: column; gap: .25rem; padding: .7rem; border: 1px dashed var(--vp-c-divider); border-radius: 8px; background: var(--vp-c-bg); font-size: .85rem; }
 .paper-map-step.active { border: 2px solid var(--vp-c-brand-1); background: var(--vp-c-brand-soft); }
 .paper-map-step span, .paper-map-step small, .paper-map figcaption { color: var(--vp-c-text-2); }

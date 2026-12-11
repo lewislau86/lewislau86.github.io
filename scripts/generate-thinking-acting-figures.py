@@ -1,26 +1,26 @@
 """Regenerate figures for 《思考与行动之间》 (docs/thinking-and-acting/).
 
 Run from any directory: python scripts/generate-thinking-acting-figures.py
-  --only transformer    只生成第 1 章配图（纯 Python，不需要第三方包）
-  --only agent-memory   只生成第 11 章配图（数据图需要 matplotlib）
-  --only mindmem        只生成第 11 章 MindMem 案例的配图（数据图需要 matplotlib）
-  --only hy-memory      只生成第 11 章 Hy-Memory 案例的配图（数据图需要 matplotlib）
-  --only gpt2           只生成第 2 章 GPT-2 的配图（数据图需要 matplotlib）
+  --only transformer    只生成 1.1 Transformer 的配图（纯 Python，不需要第三方包）
+  --only agent-memory   只生成 5.1 Agent 记忆的配图（数据图需要 matplotlib）
+  --only mindmem        只生成 5.3 MindMem 的配图（数据图需要 matplotlib）
+  --only hy-memory      只生成 5.4 Hy-Memory 的配图（数据图需要 matplotlib）
+  --only gpt2           只生成 2.1 GPT-2 的配图（数据图需要 matplotlib）
 Figures are written to docs/public/thinking-and-acting/figures/.
 
-第 2 章 GPT-2：论文数字转录在 scripts/data/thinking-acting/gpt2-paper.json；
+2.1 GPT-2：论文数字转录在 scripts/data/thinking-acting/gpt2-paper.json；
 本站实验结果在 scripts/data/thinking-acting/gpt2-zero-shot.json，由
 docs/public/thinking-and-acting/code/gpt2-zero-shot.py --export 生成。
 
-MindMem 案例的数字读取自 scripts/data/thinking-acting/mindmem-paper.json，
+5.3 MindMem 的数字读取自 scripts/data/thinking-acting/mindmem-paper.json，
 转录自论文 arXiv:2611.16223 v4 的表格与附录；“推算”值由本脚本从这些数字计算。
 
-Hy-Memory 案例的作者数字读取自 scripts/data/thinking-acting/hy-memory-paper.json，
+5.4 Hy-Memory 的作者数字读取自 scripts/data/thinking-acting/hy-memory-paper.json，
 转录自 DCPM 表 1、写入技术报告表 6、固定仓库 CMB 论文表 2；不运行上游基准。
 接入实验配图另读取 docs/public/thinking-and-acting/outputs/hy-memory-agent*.json，
 由 scripts/build-hy-memory-agent.py 执行本地 SDK 与规则替身生成。
 
-第 1 章：手写 SVG，风格沿用 scripts/generate-mini-redis-figures.py，
+1.1 Transformer：手写 SVG，风格沿用 scripts/generate-mini-redis-figures.py，
 计算与 docs/public/thinking-and-acting/code/transformer.py 保持一致。
 
 Agent 记忆一章的数字全部读取自 scripts/data/thinking-acting/agent-memory-official.json，
@@ -666,7 +666,7 @@ def derived_numbers(d):
     print(f"contract kept {c['shared_page']['facts_kept'] / c['total_facts']:.1%}")
 
 
-# ---------- 第 11 章案例 MindMem：示意图（手写 SVG） ----------
+# ---------- 5.3 MindMem：示意图（手写 SVG） ----------
 
 MINDMEM_DATA = ROOT / "scripts/data/thinking-acting/mindmem-paper.json"
 MINDMEM_NOTE = "数据：Jia 等《We Are What We Remember》arXiv:2611.16223 v4（2026-12-02）"
@@ -789,7 +789,7 @@ def mindmem_schema(d):
         "关系一族记录阶段、边界、转折点、礼物与未了结的事。", y + 72, body)
 
 
-# ---------- 第 11 章案例 MindMem：数据图（matplotlib） ----------
+# ---------- 5.3 MindMem：数据图（matplotlib） ----------
 
 MINDMEM_COLORS = {"Mem0": "#94a3b8", "A-Mem": "#64748b", "SimpleMem": "#cbd5e1", "MindMem": TEAL,
                   "GroundTruth": ORANGE, "NoMem": "#e2e8f0"}
@@ -984,7 +984,7 @@ def mindmem_figures():
     mindmem_derived(data, counts)
 
 
-# ---------- 第 2 章 GPT-2：示意图（手写 SVG）与数据图（matplotlib） ----------
+# ---------- 2.1 GPT-2：示意图（手写 SVG）与数据图（matplotlib） ----------
 
 GPT2_PAPER = ROOT / "scripts/data/thinking-acting/gpt2-paper.json"
 GPT2_RUN = ROOT / "scripts/data/thinking-acting/gpt2-zero-shot.json"
@@ -1135,7 +1135,7 @@ def gpt2_figures():
     gpt2_summary_plot(paper)
 
 
-# ---------- 第 1 章 Transformer：手写 SVG（无第三方依赖） ----------
+# ---------- 1.1 Transformer：手写 SVG（无第三方依赖） ----------
 # 与上面的 svg()/text() 分开：这一组不加箭头标记、字号下限 14，保持原有输出不变。
 
 def plain_svg(name, title, description, height, body, width=960):
