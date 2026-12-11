@@ -14,7 +14,7 @@
 | Burn | `docs/burn/` | `docs/public/burn/` | `burn-sidebar.json` | 已符合 |
 | mini-redis | `docs/mini-redis/` | `docs/public/mini-redis/{source,mini-redis-study.zip}` | `mini-redis-sidebar.json`、`mini-redis-source-sidebar.json` | 已按本规范迁移 |
 | Learn Agent by Rust | `docs/learn-agent-rust/` | `docs/public/learn-agent-rust/{code,outputs,figures}/`，独立工程与章节 zip | `learn-agent-rust-sidebar.json` | 正文状态以章节清单为准，实验状态见各章 |
-| 思考与行动之间 | `docs/thinking-and-acting/` | `docs/public/thinking-and-acting/{code,figures}/`，配图由 `scripts/generate-thinking-acting-figures.py` 生成（`--only transformer` / `--only gpt2` / `--only agent-memory` / `--only mindmem` / `--only hy-memory`；引用他人文章的数据先转录到 `scripts/data/thinking-acting/`） | `thinking-and-acting-sidebar.json` | 论文研读；模型机制链接到 TinyLLM，不在本书重复 |
+| 思考与行动之间 | `docs/thinking-and-acting/` | `docs/public/thinking-and-acting/{code,figures}/`，配图由 `scripts/generate-thinking-acting-figures.py` 生成（`--only transformer` / `--only gpt2` / `--only kaplan` / `--only chinchilla` / `--only agent-memory` / `--only mindmem` / `--only hy-memory`；引用他人文章的数据先转录到 `scripts/data/thinking-acting/`） | `thinking-and-acting-sidebar.json` | 论文研读；模型机制链接到 TinyLLM，不在本书重复 |
 
 ## 2. 文件名与 URL
 
@@ -247,6 +247,8 @@ TinyLLM 与 mini-redis 各有一个全书架构图 Vue 组件：`TinyLLMMap.vue`
 - notebook 由脚本生成，不要手改：脚本里 `# %%` 开始一个代码格，`# %% [markdown]` 开始一个说明格。运行 `python scripts/build-tinyllm-code.py <章节>` 会执行脚本、生成 `docs/public/tinyllm/notebooks/<文件名>.ipynb` 并保存输出；`--check` 只运行、不写文件。同时会生成站内只读预览页 `docs/tinyllm/notebooks/<文件名>.md`（网址 `/tinyllm/notebooks/<文件名>`），显示全部代码和保存的输出，并提供“在 Colab 中运行”“下载 .ipynb / .py”“在 GitHub 上查看”链接；正文提到 notebook 时链接到这个预览页，而不是 `.ipynb` 文件本身。只刷新预览页用 `--pages`。notebook 中回到正文的链接使用完整网址 `https://lewislau86.github.io/tinyllm/<文件名>`。
 - Burn、mini-redis：学习包放在各自的 `docs/public/<课程>/` 下，并提供 zip 下载。mini-redis 的 zip 由 `scripts/package-mini-redis.py` 从源码快照生成，只含代码与实验，教程正文以网站为准。
 - 正文中引用的输出（损失、生成样例、打印结果）必须来自实际运行，并写明运行环境。
+
+《思考与行动之间》第 2.2、2.4 章的规模定律实验以 `docs/public/thinking-and-acting/code/scaling-law-lab.py` 为唯一源码（需要 `torch`、`tokenizers`，5 个种子约 20 分钟，结果缓存在 `.cache/` 可续跑）；在仓库根目录运行 `TINYLLM_DATA=docs/public/tinyllm/data/tang-poems.jsonl python docs/public/thinking-and-acting/code/scaling-law-lab.py --export scripts/data/thinking-acting/scaling-law-lab.json` 更新汇总（不设 `TINYLLM_DATA` 会从网站重新下载语料），再用 `--only kaplan` / `--only chinchilla` 重绘配图。正文里的输出块来自这次运行，改了脚本要重跑并核对。
 
 《思考与行动之间》的 Hy-Memory 接入实验以 `docs/public/thinking-and-acting/code/hy-memory-agent.py` 为唯一源码，运行 `python scripts/build-hy-memory-agent.py` 执行离线 SDK 流程并生成 notebook、预览页、逐题 JSON 和正文结果表；`--check` 重跑并核对源码与关键成绩，忽略随机 SDK ID 和时间样本差异。构建环境需要 `hy-memory==2.0.17 nbformat nbclient ipykernel`。运行 `python scripts/generate-thinking-acting-figures.py --only hy-memory` 刷新配图；作者基准数据和本地 fixture 结果分开读取、标注，默认不调用真实模型。
 

@@ -55,13 +55,15 @@
         "link": "/thinking-and-acting/gpt2"
       },
       {
-        "text": "2.2 · GPT-3：上下文学习与少样本任务（规划中）"
+        "text": "2.2 · Kaplan 2020：神经语言模型的规模定律",
+        "link": "/thinking-and-acting/kaplan-scaling-laws"
       },
       {
-        "text": "2.3 · Kaplan 2020：神经语言模型的规模定律（规划中）"
+        "text": "2.3 · GPT-3：上下文学习与少样本任务（规划中）"
       },
       {
-        "text": "2.4 · Chinchilla：算力最优与过度训练（规划中）"
+        "text": "2.4 · Chinchilla：算力最优与过度训练",
+        "link": "/thinking-and-acting/chinchilla"
       },
       {
         "text": "2.5 · 涌现能力：真实现象还是度量口径（规划中）"

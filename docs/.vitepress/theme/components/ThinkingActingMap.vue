@@ -10,7 +10,7 @@ const props = withDefaults(defineProps<{ active?: number; label?: string }>(), {
 // 每个专题已成文的章节；新章节成文后在这里登记，顺序与 thinking-and-acting-sidebar.json 一致。
 const parts = [
   { name: '注意力机制', written: ['1.1 Transformer'] },
-  { name: 'Scaling Law 与规模化', written: ['2.1 GPT-2'] },
+  { name: 'Scaling Law 与规模化', written: ['2.1 GPT-2', '2.2 Kaplan', '2.4 Chinchilla'] },
   { name: '推理模型', written: [] as string[] },
   { name: 'Agent 行动与反馈', written: [] as string[] },
   { name: 'Agent 记忆', written: ['5.1 Agent 记忆', '5.2 Claude Code 记忆', '5.3 MindMem', '5.4 Hy-Memory'] },

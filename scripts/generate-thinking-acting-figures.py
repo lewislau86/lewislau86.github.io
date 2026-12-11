@@ -6,6 +6,8 @@ Run from any directory: python scripts/generate-thinking-acting-figures.py
   --only mindmem        只生成 5.3 MindMem 的配图（数据图需要 matplotlib）
   --only hy-memory      只生成 5.4 Hy-Memory 的配图（数据图需要 matplotlib）
   --only gpt2           只生成 2.1 GPT-2 的配图（数据图需要 matplotlib）
+  --only kaplan         只生成 2.2 Kaplan 规模定律的配图（数据图需要 matplotlib）
+  --only chinchilla     只生成 2.4 Chinchilla 的配图（数据图需要 matplotlib）
 Figures are written to docs/public/thinking-and-acting/figures/.
 
 2.1 GPT-2：论文数字转录在 scripts/data/thinking-acting/gpt2-paper.json；
@@ -1135,6 +1137,366 @@ def gpt2_figures():
     gpt2_summary_plot(paper)
 
 
+# ---------- 2.2 Kaplan 规模定律 与 2.4 Chinchilla：示意图与数据图 ----------
+
+KAPLAN_PAPER = ROOT / "scripts/data/thinking-acting/kaplan-paper.json"
+CHIN_PAPER = ROOT / "scripts/data/thinking-acting/chinchilla-paper.json"
+SCALING_LAB = ROOT / "scripts/data/thinking-acting/scaling-law-lab.json"
+KAPLAN_NOTE = "数据：Kaplan 等《Scaling Laws for Neural Language Models》（2020）表 5、表 6"
+CHIN_NOTE = "数据：Hoffmann 等《Training Compute-Optimal Large Language Models》（2022）"
+LAB_NOTE = "本站实验：scaling-law-lab.py，唐诗语料、2 层代理模型，5 个种子"
+WIDTH_COLORS = ["#94a3b8", "#64748b", "#0891b2", "#2563eb", "#7c3aed", "#c026d3", "#b45309", "#b91c1c", "#172033"]
+
+
+def kaplan_argument():
+    """论文的论证链：三条观测 → 两个合成公式 → 固定算力下的最优分配；底部列出它依赖的四个前提。"""
+    body = text(480, 40, "Kaplan 2020 的论证链：从几条直线推出“该把算力花在哪里”", 22, weight="bold")
+    obs = [("L(N)：§3", "损失 ∝ N^-0.076", "N 不含嵌入，数据给足"),
+           ("L(D)：§3", "损失 ∝ D^-0.095", "早停，模型给足"),
+           ("L(N, S)：§5", "学习曲线也是幂律", "步数 S 换成 S_min"),
+           ("B_crit(L)：§5.1", "临界批量只看损失", "≈ 2.1e8 / L^4.8 token")]
+    for i, (t, a, b) in enumerate(obs):
+        x = 40 + i * 225
+        body += card(x, 70, 205, 110, t, [a, b], BLUE, 17, 14, 22)
+    body += box(150, 220, 300, 82, TEAL, "#f0fdfa")
+    body += text(300, 252, "L(N, D)：§4，过拟合的规律", 16, TEAL, "bold")
+    body += text(300, 280, "模型 ×8，数据只需 ×5", 14, SOFT)
+    body += box(510, 220, 300, 82, TEAL, "#f0fdfa")
+    body += text(660, 252, "L(N, S, B)：附录 B", 16, TEAL, "bold")
+    body += text(660, 280, "给定 N 和步数，损失可以预测", 14, SOFT)
+    for x1, x2 in [(142, 260), (367, 300), (592, 620), (817, 700)]:
+        body += arrow(x1, 182, x2, 216, GRAY, 2)
+    body += box(230, 340, 500, 92, ORANGE, "#fff7ed")
+    body += text(480, 372, "固定算力 C，求损失最低的 (N, S)：§6", 17, ORANGE, "bold")
+    body += text(480, 400, "N ∝ C^0.73，D ∝ C^0.27；训练停在收敛损失之上约 10%", 15, SOFT)
+    body += arrow(300, 304, 400, 336, GRAY, 2) + arrow(660, 304, 560, 336, GRAY, 2)
+    body += text(480, 470, "这条链成立，需要四个前提（括号里是后来的结果）", 16, INK, "bold")
+    prem = [("P1 幂律能外推", "（大体成立）"), ("P2 学习率调度无关紧要", "（Chinchilla 质疑）"),
+            ("P3 N 不算嵌入", "（被指是 0.73 的主因）"), ("P4 数据不重复、用不完", "（2024 年后吃紧）")]
+    for i, (a, b) in enumerate(prem):
+        x = 40 + i * 225
+        body += box(x, 490, 205, 66, RED if i in (1, 2) else GRAY, "#ffffff", dash=True)
+        body += text(x + 102, 518, a, 15, INK, "bold")
+        body += text(x + 102, 542, b, 13, SOFT)
+    svg("kaplan-argument.svg", "Kaplan 2020 的论证链",
+        "四条观测（L(N)、L(D)、学习曲线 L(N,S)、临界批量 B_crit(L)）合成过拟合公式 L(N,D) 与 L(N,S,B)，"
+        "再在固定算力下求最优，得到 N ∝ C^0.73、D ∝ C^0.27。底部是四个前提：幂律能外推、学习率调度无关紧要、"
+        "N 不算嵌入、数据不重复。", 580, body)
+
+
+def lab_load():
+    lab = json.loads(SCALING_LAB.read_text(encoding="utf-8"))
+    P = {int(k): v for k, v in lab["params"].items()}
+    tps, seeds = lab["tokens_per_step"], lab["seeds"]
+    long = {}
+    for key, curve in lab["long"].items():
+        d, s = map(int, key.split("|"))
+        long[(d, s)] = {int(k): v for k, v in curve.items()}
+    return lab, P, tps, seeds, long
+
+
+def lab_avg_curve(long, seeds, d):
+    steps = sorted(set.intersection(*(set(long[(d, s)]) for s in seeds)))
+    return steps, [sum(long[(d, s)][st] for s in seeds) / len(seeds) for st in steps]
+
+
+def kaplan_lab_plot():
+    lab, P, tps, seeds, long = lab_load()
+    widths = lab["widths"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 5))
+    env = {}
+    for d, color in zip(widths, WIDTH_COLORS):
+        steps, ys = lab_avg_curve(long, seeds, d)
+        keep = [i for i, st in enumerate(steps) if st >= 8]
+        toks = [steps[i] * tps for i in keep]
+        ys = [ys[i] for i in keep]
+        a1.plot(toks, ys, color=color, lw=1.8, label=f"宽度 {d}（N = {P[d] / 1e3:.0f}K）")
+        comp = [6 * P[d] * t for t in toks]
+        a2.plot(comp, ys, color=color, lw=1.8)
+        for c, y in zip(comp, ys):
+            env[c] = min(env.get(c, 9), y)
+    for target in (5.2, 4.9):
+        a1.axhline(target, color=GRAY, lw=1, ls=":")
+        a1.text(9e3, target + 0.03, f"损失 {target}", fontsize=9.5, color=GRAY)
+    a1.set_xscale("log")
+    a1.set_xlim(8e3, 2.6e6)
+    a1.set_ylim(4.5, 7.2)
+    a1.set_xlabel("已读 token 数（对数坐标）")
+    a1.set_ylabel("验证损失（nats / token，5 个种子平均）")
+    a1.set_title("样本效率：越大的模型，到达同一损失读的 token 越少", fontsize=13)
+    a1.legend(fontsize=8.5, ncol=2, loc="upper right", framealpha=0.95)
+    a1.grid(alpha=0.25)
+    for C in lab["budgets"]:
+        a2.axvline(C, color="#cbd5e1", lw=0.8, zorder=0)
+    a2.set_xscale("log")
+    a2.set_xlim(2e9, 1e12)
+    a2.set_ylim(4.5, 7.2)
+    a2.set_xlabel("训练算力 C = 6·N·D（FLOPs，对数坐标）；竖线是 7 档预算")
+    a2.set_ylabel("验证损失")
+    a2.set_title("同一批曲线按算力摆放：每档算力里最低的那条在换人", fontsize=13)
+    a2.grid(alpha=0.25)
+    fig.text(0.5, 0.005, LAB_NOTE + "；所有宽度共用一条长度 4212 步的余弦调度，途中读数。", ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    save_plot(fig, "kaplan-lab-curves.svg", "本站实验：9 个宽度的学习曲线",
+              "左：横轴为已读 token 数，宽度 8 到 128 的验证损失；越宽的模型到达损失 5.2 和 4.9 所需 token 越少。"
+              "右：同样的曲线横轴换成训练算力 6ND，每档算力里损失最低的宽度随算力增大而变宽。")
+
+
+def kaplan_allocation_plot():
+    kap = json.loads(KAPLAN_PAPER.read_text(encoding="utf-8"))
+    chi = json.loads(CHIN_PAPER.read_text(encoding="utf-8"))
+    C = kap["gpt3"]["C"]
+    cmin = C / kap["pf_day"] / 2
+    t6 = kap["table6"]
+    nk, dk = t6["N_e"] * cmin ** t6["p_N"], t6["D_e"] * cmin ** t6["p_D"]
+    p = chi["besiroglu_refit"]
+    G = (p["alpha"] * p["A"] / (p["beta"] * p["B"])) ** (1 / (p["alpha"] + p["beta"]))
+    nc = G * (C / 6) ** (p["beta"] / (p["alpha"] + p["beta"]))
+    dc = C / (6 * nc)
+    fig, ax = plt.subplots(figsize=(10.5, 5.2))
+    Ns = [10 ** (9 + i / 20) for i in range(0, 61)]
+    ax.plot(Ns, [C / 6 / n for n in Ns], color=GRAY, lw=1.5, ls="--", label="6ND = 3.14e23（GPT-3 的总算力）")
+    for ratio, ls, x0 in [(1, ":", 5e11), (20, "-.", 6e9)]:
+        ax.plot(Ns, [ratio * n for n in Ns], color="#cbd5e1", lw=1.2, ls=ls)
+        ax.text(x0, ratio * x0 * 1.3, f"每个参数 {ratio} 个 token", fontsize=9.5, color=GRAY, ha="center")
+    pts = [(nk, dk, ORANGE, "Kaplan 表 6 的配方", f"{nk / 1e9:.0f}B 参数 / {dk / 1e9:.0f}B token"),
+           (175e9, 300e9, INK, "GPT-3 实际", "175B / 300B"),
+           (nc, dc, TEAL, "Chinchilla 式（Besiroglu 重新拟合）", f"{nc / 1e9:.0f}B / {dc / 1e12:.1f}T")]
+    for n, d, color, label, note in pts:
+        ax.scatter([n], [d], s=110, color=color, edgecolor="white", zorder=5, label=label)
+        ax.annotate(note, (n, d), xytext=(10, 8), textcoords="offset points", fontsize=10.5, color=color)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(1e9, 1e12)
+    ax.set_ylim(5e10, 3e13)
+    ax.set_xlabel("参数量 N（对数坐标）")
+    ax.set_ylabel("训练 token 数 D（对数坐标）")
+    ax.set_title("同一份算力的三种花法：GPT-3 的选择落在两套定律之间", fontsize=13)
+    ax.legend(fontsize=9.5, loc="upper right", framealpha=0.95)
+    ax.grid(alpha=0.25, which="both")
+    fig.text(0.5, 0.005, KAPLAN_NOTE + "；GPT-3 论文表 2.1、D.1；Besiroglu 等（2024）表 1。计算见 kaplan-scaling-laws.py。",
+             ha="center", fontsize=9, color=GRAY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    save_plot(fig, "kaplan-gpt3-budget.svg", "GPT-3 的算力按两套定律怎么分",
+              f"在 6ND = 3.14e23 这条等算力线上：Kaplan 表 6 给出约 {nk / 1e9:.0f}B 参数、{dk / 1e9:.0f}B token；"
+              f"GPT-3 实际是 175B、300B；按 Chinchilla 式（Besiroglu 重新拟合）约 {nc / 1e9:.0f}B、{dc / 1e12:.1f}T。")
+
+
+def kaplan_contradiction_plot():
+    kap = json.loads(KAPLAN_PAPER.read_text(encoding="utf-8"))
+    t5, t6, e67 = kap["table5"], kap["table6"], kap["eq67"]
+    Cs = [10 ** (-6 + i / 20) for i in range(0, 261)]
+    Lc = [(t5["C_c_min_pfday"] / c) ** t5["alpha_C_min"] for c in Cs]
+    fig, ax = plt.subplots(figsize=(10.5, 5.2))
+    ax.plot(Cs, Lc, color=BLUE, lw=2.2, label="L(C_min)：算力最优前沿，∝ C^-0.050")
+    for coef, ex, color, label in [(t6["D_e"], t6["p_D"], ORANGE, "数据受限：D = 2e10·C^0.27（表 6）"),
+                                   (e67["D_coef"], e67["D_exp"], RED, "数据受限：D = 4e10·C^0.26（式 6.7）")]:
+        Ld = [(t5["D_c"] / (coef * c ** ex)) ** t5["alpha_D"] for c in Cs]
+        ax.plot(Cs, Ld, color=color, lw=1.8, ls="--", label=label)
+        x = (t5["alpha_C_min"] * __import__("math").log(t5["C_c_min_pfday"]) - t5["alpha_D"] * __import__("math").log(t5["D_c"] / coef)) / (t5["alpha_C_min"] - t5["alpha_D"] * ex)
+        cx = __import__("math").exp(x)
+        lx = (t5["C_c_min_pfday"] / cx) ** t5["alpha_C_min"]
+        ax.scatter([cx], [lx], s=80, color=color, zorder=5)
+        ax.annotate(f"交点 {cx:.1e} PF-days\nL ≈ {lx:.2f}", (cx, lx), xytext=(-150, -42), textcoords="offset points",
+                    fontsize=10, color=color, arrowprops=dict(arrowstyle="-", color=color, lw=0.8))
+    for name, c in [("GPT-3", kap["gpt3"]["C"]), ("Chinchilla", kap["later_compute"]["Chinchilla"]),
+                    ("Llama 3 405B", kap["later_compute"]["Llama 3 405B"])]:
+        cp = c / kap["pf_day"]
+        ax.axvline(cp, color="#94a3b8", lw=1, ls=":")
+        ax.text(cp * 1.15, 3.6, name, rotation=90, fontsize=9.5, color=GRAY, va="top")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(1e-6, 1e7)
+    ax.set_ylim(1.2, 4.2)
+    ax.set_yticks([1.5, 2, 2.5, 3, 4], ["1.5", "2", "2.5", "3", "4"])
+    ax.minorticks_off()
+    ax.set_xlabel("训练算力（PF-days，对数坐标）；竖线：后来几个模型的总算力（只标横坐标）")
+    ax.set_ylabel("WebText2 损失（nats / token，对数坐标）")
+    ax.set_title("§6.3 的“矛盾”：两条外推线迟早相交，交点位置对常数很敏感", fontsize=13)
+    ax.legend(fontsize=9.5, loc="lower left", framealpha=0.95)
+    ax.grid(alpha=0.25)
+    fig.text(0.5, 0.005, KAPLAN_NOTE + "、式 (6.7)；竖线位置来自 GPT-3、Chinchilla、Llama 3 论文。计算见 kaplan-scaling-laws.py。",
+             ha="center", fontsize=9, color=GRAY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    save_plot(fig, "kaplan-contradiction.svg", "Kaplan §6.3：算力前沿与数据受限线的交点",
+              "蓝线是 L(C_min) 前沿；两条虚线是“数据只按算力的 0.27 或 0.26 次方增长”时的损失下限，分别取表 6 和式 (6.7) 的系数。"
+              "两种取法的交点相差约 10 倍：约 1.1e4 与 1.1e5 PF-days。")
+
+
+def kaplan_figures():
+    OUT.mkdir(parents=True, exist_ok=True)
+    kaplan_argument()
+    configure_plots()
+    kaplan_lab_plot()
+    kaplan_allocation_plot()
+    kaplan_contradiction_plot()
+
+
+def chinchilla_allocation_plot():
+    chi = json.loads(CHIN_PAPER.read_text(encoding="utf-8"))
+    fig, ax = plt.subplots(figsize=(10.5, 5.4))
+    Ns = [10 ** (8.5 + i / 20) for i in range(0, 71)]
+    for ratio, ls, label, x0 in [(1, ":", "1", 1.2e12), (20, "-.", "20（Chinchilla）", 2.2e11), (200, ":", "200", 2.2e10),
+                                 (2000, ":", "2000", 2.2e9)]:
+        ax.plot(Ns, [ratio * n for n in Ns], color="#cbd5e1", lw=1.2, ls=ls)
+        ax.text(x0, ratio * x0 * 1.35, f"每个参数 {label} 个 token", fontsize=9, color=GRAY, ha="center")
+    offsets = {"LaMDA": (-44, -4), "GPT-3": (-40, 6), "Jurassic": (6, 6), "Gopher": (6, -12), "MT-NLG 530B": (6, -12),
+               "Chinchilla": (8, -4)}
+    for name, n, d in chi["table1"]:
+        color = TEAL if name == "Chinchilla" else ORANGE
+        ax.scatter([n], [d], s=80, color=color, edgecolor="white", zorder=5)
+        ax.annotate(name, (n, d), xytext=offsets[name], textcoords="offset points", fontsize=9.5, color=color)
+    shown = {"LLaMA 7B", "LLaMA 65B", "Llama 2 7B", "Llama 3 8B", "Llama 3 405B", "Gemma 3 1B", "DeepSeek-V3"}
+    for name, total, active, d in chi["later_models"]:
+        if name not in shown:
+            continue
+        ax.scatter([total], [d], s=55, marker="D", color=BLUE, edgecolor="white", zorder=4)
+        off = {"LLaMA 65B": (-68, 5), "Llama 3 405B": (-40, 7), "DeepSeek-V3": (-24, -15)}.get(name, (6, 4))
+        ax.annotate(name, (total, d), xytext=off, textcoords="offset points", fontsize=8.8, color=BLUE)
+        if active:
+            ax.scatter([active], [d], s=55, marker="D", facecolor="white", edgecolor=BLUE, zorder=4)
+            ax.annotate(name + "（激活参数）", (active, d), xytext=(6, -13), textcoords="offset points", fontsize=8.5, color=BLUE)
+            ax.plot([active, total], [d, d], color=BLUE, lw=0.8, ls=":")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(5e8, 2e12)
+    ax.set_ylim(1e11, 4e13)
+    ax.set_xlabel("参数量 N（对数坐标）")
+    ax.set_ylabel("训练 token 数 D（对数坐标）")
+    ax.set_title("2022 年以前的大模型都停在约 3000 亿 token；之后小模型越训越久", fontsize=13)
+    ax.scatter([], [], s=80, color=ORANGE, label="论文表 1：当时的大模型")
+    ax.scatter([], [], s=80, color=TEAL, label="Chinchilla")
+    ax.scatter([], [], s=55, marker="D", color=BLUE, label="后来的模型（空心：MoE 的激活参数）")
+    ax.legend(fontsize=9.5, loc="lower left", framealpha=0.95)
+    ax.grid(alpha=0.25, which="both")
+    fig.text(0.5, 0.005, CHIN_NOTE + " 表 1；后来的模型见各自技术报告（chinchilla.py 列出出处）。", ha="center", fontsize=9, color=GRAY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    save_plot(fig, "chinchilla-allocations.svg", "大模型的参数量与训练 token 数",
+              "论文表 1 的 LaMDA、GPT-3、Jurassic、Gopher、MT-NLG 都在 1700 亿到 3000 亿 token；Chinchilla 70B 用了 1.4 万亿。"
+              "后来的 Llama 3 8B 每个参数约 1875 个 token，DeepSeek-V3 按全部参数约 22、按激活参数约 400。")
+
+
+def chinchilla_lab_plot():
+    lab, P, tps, seeds, long = lab_load()
+    widths, budgets = lab["widths"], lab["budgets"]
+    matched = {}
+    for key, v in lab["matched"].items():
+        d, s, k = map(int, key.split("|"))
+        matched.setdefault((d, k), []).append(v)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 5))
+    cmap = plt.get_cmap("viridis")
+    for k, C in enumerate(budgets):
+        pts = sorted((P[d], sum(matched[(d, k)]) / len(matched[(d, k)])) for d in widths if (d, k) in matched)
+        color = cmap(k / (len(budgets) - 1) * 0.85)
+        a1.plot([n for n, _ in pts], [l for _, l in pts], "o-", color=color, lw=1.6, ms=4, label=f"C = {C:.1e}")
+        n_opt, l_opt = lab["matched_optima"][k]
+        a1.scatter([n_opt], [l_opt], marker="*", s=150, color=color, edgecolor=INK, zorder=5)
+    a1.set_xscale("log")
+    a1.set_ylim(4.35, 5.6)
+    a1.set_xlabel("参数量 N（全部参数，对数坐标）")
+    a1.set_ylabel("验证损失（5 个种子平均）")
+    a1.set_title("匹配调度：每档算力一条 IsoFLOP 曲线，星号是抛物线最低点", fontsize=12.5)
+    a1.legend(fontsize=8.5, loc="upper right", framealpha=0.95)
+    a1.grid(alpha=0.25)
+    import math
+    for key, color, name, a in [("long_optima", ORANGE, "长调度途中读数", lab["long_a"]),
+                                ("matched_optima", TEAL, "每档单独训练、调度匹配", lab["matched_a"])]:
+        ns = [n for n, _ in lab[key]]
+        a2.plot(budgets, ns, "o", color=color, ms=7, label=f"{name}：a = {a:.2f}")
+        lx = [math.log(c) for c in budgets]
+        ly = [math.log(n) for n in ns]
+        mx, my = sum(lx) / len(lx), sum(ly) / len(ly)
+        slope = sum((x - mx) * (y - my) for x, y in zip(lx, ly)) / sum((x - mx) ** 2 for x in lx)
+        a2.plot(budgets, [math.exp(my + slope * (x - mx)) for x in lx], color=color, lw=1.5)
+    for C, (nl, _), (nm, _) in zip(budgets, lab["long_optima"], lab["matched_optima"]):
+        a2.annotate(f"×{nl / nm:.2f}", (C, (nl * nm) ** 0.5), xytext=(4, 0), textcoords="offset points", fontsize=9, color=GRAY, va="center")
+    a2.set_xscale("log")
+    a2.set_yscale("log")
+    a2.set_xticks([5e10, 1e11, 2e11, 4e11], ["5e10", "1e11", "2e11", "4e11"])
+    a2.set_yticks([2e4, 3e4, 4e4, 6e4, 8e4], ["2 万", "3 万", "4 万", "6 万", "8 万"])
+    a2.minorticks_off()
+    a2.set_xlabel("训练算力 C（FLOPs，对数坐标）")
+    a2.set_ylabel("最优参数量 N_opt（对数坐标）")
+    a2.set_title("长调度读数把最优点整体推大 1.3–1.6 倍，斜率却没变陡", fontsize=12.5)
+    a2.legend(fontsize=9.5, loc="upper left", framealpha=0.95)
+    a2.grid(alpha=0.25, which="both")
+    fig.text(0.5, 0.005, LAB_NOTE + "；两组训练读同一组 batch，只有余弦调度的长度不同。", ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    save_plot(fig, "chinchilla-lab-isoflop.svg", "本站实验：两种读法下的最优参数量",
+              f"左：匹配调度下 7 档算力的 IsoFLOP 曲线与最低点。右：最优参数量随算力的变化，长调度读数 a = {lab['long_a']:.2f}，"
+              f"匹配调度 a = {lab['matched_a']:.2f}；每档的比值在 1.29 到 1.62 之间。")
+
+
+def chinchilla_bias_plot():
+    lab, P, tps, seeds, long = lab_load()
+    fig, ax = plt.subplots(figsize=(10.5, 4.6))
+    widths = lab["widths"]
+    for f, gap, d, C in lab["readout_bias"]:
+        ax.scatter([f], [gap], s=40, color=WIDTH_COLORS[widths.index(d)], edgecolor="white", zorder=4)
+    for d, color in zip(widths, WIDTH_COLORS):
+        ax.scatter([], [], s=40, color=color, label=f"宽度 {d}")
+    ax.axhline(0, color=INK, lw=1)
+    ax.axvspan(0.1, 0.5, color="#fff7ed", zorder=0)
+    ax.text(0.2, 0.235, "学习率还停在高处：读数偏高 0.13～0.18", fontsize=10, color=ORANGE, ha="center")
+    ax.text(0.0035, -0.24, "只训几十步：匹配调度过早降学习率，反而更差", fontsize=10, color=BLUE)
+    ax.set_xscale("log")
+    ax.set_xlim(0.003, 0.6)
+    ax.set_ylim(-0.3, 0.27)
+    ax.set_xlabel("读数时已走完长调度的比例（对数坐标）")
+    ax.set_ylabel("长调度读数 − 匹配调度结果（nats）")
+    ax.set_title("同样的步数和数据，只因调度没走完，读数就偏高", fontsize=13)
+    ax.legend(fontsize=8.5, ncol=3, loc="lower right", framealpha=0.95)
+    ax.grid(alpha=0.25)
+    fig.text(0.5, 0.005, LAB_NOTE + "；每个点是一个（宽度，算力）组合的 5 个种子平均。", ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save_plot(fig, "chinchilla-readout-bias.svg", "长调度途中读数的偏差",
+              "横轴是读数时走完长调度的比例，纵轴是长调度读数减去调度匹配的同步数训练结果。比例在 10% 到 50% 时读数平均偏高约 0.13 到 0.18；"
+              "比例低于 2% 的点（只训几十步的大模型）反而是匹配调度更差。")
+
+
+def chinchilla_interval_plot():
+    lab = json.loads(SCALING_LAB.read_text(encoding="utf-8"))
+    chi = json.loads(CHIN_PAPER.read_text(encoding="utf-8"))
+    t2 = chi["table2"]
+    b = chi["besiroglu_refit"]
+    rows = [("论文：第一种做法", t2["Approach 1"], GRAY),
+            ("论文：第二种做法（IsoFLOP）", t2["Approach 2"], GRAY),
+            ("论文：第三种做法（拟合 L(N,D)）", t2["Approach 3"], RED),
+            ("Besiroglu 等重新拟合（±1.28 个标准误）", [b["a"], b["a"] - 1.28 * 0.018, b["a"] + 1.28 * 0.018], TEAL),
+            ("本站：第三种做法，Huber 原样交给 L-BFGS", [lab["approach3"]["a"], *lab["boot_raw"]], RED),
+            ("本站：第三种做法，Huber 除以 δ", [lab["approach3"]["a"], *lab["boot_scaled"]], TEAL),
+            ("本站：IsoFLOP，逐个种子的范围", [lab["matched_a"], min(lab["matched_a_seeds"]), max(lab["matched_a_seeds"])], BLUE)]
+    fig, ax = plt.subplots(figsize=(10.5, 4.6))
+    ys = list(range(len(rows)))[::-1]
+    for y, (label, (mid, lo, hi), color) in zip(ys, rows):
+        ax.plot([lo, hi], [y, y], color=color, lw=5, solid_capstyle="butt", alpha=0.8)
+        ax.scatter([mid], [y], s=50, color=INK, zorder=5)
+        ax.text(hi + 0.008, y, f"{lo:.3f} – {hi:.3f}", va="center", fontsize=9.5, color=color)
+    ax.axhline(2.5, color="#cbd5e1", lw=1)
+    ax.text(0.65, 3.0, "上：Chinchilla 论文与复核\n（MassiveText，7000 万到 160 亿参数）", fontsize=9, color=GRAY, va="center")
+    ax.text(0.65, 2.0, "下：本站唐诗代理模型（1 万到 52 万参数），\n数值不能和上面直接比", fontsize=9, color=GRAY, va="center")
+    ax.set_yticks(ys, [r[0] for r in rows])
+    ax.set_xlim(0.4, 0.84)
+    ax.set_xlabel("指数 a（N_opt ∝ C^a）；横条是 80% 区间或范围，黑点是点估计")
+    ax.set_title("“0.454–0.455”这样窄的区间，多半是优化器提前停下的痕迹", fontsize=13)
+    ax.grid(axis="x", alpha=0.25)
+    fig.text(0.5, 0.005, "数据：Chinchilla 论文表 2；Besiroglu 等（2024）表 1；本站实验 scaling-law-lab.py（5 个种子）。", ha="center", fontsize=9, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save_plot(fig, "chinchilla-intervals.svg", "指数 a 的区间：论文、复核与本站实验",
+              "论文第三种做法报告 a 的区间 0.454–0.455；Besiroglu 等重新拟合得 0.513，标准误 0.018。本站同一组数据："
+              f"Huber 损失原样交给 L-BFGS，自助法区间 {lab['boot_raw'][0]:.3f}–{lab['boot_raw'][1]:.3f}；"
+              f"除以 δ 后为 {lab['boot_scaled'][0]:.3f}–{lab['boot_scaled'][1]:.3f}。")
+
+
+def chinchilla_figures():
+    OUT.mkdir(parents=True, exist_ok=True)
+    configure_plots()
+    chinchilla_allocation_plot()
+    chinchilla_lab_plot()
+    chinchilla_bias_plot()
+    chinchilla_interval_plot()
+
+
 # ---------- 1.1 Transformer：手写 SVG（无第三方依赖） ----------
 # 与上面的 svg()/text() 分开：这一组不加箭头标记、字号下限 14，保持原有输出不变。
 
@@ -1438,7 +1800,7 @@ def hy_memory_agent_eval():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem", "hy-memory", "gpt2"])
+    parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem", "hy-memory", "gpt2", "kaplan", "chinchilla"])
     args = parser.parse_args()
     if args.only in (None, "transformer"):
         transformer_n_vs_d()
@@ -1451,6 +1813,10 @@ def main():
         hy_memory_figures()
     if args.only in (None, "gpt2"):
         gpt2_figures()
+    if args.only in (None, "kaplan"):
+        kaplan_figures()
+    if args.only in (None, "chinchilla"):
+        chinchilla_figures()
 
 
 if __name__ == "__main__":

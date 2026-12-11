@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 2.1 章：GPT-2——从语言建模到零样本任务
 
-[全书总览](./index.md) · [前置：1.1 Transformer](./transformer.md) · 下一章：2.2 GPT-3（规划中）
+[全书总览](./index.md) · [前置：1.1 Transformer](./transformer.md) · [下一章：2.2 Kaplan 规模定律](./kaplan-scaling-laws.md)
 
 ::: tip 本章学习目标
 读完后，你能说出论文的核心论证（“监督目标只是语言建模目标的一部分”）以及它依赖的两个前提；能读懂表 3、表 4 实际支持了什么，尤其是 LAMBADA 那一格换了几次口径；能用 GPT-2 124M 和 355M 亲手复现零样本做法，并说出作者在 2019 年下的判断后来哪些应验了。
@@ -324,8 +324,8 @@ GPT-2 355M 英译法：
 | 判断 | 出处 | 后来 | 结果 |
 | --- | --- | --- | --- |
 | 足够大的语言模型会从文本里学会任务，不需要监督 | §2、§7 | GPT-3（2020）把示例放进提示（少样本），效果大幅提升；但让零样本好用的，是后来的指令微调和人类反馈（FLAN 2021、InstructGPT 2022） | 方向对，路径变了 |
-| 性能随模型容量“对数线性”提升 | 摘要、图 1 | Kaplan 等（2020）在 WebText2 上把它系统化为缩放定律 | 应验 |
-| 所有模型仍欠拟合 WebText | §3、§4 | Chinchilla（2022）指出当时的大模型普遍数据不足，算力最优约每参数 20 个词元（[TinyLLM 第 24 章](/tinyllm/scaling-laws)） | 应验，而且问题比当时更普遍 |
+| 性能随模型容量“对数线性”提升 | 摘要、图 1 | Kaplan 等（2020）在 WebText2 上把它系统化为缩放定律（[第 2.2 章](./kaplan-scaling-laws.md)） | 应验 |
+| 所有模型仍欠拟合 WebText | §3、§4 | Chinchilla（2022）指出当时的大模型普遍数据不足，算力最优约每参数 20 个词元（[第 2.4 章](./chinchilla.md)、[TinyLLM 第 24 章](/tinyllm/scaling-laws)） | 应验，而且问题比当时更普遍 |
 | 用 Reddit karma 作为人工筛选的信号 | §2.1 | GPT-3 用 WebText 等高质量语料当正例，训练分类器筛选 Common Crawl；“用好数据训练质量分类器”成为常规做法 | 演变成质量分类器 |
 | 字节级 BPE 能编码任何字符串 | §2.2 | 沿用至今，后来的词表扩大到 10 万、20 万量级，非英文文本的切分效率随之改善 | 应验 |
 | 建议用 n-gram 重叠作为划分数据集的检查 | §4 | GPT-3 用 13-gram 检查污染并报告“干净子集”上的成绩；污染检查成为大模型技术报告的标准章节 | 应验 |
@@ -334,7 +334,7 @@ GPT-2 355M 英译法：
 
 几条展开说：
 
-**零样本：对了一半。** GPT-2 证明了“语言模型会做任务”，但第 5 节的数字也说明，零样本在 2019 年离可用还很远（论文 §6 原话：“就实际应用而言，GPT-2 的零样本表现仍远不可用”）。后来的进展分两步：GPT-3 发现给几个示例（少样本、上下文学习）比零样本好得多，这是下一章 2.2（规划中）的主题；再往后，指令微调和 RLHF 让模型直接听懂“请把这段话翻译成法语”，零样本才真正好用。所以 GPT-2 的赌注是“任务可以写成文本”，这一点完全应验；“只靠预训练就够了”这一半，没有应验。
+**零样本：对了一半。** GPT-2 证明了“语言模型会做任务”，但第 5 节的数字也说明，零样本在 2019 年离可用还很远（论文 §6 原话：“就实际应用而言，GPT-2 的零样本表现仍远不可用”）。后来的进展分两步：GPT-3 发现给几个示例（少样本、上下文学习）比零样本好得多，这是第 2.3 章（规划中）的主题；再往后，指令微调和 RLHF 让模型直接听懂“请把这段话翻译成法语”，零样本才真正好用。所以 GPT-2 的赌注是“任务可以写成文本”，这一点完全应验；“只靠预训练就够了”这一半，没有应验。
 
 **欠拟合：作者看到了，但没走到底。** 论文反复说模型仍在欠拟合、困惑度还在随训练时间下降。今天回头看，这是缩放定律最早的一个信号：模型、数据和算力都还远没到头。两年后的 Chinchilla 进一步说明，当时的大模型普遍训练得**太短**，参数太多、词元太少。
 
@@ -421,4 +421,4 @@ GPT-2 论文的核心论证很短：监督任务只是语言建模在一部分�
 - Jay Alammar，[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/)——结构图解。
 - 本章代码：<a href="/thinking-and-acting/code/gpt2.py" download>gpt2.py</a>、<a href="/thinking-and-acting/code/gpt2-zero-shot.py" download>gpt2-zero-shot.py</a>（[在 GitHub 上查看](https://github.com/lewislau86/lewislau86.github.io/tree/master/docs/public/thinking-and-acting/code)）；实验汇总 `scripts/data/thinking-acting/gpt2-zero-shot.json`；配图脚本：`scripts/generate-thinking-acting-figures.py --only gpt2`。
 
-[返回全书总览](./index.md) · [前置：1.1 Transformer](./transformer.md) · 下一章：2.2 GPT-3（规划中）
+[返回全书总览](./index.md) · [前置：1.1 Transformer](./transformer.md) · [下一章：2.2 Kaplan 规模定律](./kaplan-scaling-laws.md)
