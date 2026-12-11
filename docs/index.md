@@ -52,9 +52,9 @@ Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按�
 
 ### [思考与行动之间 · Agent 与大模型论文研读](./thinking-and-acting/index.md)
 
-按专题研读大模型和 Agent 的经典论文与近期研究：注意力机制、Scaling Law 与规模化、推理模型，以及 Agent 的行动、记忆、自我改进与评测。1.1 重读 Transformer 论文：它的核心论证依赖什么前提、实验证明了什么，以及作者在 2017 年下的判断九年后哪些应验了。2.1 读 GPT-2：只训练语言模型凭什么会做任务，并用 124M、355M 小模型真跑零样本问答与翻译。2.2 和 2.4 读规模定律的两篇奠基论文：Kaplan 的配方怎样推出来、Chinchilla 怎样修正它，并在唐诗代理模型上用对照实验检验两者的分歧。Agent 记忆专题已成文四章：5.1 精读 Anthropic 的《The components of agent memory》，5.2–5.4 分别读 Claude Code（对照 Codex 与 ChatGPT）、MindMem 和 Hy-Memory。其余章节正在规划。
+按专题研读大模型和 Agent 的经典论文与近期研究：注意力机制、Scaling Law 与规模化、推理模型，以及 Agent 的行动、记忆、自我改进与评测。1.1 重读 Transformer 论文：它的核心论证依赖什么前提、实验证明了什么，以及作者在 2017 年下的判断九年后哪些应验了。2.1 读 GPT-2：只训练语言模型凭什么会做任务，并用 124M、355M 小模型真跑零样本问答与翻译。2.0 是规模定律导读：它为什么成了行业的“银弹”，又在哪里不是；2.2 和 2.4 读规模定律的两篇奠基论文：Kaplan 的配方怎样推出来、Chinchilla 怎样修正它，并在唐诗代理模型上用对照实验检验两者的分歧。Agent 记忆专题已成文四章：5.1 精读 Anthropic 的《The components of agent memory》，5.2–5.4 分别读 Claude Code（对照 Codex 与 ChatGPT）、MindMem 和 Hy-Memory。其余章节正在规划。
 
-[进入论文研读 →](./thinking-and-acting/index.md) · [阅读 1.1：重读 Transformer →](./thinking-and-acting/transformer.md) · [阅读 2.1：GPT-2 →](./thinking-and-acting/gpt2.md) · [阅读 2.2：规模定律 →](./thinking-and-acting/kaplan-scaling-laws.md) · [阅读 Agent 记忆专题 →](./thinking-and-acting/agent-memory.md)
+[进入论文研读 →](./thinking-and-acting/index.md) · [阅读 1.1：重读 Transformer →](./thinking-and-acting/transformer.md) · [阅读 2.1：GPT-2 →](./thinking-and-acting/gpt2.md) · [阅读 2.0：Scaling Law 导读 →](./thinking-and-acting/scaling-law-overview.md) · [阅读 Agent 记忆专题 →](./thinking-and-acting/agent-memory.md)
 
 ## Rust 与系统工程
 

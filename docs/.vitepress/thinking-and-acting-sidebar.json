@@ -51,6 +51,10 @@
     "collapsed": false,
     "items": [
       {
+        "text": "2.0 · Scaling Law 导读：行业的“银弹”和它的边界",
+        "link": "/thinking-and-acting/scaling-law-overview"
+      },
+      {
         "text": "2.1 · GPT-2：从语言建模到零样本任务",
         "link": "/thinking-and-acting/gpt2"
       },

@@ -14,7 +14,7 @@
 | Burn | `docs/burn/` | `docs/public/burn/` | `burn-sidebar.json` | 已符合 |
 | mini-redis | `docs/mini-redis/` | `docs/public/mini-redis/{source,mini-redis-study.zip}` | `mini-redis-sidebar.json`、`mini-redis-source-sidebar.json` | 已按本规范迁移 |
 | Learn Agent by Rust | `docs/learn-agent-rust/` | `docs/public/learn-agent-rust/{code,outputs,figures}/`，独立工程与章节 zip | `learn-agent-rust-sidebar.json` | 正文状态以章节清单为准，实验状态见各章 |
-| 思考与行动之间 | `docs/thinking-and-acting/` | `docs/public/thinking-and-acting/{code,figures}/`，配图由 `scripts/generate-thinking-acting-figures.py` 生成（`--only transformer` / `--only gpt2` / `--only kaplan` / `--only chinchilla` / `--only agent-memory` / `--only mindmem` / `--only hy-memory`；引用他人文章的数据先转录到 `scripts/data/thinking-acting/`） | `thinking-and-acting-sidebar.json` | 论文研读；模型机制链接到 TinyLLM，不在本书重复 |
+| 思考与行动之间 | `docs/thinking-and-acting/` | `docs/public/thinking-and-acting/{code,figures}/`，配图由 `scripts/generate-thinking-acting-figures.py` 生成（`--only transformer` / `--only gpt2` / `--only scaling` / `--only kaplan` / `--only chinchilla` / `--only agent-memory` / `--only mindmem` / `--only hy-memory`；引用他人文章的数据先转录到 `scripts/data/thinking-acting/`） | `thinking-and-acting-sidebar.json` | 论文研读；模型机制链接到 TinyLLM，不在本书重复 |
 
 ## 2. 文件名与 URL
 

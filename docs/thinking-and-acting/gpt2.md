@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 2.1 章：GPT-2——从语言建模到零样本任务
 
-[全书总览](./index.md) · [前置：1.1 Transformer](./transformer.md) · [下一章：2.2 Kaplan 规模定律](./kaplan-scaling-laws.md)
+[全书总览](./index.md) · [上一章：2.0 Scaling Law 导读](./scaling-law-overview.md) · [前置：1.1 Transformer](./transformer.md) · [下一章：2.2 Kaplan 规模定律](./kaplan-scaling-laws.md)
 
 ::: tip 本章学习目标
 读完后，你能说出论文的核心论证（“监督目标只是语言建模目标的一部分”）以及它依赖的两个前提；能读懂表 3、表 4 实际支持了什么，尤其是 LAMBADA 那一格换了几次口径；能用 GPT-2 124M 和 355M 亲手复现零样本做法，并说出作者在 2019 年下的判断后来哪些应验了。
@@ -421,4 +421,4 @@ GPT-2 论文的核心论证很短：监督任务只是语言建模在一部分�
 - Jay Alammar，[The Illustrated GPT-2](https://jalammar.github.io/illustrated-gpt2/)——结构图解。
 - 本章代码：<a href="/thinking-and-acting/code/gpt2.py" download>gpt2.py</a>、<a href="/thinking-and-acting/code/gpt2-zero-shot.py" download>gpt2-zero-shot.py</a>（[在 GitHub 上查看](https://github.com/lewislau86/lewislau86.github.io/tree/master/docs/public/thinking-and-acting/code)）；实验汇总 `scripts/data/thinking-acting/gpt2-zero-shot.json`；配图脚本：`scripts/generate-thinking-acting-figures.py --only gpt2`。
 
-[返回全书总览](./index.md) · [前置：1.1 Transformer](./transformer.md) · [下一章：2.2 Kaplan 规模定律](./kaplan-scaling-laws.md)
+[返回全书总览](./index.md) · [上一章：2.0 Scaling Law 导读](./scaling-law-overview.md) · [前置：1.1 Transformer](./transformer.md) · [下一章：2.2 Kaplan 规模定律](./kaplan-scaling-laws.md)

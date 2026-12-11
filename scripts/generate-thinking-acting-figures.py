@@ -6,6 +6,7 @@ Run from any directory: python scripts/generate-thinking-acting-figures.py
   --only mindmem        只生成 5.3 MindMem 的配图（数据图需要 matplotlib）
   --only hy-memory      只生成 5.4 Hy-Memory 的配图（数据图需要 matplotlib）
   --only gpt2           只生成 2.1 GPT-2 的配图（数据图需要 matplotlib）
+  --only scaling        只生成 2.0 Scaling Law 导读的配图（数据图需要 matplotlib）
   --only kaplan         只生成 2.2 Kaplan 规模定律的配图（数据图需要 matplotlib）
   --only chinchilla     只生成 2.4 Chinchilla 的配图（数据图需要 matplotlib）
 Figures are written to docs/public/thinking-and-acting/figures/.
@@ -1497,6 +1498,97 @@ def chinchilla_figures():
     chinchilla_interval_plot()
 
 
+# ---------- 2.0 Scaling Law 导读：时间线（手写 SVG）与前沿（matplotlib） ----------
+
+def scaling_timeline():
+    """2017–2026：规模定律的几次转向，以及本专题各章在哪里。"""
+    body = text(480, 40, "规模定律九年：一条主线，三次改写目标函数", 22, weight="bold")
+    events = [
+        ("2017", "Hestness 等", "翻译、语言模型、图像、语音上都测到幂律", GRAY, ""),
+        ("2019.02", "GPT-2", "越大越好，所有模型仍欠拟合", BLUE, "2.1"),
+        ("2020.01", "Kaplan 等", "N ∝ C^0.73：多出来的算力主要给模型", BLUE, "2.2"),
+        ("2020.05", "GPT-3", "175B 参数、300B token，照这个思路下注", BLUE, "2.3"),
+        ("2022.03", "Chinchilla", "参数和数据同比例增长，约每参数 20 个 token", TEAL, "2.4"),
+        ("2023", "LLaMA、GPT-4", "为推理成本过度训练小模型；用小模型预测大模型的最终损失", TEAL, ""),
+        ("2024", "数据墙", "公开人类文本约 300T token；Llama 3 已用 15.6T", ORANGE, ""),
+        ("2024.09", "o1", "性能随强化学习算力和推理时计算平滑提升", RED, "2.6"),
+        ("2025.01", "DeepSeek-R1", "公开的强化学习推理配方", RED, "3.1"),
+        ("2025–26", "RL 与推理的规模定律", "ScaleRL 的 S 形曲线；把推理采样算进预算的 Train-to-Test", RED, "2.6"),
+    ]
+    y0, gap = 86, 42
+    body += f'<path d="M150 {y0 - 10}L150 {y0 + gap * (len(events) - 1) + 10}" stroke="#cbd5e1" stroke-width="3"/>'
+    for i, (yr, title, sub, color, ch) in enumerate(events):
+        y = y0 + i * gap
+        body += text(130, y + 5, yr, 14, SOFT, anchor="end")
+        body += f'<circle cx="150" cy="{y}" r="7" fill="{color}"/>'
+        body += text(172, y + 6, title, 16, color, "bold", "start")
+        body += text(360, y + 6, sub, 14, SOFT, anchor="start")
+        if ch:
+            body += box(860, y - 13, 60, 26, color, "#ffffff", rx=13)
+            body += text(890, y + 5, ch, 13, color, "bold")
+    yb = y0 + gap * len(events) + 6
+    body += text(480, yb, "蓝：训练算力优先给模型　绿：参数与数据一起长，再为推理过度训练　橙：数据不再取之不尽　红：算力转向强化学习与推理", 13, SOFT)
+    body += text(480, yb + 24, "右侧标签是本书讲到它的章节", 13, SOFT)
+    svg("scaling-overview-timeline.svg", "规模定律 2017–2026 的时间线",
+        "2017 年 Hestness 等测到多领域幂律；2019 GPT-2；2020 年 Kaplan 规模定律与 GPT-3；2022 年 Chinchilla；"
+        "2023 年 LLaMA 过度训练小模型、GPT-4 预测最终损失；2024 年数据墙与 o1 的推理时计算；2025 年 DeepSeek-R1；"
+        "2025 到 2026 年强化学习与推理的规模定律。", yb + 48, body)
+
+
+def scaling_frontier_plot():
+    import math
+    E, A, B, al, be = 1.8172, 482.01, 2085.43, 0.3478, 0.3658
+    G = (al * A / (be * B)) ** (1 / (al + be))
+    Cs = [10 ** (18 + i / 10) for i in range(0, 111)]
+    Ns = [G * (c / 6) ** (be / (al + be)) for c in Cs]
+    Ds = [c / 6 / n for c, n in zip(Cs, Ns)]
+    Ls = [E + A / n ** al + B / d ** be for n, d in zip(Ns, Ds)]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 5))
+    a1.plot(Cs, Ls, color=BLUE, lw=2.2, label="算力最优前沿上的损失")
+    a1.axhline(E, color=RED, lw=1.5, ls="--", label=f"不可降的部分 E = {E:.2f}")
+    a1.fill_between(Cs, [E] * len(Cs), Ls, color=BLUE, alpha=0.08)
+    for c in (1e21, 1e24, 1e27):
+        i = min(range(len(Cs)), key=lambda j: abs(Cs[j] - c))
+        a1.annotate(f"可降部分 {Ls[i] - E:.2f}", (Cs[i], Ls[i]), xytext=(8, 10), textcoords="offset points", fontsize=10, color=BLUE)
+        a1.scatter([Cs[i]], [Ls[i]], s=30, color=BLUE, zorder=5)
+    a1.set_xscale("log")
+    a1.set_ylim(1.7, 3.2)
+    a1.set_xlim(1e18, 1e29)
+    a1.set_xlabel("训练算力 C（FLOPs，对数坐标）")
+    a1.set_ylabel("预测损失（nats / token）")
+    a1.set_title("算力 ×10，可降部分只剩 0.66；减半要 ×49", fontsize=13)
+    a1.legend(fontsize=10, loc="upper right", framealpha=0.95)
+    a1.grid(alpha=0.25)
+    a2.plot(Cs, Ds, color=TEAL, lw=2.2, label="算力最优的训练 token 数")
+    a2.axhspan(100e12, 1000e12, color=ORANGE, alpha=0.12)
+    a2.axhline(300e12, color=ORANGE, lw=1.5, ls="--", label="公开人类文本存量估计 ~300T（90% 区间 100T–1000T）")
+    for name, c, d in [("Chinchilla", 5.76e23, 1.4e12), ("Llama 3 405B", 3.8e25, 15.6e12)]:
+        a2.scatter([c], [d], s=60, color=INK, zorder=5)
+        a2.annotate(name, (c, d), xytext=(-10, 10), textcoords="offset points", fontsize=10, ha="right")
+    a2.set_xscale("log")
+    a2.set_yscale("log")
+    a2.set_ylim(1e10, 3e15)
+    a2.set_xlim(1e18, 1e29)
+    a2.set_xlabel("训练算力 C（FLOPs，对数坐标）")
+    a2.set_ylabel("训练 token 数（对数坐标）")
+    a2.set_title("同一条前沿要的数据，在约 4e28 FLOPs 撞上存量估计", fontsize=13)
+    a2.legend(fontsize=9.5, loc="upper left", framealpha=0.95)
+    a2.grid(alpha=0.25, which="both")
+    fig.text(0.5, 0.005, "规模定律：Besiroglu 等（2024）对 Chinchilla 数据的重新拟合；数据存量：Epoch（Villalobos 等）的估计。计算见 scaling-law-overview.py。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    save_plot(fig, "scaling-overview-frontier.svg", "算力最优前沿：回报递减与数据需求",
+              "左：沿算力最优前沿，预测损失趋近不可降的 1.82，可降部分在 1e21、1e24、1e27 FLOPs 时分别约 0.49、0.14、0.04。"
+              "右：同一前沿需要的训练 token 数随算力增长，在约 4e28 FLOPs 达到公开文本存量估计的 300 万亿 token。")
+
+
+def scaling_overview_figures():
+    OUT.mkdir(parents=True, exist_ok=True)
+    scaling_timeline()
+    configure_plots()
+    scaling_frontier_plot()
+
+
 # ---------- 1.1 Transformer：手写 SVG（无第三方依赖） ----------
 # 与上面的 svg()/text() 分开：这一组不加箭头标记、字号下限 14，保持原有输出不变。
 
@@ -1800,7 +1892,7 @@ def hy_memory_agent_eval():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem", "hy-memory", "gpt2", "kaplan", "chinchilla"])
+    parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem", "hy-memory", "gpt2", "scaling", "kaplan", "chinchilla"])
     args = parser.parse_args()
     if args.only in (None, "transformer"):
         transformer_n_vs_d()
@@ -1813,6 +1905,8 @@ def main():
         hy_memory_figures()
     if args.only in (None, "gpt2"):
         gpt2_figures()
+    if args.only in (None, "scaling"):
+        scaling_overview_figures()
     if args.only in (None, "kaplan"):
         kaplan_figures()
     if args.only in (None, "chinchilla"):
