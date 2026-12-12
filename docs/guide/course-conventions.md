@@ -14,7 +14,7 @@
 | Burn | `docs/burn/` | `docs/public/burn/` | `burn-sidebar.json` | 已符合 |
 | mini-redis | `docs/mini-redis/` | `docs/public/mini-redis/{source,mini-redis-study.zip}` | `mini-redis-sidebar.json`、`mini-redis-source-sidebar.json` | 已按本规范迁移 |
 | Learn Agent by Rust | `docs/learn-agent-rust/` | `docs/public/learn-agent-rust/{code,outputs,figures}/`，独立工程与章节 zip | `learn-agent-rust-sidebar.json` | 正文状态以章节清单为准，实验状态见各章 |
-| 思考与行动之间 | `docs/thinking-and-acting/` | `docs/public/thinking-and-acting/{code,figures}/`，配图由 `scripts/generate-thinking-acting-figures.py` 生成（`--only transformer` / `--only gpt2` / `--only scaling` / `--only kaplan` / `--only chinchilla` / `--only agent-memory` / `--only mindmem` / `--only hy-memory`；引用他人文章的数据先转录到 `scripts/data/thinking-acting/`） | `thinking-and-acting-sidebar.json` | 论文研读；模型机制链接到 TinyLLM，不在本书重复 |
+| 思考与行动之间 | `docs/thinking-and-acting/` | `docs/public/thinking-and-acting/{code,figures}/`，配图由 `scripts/generate-thinking-acting-figures.py` 生成（`--only transformer` / `--only gpt2` / `--only scaling` / `--only kaplan` / `--only chinchilla` / `--only flash` / `flash2` / `kv` / `rope` / `sink` / `linear` / `sparse` / `hybrid`（专题一 1.2–1.9，实现在 `scripts/thinking-acting-attention-figures.py`） / `--only agent-memory` / `--only mindmem` / `--only hy-memory`；引用他人文章的数据先转录到 `scripts/data/thinking-acting/`） | `thinking-and-acting-sidebar.json` | 论文研读；模型机制链接到 TinyLLM，不在本书重复 |
 
 ## 2. 文件名与 URL
 
@@ -249,6 +249,8 @@ TinyLLM 与 mini-redis 各有一个全书架构图 Vue 组件：`TinyLLMMap.vue`
 - 正文中引用的输出（损失、生成样例、打印结果）必须来自实际运行，并写明运行环境。
 
 《思考与行动之间》第 2.2、2.4 章的规模定律实验以 `docs/public/thinking-and-acting/code/scaling-law-lab.py` 为唯一源码（需要 `torch`、`tokenizers`，5 个种子约 20 分钟，结果缓存在 `.cache/` 可续跑）；在仓库根目录运行 `TINYLLM_DATA=docs/public/tinyllm/data/tang-poems.jsonl python docs/public/thinking-and-acting/code/scaling-law-lab.py --export scripts/data/thinking-acting/scaling-law-lab.json` 更新汇总（不设 `TINYLLM_DATA` 会从网站重新下载语料），再用 `--only kaplan` / `--only chinchilla` 重绘配图。正文里的输出块来自这次运行，改了脚本要重跑并核对。
+
+《思考与行动之间》专题一的实验：1.2、1.3 各有一个只需 `torch` 的独立脚本（`flashattention.py`、`flashattention-2-4.py`，几秒钟，`--export` 更新 `scripts/data/thinking-acting/` 下同名 JSON）；1.6 的真实模型实验 `attention-sink.py` 需要 `torch safetensors tokenizers huggingface_hub`，下载 EleutherAI/pythia-160m，自写 GPT-NeoX 前向以便改注意力掩码。1.4–1.9 共用 `docs/public/thinking-and-acting/code/attention-lab.py`（按字建模的唐诗小模型，`--part kv|rope|sink|linear|sparse|hybrid`，全部约 2.5 小时；结果与训练到一半的状态缓存在 `.cache/attention-lab/`，可用 `--max-seconds` 分段续跑）；在仓库根目录用 `TINYLLM_DATA=docs/public/tinyllm/data/tang-poems.jsonl python docs/public/thinking-and-acting/code/attention-lab.py --part <章> --export scripts/data/thinking-acting/attention-lab.json` 按章合并更新汇总，再用对应的 `--only` 重绘配图。正文输出块来自这些运行，改了脚本要重跑并核对。
 
 《思考与行动之间》的 Hy-Memory 接入实验以 `docs/public/thinking-and-acting/code/hy-memory-agent.py` 为唯一源码，运行 `python scripts/build-hy-memory-agent.py` 执行离线 SDK 流程并生成 notebook、预览页、逐题 JSON 和正文结果表；`--check` 重跑并核对源码与关键成绩，忽略随机 SDK ID 和时间样本差异。构建环境需要 `hy-memory==2.0.17 nbformat nbclient ipykernel`。运行 `python scripts/generate-thinking-acting-figures.py --only hy-memory` 刷新配图；作者基准数据和本地 fixture 结果分开读取、标注，默认不调用真实模型。
 

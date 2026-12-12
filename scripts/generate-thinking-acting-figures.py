@@ -9,6 +9,8 @@ Run from any directory: python scripts/generate-thinking-acting-figures.py
   --only scaling        只生成 2.0 Scaling Law 导读的配图（数据图需要 matplotlib）
   --only kaplan         只生成 2.2 Kaplan 规模定律的配图（数据图需要 matplotlib）
   --only chinchilla     只生成 2.4 Chinchilla 的配图（数据图需要 matplotlib）
+  --only flash / flash2 / kv / rope / sink / linear / sparse / hybrid
+                        专题一 1.2–1.9 的配图，实现在 scripts/thinking-acting-attention-figures.py
 Figures are written to docs/public/thinking-and-acting/figures/.
 
 2.1 GPT-2：论文数字转录在 scripts/data/thinking-acting/gpt2-paper.json；
@@ -1892,7 +1894,8 @@ def hy_memory_agent_eval():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem", "hy-memory", "gpt2", "scaling", "kaplan", "chinchilla"])
+    attention = ["flash", "flash2", "kv", "rope", "sink", "linear", "sparse", "hybrid"]
+    parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem", "hy-memory", "gpt2", "scaling", "kaplan", "chinchilla", *attention])
     args = parser.parse_args()
     if args.only in (None, "transformer"):
         transformer_n_vs_d()
@@ -1911,6 +1914,13 @@ def main():
         kaplan_figures()
     if args.only in (None, "chinchilla"):
         chinchilla_figures()
+    if args.only is None or args.only in attention:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("attention_figures", Path(__file__).with_name("thinking-acting-attention-figures.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        for name in ([args.only] if args.only else attention):
+            mod.FIGURES[name]()
 
 
 if __name__ == "__main__":

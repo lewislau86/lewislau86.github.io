@@ -9,7 +9,7 @@ const props = withDefaults(defineProps<{ active?: number; label?: string }>(), {
 
 // 每个专题已成文的章节；新章节成文后在这里登记，顺序与 thinking-and-acting-sidebar.json 一致。
 const parts = [
-  { name: '注意力机制', written: ['1.1 Transformer'] },
+  { name: '注意力机制', written: ['1.1 Transformer', '1.2 FlashAttention', '1.3 FlashAttention 2–4', '1.4 MQA/GQA/MLA', '1.5 RoPE/YaRN', '1.6 汇聚与门控', '1.7 线性注意力', '1.8 稀疏注意力', '1.9 混合架构'] },
   { name: 'Scaling Law 与规模化', written: ['2.0 导读', '2.1 GPT-2', '2.2 Kaplan', '2.4 Chinchilla'] },
   { name: '推理模型', written: [] as string[] },
   { name: 'Agent 行动与反馈', written: [] as string[] },

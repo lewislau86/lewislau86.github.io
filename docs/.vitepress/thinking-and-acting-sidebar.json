@@ -21,28 +21,36 @@
         "link": "/thinking-and-acting/transformer"
       },
       {
-        "text": "1.2 · FlashAttention：精确注意力与显存读写（规划中）"
+        "text": "1.2 · FlashAttention：精确注意力与显存读写",
+        "link": "/thinking-and-acting/flashattention"
       },
       {
-        "text": "1.3 · FlashAttention 2–4：并行与硬件协同（规划中）"
+        "text": "1.3 · FlashAttention 2–4：并行与硬件协同",
+        "link": "/thinking-and-acting/flashattention-2-4"
       },
       {
-        "text": "1.4 · KV 缓存瘦身：MQA、GQA 与 MLA（规划中）"
+        "text": "1.4 · KV 缓存瘦身：MQA、GQA 与 MLA",
+        "link": "/thinking-and-acting/mqa-gqa-mla"
       },
       {
-        "text": "1.5 · 位置编码与长上下文：RoPE 与 YaRN（规划中）"
+        "text": "1.5 · 位置编码与长上下文：RoPE 与 YaRN",
+        "link": "/thinking-and-acting/rope-yarn"
       },
       {
-        "text": "1.6 · 注意力汇聚与门控：attention sink 与 Gated Attention（规划中）"
+        "text": "1.6 · 注意力汇聚与门控：attention sink 与 Gated Attention",
+        "link": "/thinking-and-acting/attention-sink-gating"
       },
       {
-        "text": "1.7 · 线性注意力与状态空间：Mamba-2 与 Gated DeltaNet（规划中）"
+        "text": "1.7 · 线性注意力与状态空间：Mamba-2 与 Gated DeltaNet",
+        "link": "/thinking-and-acting/linear-attention"
       },
       {
-        "text": "1.8 · 可训练稀疏注意力：NSA、DSA 与 DeepSeek-V4（规划中）"
+        "text": "1.8 · 可训练稀疏注意力：NSA、DSA 与 DeepSeek-V4",
+        "link": "/thinking-and-acting/sparse-attention"
       },
       {
-        "text": "1.9 · 混合架构：全注意力、线性与稀疏层怎样搭配（规划中）"
+        "text": "1.9 · 混合架构：全注意力、线性与稀疏层怎样搭配",
+        "link": "/thinking-and-acting/hybrid-attention"
       }
     ]
   },
