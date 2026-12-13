@@ -1,12 +1,12 @@
 ---
-title: "第 5.1 章：Agent 记忆——笔记、做梦与记忆层级"
+title: "第 6.1 章：Agent 记忆——笔记、做梦与记忆层级"
 description: "精读 Anthropic《The components of agent memory》：记忆为什么是预测，四层记忆各管什么，离线“做梦”如何纠错、建 wiki、控制注入层，以及这些实验能证明到哪里。"
 pageClass: tinyllm-course
 ---
 
-# 第 5.1 章：Agent 记忆——笔记、做梦与记忆层级
+# 第 6.1 章：Agent 记忆——笔记、做梦与记忆层级
 
-[全书总览](./index.md) · [下一章：5.2 Claude Code、Codex 与 ChatGPT 的记忆](./claude-code-memory.md)
+[全书总览](./index.md) · [下一章：6.2 Claude Code、Codex 与 ChatGPT 的记忆](./claude-code-memory.md)
 
 ::: tip 本章学习目标
 读完后，你能画出 Agent 记忆的四层结构，说清每一层由谁写、何时写、出错会怎样；能用原文的实验数据解释“记得多不等于记得好”“规定写法反而有害”“wiki 何时值得建”；还能区分这篇文章证明了什么、只展示了什么。
@@ -16,7 +16,7 @@ pageClass: tinyllm-course
 **资料与读法**　原文的案例和数据随各节展开。图中标注“推算”的数值由本站根据原始数据计算。实验结果引自 Lance Martin 的 [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)，本文未做复现。
 :::
 
-<ThinkingActingMap :active="4" label="本章：5.1 Agent 记忆" />
+<ThinkingActingMap :active="5" label="本章：6.1 Agent 记忆" />
 
 电影《记忆碎片》的主角每隔几分钟就会忘掉刚发生的事。他靠拍立得照片、便条和身上的文身活下去——每一张便条，都是过去的自己写给未来的自己的指令。这套系统能让他追查线索，也能把他引向灾难：只要一张照片背面写错了一句话，他就会毫不怀疑地照着做，并且把之后看到的一切都解释成“果然如此”。
 
@@ -215,7 +215,7 @@ Agent 的会话原文可以保留在只追加的日志里，让复核者看到�
 - **错误会被广播。** 一条写错的笔记一旦进入注入层，就会被带进每一次会话——Mt. Moon 的错误如果在这一层，影响的就不止一次运行。
 - **加载了不等于会照做。** Claude Code 的文档提醒，指令文件越长，模型的遵循度越低。
 
-所以做梦在这一层的主要工作是“减肥”：把细节下放到更低的层级，只在顶层留下链接。Claude Code 的 auto memory 用 `MEMORY.md` 的开头做索引。加载上限以及模型怎样沿着索引找笔记，见[下一章 5.2 的产品对照](./claude-code-memory.md)。
+所以做梦在这一层的主要工作是“减肥”：把细节下放到更低的层级，只在顶层留下链接。Claude Code 的 auto memory 用 `MEMORY.md` 的开头做索引。加载上限以及模型怎样沿着索引找笔记，见[下一章 6.2 的产品对照](./claude-code-memory.md)。
 
 用书来比喻：注入层应该是目录页，不是全书。用缓存来比喻：它是一级缓存，容量最小、命中最频繁，什么该留在这里，由访问频率决定。原文结尾提到“按记忆被访问的频繁程度调节做梦节奏”，和缓存的替换策略是同一个思路。
 
@@ -235,7 +235,7 @@ Agent 的会话原文可以保留在只追加的日志里，让复核者看到�
 
 第二，<strong>多 Agent 写同一份记忆，是并发问题，不只是提示词问题。</strong>单写者、按页分片，是分布式系统里最朴素也最可靠的解法。
 
-第三，新的指令不是人写的，而是 Claude 在一个“反思失败 → 修改指令 → 重建 wiki”的循环里自己找到的。这与本书规划中的 Reflexion 一章（4.2）、以及专题六的自我改进直接相连：模型不只在改进答案，也在改进**组织记忆的方法**。
+第三，新的指令不是人写的，而是 Claude 在一个“反思失败 → 修改指令 → 重建 wiki”的循环里自己找到的。这与本书规划中的 Reflexion 一章（5.2）、以及专题七的自我改进直接相连：模型不只在改进答案，也在改进**组织记忆的方法**。
 
 需要注意，这次修改同时改了两样东西（写入分工和逐字引用），原文没有分别测量各自的贡献；而且只是一个任务、57 个评分事实。
 
@@ -352,7 +352,7 @@ Agent 记忆不是一个“存储”问题，而是一个“预测”问题：�
 - Lance Martin，[The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)，Anthropic，2026 年 11 月 6 日。原文图由 Monika Tuchowska 绘制，Claude Plays Pokémon 项目的贡献者见原文致谢。
 - Lin 等，[Sleep-time Compute: Beyond Inference Scaling at Test-time](https://arxiv.org/abs/2504.13171)，2025——“利用空闲时间重组上下文”的出处。
 - McClelland、McNaughton、O'Reilly，[Why there are complementary learning systems in the hippocampus and neocortex](https://stanford.edu/~jlmcc/papers/McCMcNaughtonOReilly95.pdf)，1995——海马体快速记录、新皮层缓慢巩固的经典理论。
-- Shinn 等，[Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366)，2023——用语言反思作为记忆，本书专题四规划中的一章（4.2）。
+- Shinn 等，[Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366)，2023——用语言反思作为记忆，本书专题五规划中的一章（5.2）。
 - Park 等，[Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442)，2023——记忆流、反思与检索的早期设计。
 - Packer 等，[MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/abs/2310.08560)，2023——把上下文当内存、外部存储当磁盘的分层记忆。
 - Andrej Karpathy 关于 wiki 式知识库的 [GitHub Gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)——原文在介绍 wiki 表征时引用。
@@ -360,4 +360,4 @@ Agent 记忆不是一个“存储”问题，而是一个“预测”问题：�
 - 动手实践：[做梦入门 cookbook](https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow)、[知识 wiki 示例](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki)；本站 Learn Agent by Rust 的[跨会话记忆](/learn-agent-rust/memory)、[上下文压缩](/learn-agent-rust/context-compaction)、[RAG：检索、证据与回答](/learn-agent-rust/retrieval-augmented-generation)。
 - 本章配图由 [`scripts/generate-thinking-acting-figures.py`](https://github.com/lewislau86/lewislau86.github.io/blob/master/scripts/generate-thinking-acting-figures.py) 生成，数据见 [`scripts/data/thinking-acting/agent-memory-official.json`](https://github.com/lewislau86/lewislau86.github.io/blob/master/scripts/data/thinking-acting/agent-memory-official.json)。
 
-[返回全书总览](./index.md) · [下一章：5.2 Claude Code、Codex 与 ChatGPT 的记忆](./claude-code-memory.md)
+[返回全书总览](./index.md) · [下一章：6.2 Claude Code、Codex 与 ChatGPT 的记忆](./claude-code-memory.md)

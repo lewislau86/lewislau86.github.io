@@ -9,8 +9,8 @@ Run from any directory: python scripts/generate-thinking-acting-figures.py
   --only scaling        只生成 2.0 Scaling Law 导读的配图（数据图需要 matplotlib）
   --only kaplan         只生成 2.2 Kaplan 规模定律的配图（数据图需要 matplotlib）
   --only chinchilla     只生成 2.4 Chinchilla 的配图（数据图需要 matplotlib）
-  --only flash / flash2 / kv / rope / sink / linear / sparse / hybrid
-                        专题一 1.2–1.9 的配图，实现在 scripts/thinking-acting-attention-figures.py
+  --only math / flash / flash2 / kv / rope / sink / linear / sparse / hybrid
+                        专题一 1.0、1.2–1.9 的配图，实现在 scripts/thinking-acting-attention-figures.py
 Figures are written to docs/public/thinking-and-acting/figures/.
 
 2.1 GPT-2：论文数字转录在 scripts/data/thinking-acting/gpt2-paper.json；
@@ -1894,7 +1894,7 @@ def hy_memory_agent_eval():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    attention = ["flash", "flash2", "kv", "rope", "sink", "linear", "sparse", "hybrid"]
+    attention = ["math", "flash", "flash2", "kv", "rope", "sink", "linear", "sparse", "hybrid", "kvc", "kvs", "heads", "numerics", "frontier", "arch"]
     parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem", "hy-memory", "gpt2", "scaling", "kaplan", "chinchilla", *attention])
     args = parser.parse_args()
     if args.only in (None, "transformer"):

@@ -6527,6 +6527,51 @@ def residual_scaling():
               f"峰值 1e-2 时 {sum(tr['0.01|False']) / 3:.3f} 对 {sum(tr['0.01|True']) / 3:.3f}，峰值 3e-3 时 {sum(tr['0.003|False']) / 3:.3f} 对 {sum(tr['0.003|True']) / 3:.3f}。")
 
 
+# ---------- 第 45 章：KV 缓存压缩 ----------
+
+def kv_compress_results():
+    src = DATA / "tinyllm-kv-compression-log.json"
+    if not src.exists():
+        print("skip kv-compression figures: run scripts/build-tinyllm-code.py kv-compression to create", src)
+        return
+    log = json.loads(src.read_text(encoding="utf-8"))
+    fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(14.5, 4.6), layout="constrained",
+                                     gridspec_kw={"width_ratios": [1.15, 1, 0.9]})
+    names = list(log["quant"])
+    vals = [log["quant"][n] for n in names]
+    a1.bar(range(len(names)), vals, color=[TEAL if "KIVI" in n else ORANGE for n in names])
+    for i, v in enumerate(vals):
+        a1.text(i, v + 0.002, f"{v:+.4f}", ha="center", fontsize=10)
+    a1.set_xticks(range(len(names)), [n.replace(" ", "\n", 1).replace(" + ", "\n+") for n in names], fontsize=10)
+    a1.set_ylabel("验证损失比原模型多出")
+    a1.set_title("量化：INT2 时残差窗口和按通道分组都有用", fontsize=13)
+    a1.grid(axis="y", alpha=0.3)
+    budgets = [32, 16, 8]
+    for how, c, m in (("最近", BLUE, "o-"), ("StreamingLLM", GRAY, "s-"), ("H2O", RED, "^-")):
+        a2.plot(budgets, [log["evict"][f"{how}|{b}"] for b in budgets], m, color=c, lw=2, label=how)
+    a2.set_xticks(budgets)
+    a2.invert_xaxis()
+    a2.set_xlabel("每个 query 最多看几个 key（上下文 64）")
+    a2.set_ylabel("验证损失比原模型多出")
+    a2.set_title("淘汰：预算越小，最近的 token 越要紧", fontsize=13)
+    a2.legend(fontsize=11)
+    a2.grid(alpha=0.3)
+    share = log["share"]
+    labels = ["CLA\n（训练）", "GQA\n（训练）", "不训练\n直接借用"]
+    sv = [share["CLA：第 1、3 层共享上一层"], share["GQA：每层 2 组 K、V"], share["不训练，直接借用上一层"]]
+    a3.bar(range(3), sv, color=[TEAL, BLUE, RED])
+    for i, v in enumerate(sv):
+        a3.text(i, v + 0.015, f"{v:+.3f}", ha="center", fontsize=10.5)
+    a3.set_xticks(range(3), labels, fontsize=11)
+    a3.set_ylabel("验证损失比基线多出")
+    a3.set_title("缓存减半：训练出来的几乎不掉", fontsize=13)
+    a3.grid(axis="y", alpha=0.3)
+    save_plot(fig, "kv-compress-results.svg", "TinyLLM 上的 KV 缓存压缩：量化、淘汰与跨层共享",
+              "左：KV 量化后验证损失的增量，INT8 为 0，INT4 按 token 0.0009、KIVI 0.0003，INT2 按 token 0.080、加残差窗口 0.019、KIVI 0.009。"
+              "中：每个 query 最多看 32、16、8 个 key 时三种淘汰方法的损失增量，预算 8 时最近窗口 0.040、StreamingLLM 0.084、H2O 0.350。"
+              "右：缓存减半的三种做法，训练出来的 CLA 和 GQA 比基线只多 0.01，不训练直接借用上一层的 K、V 多 0.705。")
+
+
 # ---------- matplotlib 公共设置 ----------
 
 def configure_plots():
@@ -6675,7 +6720,7 @@ def main():
                quant_levels, quant_granularity, quant_outliers,
                spec_round, spec_rejection, spec_gamma,
                batch_layouts, batch_timeline, batch_chunked, batch_tradeoff,
-               kv_layouts, kv_sharing, kv_waste, kv_prefix_eviction,
+               kv_layouts, kv_sharing, kv_waste, kv_prefix_eviction, kv_compress_results,
                io_ablation, io_routing, io_server,
                anneal_fork, anneal_mix, anneal_length_soup,
                lc_task, lc_turns, lc_results, lc_deps,

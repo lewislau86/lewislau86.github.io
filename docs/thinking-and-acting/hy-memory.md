@@ -1,24 +1,24 @@
 ---
-title: "第 5.4 章：Hy-Memory——记忆演化与写入学习"
+title: "第 6.4 章：Hy-Memory——记忆演化与写入学习"
 description: "研读 Hy-Memory 的记忆演化与写入学习，运行带工具的 Agent 接入实验，区分记忆问答与 CMB 代码执行基准；附 Python 脚本、notebook 和评估结果。"
 pageClass: tinyllm-course
 ---
 
-# 第 5.4 章：Hy-Memory——记忆演化与写入学习
+# 第 6.4 章：Hy-Memory——记忆演化与写入学习
 
-[全书总览](./index.md) · [上一章：5.3 MindMem，角色从记得到用上](./mindmem.md) · [回看 5.1：Agent 记忆](./agent-memory.md)
+[全书总览](./index.md) · [上一章：6.3 MindMem，角色从记得到用上](./mindmem.md) · [回看 5.1：Agent 记忆](./agent-memory.md)
 
 ::: tip 本章学习目标
 读完后，你能解释为什么更新记忆时要保留旧状态，画出 DCPM 的在线写入与离线归纳两条路径；能区分 Hy-Memory 的框架、写入模型和 MemHub 应用；还能说清第二篇论文怎样给一次记忆写入分配奖励，以及主结果尚未验证哪些判断；还会接入带工具的 Agent，运行小型评估并区分 QA 与代码执行基准。
 
-**前置**　先读[第 5.1 章的四层记忆结构](./agent-memory.md)。[第 5.3 章 MindMem](./mindmem.md)讨论“已经存下的东西怎样用上”，本章接着追问“最初怎样存，才给以后的使用留下机会”。
+**前置**　先读[第 6.1 章的四层记忆结构](./agent-memory.md)。[第 6.3 章 MindMem](./mindmem.md)讨论“已经存下的东西怎样用上”，本章接着追问“最初怎样存，才给以后的使用留下机会”。
 
 **资料与读法**　依据两篇原始论文：[DCPM（arXiv 2606.09483，2026 年 6 月 8 日 v1）](https://arxiv.org/html/2606.09483v1)与[记忆写入模型技术报告（arXiv 2610.22196，2026 年 10 月 15 日 v1）](https://arxiv.org/html/2610.22196v1)，并对照[官网](https://memory.hunyuan.tencent.com/)和[官方开源仓库](https://github.com/Tencent-Hunyuan/Hy-Memory)。代码阅读固定在提交 [`d8138b5`](https://github.com/Tencent-Hunyuan/Hy-Memory/tree/d8138b501a755f662a024f7e8eb879613eabf1d3)，核对日期为 **2026 年 12 月 10 日**。本章论文成绩均为作者报告，本站未训练模型、未复现官方基准，也未安装 MemHub、OpenClaw 或 Hermes 插件。第 12–14 节另提供实际运行的 `hy-memory==2.0.17` 离线实验：存储与检索使用真实 SDK，embedding 与回答器使用规则替身。两类结果分别标注。示意例子由本站编写，配图由脚本生成。
 
 **实践入口**　[运行与下载 notebook](./notebooks/hy-memory-agent.md) · <a href="/thinking-and-acting/code/hy-memory-agent.py" download>完整 Python 脚本</a>。想先接 Agent，可跳到[第 11 节](#agent-integration)。
 :::
 
-<ThinkingActingMap :active="4" label="本章：5.4 Hy-Memory 双系统与写入学习" />
+<ThinkingActingMap :active="5" label="本章：6.4 Hy-Memory 双系统与写入学习" />
 
 ## 1. 三条记忆都存下来了，回答还是错的
 
@@ -262,9 +262,9 @@ MemHub 让“共享记忆”变成一个可操作的产品问题：不同 AI 工
 
 | 阅读材料 | 把主要精力放在哪里 | 本章怎样补充它 |
 | --- | --- | --- |
-| [5.1 Agent 记忆](./agent-memory.md) | 原始记录、笔记、表征与注入上下文，后台整理纠错 | DCPM 展示了修订链、证据边和离线归纳的一种具体架构 |
-| [5.2 Claude Code](./claude-code-memory.md) | 短索引、文件工具与按需读取 | Hy-Memory 将更多整理和检索流程显式放进框架 |
-| [5.3 MindMem](./mindmem.md) | 在回复前判断用户需要，沿来源取回并用上记忆 | 写入模型论文把观察点前移到“存下来的内容是否足够精确、有用” |
+| [6.1 Agent 记忆](./agent-memory.md) | 原始记录、笔记、表征与注入上下文，后台整理纠错 | DCPM 展示了修订链、证据边和离线归纳的一种具体架构 |
+| [6.2 Claude Code](./claude-code-memory.md) | 短索引、文件工具与按需读取 | Hy-Memory 将更多整理和检索流程显式放进框架 |
+| [6.3 MindMem](./mindmem.md) | 在回复前判断用户需要，沿来源取回并用上记忆 | 写入模型论文把观察点前移到“存下来的内容是否足够精确、有用” |
 
 这些路线可以共同使用一个诊断顺序：先检查原始证据有没有保存，再检查抽取与修订是否正确，然后检查召回是否给到有效证据，最后看生成器有没有用好它。若第一步就把“33 万元”写成了“讨论过预算”，后面换更强的检索器也无法从这条摘要里找回金额。
 
@@ -544,6 +544,6 @@ DCPM 的增量更集中在隐式偏好推断，符合其架构预测；写入模
 - **本章数据与配图**：[作者报告数字的转录文件](https://github.com/lewislau86/lewislau86.github.io/blob/master/scripts/data/thinking-acting/hy-memory-paper.json)、[配图生成脚本](https://github.com/lewislau86/lewislau86.github.io/blob/master/scripts/generate-thinking-acting-figures.py)。运行 `python scripts/generate-thinking-acting-figures.py --only hy-memory` 重绘；不执行上游模型或基准。
 - **继续实践**：[Learn Agent by Rust：跨会话记忆](/learn-agent-rust/memory)，用于理解存储、来源与清除的工程契约，所用框架和实验与本章不同。
 
-下一步可以返回[第 5.1 章](./agent-memory.md)，沿“原始证据 → 写入与修订 → 召回 → 使用”重新检查本专题四章的分工。
+下一步可以返回[第 6.1 章](./agent-memory.md)，沿“原始证据 → 写入与修订 → 召回 → 使用”重新检查本专题四章的分工。
 
-[返回全书总览](./index.md) · [上一章：5.3 MindMem，角色从记得到用上](./mindmem.md) · [回看 5.1：Agent 记忆](./agent-memory.md) · 下一专题：Agent 自我改进（规划中）
+[返回全书总览](./index.md) · [上一章：6.3 MindMem，角色从记得到用上](./mindmem.md) · [回看 5.1：Agent 记忆](./agent-memory.md) · 下一专题：Agent 自我改进（规划中）

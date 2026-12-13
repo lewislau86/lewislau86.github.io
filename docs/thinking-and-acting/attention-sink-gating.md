@@ -9,11 +9,11 @@ pageClass: tinyllm-course
 [全书总览](./index.md) · 上一章：[1.5 位置编码与长上下文](./rope-yarn.md) · 下一章：[1.7 线性注意力与状态空间](./linear-attention.md)
 
 ::: tip 本章学习目标
-读完后，你能说出注意力汇聚（attention sink）是什么、StreamingLLM 用它解释了窗口注意力为什么会崩、又怎样只留 4 个 token 就修好；能用 softmax 必须归一这一点解释汇聚的来历，并说出 Gu 等人发现的出现条件；能比较几种“让注意力可以什么都不看”的做法（汇聚 token、softmax 加一、可学习的分母偏置、输出门），说清门控注意力的证据和边界；还能说出这个机制在 2025–2026 年的模型里出现在哪里。
+读完后，你能说出注意力汇聚（attention sink）是什么、StreamingLLM 用它解释了窗口注意力为什么会崩、又怎样只留 4 个 token 就修好；能用 softmax 必须归一这一点解释汇聚的来历，并说出 Gu 等人发现的出现条件；能比较几种“让注意力可以什么都不看”的做法（汇聚 token、softmax 加一、可学习的分母偏置、输出门），说清门控注意力的证据和边界；还能说出这个机制在 2025–2026 年的模型里出现在哪里，以及注意力 logit 失控时 QK-Norm、软上限、QK-Clip 各在哪里下手。
 
 **前置：** 读过[第 1.5 章](./rope-yarn.md)。巨大激活与数值问题的工程故事见 [TinyLLM 附录：数值问题](/tinyllm/incidents-numerics)。
 
-**实践方式：** 对照 [StreamingLLM](https://arxiv.org/abs/2309.17453)（arXiv v4）、[When Attention Sink Emerges](https://arxiv.org/abs/2410.10781)（arXiv v2）、[Massive Activations](https://arxiv.org/abs/2402.17762)（arXiv v2）、[Gated Attention for LLMs](https://arxiv.org/abs/2505.06708)（arXiv v1）阅读。本章有两份代码：<a href="/thinking-and-acting/code/attention-sink.py" download>attention-sink.py</a> 在预训练好的 Pythia-160M 上做实验（需要 `torch safetensors tokenizers huggingface_hub`，第一次运行下载约 330MB，约 2 分钟）；<a href="/thinking-and-acting/code/attention-lab.py" download>attention-lab.py</a> 的 `--part sink` 在唐诗小模型上比较三种注意力（约 10 分钟，复用第 1.4 章的基线）。
+**实践方式：** 对照 [StreamingLLM](https://arxiv.org/abs/2309.17453)（arXiv v4）、[When Attention Sink Emerges](https://arxiv.org/abs/2410.10781)（arXiv v2）、[Massive Activations](https://arxiv.org/abs/2402.17762)（arXiv v2）、[Gated Attention for LLMs](https://arxiv.org/abs/2505.06708)（arXiv v1）阅读。本章有两份代码：<a href="/thinking-and-acting/code/attention-sink.py" download>attention-sink.py</a> 在预训练好的 Pythia-160M 上做实验（需要 `torch safetensors tokenizers huggingface_hub`，第一次运行下载约 330MB，约 2 分钟）；<a href="/thinking-and-acting/code/attention-lab.py" download>attention-lab.py</a> 的 `--part sink` 在唐诗小模型上比较三种注意力（约 10 分钟，复用第 1.4 章的基线），`--part numerics` 比较大学习率下的 QK-Norm 与软上限（约 15 分钟）。
 :::
 
 <ThinkingActingMap :active="0" label="本章：1.6 注意力汇聚与门控" />
@@ -170,7 +170,7 @@ Sun 等的“巨大激活”提供了另一面：把那几个巨大的数置零�
 本站的小模型（第 1.4 章的基线，3 个种子）一共只看了约 250 万个字。在 Gu 等的默认设置（6000 万参数、学习率 4e-4）下，汇聚在约 10 亿到 20 亿个 token 之后出现，我们差了将近三个数量级。量一下：
 
 ::: info 本节代码
-下面的代码块截取自 <a href="/thinking-and-acting/code/attention-lab.py" download>attention-lab.py</a>（`--part sink`），模型结构见[第 1.4 章 §2](./mqa-gqa-mla.md)。
+下面的代码块截取自 <a href="/thinking-and-acting/code/attention-lab.py" download>attention-lab.py</a>（`--part sink`、`--part numerics`），模型结构见[第 1.4 章 §2](./mqa-gqa-mla.md)。
 :::
 
 <<< @/public/thinking-and-acting/code/attention-lab.py#sink-variants
@@ -241,7 +241,55 @@ $X$ 是进入注意力之前的（归一化后的）隐藏状态。
 
 回到上面的表：输出门让残差流最大值从 25.1 降到 18.1（约 28%），和论文的方向一致；句号上的注意力只从 34.7% 降到 30.3%；验证损失反而高了 0.023（三个种子的范围有重叠）。在一个没有大汇聚、也没有训练不稳定的小模型上，门能改善的东西本来就很少。论文的收益出现在 4000 亿 token、汇聚已经吃掉 46.7% 注意力的模型上，我们的实验没有能力检验那个区间。
 
-## 5. 用 2026 年的眼光核对
+## 5. 另一种失控：注意力 logit 的数值稳定
+
+汇聚是模型“没事可做”时的习惯，注意力还有一种更危险的失控：**分数本身越长越大**。$q\cdot k/\sqrt d$ 一旦长到几千上万，softmax 就退化成 one-hot，梯度几乎消失，训练随之发散。这条线索和汇聚、巨大激活一样，都在讨论“注意力分数的尺度由谁来管”。
+
+### 论证：从“归一化 q、k”到“裁剪权重”
+
+| 年份 | 谁 | 问题 | 做法 |
+| --- | --- | --- | --- |
+| 2023 | ViT-22B（Dehghani 等） | 约 8B 参数时训练几千步后发散，注意力 logit 超过 50000 | 打分前对 q、k 各做 LayerNorm（QK-Norm） |
+| 2023 | Wortsman 等 | 小模型在大学习率下复现同样的失控；logit 超过 1e4 的运行全部发散 | QK-Norm（另用 z-loss 管输出 logits） |
+| 2024 | Gemma 2 | 同上 | 软上限 $s \mapsto 50\tanh(s/50)$（最终输出用 30） |
+| 2024–25 | OLMo 2、Gemma 3、Qwen3 | 同上 | 改用 QK-Norm（Gemma 3 的原话是“用 QK-norm 取代 Gemma 2 的软上限”） |
+| 2025 | Kimi K2 | Muon 优化器下 logit 更容易爆（中等规模实验很快超过 1000）；MLA 推理时不显式存每头的 K，用不了 QK-Norm | QK-Clip：每步更新后，某个头的最大 logit 超过 $\tau=100$，就按比例缩小它的 $W_q$、$W_k$ |
+| 2026 | GLM-5 | MLA + Muon | Muon Split：按头分别正交化，不再裁剪 |
+| 2026 | DeepSeek-V4 | 同上 | 对 q 和唯一的压缩 KV 头直接做 RMSNorm，明确说不用 QK-Clip |
+
+Wortsman 等给出的机制是：logit 增长来自 q、k 的**长度**变大，而不是方向更对齐；logit 对参数的大小是二次的，所以学习率一大就容易越界，而且模型越大，越界的学习率越小。三种做法管的位置不同：QK-Norm 在打分之前把 q、k 拉回固定尺度；软上限只在打分之后把结果压进 $\pm c$；QK-Clip 直接改权重本身。Kimi K2 的论文对软上限的批评是：它截住的是 logit，可截之前的点积照样能无限增长。
+
+### 在唐诗小模型上
+
+同样的 4 层模型，把峰值学习率从默认的 3e-3 调大到 3e-2 和 1e-1（[TinyLLM 第 25 章](/tinyllm/large-model-stability)用另一个代理模型做过更细的扫描，这里补上软上限一组）：
+
+<<< @/public/thinking-and-acting/code/attention-lab.py#numerics
+
+```text
+不做处理    学习率 0.003  验证损失 4.446   注意力 logit 最大绝对值    37.0
+不做处理    学习率 0.03   验证损失 5.215   注意力 logit 最大绝对值  2115.9
+不做处理    学习率 0.1    验证损失 5.627   注意力 logit 最大绝对值 17041.8
+QK-Norm 学习率 0.003  验证损失 4.447   注意力 logit 最大绝对值     7.7
+QK-Norm 学习率 0.03   验证损失 4.523   注意力 logit 最大绝对值    24.5
+QK-Norm 学习率 0.1    验证损失 4.544   注意力 logit 最大绝对值    33.0
+软上限 50  学习率 0.003  验证损失 4.446   注意力 logit 最大绝对值    39.7
+软上限 50  学习率 0.03   验证损失 4.681   注意力 logit 最大绝对值   491.2
+软上限 50  学习率 0.1    验证损失 5.010   注意力 logit 最大绝对值  6193.1
+```
+
+![左：学习率从 3e-3 调到 1e-1，不做处理时验证损失从 4.45 坏到 5.63，QK-Norm 只到 4.54，软上限 5.01；右：注意力 logit 最大绝对值，不做处理时从 37 涨到 17042，QK-Norm 压在 33，软上限截之前仍有 6193](/thinking-and-acting/figures/numerics-lab-results.svg)
+
+**怎么读这张图：** 右图是对数坐标；软上限那条线记录的是截之前的值，softmax 实际看到的都在 50 以内。
+
+三组结果正好对应上表的三种思路：
+
+- **不做处理**：学习率调到 0.1，最大 logit 从 37 涨到 17042，验证损失从 4.446 坏到 5.627。一个 100 万参数的模型就能复现 ViT-22B 的现象，这正是 Wortsman 等的论点。
+- **QK-Norm**：同样的学习率下，最大 logit 只有 33，损失 4.544，几乎不受学习率影响；默认学习率下和不做处理一样（4.447 对 4.446）。它的价值是拓宽能用的学习率范围，不是让最佳点更好。
+- **软上限**：比不做处理好（5.010 对 5.627），但不如 QK-Norm；记录的是软上限之前的值，最大仍有 6193。softmax 看到的分数被截在 50 以内，可 q、k 本身照样在长大，这正是 Kimi K2 那句批评。软上限还有一个工程代价：它要在内核里、softmax 之前多做一步，Gemma 2 发布时与 FlashAttention 不兼容（Hugging Face 的发布博客），到 2026 年 transformers 还因为 SDPA 路径悄悄忽略软上限而专门移除了这类模型的 SDPA 支持。QK-Norm 发生在内核之前，没有这个负担。
+
+QK-Clip 的出现说明这个问题没有一劳永逸的答案：换了优化器（Muon）、换了注意力结构（MLA），默认做法就可能失效，得重新找一个能下手的位置。Kimi K2 报告，15.5 万亿 token 的预训练里，前 7 万步有 12.7% 的头至少被裁过一次，之后所有头的最大 logit 自己回落到 100 以下，裁剪不再触发，全程没有一次损失尖峰。
+
+## 6. 用 2026 年的眼光核对
 
 | 判断 | 出处 | 后来 | 结果 |
 | --- | --- | --- | --- |
@@ -251,12 +299,13 @@ $X$ 是进入注意力之前的（归一化后的）隐藏状态。
 | 巨大激活是固定的偏置，和汇聚互为表里 | Sun 等 §3–4 | 门控注意力的 G2 让巨大激活大幅下降（1053→125），汇聚却还在；2026 年的工作认为两者同时出现主要是 pre-norm 结构的副产品 | 被修正 |
 | 汇聚在足够的训练后才出现，根源是归一化 | Gu 等 | 本章小模型训练量少三个数量级，没有长出首位汇聚 | 与本章一致 |
 | 输出门让模型“没有汇聚”、训练更稳、长上下文更好 | Qiu 等 | Qwen3-Next、Qwen3.5 的全局注意力层采用输出门；Kimi Linear 在 KDA 层加了低秩输出门，Kimi K3 的 MLA 层称为 Gated MLA；2026 年有工作发现门去掉了一类汇聚却增加了另一类 | 被生产采用，“无汇聚”需要限定 |
+| 注意力 logit 失控可以靠 QK-Norm 解决 | ViT-22B、Wortsman 等 | Gemma 3、OLMo 2、Qwen3 采用；MLA + Muon 下失效，出现 QK-Clip（Kimi K2）、Muon Split（GLM-5）、对压缩 KV 直接归一化（DeepSeek-V4）；本章小模型上 QK-Norm 把 0.1 学习率下的最大 logit 从 17042 压到 33 | 应验，但随优化器和结构换做法 |
 
 还有一种相反的看法值得记下：Barbero 等（2025）认为汇聚是有用的，它防止深层网络里信息被过度混合。如果是这样，门控注意力“去掉汇聚”不是治病，而是给了模型一个更好的办法来做同一件事：不必找一个 token 当垃圾桶，可以直接把不需要的输出关掉。
 
-## 6. 和这本书的关系
+## 7. 和这本书的关系
 
-一个连续工作几小时的 Agent，上下文迟早要超出模型的窗口。StreamingLLM 说明了一件事：只要不打乱模型的“注意力账本”，扔掉中间的 token 不会让模型崩溃；但它同时提醒，不崩不等于记得。被踢出窗口的东西就是没了，要找回来，得靠外部记忆（专题五）或者第 1.8 章那种“按需把旧 token 挑回来”的稀疏注意力。
+一个连续工作几小时的 Agent，上下文迟早要超出模型的窗口。StreamingLLM 说明了一件事：只要不打乱模型的“注意力账本”，扔掉中间的 token 不会让模型崩溃；但它同时提醒，不崩不等于记得。被踢出窗口的东西就是没了，要找回来，得靠外部记忆（专题六）或者第 1.8 章那种“按需把旧 token 挑回来”的稀疏注意力。
 
 汇聚也把前几章串了起来：它造成的巨大激活是低精度（第 1.3 章的 FP8）要对付的离群值；Qwen 的门控实验里，没有汇聚的模型在 YaRN 扩展后的长上下文上好得多（第 1.5 章）；第 1.9 章的混合架构里，那几层必须保留的全局注意力，正是今天加门最多的地方。
 
@@ -265,6 +314,7 @@ $X$ 是进入注意力之前的（归一化后的）隐藏状态。
 - **“StreamingLLM 让模型拥有无限长的上下文。”** 它让模型在无限长的输入上不崩，但窗口外的信息就是丢了，答案在缓存外时准确率为 0。
 - **“汇聚是 softmax 特有的。”** Gu 等发现归一化的 sigmoid 注意力同样有汇聚，不归一化才没有。
 - **“去掉巨大激活就去掉了汇聚。”** 门控注意力论文里，有的门去掉了巨大激活，汇聚却还在。
+- **“软上限把 logit 截在 50 以内，问题就解决了。”** 它截的是 softmax 看到的分数，q、k 本身照样在长大；本章 0.1 学习率下截之前的最大值仍有 6193，损失也明显差于 QK-Norm。
 - **“小模型上门控没用，说明论文夸大了。”** 本章的小模型训练量少三个数量级，没有长出大汇聚，门能改善的东西本来就少；这只说明效果依赖规模，不构成反证。
 :::
 
@@ -275,6 +325,8 @@ $X$ 是进入注意力之前的（归一化后的）隐藏状态。
 汇聚要经过足够的训练才长出来。本站的小模型只看了约 250 万个字，第一个位置上没有汇聚，注意力转而集中到句号和 `<bos>` 上（占 10.4% 的字拿走 34.7% 的注意力）。
 
 “让注意力可以什么都不看”有好几种做法，从 softmax 加一、汇聚 token，到 gpt-oss 的分母偏置和 Qwen 的输出门。门控注意力在 15B MoE 上把第 1 个 token 的注意力从 46.7% 降到 4.8% 并改善困惑度，在 1.7B 稠密模型上还让大学习率训练不再发散、YaRN 外推后的长上下文明显更好，已被 Qwen、Kimi 的混合模型采用；在本站的小模型上，它只降低了残差流的最大值，这个规模看不到论文的主要收益。
+
+注意力分数的尺度还会以另一种方式失控：学习率一大，q、k 越长越大，logit 涨到上万，softmax 退化。小模型上就能复现（0.1 学习率时最大 logit 17042）；QK-Norm 把它压在 33，软上限只截住了 softmax 看到的值。2025 年起，QK-Norm 成了默认做法，而 MLA 与 Muon 的组合又催生了 QK-Clip、Muon Split 和对压缩 KV 直接归一化。
 
 ## 检查理解
 
@@ -318,6 +370,14 @@ $X$ 是进入注意力之前的（归一化后的）隐藏状态。
 
    </details>
 
+6. Kimi K2 为什么不用 QK-Norm，而要发明 QK-Clip？DeepSeek-V4 为什么又不需要 QK-Clip？
+
+   <details><summary>参考答案</summary>
+
+   QK-Norm 要对每个头的 q、k 做归一化，而 Kimi K2 用的 MLA 在推理时不显式算出每个头的 K（缓存的是压缩后的潜在向量，K 被吸收进别的矩阵），没有地方放这一步；于是改为在每步更新后检查每个头的最大 logit，超过 100 就按比例缩小这个头的 $W_q$、$W_k$。DeepSeek-V4 的注意力结构把压缩后的 KV 作为唯一的一个 KV 头直接参与打分，可以直接对 q 和这个 KV 做 RMSNorm，所以论文明确说不用 QK-Clip。
+
+   </details>
+
 ## 参考资料
 
 - Xiao 等，[Efficient Streaming Language Models with Attention Sinks](https://arxiv.org/abs/2309.17453)，ICLR 2024（本章按 arXiv v4）。重点：图 2、§3、表 1–3、附录 A、C。
@@ -330,6 +390,9 @@ $X$ 是进入注意力之前的（归一化后的）隐藏状态。
 - Zuhri 等，[Softpick: No Attention Sink, No Massive Activations with Rectified Softmax](https://arxiv.org/abs/2504.20966)，2025——几种做法的汇聚率对照。
 - Barbero 等，[Why do LLMs attend to the first token?](https://arxiv.org/abs/2504.02732)，COLM 2025。
 - Biderman 等，[Pythia](https://arxiv.org/abs/2304.01373)，ICML 2023——本章实验用的模型。
-- 本章代码：<a href="/thinking-and-acting/code/attention-sink.py" download>attention-sink.py</a>、<a href="/thinking-and-acting/code/attention-lab.py" download>attention-lab.py</a>（`--part sink`）；数据 `scripts/data/thinking-acting/attention-sink.json`、`attention-lab.json`，配图脚本 `scripts/generate-thinking-acting-figures.py --only sink`。
+- Dehghani 等，[Scaling Vision Transformers to 22 Billion Parameters](https://arxiv.org/abs/2302.05442)，2023；Wortsman 等，[Small-scale proxies for large-scale Transformer training instabilities](https://arxiv.org/abs/2309.14322)，2023。
+- Gemma Team，[Gemma 2](https://arxiv.org/abs/2408.00118)、[Gemma 3](https://arxiv.org/abs/2503.19786)；OLMo Team，[2 OLMo 2 Furious](https://arxiv.org/abs/2501.00656)；Qwen Team，[Qwen3 Technical Report](https://arxiv.org/abs/2505.09388)。
+- Kimi Team，[Kimi K2: Open Agentic Intelligence](https://arxiv.org/abs/2507.20534)，§2.1、附录 D、E——MuonClip 与 QK-Clip；[GLM-5](https://arxiv.org/abs/2602.15763) §2.1；[DeepSeek-V4](https://arxiv.org/abs/2606.19348) §2.3.3、§2.4。
+- 本章代码：<a href="/thinking-and-acting/code/attention-sink.py" download>attention-sink.py</a>、<a href="/thinking-and-acting/code/attention-lab.py" download>attention-lab.py</a>（`--part sink`、`--part numerics`）；数据 `scripts/data/thinking-acting/attention-sink.json`、`attention-lab.json`，配图脚本 `scripts/generate-thinking-acting-figures.py --only sink`。
 
 [返回全书总览](./index.md) · 上一章：[1.5 位置编码与长上下文](./rope-yarn.md) · 下一章：[1.7 线性注意力与状态空间](./linear-attention.md)

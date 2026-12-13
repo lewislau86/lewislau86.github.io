@@ -723,6 +723,545 @@ def hybrid_figures():
 FIGURES["hybrid"] = hybrid_figures
 
 
+# =====================================================================
+# 1.0 先导：注意力的数学与多卡切分
+# =====================================================================
+
+def math_axes_diagram():
+    """S[b,h,i,j] 的四个下标：三个可以直接切开，一个要合并。"""
+    b = t(480, 34, "S[b, h, i, j] = q[b,h,i] · k[b,h,j]，输出 o[b,h,i] = Σ_j softmax_j(S) · v[b,h,j]", 18, INK, "bold")
+    cols = [("b：第几条样本", "数据并行", "每条样本各算各的", TEAL),
+            ("h：第几个头", "张量并行、Ulysses", "头之间不交换任何东西", BLUE),
+            ("i：第几个 query", "FA2 按 Q 块并行、上下文并行", "每行只要读 K、V", PURPLE),
+            ("j：第几个 key", "FlashAttention、Flash-Decoding\nRing Attention", "softmax 把一行绑在一起：\n切开以后要用 ⊕ 合并", ORANGE)]
+    for k_, (name, tech, why, col) in enumerate(cols):
+        x = 30 + k_ * 232
+        b += rect(x, 62, 212, 200, col, "#ffffff")
+        b += t(x + 106, 92, name, 16, col, "bold")
+        b += t(x + 106, 120, "切开以后：", 13, SOFT)
+        lines = why.split("\n")
+        for n, ln in enumerate(lines):
+            b += t(x + 106, 146 + n * 20, ln, 13, INK)
+        b += t(x + 106, 210, "对应的技术：", 13, SOFT)
+        for n, ln in enumerate(tech.split("\n")):
+            b += t(x + 106, 234 + n * 18, ln, 12, col, "bold")
+    b += rect(30, 280, 696, 34, TEAL, "#f0fdfa", rx=6)
+    b += t(378, 302, "前三个：互不依赖，切开以后各算各的，结果直接拼起来", 14, TEAL, "bold")
+    b += rect(734, 280, 212, 34, ORANGE, "#fff7ed", rx=6)
+    b += t(840, 302, "最后一个：要做归约", 14, ORANGE, "bold")
+    svg("attention-math-axes.svg", "注意力计算的四个下标",
+        "注意力分数有四个下标：样本 b、头 h、query 位置 i、key 位置 j。前三个互不依赖，切开后各算各的，"
+        "分别对应数据并行、张量并行与 Ulysses、按 Q 块并行；key 位置 j 被 softmax 绑在一起，切开后要用可结合的合并操作 ⊕ 合起来，"
+        "对应 FlashAttention、Flash-Decoding 和 Ring Attention。", 330, b)
+
+
+def math_parallel_diagram():
+    """三种多卡切法：每张卡上放什么、卡之间交换什么。"""
+    b = t(480, 32, "4 张卡，三种切法（每行是一段 token，每列是一组头；方块里的数字是放在哪张卡上）", 17, INK, "bold")
+    colors = [BLUE, TEAL, ORANGE, PURPLE]
+
+    def grid(x, y, own, label, sub):
+        """4×4 网格：行 = token 段，列 = 头组；own(r, c) 返回这块归哪张卡。"""
+        out = t(x + 80, y - 10, label, 15, INK, "bold") + t(x + 80, y + 182, sub, 12, SOFT)
+        for r in range(4):
+            for c in range(4):
+                card = own(r, c)
+                out += f'<rect x="{x + c * 40}" y="{y + r * 40}" width="36" height="36" rx="4" fill="{colors[card]}" opacity="0.75"/>'
+                out += t(x + c * 40 + 18, y + r * 40 + 23, str(card), 12, "#ffffff", "bold")
+        return out
+
+    b += grid(50, 80, lambda r, c: c, "张量并行", "每张卡：全部 token × 1 组头")
+    b += t(225, 160, "算完乘自己那几行 W_O", 12, BLUE, anchor="start") + t(225, 180, "→ all-reduce 求和", 12, BLUE, anchor="start")
+    b += grid(430, 80, lambda r, c: r, "Ulysses：算注意力之前", "每张卡：1 段 token × 全部头")
+    b += t(640, 130, "all_to_all", 13, TEAL, "bold", "start") + line(640, 140, 720, 140, TEAL)
+    b += t(640, 165, "= 跨卡的转置", 12, TEAL, anchor="start")
+    b += grid(740, 80, lambda r, c: c, "Ulysses：算注意力时", "每张卡：全部 token × 1 组头")
+    b += t(480, 300, "Ring Attention：Q 留在原卡，K、V 块沿环 0 → 1 → 2 → 3 → 0 传 3 次，每收到一块用 ⊕ 合进来", 14, ORANGE, "bold")
+    for k_ in range(4):
+        x = 230 + k_ * 140
+        b += rect(x, 320, 100, 40, colors[k_], "#ffffff")
+        b += t(x + 50, 345, f"卡 {k_}：Q 段 {k_}", 13, colors[k_])
+        if k_ < 3:
+            b += line(x + 100, 340, x + 140, 340, ORANGE)
+    b += f'<path d="M 750 360 Q 750 395 490 395 Q 230 395 230 362" fill="none" stroke="{ORANGE}" stroke-width="2" marker-end="url(#arrow)"/>'
+    svg("attention-math-parallel.svg", "注意力在 4 张卡上的三种切法",
+        "张量并行：每张卡拿全部 token 的一组头，最后 all-reduce 求和。Ulysses：先按 token 段切，用一次 all_to_all 换成按头切，"
+        "算完再换回来，相当于跨卡的转置。Ring Attention：Q 留在原卡，K、V 块沿环传递，每收到一块用合并操作 ⊕ 合进结果。", 410, b)
+
+
+def math_load_plot():
+    d = load("attention-parallel.json")
+    ranks = d["ranks"]
+    fig, ax = plt.subplots(figsize=(9.5, 3.8))
+    x = range(len(ranks))
+    ax.bar([i - 0.2 for i in x], [r["ring_work"] for r in ranks], 0.38, color=ORANGE, label="连续切：卡 r 拿第 r 段")
+    ax.bar([i + 0.2 for i in x], [r["zigzag_work"] for r in ranks], 0.38, color=TEAL, label="之字形：卡 r 拿第 r 段和第 2P−1−r 段（Llama 3）")
+    for i, r in enumerate(ranks):
+        ax.text(i - 0.2, r["ring_work"] + 4, str(r["ring_work"]), ha="center", fontsize=10)
+        ax.text(i + 0.2, r["zigzag_work"] + 4, str(r["zigzag_work"]), ha="center", fontsize=10)
+    ax.set_xticks(list(x), [f"卡 {i}" for i in x])
+    ax.set_ylabel("因果掩码下要算的分数个数")
+    ax.set_title("同样切 32 个 token：连续切最忙的卡是最闲的 6 倍多，之字形完全均衡", fontsize=12)
+    ax.legend(fontsize=9.5, loc="upper left")
+    ax.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, "本站 attention-parallel.py：4 个进程扮演 4 张卡，Ring Attention 实际运行时的计数。", ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    save(fig, "attention-math-load.svg", "因果掩码下 Ring Attention 各卡的工作量",
+         "32 个 token 分给 4 张卡。连续切时，4 张卡要算的分数分别是 "
+         + "、".join(str(r["ring_work"]) for r in ranks) + "；之字形切时每张卡都是 " + str(ranks[0]["zigzag_work"]) + "。")
+
+
+def math_kv_diagram():
+    """KV 缓存大小 = 各个因子的乘积，每个因子对应一类优化。"""
+    b = t(480, 34, "每条序列的 KV 缓存 = 2 × 层数 × 序列长度 × KV 头数 × 每头维度 × 字节数", 19, INK, "bold")
+    cols = [("2", "K 和 V", ["MLA 用一个潜在向量", "同时代替 K 和 V（1.4）"], GRAY),
+            ("层数", "每层都要存", ["混合架构：3/4 的层", "只存固定状态（1.7、1.9）", "跨层共享 KV"], TEAL),
+            ("序列长度", "随生成线性增长", ["窗口与汇聚（1.6）", "稀疏挑选（1.8）", "沿序列压缩（1.8）", "线性层的固定状态（1.7）"], ORANGE),
+            ("KV 头数", "每个头一组", ["MQA、GQA 共用（1.4）", "多卡：按头切"], BLUE),
+            ("每头维度", "通常 128", ["MLA 压成 512 + 64（1.4）"], PURPLE),
+            ("字节数", "BF16 = 2", ["KV 量化：FP8、INT4", "DeepSeek-V4：", "大部分维度存 FP8"], RED)]
+    w = 148
+    for k_, (name, sub, ways, col) in enumerate(cols):
+        x = 24 + k_ * (w + 6)
+        b += rect(x, 60, w, 64, col, "#ffffff")
+        b += t(x + w / 2, 88, name, 17, col, "bold")
+        b += t(x + w / 2, 110, sub, 12, SOFT)
+        b += line(x + w / 2, 126, x + w / 2, 152, col)
+        b += rect(x, 156, w, 116, col, "#f8fafc", dash=True)
+        for n, ln in enumerate(ways):
+            b += t(x + w / 2, 180 + n * 23, ln, 12, INK)
+    b += t(480, 298, "解码时每生成一个 token，都要把整个 KV 缓存读一遍；加大 batch 摊不薄这部分读取。", 14, SOFT)
+    svg("attention-math-kv.svg", "KV 缓存的大小与对应的优化方法",
+        "KV 缓存的大小是 2 × 层数 × 序列长度 × KV 头数 × 每头维度 × 字节数。每个因子对应一类优化："
+        "MLA 用一个潜在向量代替 K 和 V；混合架构让大部分层只存固定状态；窗口、稀疏、压缩处理序列长度；"
+        "MQA、GQA 减少 KV 头；MLA 压缩维度；量化减少字节数。", 316, b)
+
+
+def math_figures():
+    configure()
+    math_axes_diagram()
+    math_parallel_diagram()
+    math_load_plot()
+    math_kv_diagram()
+
+
+FIGURES["math"] = math_figures
+
+
+# =====================================================================
+# 1.10 推理时的 KV 缓存压缩
+# =====================================================================
+
+def kvc_plot():
+    d = load("kv-compression.json")
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.8, 5.4), gridspec_kw={"width_ratios": [1, 1.2]})
+    names = list(d["quant"])
+    short = ["INT8\n按 token", "INT4\n按 token", "INT4\nKIVI", "INT2\n按 token", "INT2\nKIVI", "INT2 KIVI\n最近 32 个不量化"]
+    vals = [d["quant"][n][0] for n in names]
+    cols = [TEAL if "KIVI" in n else ORANGE for n in names]
+    a1.bar(range(len(names)), vals, color=cols)
+    for i, v in enumerate(vals):
+        a1.text(i, v * 1.15, f"{v:.2f}", ha="center", fontsize=9.5)
+    a1.axhline(d["full"][0], color=INK, ls="--", lw=1)
+    a1.axhline(d["blind"], color=RED, ls=":", lw=1.2)
+    a1.text(5.4, d["blind"] * 1.12, f"上下文里没有这首诗：{d['blind']:.2f}", color=RED, fontsize=9, ha="right")
+    a1.text(5.4, d["full"][0] * 1.25, f"完整缓存：{d['full'][0]:.3f}", color=INK, fontsize=9, ha="right")
+    a1.set_yscale("log")
+    a1.set_xticks(range(len(names)), short, fontsize=9)
+    a1.set_ylabel("续写那首诗的损失（对数坐标，越低越好）")
+    a1.set_title("量化：K 按通道（KIVI）让 INT4 几乎无损、INT2 仍可用", fontsize=12)
+    a1.grid(axis="y", alpha=0.25, which="both")
+    fr = [0.5, 0.25, 0.1]
+    colors = {"StreamingLLM": GRAY, "H2O": ORANGE, "SnapKV": BLUE}
+    for name, c in colors.items():
+        a2.plot([f * 100 for f in fr], [d["evict"][f"{name}|{f}"][0] for f in fr], "o-", color=c, lw=2, label=f"{name}：第一次提起")
+        a2.plot([f * 100 for f in fr], [d["evict"][f"{name}|{f}"][1] for f in fr], "s--", color=c, lw=1.5, label=f"{name}：第二次提起")
+    a2.axhline(d["blind"], color=RED, ls=":", lw=1.2)
+    a2.axhline(d["full"][0], color=INK, ls="--", lw=1)
+    a2.set_xlabel("留下的上下文 token（%）")
+    a2.set_ylabel("续写那首诗的损失")
+    a2.set_xticks([10, 25, 50])
+    a2.set_title("淘汰：要回忆的诗被丢掉，就和没见过一样", fontsize=12)
+    a2.legend(fontsize=8.5, ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.16), frameon=False)
+    a2.grid(alpha=0.25)
+    fig.text(0.5, 0.005, "本站 kv-compression.py：Qwen2.5-0.5B，6 组样本，上下文约 480 个 token（10 首诗），缓存在预填充之后压缩。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "kv-compression-results.svg", "本站实验：KV 量化与淘汰对“回忆上下文里的一首诗”的影响",
+         "左：INT8 无损；INT4 按 token 量化损失 0.55，KIVI 0.05；INT2 按 token 7.04，比完全没见过这首诗还差，KIVI 0.88。"
+         "右：留下 50% 的 token 时，三种淘汰方法第一次提起（第 4 首）的损失都在 2.6 以上，接近没见过（4.1）；第二次提起的那首在上下文末尾附近，窗口类方法留住了它，SnapKV 反而丢了。")
+
+
+def kvc_figures():
+    configure()
+    kvc_plot()
+
+
+FIGURES["kvc"] = kvc_figures
+
+
+# =====================================================================
+# 1.11 以 KV 缓存为中心的推理系统
+# =====================================================================
+
+def kvs_plot():
+    d = load("kv-serving.json")
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.8, 5.4), gridspec_kw={"width_ratios": [1.35, 1]})
+    caps = ["125000", "250000", "500000", "1000000", "2000000", str(10 ** 12)]
+    xs = list(range(len(caps)))
+    style = {"共享": (BLUE, "o-", "所有会话共享系统提示"), "按会话隔离": (TEAL, "s-", "每个会话单独缓存"),
+             "JSON 重排": (ORANGE, "^-", "工具结果的 JSON 键顺序不固定")}
+    for v, (c, m, label) in style.items():
+        a1.plot(xs, [d["hit"][v][k] * 100 for k in caps], m, color=c, lw=2, label=label)
+    a1.axhline(d["hit"]["时间戳"][str(10 ** 12)] * 100, color=RED, ls=":", lw=1.5)
+    a1.text(0.1, 3, "系统提示开头每次都不同（时间戳）：0%", color=RED, fontsize=9.5)
+    kib_llama, kib_ds = 320 * 1024, 61 * 576 * 2
+    labels = [f"{int(k) // 1000}K\n{int(k) * kib_llama / 2 ** 30:.0f} / {int(k) * kib_ds / 2 ** 30:.0f} GiB" for k in caps[:-1]] + ["不限"]
+    a1.set_xticks(xs, labels, fontsize=8.8)
+    a1.set_xlabel("缓存容量（token；下一行：Llama 3 70B / DeepSeek-V3 需要的显存）")
+    a1.set_ylabel("前缀缓存命中率（%）")
+    a1.set_ylim(-2, 100)
+    a1.set_title("Agent 会话的命中率：容量要装下同时在跑的会话，前缀要稳定", fontsize=12)
+    a1.legend(fontsize=9, loc="center right")
+    a1.grid(alpha=0.25)
+    steps = d["pd_steps"]
+    names = list(steps)
+    short = ["纯解码", "同一步塞进\n8K 完整预填充", "分块预填充\n每步 2048", "分块预填充\n每步 512"]
+    vals = [steps[n] for n in names]
+    a2.bar(range(len(names)), vals, color=[TEAL, RED, ORANGE, ORANGE])
+    for i, v in enumerate(vals):
+        a2.text(i, v * 1.12, f"{v:.1f} ms" + ("" if i == 0 else f"\n×{v / vals[0]:.1f}"), ha="center", fontsize=9.5)
+    a2.set_yscale("log")
+    a2.set_ylim(3, 1500)
+    a2.set_xticks(range(len(names)), short, fontsize=9)
+    a2.set_ylabel("解码一步的耗时（ms，对数坐标）")
+    a2.set_title("预填充和解码混在一起：正在生成的请求被拖慢", fontsize=12)
+    a2.grid(axis="y", alpha=0.25, which="both")
+    fig.text(0.5, 0.005, "本站 kv-serving.py 的模拟：左为 200 个 Agent 会话、3510 次请求，块大小 64；右为 Llama 3 70B、8 张 H100、32 个请求各 8K 上下文的估算。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "kv-serving-results.svg", "本站模拟：Agent 前缀缓存命中率与预填充对解码的干扰",
+         "左：缓存不限时，共享系统提示的命中率 94.8%，每个会话单独缓存 93.0%；容量降到 25 万 token 时分别为 66.9% 和 26.8%；"
+         "工具结果键顺序不固定时只有约 35%，系统提示开头每次不同时为 0。右：纯解码一步 8.5 ms，同一步塞进 8K 的完整预填充变成约 316 ms，"
+         "分块预填充每步 2048 个 token 约 76 ms，每步 512 个约 19.5 ms。")
+
+
+def kvs_figures():
+    configure()
+    kvs_plot()
+
+
+FIGURES["kvs"] = kvs_figures
+
+
+# =====================================================================
+# 1.12 归纳头、检索头与有效上下文
+# =====================================================================
+
+def heads_plot():
+    d = load("heads.json")
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.8, 5.4), gridspec_kw={"width_ratios": [1, 1.25]})
+    ind = [x for row in d["ind"] for x in row]
+    ret = [x for row in d["ret"] for x in row]
+    layer = [l for l in range(12) for _ in range(12)]
+    sc = a1.scatter(ind, ret, c=layer, cmap="viridis", s=34, edgecolors="white", linewidths=0.5)
+    for l in range(12):
+        for h in range(12):
+            if d["ind"][l][h] > 0.7 or d["ret"][l][h] > 0.85:
+                a1.annotate(f"{l}.{h}", (d["ind"][l][h], d["ret"][l][h]), textcoords="offset points", xytext=(5, -10), fontsize=8.5)
+    a1.axvline(0.3, color=GRAY, ls=":", lw=1)
+    a1.axhline(0.1, color=GRAY, ls=":", lw=1)
+    cb = fig.colorbar(sc, ax=a1, pad=0.02)
+    cb.set_label("层")
+    a1.set_xlabel("归纳分数（随机 token 重复两遍）")
+    a1.set_ylabel("检索分数（大海捞针时复制粘贴的比例）")
+    a1.set_title("Pythia-160M 的 144 个头：检索头就是归纳头", fontsize=12)
+    a1.grid(alpha=0.25)
+    ab = d["ablate"]
+    labels = ["不关", "关掉归纳\n最高 3 个", "关掉归纳\n最高 6 个", "随机关\n6 个", "关掉前一个\ntoken 头"]
+    copy = [ab["不关"][0], ab["关掉归纳分数最高的 3 个"][0], ab["关掉归纳分数最高的 6 个"][0],
+            ab["随机关掉 6 个（3 次平均）"][0], d["compose"][[k for k in d["compose"] if k.startswith("关掉前一个")][0]][1]]
+    na = d["needle_ablate"]
+    needle = [d["needle"]["1024"][2], na["3"][0], na["6"][0], na["6"][1], None]
+    x = list(range(len(labels)))
+    a2.bar([i - 0.2 for i in x], [v * 100 for v in copy], 0.4, color=BLUE, label="随机 token 第二遍的复制准确率")
+    a2.bar([i + 0.2 for i in x[:-1]], [v * 100 for v in needle[:-1]], 0.4, color=ORANGE, label="大海捞针准确率（1024 token，深度 50%；关的是检索分数最高的头）")
+    for i, v in enumerate(copy):
+        a2.text(i - 0.2, v * 100 + 2, f"{v:.0%}", ha="center", fontsize=9)
+    for i, v in enumerate(needle[:-1]):
+        a2.text(i + 0.2, v * 100 + 2, f"{v:.0%}", ha="center", fontsize=9)
+    a2.set_xticks(x, labels, fontsize=9.5)
+    a2.set_ylim(0, 118)
+    a2.set_ylabel("准确率（%）")
+    a2.set_title("关掉少数几个头，复制和检索一起消失", fontsize=12)
+    a2.legend(fontsize=8.8, loc="upper right", frameon=False)
+    a2.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, "本站 heads.py：Pythia-160M（12 层 × 12 头）；随机关掉的头不含归纳分数最高的 12 个，取 3 次平均。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "heads-pythia.svg", "本站实验：Pythia-160M 的归纳头与检索头",
+         "左：每个点是一个头，横轴归纳分数，纵轴检索分数；检索分数最高的 4.10、4.6、8.2、5.0、5.6 都是归纳头。"
+         "右：关掉归纳分数最高的 6 个头，随机 token 第二遍的复制准确率从 90% 降到 2%；关掉检索分数最高的 6 个头，大海捞针从 96% 降到 0%；"
+         "随机关掉 6 个头几乎没有影响；关掉 3 个前一个 token 头，复制准确率降到 0%。")
+
+
+def heads_figures():
+    configure()
+    heads_plot()
+
+
+FIGURES["heads"] = heads_figures
+
+
+# =====================================================================
+# 1.6（补）数值稳定；1.13 前沿变体
+# =====================================================================
+
+def numerics_plot():
+    d = load("attention-lab.json")["numerics"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.0, 4.8))
+    lrs = ["0.003", "0.03", "0.1"]
+    style = {"不做处理": (RED, "o-"), "QK-Norm": (TEAL, "s-"), "软上限 50": (ORANGE, "^-")}
+    for name, (c, m) in style.items():
+        vals = [sum(r[0] for r in d[f"{name}|{lr}"]) / len(d[f"{name}|{lr}"]) for lr in lrs]
+        logit = [sum(r[1] for r in d[f"{name}|{lr}"]) / len(d[f"{name}|{lr}"]) for lr in lrs]
+        a1.plot(range(3), vals, m, color=c, lw=2, label=name)
+        a2.plot(range(3), logit, m, color=c, lw=2, label=name)
+        a2.text(2.06, logit[-1], f"{logit[-1]:,.0f}", color=c, fontsize=9.5, va="center")
+    for a in (a1, a2):
+        a.set_xticks(range(3), ["3e-3（默认）", "3e-2", "1e-1"])
+        a.set_xlabel("峰值学习率")
+        a.grid(alpha=0.25, which="both")
+    a1.set_ylabel("验证损失")
+    a1.set_title("学习率调大：QK-Norm 几乎不受影响", fontsize=12)
+    a1.legend(fontsize=9.5)
+    a2.set_yscale("log")
+    a2.set_xlim(-0.2, 2.5)
+    a2.set_ylabel("注意力 logit 最大绝对值（对数坐标）")
+    a2.set_title("软上限截住了 softmax 看到的值，截之前照样在长", fontsize=12)
+    fig.text(0.5, 0.005, "本站 attention-lab.py --part numerics：4 层唐诗模型，600 步，2 个种子平均；软上限一组记录的是截之前的值。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "numerics-lab-results.svg", "本站实验：大学习率下的注意力 logit 失控、QK-Norm 与软上限",
+         "左：学习率从 3e-3 调到 1e-1，不做处理时验证损失从 4.446 坏到 5.627，QK-Norm 只到 4.544，软上限 5.010。"
+         "右：注意力 logit 最大绝对值，不做处理时从 37 涨到 17042，QK-Norm 压在 33，软上限截之前仍有 6193。")
+
+
+def frontier_plot():
+    d = load("attention-lab.json")["frontier"]
+    names = list(d)
+    short = ["softmax\n（RoPE）", "差分注意力\n（RoPE）", "sigmoid\n（RoPE）", "softmax\n无位置编码", "FoX\n无位置编码"]
+    m = lambda n, k: sum(r[k] for r in d[n]) / len(d[n])
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.8, 4.9), gridspec_kw={"width_ratios": [1.4, 1]})
+    x = list(range(len(names)))
+    v128 = [m(n, "val") for n in names]
+    v512 = [m(n, "val512") for n in names]
+    a1.bar([i - 0.2 for i in x], v128, 0.4, color=BLUE, label="训练长度 128")
+    a1.bar([i + 0.2 for i in x], v512, 0.4, color=ORANGE, label="评估长度 512（训练时没见过）")
+    for i in x:
+        a1.text(i - 0.2, v128[i] + 0.05, f"{v128[i]:.2f}", ha="center", fontsize=8.8)
+        a1.text(i + 0.2, v512[i] + 0.05, f"{v512[i]:.2f}", ha="center", fontsize=8.8)
+    a1.set_ylim(4.0, 8.6)
+    a1.set_xticks(x, short, fontsize=9.5)
+    a1.set_ylabel("验证损失（3 个种子平均）")
+    a1.set_title("在 128 上谁都没赢基线；到了 512，只有 FoX 没有变差", fontsize=12)
+    a1.legend(fontsize=9.5, loc="upper left")
+    a1.grid(axis="y", alpha=0.25)
+    rs = [m(n, "resid") for n in names]
+    a2.bar(x, rs, color=[GRAY, TEAL, TEAL, GRAY, GRAY])
+    for i in x:
+        a2.text(i, rs[i] + 0.8, f"{rs[i]:.1f}", ha="center", fontsize=9)
+    a2.set_xticks(x, short, fontsize=9.5)
+    a2.set_ylabel("残差流最大绝对值")
+    a2.set_title("差分、sigmoid 注意力的残差流峰值更低", fontsize=12)
+    a2.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, "本站 attention-lab.py --part frontier：4 层唐诗模型，上下文 128，600 步，参数量都约 105 万。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "frontier-lab-results.svg", "本站实验：差分注意力、sigmoid 注意力、遗忘门注意力与基线的对照",
+         "左：长度 128 上验证损失，基线 4.47，差分 4.60，sigmoid 4.51，无位置编码 4.89，FoX 4.67；长度 512 上，基线 5.77，差分 5.79，sigmoid 8.04，无位置编码 5.41，FoX 4.64。"
+         "右：残差流最大绝对值，基线 38.4，差分 27.8，sigmoid 23.9，无位置编码 51.2，FoX 39.4。")
+
+
+def numerics_figures():
+    configure()
+    numerics_plot()
+
+
+def frontier_figures():
+    configure()
+    frontier_plot()
+
+
+FIGURES["numerics"] = numerics_figures
+FIGURES["frontier"] = frontier_figures
+
+
+# =====================================================================
+# 专题二：模型架构（arch-lab.py）
+# =====================================================================
+UNIGRAM = 6.127                                                   # 只按训练集字频猜的验证损失（arch-lab 的词表）
+
+
+def _m(rows, k="val"):
+    return sum(r[k] for r in rows) / len(rows)
+
+
+def _bars(ax, names, rows, colors, k="val", fmt="{:.2f}"):
+    vals = [_m(rows[n], k) for n in names]
+    lo = [v - min(r[k] for r in rows[n]) for v, n in zip(vals, names)]
+    hi = [max(r[k] for r in rows[n]) - v for v, n in zip(vals, names)]
+    ax.bar(range(len(names)), vals, color=colors, yerr=[lo, hi], capsize=3, ecolor=INK)
+    for i, v in enumerate(vals):
+        ax.text(i, v + max(hi[i], 0) + 0.02, fmt.format(v), ha="center", fontsize=9.5)
+    return vals
+
+
+def arch_history_plot():
+    d = load("arch-lab.json")["history"]
+    names = list(d)
+    short = ["LSTM\n（6 层）", "Transformer\n2017", "GPT-2\n2019", "LLaMA\n2023", "2017 原版\n学习率 1e-3\n预热 200 步"]
+    fig, ax = plt.subplots(figsize=(10.5, 4.8))
+    _bars(ax, names, d, [GRAY, RED, ORANGE, TEAL, PURPLE])
+    ax.axhline(UNIGRAM, color=GRAY, ls="--", lw=1)
+    ax.text(4.45, UNIGRAM + 0.04, "只按字频猜 6.13", color=GRAY, fontsize=9, ha="right")
+    ax.set_xticks(range(len(names)), short, fontsize=10)
+    ax.set_ylim(4.0, 6.6)
+    ax.set_ylabel("验证损失（2 个种子，误差线为范围）")
+    ax.set_title("同样约 79 万个非嵌入参数、同样 600 步：四代架构的标准配置", fontsize=12)
+    ax.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, "本站 arch-lab.py --part history：唐诗按字建模，峰值学习率 3e-3、预热 50 步（最后一组除外）。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "arch-history.svg", "本站实验：四代架构在同一份唐诗数据上的验证损失",
+         "LSTM 5.30；2017 原版 Transformer 在学习率 3e-3 下停在只按字频猜的水平 6.13，降到 1e-3 并预热 200 步后 5.06；GPT-2 配置 4.70；LLaMA 配方 4.47。")
+
+
+def arch_block_plot():
+    d = load("arch-lab.json")["block"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.0, 4.9), gridspec_kw={"width_ratios": [1.6, 1]})
+    keys = ["post|1", "post|50", "post-lr1e-3|1", "post-lr1e-3|200", "pre|1", "pre|50", "peri|1", "peri|50"]
+    short = ["Post\n3e-3\n不预热", "Post\n3e-3\n预热 50", "Post\n1e-3\n不预热", "Post\n1e-3\n预热 200",
+             "Pre\n不预热", "Pre\n预热 50", "Peri\n不预热", "Peri\n预热 50"]
+    _bars(a1, keys, d["norm"], [RED, RED, RED, ORANGE, BLUE, BLUE, TEAL, TEAL])
+    a1.axhline(UNIGRAM, color=GRAY, ls="--", lw=1)
+    a1.set_xticks(range(len(keys)), short, fontsize=9)
+    a1.set_ylim(4.0, 6.6)
+    a1.set_ylabel("验证损失（2 个种子，误差线为范围）")
+    a1.set_title("8 层：归一化的位置与预热", fontsize=12)
+    a1.grid(axis="y", alpha=0.25)
+    names = list(d["ffn"])
+    _bars(a2, names, d["ffn"], [TEAL, ORANGE, BLUE], fmt="{:.3f}")
+    a2.set_xticks(range(len(names)), ["SwiGLU", "GELU", "并行块"], fontsize=10)
+    a2.set_ylim(4.3, 4.6)
+    a2.set_title("4 层：前馈层与并行块（参数对齐）", fontsize=12)
+    a2.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, "本站 arch-lab.py --part block；灰色虚线是只按字频猜的损失 6.13，停在那里就是没训起来。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "arch-block.svg", "本站实验：归一化位置、预热、前馈层与并行块",
+         "左：8 层模型，Post-LN 在学习率 3e-3 下无论是否预热都停在 6.13，学习率 1e-3 不预热同样失败，预热 200 步后 4.65；Pre-LN 不预热 4.70、预热 50 步 4.58；Peri-LN 4.62 与 4.66。"
+         "右：SwiGLU 4.471、GELU 4.506、并行块 4.447。")
+
+
+def arch_residual_plot():
+    d = load("arch-lab.json")["residual"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.0, 4.9))
+    runs = d["runs"]
+    names = list(runs)
+    for j, mk in ((0, "o"), (1, "s")):
+        a1.scatter(range(len(names)), [runs[n][j]["val"] for n in names], marker=mk, s=60,
+                   color=[GRAY, ORANGE, TEAL, BLUE, PURPLE], label=f"种子 {j}", zorder=3)
+    for i, n in enumerate(names):
+        a1.plot([i, i], [runs[n][0]["val"], runs[n][1]["val"]], color=GRAY, lw=1, zorder=2)
+    a1.set_xticks(range(len(names)), ["普通残差", "HC", "mHC", "注意力残差", "DenseFormer"], fontsize=10)
+    a1.set_ylabel("验证损失（圆点种子 0，方块种子 1）")
+    a1.set_title("8 层：四种新残差结构在两个种子上都好于普通残差", fontsize=12)
+    a1.grid(axis="y", alpha=0.25)
+    depth = d["depth"]
+    xs = [int(k) for k in depth]
+    a2.plot(xs, [depth[k][0] for k in depth], "o-", color=RED, lw=2, label="不受约束，中位数")
+    a2.plot(xs, [depth[k][1] for k in depth], "o--", color=RED, lw=1.5, label="不受约束，最大")
+    a2.plot(xs, [depth[k][2] for k in depth], "s-", color=TEAL, lw=2, label="双随机（Sinkhorn），最大")
+    a2.set_yscale("log")
+    a2.set_xscale("log", base=2)
+    a2.set_xticks(xs, [str(x) for x in xs])
+    a2.set_xlabel("子层数")
+    a2.set_ylabel("连乘后的放大倍数（最大行和，对数坐标）")
+    a2.set_title("随机的 R = I + 0.3N 连乘：放大随深度爆炸", fontsize=12)
+    a2.legend(fontsize=9.5)
+    a2.grid(alpha=0.25, which="both")
+    fig.text(0.5, 0.005, "本站 arch-lab.py --part residual：左为训练结果；右为不训练的随机矩阵演示，每种深度 200 次。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "arch-residual.svg", "本站实验：新残差结构与混合矩阵连乘的放大倍数",
+         "左：8 层模型，普通残差两个种子 4.694 与 4.477，HC 4.435 与 4.456，mHC 4.492 与 4.466，注意力残差 4.480 与 4.401，DenseFormer 4.497 与 4.406。"
+         "右：随机混合矩阵连乘，16、32、64 个子层时不受约束的放大倍数中位数 15、63、1176，最大 193、4485、14.7 万；投影成双随机矩阵后始终为 1。")
+
+
+def arch_moe_plot():
+    d = load("arch-lab.json")["moe"]
+    names = list(d)
+    short = ["稠密", "粗粒度\n4 选 1", "细粒度\n16 选 4", "细粒度\n+ 共享", "细粒度\n偏置均衡", "细粒度\n不做均衡"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.0, 4.8))
+    _bars(a1, names, d, [GRAY, ORANGE, BLUE, TEAL, TEAL, RED], fmt="{:.3f}")
+    a1.axhline(_m(d[names[0]]), color=GRAY, ls="--", lw=1)
+    a1.set_xticks(range(len(names)), short, fontsize=9.5)
+    a1.set_ylim(4.3, 4.7)
+    a1.set_ylabel("验证损失")
+    a1.set_title("每个 token 激活的宽度相同，MoE 总参数是稠密的 2.5 倍", fontsize=12)
+    a1.grid(axis="y", alpha=0.25)
+    moe = names[1:]
+    vio = [1 + _m(d[n], "maxvio") for n in moe]
+    a2.bar(range(len(moe)), vio, color=[ORANGE, BLUE, TEAL, TEAL, RED])
+    for i, v in enumerate(vio):
+        a2.text(i, v + 0.04, f"{v:.2f}", ha="center", fontsize=9.5)
+    a2.axhline(1, color=GRAY, ls="--", lw=1)
+    a2.set_xticks(range(len(moe)), short[1:], fontsize=9.5)
+    a2.set_ylabel("最忙的专家是平均的几倍")
+    a2.set_title("不做均衡：负载塌缩到少数专家", fontsize=12)
+    a2.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, "本站 arch-lab.py --part moe：4 层，2 个种子；负载在一个验证批上统计，各层平均。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "arch-moe.svg", "本站实验：粗细粒度专家、共享专家与负载均衡",
+         "左：稠密 4.471，粗粒度 4 选 1 4.621，细粒度 16 选 4 4.531，加共享专家 4.476，偏置均衡 4.471，不做均衡 4.556。"
+         "右：最忙专家的负载是平均的 1.08、1.16、1.17、1.08、3.11 倍。")
+
+
+def arch_io_plot():
+    d = load("arch-lab.json")["io"]
+    fig, ax = plt.subplots(figsize=(10.5, 4.6))
+    ar = sum(d["ar_bpc"]) / len(d["ar_bpc"])
+    vals = [ar, ar + d["unk_extra"], _m(d["bpe"], "bpc"), _m(d["mdm"], "bpc"), _m(d["mtp"]["加 MTP（λ = 0.3）"], "bpc")]
+    labels = ["按字\n自回归", "按字\n补上 <unk>", "BPE 8192\n自回归", "按字\n掩码扩散（上界）", "按字\n+ MTP"]
+    ax.bar(range(5), vals, color=[TEAL, TEAL, ORANGE, PURPLE, BLUE])
+    for i, v in enumerate(vals):
+        ax.text(i, v + 0.05, f"{v:.2f}", ha="center", fontsize=10)
+    ax.set_xticks(range(5), labels, fontsize=10)
+    ax.set_ylim(5.5, 8.2)
+    ax.set_ylabel("每个字的比特数（BPC，越低越好）")
+    ax.set_title("同样 600 步：分词、训练目标与多 token 预测", fontsize=12)
+    ax.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, "本站 arch-lab.py --part io：2 个种子平均；掩码扩散是负对数似然的上界。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "arch-io.svg", "本站实验：按字与 BPE、自回归与掩码扩散、多 token 预测",
+         f"每个字的比特数：按字自回归 {vals[0]:.2f}，补上生僻字以后 {vals[1]:.2f}；BPE {vals[2]:.2f}；掩码扩散上界 {vals[3]:.2f}；加 MTP {vals[4]:.2f}。")
+
+
+def arch_figures():
+    configure()
+    arch_history_plot()
+    arch_block_plot()
+    arch_residual_plot()
+    arch_moe_plot()
+    arch_io_plot()
+
+
+FIGURES["arch"] = arch_figures
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or list(FIGURES)):
         FIGURES[name]()

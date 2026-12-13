@@ -1,4 +1,4 @@
-# 第 2.4 章：Chinchilla——算力最优与过度训练（标准库小计算）
+# 第 3.4 章：Chinchilla——算力最优与过度训练（标准库小计算）
 #
 # 配套正文：https://lewislau86.github.io/thinking-and-acting/chinchilla
 #

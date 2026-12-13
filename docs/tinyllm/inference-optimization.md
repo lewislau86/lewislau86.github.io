@@ -232,7 +232,7 @@ INT8 的验证损失几乎不变（差 0.0001），但贪心输出有 16 个请�
 再往外还有两件事，本章只说概念，不做实验：
 
 - **一张卡放不下时的并行。** 张量并行把一个线性层按列或按行切到几张卡上，每层多一两次 all-reduce，[第 25 章](./large-model-stability.md)已经用小矩阵模拟过；流水线并行把不同的层放在不同的卡上，要用多个微批填满流水线。推理和训练的区别是 decode 每步只有几个 token，计算很少，通信占的比例更大，所以张量并行一般只在同一台机器内、用高速互连的几张卡之间做。
-- **prefill 和 decode 分开部署（PD 分离）。** 第 32 章的分块 prefill 让两者在同一批 GPU 上少互相干扰；[DistServe](https://arxiv.org/abs/2401.09670) 走另一条路，把它们放到不同的机器上，各自按 TTFT 和 TPOT 的目标配资源，代价是 prefill 算出的 KV cache 要传给 decode 的机器。第 33 章第 8 节那张“搬回来还是重算”的表，也是 PD 分离要算的账：KV 字节数越少（GQA、量化），传输越划算。
+- **prefill 和 decode 分开部署（PD 分离）。** 第 32 章的分块 prefill 让两者在同一批 GPU 上少互相干扰；[DistServe](https://arxiv.org/abs/2401.09670) 走另一条路，把它们放到不同的机器上，各自按 TTFT 和 TPOT 的目标配资源，代价是 prefill 算出的 KV cache 要传给 decode 的机器。第 33 章第 8 节那张“搬回来还是重算”的表，也是 PD 分离要算的账：KV 字节数越少（GQA、量化），传输越划算。粗略地说：Llama 3 70B 预填充 8K 个 token 约 0.3 秒，这些 KV 约 2.5 GiB，每卡 400 Gb/s 的 RDMA 上传输只占预填充时间的 2% 左右，换成 25 Gb/s 的普通以太网就比预填充本身还慢；DistServe 正是为此把同一段流水线的预填充和解码放在同一台机器上。具体的估算和 Splitwise、Mooncake 的做法见《思考与行动之间》[第 1.11 章](/thinking-and-acting/kv-serving)，每个 token 的 KV 怎样进一步变小见[第 45 章](./kv-compression.md)。
 
 ## 8. 包成服务
 

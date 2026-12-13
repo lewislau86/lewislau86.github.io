@@ -10,7 +10,7 @@ import { withBase } from 'vitepress'
 // 布尔 prop 不写时 Vue 会当成 false，所以要显式给默认值 true
 const props = withDefaults(defineProps<{ active?: string; caption?: boolean }>(), { caption: true })
 
-const done = new Set(["first-run", "tensors-and-autograd", "architecture-evolution", "initialization-and-residuals", "normalization", "activations-and-ffn", "transformer-block", "tokenization", "self-attention", "position-encoding", "embeddings-and-output", "optimizers", "precision", "tinyllm-model", "gpu-training", "data-pipeline", "generation", "language-model-loss", "learning-rate", "regularization", "gradient-stability", "training-loop", "training-evaluation", "hyperparameter-tuning", "scaling-laws", "large-model-stability", "mixture-of-experts", "inference-efficiency", "attention-kernels", "quantization", "speculative-decoding", "batching", "kv-memory", "inference-optimization", "annealing", "long-context", "continued-pretraining", "instruction-finetuning", "lora-finetuning", "distillation", "rlhf", "preference-alignment", "grpo", "llm-agent-interaction"])
+const done = new Set(["first-run", "tensors-and-autograd", "architecture-evolution", "initialization-and-residuals", "normalization", "activations-and-ffn", "transformer-block", "tokenization", "self-attention", "position-encoding", "embeddings-and-output", "optimizers", "precision", "tinyllm-model", "gpu-training", "data-pipeline", "generation", "language-model-loss", "learning-rate", "regularization", "gradient-stability", "training-loop", "training-evaluation", "hyperparameter-tuning", "scaling-laws", "large-model-stability", "mixture-of-experts", "inference-efficiency", "attention-kernels", "quantization", "speculative-decoding", "batching", "kv-memory", "inference-optimization", "annealing", "long-context", "continued-pretraining", "instruction-finetuning", "lora-finetuning", "distillation", "rlhf", "preference-alignment", "grpo", "llm-agent-interaction", "kv-compression"])
 
 // 每章在图中的输入与输出（图注里显示）
 const io: Record<string, [string, string]> = {
@@ -57,7 +57,8 @@ const io: Record<string, [string, string]> = {
   'rlhf': ["SFT 模型和偏好数据（二选一）", "奖励模型，以及用 PPO 对齐后的模型"],
   'preference-alignment': ["SFT 模型和成对的偏好数据", "不训练奖励模型、直接用 DPO 对齐后的模型"],
   'grpo': ["SFT 模型和能由程序判分的任务", "用 GRPO 在可判分任务上提高了合格率的模型"],
-  'llm-agent-interaction': ["Agent 发来的消息、工具说明和工具结果", "按模板渲染、生成，解析成工具调用或答案，按协议返回"]
+  'llm-agent-interaction': ["Agent 发来的消息、工具说明和工具结果", "按模板渲染、生成，解析成工具调用或答案，按协议返回"],
+  'kv-compression': ["每层缓存的 K、V", "更少位数、更少 token 或更少层的缓存，以及它带来的损失变化"]
 }
 
 type Section = { id: string; title: string; x: number; y: number; w: number; h: number; slugs: string[] }
@@ -115,6 +116,7 @@ const nodes: Node[] = [
   {"id": "batch", "label": "批处理与调度", "ch": 32, "slug": "batching", "x": 474, "y": 660, "w": 140, "h": 34, "small": false},
   {"id": "kvmem", "label": "KV 显存管理", "ch": 33, "slug": "kv-memory", "x": 24, "y": 712, "w": 140, "h": 34, "small": false},
   {"id": "serve", "label": "推理优化：逐项对照与服务", "ch": 34, "slug": "inference-optimization", "x": 174, "y": 712, "w": 290, "h": 34, "small": false},
+  {"id": "kvc", "label": "KV 缓存压缩", "ch": 45, "slug": "kv-compression", "x": 474, "y": 712, "w": 140, "h": 34, "small": false},
   {"id": "mid1", "label": "退火与配比", "ch": 35, "slug": "annealing", "x": 650, "y": 590, "w": 104, "h": 34, "small": false},
   {"id": "mid2", "label": "长上下文", "ch": 36, "slug": "long-context", "x": 762, "y": 590, "w": 104, "h": 34, "small": false},
   {"id": "mid3", "label": "继续预训练", "ch": 37, "slug": "continued-pretraining", "x": 874, "y": 590, "w": 106, "h": 34, "small": false},

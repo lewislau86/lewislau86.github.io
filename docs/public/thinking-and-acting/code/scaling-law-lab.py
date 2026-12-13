@@ -1,4 +1,4 @@
-# 第 2.2 章（Kaplan 2020）与第 2.4 章（Chinchilla）的对照实验：同一批模型，两种读法
+# 第 3.2 章（Kaplan 2020）与第 3.4 章（Chinchilla）的对照实验：同一批模型，两种读法
 #
 # 配套正文：https://lewislau86.github.io/thinking-and-acting/kaplan-scaling-laws
 #           https://lewislau86.github.io/thinking-and-acting/chinchilla
@@ -7,7 +7,7 @@
 # 当前目录没有 tang-poems.jsonl 时会从网站下载一份（约 4 MB）并核对校验值。
 #
 #   python scaling-law-lab.py                    # 全部实验：5 个种子 × 两组训练，4 核 CPU 约 20 分钟
-#   python scaling-law-lab.py --part kaplan      # 只跑第 2.2 章用到的“一条长调度”那一组
+#   python scaling-law-lab.py --part kaplan      # 只跑第 3.2 章用到的“一条长调度”那一组
 #   python scaling-law-lab.py --seeds 0          # 只跑一个种子，先试一下
 #
 # 每次训练的结果缓存在 .cache/scaling-law-lab.jsonl，中断后重跑会接着算；删掉缓存就从头算。
@@ -333,7 +333,7 @@ summary = {"widths": WIDTHS, "params": PARAMS, "budgets": BUDGETS, "horizon": HO
            "seeds": SEEDS, "tokens_per_step": TOKENS_PER_STEP, "train_tokens": len(train_ids)}
 
 # ===========================================================================
-# 第 2.2 章：Kaplan 的读法
+# 第 3.2 章：Kaplan 的读法
 print("\n== 第一组：所有宽度共用一条长调度，途中读数 ==")
 long_curves = {(d, s): kaplan_run(d, s) for s in SEEDS for d in WIDTHS}
 
@@ -389,7 +389,7 @@ summary["long_a"], summary["long_a_seeds"] = long_a, long_a_seeds
 
 if args.part != "kaplan":
     # =======================================================================
-    # 第 2.4 章：Chinchilla 的读法
+    # 第 3.4 章：Chinchilla 的读法
     print("\n== 第二组：每个预算单独训练，余弦长度与训练步数相同 ==")
     matched = {(d, s, C): matched_run(d, s, C) for s in SEEDS for C in BUDGETS for d in WIDTHS if runnable(d, C)}
 

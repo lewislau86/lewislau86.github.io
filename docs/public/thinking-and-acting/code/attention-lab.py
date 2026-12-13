@@ -11,6 +11,8 @@
 #   python attention-lab.py --part linear    # 第 1.7 章：线性注意力、Mamba-2 式衰减、DeltaNet
 #   python attention-lab.py --part sparse    # 第 1.8 章：top-k 稀疏、块选择、DSA 式索引器
 #   python attention-lab.py --part hybrid    # 第 1.9 章：线性层与完整注意力层的搭配
+#   python attention-lab.py --part numerics  # 第 1.6 章：学习率调大时的注意力 logit 增长、QK-Norm、软上限
+#   python attention-lab.py --part frontier  # 第 1.13 章：差分注意力、sigmoid 注意力、遗忘门注意力（FoX）
 #   python attention-lab.py                  # 全部（4 核 CPU 约 2.5 小时；缓存可续跑）
 #
 # 每次训练的结果缓存在 .cache/attention-lab/，中断后重跑会接着算；机器慢可以加 --max-seconds 分几次跑。
@@ -29,7 +31,7 @@ from torch import nn
 from torch.nn import functional as F
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--part", default="all", choices=["kv", "rope", "sink", "linear", "sparse", "hybrid", "all"])
+parser.add_argument("--part", default="all", choices=["kv", "rope", "sink", "numerics", "linear", "sparse", "hybrid", "frontier", "all"])
 parser.add_argument("--seeds", default="0,1,2", help="逗号分隔的种子，默认 0,1,2")
 parser.add_argument("--cache", type=Path, default=Path(".cache/attention-lab"))
 parser.add_argument("--max-seconds", type=float, default=None, help="本次最多训练这么多秒，没跑完就退出，下次接着算")
@@ -135,6 +137,9 @@ class Cfg:
     lin_heads: int = 4             # 第 1.7 章：线性层的头数（每头状态 d_k × d_v）
     lin_dim: int = 32
     conv: bool = False             # 第 1.7、1.9 章：混合层输入先过一个长度 4 的因果深度卷积（线性注意力的标准配置）
+    qk_norm: bool = False          # 第 1.6 章：q、k 打分前先各自做 RMSNorm（每头）
+    softcap: float = 0.0           # 第 1.6 章：Gemma 2 式软上限 cap·tanh(s/cap)，0 表示不用
+    variant: str = "softmax"       # 第 1.13 章："diff" 差分注意力、"sigmoid" sigmoid 注意力、"fox" 遗忘门注意力
 
 
 # 第 1.5 章评估长上下文时临时替换旋转频率（inv）和注意力分数的缩放（YaRN 的温度）。
@@ -188,6 +193,18 @@ class Attention(nn.Module):
         self.select = None                                                     # 第 1.8 章：稀疏选择，返回新的 keep 掩码
         if c.conv:
             self.conv = nn.Conv1d(c.d, c.d, 4, groups=c.d, padding=3)
+        self.logit_max = None                                                  # 需要时记下注意力 logit 的最大绝对值
+        if c.qk_norm:
+            self.q_norm, self.k_norm = nn.RMSNorm(hd), nn.RMSNorm(hd)
+        if c.variant == "diff":                                                # λ = exp(λq1·λk1) − exp(λq2·λk2) + λ_init
+            self.lam = nn.Parameter(torch.randn(4, hd // 2) * 0.1)
+            self.lam_init = 0.8                                                # 由 LM 按层号改写
+            self.head_norm = nn.RMSNorm(hd)
+        if c.variant == "fox":                                                 # 每头一个遗忘门 f_t = σ(w·x_t + b)
+            self.wf = nn.Linear(c.d, H, bias=True)
+            with torch.no_grad():                                              # 开始时 f 在 0.9～0.999 之间，几乎不遗忘
+                f0 = torch.linspace(0.9, 0.999, H)
+                self.wf.bias.copy_(torch.log(f0 / (1 - f0)))
 
     def project(self, x):
         B, T, _ = x.shape
@@ -213,9 +230,24 @@ class Attention(nn.Module):
     def attend(self, x, q, k, v, qpos, kpos, keep):
         """keep：形状可广播到 (B, H, Tq, Tk) 的布尔掩码，True 表示这个 key 参与。"""
         B, H, Tq, _ = q.shape
-        base = self.c.rope_base
+        base, c = self.c.rope_base, self.c
+        if c.qk_norm:
+            q, k = self.q_norm(q), self.k_norm(k)
+        if c.variant == "diff":
+            return self.attend_diff(q, k, v, qpos, kpos, keep)
         q, k = rope(q, qpos, base, self.rope_dims), rope(k, kpos, base, self.rope_dims)
         s = (q @ k.transpose(-1, -2)) * (ROPE_EVAL["logit_scale"] / math.sqrt(q.shape[-1]))
+        if self.logit_max is not None:
+            self.logit_max.append(s.detach().masked_fill(~keep, 0).abs().amax().item())
+        if c.softcap:
+            s = c.softcap * torch.tanh(s / c.softcap)
+        if c.variant == "fox":                                                 # D_ij = Σ_{j<l≤i} log f_l：数据决定的 ALiBi
+            cum = torch.cumsum(F.logsigmoid(self.wf(x)), 1).transpose(1, 2)   # (B, H, T)
+            s = s + cum[:, :, qpos, None] - cum[:, :, None, kpos]
+        if c.variant == "sigmoid":                                             # 不做行归一化；偏置 −log n 让初始权重约 1/n
+            p = torch.sigmoid(s - math.log(CONTEXT)) * keep
+            o = (p @ v).transpose(1, 2).reshape(B, Tq, -1)
+            return self.wo(o)
         s = s.masked_fill(~keep, float("-inf"))
         if self.c.sink_logit:                                                  # 多一列“谁都不看”，只进分母
             s = torch.cat([s, self.sink.view(1, H, 1, 1).expand(B, H, Tq, 1)], -1)
@@ -228,6 +260,24 @@ class Attention(nn.Module):
         if self.c.gate:                                                        # 门由当前 token 的输入决定，逐头逐维
             o = o * torch.sigmoid(self.wg(x))
         return self.wo(o)
+
+    def attend_diff(self, q, k, v, qpos, kpos, keep):
+        """差分注意力：q、k 各拆成两半，两张 softmax 图相减；每头输出做 RMSNorm 再乘 (1 − λ_init)。"""
+        B, H, Tq, hd = q.shape
+        h2 = hd // 2
+        maps = []
+        for part in (slice(0, h2), slice(h2, hd)):
+            qi, ki = rope(q[..., part], qpos, self.c.rope_base, h2), rope(k[..., part], kpos, self.c.rope_base, h2)
+            si = (qi @ ki.transpose(-1, -2)) / math.sqrt(h2)
+            if self.logit_max is not None:
+                self.logit_max.append(si.detach().masked_fill(~keep, 0).abs().amax().item())
+            maps.append(torch.softmax(si.masked_fill(~keep, float("-inf")), -1))
+        lam = torch.exp(self.lam[0] @ self.lam[1]) - torch.exp(self.lam[2] @ self.lam[3]) + self.lam_init
+        p = maps[0] - lam * maps[1]
+        if self.capture is not None:
+            self.capture.append(p.detach())
+        o = self.head_norm(p @ v) * (1 - self.lam_init)
+        return self.wo(o.transpose(1, 2).reshape(B, Tq, -1))
 
     def forward(self, x):
         T = x.shape[1]
@@ -362,6 +412,9 @@ class LM(nn.Module):
             self.sink_emb = nn.Parameter(torch.zeros(1, 1, c.d))
         self.blocks = nn.ModuleList(Block(c, k) for k in c.pattern)
         self.norm = nn.RMSNorm(c.d)
+        if c.variant == "diff":                                                # λ_init = 0.8 − 0.6·exp(−0.3·(l−1))
+            for i, b in enumerate(self.blocks):
+                b.mix.lam_init = 0.8 - 0.6 * math.exp(-0.3 * i)
         for m in self.modules():
             if isinstance(m, nn.Linear):
                 nn.init.normal_(m.weight, std=0.02)
@@ -486,6 +539,20 @@ def spread(xs):
 
 def export(name, value):
     EXPORT[name] = value
+
+
+@torch.no_grad()
+def peaks(model):
+    """在一个固定的验证 batch 上，记下注意力 logit 的最大绝对值（软上限之前）和残差流的最大绝对值。"""
+    for b in model.blocks:
+        b.mix.logit_max, b.resid = [], []
+    model.eval()
+    model(val_ids[:32 * CONTEXT].view(32, CONTEXT))
+    model.train()
+    out = (max(v for b in model.blocks for v in b.mix.logit_max), max(v for b in model.blocks for v in b.resid))
+    for b in model.blocks:
+        b.mix.logit_max, b.resid = None, None
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -1262,6 +1329,58 @@ if want("hybrid"):
               f"混合是后者的 {hyb / full:.1%}")
     # endregion hybrid-memory
     export("hybrid", {"lm": hy_lm, "mqar": hy_mq})
+
+
+# =====================================================================
+# 第 1.6 章（补）：注意力 logit 的数值稳定
+# =====================================================================
+if want("numerics"):
+    print("\n=== 第 1.6 章（补）：学习率调大以后，注意力 logit 会怎样 ===")
+    # region numerics
+    # 同样的 4 层模型，把峰值学习率从默认的 3e-3 调到 3e-2、1e-1，比较三种做法：不做处理、QK-Norm、软上限 50。
+    # 记两件事：验证损失，以及训练结束时注意力 logit 的最大绝对值（软上限之前的值）。
+    NUM = {"不做处理": Cfg(), "QK-Norm": Cfg(qk_norm=True), "软上限 50": Cfg(softcap=50.0)}
+    LRS = [3e-3, 3e-2, 1e-1]
+    num = {}
+    for name, c in NUM.items():
+        for lr in LRS:
+            rows = []
+            for s in SEEDS[:2]:
+                key = f"kv-MHA-s{s}" if (name == "不做处理" and lr == 3e-3) else f"num-{name}-{lr:g}-s{s}"
+                m, met = run(key, c, s, lr=lr)
+                rows.append((met["val"], peaks(m)[0]))
+            num[f"{name}|{lr:g}"] = rows
+            print(f"{name:<7} 学习率 {lr:<6g} 验证损失 {mean([r[0] for r in rows]):.3f}   "
+                  f"注意力 logit 最大绝对值 {mean([r[1] for r in rows]):7.1f}")
+    # endregion numerics
+    export("numerics", num)
+
+
+# =====================================================================
+# 第 1.13 章：前沿变体
+# =====================================================================
+if want("frontier"):
+    print("\n=== 第 1.13 章：差分注意力、sigmoid 注意力、遗忘门注意力 ===")
+    # region frontier
+    # 同样的 4 层唐诗模型（上下文 128，600 步），只换注意力的写法；另外在 512 的长度上评估（训练时没见过这么长）。
+    FRONT = {"softmax（基线，RoPE）": ("kv-MHA", Cfg()),
+             "差分注意力（RoPE）": ("fr-diff", Cfg(variant="diff")),
+             "sigmoid 注意力（RoPE）": ("fr-sigmoid", Cfg(variant="sigmoid")),
+             "softmax，无位置编码": ("fr-nope", Cfg(nope=True)),
+             "遗忘门注意力 FoX（无位置编码）": ("fr-fox", Cfg(variant="fox", nope=True))}
+    fr = {}
+    for name, (key, c) in FRONT.items():
+        rows = []
+        for s in SEEDS:
+            m, met = run(f"{key}-s{s}", c, s)
+            lg, rs = peaks(m)
+            rows.append({"val": met["val"], "val512": evaluate(m, 512), "params": met["params"], "logit": lg, "resid": rs})
+        fr[name] = rows
+        print(f"{name:<20} 参数 {rows[0]['params']:,}  验证损失 {spread([r['val'] for r in rows])}  "
+              f"长度 512：{mean([r['val512'] for r in rows]):.3f}  "
+              f"注意力 logit 最大 {mean([r['logit'] for r in rows]):5.1f}  残差流最大 {mean([r['resid'] for r in rows]):5.1f}")
+    # endregion frontier
+    export("frontier", fr)
 
 
 if args.export:

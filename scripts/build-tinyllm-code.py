@@ -74,6 +74,7 @@ ARTIFACTS = {
     ("batching", "batching_log.json"): ROOT / "scripts/data/tinyllm-batching-log.json",
     ("kv-memory", "kv_memory_log.json"): ROOT / "scripts/data/tinyllm-kv-memory-log.json",
     ("inference-optimization", "inference_optimization_log.json"): ROOT / "scripts/data/tinyllm-inference-optimization-log.json",
+    ("kv-compression", "kv_compression_log.json"): ROOT / "scripts/data/tinyllm-kv-compression-log.json",
     ("annealing", "annealing_log.json"): ROOT / "scripts/data/tinyllm-annealing-log.json",
     ("long-context", "long_context_log.json"): ROOT / "scripts/data/tinyllm-long-context-log.json",
     ("continued-pretraining", "continued_pretraining_log.json"): ROOT / "scripts/data/tinyllm-continued-pretraining-log.json",

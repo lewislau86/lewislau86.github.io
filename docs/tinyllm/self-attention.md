@@ -138,6 +138,8 @@ GQA 在本章结论里是主线的一部分，这里把它画出来：
 
 它和[第 11 章](./normalization.md)的 RMSNorm 管的是不同的地方：RMSNorm 处理进入子层前的隐藏状态，QK Norm 处理注意力**内部**的 Q 和 K。两者可以同时存在，Qwen3、Gemma 3、OLMo 2 都是这样做的。
 
+QK Norm 不是唯一的办法。Gemma 2 用的是**软截断**：不管 q、k 多长，直接把分数压进 $\pm 50$ 以内（$s\mapsto 50\tanh(s/50)$）；Kimi K2 用的 MLA 推理时不显式算出每个头的 K，没法加 QK Norm，于是改为 **QK-Clip**：每步更新之后，哪个头的最大分数超过 100，就按比例缩小它的 $W_q$、$W_k$。三种做法在大学习率下的对比实验见[第 25 章](./large-model-stability.md)和《思考与行动之间》[第 1.6 章第 5 节](/thinking-and-acting/attention-sink-gating)：软截断只截住了 softmax 看到的值，截之前的点积照样在长。
+
 ### 原始做法：逐头 L2 归一化
 
 [原始 QKNorm 论文](https://aclanthology.org/2020.findings-emnlp.379/)把每个头的 q、k 都除以自己的 L2 长度，再乘一个可学习尺度 $g$，代替固定的 $1/\sqrt{d_k}$：

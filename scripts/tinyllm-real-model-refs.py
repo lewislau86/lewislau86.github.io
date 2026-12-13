@@ -260,6 +260,14 @@ SPEC = {
         ("fork", "generation/continuous_batching/cache_allocators/cache_allocator.py", "CacheAllocator.fork_blocks", "写满的块共享、引用计数加 1；没写满的块在 fork 时就复制一份，而不是像本章那样等到写的时候再复制"),
         ("抢占：搬走或重算", "generation/continuous_batching/offloading_manager.py", "OffloadingManager.offload_requests", "先清掉留着的块；还不够，就从分不到块的请求里挑几个抢占（至少留一个在跑）。CPU 上放得下就把它的块拷过去，放不下就“软重置”：扔掉缓存，把已生成的 token 接到提示词后面重新排队，下次从头 prefill，和本章第 3 节的重算一样"),
     ]),
+    "kv-compression": ("transformers 里的 KV 缓存压缩是几种可替换的缓存层：`QuantizedCache` 按 KIVI 的思路量化，滑动窗口层只留最近的 token，Gemma 3n 在模型结构里让上面的层直接用下面某一层的 K、V：", [
+        ("量化缓存的入口", "cache_utils.py", "QuantizedCache", "`backend` 选 `quanto`、`hqq` 或 `fp8`；`nbits`、`axis_key`、`axis_value`、`q_group_size`、`residual_length` 五个参数对应本章的位数、按哪一维分组、每组多大和“最近一段先不量化”"),
+        ("全精度的残差窗口", "cache_utils.py", "QuantizedLayer.update", "新来的 K、V 先接在全精度的 `self.keys` 后面，攒到 `residual_length`（默认 128）个，再和旧的量化部分一起重新量化；和本章 KIVI“攒满一组再量化”的写法同一个思路。注意文档写明 K、V 默认都按同一个轴分组，“与论文不同”，要复现 KIVI 得自己设 `axis_key`、`axis_value`"),
+        ("FP8 缓存", "cache_utils.py", "Fp8QuantizedLayer", "整个张量一个缩放因子，量成 `float8_e4m3fn`；不需要残差窗口，所以直接继承 `BaseQuantizedLayer`，生产系统的 KV 量化主流就是 FP8（《思考与行动之间》第 1.10 章）"),
+        ("只留最近的 token", "cache_utils.py", "DynamicSlidingWindowLayer", "缓存的长度到 `sliding_window` 就不再增长，旧的 token 被丢掉，相当于本章淘汰实验里的“只留最近”"),
+        ("跨层共享的层", "models/gemma3n/modeling_gemma3n.py", "Gemma3nTextAttention.__init__", "最后 `num_kv_shared_layers` 层是共享层：`is_kv_shared_layer` 为真时不再有自己的 K、V 投影，记下要借用哪一层（同类型的最后一个非共享层）"),
+        ("借用上一层的 K、V", "models/gemma3n/modeling_gemma3n.py", "Gemma3nTextAttention.forward", "共享层直接从 `shared_kv_states` 取那一层存下的 K、V，也不往缓存里写；和本章 CLA 的 `share=True` 一样，这是训练时就定下的结构，不能拿一个普通模型直接改"),
+    ]),
     "annealing": ("transformers 的 `Trainer` 自带 WSD 调度，也能从检查点恢复优化器；“衰减段换数据”和“汤”不在 transformers 里，要在数据管线和训练脚本里自己做：", [
         ("WSD 的三段", "optimization.py", "_get_wsd_scheduler_lambda", "warmup 之后稳定段一直返回 1.0，衰减段按 `decay_type`（linear、cosine、1-sqrt 三种）降到 `min_lr_ratio`"),
         ("调度器入口", "optimization.py", "get_wsd_schedule", "`num_stable_steps`、`num_decay_steps` 分开给，同一条稳定段可以配不同长度的衰减；在 `TrainingArguments` 里用 `lr_scheduler_type=\"warmup_stable_decay\"` 加 `lr_scheduler_kwargs` 选它；`decay_type` 默认是 `\"cosine\"`，本章用的是 `\"linear\"`"),

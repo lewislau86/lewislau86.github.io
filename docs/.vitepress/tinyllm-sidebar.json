@@ -257,6 +257,16 @@
     "collapsed": false
   },
   {
+    "text": "第十部分 · 推理专题",
+    "items": [
+      {
+        "text": "第 45 章 · KV 缓存压缩：量化、淘汰与跨层共享",
+        "link": "/tinyllm/kv-compression"
+      }
+    ],
+    "collapsed": false
+  },
+  {
     "text": "附录 · 真实大模型的坑",
     "items": [
       {
