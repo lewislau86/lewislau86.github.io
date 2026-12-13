@@ -1,0 +1,306 @@
+/* 阅读工具：书签条、划词高亮、批注弹窗、本章笔记、“我的笔记”页 */
+
+:root {
+  --reader-hl: rgba(250, 204, 21, 0.38);
+  --reader-hl-note: #d97706;
+  --reader-flash: rgba(250, 204, 21, 0.85);
+}
+.dark {
+  --reader-hl: rgba(250, 204, 21, 0.24);
+  --reader-hl-note: #fbbf24;
+  --reader-flash: rgba(250, 204, 21, 0.55);
+}
+
+/* ---------- 正文上方的工具条 ---------- */
+.reader-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.8125rem;
+}
+.reader-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.reader-chip:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.reader-chip.active {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+.reader-chip.resume {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.reader-hint {
+  margin-left: auto;
+  color: var(--vp-c-text-3);
+}
+@media (max-width: 640px) {
+  .reader-hint {
+    display: none;
+  }
+}
+
+/* ---------- 划词高亮 ---------- */
+mark.reader-hl {
+  background: var(--reader-hl);
+  color: inherit;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+mark.reader-hl.has-note {
+  border-bottom: 2px solid var(--reader-hl-note);
+}
+mark.reader-hl.reader-flash {
+  background: var(--reader-flash);
+}
+
+/* ---------- 浮动工具条与批注弹窗 ---------- */
+.reader-float {
+  position: absolute;
+  z-index: 60;
+  font-size: 0.8125rem;
+}
+.reader-toolbar {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--vp-c-bg-elv);
+  box-shadow: var(--vp-shadow-3);
+  transform: translate(-50%, -100%);
+}
+.reader-toolbar button {
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  color: var(--vp-c-text-1);
+  white-space: nowrap;
+}
+.reader-toolbar button:hover {
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-brand-1);
+}
+.reader-popover {
+  width: 320px;
+  max-width: calc(100vw - 16px);
+  padding: 0.75rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg-elv);
+  box-shadow: var(--vp-shadow-3);
+}
+.reader-popover blockquote {
+  margin: 0 0 0.5rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--reader-hl-note);
+  color: var(--vp-c-text-2);
+  line-height: 1.5;
+}
+.reader-popover textarea,
+.reader-notes-text,
+.my-notes-filter {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font: inherit;
+  line-height: 1.6;
+  resize: vertical;
+}
+.reader-popover textarea:focus,
+.reader-notes-text:focus,
+.my-notes-filter:focus {
+  border-color: var(--vp-c-brand-1);
+  outline: none;
+}
+.reader-popover-actions,
+.my-notes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+.reader-popover-actions button,
+.my-notes-actions button {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  color: var(--vp-c-text-1);
+  font-size: 0.8125rem;
+}
+.reader-popover-actions button:hover,
+.my-notes-actions button:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.reader-popover-actions button.primary {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-1);
+  color: var(--vp-c-white);
+}
+.reader-popover-actions button.danger,
+.my-notes-actions button.danger {
+  color: var(--vp-c-danger-1);
+}
+
+/* ---------- 章末的本章笔记 ---------- */
+.reader-notes {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--vp-c-divider);
+}
+.reader-notes-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.6rem;
+}
+.reader-notes h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.reader-notes h3 {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.reader-notes-meta {
+  color: var(--vp-c-text-3);
+  font-size: 0.8125rem;
+}
+.reader-notes-meta a {
+  color: var(--vp-c-brand-1);
+}
+.reader-notes-list ul,
+.vp-doc .my-notes-hls {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.reader-notes-list li,
+.my-notes-hls li {
+  margin: 0 0 0.75rem;
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--reader-hl);
+}
+.reader-notes-list li.orphan {
+  opacity: 0.65;
+}
+.reader-notes-list .quote,
+.my-notes-hls .quote {
+  display: block;
+  padding: 0;
+  color: var(--vp-c-text-1);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  text-align: left;
+  text-decoration: none;
+}
+.reader-notes-list .quote:not(:disabled):hover,
+.my-notes-hls .quote:hover {
+  color: var(--vp-c-brand-1);
+}
+.reader-notes-list .note,
+.my-notes-hls .note,
+.my-notes-note {
+  margin: 0.25rem 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.reader-notes-list .meta {
+  margin: 0.15rem 0 0;
+  color: var(--vp-c-text-3);
+  font-size: 0.75rem;
+}
+button.link {
+  padding: 0;
+  color: var(--vp-c-text-3);
+  font-size: inherit;
+  text-decoration: underline;
+}
+button.link.danger:hover {
+  color: var(--vp-c-danger-1);
+}
+
+/* ---------- 我的笔记页 ---------- */
+.my-notes-stats {
+  color: var(--vp-c-text-2);
+}
+.my-notes-message {
+  color: var(--vp-c-brand-1);
+  font-size: 0.875rem;
+}
+.my-notes-empty,
+.my-notes .muted {
+  color: var(--vp-c-text-3);
+  font-size: 0.875rem;
+}
+.vp-doc .my-notes-plain li {
+  margin: 0.35rem 0;
+}
+.my-notes-plain .link {
+  margin-left: 0.5rem;
+  font-size: 0.75rem;
+}
+.my-notes-filter {
+  margin: 0.25rem 0 0.75rem;
+}
+.my-notes-book h3 {
+  margin-top: 1.5rem;
+}
+.my-notes-page {
+  margin: 0.75rem 0 1.25rem;
+}
+.vp-doc .my-notes-page h4 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+.my-notes-page .star {
+  margin-left: 0.35rem;
+  color: var(--reader-hl-note);
+}
+.my-notes-note {
+  margin-bottom: 0.6rem;
+}
+.vp-doc .my-notes-hls li {
+  margin: 0 0 0.6rem;
+}
+.vp-doc .my-notes-hls .quote {
+  color: var(--vp-c-text-1);
+}
+
+@media print {
+  .reader-bar,
+  .reader-notes,
+  .reader-float {
+    display: none;
+  }
+  mark.reader-hl {
+    background: none;
+  }
+}

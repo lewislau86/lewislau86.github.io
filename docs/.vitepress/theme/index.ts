@@ -15,7 +15,9 @@ import BackpropFlow from './components/BackpropFlow.vue'
 import KVCacheRace from './components/KVCacheRace.vue'
 import ResidualStreamLens from './components/ResidualStreamLens.vue'
 import QuickAttention from './components/QuickAttention.vue'
+import MyNotes from './reader/MyNotes.vue'
 import './style.css'
+import './reader/reader.css'
 
 export default {
   extends: DefaultTheme,
@@ -38,5 +40,7 @@ export default {
     app.component('KVCacheRace', KVCacheRace)             // 第 28 章
     app.component('ResidualStreamLens', ResidualStreamLens) // 第 8 章
     app.component('QuickAttention', QuickAttention)       // 30 分钟快速体验，步骤 3
+    // 阅读工具的汇总页（docs/notes.md）；书签、高亮、章末笔记在 Layout.vue 里挂载
+    app.component('MyNotes', MyNotes)
   }
 } satisfies Theme

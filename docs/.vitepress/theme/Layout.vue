@@ -4,12 +4,23 @@ import { computed } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
 import VisitCounter from './VisitCounter.vue'
 import WalineComments from './components/WalineComments.vue'
+import ReaderBar from './reader/ReaderBar.vue'
+import ReaderHighlighter from './reader/ReaderHighlighter.vue'
+import ChapterNote from './reader/ChapterNote.vue'
 
 const route = useRoute()
-const { frontmatter } = useData()
+const { frontmatter, page } = useData()
 const showBookHomeLink = computed(() =>
   route.path.startsWith('/representation-learning/') ||
   /^\/understanding-deep-learning\/(?:index\.html)?$/.test(route.path),
+)
+// 阅读工具（书签、高亮批注、本章笔记）：文档页默认开启；站点首页、关于、讨论和 frontmatter 写了 readerTools: false 的页面（如“我的笔记”）关闭
+const showReader = computed(() =>
+  !page.value.isNotFound &&
+  frontmatter.value.layout !== 'home' &&
+  frontmatter.value.layout !== 'page' &&
+  frontmatter.value.readerTools !== false &&
+  !/^\/(?:index|about|discuss)?(?:\.html)?$/.test(route.path),
 )
 const showComments = computed(() =>
   frontmatter.value.search !== false &&
@@ -24,12 +35,21 @@ const showComments = computed(() =>
         <span aria-hidden="true">←</span> 返回知识库首页
       </a>
     </template>
+    <template #doc-before>
+      <ClientOnly>
+        <ReaderBar v-if="showReader" :key="route.path" />
+      </ClientOnly>
+    </template>
     <template #doc-after>
       <ClientOnly>
+        <ChapterNote v-if="showReader" :key="route.path" />
         <WalineComments v-if="showComments" :key="route.path" />
       </ClientOnly>
     </template>
     <template #layout-bottom>
+      <ClientOnly>
+        <ReaderHighlighter v-if="showReader" />
+      </ClientOnly>
       <VisitCounter />
     </template>
   </DefaultTheme.Layout>

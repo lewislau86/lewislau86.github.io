@@ -48,6 +48,7 @@ export default defineConfig({
           { text: 'NautilusTrader', link: '/nautilus-trader/' }
         ]
       },
+      { text: '我的笔记', link: '/notes' },
       { text: '讨论', link: '/discuss' },
       { text: '关于', link: '/about' }
     ],
@@ -65,6 +66,7 @@ export default defineConfig({
         text: '知识库',
         items: [
           { text: '文档首页', link: '/' },
+          { text: '我的笔记', link: '/notes' },
           { text: '关于', link: '/about' }
         ]
       },
