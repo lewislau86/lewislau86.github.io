@@ -1,24 +1,24 @@
 ---
-title: "第 3.4 章：Chinchilla——算力最优与过度训练"
+title: "第 4.4 章：Chinchilla——算力最优与过度训练"
 description: "把 Chinchilla 论文当成一篇论证来读：三种做法凭什么都指向“参数和数据同比例增长”，Chinchilla 打败 Gopher 证明到哪一步；在唐诗代理模型上检验它对 Kaplan 的解释，重现第三种做法那个窄得可疑的区间；最后看“每个参数 20 个 token”在推理成本面前怎样被改写。"
 pageClass: tinyllm-course
 ---
 
-# 第 3.4 章：Chinchilla——算力最优与过度训练
+# 第 4.4 章：Chinchilla——算力最优与过度训练
 
 [全书总览](./index.md) · [回看：3.2 Kaplan 规模定律](./kaplan-scaling-laws.md) · 上一章：3.3 GPT-3（规划中） · 下一章：3.5 涌现能力（规划中）
 
 ::: tip 本章学习目标
 读完后，你能说出 Chinchilla 的三种做法各自怎样估计“算力该怎么分”，为什么三者一致是一个有力的论证；能读懂 Chinchilla 与 Gopher 的对比证明了什么、没证明什么；能用实验说明 Chinchilla 对 Kaplan 偏差的解释哪一半成立；能解释第三种做法那个窄得可疑的置信区间从哪里来；还能说清“每个参数 20 个 token”什么时候适用，什么时候不适用。
 
-**前置：** 读过[第 3.2 章](./kaplan-scaling-laws.md)。IsoFLOP 曲线、抛物线找最低点、把推理成本算进去的账，[TinyLLM 第 24 章](/tinyllm/scaling-laws)都动手做过。
+**前置：** 读过[第 4.2 章](./kaplan-scaling-laws.md)。IsoFLOP 曲线、抛物线找最低点、把推理成本算进去的账，[TinyLLM 第 24 章](/tinyllm/scaling-laws)都动手做过。
 
 **实践方式：** 对照[原论文](https://arxiv.org/abs/2203.15556)的表 1–4、§3、附录 B、D、E 阅读。本章有两份代码：<a href="/thinking-and-acting/code/chinchilla.py" download>chinchilla.py</a> 只用 Python 标准库，一秒跑完；<a href="/thinking-and-acting/code/scaling-law-lab.py" download>scaling-law-lab.py</a> 需要 `torch` 和 `tokenizers`，全部实验 5 个种子、两组训练，4 核 CPU 约 20 分钟（`--seeds 0` 先试一个种子，约 4 分钟；中断后重跑会接着算）。
 :::
 
-<ThinkingActingMap :active="2" label="本章：3.4 Chinchilla" />
+<ThinkingActingMap :active="3" label="本章：4.4 Chinchilla" />
 
-2022 年初的大模型有一个奇怪的共同点。GPT-3 1750 亿参数，Jurassic-1 1780 亿，Gopher 2800 亿，Megatron-Turing NLG 5300 亿，大小各不相同，训练用的 token 数却几乎一样：都在 3000 亿上下。这不是巧合，而是第 3.2 章那张配方的结果：算力多了，主要拿去加大模型，数据只要多一点。
+2022 年初的大模型有一个奇怪的共同点。GPT-3 1750 亿参数，Jurassic-1 1780 亿，Gopher 2800 亿，Megatron-Turing NLG 5300 亿，大小各不相同，训练用的 token 数却几乎一样：都在 3000 亿上下。这不是巧合，而是第 4.2 章那张配方的结果：算力多了，主要拿去加大模型，数据只要多一点。
 
 DeepMind 的这篇论文说，这些模型都训练不足。用训练 Gopher 的算力，应该训练一个小四倍、多看四倍数据的模型。他们真的训了一个：700 亿参数、1.4 万亿 token 的 Chinchilla，结果在几乎所有评测上都超过了 Gopher。
 
@@ -164,7 +164,7 @@ MMLU 57 个科目里，Chinchilla 51 个更好、2 个持平、4 个更差；BIG
 1. **学习率调度。** Kaplan 所有模型用同一条固定长度的余弦调度，中途的损失“高估了”训练这么多 token 的真实结果，于是“低估了用少量数据训练的效果”，导致“模型应该比数据增长得更快”的结论。附录图 A1 量过：余弦周期比实际训练长 25% 以上，效果就明显变差。
 2. **模型规模。** Kaplan 的模型明显更小，“很多不到 1 亿参数”；Chinchilla 的多数超过 5 亿，最大到 160 亿，并且观察到前沿有些弯曲（附录 E）。
 
-值得注意的是，论文**没有**把“Kaplan 不算嵌入”列为原因。第一条理由是能直接检验的：在同一批模型上，一组用 Kaplan 的读法（长调度途中读数，[第 3.2 章 §6](./kaplan-scaling-laws.md)已经跑过），一组每档算力单独训练、调度长度正好匹配，两组只差这一处。
+值得注意的是，论文**没有**把“Kaplan 不算嵌入”列为原因。第一条理由是能直接检验的：在同一批模型上，一组用 Kaplan 的读法（长调度途中读数，[第 4.2 章 §6](./kaplan-scaling-laws.md)已经跑过），一组每档算力单独训练、调度长度正好匹配，两组只差这一处。
 
 <<< @/public/thinking-and-acting/code/scaling-law-lab.py#matched-runs
 
@@ -279,13 +279,13 @@ Kimi K2       D/N =     15，按激活参数    484   （Kimi K2 报告）
 
 MoE 模型让这个比值有了两个读法。DeepSeek-V3 按全部 6710 亿参数算，每个参数 22 个 token，像一个标准的 Chinchilla 模型；按每个 token 实际激活的 370 亿参数算，是 400 个。哪个更“对”，取决于问的是存储和容量，还是每个 token 的计算。
 
-2026 年，这条线又往前走了一步。Roberts 等（2026）把推理时的多次采样也纳入预算，联合优化模型大小、训练 token 和推理采样次数，发现最优点会“彻底移进过度训练区”：在他们的设置里，过度训练的小模型配上多次采样，胜过算力最优的大模型。这是第 3.6 章的话题。
+2026 年，这条线又往前走了一步。Roberts 等（2026）把推理时的多次采样也纳入预算，联合优化模型大小、训练 token 和推理采样次数，发现最优点会“彻底移进过度训练区”：在他们的设置里，过度训练的小模型配上多次采样，胜过算力最优的大模型。这是第 4.6 章的话题。
 
 ## 8. 和这本书的关系
 
 Kaplan 问“训练算力怎么花”，答案偏向大模型；Chinchilla 换了测量协议，答案变成参数和数据各一半；部署成本又把答案推向小模型、多数据。三次回答的方法都是同一套：在小规模上量，拟合，外推。变的是**目标函数**里算进了什么。
 
-这正是本书的主线在规模问题上的投影。第 1.1 章说训练是并行的、生成是串行的。Chinchilla 只优化训练这一半；一旦把生成那一半算进来，账就变了。推理模型（专题四）让每次回答生成更长的思考，Agent（专题五到七）让一次任务调用模型几十次，推理那一半在总账里的比重越来越大。第 3.6 章会看到，“规模定律”本身也开始为推理时计算建模。
+这正是本书的主线在规模问题上的投影。第 1.1 章说训练是并行的、生成是串行的。Chinchilla 只优化训练这一半；一旦把生成那一半算进来，账就变了。推理模型（专题五）让每次回答生成更长的思考，Agent（专题六到八）让一次任务调用模型几十次，推理那一半在总账里的比重越来越大。第 4.6 章会看到，“规模定律”本身也开始为推理时计算建模。
 
 ::: warning 常见误区
 - **“每个参数 20 个 token 是最优训练长度。”** 它只是“给定训练算力、让训练损失最低”的答案，出自第一种做法的投影；第三种做法的原参数隐含约 60 到 70 个；数据质量和分词器也会改变它。要部署的模型通常远超这个数。
@@ -348,7 +348,7 @@ Chinchilla 的论证建立在三种做法的一致上：训练曲线的包络、
 ## 参考资料
 
 - Hoffmann 等，[Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556)，2022——本章精读的论文；表 2、表 3、附录 B、D、E、F。
-- Kaplan 等，[Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)，2020——见[第 3.2 章](./kaplan-scaling-laws.md)。
+- Kaplan 等，[Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361)，2020——见[第 4.2 章](./kaplan-scaling-laws.md)。
 - Rae 等，[Scaling Language Models: Methods, Analysis & Insights from Training Gopher](https://arxiv.org/abs/2112.11446)，2021——Gopher。
 - Besiroglu 等，[Chinchilla Scaling: A replication attempt](https://arxiv.org/abs/2404.10102)，2024——第三种做法的复核。
 - Pearce 与 Song，[Reconciling Kaplan and Chinchilla Scaling Laws](https://arxiv.org/abs/2406.12907)，2024；Porian 等，[Resolving Discrepancies in Compute-Optimal Scaling of Language Models](https://arxiv.org/abs/2406.19146)，2024。

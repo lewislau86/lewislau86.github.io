@@ -1,4 +1,4 @@
-# 第 3.2 章：Kaplan 2020——神经语言模型的规模定律（标准库小计算）
+# 第 4.2 章：Kaplan 2020——神经语言模型的规模定律（标准库小计算）
 #
 # 配套正文：https://lewislau86.github.io/thinking-and-acting/kaplan-scaling-laws
 #

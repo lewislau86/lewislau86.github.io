@@ -1,4 +1,4 @@
-# 第 3.0 章：Scaling Law 导读（标准库小计算）
+# 第 4.0 章：Scaling Law 导读（标准库小计算）
 #
 # 配套正文：https://lewislau86.github.io/thinking-and-acting/scaling-law-overview
 #

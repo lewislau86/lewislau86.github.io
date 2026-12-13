@@ -1,10 +1,10 @@
 ---
-title: "第 3.1 章：GPT-2——从语言建模到零样本任务"
+title: "第 4.1 章：GPT-2——从语言建模到零样本任务"
 description: "把 GPT-2 论文当成一篇论证来读：只训练语言模型，凭什么会做翻译、摘要和问答？证据里哪些数字能直接比较，哪些要换个口径才成立；再用 GPT-2 124M 和 355M 真跑一遍。"
 pageClass: tinyllm-course
 ---
 
-# 第 3.1 章：GPT-2——从语言建模到零样本任务
+# 第 4.1 章：GPT-2——从语言建模到零样本任务
 
 [全书总览](./index.md) · [上一章：3.0 Scaling Law 导读](./scaling-law-overview.md) · [前置：1.1 Transformer](./transformer.md) · [下一章：3.2 Kaplan 规模定律](./kaplan-scaling-laws.md)
 
@@ -16,7 +16,7 @@ pageClass: tinyllm-course
 **实践方式：** 对照[原论文](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)的表 1–6 阅读。本章有两份代码：<a href="/thinking-and-acting/code/gpt2.py" download>gpt2.py</a> 只用 Python 标准库，一秒跑完，把论文里两处数字重算一遍；<a href="/thinking-and-acting/code/gpt2-zero-shot.py" download>gpt2-zero-shot.py</a> 需要 `torch` 和 `transformers`，下载 GPT-2 124M 与 355M，在 CPU 上真跑分词、LAMBADA、问答和翻译（全量 LAMBADA 在 2 核 CPU 上约半小时，可以先用 `--limit 500` 试跑）。
 :::
 
-<ThinkingActingMap :active="2" label="本章：3.1 GPT-2" />
+<ThinkingActingMap :active="3" label="本章：4.1 GPT-2" />
 
 第 1.1 章读的是一篇讲**结构**的论文。GPT-2 论文几乎不谈结构，它的模型“大体沿用 GPT”，改动只有一段话。这篇论文要说服读者的是另一件事：**只训练一个语言模型，不给任何任务标注，它也会开始做任务。**
 
@@ -324,8 +324,8 @@ GPT-2 355M 英译法：
 | 判断 | 出处 | 后来 | 结果 |
 | --- | --- | --- | --- |
 | 足够大的语言模型会从文本里学会任务，不需要监督 | §2、§7 | GPT-3（2020）把示例放进提示（少样本），效果大幅提升；但让零样本好用的，是后来的指令微调和人类反馈（FLAN 2021、InstructGPT 2022） | 方向对，路径变了 |
-| 性能随模型容量“对数线性”提升 | 摘要、图 1 | Kaplan 等（2020）在 WebText2 上把它系统化为缩放定律（[第 3.2 章](./kaplan-scaling-laws.md)） | 应验 |
-| 所有模型仍欠拟合 WebText | §3、§4 | Chinchilla（2022）指出当时的大模型普遍数据不足，算力最优约每参数 20 个词元（[第 3.4 章](./chinchilla.md)、[TinyLLM 第 24 章](/tinyllm/scaling-laws)） | 应验，而且问题比当时更普遍 |
+| 性能随模型容量“对数线性”提升 | 摘要、图 1 | Kaplan 等（2020）在 WebText2 上把它系统化为缩放定律（[第 4.2 章](./kaplan-scaling-laws.md)） | 应验 |
+| 所有模型仍欠拟合 WebText | §3、§4 | Chinchilla（2022）指出当时的大模型普遍数据不足，算力最优约每参数 20 个词元（[第 4.4 章](./chinchilla.md)、[TinyLLM 第 24 章](/tinyllm/scaling-laws)） | 应验，而且问题比当时更普遍 |
 | 用 Reddit karma 作为人工筛选的信号 | §2.1 | GPT-3 用 WebText 等高质量语料当正例，训练分类器筛选 Common Crawl；“用好数据训练质量分类器”成为常规做法 | 演变成质量分类器 |
 | 字节级 BPE 能编码任何字符串 | §2.2 | 沿用至今，后来的词表扩大到 10 万、20 万量级，非英文文本的切分效率随之改善 | 应验 |
 | 建议用 n-gram 重叠作为划分数据集的检查 | §4 | GPT-3 用 13-gram 检查污染并报告“干净子集”上的成绩；污染检查成为大模型技术报告的标准章节 | 应验 |
@@ -334,7 +334,7 @@ GPT-2 355M 英译法：
 
 几条展开说：
 
-**零样本：对了一半。** GPT-2 证明了“语言模型会做任务”，但第 5 节的数字也说明，零样本在 2019 年离可用还很远（论文 §6 原话：“就实际应用而言，GPT-2 的零样本表现仍远不可用”）。后来的进展分两步：GPT-3 发现给几个示例（少样本、上下文学习）比零样本好得多，这是第 3.3 章（规划中）的主题；再往后，指令微调和 RLHF 让模型直接听懂“请把这段话翻译成法语”，零样本才真正好用。所以 GPT-2 的赌注是“任务可以写成文本”，这一点完全应验；“只靠预训练就够了”这一半，没有应验。
+**零样本：对了一半。** GPT-2 证明了“语言模型会做任务”，但第 5 节的数字也说明，零样本在 2019 年离可用还很远（论文 §6 原话：“就实际应用而言，GPT-2 的零样本表现仍远不可用”）。后来的进展分两步：GPT-3 发现给几个示例（少样本、上下文学习）比零样本好得多，这是第 4.3 章（规划中）的主题；再往后，指令微调和 RLHF 让模型直接听懂“请把这段话翻译成法语”，零样本才真正好用。所以 GPT-2 的赌注是“任务可以写成文本”，这一点完全应验；“只靠预训练就够了”这一半，没有应验。
 
 **欠拟合：作者看到了，但没走到底。** 论文反复说模型仍在欠拟合、困惑度还在随训练时间下降。今天回头看，这是缩放定律最早的一个信号：模型、数据和算力都还远没到头。两年后的 Chinchilla 进一步说明，当时的大模型普遍训练得**太短**，参数太多、词元太少。
 
@@ -344,7 +344,7 @@ GPT-2 355M 英译法：
 
 第 1.1 章结尾说，贯穿全书的矛盾是“训练并行、生成串行”。GPT-2 给这条串行生成的链加上了一个新含义：**链上的文本可以是指令。**
 
-论文把任务写成 $p(\text{output}\mid\text{input},\text{task})$，再把 task 写成一段文本。从这里出发，GPT-3 把示例也放进文本（少样本），推理模型把“思考过程”写进文本（专题四），Agent 把“行动”和“环境反馈”也写进文本：ReAct 的每一步“想一想、调一个工具、读回结果”，在模型看来仍然是续写一段文本（专题五）。$p(\text{action}\mid\text{history},\text{goal})$ 和 $p(\text{output}\mid\text{input},\text{task})$ 是同一个形状。
+论文把任务写成 $p(\text{output}\mid\text{input},\text{task})$，再把 task 写成一段文本。从这里出发，GPT-3 把示例也放进文本（少样本），推理模型把“思考过程”写进文本（专题五），Agent 把“行动”和“环境反馈”也写进文本：ReAct 的每一步“想一想、调一个工具、读回结果”，在模型看来仍然是续写一段文本（专题六）。$p(\text{action}\mid\text{history},\text{goal})$ 和 $p(\text{output}\mid\text{input},\text{task})$ 是同一个形状。
 
 GPT-2 的 `TL;DR:` 让摘要分数涨了 6.37，今天一个 Agent 的系统提示词有几千个词元。两者本质上是同一种操作：**用文本告诉一个续写机器，接下来该续写成什么。**
 

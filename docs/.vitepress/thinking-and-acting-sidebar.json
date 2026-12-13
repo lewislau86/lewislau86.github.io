@@ -105,112 +105,134 @@
     ]
   },
   {
-    "text": "专题三 · Scaling Law 与规模化",
+    "text": "专题三 · 激活函数",
     "collapsed": false,
     "items": [
       {
-        "text": "3.0 · Scaling Law 导读：行业的“银弹”和它的边界",
+        "text": "3.0 · 激活函数导读：SwiGLU 之后还剩什么问题",
+        "link": "/thinking-and-acting/activation-overview"
+      },
+      {
+        "text": "3.1 · 正尾与离群值：Smooth-SwiGLU、截断与平滑上限",
+        "link": "/thinking-and-acting/activation-stability"
+      },
+      {
+        "text": "3.2 · 激活稀疏：真正的零、按幅值置零与 batch 的墙",
+        "link": "/thinking-and-acting/activation-sparsity"
+      },
+      {
+        "text": "3.3 · 新形态与门控的去处：xIELU、PolyNorm、PowLU 与 SiTU",
+        "link": "/thinking-and-acting/activation-new-forms"
+      }
+    ]
+  },
+  {
+    "text": "专题四 · Scaling Law 与规模化",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "4.0 · Scaling Law 导读：行业的“银弹”和它的边界",
         "link": "/thinking-and-acting/scaling-law-overview"
       },
       {
-        "text": "3.1 · GPT-2：从语言建模到零样本任务",
+        "text": "4.1 · GPT-2：从语言建模到零样本任务",
         "link": "/thinking-and-acting/gpt2"
       },
       {
-        "text": "3.2 · Kaplan 2020：神经语言模型的规模定律",
+        "text": "4.2 · Kaplan 2020：神经语言模型的规模定律",
         "link": "/thinking-and-acting/kaplan-scaling-laws"
       },
       {
-        "text": "3.3 · GPT-3：上下文学习与少样本任务（规划中）"
+        "text": "4.3 · GPT-3：上下文学习与少样本任务（规划中）"
       },
       {
-        "text": "3.4 · Chinchilla：算力最优与过度训练",
+        "text": "4.4 · Chinchilla：算力最优与过度训练",
         "link": "/thinking-and-acting/chinchilla"
       },
       {
-        "text": "3.5 · 涌现能力：真实现象还是度量口径（规划中）"
+        "text": "4.5 · 涌现能力：真实现象还是度量口径（规划中）"
       },
       {
-        "text": "3.6 · 推理时计算与强化学习的规模定律（规划中）"
+        "text": "4.6 · 推理时计算与强化学习的规模定律（规划中）"
       }
     ]
   },
   {
-    "text": "专题四 · 推理模型",
+    "text": "专题五 · 推理模型",
     "collapsed": true,
     "items": [
       {
-        "text": "4.1 · DeepSeek-R1：强化学习与推理能力（规划中）"
+        "text": "5.1 · DeepSeek-R1：强化学习与推理能力（规划中）"
       },
       {
-        "text": "4.2 · 推理过程的收益与局限（规划中）"
+        "text": "5.2 · 推理过程的收益与局限（规划中）"
       }
     ]
   },
   {
-    "text": "专题五 · Agent 行动与反馈",
+    "text": "专题六 · Agent 行动与反馈",
     "collapsed": true,
     "items": [
       {
-        "text": "5.1 · ReAct：推理、行动与环境反馈（规划中）"
+        "text": "6.1 · ReAct：推理、行动与环境反馈（规划中）"
       },
       {
-        "text": "5.2 · Reflexion：语言反馈与反思记忆（规划中）"
+        "text": "6.2 · Reflexion：语言反馈与反思记忆（规划中）"
       },
       {
-        "text": "5.3 · 工具使用、规划与上下文管理（规划中）"
+        "text": "6.3 · 工具使用、规划与上下文管理（规划中）"
       }
     ]
   },
   {
-    "text": "专题六 · Agent 记忆",
+    "text": "专题七 · Agent 记忆",
     "collapsed": false,
     "items": [
       {
-        "text": "6.1 · Agent 记忆：笔记、做梦与记忆层级",
+        "text": "7.1 · Agent 记忆：笔记、做梦与记忆层级",
         "link": "/thinking-and-acting/agent-memory"
       },
       {
-        "text": "6.2 · Claude Code 为什么用 Markdown 做记忆",
+        "text": "7.2 · Claude Code 为什么用 Markdown 做记忆",
         "link": "/thinking-and-acting/claude-code-memory"
       },
       {
-        "text": "6.3 · MindMem：角色从记得到用上",
+        "text": "7.3 · MindMem：角色从记得到用上",
         "link": "/thinking-and-acting/mindmem"
       },
       {
-        "text": "6.4 · Hy-Memory：记忆演化与写入学习",
+        "text": "7.4 · Hy-Memory：记忆演化与写入学习",
         "link": "/thinking-and-acting/hy-memory"
       }
     ]
   },
   {
-    "text": "专题七 · Agent 自我改进",
+    "text": "专题八 · Agent 自我改进",
     "collapsed": true,
     "items": [
       {
-        "text": "7.1 · RISE：通过训练学习迭代改进（规划中）"
+        "text": "8.1 · RISE：通过训练学习迭代改进（规划中）"
       },
       {
-        "text": "7.2 · Dream-RSI：历史回放与探索策略（规划中）"
+        "text": "8.2 · Dream-RSI：历史回放与探索策略（规划中）"
       },
       {
-        "text": "7.3 · Agent Harness 的递归改进（规划中）"
+        "text": "8.3 · Agent Harness 的递归改进（规划中）"
       }
     ]
   },
   {
-    "text": "专题八 · 评测与开放问题",
+    "text": "专题九 · 评测与开放问题",
     "collapsed": true,
     "items": [
       {
-        "text": "8.1 · Agent 评测：任务、环境与指标（规划中）"
+        "text": "9.1 · Agent 评测：任务、环境与指标（规划中）"
       },
       {
-        "text": "8.2 · 可靠性、成本与复现（规划中）"
+        "text": "9.2 · 可靠性、成本与复现（规划中）"
       },
       {
-        "text": "8.3 · 近期论文与研究方向（规划中）"
+        "text": "9.3 · 近期论文与研究方向（规划中）"
       }
     ]
   }

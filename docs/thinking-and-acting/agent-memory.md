@@ -1,10 +1,10 @@
 ---
-title: "第 6.1 章：Agent 记忆——笔记、做梦与记忆层级"
+title: "第 7.1 章：Agent 记忆——笔记、做梦与记忆层级"
 description: "精读 Anthropic《The components of agent memory》：记忆为什么是预测，四层记忆各管什么，离线“做梦”如何纠错、建 wiki、控制注入层，以及这些实验能证明到哪里。"
 pageClass: tinyllm-course
 ---
 
-# 第 6.1 章：Agent 记忆——笔记、做梦与记忆层级
+# 第 7.1 章：Agent 记忆——笔记、做梦与记忆层级
 
 [全书总览](./index.md) · [下一章：6.2 Claude Code、Codex 与 ChatGPT 的记忆](./claude-code-memory.md)
 
@@ -16,7 +16,7 @@ pageClass: tinyllm-course
 **资料与读法**　原文的案例和数据随各节展开。图中标注“推算”的数值由本站根据原始数据计算。实验结果引自 Lance Martin 的 [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)，本文未做复现。
 :::
 
-<ThinkingActingMap :active="5" label="本章：6.1 Agent 记忆" />
+<ThinkingActingMap :active="6" label="本章：7.1 Agent 记忆" />
 
 电影《记忆碎片》的主角每隔几分钟就会忘掉刚发生的事。他靠拍立得照片、便条和身上的文身活下去——每一张便条，都是过去的自己写给未来的自己的指令。这套系统能让他追查线索，也能把他引向灾难：只要一张照片背面写错了一句话，他就会毫不怀疑地照着做，并且把之后看到的一切都解释成“果然如此”。
 
@@ -235,7 +235,7 @@ Agent 的会话原文可以保留在只追加的日志里，让复核者看到�
 
 第二，<strong>多 Agent 写同一份记忆，是并发问题，不只是提示词问题。</strong>单写者、按页分片，是分布式系统里最朴素也最可靠的解法。
 
-第三，新的指令不是人写的，而是 Claude 在一个“反思失败 → 修改指令 → 重建 wiki”的循环里自己找到的。这与本书规划中的 Reflexion 一章（5.2）、以及专题七的自我改进直接相连：模型不只在改进答案，也在改进**组织记忆的方法**。
+第三，新的指令不是人写的，而是 Claude 在一个“反思失败 → 修改指令 → 重建 wiki”的循环里自己找到的。这与本书规划中的 Reflexion 一章（6.2）、以及专题八的自我改进直接相连：模型不只在改进答案，也在改进**组织记忆的方法**。
 
 需要注意，这次修改同时改了两样东西（写入分工和逐字引用），原文没有分别测量各自的贡献；而且只是一个任务、57 个评分事实。
 
@@ -352,7 +352,7 @@ Agent 记忆不是一个“存储”问题，而是一个“预测”问题：�
 - Lance Martin，[The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)，Anthropic，2026 年 11 月 6 日。原文图由 Monika Tuchowska 绘制，Claude Plays Pokémon 项目的贡献者见原文致谢。
 - Lin 等，[Sleep-time Compute: Beyond Inference Scaling at Test-time](https://arxiv.org/abs/2504.13171)，2025——“利用空闲时间重组上下文”的出处。
 - McClelland、McNaughton、O'Reilly，[Why there are complementary learning systems in the hippocampus and neocortex](https://stanford.edu/~jlmcc/papers/McCMcNaughtonOReilly95.pdf)，1995——海马体快速记录、新皮层缓慢巩固的经典理论。
-- Shinn 等，[Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366)，2023——用语言反思作为记忆，本书专题五规划中的一章（5.2）。
+- Shinn 等，[Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366)，2023——用语言反思作为记忆，本书专题六规划中的一章（6.2）。
 - Park 等，[Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442)，2023——记忆流、反思与检索的早期设计。
 - Packer 等，[MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/abs/2310.08560)，2023——把上下文当内存、外部存储当磁盘的分层记忆。
 - Andrej Karpathy 关于 wiki 式知识库的 [GitHub Gist](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)——原文在介绍 wiki 表征时引用。

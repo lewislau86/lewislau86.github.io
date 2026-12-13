@@ -11,10 +11,11 @@ const props = withDefaults(defineProps<{ active?: number; label?: string }>(), {
 const parts = [
   { name: '注意力机制', written: ['1.0 先导数学', '1.1 Transformer', '1.2 FlashAttention', '1.3 FlashAttention 2–4', '1.4 MQA/GQA/MLA', '1.5 RoPE/YaRN', '1.6 汇聚与门控', '1.7 线性注意力', '1.8 稀疏注意力', '1.9 混合架构', '1.10 KV 压缩', '1.11 KV 推理系统', '1.12 归纳头与检索头', '1.13 前沿变体'] },
   { name: '模型架构', written: ['2.0 架构的谱系', '2.1 Block 内部', '2.2 残差流', '2.3 MoE', '2.4 输入输出与目标', '2.5 最新与未来'] },
-  { name: 'Scaling Law 与规模化', written: ['3.0 导读', '3.1 GPT-2', '3.2 Kaplan', '3.4 Chinchilla'] },
+  { name: '激活函数', written: ['3.0 导读', '3.1 正尾与离群值', '3.2 激活稀疏', '3.3 新形态'] },
+  { name: 'Scaling Law 与规模化', written: ['4.0 导读', '4.1 GPT-2', '4.2 Kaplan', '4.4 Chinchilla'] },
   { name: '推理模型', written: [] as string[] },
   { name: 'Agent 行动与反馈', written: [] as string[] },
-  { name: 'Agent 记忆', written: ['6.1 Agent 记忆', '6.2 Claude Code 记忆', '6.3 MindMem', '6.4 Hy-Memory'] },
+  { name: 'Agent 记忆', written: ['7.1 Agent 记忆', '7.2 Claude Code 记忆', '7.3 MindMem', '7.4 Hy-Memory'] },
   { name: 'Agent 自我改进', written: [] as string[] },
   { name: '评测与开放问题', written: [] as string[] },
 ]
@@ -37,7 +38,7 @@ function status(i: number) {
         <small>{{ status(i) }}</small>
       </div>
     </div>
-    <figcaption>从注意力、模型架构与规模化出发，经过推理模型，走向 Agent 的行动、记忆、自我改进与评测。</figcaption>
+    <figcaption>从注意力、模型架构、激活函数与规模化出发，经过推理模型，走向 Agent 的行动、记忆、自我改进与评测。</figcaption>
   </figure>
 </template>
 

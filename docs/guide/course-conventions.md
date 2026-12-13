@@ -39,7 +39,7 @@
 - 按“部分”分组，组名写成 `第一部分 · 先跑起来` 的形式。
 - 条目文字写成 `第 N 章 · 标题`。
 - 尚未成文的章节集中放进最后一个独立分组 `规划中（尚未成文）`，避免读者顺着“下一篇”掉进空页面。Learn Agent by Rust 的全部侧栏分组默认展开（`collapsed: false`），包括规划章节，方便浏览所有章节标题。
-- 《思考与行动之间》按专题组织：组名写成 `专题一 · 注意力机制`，条目写成 `1.1 · 标题`，正文标题写成 `第 1.1 章：标题`，正文里引用其他章写“第 6.1 章”。规划章节留在所属专题里、不带 `link`（VitePress 的上一篇 / 下一篇只连接有链接的条目，不会掉进空页面），文字末尾加“（规划中）”；没有已成文章节的专题默认折叠。章节成文后同步更新 `ThinkingActingMap.vue` 的 `written` 列表和总览页。
+- 《思考与行动之间》按专题组织：组名写成 `专题一 · 注意力机制`，条目写成 `1.1 · 标题`，正文标题写成 `第 1.1 章：标题`，正文里引用其他章写“第 7.1 章”。规划章节留在所属专题里、不带 `link`（VitePress 的上一篇 / 下一篇只连接有链接的条目，不会掉进空页面），文字末尾加“（规划中）”；没有已成文章节的专题默认折叠。章节成文后同步更新 `ThinkingActingMap.vue` 的 `written` 列表和总览页。
 - 章节成文后，把它从规划分组移到对应部分；TinyLLM 还要同步更新 `TinyLLMMap.vue` 里的 `done` 列表（新增章节还要在 `nodes` 里给它一个框、在 `io` 里写出本章的输入和输出）和总览页的“已成文的章节”表。
 - Learn Agent by Rust 的章节顺序、主题路径、前置关系和正文状态维护在 `scripts/learn-agent-rust-lessons.json`，运行 `python3 scripts/sync-learn-agent-rust-course.py` 更新侧栏、总览目录和学习路径的标记区。脚本只为缺失章节建立规划提纲，不覆盖已有章节正文；`--check` 检查是否过期。标为 `written` 前先完成正文与相应验证，实验状态另在章内记录。
 - 独立部分可以用 `parts[].guide` 指定已成文导读，显示在该部分的正文侧栏；其规划章节仍集中在末尾。已成文章节的显式前后导航只连接 `written` 节点，规划页设置 `status: planned`、`search: false`、`prev: false` 和 `next: false`。D01–D08 是设计模式的稳定实验标识，已成文后登记独立工程与验证器；真实模型运行不纳入默认验证。
@@ -261,7 +261,7 @@ TinyLLM 与 mini-redis 各有一个全书架构图 Vue 组件：`TinyLLMMap.vue`
 - Burn、mini-redis：学习包放在各自的 `docs/public/<课程>/` 下，并提供 zip 下载。mini-redis 的 zip 由 `scripts/package-mini-redis.py` 从源码快照生成，只含代码与实验，教程正文以网站为准。
 - 正文中引用的输出（损失、生成样例、打印结果）必须来自实际运行，并写明运行环境。
 
-《思考与行动之间》第 3.2、3.4 章的规模定律实验以 `docs/public/thinking-and-acting/code/scaling-law-lab.py` 为唯一源码（需要 `torch`、`tokenizers`，5 个种子约 20 分钟，结果缓存在 `.cache/` 可续跑）；在仓库根目录运行 `TINYLLM_DATA=docs/public/tinyllm/data/tang-poems.jsonl python docs/public/thinking-and-acting/code/scaling-law-lab.py --export scripts/data/thinking-acting/scaling-law-lab.json` 更新汇总（不设 `TINYLLM_DATA` 会从网站重新下载语料），再用 `--only kaplan` / `--only chinchilla` 重绘配图。正文里的输出块来自这次运行，改了脚本要重跑并核对。
+《思考与行动之间》第 4.2、4.4 章的规模定律实验以 `docs/public/thinking-and-acting/code/scaling-law-lab.py` 为唯一源码（需要 `torch`、`tokenizers`，5 个种子约 20 分钟，结果缓存在 `.cache/` 可续跑）；在仓库根目录运行 `TINYLLM_DATA=docs/public/tinyllm/data/tang-poems.jsonl python docs/public/thinking-and-acting/code/scaling-law-lab.py --export scripts/data/thinking-acting/scaling-law-lab.json` 更新汇总（不设 `TINYLLM_DATA` 会从网站重新下载语料），再用 `--only kaplan` / `--only chinchilla` 重绘配图。正文里的输出块来自这次运行，改了脚本要重跑并核对。
 
 《思考与行动之间》专题一的实验：1.0 的 `attention-parallel.py` 只需 `torch`，用 gloo 后端在本机起 4 个进程模拟 4 张卡（几秒钟，`--export` 更新 `attention-parallel.json`）；1.2、1.3 各有一个只需 `torch` 的独立脚本（`flashattention.py`、`flashattention-2-4.py`，几秒钟，`--export` 更新 `scripts/data/thinking-acting/` 下同名 JSON）；1.10 的 `kv-compression.py` 在 Qwen2.5-0.5B 上实验（可用 `QWEN_DIR` 指向本地模型目录，结果缓存可续跑）；1.11 的 `kv-serving.py` 只用标准库；1.12 的 `heads.py` 与 1.6 的真实模型实验 `attention-sink.py` 一样需要 `torch safetensors tokenizers huggingface_hub`，下载 EleutherAI/pythia-160m，自写 GPT-NeoX 前向以便改注意力掩码。1.4–1.9、1.6 的数值稳定一节与 1.13 共用 `docs/public/thinking-and-acting/code/attention-lab.py`（按字建模的唐诗小模型，`--part kv|rope|sink|numerics|linear|sparse|hybrid|frontier`，全部约 3 小时；结果与训练到一半的状态缓存在 `.cache/attention-lab/`，可用 `--max-seconds` 分段续跑）；在仓库根目录用 `TINYLLM_DATA=docs/public/tinyllm/data/tang-poems.jsonl python docs/public/thinking-and-acting/code/attention-lab.py --part <章> --export scripts/data/thinking-acting/attention-lab.json` 按章合并更新汇总，再用对应的 `--only` 重绘配图。正文输出块来自这些运行，改了脚本要重跑并核对。
 
