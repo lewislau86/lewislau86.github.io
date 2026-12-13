@@ -51,6 +51,41 @@ def tiny_example():
 # endregion tiny
 
 
+# region matrix-view
+def matrix_view():
+    """3 个 token、1 个头、每头 2 维：注意力的两次矩阵乘法里，各有多少个互不依赖的小计算。"""
+    Q = torch.tensor([[1, 0], [0, 1], [1, 1]], dtype=DT)       # 每行是一个 token 的 q
+    K = torch.tensor([[1, 0], [1, 1], [0, 2]], dtype=DT)
+    V = torch.tensor([[1, 0], [0, 1], [2, 2]], dtype=DT)
+    T, D = Q.shape
+    # 第一次矩阵乘法 S = Q Kᵀ：T × T 个格子，每格是 Q 的一行点乘 K 的一行，彼此不依赖
+    S_loop = torch.tensor([[sum(Q[i, c] * K[j, c] for c in range(D)) for j in range(T)] for i in range(T)])
+    S = Q @ K.T
+    assert torch.equal(S, S_loop)
+    print("S = Q Kᵀ：", S.tolist(), " 例如 S[2][1] = q2·k1 = 1×1 + 1×1 =", S[2, 1].item())
+    # 因果掩码 + 按行 softmax：每一行要先对自己这一行求和（分母），行与行之间不依赖
+    mask = torch.tril(torch.ones(T, T, dtype=torch.bool))
+    P = torch.softmax((S / math.sqrt(D)).masked_fill(~mask, float("-inf")), dim=-1)
+    print("P（按行 softmax）：", [[round(x, 3) for x in row] for row in P.tolist()])
+    # 第二次矩阵乘法 O = P V：每一行 o_i 只用 P 的第 i 行和整个 V
+    O = P @ V
+    O_rows = torch.stack([sum(P[i, j] * V[j] for j in range(T)) for i in range(T)])
+    print("O = P V：", [[round(x, 3) for x in row] for row in O.tolist()],
+          f" 逐行算与一次算最大差 {(O - O_rows).abs().max():.1e}")
+    # 多个头：把头放到批次维上，一次 @ 就是 H 个独立的矩阵乘法
+    H = 4
+    Qh, Kh = torch.stack([Q * (h + 1) for h in range(H)]), torch.stack([K for _ in range(H)])
+    batched = Qh @ Kh.transpose(-2, -1)
+    assert all(torch.equal(batched[h], Qh[h] @ Kh[h].T) for h in range(H))
+    print(f"{H} 个头叠成 [{H}, {T}, {D}]，一次 @ 得到 [{H}, {T}, {T}]，与逐头计算逐位相同")
+    # 换到真实规模：一层注意力里有多少个互不依赖的点积
+    B_, H_, L_ = 1, 64, 8192
+    print(f"Llama 3 70B 一层、batch {B_}、{L_} 个 token：S 有 {B_}×{H_}×{L_}×{L_} = {B_ * H_ * L_ * L_:.2e} 个格子，"
+          f"因果掩码下要算约一半 {B_ * H_ * L_ * (L_ + 1) // 2:.2e} 个")
+    return {"Q": Q.tolist(), "K": K.tolist(), "V": V.tolist(), "S": S.tolist(), "P": P.tolist(), "O": O.tolist()}
+# endregion matrix-view
+
+
 # region axes
 def axes_check(gen):
     """S[b,h,i,j]：b、h、i 三个下标互不牵连；只有 j（key）被 softmax 绑在一起。"""
@@ -326,6 +361,29 @@ def comm_table():
 # endregion comm
 
 
+# region intensity
+def intensity():
+    """算术强度 = 运算次数 ÷ 读写显存的字节数。时间 ≈ max(运算 ÷ 算力, 字节 ÷ 带宽)：哪一项大，就受哪一项限制。
+    按 H100 SXM 的公开参数：BF16 稠密算力 989 TFLOPS，显存带宽 3.35 TB/s，拐点约 295 次运算/字节。"""
+    peak, bw, by = 989e12, 3.35e12, 2
+    print(f"H100：算力 ÷ 带宽 = {peak / bw:.0f} 次运算/字节；低于它受带宽限制，高于它受算力限制")
+    # 1. 矩阵乘法：n×n 乘 n×n，运算 2n³，至少读写 3n² 个数——n 越大，每个数被用的次数越多
+    for n in (64, 512, 4096):
+        ops, bytes_ = 2 * n ** 3, 3 * n * n * by
+        print(f"  {n:>4}×{n:<4} 矩阵乘：{ops / bytes_:7.0f} 次运算/字节  "
+              f"{'受算力限制' if ops / bytes_ > peak / bw else '受带宽限制'}")
+    # 2. 一个头的注意力，T 个 token、每头 d 维：逐步写回显存 vs 融合成一个内核（S、P 只在片上）
+    T, d = 8192, 128
+    ops = 4 * T * T * d                                          # QKᵀ 与 PV 各 2T²d
+    io_naive = (3 * T * d + T * T + T * T + T * T + T * T + T * d) * by   # 读 QKV、写 S、读 S 写 P、读 P、写 O
+    io_fused = (3 * T * d + T * d) * by                          # 只读 Q、K、V，只写 O（理想情况）
+    for name, io in (("逐步写回显存（S、P 各写一次读一次）", io_naive), ("融合成一个内核（S、P 不出片上）", io_fused)):
+        t_c, t_m = ops / peak, io / bw
+        print(f"  注意力 1 个头、{T} 个 token，{name}：{ops / io:6.0f} 次运算/字节，"
+              f"算 {t_c * 1e6:6.1f} µs、搬 {t_m * 1e6:6.1f} µs → {'受带宽限制' if t_m > t_c else '受算力限制'}")
+# endregion intensity
+
+
 # region kv-size
 def kv_budget():
     """把 KV 缓存的大小写成下标的乘积：2（K 和 V）× 层数 × 序列长 T × KV 头数 × 每头维度 × 字节。
@@ -356,6 +414,8 @@ if __name__ == "__main__":
     gen = torch.Generator().manual_seed(0)
     tiny_example()
     print()
+    mat = matrix_view()
+    print()
     axes_check(gen)
     print()
     merge_check(gen)
@@ -382,10 +442,12 @@ if __name__ == "__main__":
           f"（每卡存 {c['按序列切']} 个数，合并只传 m、ℓ、o）")
     # endregion launch
     print()
+    intensity()
+    print()
     rows = comm_table()
     print()
     kv_budget()
     if args.export:
-        args.export.write_text(json.dumps({"ranks": ranks, "comm": [(n, b) for n, b, _ in rows]},
+        args.export.write_text(json.dumps({"ranks": ranks, "comm": [(n, b) for n, b, _ in rows], "matrix": mat},
                                           indent=1, ensure_ascii=False), encoding="utf-8")
         print("wrote", args.export)

@@ -837,8 +837,164 @@ def math_kv_diagram():
         "MQA、GQA 减少 KV 头；MLA 压缩维度；量化减少字节数。", 316, b)
 
 
+def _matrix(x, y, M, cell=40, hl_rows=(), hl_cols=(), hl_cells=(), dim=lambda i, j: False, color=BLUE, fmt="{:g}", label=None):
+    """画一个小矩阵：hl_rows/hl_cols/hl_cells 高亮；dim(i, j) 为真的格子画成灰色（被掩码遮住）。"""
+    out = ""
+    for i, row in enumerate(M):
+        for j, v in enumerate(row):
+            fill, stroke, ink = "#ffffff", "#cbd5e1", INK
+            if dim(i, j):
+                fill, ink = "#f1f5f9", "#94a3b8"
+            if i in hl_rows or j in hl_cols:
+                fill, stroke = "#fff7ed", ORANGE
+            if (i, j) in hl_cells:
+                fill, stroke, ink = ORANGE, ORANGE, "#ffffff"
+            out += f'<rect x="{x + j * cell}" y="{y + i * cell}" width="{cell - 3}" height="{cell - 3}" rx="4" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>'
+            out += t(x + j * cell + (cell - 3) / 2, y + i * cell + cell / 2 + 3, fmt.format(v), 14 if cell >= 40 else 12, ink, "bold" if (i, j) in hl_cells else "normal")
+    if label:
+        out += t(x + len(M[0]) * cell / 2, y - 12, label, 15, color, "bold")
+    return out
+
+
+def math_matmul_diagram():
+    """S = Q Kᵀ：9 个格子，每格只用 Q 的一行和 K 的一行。"""
+    m = load("attention-parallel.json")["matrix"]
+    Q, K, S = m["Q"], m["K"], m["S"]
+    KT = [list(r) for r in zip(*K)]
+    b = t(480, 32, "第一次矩阵乘法 S = Q Kᵀ：每个格子是“一行 q”点乘“一行 k”，9 个格子互不依赖", 17, INK, "bold")
+    b += _matrix(60, 90, Q, hl_rows=(2,), label="Q（3 个 token × 2 维）")
+    b += t(160, 160, "×", 26, INK)
+    b += _matrix(200, 110, KT, hl_cols=(1,), label="Kᵀ（2 维 × 3 个 token）")
+    b += t(345, 160, "=", 26, INK)
+    b += _matrix(380, 90, S, hl_cells={(2, 1)}, dim=lambda i, j: j > i, label="S（3 × 3）")
+    b += t(380 + 60, 232, "灰色：因果掩码会遮住的格子", 12, GRAY)
+    b += rect(560, 80, 370, 150, ORANGE, "#fff7ed")
+    b += t(745, 108, "橙色那一格", 15, ORANGE, "bold")
+    b += t(745, 138, "S[2][1] = q₂ · k₁ = 1×1 + 1×1 = 2", 15, INK)
+    b += t(745, 168, "只用到 Q 的第 2 行和 K 的第 1 行", 13, SOFT)
+    b += t(745, 192, "和其他 8 个格子没有任何关系", 13, SOFT)
+    b += t(745, 216, "→ GPU 上 9 个点积可以同时算", 13, TEAL, "bold")
+    b += rect(60, 262, 870, 70, TEAL, "#f0fdfa", rx=6)
+    b += t(495, 290, "同样的结构放大：Llama 3 70B 一层、8192 个 token，S 有 64 × 8192 × 8192 ≈ 43 亿个格子，", 14, TEAL, "bold")
+    b += t(495, 314, "每个格子都只要一行 q 和一行 k——这就是注意力能被几万个 GPU 线程同时算的原因", 14, TEAL, "bold")
+    svg("attention-math-matmul.svg", "S = Q Kᵀ 的每个格子互不依赖",
+        "3 个 token、每头 2 维的例子：Q 的第 2 行 [1, 1] 和 K 的第 1 行 [1, 1] 点乘得到 S[2][1] = 2。S 的 9 个格子各自只用 Q 的一行和 K 的一行，"
+        "可以同时计算；因果掩码会遮住右上角的 3 个格子。真实规模下一层有几十亿个这样的格子。", 350, b)
+
+
+def math_rows_diagram():
+    """O = P V：每一行只用 P 的一行；一行之内要先求分母。"""
+    m = load("attention-parallel.json")["matrix"]
+    S, P, V, O = m["S"], m["P"], m["V"], m["O"]
+    b = t(480, 32, "softmax 按行做，第二次矩阵乘法 O = P V 也按行独立：每一行是一个 token 的输出", 17, INK, "bold")
+    b += _matrix(40, 90, S, dim=lambda i, j: j > i, label="S")
+    b += t(185, 150, "按行", 13, SOFT) + t(185, 168, "softmax", 13, SOFT) + line(160, 178, 210, 178)
+    b += _matrix(220, 90, P, cell=52, hl_rows=(2,), dim=lambda i, j: j > i, fmt="{:.2f}", label="P（每行加起来 = 1）")
+    b += t(395, 160, "×", 26, INK)
+    b += _matrix(425, 90, V, label="V")
+    b += t(530, 160, "=", 26, INK)
+    b += _matrix(560, 90, O, cell=52, hl_rows=(2,), fmt="{:.2f}", label="O")
+    b += rect(690, 82, 250, 160, ORANGE, "#fff7ed")
+    b += t(815, 108, "第 2 行（token 2 的输出）", 14, ORANGE, "bold")
+    b += t(815, 134, "o₂ = 0.20·v₀ + 0.40·v₁ + 0.40·v₂", 13, INK)
+    b += t(815, 156, "= [1.00, 1.20]", 13, INK)
+    b += t(815, 184, "只用 P 的第 2 行和整个 V", 12, SOFT)
+    b += t(815, 206, "→ 3 行可以分给 3 组线程", 12, TEAL, "bold")
+    b += t(815, 226, "（按 query 并行：FA2、上下文并行）", 12, TEAL)
+    b += rect(40, 262, 900, 70, PURPLE, "#faf5ff", rx=6)
+    b += t(490, 290, "唯一的“牵连”在一行之内：P 的第 2 行要先对 S 的第 2 行全部 3 个数求 e^s 之和（softmax 的分母）", 14, PURPLE, "bold")
+    b += t(490, 314, "所以沿 key（列）切开时不能各算各的，要用 ⊕ 合并（第 4 节，FlashAttention、Ring Attention）", 14, PURPLE, "bold")
+    svg("attention-math-rows.svg", "softmax 按行做，O = P V 的每一行互不依赖",
+        "S 按行做 softmax 得到 P，每行加起来等于 1；O 的第 2 行等于 0.20·v₀ + 0.40·v₁ + 0.40·v₂ = [1.00, 1.20]，只用 P 的第 2 行和整个 V，"
+        "所以各行可以并行；唯一的依赖在一行之内，softmax 的分母要对整行求和，沿 key 切开时要用合并操作。", 350, b)
+
+
+def math_heads_diagram():
+    """多头：view + transpose 把头挪到批次维，一次 @ 就是很多个独立的矩阵乘法。"""
+    b = t(480, 32, "多个头：不复制数据，只换个看法，头就变成了“批次”", 17, INK, "bold")
+    heads = [BLUE, TEAL]
+    # 左：[T, H·D] 按 token 存
+    b += t(130, 74, "投影出的 Q：[token, 头×维度]", 14, INK, "bold")
+    data = [[1, 2], [3, 4]]
+    for i in range(2):
+        b += t(40, 112 + i * 44, f"token {i}", 13, SOFT, anchor="start")
+        for h in range(2):
+            b += f'<rect x="{100 + h * 54}" y="{92 + i * 44}" width="50" height="38" rx="4" fill="{heads[h]}" opacity="0.8"/>'
+            b += t(125 + h * 54, 116 + i * 44, str(data[i][h]), 15, "#ffffff", "bold")
+    b += t(152, 200, "蓝 = 头 0，绿 = 头 1", 12, SOFT)
+    b += line(230, 135, 300, 135, GRAY)
+    b += t(265, 125, "view", 13, GRAY) + t(265, 160, "+ transpose", 12, GRAY)
+    # 中：[H, T, D]
+    b += t(400, 74, "[头, token, 维度]：每个头一张小表", 14, INK, "bold")
+    for h in range(2):
+        x = 320 + h * 110
+        b += rect(x - 8, 86, 76, 104, heads[h], "#ffffff")
+        b += t(x + 30, 104, f"头 {h}", 13, heads[h], "bold")
+        for i in range(2):
+            b += f'<rect x="{x + 5}" y="{112 + i * 38}" width="50" height="32" rx="4" fill="{heads[h]}" opacity="0.8"/>'
+            b += t(x + 30, 133 + i * 38, str(data[i][h]), 14, "#ffffff", "bold")
+    b += line(545, 135, 610, 135, GRAY)
+    b += t(578, 125, "一次 @", 13, GRAY)
+    # 右：H 个独立的 S
+    b += t(770, 74, "[头, token, token]：H 个独立的 S", 14, INK, "bold")
+    Ss = [[[1, 2], [3, 6]], [[6, 8], [12, 16]]]
+    for h in range(2):
+        x = 640 + h * 150
+        b += rect(x - 8, 86, 110, 104, heads[h], "#ffffff")
+        b += t(x + 47, 104, f"S{h} = Q{h} K{h}ᵀ", 13, heads[h], "bold")
+        for i in range(2):
+            for j in range(2):
+                b += f'<rect x="{x + 5 + j * 46}" y="{112 + i * 38}" width="42" height="32" rx="4" fill="#ffffff" stroke="{heads[h]}" stroke-width="1.5"/>'
+                b += t(x + 26 + j * 46, 133 + i * 38, str(Ss[h][i][j]), 14, INK)
+    b += rect(40, 228, 900, 96, BLUE, "#eff6ff", rx=6)
+    b += t(490, 256, "数据在内存里一个字节都没动，只是改了“怎样数下标”：先按 token 数，变成先按头数。", 14, BLUE, "bold")
+    b += t(490, 282, "PyTorch 的 @ 把前面的维度都当批次，于是 [批, 头, token, 维度] @ [批, 头, 维度, token] = 批 × 头 个独立的矩阵乘法；", 13, INK)
+    b += t(490, 304, "GPU 内核按 (批, 头, query 块) 分配线程块，每个线程块独立地算自己那一片——这就是 FlashAttention 的网格划分。", 13, INK)
+    svg("attention-math-heads.svg", "多头注意力怎样变成批量矩阵乘法",
+        "2 个 token、2 个头的例子：线性层的输出按 token 存放，每行先头 0 再头 1；view 加 transpose 不复制数据，改为按头存放，每个头一张小表；"
+        "一次 @ 同时算出两个头的分数 S0 = [[1,2],[3,6]] 和 S1 = [[6,8],[12,16]]。GPU 内核按批、头、query 块分配线程块。", 340, b)
+
+
+def math_principles_diagram():
+    """五条加速原理：数学性质 → 它让什么变快 → 对应的技术。"""
+    rows = [("① 互不依赖", "S 的 b、h、i 三个下标各算各的", "同时算：几十亿个点积分给\n成千上万个线程、多张卡", "批量矩阵乘；FA2 按 Q 块并行；\n数据并行、张量并行（1.2、1.3）", TEAL),
+            ("② 可结合的合并", "softmax 写成 N/Z，⊕ 满足结合律", "不必一次看完整行：\n分块读、流式算、跨卡合并", "online softmax、Flash-Decoding、\nRing Attention（1.2、1.3）", PURPLE),
+            ("③ 分块与转置", "分块矩阵乘法；all_to_all = 转置", "拆到多张卡上，\n只在块的边界通信", "张量并行的 all-reduce、\nUlysses、上下文并行（本章）", BLUE),
+            ("④ 算术强度", "时间 ≈ max(运算÷算力, 字节÷带宽)", "找到真正的瓶颈：\n多半慢在搬运，不在计算", "FlashAttention 不写回 S；GQA、MLA、\n量化减少 KV 读取（1.2、1.4、1.10）", ORANGE),
+            ("⑤ 只依赖前缀", "因果掩码：k_j、v_j 只取决于 j 之前", "算过的不再算：\n缓存、复用、共享", "KV 缓存、分页、前缀缓存、\n预填充/解码分离（1.10、1.11）", RED)]
+    b = t(480, 30, "注意力为什么能加速：五条数学性质，各自对应一类技术", 18, INK, "bold")
+    heads = [("原理", 30, 150), ("数学上是什么", 190, 250), ("它让什么变快", 450, 230), ("对应的技术（章节）", 690, 250)]
+    for name, x, w in heads:
+        b += t(x + w / 2, 62, name, 14, SOFT, "bold")
+    for k_, (p_, math_, why, tech, col) in enumerate(rows):
+        y = 76 + k_ * 64
+        b += rect(30, y, 150, 54, col, "#ffffff")
+        b += t(105, y + 32, p_, 15, col, "bold")
+        b += rect(190, y, 250, 54, "#cbd5e1", "#ffffff")
+        b += t(315, y + 32, math_, 12.5, INK)
+        b += line(440, y + 27, 450, y + 27, GRAY, arrow=False)
+        b += rect(450, y, 230, 54, col, "#ffffff", dash=True, sw=1.5)
+        for n, ln in enumerate(why.split("\n")):
+            b += t(565, y + 23 + n * 18, ln, 12.5, INK)
+        b += line(680, y + 27, 690, y + 27, GRAY, arrow=False)
+        b += rect(690, y, 250, 54, col, "#ffffff")
+        for n, ln in enumerate(tech.split("\n")):
+            b += t(815, y + 23 + n * 18, ln, 12, col, "bold")
+    b += t(480, 412, "前三条回答“怎样同时算、分开算”，第四条回答“慢在哪里”，第五条回答“哪些可以不算”", 14, INK, "bold")
+    svg("attention-math-principles.svg", "注意力加速的五条数学原理与对应技术",
+        "① 互不依赖：b、h、i 三个下标各算各的，可以同时算，对应批量矩阵乘、按 Q 块并行和数据、张量并行；"
+        "② 可结合的合并：softmax 可写成 N/Z，合并操作满足结合律，可以分块、流式、跨卡合并，对应 FlashAttention、Flash-Decoding、Ring Attention；"
+        "③ 分块与转置：分块矩阵乘法与 all_to_all 即转置，对应张量并行、Ulysses、上下文并行；"
+        "④ 算术强度：时间取运算÷算力与字节÷带宽中较大的，多半慢在搬运，对应 FlashAttention 不写回分数矩阵、GQA、MLA、量化；"
+        "⑤ 只依赖前缀：因果掩码下 K、V 只取决于之前的 token，对应 KV 缓存、分页、前缀缓存和预填充解码分离。", 430, b)
+
+
 def math_figures():
     configure()
+    math_principles_diagram()
+    math_matmul_diagram()
+    math_rows_diagram()
+    math_heads_diagram()
     math_axes_diagram()
     math_parallel_diagram()
     math_load_plot()
