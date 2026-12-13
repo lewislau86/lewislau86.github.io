@@ -7,6 +7,7 @@ const route = useRoute()
 const book = computed(() => {
   if (route.path.startsWith('/understanding-deep-learning/book/')) return 'udl'
   if (route.path.startsWith('/moe-handbook-zh/')) return 'moe'
+  if (route.path.startsWith('/strata-inference/')) return 'strata'
   return null
 })
 </script>
@@ -26,5 +27,13 @@ const book = computed(() => {
     <a href="https://github.com/leonyuhe/moe-handbook-zh" target="_blank" rel="noopener">leonyuhe</a>，
     按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 转载。
     本站把原来的单页按章拆分并换成本站排版，译文未改动；交互图来自原作。
+  </aside>
+  <aside v-else-if="book === 'strata'" class="book-source reader-ignore">
+    本书转载自 Jackwwg83 的
+    <a href="https://github.com/Jackwwg83/strata-inference-textbook" target="_blank" rel="noopener">《从 Strata 学推理系统》</a>
+    （AI 辅助编写，非 Strata 官方作品），正文按
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+    转载并以同一许可共享，交互图的教学代码为 MIT。本站换成了本站排版、自测题改为折叠答案，正文文字未改动；
+    <a href="/strata-inference/NOTICE.txt" target="_blank">改动说明</a>。
   </aside>
 </template>

@@ -1,0 +1,223 @@
+---
+# 由 scripts/import-strata-textbook.py 从上游教材（0edfde0）生成，请勿手改
+title: "第 4 章 · 量化：减少比特，不删除误差"
+description: "少存几个比特，换来更小的模型；代价是误差，而误差必须算出来。"
+pageClass: strata-book
+outline: [2, 2]
+---
+
+# 第 4 章 · 量化：减少比特，不删除误差
+
+<div class="strata-body" v-pre>
+<p class="strata-deck">少存几个比特，换来更小的模型；代价是误差，而误差必须算出来。</p><p class="strata-meta">I · 计算基础 · 入门 · 关联课程：数值分析、信息论、计算机组成</p><div class="strata-goals"><p class="strata-label">学习后，你应能做到</p><ol><li>说清 FP32、FP16、BF16 各把位数花在哪里，范围和精度怎样取舍</li><li>手算一个对称量化块：缩放系数、编码、还原值和误差</li><li>算出量化格式的真实位数，解释 Strata 的 Q2_0 专家为什么是 2.25 位</li></ol><p class="strata-prereq">先修建议：第 3 章；会四舍五入，知道二进制是什么就够了。</p></div><div class="hook"><span class="eyebrow">先算一笔账</span>
+<p>1250 亿个参数，每个按常见的 16 位存，要 250 GB。可 Strata 的 README 曾说，安装程序只下载约 70 GB 的模型文件。<span class="ev ev-report">上游报告</span><a href="https://github.com/Niko1221/Strata/blob/477ac13cbe8e582c20484871ce459d20d82df09d/README.md#L107" target="_blank" rel="noopener noreferrer">v0.1.45 的 README 第 107 行</a> v0.2.9 的 README 已不再写这个总数，改为按模型列出各个包。<a class="strata-ref" href="/strata-inference/sources#s01" title="项目定位与使用边界">S01</a>约 70 GB 是 2 位模型包的量级，例如 Q2_0 包是 66.4 GB，更大的 IQ3_S 包是 83.6 GB。<span class="ev ev-code">代码事实</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/terminal/setup.py#L491-L498" target="_blank" rel="noopener noreferrer">setup.py</a> setup 推荐哪个包，要看内存。v0.2.0 起按“内存 + 显存”分档（v0.2.2 起先扣 5 GB 系统预留）：不少于 62 GB 推荐 IQ3_S，不少于 46 GB 推荐 IQ3_XXS，不少于 38 GB 推荐 Swift 1.5 的 IQ2_XS；每个大小仍可自己选。<span class="ev ev-code">代码事实</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/terminal/setup.py#L5102-L5123" target="_blank" rel="noopener noreferrer">setup.py</a> 这一章以 Q2_0 包为例，会算出来：它的<span class="term-ref" data-term="expert" tabindex="0">专家</span>部分，平均每个参数只占 2.25 位。</p>
+<p>一个数从 16 位缩到 2 位多一点，丢掉的信息去哪了？模型怎么还能用？这一章从“一个数在计算机里怎么存”讲起，讲到“一整块数怎样共用一把尺子”，最后看 Strata 的真实格式。</p></div>
+<p class="tldr"><strong>一句话：</strong><span class="term-ref" data-term="quantization" tabindex="0">量化</span>就是用很少的几个整数档位，近似表示一大块小数：每块共用一个缩放系数 s，每个数只存“几倍 s”。位数越少，档位越粗，误差越大；误差是主动接受的，必须量出来。</p>
+<h2 id="sec-1" tabindex="-1">4.1 一个数要占几个比特 <a class="header-anchor" href="#sec-1" aria-label="Permalink to “4.1 一个数要占几个比特”">&#8203;</a></h2>
+<p>计算机里一切都是 0 和 1。一位（bit）只能表示两种状态；8 位叫 1 字节，能表示 256 种。一个参数用的位数越多，能表示的数越细，占的地方也越大。图 4-1 把 1250 亿个参数在不同位数下的总大小画在一起。</p>
+<figure class="fig"><svg viewBox="0 0 400 218" role="img" aria-label="图 4-1：1250 亿个参数按 16、8、4、2.25 位存，分别约 250、125、62.5、35 GB，都远超 12 GB 显存">
+<text class="f-muted" fill="#5c6d66" x="10" y="16" font-size="12">1250 亿个参数，每个用几位存（条长按比例）</text>
+<text class="f-text" fill="#182f2b" x="10" y="51" font-size="12">16 位</text>
+<rect class="f-accent" fill="#136d5a" x="80" y="36" width="260" height="20"/>
+<text class="f-text" fill="#182f2b" x="346" y="51" font-size="12">250 GB</text>
+<text class="f-text" fill="#182f2b" x="10" y="87" font-size="12">8 位</text>
+<rect class="f-accent" fill="#136d5a" x="80" y="72" width="130" height="20"/>
+<text class="f-text" fill="#182f2b" x="216" y="87" font-size="12">125 GB</text>
+<text class="f-text" fill="#182f2b" x="10" y="123" font-size="12">4 位</text>
+<rect class="f-accent" fill="#136d5a" x="80" y="108" width="65" height="20"/>
+<text class="f-text" fill="#182f2b" x="151" y="123" font-size="12">62.5 GB</text>
+<text class="f-text" fill="#182f2b" x="10" y="159" font-size="12">2.25 位</text>
+<rect class="f-accent" fill="#136d5a" x="80" y="144" width="36.6" height="20"/>
+<text class="f-text" fill="#182f2b" x="122" y="159" font-size="12">约 35 GB</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.2" stroke-dasharray="3 3" d="M92.5 30V172"/>
+<text class="f-muted" fill="#5c6d66" x="10" y="190" font-size="12">虚线：12 GB 显存的位置</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="210" font-size="12">教学推演：1250 亿 × 位数 ÷ 8 = 字节数</text>
+</svg><figcaption>图 4-1　位数决定体积。就算压到每个参数 2.25 位，也远大于 12 GB，所以第 10 章还要靠“分层存放”。</figcaption></figure>
+<p>算式很简单：字节数 = 参数个数 × 位数 ÷ 8。1250 亿 × 2.25 ÷ 8 ≈ 352 亿字节，约 35 GB。<span class="ev ev-est">教学推演</span> 这只是专家部分平均每个参数的大小，模型里一些更敏感的部分会用更多的位数。</p>
+<p>在讲“怎么压”之前，先看看平时那些带小数点的数，在计算机里是怎么存的。</p>
+<aside class="primer" id="c04-float">
+<h3>二进制与浮点数：FP32、FP16、BF16</h3>
+<p>科学计数法把 123000 写成 1.23 × 10⁵：一个“有效数字”乘以 10 的几次方。计算机用同样的办法，只是底数换成 2：任何非零的数都能写成 1.xxx × 2ᵉ。存的时候分三段：<dfn data-term="sign-bit" tabindex="0">符号位</dfn>（正还是负）、<dfn data-term="exponent-bits" tabindex="0">指数位</dfn>（e 是多少，管<strong>范围</strong>）、<dfn data-term="mantissa-bits" tabindex="0">尾数位</dfn>（1 后面的 xxx，管<strong>精度</strong>）。这种存法叫<dfn data-term="floating-point" tabindex="0">浮点数</dfn>，标准叫 IEEE 754。</p>
+<p>三种常见格式的分法不同，见图 4-2。FP32 用 1 + 8 + 23 位；FP16 用 1 + 5 + 10 位，指数只有 5 位，最大只能到 65504；BF16 用 1 + 8 + 7 位，指数和 FP32 一样宽，范围几乎相同，代价是尾数只剩 7 位，精度粗了 8 倍。</p>
+<figure class="fig"><svg viewBox="0 0 400 222" role="img" aria-label="图 4-2：FP32、FP16、BF16 三种格式的位分配。FP32 是 1、8、23 位，FP16 是 1、5、10 位，BF16 是 1、8、7 位">
+<text class="f-muted" fill="#5c6d66" x="10" y="16" font-size="12">按位数等比例画：符号 1 位 | 指数 | 尾数</text>
+<text class="f-text" fill="#182f2b" x="10" y="47" font-size="13" font-weight="600">FP32</text>
+<rect class="f-warn" fill="#9e5d24" x="70" y="28" width="10" height="28"/>
+<rect class="f-soft" fill="#e5f1df" x="80" y="28" width="80" height="28"/><text class="f-text" fill="#182f2b" x="120" y="47" font-size="12" text-anchor="middle">指数 8</text>
+<rect class="f-accent" fill="#136d5a" x="160" y="28" width="230" height="28"/><text class="f-on" fill="#ffffff" x="275" y="47" font-size="12" text-anchor="middle">尾数 23</text>
+<text class="f-muted" fill="#5c6d66" x="70" y="74" font-size="12">最大约 3.4 × 10³⁸</text>
+<text class="f-text" fill="#182f2b" x="10" y="101" font-size="13" font-weight="600">FP16</text>
+<rect class="f-warn" fill="#9e5d24" x="70" y="82" width="10" height="28"/>
+<rect class="f-soft" fill="#e5f1df" x="80" y="82" width="50" height="28"/><text class="f-text" fill="#182f2b" x="105" y="101" font-size="12" text-anchor="middle">指数 5</text>
+<rect class="f-accent" fill="#136d5a" x="130" y="82" width="100" height="28"/><text class="f-on" fill="#ffffff" x="180" y="101" font-size="12" text-anchor="middle">尾数 10</text>
+<text class="f-muted" fill="#5c6d66" x="70" y="128" font-size="12">最大 65504：范围小，精度中等</text>
+<text class="f-text" fill="#182f2b" x="10" y="155" font-size="13" font-weight="600">BF16</text>
+<rect class="f-warn" fill="#9e5d24" x="70" y="136" width="10" height="28"/>
+<rect class="f-soft" fill="#e5f1df" x="80" y="136" width="80" height="28"/><text class="f-text" fill="#182f2b" x="120" y="155" font-size="12" text-anchor="middle">指数 8</text>
+<rect class="f-accent" fill="#136d5a" x="160" y="136" width="70" height="28"/><text class="f-on" fill="#ffffff" x="195" y="155" font-size="12" text-anchor="middle">尾数 7</text>
+<text class="f-muted" fill="#5c6d66" x="70" y="182" font-size="12">范围同 FP32，精度最粗</text>
+<text class="f-text" fill="#182f2b" x="200" y="210" font-size="12" text-anchor="middle">BF16 = FP32 的前 16 位：范围不变，精度变粗</text>
+</svg><figcaption>图 4-2　三种浮点格式。指数位决定能表示多大多小，尾数位决定能表示多细。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="float-bits"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>BF16 有个巧妙之处：它就是 FP32 砍掉后 16 位。所以 BF16 转回 FP32 只要补 16 个 0，一点不损失；FP32 转 BF16 则要对砍掉的部分做舍入。Strata 的转换函数照抄了 ggml 的做法：按“就近舍入，平局取偶”，判断平局时看的是第 16 位。注释特意提醒，错用第 15 位只会在“恰好平局”时出错，真实数据里几乎碰不到，所以任何端到端测试都发现不了。<span class="ev ev-code">代码事实</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/kernels/bf16_bits.hpp#L1-L16" target="_blank" rel="noopener noreferrer">bf16_bits.hpp</a> 同一段注释还强调：FP16 和 BF16 不是同一个东西的两种写法，给一个写的转换函数拿去用在另一个上，会产出“看起来合理”的错数。</p>
+<p class="further">延伸阅读：<a href="https://docs.python.org/zh-cn/3/tutorial/floatingpoint.html" target="_blank" rel="noopener noreferrer">Python 文档：浮点算术的问题与限制</a> · <a href="https://zh.wikipedia.org/zh-cn/IEEE_754" target="_blank" rel="noopener noreferrer">维基百科：IEEE 754</a> · <a href="https://zh.wikipedia.org/zh-cn/半精度浮点数" target="_blank" rel="noopener noreferrer">维基百科：半精度浮点数</a> · <a href="https://en.wikipedia.org/wiki/Bfloat16_floating-point_format" target="_blank" rel="noopener noreferrer">Wikipedia: bfloat16</a></p>
+</aside>
+<p class="bridge"><strong>学过计算机的同学：</strong>这是《计算机组成原理》和 CS:APP 第 2 章的内容：偏置指数、隐含的最高位 1、非规格化数、舍入模式。模型推理里最常见的坑，恰好就是这几个细节：FP16 的<span class="term-ref" data-term="float-overflow" tabindex="0">上溢</span>、非规格化数的精度损失，以及“就近舍入”和“四舍五入”在平局时的差别。</p>
+<h2 id="sec-2" tabindex="-1">4.2 量化：用一把尺子量一整块数 <a class="header-anchor" href="#sec-2" aria-label="Permalink to “4.2 量化：用一把尺子量一整块数”">&#8203;</a></h2>
+<p>浮点数每个数都自带指数，很灵活，但也很占地方。量化换了个思路：<strong>一整块数共用一把尺子</strong>。尺子的刻度间距叫<dfn data-term="scale" tabindex="0">缩放系数</dfn> s，每个数只记“它约等于几倍 s”，这个整数叫<dfn data-term="quant-code" tabindex="0">编码</dfn>。</p>
+<aside class="primer" id="c04-quant">
+<h3>整数量化与误差</h3>
+<p>直觉：用一把只有整厘米刻度的尺子量身高，每个人都被记成“最接近的整厘米”，误差最多半厘米。量化就是这样：先选好刻度间距 s，再把每个数四舍五入到最近的刻度上。刻度越密，误差越小，但要记录的档位越多，每个数要的位数也越多。</p>
+<p>最简单的是<dfn data-term="symmetric-uniform-quantization" tabindex="0">对称均匀量化</dfn>。用 b 位编码，取 Q = 2<sup>b−1</sup> − 1（4 位时 Q = 7）。在一块数里找出绝对值最大的 a，令 s = a ÷ Q。每个数 x 编码成 q = round(x ÷ s)，还原时 x̂ = s × q。这样最大的那个数正好落在 ±Q 档，其余的数都在中间。</p>
+<figure class="fig"><svg viewBox="0 0 400 188" role="img" aria-label="图 4-3：4 位对称量化把负 1 到 1 分成 15 档，四个数分别落到第负 7、负 2、1、7 档">
+<text class="f-text" fill="#182f2b" x="200" y="18" font-size="12" text-anchor="middle">4 位对称量化：s = 1 ÷ 7，[−1, 1] 分成 15 档</text>
+<circle class="f-warn" fill="#9e5d24" cx="20" cy="62" r="5"/><text class="f-warn" fill="#9e5d24" x="24" y="48" font-size="12" text-anchor="middle">−1</text>
+<circle class="f-warn" fill="#9e5d24" cx="146" cy="62" r="5"/><text class="f-warn" fill="#9e5d24" x="146" y="48" font-size="12" text-anchor="middle">−0.3</text>
+<circle class="f-warn" fill="#9e5d24" cx="236" cy="62" r="5"/><text class="f-warn" fill="#9e5d24" x="236" y="48" font-size="12" text-anchor="middle">0.2</text>
+<circle class="f-warn" fill="#9e5d24" cx="380" cy="62" r="5"/><text class="f-warn" fill="#9e5d24" x="376" y="48" font-size="12" text-anchor="middle">1</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1" d="M20 67V86M146 67L148.6 86M236 67L225.7 86M380 67V86"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M20 90H380"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1" d="M20 86V94M45.7 86V94M71.4 86V94M97.1 86V94M122.9 86V94M148.6 86V94M174.3 86V94M200 86V94M225.7 86V94M251.4 86V94M277.1 86V94M302.9 86V94M328.6 86V94M354.3 86V94M380 86V94"/>
+<circle class="f-accent" fill="#136d5a" cx="20" cy="90" r="4"/><circle class="f-accent" fill="#136d5a" cx="148.6" cy="90" r="4"/><circle class="f-accent" fill="#136d5a" cx="225.7" cy="90" r="4"/><circle class="f-accent" fill="#136d5a" cx="380" cy="90" r="4"/>
+<text class="f-muted" fill="#5c6d66" x="20" y="112" font-size="12" text-anchor="middle">−7</text>
+<text class="f-muted" fill="#5c6d66" x="148.6" y="112" font-size="12" text-anchor="middle">−2</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="112" font-size="12" text-anchor="middle">0</text>
+<text class="f-muted" fill="#5c6d66" x="225.7" y="112" font-size="12" text-anchor="middle">1</text>
+<text class="f-muted" fill="#5c6d66" x="380" y="112" font-size="12" text-anchor="middle">7</text>
+<text class="f-text" fill="#182f2b" x="200" y="146" font-size="12" text-anchor="middle">原数 [−1, −0.3, 0.2, 1] → 编码 [−7, −2, 1, 7]</text>
+<text class="f-text" fill="#182f2b" x="200" y="170" font-size="12" text-anchor="middle">还原 [−1, −0.286, 0.143, 1]，误差都不超过 s ÷ 2</text>
+</svg><figcaption>图 4-3　量化就是“吸附到最近的刻度”。−0.3 被吸到 −2 档（−0.286），0.2 被吸到 1 档（0.143）。</figcaption></figure>
+<p>还原值和原数的差就是<dfn data-term="quantization-error" tabindex="0">量化误差</dfn>。常用<dfn data-term="mse" tabindex="0">均方误差</dfn>（MSE）概括一块数的误差：每个误差平方后取平均。上面的例子里 MSE ≈ 0.00087。没有裁剪时，每个数的误差都不超过 s ÷ 2。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/量化_(信号处理)" target="_blank" rel="noopener noreferrer">维基百科：量化（信号处理）</a> · <a href="https://en.wikipedia.org/wiki/Quantization_(signal_processing)" target="_blank" rel="noopener noreferrer">Wikipedia: Quantization (signal processing)</a> · <a href="https://huggingface.co/docs/transformers/main/zh/main_classes/quantization" target="_blank" rel="noopener noreferrer">Hugging Face 文档：量化</a></p>
+</aside>
+<p>注意这里每个数只存一个小整数，可整块数还要另外存一个 s。这个 s 也要占位置。一块越大，s 摊到每个数头上越少；一块越小，s 就越“贵”。下一节会看到，这个取舍躲不开。</p>
+<h2 id="sec-3" tabindex="-1">4.3 离群值：一个大数拖累一整块 <a class="header-anchor" href="#sec-3" aria-label="Permalink to “4.3 离群值：一个大数拖累一整块”">&#8203;</a></h2>
+<p>共用一把尺子有个软肋：尺子的刻度由块里<strong>最大</strong>的那个数决定。如果一块数里大多数都在 ±0.5 以内，偏偏有一个 −2.8，s 就会被撑大好几倍，刻度变粗，那些小数纷纷被吸到 0 档。这个“鹤立鸡群”的数叫<dfn data-term="outlier" tabindex="0">离群值</dfn>，见图 4-4。</p>
+<figure class="fig"><svg viewBox="0 0 400 228" role="img" aria-label="图 4-4：16 个数一组做 4 位量化。加入一个离群值后，缩放系数从 0.067 变成 0.4，7 个小数被取成 0">
+<text class="f-text" fill="#182f2b" x="16" y="18" font-size="12" font-weight="600">16 个数一组，没有离群值：s ≈ 0.067</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="16" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="27" y="46" font-size="12" text-anchor="middle">2</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="39" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="50" y="46" font-size="12" text-anchor="middle">−5</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="62" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="73" y="46" font-size="12" text-anchor="middle">1</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="85" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="96" y="46" font-size="12" text-anchor="middle">6</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="108" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="119" y="46" font-size="12" text-anchor="middle">−3</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="131" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="142" y="46" font-size="12" text-anchor="middle">1</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="154" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="165" y="46" font-size="12" text-anchor="middle">−7</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="177" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="188" y="46" font-size="12" text-anchor="middle">4</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="200" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="211" y="46" font-size="12" text-anchor="middle">−1</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="223" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="234" y="46" font-size="12" text-anchor="middle">4</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="246" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="257" y="46" font-size="12" text-anchor="middle">−5</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="269" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="280" y="46" font-size="12" text-anchor="middle">3</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="292" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="303" y="46" font-size="12" text-anchor="middle">7</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="315" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="326" y="46" font-size="12" text-anchor="middle">−2</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="338" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="349" y="46" font-size="12" text-anchor="middle">0</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="361" y="28" width="22" height="26"/><text class="f-text" fill="#182f2b" x="372" y="46" font-size="12" text-anchor="middle">−6</text>
+<text class="f-muted" fill="#5c6d66" x="16" y="74" font-size="12">编码用满了 −7 到 7，MSE ≈ 0.0004</text>
+<text class="f-text" fill="#182f2b" x="16" y="104" font-size="12" font-weight="600">第 7 个数换成 −2.8：s = 0.4</text>
+<rect class="f-warn" fill="#9e5d24" x="16" y="114" width="22" height="26"/><text class="f-on" fill="#ffffff" x="27" y="132" font-size="12" text-anchor="middle">0</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="39" y="114" width="22" height="26"/><text class="f-text" fill="#182f2b" x="50" y="132" font-size="12" text-anchor="middle">−1</text>
+<rect class="f-warn" fill="#9e5d24" x="62" y="114" width="22" height="26"/><text class="f-on" fill="#ffffff" x="73" y="132" font-size="12" text-anchor="middle">0</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="85" y="114" width="22" height="26"/><text class="f-text" fill="#182f2b" x="96" y="132" font-size="12" text-anchor="middle">1</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="108" y="114" width="22" height="26"/><text class="f-text" fill="#182f2b" x="119" y="132" font-size="12" text-anchor="middle">−1</text>
+<rect class="f-warn" fill="#9e5d24" x="131" y="114" width="22" height="26"/><text class="f-on" fill="#ffffff" x="142" y="132" font-size="12" text-anchor="middle">0</text>
+<rect class="f-accent" fill="#136d5a" x="154" y="114" width="22" height="26"/><text class="f-on" fill="#ffffff" x="165" y="132" font-size="12" text-anchor="middle">−7</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="177" y="114" width="22" height="26"/><text class="f-text" fill="#182f2b" x="188" y="132" font-size="12" text-anchor="middle">1</text>
+<rect class="f-warn" fill="#9e5d24" x="200" y="114" width="22" height="26"/><text class="f-on" fill="#ffffff" x="211" y="132" font-size="12" text-anchor="middle">0</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="223" y="114" width="22" height="26"/><text class="f-text" fill="#182f2b" x="234" y="132" font-size="12" text-anchor="middle">1</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="246" y="114" width="22" height="26"/><text class="f-text" fill="#182f2b" x="257" y="132" font-size="12" text-anchor="middle">−1</text>
+<rect class="f-warn" fill="#9e5d24" x="269" y="114" width="22" height="26"/><text class="f-on" fill="#ffffff" x="280" y="132" font-size="12" text-anchor="middle">0</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="292" y="114" width="22" height="26"/><text class="f-text" fill="#182f2b" x="303" y="132" font-size="12" text-anchor="middle">1</text>
+<rect class="f-warn" fill="#9e5d24" x="315" y="114" width="22" height="26"/><text class="f-on" fill="#ffffff" x="326" y="132" font-size="12" text-anchor="middle">0</text>
+<rect class="f-warn" fill="#9e5d24" x="338" y="114" width="22" height="26"/><text class="f-on" fill="#ffffff" x="349" y="132" font-size="12" text-anchor="middle">0</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="361" y="114" width="22" height="26"/><text class="f-text" fill="#182f2b" x="372" y="132" font-size="12" text-anchor="middle">−1</text>
+<text class="f-muted" fill="#5c6d66" x="16" y="160" font-size="12">7 个本不为 0 的数被取成 0，MSE ≈ 0.0097，约 24 倍</text>
+<text class="f-text" fill="#182f2b" x="16" y="192" font-size="12">改成 4 个一组：只有离群值那组变粗，MSE ≈ 0.0029</text>
+<text class="f-muted" fill="#5c6d66" x="16" y="214" font-size="12">代价：每 4 个数多存一个 16 位缩放，每个权重 +4 位</text>
+</svg><figcaption>图 4-4　格子里是 4 位编码。一个离群值把整块的刻度撑粗，警示色的格子都是被“吸”成 0 的小数。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="quant-block"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>应对办法之一是<strong>把块分小</strong>：离群值只能拖累它自己那一小组。代价是 s 变多了。设一组有 g 个数，每个数 b 位，每组再存一个 16 位的 s，那么每个数实际占 b + 16 ÷ g 位。4 位编码、32 个一组，实际是 4.5 位；4 个一组，就成了 8 位，等于白压了一半。</p>
+<p>所以“4 位量化”这个说法只是名义位数。真实成本要把缩放系数（有的格式还有偏移量）一起算进去。旋转、非均匀的码本、给敏感的层多留几位，也是对付离群值的办法，但每种都有自己的解码成本，要一起评估。agentionai 发布的 Gyro-S 和 Gyro-M 就是一例（Strata 直接运行）：专家用 trellis 编码（类型 TQ2_T、TQK6、TQK7），存在 Hadamard 旋转后的基底里。<span class="ev ev-report">上游报告</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/GYRO.md#L5-L7" target="_blank" rel="noopener noreferrer">GYRO.md</a></p>
+<h2 id="sec-4" tabindex="-1">4.4 Strata 的 Q2_0：每个权重 2.25 位 <a class="header-anchor" href="#sec-4" aria-label="Permalink to “4.4 Strata 的 Q2_0：每个权重 2.25 位”">&#8203;</a></h2>
+<p>本书以 Strata 的 Q2_0 模型包为例。这个包里，全部路由专家都是一种叫 Q2_0 的格式，占了 38 GiB 模型包里的 31.64 GiB。<span class="ev ev-report">上游报告</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/kernels/quantize_act.hpp#L8-L10" target="_blank" rel="noopener noreferrer">quantize_act.hpp</a> 它的一个块长这样，见图 4-5：64 个权重共用一个 FP16 的缩放 d（2 字节），每个权重是一个 2 位编码，16 字节装下 64 个，合计 18 字节。<span class="ev ev-code">代码事实</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/artifact/dequant.hpp#L83-L84" target="_blank" rel="noopener noreferrer">dequant.hpp</a></p>
+<figure class="fig"><svg viewBox="0 0 400 252" role="img" aria-label="图 4-5：Q2_0 的一个块有 18 字节，前 2 字节是 FP16 缩放，后 16 字节装 64 个 2 位编码，编码 0、1、2、3 分别还原成负 d、0、d、2d">
+<text class="f-text" fill="#182f2b" x="200" y="18" font-size="13" font-weight="600" text-anchor="middle">Q2_0 的一个块：64 个权重，18 字节</text>
+<rect class="f-warn" fill="#9e5d24" x="20" y="32" width="40" height="32"/><text class="f-on" fill="#ffffff" x="40" y="53" font-size="13" text-anchor="middle">d</text>
+<rect fill="url(#c04-bytes)" x="60" y="32" width="320" height="32"/>
+<defs><pattern id="c04-bytes" width="20" height="32" patternUnits="userSpaceOnUse"><rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x=".5" y=".5" width="19" height="31"/></pattern></defs>
+<text class="f-muted" fill="#5c6d66" x="20" y="86" font-size="12">前 2 字节：缩放 d，一个 FP16</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="106" font-size="12">后 16 字节：64 个 2 位编码，每个字节装 4 个</text>
+<text class="f-text" fill="#182f2b" x="20" y="140" font-size="12">放大一个字节（8 位）：第 0 个编码在最低两位</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="60" y="150" width="80" height="28"/><text class="f-text" fill="#182f2b" x="100" y="169" font-size="12" text-anchor="middle">编码 3</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="140" y="150" width="80" height="28"/><text class="f-text" fill="#182f2b" x="180" y="169" font-size="12" text-anchor="middle">编码 2</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="220" y="150" width="80" height="28"/><text class="f-text" fill="#182f2b" x="260" y="169" font-size="12" text-anchor="middle">编码 1</text>
+<rect class="f-accent" fill="#136d5a" x="300" y="150" width="80" height="28"/><text class="f-on" fill="#ffffff" x="340" y="169" font-size="12" text-anchor="middle">编码 0</text>
+<text class="f-text" fill="#182f2b" x="20" y="214" font-size="12">编码</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="110" y="198" width="66" height="24"/><text class="f-text" fill="#182f2b" x="143" y="215" font-size="12" text-anchor="middle">0</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="178" y="198" width="66" height="24"/><text class="f-text" fill="#182f2b" x="211" y="215" font-size="12" text-anchor="middle">1</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="246" y="198" width="66" height="24"/><text class="f-text" fill="#182f2b" x="279" y="215" font-size="12" text-anchor="middle">2</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="314" y="198" width="66" height="24"/><text class="f-text" fill="#182f2b" x="347" y="215" font-size="12" text-anchor="middle">3</text>
+<text class="f-text" fill="#182f2b" x="20" y="240" font-size="12">还原值</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="110" y="224" width="66" height="24"/><text class="f-text" fill="#182f2b" x="143" y="241" font-size="12" text-anchor="middle">−d</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="178" y="224" width="66" height="24"/><text class="f-text" fill="#182f2b" x="211" y="241" font-size="12" text-anchor="middle">0</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="246" y="224" width="66" height="24"/><text class="f-text" fill="#182f2b" x="279" y="241" font-size="12" text-anchor="middle">+d</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="314" y="224" width="66" height="24"/><text class="f-text" fill="#182f2b" x="347" y="241" font-size="12" text-anchor="middle">+2d</text>
+</svg><figcaption>图 4-5　Q2_0 的块：还原公式是 (编码 − 1) × d。它只有四档，而且不对称：负的一档，正的两档。</figcaption></figure>
+<p>还原公式是 (编码 − 1) × d：编码 0、1、2、3 分别变成 −d、0、+d、+2d。<span class="ev ev-code">代码事实</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/artifact/dequant.hpp#L85-L91" target="_blank" rel="noopener noreferrer">dequant.hpp</a> 和上一节的对称量化相比，它不对称，而且只有四档。</p>
+<p>现在可以核对第 10 章的那个数了。每个块 18 字节装 64 个权重，平均 18 × 8 ÷ 64 = <strong>2.25 位</strong>。一个专家有 4,915,200 个参数，分成 76,800 块，乘以 18 字节，正好 1,382,400 字节，和源码里规定的专家大小一字不差。<span class="ev ev-est">教学推演</span><a class="strata-ref" href="/strata-inference/sources#s06" title="专家来源与所有权">S06</a> 其中 76,800 × 2 = 153,600 字节是缩放系数：名义 2 位，实际 2.25 位，多出的就是它。</p>
+<p>Strata 的头文件里还出现了几种别的块格式，同样可以算出真实位数：</p>
+<div class="table-wrap"><table><thead><tr><th>格式</th><th>一块</th><th>每个权重实际占</th><th>在 Strata 里用在哪</th></tr></thead><tbody>
+<tr><td>Q2_0</td><td>64 个，18 字节</td><td>2.25 位</td><td>全部路由专家</td></tr>
+<tr><td>Q4_0</td><td>32 个，18 字节</td><td>4.5 位</td><td>部分稠密<span class="term-ref" data-term="tensor" tabindex="0">张量</span></td></tr>
+<tr><td>Q8_0</td><td>32 个，34 字节</td><td>8.5 位</td><td>和 Q2_0 权重相乘的激活</td></tr>
+<tr><td>Q8_K</td><td>256 个，292 字节</td><td>9.125 位</td><td>和其他量化权重相乘的激活</td></tr>
+</tbody></table></div>
+<p>表里的块大小来自 <code>dequant.hpp</code> 和 <code>quantize_act.hpp</code> 的注释。<span class="ev ev-code">代码事实</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/kernels/quantize_act.hpp#L20-L22" target="_blank" rel="noopener noreferrer">quantize_act.hpp</a> · <a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/kernels/quantize_act.hpp#L67-L69" target="_blank" rel="noopener noreferrer">quantize_act.hpp</a> · <a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/artifact/dequant.hpp#L93" target="_blank" rel="noopener noreferrer">dequant.hpp</a> 后两行是<strong>激活</strong>的格式：做乘法之前，输入的那串数也会被临时量化成 8 位，和权重的格式配对。同一份模型包里，同一个名字的张量在不同层可能用不同的格式；Strata 的规则是：配哪种激活格式，由张量的<strong>类型</strong>决定，不由它的名字决定。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s14" title="张量存储契约">S14</a></p>
+<p>还有一个细节：同一种格式，硬盘上和内存里的字节数可能不同。Strata 的加载器会把一部分张量的 FP16 缩放系数展宽成 FP32 再放进内存，并把展宽后的大小记下来，后面的代码只读记录、不再自己推算。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s14" title="张量存储契约">S14</a> 所以估算显存时，不能只拿文件大小除一除。</p>
+<p>v0.2.4 到 v0.2.13 也跑过 DeepSeek-V4.1-Flash（v0.2.14 起移除）。它的 IST-DAS 包直接按每权重位数（bpw）命名：1.75、2.00、2.25 bpw，下载 239、257、274 GB，见 <a href="/strata-inference/deepseek/overview">DeepSeek 专栏</a>。<span class="ev ev-report">上游报告</span><a href="https://github.com/Niko1221/Strata/blob/c62d5e3a15b40ea51c96aae9e8d36928965f53ab/README.md#L60-L64" target="_blank" rel="noopener noreferrer">README.md</a></p>
+<h2 id="sec-5" tabindex="-1">4.5 同一个算式，不同的小数 <a class="header-anchor" href="#sec-5" aria-label="Permalink to “4.5 同一个算式，不同的小数”">&#8203;</a></h2>
+<p>量化引入的误差是“故意的”。还有一种误差是“不小心的”：浮点数的加法不满足结合律。见图 4-6。</p>
+<figure class="fig"><svg viewBox="0 0 400 200" role="img" aria-label="图 4-6：在 FP32 里，10 的 8 次方加 1 再减 10 的 8 次方得 0，而先相减再加 1 得 1">
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="20" width="185" height="124" rx="8"/>
+<text class="f-text" fill="#182f2b" x="102.5" y="46" font-size="13" font-weight="600" text-anchor="middle">(10⁸ + 1) − 10⁸</text>
+<text class="f-text" fill="#182f2b" x="102.5" y="72" font-size="12" text-anchor="middle">10⁸ + 1 存不下</text>
+<text class="f-text" fill="#182f2b" x="102.5" y="94" font-size="12" text-anchor="middle">被舍入成 10⁸</text>
+<text class="f-warn" fill="#9e5d24" x="102.5" y="128" font-size="13" font-weight="600" text-anchor="middle">结果：0</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="205" y="20" width="185" height="124" rx="8"/>
+<text class="f-text" fill="#182f2b" x="297.5" y="46" font-size="13" font-weight="600" text-anchor="middle">(10⁸ − 10⁸) + 1</text>
+<text class="f-text" fill="#182f2b" x="297.5" y="72" font-size="12" text-anchor="middle">10⁸ − 10⁸ = 0</text>
+<text class="f-text" fill="#182f2b" x="297.5" y="94" font-size="12" text-anchor="middle">0 + 1 = 1，没有损失</text>
+<text class="f-text" fill="#182f2b" x="297.5" y="128" font-size="13" font-weight="600" text-anchor="middle">结果：1</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="170" font-size="12" text-anchor="middle">FP32 在 10⁸ 附近，相邻两个数相差 8</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="190" font-size="12" text-anchor="middle">同一个算式，换个计算顺序，结果就不同</text>
+</svg><figcaption>图 4-6　浮点加法不满足结合律。并行计算会改变求和顺序，所以 CPU 和 GPU 算同一个式子，最后几位可能不同。</figcaption></figure>
+<p>这在推理引擎里天天发生。Strata 的同一个专家，命中显卡缓存时在 GPU 上算，没命中时在 CPU 上算。源码记录过一次真实的对账：CPU 那边激活的缩放系数用 FP32 存，GPU 那边按格式用 FP16 存，两者在 80 个数据块上<strong>全部</strong>相差约 4.761 × 10⁻⁴（相对误差）。为此专门加了一个让 GPU 用 CPU 缩放系数的版本。<span class="ev ev-report">上游报告</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/kernels/quantize_act.hpp#L24-L30" target="_blank" rel="noopener noreferrer">quantize_act.hpp</a> 同一个文件还记着：如果让 FP16 的激活直接乘量化权重，和参考答案差 0.6%–0.9%，是允许误差的 6 到 9 倍。</p>
+<p>舍入规则也是一样。Strata 把 8 位激活的舍入写成“就近舍入，平局取偶”，而不是 C 语言 <code>roundf</code> 的“平局远离 0”。两者只在恰好平局时不同，真实数据里几乎碰不到，所以错用了也能通过任何端到端测试。它的对照测试因此<strong>故意构造平局</strong>的输入。<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/kernels/quantize_act.hpp#L81-L85" target="_blank" rel="noopener noreferrer">quantize_act.hpp</a></p>
+<p>对话历史也能量化。Strata 默认把 <span class="term-ref" data-term="kv-cache" tabindex="0">KV 缓存</span>存成 8 位；引擎 0.1.8 起可选的 4 位 KV 让这部分内存减半，在 128K 上下文时快约 4%，但长文档上明显变不准：<span class="term-ref" data-term="perplexity" tabindex="0">困惑度</span>（衡量模型“有多意外”的指标，越低越好）上升 8%–12%，“大海捞针”测试仍能通过。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a> 省一半内存，换来可测量的质量损失，这就是量化的典型取舍。</p>
+<h2 id="sec-6" tabindex="-1">4.6 动手：给误差记账 <a class="header-anchor" href="#sec-6" aria-label="Permalink to “4.6 动手：给误差记账”">&#8203;</a></h2>
+<p>打开本章的交互实验「比特与量化误差」。它用的是本章讲的对称均匀量化，不是 Q2_0 或任何 IQ 格式。</p>
+<ol>
+<li>记录 2、4、8 位时的 MSE、最大误差，以及有多少个数被取成了 0。</li>
+<li>加一个离群值，重复一遍。看共享缩放系数的代价有多大。</li>
+<li>比较“多加 1 位”和“把组分小一半”两种改法。比较时要用<strong>相同的总存储</strong>，把缩放系数的位数算进去，不要只比名义位数。</li>
+</ol>
+<p>实验里的数组是固定的，每个结果都能用笔复核。</p>
+<div class="recap"><h3>记住这三点</h3><ol>
+<li>浮点数 = 符号 + 指数 + 尾数。指数管范围，尾数管精度；FP16 范围小，BF16 精度粗。</li>
+<li>量化让一整块数共用一个缩放系数 s，每个数只存几倍 s。真实位数 = 编码位数 + 缩放系数摊到每个数的位数。</li>
+<li>误差有两种：量化故意引入的，浮点计算顺序带来的。两种都要量出来，不能只看“没崩溃”。</li>
+</ol></div>
+<div class="myth"><p><strong>常见误解：“量化就像压缩文件，解压后和原来一模一样。”</strong></p>
+<p>zip 是无损压缩，解压后一个字节都不差。量化是<strong>有损</strong>的：编码只记住“最近的刻度”，原来的小数一去不回。好的量化能让损失小到几乎看不出，但“几乎”要靠测量。Strata 的 4 位 KV 缓存就是例子：内存省一半，长文档上的困惑度上升 8%–12%。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a></p></div>
+<details class="deep"><summary>深入一层：名义位数、误差界，以及两个真实的教训</summary>
+<h3>名义位数不等于真实位数</h3>
+<p>设一块有 g = 32 个权重，每个编码 4 位，另存一个 16 位的缩放系数。编码占 16 字节，缩放占 2 字节，共 18 字节，实际是 <strong>4.5 位/权重</strong>。再加偏移量、对齐填充或索引，成本还会变。所以不能机械地用“参数量 × 4 ÷ 8”宣布显存需求：硬盘上的表示、加载后缩放系数的宽度、GPU 解包时的临时缓冲，都可能不同。源码记录的各块字节数，比文件名后缀更可信。<a class="strata-ref" href="/strata-inference/sources#s14" title="张量存储契约">S14</a></p>
+<h3>误差界只管一块，不管整个模型</h3>
+<p>没有裁剪、采用就近舍入时，单个元素的误差不超过 s ÷ 2。这只是单块的量化误差界，不是整个模型任务质量的保证。非线性、top-k 这类选择边界（第 10 章），以及几十层的叠加，都会改变误差怎样传播。所以验收要分三层：格式解码是否符合契约；固定输入下张量误差是否在预算内；真实任务的质量是否可以接受。“没有崩溃”连第一层都证明不了。</p>
+<h3>教训一：被忽略的是缩放系数的“宽度”</h3>
+<p><code>layer.cpp</code> 里有一段大写的注释。早先一个函数自己推算量化张量三块的大小，默认每个缩放系数占 4 字节。可 303 个量化张量里有 90 个存的是 FP16 缩放（全部 58 个 Q2_0 专家张量，加上 Q4_0、Q5_0、Q8_0、IQ4_NL），算出来的缩放块大了一倍，三块加起来对不上整个张量。第一反应是怀疑“组大小写错了”；查遍 303 个张量，组大小一个没错。<strong>没被检查的输入，是缩放系数的宽度，而不是组的个数。</strong>现在的做法是：加载时把 FP16 缩放展宽成 FP32，记下真实大小，其他代码只核对、不推算。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s14" title="张量存储契约">S14</a></p>
+<h3>教训二：两个工具意见一致，不等于对</h3>
+<p>同一个文件还记了另一件事：两个打包工具都去找名叫 <code>mins</code> 的数据块，而真实的名字是 <code>offsets</code>。结果 54 个 Q4_K/Q5_K 张量的偏移块被漏掉，内存区按漏掉后的大小分配，字节也没拷进去，差了 136 MiB。注释的结论值得记住：<strong>两个工具一致，只有在它们不共享同一个错误假设时才算证据。</strong>最后抓住这个错误的，正是那个“对不上就拒绝、绝不猜”的检查。<a class="strata-ref" href="/strata-inference/sources#s14" title="张量存储契约">S14</a></p>
+<h3>格式跟着类型走，不跟着名字走</h3>
+<p>开发中曾假设“名字决定格式”：比如 <code>attn_qkv</code> 一定是某种 K 系列量化。实际上同一个名字在不同层的格式分布很散，36 个 <span class="term-ref" data-term="gdn" tabindex="0">GDN</span> 层的 <code>attn_qkv</code> 里，IQ4_XS 13 个、Q3_K 18 个、Q2_0 1 个、Q4_K 4 个。规则因此改成按类型：2 位编码的配 Q8_0 激活，其他量化格式配 Q8_K。配错了，<span class="term-ref" data-term="gemv" tabindex="0">GEMV</span> 的结果差 0.6%–1.4%：一个“看起来合理”的向量，而不是明显坏掉的向量。<a class="strata-ref" href="/strata-inference/sources#s14" title="张量存储契约">S14</a></p>
+<h3>8 位激活量化里“像错误但不是错误”的细节</h3>
+<p>Q8_K 的激活量化照抄了 ggml 的参考实现，包括两处看着像笔误的地方：缩放用 −127 ÷ max 而不是 −128 ÷ max；max 取的是“绝对值最大那个元素的带符号值”，所以正的最大值会被映射到 −127。注释说，把 −127 写成 −128 会带来 0.79% 的缩放误差，和量化步长同一个量级，于是得到一个“看起来能用”的激活。<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/kernels/quantize_act.hpp#L67-L80" target="_blank" rel="noopener noreferrer">quantize_act.hpp</a></p>
+</details>
+<div class="strata-card strata-lab-link"><p class="strata-label">本章实验</p><p><a href="/strata-inference/labs/quant"><strong>比特与量化误差</strong></a>：观察离群值、位宽、scale 与 MSE。</p></div><div class="strata-card strata-sources"><p class="strata-label">本章源码与资料</p><p class="strata-hint">链接固定到本版 SHA 的相关阅读窗口；接口事实不等于全路径运行验证。</p><ul><li><a href="/strata-inference/sources#s01"><code>S01</code> 项目定位与使用边界</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s03"><code>S03</code> 版本化性能与可复现性</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s06"><code>S06</code> 专家来源与所有权</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s14"><code>S14</code> 张量存储契约</a><span class="strata-kind">代码</span></li></ul></div><h2 id="quiz" tabindex="-1">检查理解 <a class="header-anchor" href="#quiz" aria-label="Permalink to “检查理解”">&#8203;</a></h2><p class="strata-hint">3 道自测公开附解析，适合学习反馈，不作为保密考试。先自己选，再展开答案。</p><div class="strata-quiz"><p><strong>1. 32 个 4 位编码，再加一个 16 位的缩放系数。平均每个权重实际占几位？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 4 位</li><li><span class="strata-letter">B.</span> 4.5 位</li><li><span class="strata-letter">C.</span> 16 位</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> (32 × 4 + 16) ÷ 32 = 4.5。缩放系数也要占地方，名义位数不等于真实位数。</p></details></div><div class="strata-quiz"><p><strong>2. 一个数是 70000。用 FP16 和 BF16 存，会怎样？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 两种都存得下，而且很准</li><li><span class="strata-letter">B.</span> FP16 溢出成无穷大，BF16 存得下但不太准</li><li><span class="strata-letter">C.</span> 两种都溢出</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> FP16 只有 5 位指数，最大 65504；BF16 有 8 位指数，范围和 FP32 相同，但尾数只有 7 位，70000 被存成 70144。</p></details></div><div class="strata-quiz"><p><strong>3. 一组 16 个小权重里混进一个很大的离群值，共用一个缩放系数做 4 位量化，会发生什么？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 没影响，离群值自己有误差而已</li><li><span class="strata-letter">B.</span> 缩放系数被撑大，很多小权重被取成 0</li><li><span class="strata-letter">C.</span> 所有权重的误差都变成 0</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 缩放系数由块里绝对值最大的数决定。离群值把刻度撑粗，小数纷纷落到 0 档。把块分小能减轻影响，代价是要存更多缩放系数。</p></details></div><h2 id="open-problem" tabindex="-1">开放题 · 把条件说完整 <a class="header-anchor" href="#open-problem" aria-label="Permalink to “开放题 · 把条件说完整”">&#8203;</a></h2><p>有人说：“Strata 的 4 位 KV 缓存只是把对话历史压小了一半，质量没有任何损失。”这句话需要什么样的证据？请提出两个可以动手做的检验，并说明上游文档报告了什么结果。</p><details class="strata-answer"><summary>参考论证与评分要点</summary><p>量化会改变 K、V 的数值，长对话里注意力会反复读这些数，误差可能累积，所以“没有任何损失”需要很强的证据。检验一：固定同一段历史（teacher forcing），比较 8 位和 4 位 KV 下每一步的概率分布（例如 KL 散度）或困惑度，覆盖短、中、长几种上下文长度。检验二：用同一组真实任务（长文档问答、代码修改、多轮对话、“大海捞针”）比较输出质量，事先写明容差和失败案例。上游文档的结果是：4 位 KV 内存减半、128K 时快约 4%，但长文档上困惑度上升 8%–12%，大海捞针测试仍通过。所以它是有代价的取舍，不是无损。</p></details>
+</div>

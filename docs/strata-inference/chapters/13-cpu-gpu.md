@@ -1,0 +1,186 @@
+---
+# 由 scripts/import-strata-textbook.py 从上游教材（0edfde0）生成，请勿手改
+title: "第 13 章 · CPU + GPU：同一层并行，层与层排队"
+description: "算专家的大头是读字节；命中归 GPU、未命中归 CPU，两边同时算；数据依赖决定了关键路径。"
+pageClass: strata-book
+outline: [2, 2]
+---
+
+# 第 13 章 · CPU + GPU：同一层并行，层与层排队
+
+<div class="strata-body" v-pre>
+<p class="strata-deck">算专家的大头是读字节；命中归 GPU、未命中归 CPU，两边同时算；数据依赖决定了关键路径。</p><p class="strata-meta">III · 异构执行 · 核心 · 关联课程：并行计算、计算机组成、性能建模</p><div class="strata-goals"><p class="strata-label">学习后，你应能做到</p><ol><li>说出 CPU 与 GPU 的设计差异，用 SIMD 的例子解释“互不相干的数据才能同时算”</li><li>解释 Strata 为什么让 CPU 就地算未命中的专家，并画出一层之内 GPU 与 CPU 的分工时间线</li><li>用数据依赖和关键路径解释：为什么层与层之间不能并行，为什么减少不在关键路径上的工作没有用</li></ol><p class="strata-prereq">先修建议：第 5 章（带宽与关键路径的直觉）、第 10 章（MoE）、第 12 章（专家缓存）。</p></div><div class="hook"><span class="eyebrow">一件反直觉的事</span>
+<p>Strata 让显卡和处理器同时干活。听上去像请了两个工人，速度该快一大截。可上游的开发记录里有这样一件事：他们把 CPU 每个 <span class="term-ref" data-term="token" tabindex="0">token</span> 要做的<span class="term-ref" data-term="expert" tabindex="0">专家</span>计算，从 18.2 毫秒砍到了 10.2 毫秒，CPU 确实少干了将近一半。结果呢？生成一个 token 的总时间，纹丝不动。<span class="ev ev-report">上游报告</span>（<code>engine/include/strata/core/hit_hook.hpp</code> 注释）</p>
+<p>省下的 8 毫秒去哪了？这一章从 CPU 和 GPU 的性格讲起，讲到“谁等谁”，最后落在一个词上：关键路径。</p></div>
+<p class="tldr"><strong>一句话：</strong>算专家，大头是读字节，所以 CPU 就地算内存里的专家；同一层里，命中的专家归 GPU、没命中的归 CPU，两边同时算；但层与层之间有数据依赖，只能排队，所以 CPU 的活藏不住，只能靠缓存把它变少。</p>
+<h2 id="sec-1" tabindex="-1">13.1 两种处理器，两种性格 <a class="header-anchor" href="#sec-1" aria-label="Permalink to “13.1 两种处理器，两种性格”">&#8203;</a></h2>
+<p>CPU 像几位全能的老师傅，GPU 像一个上千人的<span class="term-ref" data-term="pipelining" tabindex="0">流水线</span>车间。老师傅人少，但每人都能独立处理复杂的、走一步看一步的活；车间人多，最擅长的是“所有人同时做同一个简单动作”。图 13-1 是一个示意。</p>
+<aside class="primer" id="c13-cpu-gpu">
+<h3>CPU 与 GPU：SIMD 和 SIMT</h3>
+<p><dfn data-term="cpu" tabindex="0">CPU</dfn>（中央处理器）的核心不多，上游测速机器的 Ryzen 5 7600 有 6 个。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a> 每个核心都很“聪明”：有大缓存、能预测分支、能乱序执行，适合控制流复杂的程序。CPU 也能一次算多个数：一条 <dfn data-term="simd" tabindex="0">SIMD</dfn>（单指令多数据）指令，同时对一排数做同一种运算。AVX-512 指令的寄存器有 512 位，一次能装 16 个 32 位<span class="term-ref" data-term="floating-point" tabindex="0">浮点数</span>，也就是 16 条“车道”。Strata 的 CPU 专家内核就用 AVX-512 或 AVX2 写成。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a> v0.1.42 起，没有 AVX2 的老 CPU 还多了一档 128 位的 AVX 内核。<span class="ev ev-code">代码事实</span>（<code>engine/src/kernels/cpu/expert_layout.cpp</code>）上游在一台 Xeon E5-2470 v2 上量过 IQ 系列格式的这档内核：从两个 token 起，它的<span class="term-ref" data-term="dot-product" tabindex="0">点积</span>比 ggml 的点积快 1.2 到 3.1 倍；只算一个 token 时，两者持平。<span class="ev ev-report">上游报告</span>（<code>native_expert.cpp</code> 注释）</p>
+<p><dfn data-term="gpu" tabindex="0">GPU</dfn>（图形处理器）把芯片面积花在大量简单的计算单元上，常见的游戏显卡就有几千个。它的执行方式叫 <dfn data-term="simt" tabindex="0">SIMT</dfn>（单指令多线程）：NVIDIA 的 GPU 把 32 个线程编成一组（一个 <span class="term-ref" data-term="warp" tabindex="0">warp</span>），同一组同时执行同一条指令，各自处理自己的数据。<a class="strata-ref" href="/strata-inference/sources#r01" title="CUDA Programming Guide">R01</a> 它还配了<span class="term-ref" data-term="bandwidth" tabindex="0">带宽</span>高得多的显存：RTX 5070 的显存约 672 GB/s，而双通道 DDR5-5200 内存约 83 GB/s（第 1 章有对比）。</p>
+<p>两者的共同点是：<strong>同时做很多份互不相干的同样工作</strong>，才能发挥出力气。如果每一步都要等上一步的结果，车道再多也只能一格一格来。下面的模拟器让你亲眼看到这一点。</p>
+<figure class="fig"><svg viewBox="0 0 400 252" role="img" aria-label="图 13-1：CPU 是少数几个强大的核心，每个核心带 16 路 SIMD；GPU 是几千个简单的计算单元，32 个一组执行同一条指令">
+<text class="f-text" fill="#182f2b" x="100" y="20" font-size="15" font-weight="600" text-anchor="middle">CPU：6 个强核心</text>
+<rect class="f-accent" fill="#136d5a" x="14" y="34" width="54" height="54" rx="6"/><rect class="f-accent" fill="#136d5a" x="73" y="34" width="54" height="54" rx="6"/><rect class="f-accent" fill="#136d5a" x="132" y="34" width="54" height="54" rx="6"/>
+<rect class="f-accent" fill="#136d5a" x="14" y="94" width="54" height="54" rx="6"/><rect class="f-accent" fill="#136d5a" x="73" y="94" width="54" height="54" rx="6"/><rect class="f-accent" fill="#136d5a" x="132" y="94" width="54" height="54" rx="6"/>
+<text class="f-on" fill="#ffffff" x="41" y="66" font-size="14" text-anchor="middle">核</text><text class="f-on" fill="#ffffff" x="100" y="66" font-size="14" text-anchor="middle">核</text><text class="f-on" fill="#ffffff" x="159" y="66" font-size="14" text-anchor="middle">核</text>
+<text class="f-on" fill="#ffffff" x="41" y="126" font-size="14" text-anchor="middle">核</text><text class="f-on" fill="#ffffff" x="100" y="126" font-size="14" text-anchor="middle">核</text><text class="f-on" fill="#ffffff" x="159" y="126" font-size="14" text-anchor="middle">核</text>
+<text class="f-muted" fill="#5c6d66" x="100" y="174" font-size="14" text-anchor="middle">每核：SIMD 16 路</text>
+<text class="f-text" fill="#182f2b" x="300" y="20" font-size="15" font-weight="600" text-anchor="middle">GPU：几千个小单元</text>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="214" y="34" width="172" height="114"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="0.8" d="M214 48H386M214 62H386M214 76H386M214 90H386M214 104H386M214 118H386M214 132H386M228 34V148M242 34V148M256 34V148M270 34V148M284 34V148M298 34V148M312 34V148M326 34V148M340 34V148M354 34V148M368 34V148"/>
+<rect class="f-accent" fill="#136d5a" x="214" y="34" width="172" height="14"/>
+<text class="f-muted" fill="#5c6d66" x="300" y="174" font-size="14" text-anchor="middle">一行 ＝ 一组，同步执行</text>
+<text class="f-text" fill="#182f2b" x="200" y="210" font-size="14" text-anchor="middle">CPU：擅长复杂、走一步看一步的活</text>
+<text class="f-text" fill="#182f2b" x="200" y="236" font-size="14" text-anchor="middle">GPU：擅长海量、同一个动作的活</text>
+</svg><figcaption>图 13-1　两种设计思路。CPU 核少而强，每核带一组 SIMD 车道；GPU 单元多而简单，成组执行同一条指令。示意图，不按比例。</figcaption></figure>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/单指令流多数据流" target="_blank" rel="noopener noreferrer">维基百科：单指令流多数据流</a> · <a href="https://en.wikipedia.org/wiki/Single_instruction,_multiple_threads" target="_blank" rel="noopener noreferrer">Wikipedia: Single instruction, multiple threads</a> · <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/" target="_blank" rel="noopener noreferrer">NVIDIA CUDA Programming Guide</a></p>
+</aside>
+<figure class="fig"><svg viewBox="0 0 400 236" role="img" aria-label="图 13-2：16 个数逐个相加要 16 步，用 SIMD 一次 16 个只要 1 步，而累加链即使有 16 条车道也要 16 步">
+<text class="f-text" fill="#182f2b" x="20" y="22" font-size="15" font-weight="600">处理 16 个数，要几步？</text>
+<text class="f-text" fill="#182f2b" x="20" y="56" font-size="14">逐个相加</text>
+<rect class="f-accent" fill="#136d5a" x="120" y="42" width="256" height="20"/>
+<text class="f-text" fill="#182f2b" x="376" y="80" font-size="14" text-anchor="end">16 步</text>
+<text class="f-text" fill="#182f2b" x="20" y="112" font-size="14">SIMD 16 路</text>
+<rect class="f-accent" fill="#136d5a" x="120" y="98" width="16" height="20"/>
+<text class="f-text" fill="#182f2b" x="144" y="113" font-size="14">1 步</text>
+<text class="f-text" fill="#182f2b" x="20" y="160" font-size="14">累加链</text>
+<rect class="f-warn" fill="#9e5d24" x="120" y="146" width="256" height="20"/>
+<text class="f-text" fill="#182f2b" x="376" y="184" font-size="14" text-anchor="end">16 步</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="214" font-size="14">累加链：每一格都要等前一格的结果，</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="232" font-size="14">车道再多也用不上</text>
+</svg><figcaption>图 13-2　能不能并行，看数据之间有没有依赖。互不相干的 16 个加法一步做完；一环扣一环的累加只能一步一步来。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="simd-lanes"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p class="bridge"><strong>学过计算机组成的同学：</strong>SIMD 就是向量指令（x86 的 <span class="term-ref" data-term="sse" tabindex="0">SSE</span>、AVX，ARM 的 NEON）；GPU 的 SIMT 可以理解成“硬件自动把一组线程打包成一条宽向量来执行”，分支走向不同时，组内线程要分批执行。</p>
+<h2 id="sec-2" tabindex="-1">13.2 CPU 凭什么也能算专家：大头是读字节 <a class="header-anchor" href="#sec-2" aria-label="Permalink to “13.2 CPU 凭什么也能算专家：大头是读字节”">&#8203;</a></h2>
+<p>GPU 算得快那么多，为什么 Strata 敢让 CPU 算专家？因为算一个专家，难的不是算，而是读。一个专家 1.38 MB，每个参数只乘加一两次，计算单元大部分时间都在等数据从内存送过来。上游的 CPU 专家池注释写得很直接：专家内核受内存带宽限制，6 个核心实测约 42.55 GB/s，速度几乎和核心数成正比。<span class="ev ev-code">代码事实</span>（<code>engine/include/strata/kernels/cpu/pool.hpp</code>）</p>
+<p>既然瓶颈是读字节，那就让字节少走路。第 10 章算过：把没命中的专家经 <span class="term-ref" data-term="pcie" tabindex="0">PCIe</span> 搬到显卡上，一个 token 光搬运就要 10 毫秒以上。反过来，把“活”送到数据身边，要传的东西就少多了，见图 13-3。</p>
+<figure class="fig"><svg viewBox="0 0 400 300" role="img" aria-label="图 13-3：把 10 个专家搬到 GPU 要传 13.8 MB；把活交给 CPU，只需送过去 10 KB 的输入、拿回 100 KB 的结果">
+<text class="f-text" fill="#182f2b" x="20" y="22" font-size="15" font-weight="600">做法一：把专家搬到 GPU</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="34" width="110" height="44" rx="6"/>
+<text class="f-text" fill="#182f2b" x="75" y="61" font-size="14" text-anchor="middle">内存</text>
+<rect class="f-accent" fill="#136d5a" x="270" y="34" width="110" height="44" rx="6"/>
+<text class="f-on" fill="#ffffff" x="325" y="61" font-size="14" text-anchor="middle">GPU</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="3" d="M132 56H262"/>
+<path class="f-muted" fill="#5c6d66" d="M268 56l-9-5v10z"/>
+<text class="f-warn" fill="#9e5d24" x="200" y="100" font-size="14" text-anchor="middle">10 × 1.38 MB ＝ 13.8 MB 过 PCIe</text>
+<text class="f-text" fill="#182f2b" x="20" y="146" font-size="15" font-weight="600">做法二：把活交给 CPU</text>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="20" y="158" width="110" height="44" rx="6"/>
+<text class="f-text" fill="#182f2b" x="75" y="185" font-size="14" text-anchor="middle">CPU ＋ 内存</text>
+<rect class="f-accent" fill="#136d5a" x="270" y="158" width="110" height="44" rx="6"/>
+<text class="f-on" fill="#ffffff" x="325" y="185" font-size="14" text-anchor="middle">GPU</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M268 170H138"/>
+<path class="f-muted" fill="#5c6d66" d="M132 170l9-5v10z"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M132 192H262"/>
+<path class="f-muted" fill="#5c6d66" d="M268 192l-9-5v10z"/>
+<text class="f-text" fill="#182f2b" x="200" y="226" font-size="14" text-anchor="middle">送去：本层输入 2560 个数 ≈ 10 KB</text>
+<text class="f-text" fill="#182f2b" x="200" y="250" font-size="14" text-anchor="middle">拿回：10 × 2560 个数 ≈ 100 KB</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="284" font-size="14" text-anchor="middle">专家的 1.38 MB 留在原地，由 CPU 读</text>
+</svg><figcaption>图 13-3　搬数据还是搬计算。专家不动、输入和结果来回跑，过 PCIe 的字节少了一百多倍。<span class="ev ev-est">教学推演</span></figcaption></figure>
+<p>接口是这样约定的：每一层，GPU 把<span class="term-ref" data-term="normalization" tabindex="0">归一化</span>后的输入、选中的 10 个专家编号和它们的权重交给 CPU 这一侧，等着拿回 10 × 2560 个数。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s06" title="专家来源与所有权">S06</a> 一个数 4 字节，输入约 10 KB，结果约 100 KB，比 13.8 MB 小了一百多倍。<span class="ev ev-est">教学推演</span></p>
+<p>CPU 这一侧是一个<dfn data-term="expert-pool" tabindex="0">专家池</dfn>：每个物理核心一个工作线程，第一个核心默认留给主循环。v0.1.40 起，可以用 <code>--host-core last</code> 把主循环挪到最后一个物理核心，这是为 Windows 准备的：它通常把显卡的中断送到第一个核心，在那里空转等待的主循环会被打断。v0.1.45 起还多了 <code>sibling</code>：主循环住在第一个核心的另一个超线程上，工作线程保住全部核心。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L1303-L1303" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>）每层的 10 个专家分给这些线程同时算；主机要把 10 份结果都收齐、加起来，下一层才能开始，所以每一层都是一道“栅栏”。<span class="ev ev-code">代码事实</span>（<code>pool.hpp</code>）</p>
+<p class="bridge"><strong>学过操作系统的同学：</strong>线程绑在物理核心上，而不是绑在逻辑处理器上。一个物理核心的两个超线程共享同一套执行单元和缓存，两个读内存的线程挤在一起，带宽会减半。源码注释还记录了一次实测：主循环线程没有固定在自己的核心上时，专家池从 36.32 GB/s 掉到 26.9 GB/s。<span class="ev ev-report">上游报告</span>（<code>pool.hpp</code> 注释）</p>
+<p>线程该开几个、放在哪，也由“读字节”决定。v0.2.0 起，没有设 <code>--pool-workers</code> 时，引擎按 CPU 的物理核心数定线程数：每个物理核心一个，不用超线程的同伴；主线程占一个核心；核心数到 17 个以上，再少一个；多插槽机器只用主线程所在的插槽；最多 32 个；容器有 CPU 限额时，不超过限额。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L1395-L1399" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>）以前 setup 写的是逻辑线程数的一半，在 256 线程的机器上写出 128 个。上游发布说明记了代价：线程数等于逻辑线程数时，6 核和 32 核两台机器的解码只剩默认值的 0.65 到 0.73 倍；新默认值和旧默认值比，速度在噪声内持平（R9700：31 个线程换成 30 个）。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/release-notes-0.2.0.md#L62-L62" target="_blank" rel="noopener noreferrer">release-notes-0.2.0.md</a>）工作线程靠自旋等待，没有自己核心的线程会抢别人的时间。<span class="ev ev-report">上游报告</span>（<code>docs/DETAILS.md</code> 同一节）</p>
+<p>混合 CPU 要分开数。v0.2.1 起，Linux 上 <code>cpu_lowpower</code> 列出的低功耗核也算能效核；能效核多于性能核时，只用性能核（少一个）加一半的能效核。一款 Core Ultra 7 255H 以前排出 15 个线程，现在排出 10 个；报告者测到 15 个比 9 个慢约 35%。上游没有这种 CPU，只在<span class="term-ref" data-term="unit-test" tabindex="0">单元测试</span>里验证了排布。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/release-notes-0.2.1.md#L47-L47" target="_blank" rel="noopener noreferrer">release-notes-0.2.1.md</a>）</p>
+<p>双插槽机器还有 NUMA 的问题：另一个插槽的线程要跨互联去读专家，比本地读慢。所以以前池只用主线程所在的插槽。v0.2.2 起，Linux 上正好有两个 NUMA 节点时，池按节点切成两份：每份有自己的任务计数器；每个 CPU 专家的行分成两半，各放在自己节点的内存里，读的都是本地内存。线程已固定、两份的线程数大致相当时才会启用；否则日志写 <code>NUMA pool off</code>，池照旧。某个节点的空闲内存装不下它那一半时，日志只警告 <code>NUMA placement at risk</code>，不会关掉。<code>STRATA_NUMA_POOL=0</code> 可以关掉。Windows 只读节点数，还不切分。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L1412-L1423" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>）报告者在双路 Xeon Gold 6226 上测到 59.3 对 54.05 token/s（+9.7%）；上游自己没有在双路机器上跑过。另一台机器上，两个插槽一起用反而更慢，所以要在自己的机器上量。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/release-notes-0.2.2.md#L11-L11" target="_blank" rel="noopener noreferrer">release-notes-0.2.2.md</a>、<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L1425-L1426" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>）想把工作线程放到指定的逻辑处理器上，v0.2.2 起有实验选项 <code>--pool-cores</code>，默认关。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L1446-L1452" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>、<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/release-notes-0.2.2.md#L17-L17" target="_blank" rel="noopener noreferrer">release-notes-0.2.2.md</a>）</p>
+<p>按上游开发期的测量，在专家缓存出现之前，CPU 每个 token 要读 663.6 MB 专家数据，按约 40 GB/s 算要 16.2 毫秒，而当时一个 token 约 53 毫秒。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> CPU 这一份，是整台机器上最大的一笔开销。</p>
+<h2 id="sec-3" tabindex="-1">13.3 一层之内：命中归 GPU，未命中归 CPU，两边同时 <a class="header-anchor" href="#sec-3" aria-label="Permalink to “13.3 一层之内：命中归 GPU，未命中归 CPU，两边同时”">&#8203;</a></h2>
+<p>有了专家缓存，一层里的 10 个专家分成三拨：<span class="ev ev-code">代码事实</span>（<code>engine/src/core/expert_source.cpp</code>、<code>engine/src/program/generate.cpp</code>）</p>
+<ol>
+<li>在显存里的（命中），GPU 直接算。</li>
+<li>没命中的里，按一个比例挑出一部分，GPU 经 PCIe 从<span class="term-ref" data-term="pinned-memory" tabindex="0">锁页</span>内存读过去算。在 NVIDIA 卡上，这个比例从一个起步值开始：Q2_0 模型 0.2，NVFP4 包 0.25（v0.1.44 起），其他原生格式 0.55。v0.2.7 起，AMD gfx12 显卡（RX 9000、R9700）上的原生包从 0.15 起步；设 <code>STRATA_DEFAULTS=026</code> 或 <code>STRATA_PCIE_FRAC_DEFAULT=old</code> 回到 0.55。<span class="ev ev-code">代码事实</span>（<code>engine/include/strata/core/defaults_026.hpp</code>）CPU 和 GPU 舍入不同，这一步会改变输出的最后几位。<span class="ev ev-report">上游报告</span>（<code>generate.cpp</code> 注释）原生格式的引擎启动时还会实测一次 PCIe 带宽，不到 20 GB/s 就按带宽成比例调小。v0.1.42 起，单卡服务端没有指定 <code>--pcie-frac</code> 时，还会在开头的解码窗口里按 CPU 专家池的实测速度重算这个比例：攒够 12 个窗口改一次，再各攒 48 个改两次，最多改三次（深入一层有公式）。AMD gfx12 和独立的 RX 6000、RX 7000 上也是默认如此。Q2_0 模型从 v0.1.43 起才这样做，在 Windows 上默认不做。</li>
+<li>剩下没命中的，CPU 就地算。</li>
+</ol>
+<p>服务模式还有一种去向：<strong>跳过</strong>。一个没命中的专家，如果这个<span class="term-ref" data-term="verify-window" tabindex="0">验证窗口</span>里每个 token 都只把它排在第 8–10 名，它就既不搬、也不算，贡献记 0（第 10 章的“路由尾部跳过”）。PCIe 那一份，按跳过之后剩下的未命中专家来分。<span class="ev ev-code">代码事实</span>（<code>expert_source.cpp</code>）v0.1.42 到 v0.2.16，服务模式（NVFP4 包除外）默认开着它，v0.1.43 起 AMD gfx12 上也是。因为这一步改变了输出，v0.2.17 起它默认关，要写 <code>STRATA_ROUTE_TAIL_SKIP=7</code> 才开。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/tail_skip_default.hpp#L1-L4" target="_blank" rel="noopener noreferrer">tail_skip_default.hpp</a>）开着时，显存缓存已装下 90% 以上的专家就不跳，开了 <code>--batch</code> 槽位也不跳。<span class="ev ev-code">代码事实</span>（<code>generate.cpp</code>）原因是前一种情况下未命中很少，省下的不够补丢掉的草稿接受率。<span class="ev ev-report">上游报告</span>（<code>generate.cpp</code> 注释）</p>
+<p>顺序很讲究：GPU 那一份先决定、先发布，让 GPU 先动起来，CPU 再开始自己的那份。<span class="ev ev-code">代码事实</span>（<code>expert_source.cpp</code> 注释）上游文档提到，把 PCIe 份额设成 0，所有未命中都回到 CPU，生成速度会变慢。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a></p>
+<p>下面的模拟器把一层画成时间线。数字是教学推演：每个专家 1.38 MB，CPU 按 40 GB/s、显存按 672 GB/s、PCIe 按 63 GB/s 读；<span class="term-ref" data-term="attention" tabindex="0">注意力</span>加路由按 0.25 毫秒、合并按 0.05 毫秒假设。</p>
+<figure class="fig"><svg viewBox="0 0 400 252" role="img" aria-label="图 13-4：命中率 65%、PCIe 份额 20% 时一层的时间线。GPU 先算注意力和路由，之后 GPU 和 CPU 同时算专家，CPU 分支更长，是关键路径">
+<text class="f-muted" fill="#5c6d66" x="20" y="20" font-size="14">一层的时间线（命中 65%，PCIe 份额 20%）</text>
+<text class="f-text" fill="#182f2b" x="20" y="58" font-size="14">GPU</text>
+<rect class="f-accent" fill="#136d5a" x="70" y="40" width="160" height="26"/>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="230" y="40" width="25" height="26"/>
+<rect class="f-accent" fill="#136d5a" x="293" y="40" width="32" height="26"/>
+<text class="f-on" fill="#ffffff" x="150" y="58" font-size="14" text-anchor="middle">注意力 ＋ 路由</text>
+<text class="f-text" fill="#182f2b" x="20" y="108" font-size="14">CPU</text>
+<rect class="f-warn" fill="#9e5d24" x="230" y="90" width="63" height="26"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" stroke-dasharray="4 3" d="M293 32V124"/>
+<text class="f-text" fill="#182f2b" x="20" y="152" font-size="14">↑ 0.25 ms 时路由完成，分派专家</text>
+<text class="f-text" fill="#182f2b" x="20" y="176" font-size="14">GPU 分支 0.039 ms，CPU 分支 0.098 ms</text>
+<text class="f-text" fill="#182f2b" x="20" y="200" font-size="14">虚线：两边汇合，CPU 那边更慢</text>
+<text class="f-warn" fill="#9e5d24" x="20" y="232" font-size="14" font-weight="600">这一层 ＝ 0.25 ＋ max(0.098, 0.039) ＋ 0.05</text>
+</svg><figcaption>图 13-4　一层之内的并行。汇合点由慢的一边决定：只要 CPU 分支更长，GPU 再快也得等。<span class="ev ev-est">教学推演</span></figcaption></figure><div class="strata-widget reader-ignore" data-viz="layer-timeline"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>上游第一版就栽在“谁先谁后”上。当时 GPU 算命中的那一步，被放在了 CPU 专家池<strong>之后</strong>：CPU 的活确实少了一半（18.2 降到 10.2 毫秒），可 GPU 的那一半只是从“旁边”挪到了“后面”，整条路径一点没短。后来改成两步：GPU 先在一块单独的缓冲区里开始算命中的专家，CPU 同时算未命中的；CPU 的结果送上 GPU 后，再把两份加在一起。多一块缓冲区、多一次相加，换回了真正的并行。<span class="ev ev-report">上游报告</span>（<code>hit_hook.hpp</code> 注释）你可以在模拟器里关掉“两边同时算”，重现这件事。</p>
+<h2 id="sec-4" tabindex="-1">13.4 层与层之间：依赖把并行挡住了 <a class="header-anchor" href="#sec-4" aria-label="Permalink to “13.4 层与层之间：依赖把并行挡住了”">&#8203;</a></h2>
+<p>一层之内能并行，那能不能让 CPU 还在算第 l 层时，GPU 先开始第 l + 1 层？不行。第 l + 1 层的输入，就是第 l 层合并完 10 个专家之后的结果。这条线一环扣一环，见图 13-5。</p>
+<figure class="fig"><svg viewBox="0 0 400 300" role="img" aria-label="图 13-5：每一层内部，10 个专家可以分给 CPU 和 GPU 同时算；但第 l+1 层的输入要等第 l 层合并完成，层与层之间只能排队">
+<rect class="f-accent" fill="#136d5a" x="20" y="10" width="360" height="34" rx="7"/>
+<text class="f-on" fill="#ffffff" x="200" y="32" font-size="14" text-anchor="middle">第 l 层：注意力 ＋ 路由（GPU）</text>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="20" y="56" width="174" height="40" rx="7"/>
+<text class="f-text" fill="#182f2b" x="107" y="81" font-size="14" text-anchor="middle">命中的专家（GPU）</text>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="206" y="56" width="174" height="40" rx="7"/>
+<text class="f-text" fill="#182f2b" x="293" y="81" font-size="14" text-anchor="middle">未命中的专家（CPU）</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="20" y="108" width="360" height="34" rx="7"/>
+<text class="f-text" fill="#182f2b" x="200" y="130" font-size="14" text-anchor="middle">合并 10 份，写回主干</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="2" d="M200 142V166"/>
+<path class="f-muted" fill="#5c6d66" d="M200 172l-6-9h12z"/>
+<rect class="f-accent" fill="#136d5a" x="20" y="174" width="360" height="34" rx="7"/>
+<text class="f-on" fill="#ffffff" x="200" y="196" font-size="14" text-anchor="middle">第 l＋1 层：输入就是上一层的结果</text>
+<text class="f-text" fill="#182f2b" x="20" y="236" font-size="14">横向（同一层内）：可以并行</text>
+<text class="f-text" fill="#182f2b" x="20" y="260" font-size="14">纵向（层与层之间）：只能排队</text>
+<text class="f-warn" fill="#9e5d24" x="20" y="288" font-size="14" font-weight="600">48 层串成一条链，就是关键路径</text>
+</svg><figcaption>图 13-5　数据依赖决定了能并行到什么程度。同一层的专家互不相干，层与层之间环环相扣。</figcaption></figure>
+<aside class="primer" id="c13-dependence">
+<h3>数据依赖与关键路径</h3>
+<p>两个计算之间，如果后一个要用前一个的结果，就叫有<dfn data-term="data-dependency" tabindex="0">数据依赖</dfn>（更准确地说是“先写后读”依赖）。有依赖的两步只能先后做；没有依赖的，才可能同时做。</p>
+<p>把所有计算画成一张图：每个计算是一个点，依赖是一条箭头。从起点到终点，最长的那条箭头链叫<dfn data-term="critical-path" tabindex="0">关键路径</dfn>。整件事最快也要这么久，不管你有多少个工人。想变快，只有两个办法：缩短关键路径上的某一步，或者把关键路径上的某一步挪到旁边去，和别的步骤并行。</p>
+<p>反过来，缩短<strong>不在</strong>关键路径上的步骤，一点用都没有。开头那件事就是这样：CPU 少干了 8 毫秒，可那 8 毫秒挪出去以后，GPU 的那份顶了上来，关键路径的长度没变。这和第 5 章的 <span class="term-ref" data-term="amdahl" tabindex="0">Amdahl 定律</span>是同一个道理：只优化一部分，整体的收益受其余部分限制。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/关键路径" target="_blank" rel="noopener noreferrer">维基百科：关键路径</a> · <a href="https://en.wikipedia.org/wiki/Data_dependency" target="_blank" rel="noopener noreferrer">Wikipedia: Data dependency</a> · <a href="https://en.wikipedia.org/wiki/Critical_path_method" target="_blank" rel="noopener noreferrer">Wikipedia: Critical path method</a></p>
+</aside>
+<p>Strata 的源码把这件事写成了结论。每一层被拆成两张 GPU 计算图：前一张从注意力算到路由和<span class="term-ref" data-term="shared-expert" tabindex="0">共享专家</span>，后一张负责合并专家结果、写回主干，要等 CPU 交回结果才能启动，这样第 l 层的专家结果才会配上第 l 层自己的路由权重。代价是：留给 CPU 和 GPU 重叠的时间，只剩共享专家那一小段。注释写道：每层一次的 CPU 专家池，藏不到一条严格串行的残差链后面。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a></p>
+<p>缓存的注释给了数字：当时的流水线在 19.035 毫秒的 CPU 工作里只藏住了 1.055 毫秒，96% 都露在关键路径上，“因为残差链是严格串行的”。所以唯一的出路是少读字节：把一部分专家放进显存，让 CPU 只读没命中的。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 这就是第 12 章专家缓存存在的理由。</p>
+<h2 id="sec-5" tabindex="-1">13.5 怎样证明真的并行了 <a class="header-anchor" href="#sec-5" aria-label="Permalink to “13.5 怎样证明真的并行了”">&#8203;</a></h2>
+<p>“CPU 和 GPU 都在忙”不等于“它们在同时忙”。图 13-6 的两种情况，两边的忙碌总时间一样，总耗时却差很多。</p>
+<figure class="fig"><svg viewBox="0 0 400 236" role="img" aria-label="图 13-6：真并行时 CPU 在 GPU 还在算的时候就开始工作；假并行时 GPU 已经算完，CPU 才开始，两边忙碌时间相同，总时间更长">
+<text class="f-text" fill="#182f2b" x="20" y="22" font-size="15" font-weight="600">真并行</text>
+<text class="f-text" fill="#182f2b" x="20" y="54" font-size="14">GPU</text>
+<rect class="f-accent" fill="#136d5a" x="70" y="38" width="160" height="24"/>
+<text class="f-text" fill="#182f2b" x="20" y="88" font-size="14">CPU</text>
+<rect class="f-warn" fill="#9e5d24" x="150" y="72" width="140" height="24"/>
+<text class="f-muted" fill="#5c6d66" x="300" y="88" font-size="14">结束</text>
+<text class="f-text" fill="#182f2b" x="20" y="132" font-size="15" font-weight="600">假并行</text>
+<text class="f-text" fill="#182f2b" x="20" y="164" font-size="14">GPU</text>
+<rect class="f-accent" fill="#136d5a" x="70" y="148" width="160" height="24"/>
+<text class="f-text" fill="#182f2b" x="20" y="198" font-size="14">CPU</text>
+<rect class="f-warn" fill="#9e5d24" x="230" y="182" width="140" height="24"/>
+<text class="f-muted" fill="#5c6d66" x="20" y="228" font-size="14">CPU 开工时 GPU 早已空闲：等于串行</text>
+</svg><figcaption>图 13-6　忙碌时间一样，重叠不一样。只看利用率，分辨不出这两种情况。</figcaption></figure>
+<p>Strata 的会话代码专门数这件事：每一层，主机看到“门铃”（GPU 发出“路由选好了”的信号）时，GPU 的计算图是不是还在运行。还在运行，说明 CPU 有一段和 GPU 重叠的窗口；已经结束了，CPU 就是在 GPU 空闲时干活，整条流水线等于串行。这个计数器叫 <code>rings_mid_graph</code>，注释称它是“判断门铃是不是摆设”的那个诊断量。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a></p>
+<p>注释还点破了它为什么必要：两种情况都能算出正确的 token，每层的耗时也一样，区别只表现为“重叠什么都没藏住”。另一个计数器记下从启动计算图到看见门铃的毫秒数，CPU 能用的窗口就是“层的时长减去它”。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a> 配置里写着“开启重叠”只是意图，事件时间线才是行为。</p>
+<h2 id="sec-6" tabindex="-1">13.6 动手：找平衡点 <a class="header-anchor" href="#sec-6" aria-label="Permalink to “13.6 动手：找平衡点”">&#8203;</a></h2>
+<p>先用本章的「一层之内」模拟器：<span class="term-ref" data-term="hit-rate" tabindex="0">命中率</span>拖到 0%、再到 65%，看关键路径从 CPU 换到哪里；关掉“两边同时算”，重现上游第一版的教训；按“设为最佳份额”，看两条分支怎样一样长。再去「一次算 16 个」把三种算法都跑一遍。</p>
+<p>然后打开本章的交互实验「CPU / GPU 工作分配」。它只有两条分支：CPU 和“经 PCIe 交给 GPU”。改变两边的有效速率和分工比例，找出总时间最短的那个比例。实验任务：把 PCIe 分支的有效速率减半，解释为什么最佳分工不再是“一人一半”。注意，实验和模拟器都假设两条分支互不抢资源；真实机器上，CPU 读专家和 PCIe 读锁页内存，用的是同一条内存带宽。</p>
+<div class="recap"><h3>记住这三点</h3><ol>
+<li>算专家的大头是读字节。让 CPU 就地算内存里的专家，过 PCIe 的只有 10 KB 输入和 100 KB 结果。</li>
+<li>同一层里，命中的专家归 GPU、一部分未命中经 PCIe 归 GPU、其余归 CPU，两边同时算，汇合时等慢的一边。打开路由尾部跳过（v0.2.17 起默认关）后，还会跳过整个窗口都排得很靠后的未命中专家。</li>
+<li>层与层之间有数据依赖，48 层是一条关键路径。CPU 的活藏不住，只能靠缓存减少；优化不在关键路径上的步骤，没有用。</li>
+</ol></div>
+<div class="myth"><p><strong>常见误解：“CPU 和 GPU 一起算，速度就能翻倍；CPU 少干一半活，总时间就少一截。”</strong></p>
+<p>只有被省下的那部分在关键路径上，总时间才会变短。上游把 CPU 的活从 18.2 毫秒减到 10.2 毫秒，token 一点没快，因为 GPU 的那份被排到了 CPU 后面。<span class="ev ev-report">上游报告</span> 同样，“GPU 利用率 100%”也说明不了什么：它可能在空转等待，也可能在算一份本可以并行的活。要看的是关键路径和事件时间线。</p></div>
+<details class="deep"><summary>深入一层：分工公式、它为什么不准，以及并发里的坑</summary>
+<h3>两条分支的分工公式</h3>
+<p>设剩下要算的专家数据量为 D，比例 f 交给“经 PCIe 的 GPU 分支”，其余交给 CPU。把 CPU 分支的持续处理能力折算成每秒 Bc 字节，PCIe 分支折算成每秒 Bp 字节，假设两者互不影响：</p>
+<div class="equation">T(f) ≈ max((1 − f)·D / Bc, f·D / Bp) ＋ T合并</div>
+<p>两条分支一样长时最快，解得 f = Bp ÷ (Bc ＋ Bp)。若 Bc = 40、Bp = 20，f = 1/3，而不是“一人一半”。<span class="ev ev-est">教学推演</span> 这里的 Bp 不是 PCIe 的标称带宽，而是包含这条分支全部代价的有效速率。</p>
+<h3>为什么真实的最优点不在这里</h3>
+<p>公式假设两条分支各用各的资源，可真实机器上它们会抢：CPU 读专家和 GPU 经 PCIe 读锁页内存，走的是同一组内存通道；PCIe 还可能同时在传长上下文的 KV 页；专家大小、同一专家在一个验证窗口里被几个 token 复用、GPU <span class="term-ref" data-term="launch-overhead" tabindex="0">启动开销</span>、主机线程绑核，都会改变两边的有效速率。所以 v0.1.41 及以前，Strata 在 NVIDIA 卡上的默认份额（Q2_0 为 0.2，其他原生格式为 0.55）来自几台机器的实测，只看 PCIe，不看 CPU。v0.1.42 起，单卡服务端改用的正是这个公式的形状：份额 = L ÷ (L ＋ 1.85 × R)。L 是启动时测得的链路带宽，R 是 CPU 专家池读专家的实测速率（一个专家的字节数 ÷ 算一个未命中专家的耗时）；结果取 0.05 的整数倍，限在 0.10 到上限之间（独立显卡的上限是 0.95，集成显卡和 <code>STRATA_DEFAULTS=026</code> 下是 0.60），最多改三次。<span class="ev ev-code">代码事实</span>（<code>generate.cpp</code>）对上本节的公式，Bp 就是 L，Bc 就是 1.85 × R。v0.2.10.1 起，独立显卡上 CPU 池读得慢时（R 低于每秒 30 GB），1.85 会随 R 往下降，最低到 0.8。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/pcie_share_rule.hpp#L19-L27" target="_blank" rel="noopener noreferrer">pcie_share_rule.hpp</a>）可以把 1.85 看成替公式补上了它没算到的那些争抢。<span class="ev ev-est">教学推演</span> 上游说 1.85 是对三台机器的拟合，所以结果落在每台机器最佳值的一档以内，而不是正好在最佳值上。RTX 3060 上，份额从 0.55 改成 0.20，生成快了 30%。<span class="ev ev-report">上游报告</span>（<code>docs/DETAILS.md</code>）Intel Arc 版还有一条硬规则：在 xe 驱动上、没开 <code>--stream-experts</code> 时，GPU 读普通的可换页内存会出页错误，任务会超时，所以默认份额直接设成 0，未命中全交给 CPU。<span class="ev ev-code">代码事实</span>（<code>engine/sycl/src/program/generate.cpp</code>）公式适合用来提出假设；调参要记录每条分支的完成时间、搬运字节和总时间，并在另一组任务上复验。</p>
+<h3>计算对了吗：时间对得上，结果却错了</h3>
+<p><code>hit_hook.hpp</code> 记录了一个教科书级的并发错误。第一版的“GPU 先算命中”这一步，读的是专家池回调里才决定的命中名单，而那个回调在它之后才运行。于是它读到的是<strong>上一层</strong>的名单，把上一层的专家算进了这一层的位置。程序照常产出 token，耗时也正常，可和标准答案比，平均 KL 散度从 9.69×10⁻² 涨到 1.03，最可能的 token 的一致率从 0.867 掉到 0.333。修法是让这一步直接接收本层<span class="term-ref" data-term="router" tabindex="0">路由器</span>发布的编号。<span class="ev ev-code">代码事实</span>（<code>hit_hook.hpp</code>）</p>
+<h3>线程池里的一场竞态</h3>
+<p>CPU 专家池等一批任务完成时，最初只等“完成计数 = 任务数”。可在显存很大的卡上，大部分专家都命中，工作线程常常睡着；一批任务太小，睡着的线程还没醒，这批就做完了。醒来的线程可能从<strong>下一批</strong>里抢任务，把同一个任务做两遍，或者在主机清零之后才加计数，于是“完成计数 = 任务数”永远不成立，GPU 一直等下去。修法是给每次领任务带上批次号：任务指针是一个 64 位字，装着“批次 | 任务数 | 序号”，领任务用比较并交换，只有批次对得上才能成功，迟到的线程自然领不到。<span class="ev ev-code">代码事实</span>（<code>pool.hpp</code>）上游文档把这次卡死记作 issue #29，在引擎 0.1.12 修复。</p>
+<h3>注释和设计对不上的地方</h3>
+<p><code>session.hpp</code> 后半段有一段较早的注释，说“重叠来自一层的延迟：专家池的结果由下一层消费”。<span class="ev ev-code">代码事实</span>（<code>session.hpp</code>）而前面关于两张计算图的注释说的正相反：为了不让第 l 层的专家配上第 l + 1 层的路由权重，合并必须留在本层。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a> 遇到这种矛盾，以当前的调用顺序和测试为准。</p>
+<h3>GPU 和 CPU 算同一个专家，最后几位可能不同</h3>
+<p>GPU 和 CPU 的内核舍入方式不同。哪个专家由谁算，取决于缓存状态和 PCIe 份额，所以同一提示词重复运行，答案可能不逐字节相同。v0.1.42 起，单卡服务端的 PCIe 份额还会在开头按计时重算（见上面的公式），更不能指望它每次一样。上游文档说，想要可重复的结果，可以把 PCIe 份额设成 0 等几个开关，代价是生成变慢。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a> 明确给出 <code>--pcie-frac</code> 的值，就不再重算。<span class="ev ev-code">代码事实</span>（<code>generate.cpp</code>）v0.1.41 起，单张 NVIDIA 卡读短提示时，还要看 CPU 分担的份额（第 16 章）。从代码看，这个份额按每层实测的耗时算出，用的是指数滑动平均（新值的权重 0.25），状态在请求之间累计。<span class="ev ev-code">代码事实</span>（<code>engine/src/prefill/prefill.cpp</code>）所以同一个请求两次运行，可能分得不同、答得也不同。v0.1.45 的 DETAILS.md 写过一个数：一次续接对话的重读，在 1,536 个 token 里有 31 个最可能的 token 不一样（<a href="https://github.com/Niko1221/Strata/blob/477ac13cbe8e582c20484871ce459d20d82df09d/docs/DETAILS.md#L1741-L1742" target="_blank" rel="noopener noreferrer">第 1741 至 1742 行</a>）。v0.2.9 的文档重写删掉了这句，这个数只算 v0.1.45 的说法。<span class="ev ev-report">上游报告</span>要关掉它，再加 <code>STRATA_PREFILL_CPU_SHARE=0</code>。还有两处也跟着计时走：一个验证窗口装几个草稿要看计时，而 CPU 单独算一个 token 和成组算，舍入不同；开着尾部跳过时，它看的也是窗口里的每个 token（v0.2.17 起它默认关）。所以完整的配方还要加 <code>STRATA_IQ_MT_MIN=1</code>；尾部跳过是你自己打开的，才要再加 <code>STRATA_ROUTE_TAIL_SKIP=0</code>。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/OLDER_GPUS.md#L267-L269" target="_blank" rel="noopener noreferrer">docs/OLDER_GPUS.md</a>）经服务端时，请求里还要写 <code>"temperature": 0</code>：没写<span class="term-ref" data-term="sampling" tabindex="0">采样</span>参数的请求，先按设置页和配置里的采样，再按模型卡推荐的采样参数（模型卡是模型发布方写的说明页）采样，种子又取自时钟，两次运行本来就不同。<span class="ev ev-code">代码事实</span>（<code>terminal/serve/server.py</code>、<code>generate.cpp</code>）要采样的请求也想复现，要给种子，并且在引擎参数里加 <code>--adapt-every 100000</code>：默认的自适应档位会让采样结果每次不同。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L634-L635" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>）要和 v0.2.6 或更早的版本逐字节比，还要设 <code>STRATA_DEFAULTS=026</code>（它收回 v0.2.6 之后改的默认值），并把 Linux 上引擎自己设的 <span class="term-ref" data-term="gdn" tabindex="0">GDN</span> 开关设成 0；完整写法见第 26 章。v0.2.24 起，<code>--deterministic</code> 一个开关就能做到前面的几项，见 <a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETERMINISTIC.md#L13-L17" target="_blank" rel="noopener noreferrer">docs/DETERMINISTIC.md</a>。<span class="ev ev-code">代码事实</span>（<code>engine/include/strata/core/defaults_026.hpp</code>、<code>terminal/serve/server.py</code>）第 12 章把这些开关放在一起讲。</p>
+</details>
+<div class="strata-card strata-lab-link"><p class="strata-label">本章实验</p><p><a href="/strata-inference/labs/hetero"><strong>CPU / GPU 工作分配</strong></a>：改变分工比例，找到两分支的理想平衡点。</p></div><div class="strata-card strata-sources"><p class="strata-label">本章源码与资料</p><p class="strata-hint">链接固定到本版 SHA 的相关阅读窗口；接口事实不等于全路径运行验证。</p><ul><li><a href="/strata-inference/sources#s02"><code>S02</code> 异构分工说明</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s03"><code>S03</code> 版本化性能与可复现性</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s05"><code>S05</code> 专家缓存存储与校验</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s06"><code>S06</code> 专家来源与所有权</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s13"><code>S13</code> 序列状态与执行顺序</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#r01"><code>R01</code> CUDA Programming Guide</a><span class="strata-kind">原理</span></li></ul></div><h2 id="quiz" tabindex="-1">检查理解 <a class="header-anchor" href="#quiz" aria-label="Permalink to “检查理解”">&#8203;</a></h2><p class="strata-hint">3 道自测公开附解析，适合学习反馈，不作为保密考试。先自己选，再展开答案。</p><div class="strata-quiz"><p><strong>1. 两条分支各自独立，CPU 分支有效速率 Bc = 40，PCIe 分支 Bp = 20。为了让两边同时完成，交给 PCIe 分支的比例 f 应该是多少？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 1/2</li><li><span class="strata-letter">B.</span> 1/3</li><li><span class="strata-letter">C.</span> 2/3</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 两边用时相等：(1 − f)/40 = f/20，解得 f = 20 ÷ (40 + 20) = 1/3。慢的那条分支应该少分一些。</p></details></div><div class="strata-quiz"><p><strong>2. CPU 还在算第 l 层的专家时，GPU 能不能先开始算第 l + 1 层？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 总是能</li><li><span class="strata-letter">B.</span> 不能，第 l + 1 层的输入要等第 l 层合并完成</li><li><span class="strata-letter">C.</span> 只要线程够多就能</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 第 l + 1 层的输入就是第 l 层合并 10 个专家后的结果，这是数据依赖。调度再聪明也绕不过去，48 层是一条串行的链。</p></details></div><div class="strata-quiz"><p><strong>3. 上游把 CPU 每个 token 的专家计算从 18.2 毫秒减到 10.2 毫秒，token 的总时间却没变。最可能的原因是？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> CPU 测量有误</li><li><span class="strata-letter">B.</span> GPU 的那份工作被排在了 CPU 后面，关键路径长度没变</li><li><span class="strata-letter">C.</span> 显存不够</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 第一版里 GPU 算命中专家这一步放在 CPU 专家池之后，CPU 省下的时间被 GPU 那一份顶上了。改成两边同时算之后才真正变快。</p></details></div><h2 id="open-problem" tabindex="-1">开放题 · 把条件说完整 <a class="header-anchor" href="#open-problem" aria-label="Permalink to “开放题 · 把条件说完整”">&#8203;</a></h2><p>构造一个“提高交给 GPU 的比例，整体反而变慢”的例子，用两条分支的时间说明。</p><details class="strata-answer"><summary>参考论证与评分要点</summary><p>设某层 CPU 分支原来 8 毫秒、经 PCIe 的 GPU 分支 7 毫秒，汇合时间由 CPU 的 8 毫秒决定。把更多未命中专家改交给 GPU 后，CPU 降到 4 毫秒，但 GPU 分支涨到 12 毫秒（PCIe 搬运慢），汇合时间变成 12 毫秒，比原来更慢。如果再考虑 CPU 读专家和 PCIe 读锁页内存共用内存带宽，GPU 分支变长还会拖慢 CPU，恶化得更厉害。最佳点是两条分支同时完成的位置，不是 GPU 越多越好。</p></details>
+</div>

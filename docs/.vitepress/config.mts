@@ -9,6 +9,7 @@ import nautilusTraderSidebar from './nautilus-trader-sidebar.json'
 import representationLearningSidebar from './representation-learning-sidebar.json'
 import understandingDeepLearningSidebar from './understanding-deep-learning-sidebar.json'
 import moeHandbookSidebar from './moe-handbook-sidebar.json'
+import strataInferenceSidebar from './strata-inference-sidebar.json'
 
 export default defineConfig({
   lang: 'zh-CN',
@@ -25,12 +26,13 @@ export default defineConfig({
       { text: '文档', link: '/' },
       {
         text: '深度学习',
-        activeMatch: '^/(tinyllm|moe-handbook-zh|understanding-deep-learning|representation-learning)/',
+        activeMatch: '^/(tinyllm|moe-handbook-zh|understanding-deep-learning|representation-learning|strata-inference)/',
         items: [
           { text: '理解深度学习', link: '/understanding-deep-learning/' },
           { text: 'TinyLLM', link: '/tinyllm/' },
           { text: '表征学习', link: '/representation-learning/' },
-          { text: 'MoE 手册', link: '/moe-handbook-zh/' }
+          { text: 'MoE 手册', link: '/moe-handbook-zh/' },
+          { text: '推理系统 · Strata', link: '/strata-inference/' }
         ]
       },
       {
@@ -58,6 +60,7 @@ export default defineConfig({
       '/representation-learning/': representationLearningSidebar,
       '/understanding-deep-learning/': understandingDeepLearningSidebar,
       '/moe-handbook-zh/': moeHandbookSidebar,
+      '/strata-inference/': strataInferenceSidebar,
       '/thinking-and-acting/': thinkingAndActingSidebar,
       '/nautilus-trader/': nautilusTraderSidebar,
       '/learn-agent-rust/': learnAgentRustSidebar,
@@ -81,7 +84,8 @@ export default defineConfig({
           { text: '理解深度学习', link: '/understanding-deep-learning/' },
           { text: 'TinyLLM · 从零搭建语言模型', link: '/tinyllm/' },
           { text: '深度表征学习工程实践', link: '/representation-learning/' },
-          { text: '终极 MoE 训练手册', link: '/moe-handbook-zh/' }
+          { text: '终极 MoE 训练手册', link: '/moe-handbook-zh/' },
+          { text: '从 Strata 学推理系统', link: '/strata-inference/' }
         ]
       },
       {

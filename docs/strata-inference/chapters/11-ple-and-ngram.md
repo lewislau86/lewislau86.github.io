@@ -1,0 +1,269 @@
+---
+# 由 scripts/import-strata-textbook.py 从上游教材（0edfde0）生成，请勿手改
+title: "第 11 章 · PLE 与 n-gram：模型也会查一张大表"
+description: "哈希算行号、按页读硬盘、8 路组相联的行缓存：一张 28.8 GB 的表怎样每个 token 只取 16 行。"
+pageClass: strata-book
+outline: [2, 2]
+---
+
+# 第 11 章 · PLE 与 n-gram：模型也会查一张大表
+
+<div class="strata-body" v-pre>
+<p class="strata-deck">哈希算行号、按页读硬盘、8 路组相联的行缓存：一张 28.8 GB 的表怎样每个 token 只取 16 行。</p><p class="strata-meta">II · 模型与状态 · 核心 · 关联课程：数据结构、操作系统、计算机组成</p><div class="strata-goals"><p class="strata-label">学习后，你应能做到</p><ol><li>说清楚 n-gram 是什么，以及三个 token 怎样经过哈希（相乘、异或、取余）变成 16 个行号</li><li>算出按页读取的代价：一行 90 字节为什么要读 4 KiB，跨页的行为什么要读两页</li><li>用组相联缓存和轮换指针解释冲突未命中：总容量够，为什么还会一直没命中</li></ol><p class="strata-prereq">先修建议：第 1 章（存储层次）、第 10 章（专家与缓存的直觉）。会一点二进制更好。</p></div><div class="hook"><span class="eyebrow">你可能注意到过</span>
+<p>手机输入法很会“接话”：你打出“今天天气”，它马上提示“很好”“怎么样”。它并不懂天气，只是记住了哪些词经常挨着出现。</p>
+<p>Strata 运行的模型里也有一本这样的“词组记忆”，而且大得吓人：一张 28.8 GB 的表，放在固态硬盘上。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a> 模型每生成一个 <span class="term-ref" data-term="token" tabindex="0">token</span>，都要从里面取 16 行。这一章回答三个问题：行号怎么算出来，怎样从硬盘上又快又省地取，取过的行怎样留着下次再用。</p></div>
+<p class="tldr"><strong>一句话：</strong>模型拿最近 2 个和最近 3 个 token 做哈希，算出 16 个行号；每行只有 90 字节，却要按 4 KiB 一页从硬盘读；读过的行放进一个 8 路组相联的行缓存，组满了就按轮换指针替换。</p>
+<h2 id="sec-1" tabindex="-1">11.1 模型里的“词组记忆” <a class="header-anchor" href="#sec-1" aria-label="Permalink to “11.1 模型里的“词组记忆””">&#8203;</a></h2>
+<p>先说这张表存的是什么。它按 <dfn data-term="n-gram" tabindex="0">n-gram</dfn>（n 元组，就是“连续出现的 n 个 token”）来索引：最近 2 个 token 叫二元组，最近 3 个叫三元组。比如上下文是“我 喜欢 猫”，二元组是“喜欢 猫”，三元组是“我 喜欢 猫”。</p>
+<p>Strata 源码里，用这张表的模块叫 PLE，它在模型的第 1 层（从 0 数起）工作。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a> 每个 token 的流程见图 11-1：二元组和三元组各有 8 个“头”，每个头算出一个行号，一共 16 个；每行存 160 个数，16 行拼起来正好是 2560 个数，也就是模型的主宽度。<span class="ev ev-code">代码事实</span>（<code>engine/include/strata/kernels/ngram.hpp</code>）</p>
+<figure class="fig"><svg viewBox="0 0 400 378" role="img" aria-label="图 11-1：最近三个 token 拆成二元组和三元组，各用 8 个头算出 8 个行号，共 16 行，每行 160 个数，拼成 2560 个数交给第 1 层">
+<rect class="f-soft" fill="#e5f1df" x="40" y="6" width="320" height="52" rx="9"/>
+<text class="f-text" fill="#182f2b" x="200" y="28" font-size="15" font-weight="600" text-anchor="middle">最近三个 token：我 喜欢 猫</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="49" font-size="14" text-anchor="middle">从旧到新排列</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M200 58V68H102V80M200 68H298V80"/>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="82" width="185" height="54" rx="9"/>
+<text class="f-text" fill="#182f2b" x="102" y="104" font-size="15" font-weight="600" text-anchor="middle">二元组：喜欢 猫</text>
+<text class="f-muted" fill="#5c6d66" x="102" y="125" font-size="14" text-anchor="middle">8 个头 → 8 个行号</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="205" y="82" width="185" height="54" rx="9"/>
+<text class="f-text" fill="#182f2b" x="298" y="104" font-size="15" font-weight="600" text-anchor="middle">三元组：我 喜欢 猫</text>
+<text class="f-muted" fill="#5c6d66" x="298" y="125" font-size="14" text-anchor="middle">8 个头 → 8 个行号</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M102 136V148H298V136M200 148V160"/>
+<rect class="f-accent" fill="#136d5a" x="20" y="162" width="360" height="54" rx="9"/>
+<text class="f-on" fill="#ffffff" x="200" y="185" font-size="15" font-weight="600" text-anchor="middle">16 个行号 → 固态硬盘上的大表</text>
+<text class="f-on" fill="#ffffff" x="200" y="206" font-size="14" text-anchor="middle">320,001,536 行，每行 90 字节，共 28.8 GB</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M200 216V240"/>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="40" y="242" width="320" height="54" rx="9"/>
+<text class="f-text" fill="#182f2b" x="200" y="265" font-size="15" font-weight="600" text-anchor="middle">取回 16 行，每行 160 个数</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="286" font-size="14" text-anchor="middle">拼起来：16 × 160 ＝ 2560 个数</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M200 296V320"/>
+<rect class="f-soft" fill="#e5f1df" x="40" y="322" width="320" height="48" rx="9"/>
+<text class="f-text" fill="#182f2b" x="200" y="351" font-size="15" font-weight="600" text-anchor="middle">交给第 1 层的 PLE 模块，混进主干</text>
+</svg><figcaption>图 11-1　每个 token 的查表流程。三个 token 拆成两种 n-gram，各算 8 个行号；取回的 16 行拼成一个和模型一样宽的向量。</figcaption></figure>
+<p>这张表本身就是模型的一部分参数，名字叫 <code>per_layer_token_embd</code>，一共 320,001,536 行。按每行 90 字节算，整张表 28.8 GB（合 26.8 GiB）。<span class="ev ev-code">代码事实</span>（<code>ple_reader.hpp</code>）它比 12 GB 显存大得多。默认的读法不把它放进内存，它待在硬盘上。内存够大的电脑是例外，见 11.3。</p>
+<p>DeepSeek-V4.1-Flash 也有一张这样的表，叫 Engram（Strata 在 v0.2.4 到 v0.2.13 跑过这个模型，v0.2.14 起移除）。它放在单独的 IQ4_NL 文件里，111 GB，三个模型版本共用，已含在下载大小里。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/c62d5e3a15b40ea51c96aae9e8d36928965f53ab/docs/DEEPSEEK41.md#L39" target="_blank" rel="noopener noreferrer">DEEPSEEK41.md</a>）它跑在 DeepSeek 自己的引擎上（v0.2.9 的状态），见 <a href="/strata-inference/deepseek/engram">DeepSeek 专栏「Engram」</a>。</p>
+<aside class="primer" id="c11-ngram">
+<h3>n-gram 语言模型</h3>
+<p>猜下一个词，最朴素的办法是“看前面几个词”。如果语料里“我 喜欢”后面 30% 是“猫”、20% 是“你”，那就按这个比例猜。只看前 n−1 个词来猜第 n 个词，就是 <dfn data-term="n-gram-lm" tabindex="0">n-gram 语言模型</dfn>。n = 2 叫二元模型，n = 3 叫三元模型。</p>
+<p>它的麻烦是组合太多。词表有 V 个 token，三元组就有 V³ 种。V 取 10 万，三元组就是 10¹⁵ 种，绝大多数一辈子也碰不到一次，不可能每种都存一份。</p>
+<p>Strata 的模型借用了 n-gram 的思路，但做法不同：它不存“下一个词的概率”，而是给每个 n-gram 存一小段训练好的数字，交给神经网络去用。它也不给每种组合单独一行，而是用哈希把天文数字般的组合压进 3.2 亿行里（下一节）。所以这张表更像一本“词组笔记”，不是一个完整的语言模型。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/N元语法" target="_blank" rel="noopener noreferrer">维基百科：N 元语法</a> · <a href="https://en.wikipedia.org/wiki/N-gram" target="_blank" rel="noopener noreferrer">Wikipedia: N-gram</a></p>
+</aside>
+<h2 id="sec-2" tabindex="-1">11.2 三个 token 怎样变成 16 个行号 <a class="header-anchor" href="#sec-2" aria-label="Permalink to “11.2 三个 token 怎样变成 16 个行号”">&#8203;</a></h2>
+<p>表里没有“我 喜欢 猫”这几个字，只有行号。从 token 到行号，靠的是<dfn data-term="hash-function" tabindex="0">哈希</dfn>：把任意的输入搅成一个看起来杂乱、但每次都一样的数。Strata 的哈希分三步：<span class="ev ev-code">代码事实</span>（<code>ngram.hpp</code>、<code>engine/src/kernels/ngram.cpp</code>）</p>
+<ol>
+<li><strong>相乘</strong>：每个 token 编号乘一个很大的固定常数，三个位置各用一个常数。</li>
+<li><strong>异或</strong>：把这些乘积按二进制逐位“异或”（相同得 0，不同得 1），得到一个<dfn data-term="mixed-hash" tabindex="0">混合值</dfn>。二元组混两个数，三元组混三个数。</li>
+<li><strong>取余</strong>：每个头用混合值除以自己的模数，取余数，再加上这个头在大表里的起点。每个头的模数都在 2000 万左右，都不是 2 的幂，比如 20000003、20000023、20000033。</li>
+</ol>
+<p>两个细节值得记住。第一，开头没有前文的位置记作 −1；遇到“对话结束”符，它之前的历史全部截断。这两个 token 的历史属于序列状态，按“旧的在前”存放。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a> 第二，这个哈希在 CPU 上算。它要用 64 位整数的乘法和异或，源码注释引用参考实现的说法：GPU 计算框架 ggml 没有这两样运算。<span class="ev ev-code">代码事实</span>（<code>ngram.hpp</code>）</p>
+<p>下面的模拟器用小号数字重现这三步：乘数换成 31、17、7，模数换成 11 到 37，每种 n-gram 只用 4 个头。规则和 Strata 一样，数字小到能手算。</p>
+<figure class="fig"><svg viewBox="0 0 400 322" role="img" aria-label="图 11-2：玩具哈希。我、喜欢、猫三个 token 先算出二元组混合值 626 和三元组混合值 593，再对 8 个模数取余，得到 8 个行号">
+<text class="f-muted" fill="#5c6d66" x="200" y="18" font-size="14" text-anchor="middle">上下文（旧 → 新），括号里是玩具编号</text>
+<rect class="f-soft" fill="#e5f1df" x="30" y="28" width="100" height="36" rx="7"/><text class="f-text" fill="#182f2b" x="80" y="51" font-size="14" text-anchor="middle">我（5）</text>
+<rect class="f-soft" fill="#e5f1df" x="150" y="28" width="100" height="36" rx="7"/><text class="f-text" fill="#182f2b" x="200" y="51" font-size="14" text-anchor="middle">喜欢（11）</text>
+<rect class="f-soft" fill="#e5f1df" x="270" y="28" width="100" height="36" rx="7"/><text class="f-text" fill="#182f2b" x="320" y="51" font-size="14" text-anchor="middle">猫（23）</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="78" width="380" height="36" rx="7"/>
+<text class="f-text" fill="#182f2b" x="200" y="101" font-size="14" text-anchor="middle">二元组：23×31 ⊕ 11×17 ＝ 713 ⊕ 187 ＝ 626</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="122" width="380" height="36" rx="7"/>
+<text class="f-text" fill="#182f2b" x="200" y="145" font-size="14" text-anchor="middle">三元组：713 ⊕ 187 ⊕ 5×7 ＝ 593</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="182" font-size="14">玩具大表：8 个头首尾相接，共 180 行</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="192" width="26" height="40"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="46" y="192" width="34" height="40"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="80" y="192" width="38" height="40"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="118" y="192" width="46" height="40"/>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="164" y="192" width="22" height="40"/>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="186" y="192" width="58" height="40"/>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="244" y="192" width="62" height="40"/>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="306" y="192" width="74" height="40"/>
+<rect class="f-accent" fill="#136d5a" x="24" y="192" width="3" height="40"/>
+<rect class="f-accent" fill="#136d5a" x="74" y="192" width="3" height="40"/>
+<rect class="f-accent" fill="#136d5a" x="116" y="192" width="3" height="40"/>
+<rect class="f-accent" fill="#136d5a" x="128" y="192" width="3" height="40"/>
+<rect class="f-warn" fill="#9e5d24" x="184" y="192" width="3" height="40"/>
+<rect class="f-warn" fill="#9e5d24" x="212" y="192" width="3" height="40"/>
+<rect class="f-warn" fill="#9e5d24" x="252" y="192" width="3" height="40"/>
+<rect class="f-warn" fill="#9e5d24" x="308" y="192" width="3" height="40"/>
+<text class="f-text" fill="#182f2b" x="33" y="252" font-size="14" text-anchor="middle">2</text>
+<text class="f-text" fill="#182f2b" x="63" y="252" font-size="14" text-anchor="middle">27</text>
+<text class="f-text" fill="#182f2b" x="99" y="252" font-size="14" text-anchor="middle">48</text>
+<text class="f-text" fill="#182f2b" x="141" y="252" font-size="14" text-anchor="middle">54</text>
+<text class="f-text" fill="#182f2b" x="175" y="252" font-size="14" text-anchor="middle">82</text>
+<text class="f-text" fill="#182f2b" x="215" y="252" font-size="14" text-anchor="middle">96</text>
+<text class="f-text" fill="#182f2b" x="275" y="252" font-size="14" text-anchor="middle">116</text>
+<text class="f-text" fill="#182f2b" x="343" y="252" font-size="14" text-anchor="middle">144</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="282" font-size="14">左 4 个头用二元组的 626，右 4 个头用 593</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="306" font-size="14">例：626 除以 13 余 2，头 0 起点是 0 → 行 2</text>
+</svg><figcaption>图 11-2　玩具哈希：相乘、异或、取余。同样的上下文永远落到同样的行；行号里看不出原来是哪几个词。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="ngram-hash"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>哈希有一个躲不开的后果：<dfn data-term="hash-collision" tabindex="0">撞车</dfn>（冲突），也就是两个不同的 n-gram 算出同一个行号。算一笔账：这个模型的 token 编号至少排到 248,046（对话结束符就用到了这个编号）<span class="ev ev-code">代码事实</span>（<code>engine/src/program/generate.cpp</code>），二元组就有超过 248,046² ≈ 615 亿种可能，而一个头只有约 2000 万行。平均每行要“认领”三千多种二元组。<span class="ev ev-est">教学推演</span> 撞车是设计里就接受了的。</p>
+<p>那为什么还能用？一种合理的理解是：各个头的模数不同，两个 n-gram 在某一个头上撞车，在别的头上多半各走各的，模型拿到的 16 行不会全都一样。<span class="ev ev-est">教学推演</span> 模拟器里多算几组上下文，你能亲眼看到这一点。</p>
+<aside class="primer" id="c11-hash">
+<h3>哈希表与哈希函数</h3>
+<p>图书馆有一百万本书。按书名一本本找太慢。换个办法：准备一万个书架，把书名“搅一搅”变成 0 到 9999 之间的一个数，这本书就放在那个书架上。找书时同样搅一搅，直接走到那个书架。这个“搅一搅”的规则叫<dfn data-term="hash-function" tabindex="0">哈希函数</dfn>，按它分格存放的结构叫<dfn data-term="hash-table" tabindex="0">哈希表</dfn>，每个格子叫一个<dfn data-term="bucket" tabindex="0">桶</dfn>。</p>
+<p>好的哈希函数有两个要求：同样的输入永远得到同样的桶；不同的输入尽量均匀地撒开。最常见的写法是“搅拌后取余”：<code>桶号 = h(键) mod 桶数</code>。桶数取质数，余数会受到键的每一位影响；桶数取 2 的幂，取余就只看最低几位，高位的差别全被扔掉。</p>
+<p>格子比键少，就一定会有两个键落进同一个桶，这叫<dfn data-term="hash-collision" tabindex="0">哈希冲突</dfn>（鸽巢原理：10 只鸽子进 9 个笼子，必有一笼不止一只）。普通哈希表会把键也存下来，冲突时逐个比对或换个位置放，保证查得准。Strata 这张 n-gram 表不存键，冲突就让它冲突，靠多个头互相弥补。这种“只存值、不存键、用多个哈希函数”的思路，和数据结构里的 count-min sketch 很像。</p>
+<p>还有一个小坑：混合时为什么用异或、不用加法？源码注释点破了：两个相等的乘积，异或得 0，相加得两倍，结果完全不同，而两种写法都能算出“看起来合法”的行号。<span class="ev ev-code">代码事实</span>（<code>ngram.hpp</code>）</p>
+<p class="further">延伸阅读：<a href="https://oi-wiki.org/ds/hash/" target="_blank" rel="noopener noreferrer">OI Wiki：哈希表</a> · <a href="https://zh.wikipedia.org/zh-cn/哈希表" target="_blank" rel="noopener noreferrer">维基百科：哈希表</a> · <a href="https://zh.wikipedia.org/zh-cn/散列函數" target="_blank" rel="noopener noreferrer">维基百科：散列函数</a> · <a href="https://zh.wikipedia.org/zh-cn/鴿巢原理" target="_blank" rel="noopener noreferrer">维基百科：鸽巢原理</a></p>
+</aside>
+<h2 id="sec-3" tabindex="-1">11.3 一行 90 字节，为什么要读 4 KiB <a class="header-anchor" href="#sec-3" aria-label="Permalink to “11.3 一行 90 字节，为什么要读 4 KiB”">&#8203;</a></h2>
+<p>行号有了，接下来去硬盘上取。问题来了：硬盘不按字节读，按<dfn data-term="page" tabindex="0">页</dfn>读。Strata 读这张表默认用的是“绕过操作系统缓存”的直接读取（内存够大时引擎会改成常驻内存，见本节后文），每次读取的起点、长度和内存地址都必须是 4096 字节的整数倍。<span class="ev ev-code">代码事实</span>（<code>engine/include/strata/platform/direct_file.hpp</code>）想要一行 90 字节，就得把它所在的整整一页 4096 字节读进来。见图 11-3。</p>
+<figure class="fig"><svg viewBox="0 0 400 316" role="img" aria-label="图 11-3：一行整个落在一页里时读 1 页，跨过页边界时读 2 页；一个 token 取 16 行，有用的只有 1440 字节，却要读 64 KiB">
+<text class="f-muted" fill="#5c6d66" x="200" y="18" font-size="14" text-anchor="middle">文件按 4 KiB 分页（示意，行画宽了）</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="30" width="180" height="44"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="200" y="30" width="180" height="44"/>
+<rect class="f-accent" fill="#136d5a" x="70" y="36" width="30" height="32"/>
+<text class="f-on" fill="#ffffff" x="85" y="57" font-size="14" text-anchor="middle">A</text>
+<rect class="f-warn" fill="#9e5d24" x="186" y="36" width="30" height="32"/>
+<text class="f-on" fill="#ffffff" x="201" y="57" font-size="14" text-anchor="middle">B</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.2" stroke-dasharray="3 3" d="M200 24V82"/>
+<text class="f-muted" fill="#5c6d66" x="110" y="96" font-size="14" text-anchor="middle">第 k 页（4096 B）</text>
+<text class="f-muted" fill="#5c6d66" x="290" y="96" font-size="14" text-anchor="middle">第 k+1 页（4096 B）</text>
+<text class="f-text" fill="#182f2b" x="20" y="124" font-size="14">行 A：整行落在一页里 → 读 1 页</text>
+<text class="f-text" fill="#182f2b" x="20" y="148" font-size="14">行 B：跨过页边界 → 读 2 页</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="172" font-size="14">从页内最后 89 字节开始的行会跨页，约 2.2%</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="186" width="380" height="122" rx="9"/>
+<text class="f-text" fill="#182f2b" x="24" y="211" font-size="14" font-weight="600">一个 token 的 16 行全没缓存时：</text>
+<text class="f-text" fill="#182f2b" x="24" y="236" font-size="14">有用的字节：16 × 90 ＝ 1,440</text>
+<text class="f-text" fill="#182f2b" x="24" y="261" font-size="14">实际读取：16 页 × 4,096 ＝ 65,536</text>
+<text class="f-warn" fill="#9e5d24" x="24" y="290" font-size="15" font-weight="600">读放大：65,536 ÷ 1,440 ≈ 45 倍</text>
+</svg><figcaption>图 11-3　按页读取的代价。一行只有 90 字节，却至少要读一整页；跨页的行要读两页。</figcaption></figure>
+<p>源码里每个读请求的长度只有两种：一页，或者两页（行跨过了页边界）。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s11" title="PLE 行缓存与 I/O">S11</a> 跨页的比例可以手算：4096 = 45 × 90 + 46，一行只要从某页的最后 89 个字节里开始，就会伸进下一页。行的起点在页内大致均匀分布，所以约 89 ÷ 4096 ≈ 2.2% 的行要读两页。<span class="ev ev-est">教学推演</span></p>
+<p>一个 token 的 16 行落在 16 个不同的页上。<span class="ev ev-code">代码事实</span>（<code>ple_reader.hpp</code>）没有缓存时，要读 16 × 4 KiB = 64 KiB，而真正有用的只有 1,440 字节，读放大约 45 倍。<span class="ev ev-est">教学推演</span> 读一长段提示词时，很多行可能挤在同一页上，Strata 会把同一页的请求合并成一次，并按文件位置排好序再读，让硬盘接近顺序读。<span class="ev ev-code">代码事实</span>（<code>engine/src/ngram/ple_reader.cpp</code>）</p>
+<p>64 KiB 听起来不多。真正的麻烦是<dfn data-term="latency" tabindex="0">延迟</dfn>：16 次随机的小读，每次都要等硬盘响应。源码注释记录过一组开发期的测量（注释没写硬件）：早期用<span class="term-ref" data-term="mmap" tabindex="0">内存映射</span>的办法，16 行变成 16 次“<span class="term-ref" data-term="page-fault" tabindex="0">缺页</span>”，一次接一次地等，每个 token 要 2.10–2.61 毫秒；换成直接读取、16 个请求一起发出去后，约 311 微秒。<span class="ev ev-report">上游报告</span>（<code>ngram.hpp</code> 注释）同一段注释还警告：如果进程里别处还映射着这个文件，直接读会被拖到每个 token 1,575 微秒。</p>
+<p>读盘还有一条省事的路：不读。v0.2.7 起，引擎先按直接读取打开这张表，再看内存。你没有自己写 <code>--ple-io</code>，而且可用内存装得下“整张表 + 引擎接着要填的<span class="term-ref" data-term="expert" tabindex="0">专家</span>内存 + 8 GiB 余量”时，引擎就把表映射进内存并锁住，等于自动选了 <code>--ple-io ram</code>。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/program/generate.cpp#L6563-L6634" target="_blank" rel="noopener noreferrer">generate.cpp</a>）可用内存、表大小、专家内存三者有一个算不出来，就不换，仍读盘。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/ple_residency.hpp#L25-L29" target="_blank" rel="noopener noreferrer">ple_residency.hpp</a>）</p>
+<p>为什么要把专家内存也算进去？上游在一台 64 GB 的 Windows 电脑（RTX 5070）上踩过坑。只算“表 + 8 GiB”，表被放行；锁住它之后，随后要填的专家内存（IQ3_S 约 51 GiB）拿不到足够的可<span class="term-ref" data-term="pinned-memory" tabindex="0">锁页</span>，加载以错误 1453 失败。所以改成三项相加。<span class="ev ev-report">上游报告</span>（代码注释，同一段 generate.cpp）同一段注释记了一次测量：R9700 显卡，IQ3_S，8K 提示词，读这张表的一段，直接读 845 毫秒，内存映射 451 毫秒，常驻内存 132 毫秒；提示词速度 2125、2368、2611 token/秒；三种读法的答案 md5 相同。<span class="ev ev-report">上游报告</span></p>
+<p>你不想要这个行为，有三种办法：写明 <code>--ple-io direct</code>，设 <code>STRATA_PLE_AUTO_RAM=0</code>，或设 <code>STRATA_DEFAULTS=026</code>（但 <code>STRATA_PLE_AUTO_RAM=1</code> 仍然优先）。你写明的 <code>--ple-io</code> 永远优先。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/ple_residency.hpp#L32-L37" target="_blank" rel="noopener noreferrer">ple_residency.hpp</a>）v0.2.8 又加一条：在服务模式里，如果是引擎自己锁的表，而且你没写 <code>--conversation-cache-mib</code>，锁住这张表又让自动对话缓存分不到足够内存，引擎就把锁还回去，页仍留在文件缓存里，再给缓存算大小（#4518）。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/program/generate.cpp#L14348-L14361" target="_blank" rel="noopener noreferrer">generate.cpp</a>）Linux（不含 WSL）上的 setup 还有自己的一条：内存装得下模型所需、这张表，再加 16 GB 时，它直接写上 <code>--ple-io ram</code>。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L1530-L1532" target="_blank" rel="noopener noreferrer">DETAILS.md</a>）</p>
+<h2 id="sec-4" tabindex="-1">11.4 读过的行留一份：8 路组相联的行缓存 <a class="header-anchor" href="#sec-4" aria-label="Permalink to “11.4 读过的行留一份：8 路组相联的行缓存”">&#8203;</a></h2>
+<p>同一行常常会被反复用到。“我 喜欢”这样的组合，一段对话里可能出现好多次。上游在一组固定语料上测过：如果缓存 100 万行（注释写约 95 MB），最多能省掉约 82% 的读取；一段长提示词内部，也有 20%–34% 的行会重复出现。<span class="ev ev-report">上游报告</span>（<code>ple_reader.hpp</code> 注释）</p>
+<p>所以 Strata 在内存里放了一个<dfn data-term="row-cache" tabindex="0">行缓存</dfn>，默认 1,048,576 行，按每行 90 字节算约 94 MB。<span class="ev ev-code">代码事实</span>（<code>ngram.hpp</code>）本章的字节数都按默认的 IQ4_NL 表算。v0.1.40 起，引擎也能读 Q4_0、Q5_1、Q8_0、BF16 等格式的表，每行 90 到 320 字节。NVIDIA 的 FP4-Local 模型用 NVFP4 表（v0.2.0-beta 起），也是 90 字节一行，但格式不同：80 字节的 4 位码，加 10 个块缩放。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/kernels/ngram.hpp#L57" target="_blank" rel="noopener noreferrer">ngram.hpp</a>）行数不变，行变宽，同样 1,048,576 行的缓存就更大，BF16 表约 335 MB。<span class="ev ev-code">代码事实</span>（<code>ngram.hpp</code>）行缓存的结构是 <dfn data-term="8-way-set-associative" tabindex="0">8 路组相联</dfn>：<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s11" title="PLE 行缓存与 I/O">S11</a></p>
+<ul>
+<li>缓存分成很多<strong>组</strong>，每组 8 个位置（8 <strong>路</strong>）。默认大小下有 1,048,576 ÷ 8 = 131,072 组。</li>
+<li>一个行号先经过一次搅拌（乘一个固定的大奇数，再做一次移位异或），然后对组数取余，决定它属于哪一组。它只能住在这一组的 8 个位置里。</li>
+<li>查找时，只需比对这一组的 8 个位置。</li>
+<li>没找到，就从硬盘读，读回来后写进这一组的<dfn data-term="replacement-pointer" tabindex="0">替换指针</dfn>所指的位置，指针再往后挪一格，转到第 8 格后回到第 1 格。</li>
+</ul>
+<p>这个“轮换指针”很省事：每组只要一个小计数器，不用记谁最近被用过。代价是它不看谁更常用，指针转到谁就换谁。什么时候这会吃亏？下面的模拟器给了一个最坏的例子。</p>
+<figure class="fig"><svg viewBox="0 0 400 290" role="img" aria-label="图 11-4：2 组 8 路的行缓存。9 个奇数行号全挤进第 1 组，轮换指针每次都换掉马上要用的行，命中率为 0；同样 16 格的全相联 LRU 命中率为 75%">
+<text class="f-muted" fill="#5c6d66" x="10" y="18" font-size="14">2 组 × 8 路；组号 ＝ 行号 mod 2（示意）</text>
+<text class="f-text" fill="#182f2b" x="12" y="44" font-size="14">第 0 组：空着</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="12" y="52" width="44" height="30" rx="3"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="59" y="52" width="44" height="30" rx="3"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="106" y="52" width="44" height="30" rx="3"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="153" y="52" width="44" height="30" rx="3"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="200" y="52" width="44" height="30" rx="3"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="247" y="52" width="44" height="30" rx="3"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="294" y="52" width="44" height="30" rx="3"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="341" y="52" width="44" height="30" rx="3"/>
+<text class="f-text" fill="#182f2b" x="12" y="108" font-size="14">第 1 组：9 个奇数行挤在这里</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="12" y="116" width="44" height="30" rx="3"/><text class="f-text" fill="#182f2b" x="34" y="136" font-size="14" text-anchor="middle">#11</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="59" y="116" width="44" height="30" rx="3"/><text class="f-text" fill="#182f2b" x="81" y="136" font-size="14" text-anchor="middle">#13</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="106" y="116" width="44" height="30" rx="3"/><text class="f-text" fill="#182f2b" x="128" y="136" font-size="14" text-anchor="middle">#15</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="153" y="116" width="44" height="30" rx="3"/><text class="f-text" fill="#182f2b" x="175" y="136" font-size="14" text-anchor="middle">#17</text>
+<rect class="f-accent" fill="#136d5a" x="200" y="116" width="44" height="30" rx="3"/><text class="f-on" fill="#ffffff" x="222" y="136" font-size="14" text-anchor="middle">#03</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="247" y="116" width="44" height="30" rx="3"/><text class="f-text" fill="#182f2b" x="269" y="136" font-size="14" text-anchor="middle">#05</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="294" y="116" width="44" height="30" rx="3"/><text class="f-text" fill="#182f2b" x="316" y="136" font-size="14" text-anchor="middle">#07</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="341" y="116" width="44" height="30" rx="3"/><text class="f-text" fill="#182f2b" x="363" y="136" font-size="14" text-anchor="middle">#09</text>
+<path class="f-warn" fill="#9e5d24" d="M222 150l6 9h-12z"/>
+<text class="f-warn" fill="#9e5d24" x="222" y="176" font-size="14" text-anchor="middle">替换指针</text>
+<text class="f-text" fill="#182f2b" x="12" y="204" font-size="14">访问：#01 #03 … #17，重复 4 遍</text>
+<text class="f-text" fill="#182f2b" x="12" y="228" font-size="14">下一个 #01 不在组里 → 换掉指针下的 #03，</text>
+<text class="f-text" fill="#182f2b" x="12" y="250" font-size="14">而 #03 恰好是再下一个要用的。</text>
+<text class="f-warn" fill="#9e5d24" x="12" y="278" font-size="14" font-weight="600">轮换 0 次命中；全相联 LRU 27 次（75%）</text>
+</svg><figcaption>图 11-4　冲突未命中。总共 16 格装得下 9 行，可它们都被分进同一组，这一组只有 8 格。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="row-cache"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>这个例子是故意构造的。真实的行号先经过搅拌再分组，很难这样整齐地扎堆在一组里。模拟器里的“热点”访问也说明：访问集中在少数几行时，轮换和 <span class="term-ref" data-term="lru" tabindex="0">LRU</span> 的<span class="term-ref" data-term="hit-rate" tabindex="0">命中率</span>差不多。用最简单的策略，换来每次查找只看 8 格、内存占用固定不涨，这是一笔划算的买卖。<span class="ev ev-est">教学推演</span></p>
+<p class="bridge"><strong>学过计算机的同学：</strong>这就是《计算机组成原理》里 CPU 缓存的组相联结构，“行号 → 组号”对应地址里的组索引位，比对 8 个位置对应比较 8 个标记（tag）。区别在于：这里是软件实现，缓存的是硬盘上的表行，一格存 90 字节。</p>
+<aside class="primer" id="c11-set-assoc">
+<h3>直接映射、组相联、全相联</h3>
+<p>缓存的格子比要缓存的东西少得多，所以要先定一条规矩：一个东西可以放在哪些格子里？有三种答案，见图 11-5。</p>
+<ul>
+<li><dfn data-term="direct-mapped" tabindex="0">直接映射</dfn>：每个东西只有一个固定的格子。查得最快，只看一格；但两个常用的东西抢同一格时，会你踢我、我踢你。</li>
+<li><dfn data-term="fully-associative" tabindex="0">全相联</dfn>：放在哪一格都行。最灵活，但每次查找都要把所有格子比一遍，格子一多就太慢。</li>
+<li><dfn data-term="set-associative" tabindex="0">组相联</dfn>：折中。先按规则分到一组，组内几格随便放。W 格一组，就叫 W 路组相联。</li>
+</ul>
+<p>三种结构对应三种未命中：第一次见到的东西必然不在，叫<strong>强制未命中</strong>；缓存总共就那么大、装不下，叫<strong>容量未命中</strong>；总量装得下，只是一组里挤不下，叫<strong>冲突未命中</strong>。图 11-4 的例子就是纯粹的冲突未命中。</p>
+<figure class="fig"><svg viewBox="0 0 400 230" role="img" aria-label="图 11-5：同样 8 个格子的三种组织方式。直接映射只有一个位置，2 路组相联有一组 2 个位置，全相联 8 个位置任选">
+<text class="f-text" fill="#182f2b" x="66" y="18" font-size="15" font-weight="600" text-anchor="middle">直接映射</text>
+<text class="f-text" fill="#182f2b" x="200" y="18" font-size="15" font-weight="600" text-anchor="middle">2 路组相联</text>
+<text class="f-text" fill="#182f2b" x="334" y="18" font-size="15" font-weight="600" text-anchor="middle">全相联</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="46" y="30" width="40" height="15"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="46" y="47" width="40" height="15"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="46" y="64" width="40" height="15"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="46" y="81" width="40" height="15"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="46" y="98" width="40" height="15"/>
+<rect class="f-accent" fill="#136d5a" x="46" y="115" width="40" height="15"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="46" y="132" width="40" height="15"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="46" y="149" width="40" height="15"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="176" y="30" width="23" height="32"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="201" y="30" width="23" height="32"/>
+<rect class="f-accent" fill="#136d5a" x="176" y="64" width="23" height="32"/><rect class="f-accent" fill="#136d5a" x="201" y="64" width="23" height="32"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="176" y="98" width="23" height="32"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="201" y="98" width="23" height="32"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="176" y="132" width="23" height="32"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="201" y="132" width="23" height="32"/>
+<rect class="f-accent" fill="#136d5a" x="290" y="30" width="42" height="32"/><rect class="f-accent" fill="#136d5a" x="336" y="30" width="42" height="32"/>
+<rect class="f-accent" fill="#136d5a" x="290" y="64" width="42" height="32"/><rect class="f-accent" fill="#136d5a" x="336" y="64" width="42" height="32"/>
+<rect class="f-accent" fill="#136d5a" x="290" y="98" width="42" height="32"/><rect class="f-accent" fill="#136d5a" x="336" y="98" width="42" height="32"/>
+<rect class="f-accent" fill="#136d5a" x="290" y="132" width="42" height="32"/><rect class="f-accent" fill="#136d5a" x="336" y="132" width="42" height="32"/>
+<text class="f-muted" fill="#5c6d66" x="66" y="190" font-size="14" text-anchor="middle">13 mod 8 ＝ 5</text>
+<text class="f-muted" fill="#5c6d66" x="66" y="214" font-size="14" text-anchor="middle">只有第 5 格</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="190" font-size="14" text-anchor="middle">13 mod 4 ＝ 1</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="214" font-size="14" text-anchor="middle">第 1 组 2 格</text>
+<text class="f-muted" fill="#5c6d66" x="334" y="190" font-size="14" text-anchor="middle">不用算</text>
+<text class="f-muted" fill="#5c6d66" x="334" y="214" font-size="14" text-anchor="middle">8 格任选</text>
+</svg><figcaption>图 11-5　同样 8 格，三种放法。高亮的是行号 13 可以住的位置。Strata 的行缓存是 131,072 组 × 8 路。</figcaption></figure>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/CPU缓存" target="_blank" rel="noopener noreferrer">维基百科：CPU 缓存</a> · <a href="https://en.wikipedia.org/wiki/CPU_cache" target="_blank" rel="noopener noreferrer">Wikipedia: CPU cache</a> · <a href="https://csapp.cs.cmu.edu/" target="_blank" rel="noopener noreferrer">《深入理解计算机系统》（CS:APP）第 6 章</a></p>
+</aside>
+<h2 id="sec-5" tabindex="-1">11.5 别让模型干等：早点发请求，另一个线程去收 <a class="header-anchor" href="#sec-5" aria-label="Permalink to “11.5 别让模型干等：早点发请求，另一个线程去收”">&#8203;</a></h2>
+<p>还剩一个问题：就算只要 311 微秒，模型也不想停下来等。好在 16 个行号只取决于 token 本身，token 一确定，行号就能算出来；而这 16 行要到第 1 层才用。中间隔着两段活：把 token 换成向量（嵌入），以及第 0 层的计算。这就是能用来“藏住”读盘时间的窗口。<span class="ev ev-code">代码事实</span>（<code>ple_reader.hpp</code>）</p>
+<p>所以读取接口被拆成两半：token 一出来就调用 <code>issue</code>（发请求），马上返回；到第 1 层要用之前，再调用 <code>collect</code>（取结果），这时才可能需要等。见图 11-6。</p>
+<figure class="fig"><svg viewBox="0 0 400 274" role="img" aria-label="图 11-6：token 一确定就发出 16 个读请求，嵌入和第 0 层照常计算，第 1 层之前取结果。读得够快就不用等，读得慢就要等差额">
+<text class="f-muted" fill="#5c6d66" x="8" y="18" font-size="14">时间 →（示意，不按比例）</text>
+<text class="f-text" fill="#182f2b" x="8" y="52" font-size="14">计算</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="56" y="32" width="70" height="30" rx="4"/>
+<text class="f-text" fill="#182f2b" x="91" y="52" font-size="14" text-anchor="middle">嵌入</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="126" y="32" width="110" height="30" rx="4"/>
+<text class="f-text" fill="#182f2b" x="181" y="52" font-size="14" text-anchor="middle">第 0 层</text>
+<rect class="f-accent" fill="#136d5a" x="236" y="32" width="156" height="30" rx="4"/>
+<text class="f-on" fill="#ffffff" x="314" y="52" font-size="14" text-anchor="middle">第 1 层：用 16 行</text>
+<text class="f-text" fill="#182f2b" x="8" y="102" font-size="14">读盘</text>
+<rect class="f-soft" fill="#e5f1df" x="56" y="82" width="164" height="30" rx="4"/>
+<text class="f-text" fill="#182f2b" x="138" y="102" font-size="14" text-anchor="middle">16 个读请求在路上</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.2" stroke-dasharray="3 3" d="M56 26V120M236 26V120"/>
+<text class="f-muted" fill="#5c6d66" x="56" y="138" font-size="14" text-anchor="middle">issue</text>
+<text class="f-muted" fill="#5c6d66" x="236" y="138" font-size="14" text-anchor="middle">collect</text>
+<text class="f-text" fill="#182f2b" x="8" y="170" font-size="14" font-weight="600">读得慢的时候：</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="56" y="182" width="70" height="26" rx="4"/>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="126" y="182" width="110" height="26" rx="4"/>
+<rect class="f-warn" fill="#9e5d24" x="236" y="182" width="56" height="26" rx="4"/>
+<text class="f-on" fill="#ffffff" x="264" y="200" font-size="14" text-anchor="middle">等</text>
+<rect class="f-accent" fill="#136d5a" x="292" y="182" width="100" height="26" rx="4"/>
+<rect class="f-soft" fill="#e5f1df" x="56" y="214" width="236" height="26" rx="4"/>
+<text class="f-text" fill="#182f2b" x="174" y="232" font-size="14" text-anchor="middle">读盘慢过“嵌入 ＋ 第 0 层”</text>
+<text class="f-muted" fill="#5c6d66" x="8" y="264" font-size="14">只有超出窗口的那一截，才变成等待</text>
+</svg><figcaption>图 11-6　先发请求、后取结果。读盘和计算同时进行，读盘时间被“藏”在嵌入和第 0 层后面；读得比窗口还慢时，只等差额。</figcaption></figure>
+<p>谁去跟硬盘打交道？默认有一个专门的 I/O 线程。它负责提交读请求、收取“读完了”的通知；调用 <code>issue</code> 的那一方只是把请求排进队列，再把它叫醒。源码注释说，这样每次读文件约 11 微秒的系统调用开销，就不再落在主循环上。队列和状态由一把互斥锁保护。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s11" title="PLE 行缓存与 I/O">S11</a> 同时在路上的读请求默认最多 256 个：生成时每个 token 只要 16 个，读一大块提示词时才用得满。<span class="ev ev-code">代码事实</span>（<code>ngram.hpp</code>）</p>
+<p>还有一个让人会心一笑的细节。有些固态硬盘闲置约 250 毫秒就进入省电状态，下一次读要多等 50–150 毫秒。生成时如果连着几轮都在行缓存里命中，硬盘就可能“睡着”。所以读取器有一个“保持清醒”的功能：一段时间没有读请求，就随便读一<span class="term-ref" data-term="page-table" tabindex="0">页表</span>，让硬盘别睡着。直接读取模式下，生成程序默认会打开它。<span class="ev ev-code">代码事实</span>（<code>ple_reader.hpp</code>）这种“先发出去、过会儿再收”的异步思路，第 14 章会系统地讲。</p>
+<h2 id="sec-6" tabindex="-1">11.6 动手：亲手制造一次冲突 <a class="header-anchor" href="#sec-6" aria-label="Permalink to “11.6 动手：亲手制造一次冲突”">&#8203;</a></h2>
+<p>本章两个模拟器分工不同。「n-gram 哈希」让你看清行号怎么来、撞车怎么发生；「行缓存」让你看清组相联和替换指针怎样工作。建议先在「行缓存」里跑一遍“冲突”，记下两个命中率，再换“热点”对比。</p>
+<p>然后打开本章的交互实验「缓存轨迹与冲突」。用 16 个槽位、9 个落在同一组的奇数键，对比“全相联 LRU”和“八路轮换”。你还可以自己编访问记录：先猜命中率，再运行验证。注意，实验和模拟器都用“行号取余”来分组，好让冲突容易被制造出来；Strata 实际先搅拌行号再分组，不会这么容易扎堆。</p>
+<p>做完后想一个问题：如果把 8 路改成 1 路（直接映射），同样的“热点”访问，命中率会怎样变？</p>
+<div class="recap"><h3>记住这三点</h3><ol>
+<li>每个 token 用最近 2 个和 3 个 token 做哈希（相乘、异或、取余），算出 16 个行号，从 28.8 GB 的表里取 16 行，拼成 2560 个数。表里不存键，撞车是允许的。</li>
+<li>硬盘按 4 KiB 一页读：一行 90 字节也要读一整页，跨页的行读两页。真正的难点是 16 次随机读的延迟，不是<span class="term-ref" data-term="bandwidth" tabindex="0">带宽</span>。</li>
+<li>读过的行进 8 路组相联的行缓存，组满了按轮换指针替换。总容量够，也可能因为挤在一组里而冲突未命中。</li>
+</ol></div>
+<div class="myth"><p><strong>常见误解：“28.8 GB 的表放在硬盘上，硬盘带宽一定是瓶颈。”</strong></p>
+<p>每个 token 只用 1,440 字节。就算 16 行全都没缓存、每行读一整页，每秒生成 90 个 token 也只读 64 KiB × 90 ≈ 5.9 MB，离常见固态硬盘每秒几 GB 的顺序读还差三个数量级。<span class="ev ev-est">教学推演</span> 真正要对付的是延迟：16 次小读要等多久、能不能和计算重叠。源码注释说得直白：这是延迟问题，不是带宽问题。<span class="ev ev-code">代码事实</span>（<code>ngram.hpp</code>）</p></div>
+<details class="deep"><summary>深入一层：三种“查找”、文档与代码的出入、哈希的陷阱和验收指标</summary>
+<h3>三种查找，不能画成一个框</h3>
+<p>Strata 里至少有三样东西带着“查找”或“缓存”的名字，正确性条件完全不同。<strong>n-gram 表查询</strong>是模型数值计算的一部分：它依赖序列历史，读的是训练好的表行，取错一行就是算错。<strong>prompt lookup 草稿</strong>从前文里已经出现过的文字猜接下来的几个 token（最多 5 个），猜得对不对，最后还要大模型验证。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a> <strong>专家缓存</strong>本意是只决定某个专家的权重此刻在不在显存，不改变算什么（第 12 章）；不过 v0.1.42 到 v0.2.16，服务端默认的路由尾部跳过会丢掉一部分不在显存、排名又靠后的专家，这时缓存装着谁也影响了算什么；v0.2.17 起它默认关闭，要自己打开才会这样（第 10 章）。三者名字相近，坏了的后果完全不同：第一种坏了输出变错，第二种坏了只是变慢，第三种坏了可能“看起来对、其实错”。</p>
+<p>PLE 用到的两个历史 token 是序列状态的一部分，还有一段卷积式的历史缓冲。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a> 它们要随对话保存和恢复，不是随手可丢的日志。</p>
+<h3>注释、文档和代码对不上的地方</h3>
+<p><code>ple_reader.hpp</code> 开头的注释说行缓存用“clock 淘汰”，而 <code>ple_reader.cpp</code> 里写的是每组一个轮换指针，没有 clock 算法需要的“最近用过”标记位。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s11" title="PLE 行缓存与 I/O">S11</a> 没有标记位的 clock 退化成按顺序轮换，所以两者效果一样，但读代码时要以实现为准。</p>
+<p>另一处：上游文档说这张表“通过操作系统缓存读取”。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a> 而代码里 <code>--ple-io</code> 的默认值是直接读取，注释明确要求这张表不占用内存，包括操作系统的文件缓存；内存映射原本只作为对照组保留，另有一个把整张表锁进内存的选项；v0.2.7 起，内存够大又没人指定时，引擎自己选它（11.3）。<span class="ev ev-code">代码事实</span>（<code>ngram.hpp</code>、<code>direct_file.hpp</code>）表仍是直接读取时，引擎启动还会先随机读一小批行，测一次速度。每秒不到 15,000 行（约合每秒 60 MB 的 4 KiB 随机读），v0.1.42 会自动改用内存映射，让操作系统的文件缓存存这些页。v0.1.43.1 起它只打印警告，仍用直接读取：这条线是按 NVMe 固态硬盘定的，SATA 固态硬盘用直接读取最多也只有每秒 1–1.4 万行，而在一台这样的机器上，内存映射反而慢了 7 倍；Windows 上，内存映射还让读提示词卡住过。设 <code>STRATA_PLE_AUTO_MMAP=1</code> 才恢复自动切换。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/program/generate.cpp#L6636-L6667" target="_blank" rel="noopener noreferrer">generate.cpp</a>）所以在没触发内存规则的电脑上，代码和 <code>ngram.hpp</code> 的注释一致；文档的说法，只在你自己选了内存映射时才对。两种模式读出的行一样，变的是速度和占不占内存。连代码里的注释也会落后：这段探测前面的注释还写着“测得慢就改用内存映射”，下面的代码却只警告。文档和注释往往落后于代码，遇到这种出入，要追到默认配置和调用路径上去确认。</p>
+<h3>哈希里每个错误都“看起来对”</h3>
+<p><code>ngram.hpp</code> 的注释列出了一串陷阱：用加法代替异或；用“与上 2 的幂减 1”代替取余（模数不是 2 的幂，两者是不同的函数）；“对话结束”符的截断要向更早的位置传播；缺失的前文是 −1，而编号 0 是一个真实的 token；当前 token 自己是结束符时，不截断它自己的上下文；前文数组是“旧的在前”，读反了方向依然能算出合法行号。<span class="ev ev-code">代码事实</span>（<code>ngram.hpp</code>、<code>engine/src/kernels/ngram.cpp</code>）每一种写错，算出的行号都在合法范围内，范围检查抓不住，只能拿独立实现的“标准答案”逐项比对。</p>
+<p>还有一个偏移量陷阱：表的数据不是从文件第 0 字节开始的，前面有文件头。从 0 开始读，会读到“头部 ＋ 错位的行”，解码出来依然是看似合理的数字。所以读取器从真正解析过的文件头里取偏移，并检查这张表恰好填满文件的剩余部分。<span class="ev ev-code">代码事实</span>（<code>ngram.hpp</code>）</p>
+<h3>开线程不等于变快</h3>
+<p>把系统调用挪到 I/O 线程，主循环里的“提交时间”会变短，但请求本身不一定变快。如果模型马上就要用这行数据，等待只是换了个地方。要看三件事的时间线：什么时候提交、什么时候完成、什么时候被消费。只有在提交和消费之间有独立的活可干，才有真正的收益。</p>
+<h3>验收看哪些数</h3>
+<p>读取器的统计里有：请求的行数、行缓存命中数、同页合并掉的行数、发出的读请求数、读取的字节数、<code>collect</code> 阻塞的时间、每次读的延迟（保留最近 65,536 次，用来算<span class="term-ref" data-term="quantile" tabindex="0">分位数</span>）。<span class="ev ev-code">代码事实</span>（<code>ple_reader.hpp</code>）评估一次改动，至少要报告：行命中率、读取页数、有效字节与实际读取字节之比，以及每个 token 等待时间的 p50 和 p95。只报顺序读带宽，解释不了稀疏随机查表的性能。读取器还支持“故意延迟每次读”的故障注入，用来验证慢盘下系统是等待，而不是悄悄用了没读完的数据。</p>
+</details>
+<div class="strata-card strata-lab-link"><p class="strata-label">本章实验</p><p><a href="/strata-inference/labs/cache"><strong>缓存轨迹与冲突</strong></a>：对同一 trace 比较 LRU、LFU、FIFO 与八路轮换。</p></div><div class="strata-card strata-sources"><p class="strata-label">本章源码与资料</p><p class="strata-hint">链接固定到本版 SHA 的相关阅读窗口；接口事实不等于全路径运行验证。</p><ul><li><a href="/strata-inference/sources#s02"><code>S02</code> 异构分工说明</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s11"><code>S11</code> PLE 行缓存与 I/O</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s13"><code>S13</code> 序列状态与执行顺序</a><span class="strata-kind">代码</span></li></ul></div><h2 id="quiz" tabindex="-1">检查理解 <a class="header-anchor" href="#quiz" aria-label="Permalink to “检查理解”">&#8203;</a></h2><p class="strata-hint">3 道自测公开附解析，适合学习反馈，不作为保密考试。先自己选，再展开答案。</p><div class="strata-quiz"><p><strong>1. Strata 的 PLE 行缓存，组满了以后换掉哪一行？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 最久没被用过的那一行</li><li><span class="strata-letter">B.</span> 这一组替换指针指着的那一行，然后指针往后挪一格</li><li><span class="strata-letter">C.</span> 随机挑一行</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 源码给每组一个轮换指针：新行写进指针指的那一路，指针加一，转一圈回到开头。它不记录谁最近被用过，所以不是 LRU。</p></details></div><div class="strata-quiz"><p><strong>2. 一行 200 字节，从某页（4096 字节）的第 4000 字节开始。按整页读取，要读几页？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 1 页</li><li><span class="strata-letter">B.</span> 2 页</li><li><span class="strata-letter">C.</span> 200 页</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 4000 + 200 = 4200，超过了这一页的末尾 4096，这一行伸进了下一页，所以要把两页都读进来。</p></details></div><div class="strata-quiz"><p><strong>3. 两个不同的三元组被哈希到了同一行，会怎样？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 程序报错，拒绝运行</li><li><span class="strata-letter">B.</span> 两者读到同一行数据，这是设计上接受的冲突</li><li><span class="strata-letter">C.</span> 程序自动换一个空行存放</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 这张表只存值、不存键，不会发现也不会处理冲突。组合的种类远多于行数，冲突一定存在；不同的头用不同的模数，两个 n-gram 很难在所有头上都撞到一起。</p></details></div><h2 id="open-problem" tabindex="-1">开放题 · 把条件说完整 <a class="header-anchor" href="#open-problem" aria-label="Permalink to “开放题 · 把条件说完整”">&#8203;</a></h2><p>一个程序把读盘交给了专门的 I/O 线程，主线程里提交请求的时间降到几乎为零，可每个 token 的总时间没有变短。给出两个合理的解释，并说明该测什么来区分它们。</p><details class="strata-answer"><summary>参考论证与评分要点</summary><p>解释一：主线程提交完马上就要用这批数据，中间没有别的活可干，等待只是从“提交”挪到了“取结果”，并没有被藏起来。解释二：读盘本身变慢了或被别的东西拖住了，比如线程唤醒和加锁的开销、随机读的延迟、同一个文件还被内存映射着导致读取被串行化。要区分它们，就记录每个请求的提交、完成、被消费三个时间点：如果完成时间远早于消费时间，说明读盘已被藏住，瓶颈在别处；如果消费方总在等完成，看等待时间和单次读延迟的分位数。</p></details>
+</div>

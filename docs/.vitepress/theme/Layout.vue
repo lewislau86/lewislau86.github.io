@@ -9,11 +9,13 @@ import ReaderHighlighter from './reader/ReaderHighlighter.vue'
 import ChapterNote from './reader/ChapterNote.vue'
 import BookSource from './components/BookSource.vue'
 import MoeHandbook from './moe/MoeHandbook.vue'
+import StrataBook from './strata/StrataBook.vue'
 
 const route = useRoute()
 const { frontmatter, page } = useData()
 const showBookHomeLink = computed(() => route.path.startsWith('/representation-learning/'))
 const isMoeHandbook = computed(() => route.path.startsWith('/moe-handbook-zh/'))
+const isStrata = computed(() => route.path.startsWith('/strata-inference/'))
 // 阅读工具（书签、高亮批注、本章笔记）：文档页默认开启；站点首页、关于、讨论和 frontmatter 写了 readerTools: false 的页面（如“我的笔记”）关闭
 const showReader = computed(() =>
   !page.value.isNotFound &&
@@ -53,6 +55,7 @@ const showComments = computed(() =>
       <ClientOnly>
         <ReaderHighlighter v-if="showReader" />
         <MoeHandbook v-if="isMoeHandbook" />
+        <StrataBook v-if="isStrata" />
       </ClientOnly>
       <VisitCounter />
     </template>

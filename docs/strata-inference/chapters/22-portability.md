@@ -1,0 +1,263 @@
+---
+# 由 scripts/import-strata-textbook.py 从上游教材（0edfde0）生成，请勿手改
+title: "第 22 章 · 可移植性：同一份源码，不同的机器"
+description: "芯片只懂自己的指令。一份源码要为每种机器各编一次，“能编译”离“支持”还隔着好几级证据。"
+pageClass: strata-book
+outline: [2, 2]
+---
+
+# 第 22 章 · 可移植性：同一份源码，不同的机器
+
+<div class="strata-body" v-pre>
+<p class="strata-deck">芯片只懂自己的指令。一份源码要为每种机器各编一次，“能编译”离“支持”还隔着好几级证据。</p><p class="strata-meta">V · 服务与扩展 · 核心 · 关联课程：计算机组成、编译原理、软件工程</p><div class="strata-goals"><p class="strata-label">学习后，你应能做到</p><ol><li>说清编译器、指令集和条件编译各自做什么，读懂一段 #if 分支</li><li>解释 Strata 怎样在 CPU 上运行时挑选 AVX-512 / AVX2 内核，又怎样把 CUDA 写法的源码编成 HIP 引擎</li><li>区分能编译、测试通过、真卡跑通、维护者验证四级证据，并写出一份不夸大的支持声明</li></ol><p class="strata-prereq">先修建议：第 10、13 章。知道显卡和 CPU 分工计算专家就够了；第 4 章的浮点舍入有助于理解 22.4 节。</p></div><div class="hook"><span class="eyebrow">你可能见过</span>
+<p>下载开源软件时，发布页上常常排着一串文件：<code>windows-x64</code>、<code>linux-x64</code>、<code>macos-arm64</code>……同一个程序，为什么要准备这么多份？</p>
+<p>Strata 的 README 有一张“支持的硬件”表：NVIDIA RTX 20 至 50 系列，AMD Radeon（RX 6000 标为实验性），Intel Arc（Linux），Apple 芯片，锐龙 AI Max（Strix Halo），NVIDIA DGX Spark。桌面应用为 Windows、Linux、Mac 各做了一个安装包。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s01" title="项目定位与使用边界">S01</a> 它的原理文档说得更干脆：在 NVIDIA（CUDA）和 AMD（HIP）显卡上，跑的是同一个引擎，只是各自编译一次。<a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a> 这一章回答两个问题：同一份源码，怎样变成能在不同机器上跑的程序？“能跑起来”又证明了多少？</p></div>
+<p class="tldr"><strong>一句话：</strong>每种芯片只懂自己的指令。Strata 只写一份源码，靠编译开关、条件编译和一张 CUDA→HIP 的“改名表”，编出 NVIDIA 版和 AMD 版两个引擎；CPU 这边则在启动时先问清 CPU 会哪些指令，再挑 AVX-512 或 AVX2 内核。能编译、测试通过、真卡跑通、维护者验证，是四级不同的证据。</p>
+<h2 id="sec-1" tabindex="-1">22.1 同一份菜谱，三种厨房 <a class="header-anchor" href="#sec-1" aria-label="Permalink to “22.1 同一份菜谱，三种厨房”">&#8203;</a></h2>
+<p>想象你写了一份菜谱，要寄给三家餐馆。一家用燃气灶，一家用电磁炉，一家只有烤箱。菜谱上的“炒三分钟”，每家都得翻译成自己设备上的操作。</p>
+<p>程序也一样。程序员写的是<dfn data-term="source-code" tabindex="0">源代码</dfn>：人能读懂的文字。芯片真正执行的是<dfn data-term="machine-code" tabindex="0">机器码</dfn>：一串二进制指令。芯片能执行哪些指令、每条指令怎样编码，由它的<dfn data-term="isa" tabindex="0">指令集</dfn>规定，相当于“这个厨房里有哪些电器”。把源代码翻译成某一种指令集的机器码，是<dfn data-term="compiler" tabindex="0">编译器</dfn>的活。</p>
+<figure class="fig"><svg viewBox="0 0 400 300" role="img" aria-label="图 22-1：同一份源代码经过预处理器和编译器，变成 x86 CPU、NVIDIA GPU、AMD GPU 三种机器码">
+<rect class="f-soft" fill="#e5f1df" x="90" y="8" width="220" height="40" rx="9"/>
+<text class="f-text" fill="#182f2b" x="200" y="33" font-size="14" font-weight="600" text-anchor="middle">源代码：只写一次</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="70" y="70" width="260" height="46" rx="9"/>
+<text class="f-text" fill="#182f2b" x="200" y="90" font-size="14" font-weight="600" text-anchor="middle">预处理器</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="108" font-size="12" text-anchor="middle">展开 #include、替换宏、按 #if 留下一个分支</text>
+<rect class="f-accent" fill="#136d5a" x="70" y="138" width="260" height="46" rx="9"/>
+<text class="f-on" fill="#ffffff" x="200" y="158" font-size="14" font-weight="600" text-anchor="middle">编译器</text>
+<text class="f-on" fill="#ffffff" x="200" y="176" font-size="12" text-anchor="middle">翻译成某一种指令集的机器码</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M200 48V68M200 116V136M200 184V196H70V210M200 196V210M200 196H330V210"/>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="8" y="212" width="124" height="54" rx="8"/>
+<text class="f-text" fill="#182f2b" x="70" y="234" font-size="13" font-weight="600" text-anchor="middle">x86 CPU</text>
+<text class="f-muted" fill="#5c6d66" x="70" y="254" font-size="12" text-anchor="middle">AVX2 / AVX-512</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="138" y="212" width="124" height="54" rx="8"/>
+<text class="f-text" fill="#182f2b" x="200" y="234" font-size="13" font-weight="600" text-anchor="middle">NVIDIA GPU</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="254" font-size="12" text-anchor="middle">sm_75 … sm_120</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="268" y="212" width="124" height="54" rx="8"/>
+<text class="f-text" fill="#182f2b" x="330" y="234" font-size="13" font-weight="600" text-anchor="middle">AMD GPU</text>
+<text class="f-muted" fill="#5c6d66" x="330" y="254" font-size="12" text-anchor="middle">gfx1010 … gfx1201</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="290" font-size="12" text-anchor="middle">同一份源码，三种“方言”的机器码</text>
+</svg><figcaption>图 22-1　源代码只写一次。预处理器先按目标改写源码，编译器再把它翻译成目标芯片的指令。换一种芯片，就要重新编译一次。</figcaption></figure>
+<p>图里的 <code>sm_120</code>、<code>gfx1100</code> 是显卡架构的编号，相当于厨房的型号。Strata 的构建脚本要求 NVIDIA 显卡的计算能力至少是 7.5，也就是 RTX 20 系列及更新；AMD 这边只收一份明确的名单，名单外的架构直接报错。<span class="ev ev-code">代码事实</span> v0.1.39 另开了两条实验路径：给 Pascal、Volta 老卡的 CUDA 12 引擎，和给 gfx906 的单独构建。22.3 节会讲到它们。<span class="ev ev-report">上游报告</span></p>
+<aside class="primer" id="c22-compiler">
+<h3>编译器、指令集与条件编译</h3>
+<p><dfn data-term="isa" tabindex="0">指令集</dfn>是硬件和软件之间的契约：芯片承诺“我认识这些指令”，软件只能用这些指令说话。同一个家族的芯片会不断加新指令。比如 x86 CPU 家族先有了 AVX2，后来又加了更宽的 AVX-512。老芯片遇到不认识的指令，会直接报“非法指令”并让程序崩溃。</p>
+<p><dfn data-term="compiler" tabindex="0">编译器</dfn>把源代码翻译成机器码。C 和 C++ 的编译分两段：先由<dfn data-term="preprocessor" tabindex="0">预处理器</dfn>做文字加工，再由编译器本体做翻译。预处理器干三件事：把 <code>#include</code> 的文件原样贴进来；把 <code>#define</code> 定义的<dfn data-term="macro" tabindex="0">宏</dfn>按名字替换掉，像“查找替换”；按 <code>#if</code> 的条件只留下一个分支，其他分支整段删掉。最后这一招叫<dfn data-term="conditional-compilation" tabindex="0">条件编译</dfn>。</p>
+<figure class="fig"><svg viewBox="0 0 400 232" role="img" aria-label="图 22-2：一份含 #if 分支的源文件，为 gfx1100 编译时只剩 sudot4 分支，为 gfx1030 编译时只剩 sdot4 分支">
+<text class="f-text" fill="#182f2b" x="100" y="20" font-size="13" font-weight="600" text-anchor="middle">源文件（一份）</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="8" y="30" width="184" height="148" rx="8"/>
+<text class="f-text" fill="#182f2b" x="16" y="52" font-size="12">#if defined(__gfx1100__)</text>
+<text class="f-muted" fill="#5c6d66" x="28" y="70" font-size="12">用 sudot4 指令</text>
+<text class="f-text" fill="#182f2b" x="16" y="88" font-size="12">#elif defined(__gfx1030__)</text>
+<text class="f-muted" fill="#5c6d66" x="28" y="106" font-size="12">用 sdot4 指令</text>
+<text class="f-text" fill="#182f2b" x="16" y="124" font-size="12">#else</text>
+<text class="f-muted" fill="#5c6d66" x="28" y="142" font-size="12">逐字节循环</text>
+<text class="f-text" fill="#182f2b" x="16" y="160" font-size="12">#endif</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M192 66H212M192 140H212"/>
+<rect class="f-soft" fill="#e5f1df" x="214" y="34" width="178" height="62" rx="8"/>
+<text class="f-text" fill="#182f2b" x="224" y="56" font-size="12" font-weight="600">为 gfx1100 编译</text>
+<text class="f-text" fill="#182f2b" x="224" y="80" font-size="12">编译器只看到：用 sudot4 指令</text>
+<rect class="f-soft" fill="#e5f1df" x="214" y="110" width="178" height="62" rx="8"/>
+<text class="f-text" fill="#182f2b" x="224" y="132" font-size="12" font-weight="600">为 gfx1030 编译</text>
+<text class="f-text" fill="#182f2b" x="224" y="156" font-size="12">编译器只看到：用 sdot4 指令</text>
+<text class="f-text" fill="#182f2b" x="200" y="202" font-size="12" text-anchor="middle">预处理器在编译之前，删掉没选中的分支</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="222" font-size="12" text-anchor="middle">所以同一份源码，能编出只含一条路的不同程序</text>
+</svg><figcaption>图 22-2　条件编译：一份源文件写好所有分支，每次编译只留下与目标相符的那一个。编译器根本看不到其他分支。</figcaption></figure>
+<p>这正是 Strata 在 AMD 显卡上做“四字节<span class="term-ref" data-term="dot-product" tabindex="0">点积</span>”的写法：RDNA3、RDNA4 显卡（v0.1.40 起还有 RDNA3.5 的 gfx1150、gfx1151，v0.1.44 起还有 RDNA3 核显 gfx1103）用一条 sudot4 指令；RDNA2 的 gfx1030、gfx1031、gfx1032 没有这条，改用老一些的 sdot4；RDNA1 的 gfx1012 连 sdot4 也没有，就用一小段汇编，以 4 次乘法、2 次三数相加拼出同样的结果；其他情况（包括 v0.1.40.2 新加的 RDNA1 gfx1010、gfx1011，同属 RDNA2 的 gfx1034，以及 v0.1.42 新加的核显 gfx1152）退回一个逐字节相乘再相加的循环。四条路算出的整数一模一样，快慢不同。<span class="ev ev-code">代码事实</span> 22.3 节会亲手编译它。</p>
+<p class="further">延伸阅读：<a href="https://oi-wiki.org/tools/compiler/" target="_blank" rel="noopener noreferrer">OI Wiki：编译器</a> · <a href="https://zh.wikipedia.org/zh-cn/指令集" target="_blank" rel="noopener noreferrer">维基百科：指令集架构</a> · <a href="https://zh.wikipedia.org/zh-cn/C预处理器" target="_blank" rel="noopener noreferrer">维基百科：C 预处理器</a> · <a href="https://en.cppreference.com/w/cpp/preprocessor/conditional" target="_blank" rel="noopener noreferrer">cppreference：条件编译（英文）</a></p>
+</aside>
+<p class="bridge"><strong>学过计算机的同学：</strong>《编译原理》课讲的是词法分析、语法分析、代码生成这条主线；预处理发生在这一切之前，是纯文本加工，不懂语法。所以宏替<span class="term-ref" data-term="swap-out" tabindex="0">换出</span>了错，报错位置常常很怪：编译器看到的已经是替换之后的代码。</p>
+<h2 id="sec-2" tabindex="-1">22.2 CPU：先问清会哪些指令，再挑内核 <a class="header-anchor" href="#sec-2" aria-label="Permalink to “22.2 CPU：先问清会哪些指令，再挑内核”">&#8203;</a></h2>
+<p>第 10 章讲过，显卡没缓存的<span class="term-ref" data-term="expert" tabindex="0">专家</span>，由 CPU 在内存里就地计算。上游的原理文档至今仍这样概括：这些计算用 AVX-512 或 AVX2 内核，i-quant 格式的模型用 ggml 的内核。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a> 代码已经走远了：v0.2.16 的发布说明写明，引擎不再带 ggml；v0.2.28 的默认构建里，CPU <span class="term-ref" data-term="expert-pool" tabindex="0">专家池</span>的点积和激活<span class="term-ref" data-term="quantization" tabindex="0">量化</span>都来自 Strata 自己的量化层（构建开关 <code>STRATA_OWN_CPU_QUANT</code> 默认开），发布版引擎不链接 ggml。这一层的 SIMD 内核移植自 ggml-cpu，并和它逐位对照，所以算出的位不变。<span class="ev ev-code">代码事实</span> 源码里分得更细：i-quant 格式在一组有多个 <span class="term-ref" data-term="token" tabindex="0">token</span> 时，也会改用 Strata 自己的多 token 内核。<span class="ev ev-code">代码事实</span> v0.1.44 新加的 NVFP4 格式（只在 NVIDIA 的 NVFP4 包里）也有 Strata 自己的 AVX-512 和 AVX2 内核，一组只有 1 个 token 时也用。<span class="ev ev-code">代码事实</span> 这里的<dfn data-term="kernel" tabindex="0">内核</dfn>，指一段专门写来跑得飞快的核心计算代码。这一节讲的是 x86 PC。Gyro 的 trellis 格式（TQ2_T、TQK6、TQK7）从 v0.2.0-beta 起也有 Strata 自己的内核：CPU 有 AVX-512 就用 AVX-512，有 AVX2 就用 AVX2，都没有就走标量内核；一组几个 token 都一样，每个 token 得到相同的位。<span class="ev ev-code">代码事实</span> v0.1.44 新加的 Mac 版（Apple Silicon）由 GPU 算专家，启动时也不做下面的 AVX2 检查。v0.2.7.1 起的 DGX Spark 用 ARM64 的 CPU，<code>terminal/setup.py</code> 的警告至今写着那份专家走 ggml-cpu 的 NEON 内核；v0.2.28 的默认构建里，这份专家其实由量化层的 NEON 内核算。<span class="ev ev-code">代码事实</span></p>
+<p>AVX2 和 AVX-512 都是 <dfn data-term="simd" tabindex="0">SIMD</dfn> 指令：一条指令同时处理一排数（第 13 章细讲）。区别在于这一排有多宽。AVX2 的寄存器是 256 位，AVX-512 是 512 位，见图 22-3。</p>
+<figure class="fig"><svg viewBox="0 0 400 190" role="img" aria-label="图 22-3：AVX2 寄存器 256 位能装 32 个 8 位整数，AVX-512 寄存器 512 位能装 64 个">
+<defs><pattern id="c22-lane" width="4.6875" height="18" patternUnits="userSpaceOnUse"><rect class="f-accent" fill="#136d5a" x="0" y="0" width="3.6" height="18"/></pattern></defs>
+<text class="f-muted" fill="#5c6d66" x="10" y="18" font-size="12">一个向量寄存器能装多少个 8 位整数（条长按比例，一格一个）</text>
+<text class="f-text" fill="#182f2b" x="10" y="52" font-size="12" font-weight="600">AVX2</text>
+<rect fill="url(#c22-lane)" x="90" y="38" width="150" height="18"/>
+<text class="f-text" fill="#182f2b" x="250" y="52" font-size="12">256 位 = 32 个</text>
+<text class="f-text" fill="#182f2b" x="10" y="98" font-size="12" font-weight="600">AVX-512</text>
+<rect fill="url(#c22-lane)" x="90" y="84" width="300" height="18"/>
+<text class="f-text" fill="#182f2b" x="90" y="124" font-size="12">512 位 = 64 个：一条指令干两倍的活</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="156" font-size="12">Strata 的 CPU 专家内核：有 AVX-512 先用它，没有就用 AVX2 版</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="178" font-size="12">前提：CPU 认识这组指令，操作系统也愿意保存这组寄存器</text>
+</svg><figcaption>图 22-3　寄存器宽一倍，一条指令处理的数也多一倍。可老 CPU 不认识 AVX-512，程序就得准备两套内核。</figcaption></figure>
+<p>麻烦在于：如果整个程序都用 AVX-512 编译，编译器可能在任何地方插入 AVX-512 指令，程序到了老 CPU 上就会崩。Strata 的构建脚本只给几个内核源文件加上 AVX-512 或 AVX2 的编译开关（GCC 写作 <code>-mavx512f</code> 这类参数，MSVC 写作 <code>/arch:AVX512</code>）。负责“探测 CPU”的那个文件不加，所以在任何 x86-64 CPU 上都能安全运行。<span class="ev ev-code">代码事实</span></p>
+<p>探测靠 <dfn data-term="cpuid" tabindex="0">CPUID</dfn>：一条让 CPU 做“自我介绍”的指令，返回一串比特，每一位代表一项功能。Strata 检查 AVX-512 的五个子功能（F、BW、VL、VNNI、VBMI）是否都在，还检查操作系统会不会在切换线程时保存这组大寄存器。缺一样，就当作没有 AVX-512。<span class="ev ev-code">代码事实</span> 然后按下面的顺序挑内核：</p>
+<figure class="fig"><svg viewBox="0 0 400 384" role="img" aria-label="图 22-4：CPU 内核的选择顺序：没有 AVX2，现成引擎拒绝启动；标准 Q2_0 包必须有 AVX-512；原生格式先试 AVX-512 内核，再试 AVX2 内核，最后退回单 token 点积">
+<rect class="f-soft" fill="#e5f1df" x="60" y="8" width="280" height="36" rx="9"/>
+<text class="f-text" fill="#182f2b" x="200" y="31" font-size="13" font-weight="600" text-anchor="middle">启动：用 CPUID 问 CPU 会哪些指令</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="64" width="250" height="36" rx="8"/>
+<text class="f-text" fill="#182f2b" x="135" y="87" font-size="12" text-anchor="middle">有 AVX2（含 FMA、F16C）吗？</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="268" y="64" width="124" height="36" rx="8"/>
+<text class="f-warn" fill="#9e5d24" x="330" y="87" font-size="12" text-anchor="middle">否：现成引擎拒绝</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="120" width="250" height="36" rx="8"/>
+<text class="f-text" fill="#182f2b" x="135" y="143" font-size="12" text-anchor="middle">是标准 Q2_0 包吗？</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="268" y="116" width="124" height="44" rx="8"/>
+<text class="f-text" fill="#182f2b" x="330" y="134" font-size="11" text-anchor="middle">是：只有 AVX-512 版</text>
+<text class="f-warn" fill="#9e5d24" x="330" y="151" font-size="11" text-anchor="middle">没有就拒绝启动</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="176" width="250" height="36" rx="8"/>
+<text class="f-text" fill="#182f2b" x="135" y="199" font-size="12" text-anchor="middle">有完整 AVX-512，且没被关掉？</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="268" y="172" width="124" height="44" rx="8"/>
+<text class="f-text" fill="#182f2b" x="330" y="190" font-size="11" text-anchor="middle">是：iq512 内核</text>
+<text class="f-muted" fill="#5c6d66" x="330" y="207" font-size="11" text-anchor="middle">一组 ≥ 2 个 token</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="232" width="250" height="36" rx="8"/>
+<text class="f-text" fill="#182f2b" x="135" y="255" font-size="12" text-anchor="middle">这种格式有 AVX2 版，且没被关掉？</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="268" y="228" width="124" height="44" rx="8"/>
+<text class="f-text" fill="#182f2b" x="330" y="246" font-size="11" text-anchor="middle">是：iq256 内核</text>
+<text class="f-muted" fill="#5c6d66" x="330" y="263" font-size="11" text-anchor="middle">一组 ≥ 2 个 token</text>
+<rect class="f-accent" fill="#136d5a" x="10" y="292" width="382" height="38" rx="9"/>
+<text class="f-on" fill="#ffffff" x="200" y="316" font-size="13" font-weight="600" text-anchor="middle">都不满足：单 token 点积</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M200 44V62M260 82H266M135 100V118M260 138H266M135 156V174M260 194H266M135 212V230M260 250H266M135 268V290"/>
+<text class="f-muted" fill="#5c6d66" x="142" y="113" font-size="11">是</text>
+<text class="f-muted" fill="#5c6d66" x="142" y="169" font-size="11">否</text>
+<text class="f-muted" fill="#5c6d66" x="142" y="225" font-size="11">否</text>
+<text class="f-muted" fill="#5c6d66" x="142" y="283" font-size="11">否</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="352" font-size="11">示意：省略了 IQ4_XS 在 AVX-512 CPU 上退回单 token 点积的特例</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="374" font-size="11">逻辑来自 generate.cpp 与 native_expert.cpp</text>
+</svg><figcaption>图 22-4　同一个程序文件，在不同 CPU 上走不同的内核。判断发生在运行时，所以发布一个二进制就能照顾新老 CPU。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="cpu-dispatch"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>几个细节值得停一下。<span class="ev ev-code">代码事实</span></p>
+<ul>
+<li><strong>没有 AVX2，现成的引擎不启动。</strong>Strata 自己的 CPU 专家内核最低都要 AVX2、FMA 和 F16C，发布版里的量化层也按 AVX2 编译（v0.2.16 之前是按 AVX2 编的 ggml-cpu）。引擎会报出 CPU 型号，说明需要 Intel Haswell（2013 年）、AMD Zen（2017 年）或更新的 CPU。v0.1.39 起，提示还多一句：更老的 CPU 可以让 setup 在本机现场编一个实验版引擎（<code>STRATA_ISA_FLOOR=avx</code> 或 <code>none</code>）。这个版本里，CPU 专家行只能走最底下一档：按 v0.2.28 的代码，默认构建里是量化层的 AVX 内核或标量内核（v0.2.16 之前是按 AVX 或 <span class="term-ref" data-term="sse" tabindex="0">SSE</span>4.2 编的 ggml-cpu；引擎的启动日志和 CMake 注释仍写 ggml-cpu，没跟上代码）。SSE4.2 版把 CPU 那份专家全交给标量内核算。v0.1.42 起，AVX 版多了一档 Strata 自己的 128 位内核：几种 i-quant 格式一组有多个 token 时的行，以及 IQ4_NL、Q2_0 格式的 down 行，改由它算（<code>STRATA_NO_IQ128=1</code> 关掉），其余仍交给这一档。<span class="ev ev-code">代码事实</span> 源码注释写着，上游在一台没有 AVX2 的 Xeon E5-2470 v2 上量过这档内核：从两个 token 起，是 ggml 点积的 1.2–3.1 倍；只算一个 token 时两者持平。<span class="ev ev-report">上游报告</span> v0.1.45 的 INSTALL.md 写道，这个版本只能跑 i-quant 模型，而且很慢：在 Ryzen 5 7600 + RTX 5070 上强制走这条路、专家缓存固定为 1500 个槽位时，解码从每秒 26 个 token 降到 11–17 个（AVX 版）和 3.5–3.8 个（SSE4.2 版）。它们是在新 CPU 上强制走老路径量的，不是老 CPU 真机上的数。<span class="ev ev-report">上游报告</span> 这组数是 v0.1.42 之前写的。v0.2.9 的文档重写把这一节删掉了，只在 SOURCE_INSTALL.md 留下几句“实验性、不是每种模型包都兼容”。所以这组数没有新版来源。<span class="ev ev-report">上游报告</span> <code>terminal/setup.py</code> 启动时的一条警告，也还说专家全在 ggml-cpu 上算，没跟上代码。它还让人去读 INSTALL.md 的 “Older CPUs”，可 INSTALL.md 里已没有这一节，只剩上面说的 SOURCE_INSTALL.md。<span class="ev ev-code">代码事实</span></li>
+<li><strong>标准 Q2_0 包只有 AVX-512 内核。</strong>源码安装脚本 <code>terminal/setup.py</code> 只在 AVX-512 CPU 上为 Q2_0 额外写出一份专家副本，给这个快速内核用。脚本里写它约 40 GB。<span class="ev ev-report">上游报告</span> 头文件的注释把为什么要在启动时就拒绝说得很直白：让老 CPU 的用户在第 0 秒就知道原因，而不是到第 4000 个 token 时撞上一条非法指令。</li>
+<li><strong>环境变量也能改路线。</strong><code>STRATA_NO_IQ512</code> 让 AVX-512 CPU 改走 AVX2 内核，<code>STRATA_NO_IQ256</code> 再关掉 AVX2 内核，只剩单 token 点积（v0.2.16 之前是 ggml-cpu 的点积，现在是量化层里位相同的版本）。同一台机器、同一个程序，换个环境变量就换了一条计算路径。v0.1.40 起，AVX2 内核在 Alder Lake、Sapphire Rapids 及更新的 CPU 上还会改用 AVX-VNNI 指令，整数和不变；<code>STRATA_NO_AVXVNNI=1</code> 关掉它。上游说结果逐位相同，行计算快 4%–25%。<span class="ev ev-report">上游报告</span> v0.2.5 起，gather 指令便宜的 AVX-512 CPU（Sapphire Rapids 及更新）上，IQ3_XXS、IQ3_S 的单 token 专家行也走 Strata 自己的 512 位行。它和 ggml 的单 token 点积逐位相同，<code>STRATA_NO_IQ512X1=1</code> 关掉它。<span class="ev ev-code">代码事实</span></li>
+</ul>
+<p class="bridge"><strong>学过计算机的同学：</strong>这是“运行时分派”，和面向对象里的虚函数一个思路：调用的地方不变，真正执行哪段代码，到运行时才定。区别是这里的依据不是对象类型，而是 CPUID 返回的功能位。</p>
+<h2 id="sec-3" tabindex="-1">22.3 GPU：一份 CUDA 写法，编出 NVIDIA 和 AMD 两个引擎 <a class="header-anchor" href="#sec-3" aria-label="Permalink to “22.3 GPU：一份 CUDA 写法，编出 NVIDIA 和 AMD 两个引擎”">&#8203;</a></h2>
+<p>CPU 这边，一个程序文件里装两套内核，运行时挑。GPU 这边走得更远：NVIDIA 和 AMD 的显卡指令完全不同，连编程平台都不同，只能为每家各编一个引擎。</p>
+<aside class="primer" id="c22-cuda-hip">
+<h3>CUDA 与 HIP</h3>
+<p><dfn data-term="cuda" tabindex="0">CUDA</dfn> 是 NVIDIA 的 GPU 编程平台：一套 C++ 扩展语法、一套运行时函数库，加上编译器 nvcc。程序员用它写在 GPU 上并行执行的函数，再用 <code>cudaMalloc</code>、<code>cudaMemcpy</code> 这类函数申请显存、搬运数据。CUDA 只能编出 NVIDIA 显卡的机器码。</p>
+<p><dfn data-term="hip" tabindex="0">HIP</dfn> 是 AMD 在 ROCm 平台上提供的对应物。它有意照着 CUDA 设计：函数名大多只把前缀 <code>cuda</code> 换成 <code>hip</code>，比如 <code>cudaMalloc</code> 对应 <code>hipMalloc</code>，语义基本一致。所以一份 CUDA 代码，常常只要“改名”就能在 AMD 显卡上编译。AMD 官方还提供了自动改名的工具 HIPIFY。</p>
+<p>改名之外，还有改不掉的差异。GPU 把一组线程捆在一起同步执行，NVIDIA 叫 <span class="term-ref" data-term="warp" tabindex="0">warp</span>，AMD 叫 wavefront（简称 wave）。NVIDIA 的一组固定是 32 个线程；AMD 的老架构是 64 个，RDNA 系列可以是 32 个。依赖“一组 32 个”的代码，搬到 64 的机器上就会出错。Strata 的 HIP 后端只支持 wave32，启动时还会再查一遍。<span class="ev ev-code">代码事实</span> v0.1.39 给 wave64 的 gfx906 另加了一个手动打开的构建：它走另一套兼容层，把 CUDA 的一个 warp 对应到 64 线程 wavefront 的一半，而且和 HIP 后端只能二选一。<span class="ev ev-report">上游报告</span> 线程、warp 这些概念，第 15 章会细讲。</p>
+<p>和本章的关系：Strata 没有用工具把源码改写一遍，而是把一张“改名表”在编译时自动塞进每个源文件。下面马上看它怎么做。</p>
+<p class="further">延伸阅读：<a href="https://rocm.docs.amd.com/projects/HIP/en/latest/what_is_hip.html" target="_blank" rel="noopener noreferrer">ROCm 文档：What is HIP</a> · <a href="https://rocm.docs.amd.com/projects/HIP/en/latest/how-to/hip_porting_guide.html" target="_blank" rel="noopener noreferrer">ROCm 文档：从 CUDA 移植到 HIP</a> · <a href="https://docs.nvidia.com/cuda/cuda-programming-guide/" target="_blank" rel="noopener noreferrer">NVIDIA：CUDA 编程指南</a> · <a href="https://zh.wikipedia.org/zh-cn/CUDA" target="_blank" rel="noopener noreferrer">维基百科：CUDA</a> · <a href="https://zh.wikipedia.org/zh-cn/ROCm" target="_blank" rel="noopener noreferrer">维基百科：ROCm</a></p>
+</aside>
+<p>Strata 的 GPU 代码按 CUDA 的写法写，放在 <code>.cu</code> 文件里。v0.2.9 时 <code>src</code> 目录下有 91 个，v0.1.45 时是 67 个。其中 v0.1.40 新加的一个是 RDNA3 显卡的矩阵核心内核，只在 AMD 构建里编译。v0.1.44 新加了 6 个：2 个属于 Qwen3.6 的引擎（同一个程序新认得的第二个模型家族，走自己的一条路；本书只讲 Flash-Next 这条路），3 个是 Unsloth 和 NVFP4 格式的读题内核。v0.1.45 又加了 3 个：1 个是 RDNA3 显卡读题用的可选内核（要手动打开），也只在 AMD 构建里编译；另外 2 个只用于测试。v0.1.45 之后又多了 24 个：11 个在 <code>src/dsv41</code>，属于 DeepSeek 的引擎（v0.2.14 起移除，见 <a href="/strata-inference/deepseek/overview">DeepSeek 专栏</a>）；另外 13 个是新内核（预填充的 <span class="term-ref" data-term="gdn" tabindex="0">GDN</span> 分块和 <span class="term-ref" data-term="moe" tabindex="0">MoE</span> 专家、DFlash2 草稿器等）、测速文件和对比测试。v0.2.16 起源码搬进了 <code>engine/src</code>，v0.2.28 时那里有 181 个 <code>.cu</code>，其中不少属于后来加入的新模型（Hy4-Flash、Inkling 2、Ling 3.2 等）和图像生成。打开 HIP 构建开关后，发生三件事：<span class="ev ev-code">代码事实</span></p>
+<ol>
+<li>构建脚本把所有 <code>.cu</code> 文件标成 HIP 语言，交给 AMD 的编译器。</li>
+<li>编译参数里加上 <code>-include hip_compat/cuda_runtime.h</code>，把这份垫片头文件强行塞到每个源文件的最前面。这里的<dfn data-term="shim" tabindex="0">垫片</dfn>（shim），指夹在两层之间、专门抹平差异的一薄层代码。</li>
+<li>垫片里有 99 行（v0.2.9 时是 94 行）形如 <code>#define cudaMalloc hipMalloc</code> 的宏；其中几个名字按 HIP 版本或平台给了两种写法，每次编译只留一种。另一份 <code>cublas_v2.h</code> 垫片再管矩阵库的名字：新版 hipBLAS 用 20 行（v0.1.44 为 Qwen3.6 的引擎加了 3 行），老版本（0.x）另有 15 行，直接换成更底层的 rocBLAS 的名字。预处理器一替换，CUDA 的名字就变成了 HIP 的名字。</li>
+</ol>
+<p>构建脚本还规定：CUDA 和 HIP 两个开关不能同时打开，一次构建只编一个后端。<span class="ev ev-code">代码事实</span></p>
+<p>光改名还不够。有些 CUDA 的显卡内置函数，HIP 在 RDNA 显卡上没有现成的，垫片只好自己实现。比如四字节点积 <code>__dp4a</code>：把两个 32 位整数各拆成 4 个有符号字节，对应相乘再加到累加器上。垫片按显卡架构分四路（见 22.1 节的专栏）。再比如 warp 内交换数据的 <code>__shfl_xor_sync</code>：垫片先检查“32 条通道是否全部参与”，不是就立刻中止，而不是悄悄丢掉这层语义。<span class="ev ev-code">代码事实</span></p>
+<p>下面的模拟器把三行源码交给不同的目标显卡。按<strong>编译</strong>，看流程条一步步走：</p>
+<figure class="fig"><svg viewBox="0 0 400 296" role="img" aria-label="图 22-5：同一份 CUDA 写法的源码，NVIDIA 构建原样保留名字并用硬件 dp4a，AMD 构建把 cudaMalloc 换成 hipMalloc，把 dp4a 换成 sudot4 指令">
+<text class="f-text" fill="#182f2b" x="200" y="18" font-size="13" font-weight="600" text-anchor="middle">同一份 CUDA 写法的源码</text>
+<rect class="f-soft" fill="#e5f1df" x="40" y="28" width="320" height="58" rx="8"/>
+<text class="f-text" fill="#182f2b" x="56" y="51" font-size="12">cudaMalloc(&amp;buf, bytes);</text>
+<text class="f-text" fill="#182f2b" x="56" y="73" font-size="12">acc = STRATA_DP4A(a, b, acc);</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M200 86V98H102V108M200 98H298V108"/>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="8" y="110" width="188" height="120" rx="8"/>
+<text class="f-text" fill="#182f2b" x="20" y="134" font-size="13" font-weight="600">NVIDIA：nvcc 编译</text>
+<text class="f-text" fill="#182f2b" x="20" y="160" font-size="11">cudaMalloc 原样保留</text>
+<text class="f-text" fill="#182f2b" x="20" y="184" font-size="11">STRATA_DP4A → __dp4a</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="208" font-size="11">硬件 dp4a 指令</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="204" y="110" width="188" height="120" rx="8"/>
+<text class="f-text" fill="#182f2b" x="216" y="134" font-size="13" font-weight="600">AMD：HIP 编译</text>
+<text class="f-text" fill="#182f2b" x="216" y="160" font-size="11">cudaMalloc → hipMalloc</text>
+<text class="f-text" fill="#182f2b" x="216" y="184" font-size="11">STRATA_DP4A → sudot4</text>
+<text class="f-muted" fill="#5c6d66" x="216" y="208" font-size="11">RDNA3 的 v_dot4 指令</text>
+<text class="f-text" fill="#182f2b" x="200" y="258" font-size="12" text-anchor="middle">改名靠 hip_compat/cuda_runtime.h 里的 94 行 #define</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="282" font-size="11" text-anchor="middle">例题 dp4a 在两边都算出 95：整数运算逐位相同</text>
+</svg><figcaption>图 22-5　源码一个字不改。NVIDIA 构建直接用 CUDA 的名字；AMD 构建由垫片把名字换成 HIP 的说法，把点积换成 AMD 自己的指令。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="portable-build"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>编出来的引擎还记着自己是给哪些架构编的。启动时，引擎拿显卡的实际架构和这份名单对照，并要求 wave32。对不上就带着显卡名字和名单报错退出，而不是等到运行中冒出一句看不懂的“invalid device function”。<span class="ev ev-code">代码事实</span></p>
+<p>NVIDIA 这边同样用条件编译照顾老卡。<code>__dp4a</code> 从计算能力 6.1 才有。给 6.0 的老卡编译时，<code>#if</code> 会换成 4 条 PTX 的 <code>vmad</code> 指令：每条从两个操作数里各取同一个字节，相乘后加进累加器，结果和逐字节相乘的写法逐位相同。这条路要手动打开实验开关 <code>STRATA_EXPERIMENTAL_SM60</code>，还要用 CUDA 12，因为 CUDA 13 已经编不了这些老卡。<span class="ev ev-code">代码事实</span> v0.1.40 时这里还是逐字节相乘的 C 代码。上游拿新写法和它对比了约 10.7 亿组输入，没有一处不同；单独测时，新写法在 P100 上快约 2.2 倍。<span class="ev ev-report">上游报告</span> 整数结果没变，只是更快了。v0.1.39 起，上游也发布了这样一个用 CUDA 12.9 编的实验引擎，给 Pascal、Volta 老卡用。到 v0.2.x，它是 Windows 和 Linux 各一个正式的 CUDA 12 引擎包，app 和 Terminal 遇到这类卡会自动取它。当时维护者手上没有这些卡，只验证了它能编译、能通过<span class="term-ref" data-term="unit-test" tabindex="0">单元测试</span>。v0.2.0-beta 起，老卡文档改成：维护者有一块 Tesla P100，并在上面测试；其余路径仍只做编译检查和单元测试，数字是用户在自己机器上测的。上游在这块 P100 上测了默认打开的 7 个只改调度的开关：解码从 36.56 升到 41.76 个 token/秒，8 对交替运行都更快，答案不变（引擎 0.1.45.3，IQ3_XXS）。Volta 卡没有维护者的真卡验证。同一个开关从 v0.2.7 起还放行 Maxwell（sm_52）：CMake 只警告、不拒绝，依据是一位用户在两块 Quadro M6000 上跑过 IQ1 模型，约 22 个 token/秒。<span class="ev ev-report">上游报告</span> 构建脚本的报错信息却还写着“上游不支持”：提示文字常常落后于代码。另一个例子：用 CUDA 12.8 给 RTX 50 系列编译时，构建脚本会给出警告，因为有用户报告这样编出的引擎在长提示词上崩溃过。<span class="ev ev-code">代码事实</span> 可见编译器版本本身也是变量。</p>
+<h2 id="sec-4" tabindex="-1">22.4 “能编译”离“支持”还有多远 <a class="header-anchor" href="#sec-4" aria-label="Permalink to “22.4 “能编译”离“支持”还有多远”">&#8203;</a></h2>
+<p>假设你的显卡架构在名单里，引擎也编出来了。这算“支持”吗？Strata 自己的构建脚本给出了很细的回答。它把 AMD 架构分成三档，CMake 配置时对每档的态度不同：<span class="ev ev-code">代码事实</span></p>
+<figure class="fig"><svg viewBox="0 0 400 292" role="img" aria-label="图 22-6：支持的四级证据：能编译、测试通过、真卡跑通、维护者验证，并标出 Strata 各 AMD 架构所在的级别">
+<text class="f-text" fill="#182f2b" x="200" y="20" font-size="13" font-weight="600" text-anchor="middle">“支持”有几级证据（越往上越强）</text>
+<rect class="f-accent" fill="#136d5a" x="190" y="40" width="200" height="46" rx="8"/>
+<text class="f-on" fill="#ffffff" x="200" y="59" font-size="13" font-weight="600">④ 维护者验证</text>
+<text class="f-on" fill="#ffffff" x="200" y="77" font-size="12">gfx1100、1103、1151、1201</text>
+<rect class="f-soft" fill="#e5f1df" x="130" y="100" width="200" height="46" rx="8"/>
+<text class="f-text" fill="#182f2b" x="140" y="119" font-size="13" font-weight="600">③ 真卡跑通模型</text>
+<text class="f-muted" fill="#5c6d66" x="140" y="137" font-size="12">gfx1101、1150、1200 用户验证</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="70" y="160" width="200" height="46" rx="8"/>
+<text class="f-text" fill="#182f2b" x="80" y="179" font-size="13" font-weight="600">② 自带测试通过</text>
+<text class="f-muted" fill="#5c6d66" x="80" y="197" font-size="12">gfx1102：ctest 通过</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="10" y="220" width="200" height="46" rx="8"/>
+<text class="f-text" fill="#182f2b" x="20" y="239" font-size="13" font-weight="600">① 能编译</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="257" font-size="12">14 种未验证架构编译时带警告</text>
+<text class="f-muted" fill="#5c6d66" x="222" y="247" font-size="12">← 只证明编译器接受</text>
+<text class="f-muted" fill="#5c6d66" x="282" y="187" font-size="12">← 没崩、算得对</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="127" font-size="12">真实负载跑通 →</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="67" font-size="12">可复现、有人负责 →</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="286" font-size="12" text-anchor="middle">名单外的架构：第 ① 级就被拒绝</text>
+</svg><figcaption>图 22-6　“能编译”只是最底层的证据。Strata 的构建脚本把 AMD 架构按证据强弱分档，名单外的直接拒绝。</figcaption></figure>
+<ul>
+<li><strong>已验证</strong>：v0.2.28 的 CMake 名单是 gfx1100（RX 7900 XT / XTX）、gfx1103（Radeon 780M）、gfx1151（Strix Halo）和 gfx1201（RX 9070 系列、Radeon AI PRO R9700）。其中 gfx1100 和 gfx1201 是维护者在真卡上跑过的，AMD_HIP.md 的支持表也只给这两种标“维护者测过”；gfx1103 和 gfx1151 在 v0.2.9 还属于未验证一档。</li>
+<li><strong>用户验证</strong>：gfx1101、gfx1150 和 gfx1200，由显卡的主人跑通并回报（gfx1150 在 v0.2.9 还是未验证）。配置时只打一行提示。</li>
+<li><strong>未验证</strong>：gfx1010、gfx1011、gfx1012、gfx1102、gfx1030、gfx1031、gfx1032、gfx1034、gfx1152、gfx1153、gfx1170、gfx1171、gfx1172 和 gfx1250，共 14 种（v0.2.9 时是 12 种：gfx1103、gfx1150、gfx1151 已升到上两档，后五种是新列的名字）。它们能编译，配置时给出警告，请用户回报结果。<span class="ev ev-code">代码事实</span> gfx1102 通过了自带测试，还有一位用户用 RX 7600 XT 跑通了完整模型：146 个请求，上下文最长 51K。可这只是一份报告，构建脚本仍把它列为未验证；脚本里的注释甚至还写着“还没有人报告过模型运行”，落后于文档。gfx1030 有一台社区机器跑通了，维护者还没亲自验证。v0.2.2 起有 Linux 的 RX 6000 预编译包（rx6000），v0.2.3 起 Windows 的（rdna2）也编出来了。可 AMD_HIP.md 写明：这些包没有在真的 RX 6000 卡上测过，文档里的数字来自社区机器上从源码编的引擎。gfx1012（RX 5500 XT，RDNA1）和 gfx1031（RX 6700 XT）是 v0.1.39 新加的，都有用户在自己的卡上跑过。gfx1034 和 gfx1151 是 v0.1.40 新加的。gfx1151 是 Ryzen AI Max（Strix Halo）芯片里的 Radeon 8060S / 8050S 核显（RDNA3.5）。v0.2.28 的构建脚本注释里仍写着“experimental”，名单却已把它列为已验证（v0.2.9 时是未验证）。它在 v0.2.x 有 Linux 的 halo 包和 Windows 的 rdna3 包，STRIX_HALO_WINDOWS.md 记着 Windows 真机上的实测。v0.1.40.2 又加了 4 种：RDNA1 的 gfx1010（RX 5700 XT，有人跑通了模型）和 gfx1011（只证明能编译，还没人在真卡上跑过），以及两种核显：gfx1103（Radeon 780M，v0.1.44 起和 gfx1100 一样走矩阵核心内核）和 gfx1150（Radeon 890M，有一台社区机器跑通了）。v0.1.42 又加了第 11 种：核显 gfx1152（Radeon 860M / 840M），只走可移植内核，还没有人在真卡上报告过。v0.1.45 又加了第 12 种：RX 6600（gfx1032，RDNA2）。只有人在 Windows 上把它当作一张 RX 6800 旁边只放专家的第二张卡跑过，还没有把它当主卡的报告。<span class="ev ev-report">上游报告</span> v0.2.9 的 AMD_HIP.md 还写明：Strix Point（gfx1150）和 Krackan（gfx1152）“只列名字，setup 不支持”（v0.2.28 仍是这样）。<span class="ev ev-report">上游报告</span></li>
+</ul>
+<p>Intel 显卡走的是第三条路，不经过上面这份 CUDA→HIP 垫片。仓库里的 <code>engine/sycl/</code> 目录（v0.2.16 前在顶层）把 Strata 的引擎移植到了 SYCL（Intel oneAPI 用的 C++ 编程模型）。它是一个独立的 CMake 工程：打开它时，其余的 CUDA / HIP 配置一概不走。它只支持 Linux，没有 Windows 路径。<span class="ev ev-code">代码事实</span> v0.2.3 起，上游为它发布了现成的 Linux 引擎包（<code>linux-x86_64-sycl</code>）：<code>strata update</code> 在 Intel 显卡的 PC 上自动取它。一个包服务 A 系列和 B 系列，GPU 代码在第一次启动时由 SPIR-V 现场编译。<span class="ev ev-report">上游报告</span> 它的“支持”说法本身就是一个证据分级的例子。v0.2.9 里同一件事有三处文字。README 的硬件表直接列“Intel Arc · Linux”，没有写实验性。INTEL_ARC.md 写 Intel Arc 从 0.1.40.2 起是“官方平台”，维护者在 Arc Pro B70 和 Arc A750 上测试；可它又写，这个现成引擎包只在 A750 上测过。<span class="ev ev-report">上游报告</span> <code>engine/CMakeLists.txt</code> 打开 SYCL 时，仍警告“实验性、社区移植”。<span class="ev ev-code">代码事实</span> 更早的 v0.2.3 发布说明则写，Arc B 系列没在真机上跑过，A750 才是测过的卡；INTEL_ARC.md 的测试表后来才补上维护者在 2 块 Arc Pro B65 上的运行（0.2.8）。<span class="ev ev-report">上游报告</span> 三处文字，三种分量。读支持声明时，要追问它背后是哪一级证据，是哪个版本、哪块卡。</p>
+<p>v0.1.44 又多了第四条路：Apple Silicon Mac 上的 Metal 引擎。那时它是实验性的：没有现成的引擎，要由 setup 在 Mac 上从源码编。到 v0.2.9，app 的 <code>.dmg</code> 里带着现成的 Metal 引擎，Terminal 也把它当引擎包取下来（<code>macos-arm64-metal</code>），不用在 Mac 上编。MAC.md 的状态栏仍写“新”：它在三台 Mac 上测过（M5 Max 128 GB、M4 mac mini 32 GB、M1 Max 34 GB），其他芯片没测。<span class="ev ev-report">上游报告</span> 它的做法和 HIP 垫片是一个思路：<code>engine/metal/include/metal_compat</code> 下另有一份 <code>cuda_runtime.h</code>，把主机代码用到的 CUDA 名字接到 Metal 的运行时上，主机代码照原样编译；NVIDIA 的显卡内核则换成了用 Metal 重写的内核。共享文件里为 Mac 加的改动，都藏在 <code>STRATA_GPU_METAL</code> 或 <code>__APPLE__</code> 的 <code>#if</code> 后面。<span class="ev ev-code">代码事实</span> 所以上游在 v0.1.44 比较过：加进这些代码以后，NVIDIA 和 AMD 的引擎目标文件逐字节不变。<span class="ev ev-report">上游报告</span> 这又是 22.1 节讲的条件编译。</p>
+<p>这些“各编一次”，v0.2 起成了发布流程：每一类显卡一个引擎包。v0.2.9 的<a href="https://github.com/Niko1221/Strata/releases/tag/v0.2.9" target="_blank" rel="noopener noreferrer">发布页</a>列了 14 个 Qwen 引擎包。Windows 有 CUDA 13、CUDA 12 和 3 个 AMD 包。Linux 有 CUDA 13、CUDA 12、4 个 AMD 包和 Intel SYCL。另有 Mac 的 Metal 包，和 DGX Spark 用的 Linux ARM64 包。AMD 包的名字在 AMD_HIP.md 的包表里：Windows 是 rx9070、rdna3、rdna2，Linux 是 rx9070、rx7900、halo、rx6000。<span class="ev ev-report">上游报告</span> 一个 AMD 包只带自己那几种架构的 GPU 代码；它的 GPU 代码盖不住你的卡，就直接拒绝，并说出显卡的系列。更新也不会跨厂商：AMD 的 PC 不会收到 NVIDIA 的引擎（v0.2.3）。<span class="ev ev-report">上游报告</span> v0.2.4 到 v0.2.13 也跑过 DeepSeek-V4.1-Flash（v0.2.14 起移除），用自己的引擎 strata-dsv41，v0.2.9 的发布里另有 6 个 DeepSeek 引擎包，见 <a href="/strata-inference/deepseek/overview">DeepSeek 专栏</a>。<span class="ev ev-report">上游报告</span></p>
+<p>第二个陷阱是数值。图 22-5 里的 dp4a 是整数运算，每条路都逐位相同。浮点运算就不同了：加法的先后顺序一变，最后几位就可能不同（第 4 章讲过<span class="term-ref" data-term="floating-point" tabindex="0">浮点数</span>的舍入）。Strata 的 AMD 文档明说：不承诺两个后端给出逐位相同的回答。<span class="ev ev-report">上游报告</span> 同一台机器上也会这样。用 IQ 系列模型时，CPU 单独算一个 token 用单 token 点积（v0.2.16 起是量化层里移植自 ggml-cpu 的版本，位相同），成组算用 Strata 的多 token 内核，两者舍入略有不同；一组有几个 token 又取决于草稿，而一个<span class="term-ref" data-term="verify-window" tabindex="0">验证窗口</span>里有几个草稿，v0.1.44 的上游文档写明取决于计时。<span class="ev ev-report">上游报告</span> 所以温度为 0 时，同一个提示词也可能得到另一个同样合理的回答。引擎 0.1.30 起可以设置 <code>STRATA_IQ_MT_MIN=1</code> 消除这一差异（v0.2.24 起另有默认关的 <code>--deterministic</code>，完整配方见第 26 章），代价是上游在 Ryzen 7600（AVX-512）上测得 IQ3_S 解码慢 1–3%。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a> v0.1.41 起又多了几个默认就开着的来源。第一个是读题时的 CPU 分担：一张 NVIDIA 卡读短提示（小于 3,072 token 的块，v0.2.9 时上限是 1,024）时，闲着的 CPU 会分担一部分专家。CPU 用自己的激活格式，算出的行和显卡的不逐位相同；设 <code>STRATA_PREFILL_CPU_SHARE=0</code> 就关掉。<span class="ev ev-code">代码事实</span> CPU 分到多少由运行时计时决定，所以同一个提示词连跑两次，末几位也可能不同。v0.1.45 的 DETAILS.md 记着一次实测：续接一段对话时的重读，逐个位置比对 1,536 个 token，有 31 个位置选出的词不同（#1684）。<span class="ev ev-report">上游报告</span> v0.2.9 的 DETAILS.md 没有保留这个数，只写“输出在最后几位会变”。 v0.1.42 起，NVIDIA 上的服务模式又默认打开两项改答案的设置，v0.1.43 起 AMD RDNA4 也有；其中第一项后来又改回了默认关。一是“路由尾部跳过”：一个没放进显存的专家，若验证窗口里每个 token 都只把它排在第 8–10 名，就既不搬也不算（第 18 章）。它在 v0.2.17 之前于 NVIDIA 和 RX 9000 上默认开，v0.2.17 起所有模式默认关，要用 <code>STRATA_ROUTE_TAIL_SKIP=7</code> 才打开。二是解码开头按 CPU 的实测速度重定 <span class="term-ref" data-term="pcie" tabindex="0">PCIe</span> 份额，也就是重定没命中的专家里有多少交给显卡算：先跑 48 个窗口，再各 96 个，最多改三次（第 13 章）。v0.1.43 起，RDNA4 读题还默认改用融合的 int8 内核；v0.2.0-beta 起，有 80 个以上 SM 的 NVIDIA 12.0 卡（如 RTX 5080、5090）也一样，<code>STRATA_SM120_PERF=0</code> 同样能关。三张以上 RDNA4 卡的<span class="term-ref" data-term="layer-split" tabindex="0">层切分</span>默认打开<span class="term-ref" data-term="pipelining" tabindex="0">流水线</span>窗口（第 21 章）；v0.1.44 起，草稿层能放到第一张卡时，两张卡就开。v0.1.44 起，RDNA4 还默认把残差车道的权重（第 7 章）按 Q8_0 读，v0.2.3 起 Strix Halo 也一样，Mac 版也是。这几项都可能改动答案的末几位，甚至换掉某个词；分别用固定的 <code>--pcie-frac</code>（或 <code>STRATA_PCIE_FRAC_DEFAULT=old</code>）、<code>STRATA_PF_FUSED=0</code>、<code>--pipeline-windows 0</code>、<code>STRATA_HC_Q8=0</code> 关掉。<span class="ev ev-code">代码事实</span> 用 Unsloth 的模型文件时，setup 会往运行配置的 <code>env</code> 里写 <code>STRATA_ROUTE_TAIL_SKIP=0</code>（v0.2.17 起每种模式都写，等于把尾部跳过关掉）。v0.2.9 时它还写 <code>STRATA_HC_Q8=1</code>；v0.2.28 不再写，NVIDIA 上由引擎自己读文件里的 Q8_0 超连接投影。<span class="ev ev-code">代码事实</span> 这类默认值按显卡架构成表：引擎启动时看显卡的架构，套上对应的一张开关表。AMD 的表在 <code>engine/src/core/arch_defaults.cpp</code>（v0.1.40 起，先只有 gfx1151），NVIDIA 的在 <code>engine/include/strata/core/nv_defaults.hpp</code>（v0.2.0-beta 起）。<span class="ev ev-code">代码事实</span> 例如计算能力 6.0 的 Tesla P100 默认打开 7 个只改调度的开关，上游测得 token id 与不开时相同，<code>STRATA_SM60_PERF=0</code> 关掉它们。GB10（DGX Spark，sm_121）的表则是实测的速度设置，不保证逐位相同，有自己的 <code>STRATA_SM121_PERF=0</code>。<span class="ev ev-report">上游报告</span> 你自己设的开关永远优先。<code>STRATA_DEFAULTS=026</code> 是 Qwen 引擎的总开关，把 v0.2.6 之后改过的默认值一起退回 v0.2.6 的做法：超连接的宽读和分流读、int8 的读题<span class="term-ref" data-term="attention" tabindex="0">注意力</span>、gfx12 的四个解码开关、PLE 驻留策略、gfx12 的未命中拆分，DGX Spark 的 sm_121 表也随它清空。v0.2.28 里它管得更多：NVIDIA 读题块的 32768 上限（退回 8192）、PCIe 份额的新规则、sm_70、sm_89、sm_120 的按架构表，以及 gfx11、gfx12 的几张表。它不退回 sm_60、sm_86 的按架构表，也不管 Linux 上默认打开的 GDN 读题开关（v0.2.9 由服务器设，后来搬进引擎自己的默认表），那些要各自设 0。<span class="ev ev-code">代码事实</span> 这些开关怎样合成一份逐字节比较的配方，见第 26 章。</p>
+<p>所以<strong>构建配置是实验条件</strong>，和硬件一样要写进报告。同一个提交，开不开 <code>STRATA_PORTABLE</code>，CPU 部分就会按“任何 AVX2 CPU”或“本机 CPU”来编；改一个环境变量，就换了一条计算路径。<span class="ev ev-code">代码事实</span> 再看那张速度表：Q2_0 模型在 RTX 5070 的机器上每秒写 94 个 token，在 RX 9070 XT 的机器上每秒 60 个。<span class="ev ev-report">上游报告</span> v0.1.45 的 README 把它放在最前面；v0.2.9 的 README 已不放这张表，只给 DeepSeek 一张速度表。<a class="strata-ref" href="/strata-inference/sources#s01" title="项目定位与使用边界">S01</a> 这张表搬进了 docs/MODELS.md 的“旧测量”一节，条件写得更全：NVIDIA 这台，Q2_0 用引擎 0.1.36 测，其余几行用 0.1.26 测；AMD 那台用 0.1.40 之前的引擎，2026-10-02 测；写答案按短对话测，读题按 32K 测。表头还先说明：这些数字用来比较各个尺寸，新引擎在一些卡上更快，表没有为当前版本全部重测。<span class="ev ev-report">上游报告</span> 两台机器的 CPU 也不同：一台是 Ryzen 5 7600，有 AVX-512；一台是 Ryzen 9 3900X（Zen 2），只有 AVX2。这组数字说明“两台机器都能跑”，却不能拿来比较 NVIDIA 和 AMD 谁快。<span class="ev ev-est">教学推演</span></p>
+<p>要验证的组合有多少？粗算一下，见图 22-7。<span class="ev ev-est">教学推演</span></p>
+<figure class="fig"><svg viewBox="0 0 400 172" role="img" aria-label="图 22-7：12 种 GPU 架构乘 3 条 CPU 路线乘 2 种操作系统乘 5 种模型包，共 360 种组合">
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="8" y="10" width="76" height="58" rx="8"/>
+<text class="f-text" fill="#182f2b" x="46" y="32" font-size="13" font-weight="600" text-anchor="middle">GPU 架构</text>
+<text class="f-text" fill="#182f2b" x="46" y="56" font-size="14" text-anchor="middle">12</text>
+<text class="f-muted" fill="#5c6d66" x="93" y="44" font-size="14" text-anchor="middle">×</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="102" y="10" width="76" height="58" rx="8"/>
+<text class="f-text" fill="#182f2b" x="140" y="32" font-size="13" font-weight="600" text-anchor="middle">CPU 路线</text>
+<text class="f-text" fill="#182f2b" x="140" y="56" font-size="14" text-anchor="middle">3</text>
+<text class="f-muted" fill="#5c6d66" x="187" y="44" font-size="14" text-anchor="middle">×</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="196" y="10" width="76" height="58" rx="8"/>
+<text class="f-text" fill="#182f2b" x="234" y="32" font-size="13" font-weight="600" text-anchor="middle">操作系统</text>
+<text class="f-text" fill="#182f2b" x="234" y="56" font-size="14" text-anchor="middle">2</text>
+<text class="f-muted" fill="#5c6d66" x="281" y="44" font-size="14" text-anchor="middle">×</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="290" y="10" width="76" height="58" rx="8"/>
+<text class="f-text" fill="#182f2b" x="328" y="32" font-size="13" font-weight="600" text-anchor="middle">模型包</text>
+<text class="f-text" fill="#182f2b" x="328" y="56" font-size="14" text-anchor="middle">5</text>
+<rect class="f-accent" fill="#136d5a" x="100" y="90" width="200" height="40" rx="9"/>
+<text class="f-on" fill="#ffffff" x="200" y="115" font-size="14" font-weight="600" text-anchor="middle">共 360 种组合</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M200 68V88"/>
+<text class="f-muted" fill="#5c6d66" x="200" y="160" font-size="12" text-anchor="middle">再乘上上下文长度、多卡、KV 格式，数量还会成倍增长</text>
+</svg><figcaption>图 22-7　粗算一下就有 360 种组合，一台机器只能点亮其中一格。没测过的格子应当留空，而不是默认打勾。</figcaption></figure>
+<p>算式：GPU 架构 12 种（NVIDIA 按构建脚本列的 RTX 20/30/40/50 四代，AMD 按 Windows 版引擎编进去的 8 种），CPU 路线 3 条（AVX-512、AVX2、单 token 点积），操作系统 2 种，README 推荐的 ISTA-DASLab 模型包 5 种（Q2_0、IQ2_XS、IQ3_XXS、IQ3_S 和 Coder IQ1_M）：12 × 3 × 2 × 5 = 360。这还是 v0.1.45 的口径。v0.2 起，Intel Arc、Apple 芯片、DGX Spark 都有了现成的引擎包，模型包也多了 Unsloth、Gyro、DeepSeek（v0.2.14 起移除）等，真实的组合只会更多。没人能全测一遍。可行的办法是分层：纯数学的小样本覆盖算法；格式测试覆盖量化解码；每个后端挑代表性的内核做对比测试；端到端只覆盖最关键的几种组合。</p>
+<h2 id="sec-5" tabindex="-1">22.5 动手：把一行源码交给两个后端 <a class="header-anchor" href="#sec-5" aria-label="Permalink to “22.5 动手：把一行源码交给两个后端”">&#8203;</a></h2>
+<p>本章没有单独的交互实验，两个模拟器就是实验台。建议按这个顺序玩：</p>
+<ol>
+<li>在「一份源码，两个后端」里依次编译 RTX 50、RX 7900、RX 6900。对比预处理之后的三行：哪些名字换了，dp4a 落到了哪条分支。再看例题结果是否始终是 95。</li>
+<li>选“名单外的架构”，体会 CMake 为什么宁可在第一步拒绝。</li>
+<li>在「CPU 内核选择器」里固定 CPU 和模型包，只改环境变量和 token 数。数一数：同一台机器上能走出几条不同的计算路径？</li>
+</ol>
+<p>手边有 C 编译器的同学，可以再做一个小实验：写一个标量的点积函数，再写一个每 8 个数一组累加的版本。用同一组随机浮点数比较两者的结果和耗时。你会看到最后几位不同。先确认逻辑正确，再谈性能；数组太小时测出的速度，代表不了真实的 SIMD 内核。</p>
+<h2 id="sec-6" tabindex="-1">22.6 边界：许可证、模型和这本教材自己 <a class="header-anchor" href="#sec-6" aria-label="Permalink to “22.6 边界：许可证、模型和这本教材自己”">&#8203;</a></h2>
+<p>“可移植”还有一层意思：代码、模型和文档，各自能被谁拿去、怎么用。Strata 仓库的代码采用 MIT 许可证。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s19" title="上游 MIT 许可">S19</a> 仓库里少数部分另有许可证：<code>engine/third_party/strata-ggml</code> 是 llama.cpp / ggml 的冻结副本（MIT），只给测试对照用，发布版引擎不编它，网页应用用的字体是 SIL 开放字体许可证。模型文件不在仓库里，每个模型适用它自己的许可证。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a></p>
+<p>这本教材本身是一个静态网站：HTML、CSS 和 JavaScript，不含推理引擎，也不下载模型权重。把它部署到任何网页托管服务，只是在发布课程，并不等于在那台服务器上运行了 Strata。教材里的交互图都是教学模拟：它们复刻了 Strata 源码里的判断逻辑，却不是 Strata 的内核，也不预测任何真实机器的性能。</p>
+<p>引用上游代码时，本书记录固定的提交号，不重新打包上游的字体或模型，并说明这是一本独立编写的教材，没有获得原项目或模型厂商的官方认证。</p>
+<div class="recap"><h3>记住这三点</h3><ol>
+<li>芯片只懂自己的指令集。同一份源码，要为每种目标各编译一次；条件编译让一份源码在每次编译时只留下与目标相符的分支。</li>
+<li>Strata 在 CPU 上运行时分派：先用 CPUID 问清有没有 AVX-512、AVX2，再挑内核。在 GPU 上编译时分派：一张 CUDA→HIP 的改名表加几段自写的内置函数，编出 NVIDIA 版和 AMD 版两个引擎。</li>
+<li>能编译、测试通过、真卡跑通、维护者验证，是四级不同的证据。浮点结果跨后端也不保证逐位相同，构建配置和环境变量都要当作实验条件记录下来。</li>
+</ol></div>
+<div class="myth"><p><strong>常见误解：“代码在我的显卡上能编译通过，就说明支持我的显卡。”</strong></p>
+<p>编译通过只说明编译器认得这段代码。Strata 的构建脚本里就有现成的反例：gfx1011 能编译，上游文档写明编译时 0 个错误，但还没有人在真卡上跑过，所以配置时照样给出“未验证”的警告。gfx1102 走得更远：通过了自带测试，也有一位用户跑通了完整模型，可它仍挂着“未验证”，因为只有一份报告，维护者也没有复现。真正的支持，要靠在真卡上跑真模型、结果对得上，并且有人能复现。</p></div>
+<details class="deep"><summary>深入一层：编译期与运行期的分工、垫片的边界与支持声明</summary>
+<h3>为什么 AVX-512 开关只加在单个文件上</h3>
+<p>构建脚本的注释说明了理由：一个用 <code>/arch:AVX512</code> 编译的源文件，编译器可以在<strong>任何</strong>地方使用 AVX-512 指令，包括你以为是“退路”的那段标量代码。如果把标量退路和 AVX-512 内核放在同一个文件里，退路就不再是退路，在老 CPU 上一样会崩。所以 Strata 只给内核文件加开关；探测 CPU 的函数放在不加开关的文件里，保证“问一问”这一步在任何 x86-64 CPU 上都安全。<span class="ev ev-code">代码事实</span></p>
+<p>探测本身也用了条件编译：同一段 CPUID 代码，MSVC 编译器用 <code>__cpuidex</code> 和 <code>_xgetbv</code>，GCC/Clang 用 <code>__cpuid_count</code> 和内联汇编 <code>xgetbv</code>。检查 XCR0 寄存器，是确认操作系统在线程切换时会保存 AVX-512 的大寄存器；CPU 支持而系统不保存，照样不能用。<span class="ev ev-code">代码事实</span></p>
+<h3>垫片的边界：宁可中止，不可悄悄改语义</h3>
+<p>CUDA 的 warp 交换函数带一个“哪些通道参与”的掩码参数。HIP 的对应函数没有这个参数。垫片的做法是：当前内核只用全掩码，所以遇到不是全掩码的调用就直接中止（<code>__builtin_trap</code>），而不是把掩码丢掉继续算。<code>__nanosleep</code> 在 CUDA 里按时钟周期计数，AMD 的休眠指令只接受 0 到 15，垫片干脆统一用最小值 1，因为这里只把它当作“稍等一下”的提示。<span class="ev ev-code">代码事实</span></p>
+<p>dp4a 的四条路也各有讲究。RDNA3/RDNA4 的 sudot4 指令能分别指定两个操作数是否有符号，垫片把两个都标成有符号，才和 CUDA 的 <code>__dp4a</code> 语义一致。RDNA2 的 sdot4 本来就是“有符号 × 有符号，按 2³² 取模累加”，语义相同。RDNA1 的汇编先把每个字节符号扩展再相乘（<code>v_mul_i32_i24</code>），再用 <code>v_add3_u32</code> 每次把两个乘积加进累加器；32 位无符号加法本身就是模 2³²。这段写法改编自 llama.cpp；打开编译开关 <code>STRATA_GFX1012_PORTABLE_DOT</code>，gfx1012 就改用可移植循环，方便对照。可移植循环用无符号 32 位整数累加，再按有符号解释，结果同样是模 2³²。本章模拟器的测试文件逐一核对了 RDNA1 汇编、可移植循环和 NVIDIA 老卡的 vmad 写法，在溢出边界上也和参考值逐位相同。</p>
+<h3>名字不决定格式：按类型分派</h3>
+<p>同一个<span class="term-ref" data-term="tensor" tabindex="0">张量</span>名，在不同层可能用不同的量化格式。<code>layer.cpp</code> 的注释记录了一次教训：早期代码假设“名字决定格式”，比如 <code>attn_qkv</code> 一定是某种 K-quant；实际的模型包里，36 个 GDN 层的 <code>attn_qkv</code> 有 IQ4_XS、Q3_K、Q2_0、Q4_K 四种。规则因此改成按<strong>类型</strong>分派：2 位编码走 Q8_0 激活，其余量化格式走 Q8_K。用错了，<span class="term-ref" data-term="gemv" tabindex="0">矩阵向量乘</span>法的误差是 0.6%–1.4%：算出的是一个“看起来合理”的向量，而不是一个明显坏掉的向量，最难发现。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s14" title="张量存储契约">S14</a></p>
+<h3>依赖也要钉死</h3>
+<p>Strata 的发布版引擎不含 ggml：CPU 专家用自己的量化层，它的 SIMD 内核移植自 ggml-cpu。ggml 只留在测试里当对照，源码冻结在 <code>engine/third_party/strata-ggml</code>，不用下载；它对应的不是“最新版”，而是 <code>engine/third_party/ggml/VERSION.txt</code> 里写死的一个提交号。<span class="ev ev-code">代码事实</span> 道理和本书固定 Strata 的提交号一样：依赖一变，数值路径就可能变。</p>
+<h3>一份最小的支持声明</h3>
+<p>为一个新后端写支持声明时，至少写清：</p>
+<ul>
+<li>源码提交号；编译器及版本；目标架构列表；全部编译开关；依赖库的版本；运行时的环境变量。</li>
+<li>测过的设备、驱动、模型包、量化格式、KV 格式、预填充和解码两种路径、上下文长度范围。</li>
+<li>证据按层级分列：编译通过、自带测试通过、张量级对比（与参考实现的误差）、端到端质量、稳定性、性能。</li>
+<li>没测过的组合明确列为“未测”，不写“全面支持”。</li>
+</ul>
+<p>两个二进制即使来自同一个提交，编译开关不同，也可能走不同的代码路径。启动日志应当说出实际用了哪个后端、哪条 CPU 路线、有没有回退；Strata 在没有 AVX-512 的 CPU 上启动时，就会打印它改用了 AVX2 还是 ggml。<span class="ev ev-code">代码事实</span> 用户不该靠文件名去猜。</p>
+<h3>向量化的尾巴</h3>
+<p>向量长度不能被通道数整除时，剩下的“尾巴”必须用掩码或单独的标量路径处理。为了省事多读几个字节，可能读到下一个专家的数据：不一定崩，但结果是错的。Strata 加载原生专家时，会先检查专家的尺寸是不是格式块大小的整数倍，不是就拒绝。<span class="ev ev-code">代码事实</span></p>
+</details>
+<div class="strata-card strata-sources"><p class="strata-label">本章源码与资料</p><p class="strata-hint">链接固定到本版 SHA 的相关阅读窗口；接口事实不等于全路径运行验证。</p><ul><li><a href="/strata-inference/sources#s01"><code>S01</code> 项目定位与使用边界</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s02"><code>S02</code> 异构分工说明</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s03"><code>S03</code> 版本化性能与可复现性</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s14"><code>S14</code> 张量存储契约</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s19"><code>S19</code> 上游 MIT 许可</a><span class="strata-kind">许可</span></li><li><a href="/strata-inference/sources#r01"><code>R01</code> CUDA Programming Guide</a><span class="strata-kind">原理</span></li></ul></div><h2 id="quiz" tabindex="-1">检查理解 <a class="header-anchor" href="#quiz" aria-label="Permalink to “检查理解”">&#8203;</a></h2><p class="strata-hint">3 道自测公开附解析，适合学习反馈，不作为保密考试。先自己选，再展开答案。</p><div class="strata-quiz"><p><strong>1. Strata 只给几个内核源文件加 AVX-512 编译开关，而不是给整个程序加。主要是为了什么？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 让编译更快</li><li><span class="strata-letter">B.</span> 让探测 CPU 和退路代码在没有 AVX-512 的 CPU 上也能安全运行</li><li><span class="strata-letter">C.</span> 因为 AVX-512 指令只能出现在一个文件里</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 一个文件一旦用 AVX-512 开关编译，编译器可以在其中任何地方插入 AVX-512 指令。把探测和退路放在不加开关的文件里，老 CPU 才能先安全地“问一问”，再决定走哪条路。</p></details></div><div class="strata-quiz"><p><strong>2. Strata 的 HIP 构建怎样让 CUDA 写法的源码在 AMD 显卡上编译？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 用工具把每个源文件永久改写成 HIP</li><li><span class="strata-letter">B.</span> 编译时强行包含一份垫片头文件，用宏把 cuda 开头的名字换成 hip 的名字，再自写几个 HIP 没有的内置函数</li><li><span class="strata-letter">C.</span> AMD 显卡能直接运行 NVIDIA 的机器码</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 构建脚本用 -include 把 hip_compat/cuda_runtime.h 塞进每个源文件，里面有 94 行 #define 做改名；__dp4a、warp 交换等内置函数由 intrinsics.hpp 按显卡架构另行实现。源码本身不改。</p></details></div><div class="strata-quiz"><p><strong>3. gfx1102 能编译，通过了 Strata 的自带测试，还有一位用户在 RX 7600 XT 上跑通了完整模型，但构建脚本仍把它列为未验证。按本章的证据分级，下面哪种说法最准确？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 它已经完全被支持</li><li><span class="strata-letter">B.</span> 它已有编译、测试和一份用户跑通的报告，但只有一份、维护者也没复现，所以仍算未验证</li><li><span class="strata-letter">C.</span> 它不能用，因为不在任何名单里</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 构建脚本把 gfx1102 列为未验证：能编译、配置时给警告。测试通过说明内核没崩、结果对；一位用户跑通完整模型是更强的证据，但只有一份报告。有人能复现、有人负责，才算维护者验证。</p></details></div><h2 id="open-problem" tabindex="-1">开放题 · 把条件说完整 <a class="header-anchor" href="#open-problem" aria-label="Permalink to “开放题 · 把条件说完整”">&#8203;</a></h2><p>你给 Strata 新增了一个 GPU 后端，只在一张卡上用一个模型包跑通了一次解码。请写一份不夸大的支持声明，至少列出要记录的构建条件、已验证的范围和明确未测的部分。</p><details class="strata-answer"><summary>参考论证与评分要点</summary><p>构建条件：源码提交号、编译器及版本、目标架构列表、全部编译开关、依赖库版本（如钉死的 ggml 提交）、运行时环境变量。已验证范围：设备型号与驱动、模型包和量化格式、KV 格式、只测了解码还是也测了预填充、上下文长度、跑了多少 token；证据分级写清是“能编译”“自带测试通过”“与参考实现的张量级误差”还是“端到端质量”。未测部分：其他架构、其他模型包、长上下文、多卡、另一个操作系统等逐项列为“未测”。不写“全面支持”，也不承诺与其他后端逐位相同。</p></details>
+</div>

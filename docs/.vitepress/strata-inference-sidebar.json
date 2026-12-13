@@ -1,0 +1,241 @@
+[
+  {
+    "text": "从 Strata 学推理系统",
+    "items": [
+      {
+        "text": "返回知识库",
+        "link": "/"
+      },
+      {
+        "text": "封面与目录",
+        "link": "/strata-inference/"
+      }
+    ]
+  },
+  {
+    "text": "I · 计算基础",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 1 章 · 从一个 token，看见整台计算机",
+        "link": "/strata-inference/chapters/01-token-journey"
+      },
+      {
+        "text": "第 2 章 · 词元、条件概率与采样",
+        "link": "/strata-inference/chapters/02-tokens-and-sampling"
+      },
+      {
+        "text": "第 3 章 · 张量就是带坐标的内存",
+        "link": "/strata-inference/chapters/03-tensors-and-memory"
+      },
+      {
+        "text": "第 4 章 · 量化：减少比特，不删除误差",
+        "link": "/strata-inference/chapters/04-quantization"
+      },
+      {
+        "text": "第 5 章 · 性能的第一性原理：带宽、算力与关键路径",
+        "link": "/strata-inference/chapters/05-performance-first-principles"
+      }
+    ]
+  },
+  {
+    "text": "II · 模型与状态",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 6 章 · 模型加载：从文件到可信的张量",
+        "link": "/strata-inference/chapters/06-model-loading"
+      },
+      {
+        "text": "第 7 章 · 一个模型层：归一化、残差与模块契约",
+        "link": "/strata-inference/chapters/07-model-layer"
+      },
+      {
+        "text": "第 8 章 · 注意力、GQA 与稀疏选择",
+        "link": "/strata-inference/chapters/08-attention-gqa-sparse"
+      },
+      {
+        "text": "第 9 章 · GDN：用固定大小的状态记住历史",
+        "link": "/strata-inference/chapters/09-gated-deltanet"
+      },
+      {
+        "text": "第 10 章 · MoE：为什么大模型能在小显卡上跑",
+        "link": "/strata-inference/chapters/10-moe"
+      },
+      {
+        "text": "第 11 章 · PLE 与 n-gram：模型也会查一张大表",
+        "link": "/strata-inference/chapters/11-ple-and-ngram"
+      }
+    ]
+  },
+  {
+    "text": "III · 异构执行",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 12 章 · 专家缓存：放谁、怎么分、何时换",
+        "link": "/strata-inference/chapters/12-expert-cache"
+      },
+      {
+        "text": "第 13 章 · CPU + GPU：同一层并行，层与层排队",
+        "link": "/strata-inference/chapters/13-cpu-gpu"
+      },
+      {
+        "text": "第 14 章 · 锁页内存、DMA 与异步：一边搬一边算",
+        "link": "/strata-inference/chapters/14-pinned-memory-dma"
+      },
+      {
+        "text": "第 15 章 · GPU 内核、融合与 CUDA Graph",
+        "link": "/strata-inference/chapters/15-gpu-kernels"
+      },
+      {
+        "text": "第 16 章 · Prefill：把许多 token 变成批量问题",
+        "link": "/strata-inference/chapters/16-prefill"
+      }
+    ]
+  },
+  {
+    "text": "IV · 复用与投机",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 17 章 · KV 容量、工作集与分层存储",
+        "link": "/strata-inference/chapters/17-kv-capacity"
+      },
+      {
+        "text": "第 18 章 · 投机解码：猜测可以大胆，提交必须严格",
+        "link": "/strata-inference/chapters/18-speculative-decoding"
+      },
+      {
+        "text": "第 19 章 · 草稿该猜几个：期望值、成本与边跑边学",
+        "link": "/strata-inference/chapters/19-draft-length"
+      },
+      {
+        "text": "第 20 章 · 前缀复用、快照与写时复制",
+        "link": "/strata-inference/chapters/20-prefix-reuse"
+      }
+    ]
+  },
+  {
+    "text": "V · 服务与扩展",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 21 章 · 两张显卡：分层、流水线与交接",
+        "link": "/strata-inference/chapters/21-two-gpus"
+      },
+      {
+        "text": "第 22 章 · 可移植性：同一份源码，不同的机器",
+        "link": "/strata-inference/chapters/22-portability"
+      },
+      {
+        "text": "第 23 章 · 从 token 到 API：模板、SSE 与工具调用",
+        "link": "/strata-inference/chapters/23-token-to-api"
+      },
+      {
+        "text": "第 24 章 · 生命周期、取消与安全边界",
+        "link": "/strata-inference/chapters/24-lifecycle"
+      }
+    ]
+  },
+  {
+    "text": "VI · 验证与实践",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 25 章 · 从单序列到多用户：调度器设计课",
+        "link": "/strata-inference/chapters/25-scheduler"
+      },
+      {
+        "text": "第 26 章 · 正确性测试：从一行算式到整段会话",
+        "link": "/strata-inference/chapters/26-correctness-testing"
+      },
+      {
+        "text": "第 27 章 · 性能实验：不把一个数字搬离它的条件",
+        "link": "/strata-inference/chapters/27-performance-experiments"
+      },
+      {
+        "text": "第 28 章 · 综合课程项目：做一台可解释的推理机器",
+        "link": "/strata-inference/chapters/28-course-project"
+      }
+    ]
+  },
+  {
+    "text": "专栏 · DeepInfer",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "另一端：DeepSeek 怎么在集群上跑推理",
+        "link": "/strata-inference/deepinfer/overview"
+      },
+      {
+        "text": "宽专家并行：把专家铺满 64 张卡",
+        "link": "/strata-inference/deepinfer/wide-ep"
+      },
+      {
+        "text": "三段分离与 72 小时 KV 缓存",
+        "link": "/strata-inference/deepinfer/pd-kv"
+      },
+      {
+        "text": "DSpark 投机解码与零开销调度",
+        "link": "/strata-inference/deepinfer/spec-sched"
+      },
+      {
+        "text": "批次不变、确定性采样与结构化输出",
+        "link": "/strata-inference/deepinfer/determinism"
+      }
+    ]
+  },
+  {
+    "text": "专栏 · DeepSeek",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "同一个模型，换成一台电脑",
+        "link": "/strata-inference/deepseek/overview"
+      },
+      {
+        "text": "288 GB 的专家放在哪",
+        "link": "/strata-inference/deepseek/experts"
+      },
+      {
+        "text": "128 行窗口、压缩行与索引器",
+        "link": "/strata-inference/deepseek/attention"
+      },
+      {
+        "text": "Engram：放在 SSD 上的一张大表",
+        "link": "/strata-inference/deepseek/engram"
+      },
+      {
+        "text": "DSpark 草稿、验证窗口与会话停车",
+        "link": "/strata-inference/deepseek/draft"
+      }
+    ]
+  },
+  {
+    "text": "实验与资料",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "交互实验室",
+        "link": "/strata-inference/labs/"
+      },
+      {
+        "text": "源码地图",
+        "link": "/strata-inference/sources"
+      },
+      {
+        "text": "术语表",
+        "link": "/strata-inference/glossary"
+      },
+      {
+        "text": "课程关联图",
+        "link": "/strata-inference/course-map"
+      },
+      {
+        "text": "授课材料",
+        "link": "/strata-inference/teacher"
+      }
+    ]
+  }
+]

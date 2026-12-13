@@ -1,0 +1,293 @@
+---
+# 由 scripts/import-strata-textbook.py 从上游教材（0edfde0）生成，请勿手改
+title: "第 21 章 · 两张显卡：分层、流水线与交接"
+description: "两张显卡先解决“装不下”，不是“算不快”：一个 token 照样一层层排队，读提示词时流水线才转起来。"
+pageClass: strata-book
+outline: [2, 2]
+---
+
+# 第 21 章 · 两张显卡：分层、流水线与交接
+
+<div class="strata-body" v-pre>
+<p class="strata-deck">两张显卡先解决“装不下”，不是“算不快”：一个 token 照样一层层排队，读提示词时流水线才转起来。</p><p class="strata-meta">V · 服务与扩展 · 核心 · 关联课程：并行计算、分布式系统、性能建模</p><div class="strata-goals"><p class="strata-label">学习后，你应能做到</p><ol><li>分清层切分、张量并行和请求并行各自省什么、花什么</li><li>用 a + b + (N − 1) × max(a, b) 算出流水线的总时间和气泡</li><li>按字节数、跨卡次数和带宽估算交接的代价</li></ol><p class="strata-prereq">先修建议：第 1、5、10、16 章；读过第 18 章的“验证窗口”更好。</p></div><div class="hook"><span class="eyebrow">两张卡，为什么不是两倍</span>
+<p>Strata 的多卡文档开头说：两张或更多显卡，可以用层切分一起跑一个模型；又说切分能增加容量，却不一定增加速度。<span class="ev ev-report">上游报告</span> 同一份文档给了一组实测：RTX 5080 加 RTX 3090，读长提示词快了约两成；可生成回答的速度，和 5080 单独跑差不多。</p>
+<p>多插了一张 24 GB 的显卡，回答却没变快。钱花到哪去了？这一章讲清楚三件事：两张卡怎么分工，为什么一个 <span class="term-ref" data-term="token" tabindex="0">token</span> 快不起来，以及两张卡之间到底要传多少东西。</p></div>
+<p class="tldr"><strong>一句话：</strong>Strata 把 48 层切成前后两段，每张卡管一段。一个 token 仍要先过前一张卡、再过后一张卡，所以单个 token 不会变快；真正的收益是两张卡能多缓存一倍的<span class="term-ref" data-term="expert" tabindex="0">专家</span>，以及读提示词时两张卡像<span class="term-ref" data-term="pipelining" tabindex="0">流水线</span>一样同时干活；同时服务几段对话时，几组请求也能在卡之间流水线。</p>
+<h2 id="sec-1" tabindex="-1">21.1 两张卡能怎么分工 <a class="header-anchor" href="#sec-1" aria-label="Permalink to “21.1 两张卡能怎么分工”">&#8203;</a></h2>
+<p>想象两个人一起搬家。可以一人搬卧室、一人搬客厅；可以两人合抬同一张大沙发；也可以各搬各的家。三种分法都叫“两个人一起干”，可要商量的次数完全不同。多块显卡也一样，常见的分法有三种，见图 21-1。</p>
+<figure class="fig"><svg viewBox="0 0 400 216" role="img" aria-label="图 21-1：三种多卡分工。层切分每张卡管几层，张量并行把同一层拆开算，请求并行每张卡一整份模型">
+<text class="f-text" fill="#182f2b" x="69" y="18" font-size="13" font-weight="600" text-anchor="middle">层切分</text>
+<text class="f-muted" fill="#5c6d66" x="69" y="35" font-size="12" text-anchor="middle">流水线并行</text>
+<text class="f-text" fill="#182f2b" x="200" y="18" font-size="13" font-weight="600" text-anchor="middle">张量并行</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="35" font-size="12" text-anchor="middle">同一层拆开算</text>
+<text class="f-text" fill="#182f2b" x="331" y="18" font-size="13" font-weight="600" text-anchor="middle">请求并行</text>
+<text class="f-muted" fill="#5c6d66" x="331" y="35" font-size="12" text-anchor="middle">数据并行</text>
+<rect class="f-accent" fill="#136d5a" x="14" y="50" width="110" height="40" rx="6"/>
+<text class="f-on" fill="#ffffff" x="69" y="66" font-size="12" text-anchor="middle">GPU A</text>
+<text class="f-on" fill="#ffffff" x="69" y="82" font-size="12" text-anchor="middle">第 0–18 层</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M69 90V104"/>
+<rect class="f-soft" fill="#e5f1df" x="14" y="106" width="110" height="40" rx="6"/>
+<text class="f-text" fill="#182f2b" x="69" y="122" font-size="12" text-anchor="middle">GPU B</text>
+<text class="f-text" fill="#182f2b" x="69" y="138" font-size="12" text-anchor="middle">第 19–47 层</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="145" y="50" width="110" height="96" rx="6"/>
+<text class="f-muted" fill="#5c6d66" x="200" y="66" font-size="12" text-anchor="middle">同一层的矩阵</text>
+<rect class="f-accent" fill="#136d5a" x="151" y="74" width="47" height="64" rx="4"/>
+<text class="f-on" fill="#ffffff" x="174.5" y="102" font-size="12" text-anchor="middle">A</text>
+<text class="f-on" fill="#ffffff" x="174.5" y="120" font-size="12" text-anchor="middle">算左半</text>
+<rect class="f-soft" fill="#e5f1df" x="202" y="74" width="47" height="64" rx="4"/>
+<text class="f-text" fill="#182f2b" x="225.5" y="102" font-size="12" text-anchor="middle">B</text>
+<text class="f-text" fill="#182f2b" x="225.5" y="120" font-size="12" text-anchor="middle">算右半</text>
+<rect class="f-accent" fill="#136d5a" x="276" y="50" width="110" height="40" rx="6"/>
+<text class="f-on" fill="#ffffff" x="331" y="66" font-size="12" text-anchor="middle">GPU A</text>
+<text class="f-on" fill="#ffffff" x="331" y="82" font-size="12" text-anchor="middle">完整模型 · 请求 1</text>
+<rect class="f-soft" fill="#e5f1df" x="276" y="106" width="110" height="40" rx="6"/>
+<text class="f-text" fill="#182f2b" x="331" y="122" font-size="12" text-anchor="middle">GPU B</text>
+<text class="f-text" fill="#182f2b" x="331" y="138" font-size="12" text-anchor="middle">完整模型 · 请求 2</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1" stroke-dasharray="3 3" d="M134.5 8V208M265.5 8V208"/>
+<text class="f-text" fill="#182f2b" x="69" y="168" font-size="12" text-anchor="middle">跨卡：每窗口 1 次</text>
+<text class="f-text" fill="#182f2b" x="200" y="168" font-size="12" text-anchor="middle">跨卡：每层 2 次</text>
+<text class="f-text" fill="#182f2b" x="331" y="168" font-size="12" text-anchor="middle">跨卡：几乎不需要</text>
+<text class="f-muted" fill="#5c6d66" x="69" y="186" font-size="12" text-anchor="middle">省的是显存</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="186" font-size="12" text-anchor="middle">快互连才划算</text>
+<text class="f-muted" fill="#5c6d66" x="331" y="186" font-size="12" text-anchor="middle">适合多人同时用</text>
+<text class="f-muted" fill="#5c6d66" x="69" y="204" font-size="12" text-anchor="middle">Strata 用的就是它</text>
+</svg><figcaption>图 21-1　三种分法的区别在于“多久要商量一次”。层切分每个<span class="term-ref" data-term="verify-window" tabindex="0">验证窗口</span>只跨卡一次；<span class="term-ref" data-term="tensor" tabindex="0">张量</span>并行每层都要同步；请求并行几乎不用沟通，但每张卡都得装下整个模型。</figcaption></figure>
+<p>Strata 用的是第一种：<dfn data-term="layer-split" tabindex="0">层切分</dfn>，也就是把模型的层按顺序切成几段，每张卡负责连续的一段。上游文档写得很直白：这是流水线（按层）并行，不是张量并行；一个 token 每个验证窗口从一张卡跨到下一张卡一次。<span class="ev ev-report">上游报告</span> v0.1.42 起，Strata 也可以选第三种：在配置里写 <code>"replicas": N</code>，把卡分成 N 组，每组卡跑一个完整的引擎，同一段对话的下一轮回到原来那组。上游在 4 张 R9700 上测，分成两组、每组 2 张卡，8 个客户端同时用时，总吞吐是一个 4 卡引擎的 1.24 倍（v0.1.42 发布说明；v0.2.9 的文档里已没有这组数字）；代价是每组引擎在内存里各放一份专家，两组就是两份。它要手动打开，默认仍是层切分。<span class="ev ev-report">上游报告</span> v0.2.9 加了可选的 <code>"replica_shared_arena": true</code>：所有副本共用一份内存里的专家。<code>setup --replica-profile</code> 在内存和显存够用时，一步配成“每张卡一个引擎，共用专家内存”，同样默认关闭。<span class="ev ev-code">代码事实</span></p>
+<p>在代码里，这件事落在一个叫 <code>set_stage</code> 的函数上。每个<dfn data-term="pipeline-stage" tabindex="0">阶段</dfn>（stage，一张卡上的那一段层）只跑 <code>[layer_begin, layer_end)</code> 这些层：不从第 0 层开始的阶段，从上一段手里接过数据；不到最后一层就结束的阶段，把数据交出去，而且不带输出头。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s08" title="验证窗口与提交">S08</a></p>
+<p>v0.2.2 起，每张卡有一个角色：Main、Helper 或 Off。Main 跑切分的最后一段，也就是输出头、草稿层和每个窗口的最终检查，所以 Main 永远是最后一张卡。Helper 分到一部分层和一部分专家缓存。Off 的卡 Strata 不碰。推荐规则是：更快的卡当 Main，其余当 Helper；旁边有更大的卡时，8 GB 及以下的卡和集成显卡默认 Off。命令行写 <code>strata launch --gpu-roles 1=main,0=helper</code>，没点名的卡是 Off。<span class="ev ev-report">上游报告</span> 角色的顺序就是引擎的阶段顺序。<span class="ev ev-code">代码事实</span></p>
+<p>v0.2.4 到 v0.2.13 也跑过 DeepSeek-V4.1-Flash（v0.2.14 起移除）。它不走本章讲的 Qwen 层切分：用自己的引擎，把专家和稠密权重摊到几张卡上。<span class="ev ev-report">上游报告</span> 见<a href="/strata-inference/deepseek/overview">DeepSeek 专栏</a>。</p>
+<aside class="primer" id="c21-parallelism">
+<h3>流水线并行与张量并行</h3>
+<p>一个大模型放不进一张卡，有两种最基本的切法。横着切，按层分段，叫<dfn data-term="pipeline-parallelism" tabindex="0">流水线并行</dfn>：像工厂流水线，第一道工序做完传给第二道。竖着切，把同一层的大矩阵拆成几块，叫<dfn data-term="tensor-parallelism" tabindex="0">张量并行</dfn>：像两个人合抬一张沙发，每一步都得喊“一二三”对齐。</p>
+<p>两种切法的代价落在不同地方。流水线只在段与段的交界处传一次数据，可一份数据必须走完上一段才能进下一段，单份数据的等待时间省不掉。张量并行让同一层真的由两张卡同时算，但每层算完都要把两半结果合起来。经典的 Megatron-LM 做法里，Transformer 的每一层前向计算要做两次这种合并。48 层就是 96 次。</p>
+<p>还有第三种，<dfn data-term="data-parallelism" tabindex="0">数据并行</dfn>（这里叫请求并行）：每张卡放一整份模型，各自处理不同的请求。它几乎不用跨卡沟通，前提是一张卡装得下整个模型。</p>
+<p>Strata 面对的是“一张卡装不下”的问题，而家用电脑的显卡之间通常只有 PCIe 相连，没有专门的高速线。所以它选了沟通最少的层切分。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/流水线_(计算机)" target="_blank" rel="noopener noreferrer">维基百科：流水线 (计算机)</a> · <a href="https://zh.wikipedia.org/zh-cn/并行计算" target="_blank" rel="noopener noreferrer">维基百科：并行计算</a> · <a href="https://pytorch.org/docs/stable/distributed.pipelining.html" target="_blank" rel="noopener noreferrer">PyTorch 文档：Pipeline Parallelism</a> · <a href="https://huggingface.co/docs/transformers/perf_train_gpu_many" target="_blank" rel="noopener noreferrer">Hugging Face：多 GPU 并行方式对比</a> · <a href="https://arxiv.org/abs/1909.08053" target="_blank" rel="noopener noreferrer">Megatron-LM 论文</a></p>
+</aside>
+<h2 id="sec-2" tabindex="-1">21.2 一个 token 还是得一层层排队 <a class="header-anchor" href="#sec-2" aria-label="Permalink to “21.2 一个 token 还是得一层层排队”">&#8203;</a></h2>
+<p>生成回答时，每个 token 都要从第 0 层走到第 47 层。第 19 层要用第 18 层的结果，第 18 层要用第 17 层的结果。这条依赖链拆不开。所以前一张卡算前半段时，后一张卡只能等；后一张卡算后半段时，前一张卡也闲着。见图 21-2。</p>
+<figure class="fig"><svg viewBox="0 0 400 190" role="img" aria-label="图 21-2：生成一个 token 时，GPU A 算完前半段层，交接给 GPU B 算后半段，两张卡轮流干活、轮流空等">
+<text class="f-muted" fill="#5c6d66" x="8" y="18" font-size="12">生成一个 token 的时间线（示意，横向是时间）</text>
+<text class="f-text" fill="#182f2b" x="8" y="56" font-size="12">GPU A</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="40" width="330" height="24"/>
+<rect class="f-accent" fill="#136d5a" x="60" y="40" width="130" height="24"/>
+<text class="f-on" fill="#ffffff" x="125" y="56" font-size="12" text-anchor="middle">第 0–18 层</text>
+<text class="f-muted" fill="#5c6d66" x="290" y="56" font-size="12" text-anchor="middle">空等</text>
+<text class="f-text" fill="#182f2b" x="8" y="100" font-size="12">GPU B</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="84" width="330" height="24"/>
+<rect class="f-accent" fill="#136d5a" x="214" y="84" width="176" height="24"/>
+<text class="f-on" fill="#ffffff" x="302" y="100" font-size="12" text-anchor="middle">第 19–47 层 + 输出头</text>
+<text class="f-muted" fill="#5c6d66" x="137" y="100" font-size="12" text-anchor="middle">空等</text>
+<rect class="f-warn" fill="#9e5d24" x="190" y="68" width="24" height="12"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.2" d="M190 64L202 68M214 80L214 84"/>
+<text class="f-text" fill="#182f2b" x="60" y="130" font-size="12">交接：每个 token 51,216 字节，经内存中转</text>
+<text class="f-text" fill="#182f2b" x="8" y="156" font-size="12" font-weight="600">同一个 token：先过 A，再过 B，没法同时</text>
+<text class="f-muted" fill="#5c6d66" x="8" y="178" font-size="12">层号取自上游日志里 K = 19 的拆分；时间长短是示意</text>
+</svg><figcaption>图 21-2　生成回答时，一个 token 必须先走完前一张卡上的层，才能进入后一张卡。两张卡轮流干活，也轮流空等，所以单个 token 的时间不会减半。</figcaption></figure>
+<p>上游文档的实测印证了这一点：RTX 5080 加 RTX 3090，生成速度和 5080 单卡基本持平，写代码时略快。<span class="ev ev-report">上游报告</span>（Coder 模型，32K 上下文，CPU 为 Ryzen 9 9950X3D；单卡写故事每秒 83–87 个 token，双卡最佳拆分每秒 84 个；写代码分别是 88–105 和 110。文档写的是“0.1.20 时代的引擎”，结果目录日期为 2026-09-29。）</p>
+<p>那第二张卡图什么？图的是<strong>容量</strong>。第 10 章讲过，没放进显存的专家要交给 CPU 在内存里算，CPU 算得慢。层切分以后，每张卡只为自己负责的层缓存专家，两张卡合起来能缓存的专家大约是一张卡的两倍。v0.1.45 的文档还写过：对 Coder 模型，16 GB 加 24 GB 两张卡几乎能放下全部专家，“速度就是从这里来的”。v0.2.9 的文档重写删掉了这句，换成另一个例子：两张 RTX 2080 Ti 22 GB 配双路 Xeon E5-2696 v4（只有 AVX2），生成从每秒 35.2 个 token 提到 51.0 个（+45%），每个窗口里 CPU 池的用时从 9.52 毫秒降到 0.79 毫秒。文档说，这是 CPU 成了瓶颈时的收益；上面 5080 加 3090 的结果配的是很快的 CPU，所以生成速度没变。<span class="ev ev-report">上游报告</span>（2080 Ti 的结果：引擎 0.1.49，六个 300 个 token 的代码提示词，一对卡、一种 CPU，没有阈值。）图 21-3 是每张卡上放了什么。</p>
+<figure class="fig"><svg viewBox="0 0 400 272" role="img" aria-label="图 21-3：层切分后每张卡只放自己那几层的稠密权重、自己的会话状态、提示词缓冲和自己那几层的专家缓存；最后一张卡另放输出头和草稿层；内存里的专家只存一份">
+<text class="f-text" fill="#182f2b" x="102" y="22" font-size="13" font-weight="600" text-anchor="middle">GPU A（第一张）</text>
+<text class="f-text" fill="#182f2b" x="297" y="22" font-size="13" font-weight="600" text-anchor="middle">GPU B（最后一张）</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="30" width="185" height="156" rx="8"/>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="205" y="30" width="185" height="156" rx="8"/>
+<rect class="f-soft" fill="#e5f1df" x="20" y="40" width="165" height="24" rx="4"/>
+<text class="f-text" fill="#182f2b" x="102.5" y="56" font-size="12" text-anchor="middle">只装自己那几层的稠密权重</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="68" width="165" height="24" rx="4"/>
+<text class="f-text" fill="#182f2b" x="102.5" y="84" font-size="12" text-anchor="middle">自己的会话状态（含 KV）</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="96" width="165" height="24" rx="4"/>
+<text class="f-text" fill="#182f2b" x="102.5" y="112" font-size="12" text-anchor="middle">提示词缓冲 约 1.5 GB</text>
+<rect class="f-accent" fill="#136d5a" x="20" y="124" width="165" height="52" rx="4"/>
+<text class="f-on" fill="#ffffff" x="102.5" y="146" font-size="12" text-anchor="middle">第 0–18 层的专家缓存</text>
+<text class="f-on" fill="#ffffff" x="102.5" y="164" font-size="12" text-anchor="middle">剩下的显存都给它</text>
+<rect class="f-soft" fill="#e5f1df" x="215" y="40" width="165" height="24" rx="4"/>
+<text class="f-text" fill="#182f2b" x="297.5" y="56" font-size="12" text-anchor="middle">只装自己那几层的稠密权重</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="215" y="68" width="165" height="24" rx="4"/>
+<text class="f-text" fill="#182f2b" x="297.5" y="84" font-size="12" text-anchor="middle">自己的会话状态（含 KV）</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="215" y="96" width="165" height="24" rx="4"/>
+<text class="f-text" fill="#182f2b" x="297.5" y="112" font-size="12" text-anchor="middle">提示词缓冲 约 1.5 GB</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="215" y="124" width="165" height="24" rx="4"/>
+<text class="f-text" fill="#182f2b" x="297.5" y="140" font-size="12" text-anchor="middle">输出头 + 草稿层 约 0.8 GB</text>
+<rect class="f-accent" fill="#136d5a" x="215" y="152" width="165" height="24" rx="4"/>
+<text class="f-on" fill="#ffffff" x="297.5" y="168" font-size="12" text-anchor="middle">第 19–47 层的专家缓存</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.2" d="M102 186V206M297 186V206"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="10" y="206" width="380" height="40" rx="8"/>
+<text class="f-text" fill="#182f2b" x="200" y="231" font-size="12" text-anchor="middle">内存：全部专家只存一份，两张卡共用；CPU 算没人缓存的专家</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="264" font-size="12" text-anchor="middle">1.5 GB 与 0.8 GB 取自文档；Coder 模型，2048 块</text>
+</svg><figcaption>图 21-3　v0.2.14 起，默认每张卡只装自己那几层的稠密权重（以前每张卡放一整份），专家缓存也只放自己那几层的。层切分换来的，主要是“能缓存的专家多了一倍”。</figcaption></figure>
+<p>注意代价：每张卡要有自己的会话状态和提示词缓冲，稠密权重在 v0.2.14 以前还要每张卡放一整份副本。所以上游不建议把显存小于 8 GB 的卡拉进来一起用。<span class="ev ev-report">上游报告</span> v0.1.39 加了一个可选开关 <code>STRATA_STAGE_TRIM=1</code>：每张卡只加载自己那几层的稠密权重，省下的显存给专家缓存。上游在两张 16 GB 的 MI50 上跑 Coder 模型，显存里的专家从 8,819 个增加到 10,626 个，生成从每秒 39.2 个 token 提到 41.7 个。当时它要手动打开（v0.1.43.1 起，Intel 双卡的 setup 会替你写进配置）；专家放的位置变了，输出也可能有细微差别。<span class="ev ev-report">上游报告</span> v0.1.39 时它只在手动写明切点时生效。v0.1.40 起，自动切分时后面几张卡也能裁剪；第一张卡仍只在手动写明切点时裁剪，因为它的显存在算出切点之前就已经分好了。v0.2.14 起它是层切分的默认，写明切点和 <code>auto</code> 都一样：切点定了以后，每张卡重新装自己那几层的稠密权重。<code>STRATA_STAGE_TRIM=0</code> 或 <code>--no-trim-stage-weights</code> 换回整份副本。<span class="ev ev-code">代码事实</span> v0.1.40.2 起，自动切分给每种切法估价时，按裁剪后的实际大小计算后面几张卡的权重，所以裁剪也可能换一个切点。注释举的例子是 P40 24 GB 加 RTX 3070 8 GB：按整份副本估价时选了 K = 2，正确的是 K = 16。<span class="ev ev-report">上游报告</span></p>
+<p>默认情况下，生成时两张卡就是这样轮流干活的。v0.1.40 加了一个开关 <code>--pipeline-windows 2</code>，让两张卡在生成时也同时忙起来：后一张卡还在验证第 K 个窗口时，前一张卡已经开始算第 K+1 个。<span class="ev ev-code">代码事实</span> 第 K+1 个窗口是猜出来的：猜第 K 个窗口会被整段接受，并且下一个 token 就是草稿层预测的那个。猜对了，下一个窗口已经做完一半；猜错了，前一张卡把事先存下的递推状态放回去，按真实的 token 重算。这正是第 18 章<span class="term-ref" data-term="speculative-decoding" tabindex="0">投机解码</span>“先猜、再验证”的思路，只是用在了两张卡之间。上游在 RTX 4060 Ti 加 RTX 5080 上测，生成速度平均从每秒 72.4 个 token 提到 84.0 个（+16%）；代价是每张卡少给专家缓存 160 MiB。它要求服务模式和草稿层。v0.1.42 起，三张卡以上的层切分也能开：除最后一张外，每张卡都提前算下一个窗口。NVIDIA 上它仍默认关闭。v0.1.43 起，AMD RDNA4 显卡三张以上的层切分默认打开（<code>--pipeline-windows 0</code> 关掉）。v0.1.44 起两张卡也默认打开。以前两张卡时写代码反而慢了约 3%，因为草稿层的起草和最后一段的窗口挤在最后一张卡上；现在开着它时，草稿层改放在第一张卡，那张卡交出窗口后正好闲着。上游在两张 R9700 上测，写代码从每秒 103 个 token 提到 125 个（+21%）。v0.2.8 起，Intel Arc 恰好两张 B 系列显卡（B50、B60、B65、B70、B570、B580）时也默认打开，要求服务模式和草稿层；setup 会为这一对卡写 <code>--spec 2</code>。<span class="ev ev-code">代码事实</span> 上游在两张 Arc Pro B65 上测，生成比原来的串行 <code>--spec 4</code> 配置快 17% 到 23%；一张卡、A 系列、混搭和三张以上仍是串行。<span class="ev ev-report">上游报告</span> 打开后，CPU 拿到的专家行批次大小不同，求和的舍入可能不同，答案可能和串行时略有差别。<span class="ev ev-report">上游报告</span> 依赖链并没有被打破：同一个 token 仍要先过前一张卡，再过后一张卡；两张卡同时在忙的，是两个不同的窗口。</p>
+<h2 id="sec-3" tabindex="-1">21.3 读提示词时，流水线才转起来 <a class="header-anchor" href="#sec-3" aria-label="Permalink to “21.3 读提示词时，流水线才转起来”">&#8203;</a></h2>
+<p>读提示词的情况不一样。一段长提示词在读之前就全部已知，Strata 会把它切成很多<dfn data-term="chunk" tabindex="0">块</dfn>（chunk），一块一块读。第 16 章讲过分块。这时两张卡就能错开：后一张卡读第 c 块的时候，前一张卡已经在读第 c+1 块。<span class="term-ref" data-term="prefill" tabindex="0">prefill</span> 接口的注释写的正是这个：不到最后一层的阶段把数据拷进<strong>两个</strong><span class="term-ref" data-term="pinned-memory" tabindex="0">锁页</span>的内存缓冲区，在另一个线程上启动下一阶段，“这样下一阶段读第 c 块时，本阶段读第 c+1 块”。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a></p>
+<p>洗衣服是个好比方。洗衣机洗一桶要 4 分钟，烘干机烘一桶要 5 分钟。只有一桶衣服，怎么也得 9 分钟。有 8 桶衣服，第一桶进烘干机时，第二桶就能进洗衣机。烘干机成了节拍：每 5 分钟出一桶。总时间是开头的 4 分钟，加上 8 次烘干的 40 分钟，共 44 分钟。全部串着做要 8 × 9 = 72 分钟。</p>
+<p>开头那段“烘干机在等第一桶”的时间，和结尾“洗衣机已经没衣服可洗”的时间，叫<dfn data-term="pipeline-bubble" tabindex="0">气泡</dfn>：流水线上有工位在空等。下面的模拟器把两张卡画成时间线，你可以改每段的时间、块数和搬运时间，看气泡在哪：</p>
+<figure class="fig"><svg viewBox="0 0 400 190" role="img" aria-label="图 21-4：两张卡的流水线时间线。a 为 4 毫秒、b 为 5 毫秒、4 块共 24 毫秒，开头和结尾各有一段空等">
+<text class="f-muted" fill="#5c6d66" x="8" y="16" font-size="11">读 4 块提示词：A 每块 4 ms，B 每块 5 ms，不计搬运</text>
+<text class="f-text" fill="#182f2b" x="8" y="55" font-size="12">GPU A</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="36" width="324" height="28"/>
+<rect class="f-accent" fill="#136d5a" x="60" y="37" width="52.5" height="26"/>
+<rect class="f-accent" fill="#136d5a" x="114" y="37" width="52.5" height="26"/>
+<rect class="f-accent" fill="#136d5a" x="181.5" y="37" width="52.5" height="26"/>
+<rect class="f-accent" fill="#136d5a" x="249" y="37" width="52.5" height="26"/>
+<text class="f-on" fill="#ffffff" x="86" y="55" font-size="12" text-anchor="middle">1</text>
+<text class="f-on" fill="#ffffff" x="140" y="55" font-size="12" text-anchor="middle">2</text>
+<text class="f-on" fill="#ffffff" x="207.5" y="55" font-size="12" text-anchor="middle">3</text>
+<text class="f-on" fill="#ffffff" x="275" y="55" font-size="12" text-anchor="middle">4</text>
+<text class="f-muted" fill="#5c6d66" x="343" y="55" font-size="11" text-anchor="middle">空等</text>
+<text class="f-text" fill="#182f2b" x="8" y="103" font-size="12">GPU B</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="84" width="324" height="28"/>
+<text class="f-muted" fill="#5c6d66" x="87" y="103" font-size="11" text-anchor="middle">空等</text>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="114" y="85" width="66" height="26"/>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="181.5" y="85" width="66" height="26"/>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="249" y="85" width="66" height="26"/>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="316.5" y="85" width="66" height="26"/>
+<text class="f-text" fill="#182f2b" x="147" y="103" font-size="12" text-anchor="middle">1</text>
+<text class="f-text" fill="#182f2b" x="214.5" y="103" font-size="12" text-anchor="middle">2</text>
+<text class="f-text" fill="#182f2b" x="282" y="103" font-size="12" text-anchor="middle">3</text>
+<text class="f-text" fill="#182f2b" x="349.5" y="103" font-size="12" text-anchor="middle">4</text>
+<text class="f-muted" fill="#5c6d66" x="60" y="130" font-size="11" text-anchor="middle">0</text>
+<text class="f-muted" fill="#5c6d66" x="114" y="130" font-size="11" text-anchor="middle">4</text>
+<text class="f-muted" fill="#5c6d66" x="181.5" y="130" font-size="11" text-anchor="middle">9</text>
+<text class="f-muted" fill="#5c6d66" x="249" y="130" font-size="11" text-anchor="middle">14</text>
+<text class="f-muted" fill="#5c6d66" x="316.5" y="130" font-size="11" text-anchor="middle">19</text>
+<text class="f-muted" fill="#5c6d66" x="384" y="130" font-size="11" text-anchor="end">24 ms</text>
+<text class="f-text" fill="#182f2b" x="60" y="152" font-size="11">填充：B 等 A 交出第 1 块</text>
+<text class="f-text" fill="#182f2b" x="384" y="152" font-size="11" text-anchor="end">排空：A 已读完，B 收尾</text>
+<text class="f-text" fill="#182f2b" x="10" y="178" font-size="12">4 块共 24 ms = 5 × 4 + 4；一张卡串行要 4 × 9 = 36 ms</text>
+</svg><figcaption>图 21-4　慢的那张卡定节拍：每 5 毫秒出一块。总时间 = a + b + (N − 1) × max(a, b)。块越多，开头和结尾的气泡占比越小。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="layer-pipeline"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>把模拟器的结论和上游实测对一下：同样是 5080 加 3090，读 16K 提示词从单卡的每秒 1,726–2,017 个 token 提到 2,039 个，28K 从 1,970 提到 2,357 个。文档的解释是“每张卡读自己那几层，同时另一张卡读下一块”，提速约 18%–20%。<span class="ev ev-report">上游报告</span>（条件同上一节。）</p>
+<p>NVIDIA 上有过一个默认，后来撤回了。v0.2.7 到 v0.2.9，<span class="term-ref" data-term="cuda" tabindex="0">CUDA</span> 层切分读提示词时默认是“按层读”：把一大段提示词（默认最多 32,768 个 token）一层一层地读，每层要搬的专家只搬一次，不再每 8,192 个 token 搬一遍。上游在两张 RTX A4000（各 16 GB，Qwen IQ3_XXS，大部分专家从内存流入）上测，32K 提示词出第一个字的时间从 141.8 秒降到 27.7 秒，生成速度不变（38.6 对 38.4）；三张以上的卡没测。它改了专家求和的顺序，答案的措辞可能略有不同。<span class="ev ev-report">上游报告</span> v0.2.10 起撤回：两张 RTX A6000（IQ3_S）上，按块读的 32K 提示词比按层读快 37% 到 55%，8K 持平，所以层切分又默认按块读，<code>STRATA_PREFILL_LAYER_MAJOR=1</code> 才打开按层读。现在只有一种情形默认按层读：单张 CUDA 卡，专家缓存小到默认的块不到 8,192 个 token，用的是原生包。<span class="ev ev-code">代码事实</span> 上面的模拟器讲的就是按块流水，它现在是层切分读提示词的默认路径；按层读省下的是专家搬运的次数。<span class="ev ev-est">教学推演</span></p>
+<p class="bridge"><strong>学过计算机的同学：</strong>这和《计算机组成原理》里的指令流水线是一回事。5 级流水线不会让单条指令变快，只会让每个周期都有指令完成；吞吐量由最慢的一级决定，开头的填充和遇到依赖时的停顿就是气泡。层切分的“级”是一段层，“指令”是一块提示词。</p>
+<h2 id="sec-4" tabindex="-1">21.4 交接的包裹有多大，路有多宽 <a class="header-anchor" href="#sec-4" aria-label="Permalink to “21.4 交接的包裹有多大，路有多宽”">&#8203;</a></h2>
+<p>两张卡交接时，到底要传什么？直觉上，一个 token 在层与层之间流动的是一个 2560 维的向量，也就是 2560 个数。Strata 的交接却更大。<code>verify.hpp</code> 规定，交接缓冲区里每个 token 要放三样东西：残差 R（hc × n_embd 个数）、上一层还没写回的一份向量（n_embd 个数）、以及 hc 个注入系数。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s08" title="验证窗口与提交">S08</a> 代入模型几何 hc = 4、n_embd = 2560 <a class="strata-ref" href="/strata-inference/sources#s04" title="模型几何与形状契约">S04</a>：</p>
+<div class="equation">4 × 2560 + 2560 + 4 = 12,804 个 float ＝ 51,216 字节 / token</div>
+<p>为什么不只传 2560 个数？因为这个模型的残差本身就是 4 份 2560 维的向量，而且最后一层有一笔写回被推迟到下一层开头才做。下一阶段要“像没拆开时一样”接着算，就必须拿到这些全部。代码注释说，这样拆分是<strong>逐位一致</strong>的（bit-exact）：拆不拆开，算出的数一模一样。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s08" title="验证窗口与提交">S08</a></p>
+<p>读提示词时交接的是残差那部分：每个 token 4 × 2560 个 float，40,960 字节。按多卡文档举例用的 2048 个 token 一块，就是 2048 × 40,960 = 83,886,080 字节，约 84 MB。<span class="ev ev-code">代码事实</span>（<code>engine/src/prefill/prefill.cpp</code>）<span class="ev ev-est">教学推演</span> 引擎的自动档在多卡上最多读 8,192 个 token 一块，交接是它的 4 倍，约 336 MB，下面的结论照样成立。 生成回答时，文档说每个验证窗口交接一次，“几百 KB，经锁页内存中转”。<span class="ev ev-report">上游报告</span> 按 51,216 字节一个 token，5 个 token 的窗口约 256 KB，对得上。</p>
+<p>包裹大小知道了，还要看路有多宽。下面的专栏讲两张卡之间的路。</p>
+<aside class="primer" id="c21-interconnect">
+<h3>互连带宽：PCIe 与 NVLink</h3>
+<p>显卡插在主板的 <dfn data-term="pcie" tabindex="0">PCIe</dfn> 插槽上。PCIe 是一条串行总线，由若干条<dfn data-term="pcie-lane" tabindex="0">通道</dfn>（lane）并排组成，就像几车道的公路：“×16”是 16 条车道，“×4”是 4 条。每一代 PCIe 把单条车道的速度翻一倍。</p>
+<p>按每个方向的理论峰值算：PCIe 3.0 ×16 约 15.8 GB/s，PCIe 4.0 ×16 约 31.5 GB/s，PCIe 5.0 ×16 约 63 GB/s。插在 ×4 插槽上，就只剩四分之一。</p>
+<p><dfn data-term="nvlink" tabindex="0">NVLink</dfn> 是英伟达在显卡之间拉的专用高速线。数据中心的 H100 有 18 条 NVLink 4.0 链路，双向合计 900 GB/s，每个方向约 450 GB/s，是 PCIe 4.0 ×16 的十几倍。家用的双卡组合通常没有它，只能走 PCIe。图 21-5 把这些路放在一起比。</p>
+<figure class="fig"><svg viewBox="0 0 400 230" role="img" aria-label="图 21-5：常见互连每个方向的理论带宽。PCIe 4.0 ×4 约 7.9，PCIe 3.0 ×16 约 15.8，PCIe 4.0 ×16 约 31.5，PCIe 5.0 ×16 约 63，NVLink 4.0 约 450 GB/s">
+<text class="f-muted" fill="#5c6d66" x="10" y="16" font-size="12">每个方向的理论峰值，GB/s（条长按比例）</text>
+<text class="f-text" fill="#182f2b" x="10" y="46" font-size="12">PCIe 4.0 ×4</text>
+<rect class="f-accent" fill="#136d5a" x="120" y="34" width="3.9" height="16"/>
+<text class="f-text" fill="#182f2b" x="130" y="47" font-size="12">7.9</text>
+<text class="f-text" fill="#182f2b" x="10" y="76" font-size="12">PCIe 3.0 ×16</text>
+<rect class="f-accent" fill="#136d5a" x="120" y="64" width="7.7" height="16"/>
+<text class="f-text" fill="#182f2b" x="134" y="77" font-size="12">15.8</text>
+<text class="f-text" fill="#182f2b" x="10" y="106" font-size="12">PCIe 4.0 ×16</text>
+<rect class="f-accent" fill="#136d5a" x="120" y="94" width="15.4" height="16"/>
+<text class="f-text" fill="#182f2b" x="142" y="107" font-size="12">31.5</text>
+<text class="f-text" fill="#182f2b" x="10" y="136" font-size="12">PCIe 5.0 ×16</text>
+<rect class="f-accent" fill="#136d5a" x="120" y="124" width="30.8" height="16"/>
+<text class="f-text" fill="#182f2b" x="157" y="137" font-size="12">63</text>
+<text class="f-text" fill="#182f2b" x="10" y="166" font-size="12">NVLink 4.0</text>
+<rect class="f-warn" fill="#9e5d24" x="120" y="154" width="220" height="16"/>
+<text class="f-text" fill="#182f2b" x="346" y="167" font-size="12">450</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="198" font-size="12">NVLink 4.0：H100 的 18 条链路合计；家用双卡一般只走 PCIe</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="220" font-size="12">PCIe 每升一代翻一倍；×16 表示 16 条通道并排</text>
+</svg><figcaption>图 21-5　家用主板上的路窄得多。张量并行每层都要同步，离开 NVLink 这类高速线就很吃亏；层切分只在段与段之间交接一次，PCIe 就够用。</figcaption></figure>
+<p><span class="term-ref" data-term="bandwidth" tabindex="0">带宽</span>之外还有<dfn data-term="latency" tabindex="0">延迟</dfn>：哪怕只传一个字节，也要付一笔固定的启动和同步开销。传一次大包裹，延迟只付一次；传 96 次小包裹，延迟就付 96 次。第 5 章细讲带宽与延迟，第 1 章的<a href="/strata-inference/chapters/01-token-journey#c01-memory-hierarchy">「存储层次结构」</a>专栏有各层带宽的对比。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/PCI_Express" target="_blank" rel="noopener noreferrer">维基百科：PCI Express</a> · <a href="https://zh.wikipedia.org/zh-cn/NVLink" target="_blank" rel="noopener noreferrer">维基百科：NVLink</a> · <a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/overview.html" target="_blank" rel="noopener noreferrer">NVIDIA NCCL 文档：多卡通信概览</a></p>
+</aside>
+<p>把包裹和路放在一起算。下面的计算器比较两种分工在不同连线上的通信代价。张量并行那一行是假想的对照，Strata 并不这么做：</p>
+<figure class="fig"><svg viewBox="0 0 400 200" role="img" aria-label="图 21-6：在 PCIe 4.0 ×16 上，层切分每个窗口交接约 36 微秒，假想的张量并行约 1116 微秒；提示词一块的交接约 5.3 毫秒">
+<text class="f-muted" fill="#5c6d66" x="10" y="16" font-size="11">PCIe 4.0 ×16，每次跨卡固定延迟 10 µs，窗口 5 个 token</text>
+<text class="f-text" fill="#182f2b" x="10" y="50" font-size="12">层切分</text>
+<rect class="f-accent" fill="#136d5a" x="120" y="38" width="7.5" height="16"/>
+<text class="f-text" fill="#182f2b" x="134" y="51" font-size="12">约 36 µs</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="70" font-size="11">2 次 × (10 µs + 256 KB ÷ 31.5 GB/s)</text>
+<text class="f-text" fill="#182f2b" x="10" y="100" font-size="12">张量并行（假想）</text>
+<rect class="f-warn" fill="#9e5d24" x="120" y="88" width="230" height="16"/>
+<text class="f-on" fill="#ffffff" x="344" y="101" font-size="12" text-anchor="end">约 1116 µs</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="120" font-size="11">96 次 × (10 µs + 51 KB ÷ 31.5 GB/s)</text>
+<text class="f-text" fill="#182f2b" x="10" y="150" font-size="12">提示词一块（2048 个 token）的交接：约 5.3 ms</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="170" font-size="11">读这一块本身约 1 秒（按上游约 2,000 token/s 估算）</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="192" font-size="11">延迟是教学假设；张量并行是对照，不是 Strata 的做法</text>
+</svg><figcaption>图 21-6　层切分的通信代价小到可以忽略；张量并行的代价主要来自同步次数，每次的固定延迟被乘了 96 遍。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="link-budget"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>算式都在图上。<span class="ev ev-est">教学推演</span> 结论有两条。第一，生成回答时，层切分每个窗口的交接只要几十微秒；按上游实测每秒约 84 个 token 算，一个 token 约 12 毫秒，交接不到它的 1%。第二，读提示词时一块 84 MB 的交接，在 PCIe 4.0 ×16 上来回约 5.3 毫秒，而读这一块本身要将近 1 秒。这就是上游文档敢说“不需要 NVLink，也不需要显卡之间直接互访，插在 ×4 甚至 ×1 插槽上也能用”的底气。<span class="ev ev-report">上游报告</span></p>
+<h2 id="sec-5" tabindex="-1">21.5 每张卡只管自己那几层 <a class="header-anchor" href="#sec-5" aria-label="Permalink to “21.5 每张卡只管自己那几层”">&#8203;</a></h2>
+<p>切好层之后，每张卡还得有自己的“记忆”：每一层的 <span class="term-ref" data-term="kv-cache" tabindex="0">KV 缓存</span>或递归状态。早期的做法是每个阶段都为全部 48 层开辟状态，可它只跑其中一段。<code>session.hpp</code> 的注释把这叫“整模型大小缓冲区的老毛病”。现在每个会话只拥有 <code>[layer_lo, layer_hi)</code> 这几层的状态。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a></p>
+<p>这里有个容易出错的细节。代码里的层仍按<strong>全局</strong>序号编号，数组却只装本段的几行。所以取第 g 个 <span class="term-ref" data-term="gdn" tabindex="0">GDN</span> 层的状态时，要先减去本段第一个 GDN 层的序号 <code>gdn_ord0</code>。减错了，读到的就是另一层的状态，而且不会报错。如果某一段一个 <span class="term-ref" data-term="qsa" tabindex="0">QSA</span> 层都没有，代码仍会为它开辟一份“主”QSA 状态，因为<span class="term-ref" data-term="rope" tabindex="0">旋转位置编码</span>表等全模型共用的东西要从那里读。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a></p>
+<p>切在哪一层，也有讲究。计算一段层要占多少字节的函数 <code>session_bytes</code> 是纯算术，可以在分配任何内存之前，就给一个候选的切法“报价”。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a> 上游文档说，默认的自动模式会把两到四张卡的所有切法都试一遍（四张卡是 v0.1.40 加的），选能让各卡缓存装下最多“热门专家”的那种。启动日志会打印选择，例如“K = 19，缓存能装下 12,288 个画像条目中的 11,767 个”。<span class="ev ev-report">上游报告</span> v0.1.41 起，用原生格式的模型包时，估价前还会先测每张卡的 PCIe 带宽。缓存装不下的专家要经这张卡自己的链路搬进来。v0.1.44 起，这条链路和同一次切分里最快的那条比：慢到四分之一以下（比如 ×1 的转接卡挨着 ×16 的卡），搬一次的代价才按慢的倍数算（最多 64 倍）；差距不到 4 倍，或者几张卡的链路一样慢，就不加权。以前比的是固定的 20 GB/s，两张 Tesla T10 因此被挪错了切点，读提示词慢了 23%，生成慢了 15%。<span class="ev ev-report">上游报告</span>所以插在窄得多的插槽上的卡会少分到几层，让它的缓存尽量装下自己那几层的专家。<span class="ev ev-code">代码事实</span> 代码里还有一道门槛：某种切法下读提示词的路径启动不了（有的卡既借不出缓存给提示词缓冲，也放不下自己的缓冲），这种切法就不选；只有所有切法都启动不了时，才保留最好的那个并给出警告。<span class="ev ev-code">代码事实</span> v0.1.42 起，自动切分还避开只有一两层的段。这样的段只放得下很少的专家（12 GB 的 RTX 3060 上约 512 个），而每张卡读提示词的块都要迁就缓存最小的那张卡，大家一起被拖慢。所以选出的切法里有这样的段时，引擎在每段至少 3 层的切法里再选一次，选得出就换，并在日志里打出两种切法。<span class="ev ev-code">代码事实</span> v0.1.45 起，两张卡时先多试一步：按每张卡能放专家的空间占比，给每段定一个最少层数，再选一次；选不出，才退回“每段至少 3 层”的规则。原因是 3 层的规则会停在自己的边上：一张卡只分到 3 层，大半显存空着；另一张卡揽下几乎全部的层，读提示词的流水线只能等它。<span class="ev ev-code">代码事实</span>（<code>engine/src/program/generate.cpp</code>）上游在两张人为做成不对等的 RTX A4000 上测（IQ3_XXS，14.5K 的提示词，5 组交替对比），读提示词从每秒 945 个 token 提到 1,441 个（+52%），生成从 50.2 提到 65.9（+31%）；对等的两张卡和三张卡以上不受影响。v0.1.45 的文档写过旧规则选 K = 3、新规则选 K = 20；v0.2.9 的文档只留下表格。<span class="ev ev-report">上游报告</span></p>
+<p>最后是存档。第 20 章讲会话<span class="term-ref" data-term="snapshot" tabindex="0">快照</span>。读提示词时，前一张卡往往比后一张卡领先一块甚至更多。如果在某个时刻把两张卡的状态直接拼起来，拼出的是“前半段读到第 3 块、后半段读到第 2 块”的怪物，见图 21-7。</p>
+<figure class="fig"><svg viewBox="0 0 400 200" role="img" aria-label="图 21-7：读提示词时 GPU A 领先 GPU B 一块。直接拼两张卡的当前状态会得到不一致的存档；正确做法是每张卡读完同一块时各存一份">
+<text class="f-muted" fill="#5c6d66" x="8" y="16" font-size="12">某一时刻两张卡的进度</text>
+<text class="f-text" fill="#182f2b" x="8" y="48" font-size="12">GPU A</text>
+<rect class="f-accent" fill="#136d5a" x="64" y="30" width="70" height="26" rx="3"/>
+<rect class="f-accent" fill="#136d5a" x="140" y="30" width="70" height="26" rx="3"/>
+<rect class="f-accent" fill="#136d5a" x="216" y="30" width="70" height="26" rx="3"/>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="292" y="30" width="70" height="26" rx="3"/>
+<text class="f-on" fill="#ffffff" x="99" y="48" font-size="12" text-anchor="middle">第 1 块</text>
+<text class="f-on" fill="#ffffff" x="175" y="48" font-size="12" text-anchor="middle">第 2 块</text>
+<text class="f-on" fill="#ffffff" x="251" y="48" font-size="12" text-anchor="middle">第 3 块</text>
+<text class="f-text" fill="#182f2b" x="327" y="48" font-size="12" text-anchor="middle">第 4 块</text>
+<text class="f-text" fill="#182f2b" x="8" y="92" font-size="12">GPU B</text>
+<rect class="f-accent" fill="#136d5a" x="64" y="74" width="70" height="26" rx="3"/>
+<rect class="f-accent" fill="#136d5a" x="140" y="74" width="70" height="26" rx="3"/>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="216" y="74" width="70" height="26" rx="3"/>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="292" y="74" width="70" height="26" rx="3"/>
+<text class="f-on" fill="#ffffff" x="99" y="92" font-size="12" text-anchor="middle">第 1 块</text>
+<text class="f-on" fill="#ffffff" x="175" y="92" font-size="12" text-anchor="middle">第 2 块</text>
+<text class="f-text" fill="#182f2b" x="251" y="92" font-size="12" text-anchor="middle">第 3 块</text>
+<text class="f-muted" fill="#5c6d66" x="327" y="92" font-size="12" text-anchor="middle">第 4 块</text>
+<text class="f-warn" fill="#9e5d24" x="8" y="128" font-size="12">错误：此刻直接拼，A 在第 3 块末，B 在第 2 块末</text>
+<text class="f-text" fill="#182f2b" x="8" y="152" font-size="12">正确：每张卡读完同一块时，各存自己那一份</text>
+<text class="f-muted" fill="#5c6d66" x="8" y="172" font-size="12">Strata 用 on_stage_chunk 回调在这个时刻取状态</text>
+<text class="f-muted" fill="#5c6d66" x="8" y="192" font-size="12">高亮 = 已读完；浅底 = 正在读；空框 = 还没轮到</text>
+</svg><figcaption>图 21-7　两张卡的进度不同步。存档必须对齐到同一块的末尾，各卡在自己读完那一块时各存一份，不能在某个时刻把两边的“当前状态”拼起来。</figcaption></figure>
+<p>Strata 的做法是给每个阶段一个回调 <code>on_stage_chunk</code>：每张卡读完一块、自己的状态正好停在这块末尾时，调用它。注释写明，前面的阶段在最后阶段报告时“已经领先一块或更多”，所以提示词中途的存档要在这里取各阶段的那一份。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a></p>
+<h2 id="sec-6" tabindex="-1">21.6 动手：找气泡，也想想该不该加卡 <a class="header-anchor" href="#sec-6" aria-label="Permalink to “21.6 动手：找气泡，也想想该不该加卡”">&#8203;</a></h2>
+<p>本章没有单独的实验页，两个交互图就是实验台。建议这样玩：</p>
+<ol>
+<li>在「双卡流水线」里固定 a = 4、b = 5，把块数从 1 拉到 8，记下每次的总时间，验证 5N + 4。再把搬运时间调到 1 ms，按“只算一个 token”，看双卡为什么反而比单卡慢。</li>
+<li>把 a、b 拉得很不平衡（比如 2 和 8），看快的那张卡空等多久。再把两个数对调：总时间一点没变，因为这个模型里 a 和 b 是对称的。真实的两段并不对称：最后一张卡还要跑输出头、草稿层和验证，读提示词的每一块都要等它（v0.1.44 起，RDNA4 开着流水线解码时，草稿层挪到了第一张卡）。所以 v0.1.41 起，服务端在自动切分时会自己给卡排序，把更快的卡（计算单元数 × 最高频率更大的那张）放到最后；手动写了切点，或者在配置里写 <code>"gpu_order": "as_given"</code>，就保持你写的顺序。<span class="ev ev-code">代码事实</span> v0.2.2 起，配置里有角色（<code>gpu_roles</code>）时，服务端也不再自己排序，按角色排：Main 在最后。<span class="ev ev-code">代码事实</span> v0.1.42 起又多了两种不挪的情况：几张卡的速度分数相差不到 5%，当作同一种卡；更快的那张卡总显存比原来排在最后的卡小，也不挪，因为最后一段要放输出头、草稿层和验证，挪到小卡上会挤掉专家缓存。<span class="ev ev-code">代码事实</span> 报告这个问题的用户，12 GB 的卡被排到最后，专家缓存只剩 3 GiB，生成从每秒约 58 个 token 降到 44 个。<span class="ev ev-report">上游报告</span> v0.1.45 的多卡文档讲“用哪些卡、按什么顺序”的那一段，留着“把最快的卡放第一位”的旧建议，和代码相反。v0.2.9 的文档改成了“更快的卡放最后”，和代码一致。<span class="ev ev-report">上游报告</span></li>
+<li>在「交接一次要多久」里换几种连线、改延迟，看张量并行和层切分的差距主要来自字节，还是来自次数。</li>
+</ol>
+<p>上游文档还给了几条实用经验，可以拿模拟器的结论去理解。<span class="ev ev-report">上游报告</span></p>
+<ul>
+<li><strong>别拉一张慢很多的卡凑数。</strong>在 5080 加 3090 上再加一张 RTX 2080 Ti，生成速度反而降到每秒 68（故事）和 90（代码）个 token。每多一张卡，每个窗口就多一轮交接和等待。</li>
+<li><strong>一张卡放得下，就别拆。</strong>0.1.31 版加了一个可选开关：第一张卡能装下全部画像专家和上下文时，干脆只用它。在 R9700 32 GB 加 RX 9070 XT 上跑 Coder 模型，打开后 4K 提示词从每秒 1,244 提到 1,776 个 token，生成从约 51 提到约 60；16K 提示词则慢了约 5%。</li>
+<li><strong>老卡要走实验路径。</strong>多卡文档的“限制”一节写：每张卡都要求计算能力 7.5 以上（RTX 20 系列及更新），除非改用 CUDA 12 引擎。用 <code>--gpus</code> 点名后，Pascal 和 Volta 卡（P100、P40、GTX 10、V100）能加入，跑实验性的 CUDA 12 引擎；有一份社区报告用两张 Tesla P40 跑通了层切分。<span class="ev ev-report">上游报告</span> v0.1.39 加了这个引擎；讲老卡的文档还说，V100 和 RTX 30、40 共用一个模型时，两张卡都跑它。老卡文档现在写：维护者手上有一块 Tesla P100，在它上面测；其余路径只验证了能编译、<span class="term-ref" data-term="unit-test" tabindex="0">单元测试</span>能过。v0.1.40 的发布说明里，P100（sm_60）在 3 种<span class="term-ref" data-term="quantization" tabindex="0">量化</span>上测得 10/10 一致。速度也要看版本：sm_61 的卡（P40、GTX 10 系）从 v0.1.40.2 起生成速度掉了一半，v0.1.40.4 才修好。<span class="ev ev-report">上游报告</span> Volta 仍没有维护者的真卡：v0.1.41 收进了贡献者为 V100 写的生成内核，要设 <code>STRATA_SM70_TABLE=1</code> 才会用上，v0.2.9 里仍是这样；v0.2.28 的 V100 文档写，单卡或全是 sm_70 的运行默认打开这张表（<code>STRATA_SM70_PERF=0</code> 关掉）。<span class="ev ev-report">上游报告</span> “支持哪些卡”要看版本，也要看这块卡有没有人真测过。</li>
+</ul>
+<div class="recap"><h3>记住这三点</h3><ol>
+<li>多卡有三种分法：层切分（流水线并行）、张量并行、请求并行。Strata 用层切分，因为它跨卡沟通最少，家用 PCIe 就够。</li>
+<li>一个 token 的层必须一层接一层算，层切分不会让它变快。双卡带来的是能多缓存一倍的专家，以及读提示词时两张卡错开干活：总时间 = a + b + (N − 1) × max(a, b)。同时服务几段对话时，v0.1.41 起默认让每张卡各处理一组请求，提高的是总吞吐。</li>
+<li>交接的是完整的数学状态：生成时每个 token 51,216 字节，读提示词时 2,048 个 token 的一块约 84 MB。字节不多，次数很少，所以通信代价很小；存档要对齐到每张卡读完同一块的时刻。</li>
+</ol></div>
+<div class="myth"><p><strong>常见误解：“插两张显卡，生成速度就翻倍。”</strong></p>
+<p>同一个 token 的层有先后依赖，两张卡只能轮流算。上游实测里，5080 加 3090 的生成速度和 5080 单卡基本持平；再加一张 2080 Ti 反而更慢。双卡能提速，靠的是多出来的显存让 CPU 少算专家，以及读长提示词时的流水线，不是“两份<span class="term-ref" data-term="compute-throughput" tabindex="0">算力</span>叠加”。<span class="ev ev-report">上游报告</span> 同时服务几段对话时是另一回事。v0.1.41 起，层切分加上 <code>--batch</code>，默认就是 <code>--batch-groups auto</code>：请求分成几组，每张卡同时处理不同的一组。它提高的是所有对话加起来的总吞吐，不是单个回答的速度；<code>--batch-groups 1</code> 关掉它。<span class="ev ev-code">代码事实</span> 这个默认几经反复：v0.2.1 到 v0.2.6，两张 NVIDIA 卡改成默认一组串行；v0.2.7 又改回流水线，因为串行在两路和四路对话时更慢。两张 RTX A6000 上两路对话 +17%（每秒 125.7 对 107.4 个 token），四路 +22%（171.4 对 141.0）。<code>STRATA_BATCH_GROUPS_NV_SERIAL=1</code> 或 <code>STRATA_DEFAULTS=026</code> 换回串行。<span class="ev ev-report">上游报告</span> 以上是 CUDA 和 <span class="term-ref" data-term="hip" tabindex="0">HIP</span> 引擎的默认。Intel Arc 的引擎默认只跑一组，只有两张 B 系列显卡、槽位数是不小于 8 的偶数时才默认两组。<span class="ev ev-code">代码事实</span> 批处理文档的表里还留着 0.2.1 的旧默认提议，以代码和发布说明为准。<span class="ev ev-report">上游报告</span> 一个批处理窗口以前最多装 8 行。v0.2.8 起，AMD 的 HIP 引擎能装 16 行（构建选项 <code>STRATA_WINDOW_MAX_T</code>），CUDA、Intel 和 Mac 仍是 8 行；上游还为 4 张 R9700 配了一套默认设置（32 个槽位、4 组、切点 13,26,39），只填你没设的项，<code>"four_card_profile": false</code> 关掉。<span class="ev ev-code">代码事实</span></p></div>
+<details class="deep"><summary>深入一层：交接契约、<span class="term-ref" data-term="double-buffering" tabindex="0">双缓冲</span>协议与怎样评估双卡收益</summary>
+<h3>交接为什么必须是 12,804 个数</h3>
+<p><code>Verifier::set_stage</code> 的注释写明：交接里每个 token 有残差 R（hc × n_embd）、最后一层尚未写回的向量 bo（n_embd）和 inject（hc）；下一阶段在读第一层时把这笔写回“折进去”，和不拆分的窗口做法完全一样，所以拆分是逐位一致的。两个指针都必须是设备可见的内存（映射的锁页内存；两个阶段在两张卡上时还要是 portable 的）。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s08" title="验证窗口与提交">S08</a> 交接<span class="term-ref" data-term="floating-point" tabindex="0">浮点数</span>的个数由 <code>handoff_floats</code> 给出，公式就是 <code>hc*n_embd + n_embd + hc</code>。<a class="strata-ref" href="/strata-inference/sources#s08" title="验证窗口与提交">S08</a></p>
+<p>只传 2560 维的“隐藏状态”会丢掉其余三份残差和那笔推迟的写回。结果不会崩溃，只会悄悄算错。教训是：跨设备的通信格式必须反映完整的数学契约，不能凭“隐藏维度是 2560”随手删减。上游还提供了一个检查用的模式：<code>--layer-split K --split-device 0</code> 让两个阶段跑在同一张卡上，专门用来验证交接逐位一致，它不是提速模式。<span class="ev ev-report">上游报告</span></p>
+<h3>双缓冲的交接协议</h3>
+<p><code>prefill.cpp</code> 里，前一阶段在初始化时用 <code>cudaHostAlloc(..., cudaHostAllocPortable)</code> 分配两块锁页内存，每块能放一整块提示词的残差行（chunk × D × 4 字节，D = 4 × 2560）。<span class="ev ev-code">代码事实</span> 每读完一块，它依次做四件事：</p>
+<ol>
+<li>把残差行从显存拷进当前这块交接缓冲区，并等拷贝完成；</li>
+<li>调用 <code>on_stage_chunk</code>，此时本阶段的状态正好停在这块末尾；</li>
+<li>等下一阶段把上一块读完（这样它不会再读即将被覆盖的那块缓冲区）；</li>
+<li>在另一个线程上启动下一阶段读这一块，然后换到另一块缓冲区，继续读下一块。</li>
+</ol>
+<p>设前一阶段每块耗时 a′（含拷出），后一阶段每块耗时 b′（含拷入）。第 3 步意味着：前一阶段开始读第 c+1 块的时刻，等于后一阶段开始读第 c 块的时刻。由此可以推出：后一阶段相邻两块的开始时间相差 max(a′, b′)，第一块在 a′ 时开始，最后一块在开始后 b′ 结束，所以总时间 = a′ + b′ + (N − 1) × max(a′, b′)。a′ = 4、b′ = 5、N = 8 时是 44 ms，逐块串行是 72 ms。<span class="ev ev-est">教学推演</span> 本章模拟器用的就是这个模型，并在 <code>tests/viz-21.test.cjs</code> 里逐块检查了依赖和缓冲区规则。</p>
+<p>三张卡以上时，v0.1.39 改了第 3 步的等法。以前，下一阶段读完一块后，还要等它自己的下一阶段，等待会一路传到最后一张卡。现在每个阶段只等它的<strong>直接</strong>后继：中间的阶段把块交出去就返回，整段提示词读完时再统一收尾。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a> 上游在 4 张 RTX 3060 上测到读题快了 10%–28%。<span class="ev ev-report">上游报告</span> 两张卡时没有中间阶段，流水线和原来一样。</p>
+<p>如果每块的搬运也占用关键资源，它就该算进 a′ 或 b′，不能当它不存在。PCIe 能否让两张卡直接互访、是否要绕道内存、主板拓扑和跨 NUMA 节点，都会改变这个数。Strata 选了最保守的路：全部经内存中转，不依赖显卡互访。</p>
+<h3>全局序号与“没有 QSA 层的一段”</h3>
+<p>会话状态的注释说明：<code>qsa_states</code> 和 <code>gdn_state</code> 保持全局序号，数组只是行数变少，所以每层的使用者要减去 <code>gdn_ord0</code>；原来写成 <code>qsa_states[0]</code> 的全模型级用法（共享的 RoPE 表、prefill 暂存身份、MTP 借用的 rope）改为读 <code>qsa_states[primary]</code>；一段里没有 QSA 层时仍开辟一份主状态。默认的全范围开辟和旧的整模型开辟逐字节相同。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a> 测试要专门覆盖“某段没有 QSA 层”“切点落在第 1 层附近”这类边界。</p>
+<h3>存档必须属于同一个边界</h3>
+<p><code>on_stage_chunk</code> 的契约是：每个阶段读完一块、自己的流已同步、状态停在这块末尾时调用；最后阶段在 <code>on_chunk</code> 之前调用；它运行在该阶段自己的线程上，当前设备也是该阶段的卡。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a> 上游文档补充：会话存档会保存并恢复每张卡的状态，提示词中途的存档由每张卡在读完那一块时各存自己的部分。<span class="ev ev-report">上游报告</span> 反过来说，等最后一张卡报告完成后再去抓前一张卡的“当前状态”，得到的是更靠后的某一块，存档就不一致了。</p>
+<h3>怎样判断双卡快在哪</h3>
+<p>“双卡比单卡快”不能直接说明“流水线效率很高”。多出来的显存会提高专家<span class="term-ref" data-term="hit-rate" tabindex="0">命中率</span>、减少 CPU 计算，这可能才是主要收益。要分开测：各卡的专家命中率、CPU 池的工作量、交接耗时、每个阶段的耗时。上游的自动拆分本身也说明了重点：它挑的是“缓存装下最多热门专家”的切法。<span class="ev ev-report">上游报告</span> 预测的窗口时间相同时（比如几张卡能把模型整个放下），代码选最慢那一段最快、也就是最均衡的切法，因为读提示词是流水线，速度由最慢的一段决定。<span class="ev ev-code">代码事实</span> 代码注释记录，在 4 张 R9700 上读 32K 提示词，不均衡的切法每秒 1,750 个 token，均衡的切法 2,780 个，生成速度和输出都一样。<span class="ev ev-report">上游报告</span> 多卡文档写的是另一条平局规则“让最满的那张卡留出最多空间”，和 CUDA / HIP 的代码不一致；以代码为准。v0.1.44 起，Intel 版的代码改用了文档这条规则：预测时间相差不到 0.2% 的切法里，选最紧那张卡余量最多的，因为 Intel 卡装满后会把缓冲挪到系统内存。<span class="ev ev-code">代码事实</span>（<code>engine/sycl/src/program/generate.cpp</code>）发布说明把这条写成“Intel 和 NVIDIA 的双卡切分”，可 CUDA / HIP 的代码没改，提交说明也这么写。</p>
+<h3>还没覆盖或有条件的情况</h3>
+<ul>
+<li>Windows 和 WSL2 的 WDDM 驱动下，只把 8 GiB 的专家区域锁页，其余经锁页暂存环流式传输；Linux 驱动没有这个上限。<span class="ev ev-report">上游报告</span></li>
+<li>v0.2.14 以前，每张卡默认都要放一份稠密权重（v0.1.39 起可以用 <code>STRATA_STAGE_TRIM=1</code> 只加载本段的层）和自己的提示词缓冲（多卡文档按 2048 块算，每张约 1.5 GB），所以小于 8 GB 的卡不建议一起用；不支持英伟达和 AMD 显卡混用。<span class="ev ev-report">上游报告</span> 不过代码里，层切分默认在读题时向各卡的专家缓存借这块空间，每张卡自带缓冲要设 <code>STRATA_SPLIT_OWN</code> 才打开。<span class="ev ev-code">代码事实</span>（<code>engine/src/program/generate.cpp</code>）v0.2.9 的多卡文档调优表也这样写（v0.1.45 的文档里就有这一行），可它的“每张卡持有什么”和“限制”两节仍写每张卡有自己的提示词缓冲，说法没跟上。<span class="ev ev-report">上游报告</span></li>
+<li>只有一块的提示词，两个阶段只能先后读，总有一张卡闲着。v0.1.39 加了可选的 <code>STRATA_PREFILL_HELP=1</code>：闲着的卡经自己的 PCIe 搬一部分专家，算完再把结果送回。上游在两张 RTX 3090 上测，1.1K 的提示词从每秒 496 个 token 提到 723 个；约 3.3K 以上不再分担，因为那时两个阶段已经能重叠。它的舍入和默认路径不同，输出不逐位相同，所以要手动打开。<span class="ev ev-report">上游报告</span></li>
+<li>Strata 还有另一种双卡模式 <code>--peer-device</code>：第二张卡只当专家缓存，激活值和结果经 NVLink 或其他显卡互访通道往返。v0.1.41 起，两张卡不能直接互访时，读提示词时的分担也可以改走锁页的主机内存，但输出不再逐位相同。它和 <code>--layer-split</code> 互斥，两者只能选一个。<span class="ev ev-report">上游报告</span></li>
+<li>验收不能只在理想的双卡拓扑上跑通一次。还要测取消请求、极短的最后一块、第二张卡出错、显卡互访不可用，再把结果与单卡逐字节比较。比较之前，两边的请求都要写 <code>"temperature": 0</code>：v0.1.45 起，请求没写<span class="term-ref" data-term="sampling" tabindex="0">采样</span>参数时，服务端用模型卡推荐的采样参数（模型卡是模型发布方写的说明页），没带种子时引擎拿时钟当种子，两次运行本来就不同（第 20 章）。<span class="ev ev-code">代码事实</span>（<code>terminal/serve/server.py</code>、<code>engine/src/program/generate.cpp</code>）采样请求要可复现，还得加 <code>--adapt-every 100000</code>：默认的自适应缓存层会让采样结果每次不同。<span class="ev ev-report">上游报告</span> 还要注意几项默认设置在单卡和层切分上不一样。v0.1.42 到 v0.2.16，服务模式默认打开“路由尾部跳过”（第 18 章）：每一段按自己显存里有哪些专家，决定跳过哪些排名靠后、又没命中的专家；显存里已装下九成以上专家时（AMD 显卡做层切分时是六成）它干脆不开，专家是 NVFP4 格式时也默认不开。单卡和层切分显存里的专家不同，跳过的也不同，所以那几个版本里两边都要设 <code>STRATA_ROUTE_TAIL_SKIP=0</code>；v0.2.17 起它默认关闭，不必再设。单卡这一侧还有两项层切分不开的默认：v0.1.41 起，一张 NVIDIA 卡读短提示（小于 1,024 token 的块）时，CPU 分担一部分专家，末几位会变；v0.1.42 起，解码开头的窗口里按实测重定 PCIe 份额，最多改三次（第 48 个窗口后第一次，再隔 96、96 个窗口）。所以单卡那一侧还要设 <code>STRATA_PREFILL_CPU_SHARE=0</code>，并用 <code>--pcie-frac</code> 固定份额，否则比出来的差别不是交接造成的。<span class="ev ev-code">代码事实</span> v0.2.24 起，Qwen 引擎的 <code>--deterministic</code> 一个开关固定这类由计时决定的分叉；上游只在一块 RTX A6000 上测过它，层切分没有测（完整配方见<a href="/strata-inference/chapters/26-correctness-testing#sec-6">第 26 章</a>）。<span class="ev ev-report">上游报告</span></li>
+</ul>
+</details>
+<div class="strata-card strata-sources"><p class="strata-label">本章源码与资料</p><p class="strata-hint">链接固定到本版 SHA 的相关阅读窗口；接口事实不等于全路径运行验证。</p><ul><li><a href="/strata-inference/sources#s01"><code>S01</code> 项目定位与使用边界</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s04"><code>S04</code> 模型几何与形状契约</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s08"><code>S08</code> 验证窗口与提交</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s12"><code>S12</code> 分块预填充接口</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s13"><code>S13</code> 序列状态与执行顺序</a><span class="strata-kind">代码</span></li></ul></div><h2 id="quiz" tabindex="-1">检查理解 <a class="header-anchor" href="#quiz" aria-label="Permalink to “检查理解”">&#8203;</a></h2><p class="strata-hint">3 道自测公开附解析，适合学习反馈，不作为保密考试。先自己选，再展开答案。</p><div class="strata-quiz"><p><strong>1. 前一张卡算自己那段层要 4 ms，后一张要 5 ms，不计搬运。只生成一个 token，最快要多久？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 5 ms</li><li><span class="strata-letter">B.</span> 9 ms</li><li><span class="strata-letter">C.</span> 4.5 ms</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 同一个 token 必须先走完前一张卡的层，才能进入后一张卡，两段只能先后算：4 + 5 = 9 ms。两张卡没法同时帮同一个 token。</p></details></div><div class="strata-quiz"><p><strong>2. 还是 4 ms 和 5 ms，提示词切成 8 块，两张卡错开读，大约要多久？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 44 ms</li><li><span class="strata-letter">B.</span> 72 ms</li><li><span class="strata-letter">C.</span> 40 ms</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>A.</strong> 慢的那张卡定节拍：总时间 = 4 + 5 + (8 − 1) × 5 = 44 ms。72 ms 是逐块串行；40 ms 忽略了开头的填充气泡。</p></details></div><div class="strata-quiz"><p><strong>3. Strata 的双卡模式为什么不需要 NVLink？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 每个验证窗口只跨卡交接一次，数据只有几百 KB</li><li><span class="strata-letter">B.</span> 它把每一层的矩阵拆到两张卡上同时算</li><li><span class="strata-letter">C.</span> 两张卡各自服务不同的用户，互不通信</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>A.</strong> Strata 用层切分：一个 token 每个验证窗口跨卡一次，每个 token 51,216 字节，经内存中转，PCIe 就够。每层都要同步的是张量并行，那才需要快速互连。</p></details></div><h2 id="open-problem" tabindex="-1">开放题 · 把条件说完整 <a class="header-anchor" href="#open-problem" aria-label="Permalink to “开放题 · 把条件说完整”">&#8203;</a></h2><p>朋友说：“我插了第二张显卡，读提示词快了 20%，说明层切分的流水线效率很高。”这个推理哪里不严谨？你会怎样测？</p><details class="strata-answer"><summary>参考论证与评分要点</summary><p>多出来的显存能多缓存专家，减少 CPU 计算，这本身就能提速，和流水线无关。要分开测：每张卡的专家命中率、CPU 池的工作量、交接耗时、每个阶段每块的耗时。再用 a + b + (N − 1) × max(a, b) 估算纯流水线的理论收益，和实测对比；也可以对比“一张卡放得下时不拆分”的结果（上游的 split_skip_if_fits 开关），看容量和流水线各占多少。</p></details>
+</div>

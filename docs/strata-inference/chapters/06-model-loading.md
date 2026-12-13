@@ -1,0 +1,210 @@
+---
+# 由 scripts/import-strata-textbook.py 从上游教材（0edfde0）生成，请勿手改
+title: "第 6 章 · 模型加载：从文件到可信的张量"
+description: "打开文件、读进内存、证明字节没错，是三件不同的事。"
+pageClass: strata-book
+outline: [2, 2]
+---
+
+# 第 6 章 · 模型加载：从文件到可信的张量
+
+<div class="strata-body" v-pre>
+<p class="strata-deck">打开文件、读进内存、证明字节没错，是三件不同的事。</p><p class="strata-meta">II · 模型与状态 · 核心 · 关联课程：操作系统、软件工程、数据结构</p><div class="strata-goals"><p class="strata-label">学习后，你应能做到</p><ol><li>说清 mmap、缺页和页缓存的关系，解释为什么“映射成功”不等于“数据已在内存”</li><li>写出不会溢出的区间检查 o ≤ F 且 n ≤ F − o，并说明加法写法会被怎样骗过</li><li>区分校验和与密码学哈希，说出 Strata 在哪些环节核对字节</li></ol><p class="strata-prereq">先修建议：第 1 章的存储层次；第 3 章的数组与形状；第 4 章的量化格式（知道“每个数占几位”即可）。</p></div><div class="hook"><span class="eyebrow">你可能注意到过</span>
+<p>同一个大文件，第一次打开要转好一会儿，第二次却几乎瞬间就好。还有一件更怪的事：用 <code>mmap</code> “打开”一个 30 GB 的模型文件，函数眨眼就返回了，可此刻一个字节都还没从硬盘读出来。</p>
+<p>模型文件是一大块字节。引擎要的是一个个形状、类型都对得上的<span class="term-ref" data-term="tensor" tabindex="0">张量</span>。这一章讲中间那段路：文件里装着什么，“打开”和“读进内存”为什么是两回事，以及引擎怎样证明读到的字节，正是它以为的那些字节。</p></div>
+<p class="tldr"><strong>一句话：</strong>模型文件要闯三关才能变成能用的张量：读懂目录，证明每个张量都完整地落在文件里，让字节真正进到内存。每一关出错都可能“悄无声息”，所以 Strata 在每一关都主动检查，宁可拒绝启动，也不带着错的字节去算。</p>
+<h2 id="sec-1" tabindex="-1">6.1 模型文件里装了什么 <a class="header-anchor" href="#sec-1" aria-label="Permalink to “6.1 模型文件里装了什么”">&#8203;</a></h2>
+<p>把模型文件想成一本书。封面写着书名和版本；接着是目录，告诉你每一章从第几页开始；最后才是正文。Strata 读的是 <dfn data-term="gguf" tabindex="0">GGUF</dfn> 格式，这是 llama.cpp 生态里常用的模型文件格式，结构正是这样，见图 6-1。</p>
+<figure class="fig"><svg viewBox="0 0 400 318" role="img" aria-label="图 6-1：GGUF 文件从头到尾依次是标记与版本、计数、元数据、张量目录、对齐填充和数据区">
+<rect class="f-soft" fill="#e5f1df" x="40" y="8" width="320" height="34" rx="8"/>
+<text class="f-text" fill="#182f2b" x="200" y="30" font-size="13" text-anchor="middle">① 开头 4 字节“GGUF”，再写版本号 3</text>
+<rect class="f-soft" fill="#e5f1df" x="40" y="50" width="320" height="34" rx="8"/>
+<text class="f-text" fill="#182f2b" x="200" y="72" font-size="13" text-anchor="middle">② 有多少个张量、多少条元数据</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="40" y="92" width="320" height="50" rx="8"/>
+<text class="f-text" fill="#182f2b" x="200" y="112" font-size="13" font-weight="600" text-anchor="middle">③ 元数据：一条条“键 = 值”</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="131" font-size="12" text-anchor="middle">general.architecture = qwen4exp，层数 = 48 …</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="40" y="150" width="320" height="50" rx="8"/>
+<text class="f-text" fill="#182f2b" x="200" y="170" font-size="13" font-weight="600" text-anchor="middle">④ 张量目录：每个张量一行</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="189" font-size="12" text-anchor="middle">名字 · 维度数 · 形状 · 数据类型 · 偏移</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="40" y="208" width="320" height="28" rx="8"/>
+<text class="f-muted" fill="#5c6d66" x="200" y="226" font-size="12" text-anchor="middle">⑤ 填充到对齐边界（默认 32 字节）</text>
+<rect class="f-accent" fill="#136d5a" x="40" y="244" width="320" height="64" rx="8"/>
+<text class="f-on" fill="#ffffff" x="200" y="270" font-size="13" font-weight="600" text-anchor="middle">⑥ 数据区：所有张量的字节</text>
+<text class="f-on" fill="#ffffff" x="200" y="291" font-size="12" text-anchor="middle">目录里的“偏移”从这里开始数</text>
+</svg><figcaption>图 6-1　GGUF 文件先放目录，再放数据。引擎先读懂目录，再按目录去数据区取字节；目录本身也可能写错，所以每一项都要核对。</figcaption></figure>
+<p><dfn data-term="metadata" tabindex="0">元数据</dfn>是“关于数据的数据”，比如模型叫什么架构、有几层。<dfn data-term="tensor-directory" tabindex="0">张量目录</dfn>给每个张量登记五样东西：名字、维度数、每一维多长、用什么数据类型存、从数据区第几个字节开始。</p>
+<p>Strata 的 GGUF 读取器一打开文件就开始核对。<span class="ev ev-code">代码事实</span> 开头 4 个字节必须是“GGUF”，版本必须是 3。元数据里的架构是 <code>qwen4exp</code> 时，读取器从元数据读出二十来个尺寸，再和内核编译时写死的那套形状逐项比较，比如层数 48、宽度 2560、<span class="term-ref" data-term="attention" tabindex="0">注意力</span>头 24、KV 头 2。任何一项不符，它报出具体是哪个键、文件里写的值、内核要求的值，然后拒绝运行（<code>gguf_reader.hpp</code> 第 515–520、856–1065 行）。<a class="strata-ref" href="/strata-inference/sources#s04" title="模型几何与形状契约">S04</a> 唯一的例外是每层一项的 <code>attention.compress_ratios</code> 列表全是 0。v0.1.45 起，读取器把它当成转换工具留下的占位，按没写处理，在日志里说一声，再用编译时的值；列表里只要有一项不是 0，仍然逐项核对（第 968–1006 行）。 内核只为这一种形状编译，“差不多能跑”比直接报错更危险。v0.1.44 起，读取器还认识另一个模型家族 Qwen3.6-35B-A3B（架构名 <code>qwen35moe</code>）。在 NVIDIA 和 AMD 的版本上（AMD MI50 的 gfx906 版本除外），程序一启动就把这类文件交给另一条专门的引擎路径（<code>generate.cpp</code> 第 3964–3980 行）。Hy4-Flash（架构名 <code>hy_v4_flash</code>）同样走专门的引擎路径，只在 NVIDIA 的 <span class="term-ref" data-term="cuda" tabindex="0">CUDA</span> 版本里。本书讲的是 <code>qwen4exp</code> 这一条。v0.2.4 到 v0.2.13 另有 DeepSeek-V4.1-Flash 的引擎包 <code>strata-dsv41</code>（v0.2.14 起移除），本书不讲，见 <a href="/strata-inference/deepseek/overview">DeepSeek 专栏</a>。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/release-notes-0.2.4.md#L69" target="_blank" rel="noopener noreferrer">v0.2.4 发布说明</a>）</p>
+<p>知道了形状和类型，就能算出一个张量占多少字节。Strata 的主力格式 Q2_0 把 64 个数打包进 18 个字节，相当于每个数 2.25 bit。<span class="ev ev-code">代码事实</span>（<code>gguf_reader.hpp</code> 第 141–143、247–250 行）一个 2560 × 640 的<span class="term-ref" data-term="expert" tabindex="0">专家</span>矩阵有 1,638,400 个数，也就是 25,600 个块，占 25,600 × 18 = 460,800 字节。一个专家有三个这样的矩阵，合计 1,382,400 字节，正好等于源码里写死的专家大小。<span class="ev ev-est">教学推演</span><a class="strata-ref" href="/strata-inference/sources#s06" title="专家来源与所有权">S06</a></p>
+<h2 id="sec-2" tabindex="-1">6.2 “打开”不等于“读进来”：mmap 与页缓存 <a class="header-anchor" href="#sec-2" aria-label="Permalink to “6.2 “打开”不等于“读进来”：mmap 与页缓存”">&#8203;</a></h2>
+<p>读文件有两种思路。第一种是“复印”：调用 <code>read</code>，操作系统把指定的字节拷进你准备好的内存。第二种是“借阅证”：调用 <code>mmap</code>，操作系统给你一段地址，说“这段地址就代表那个文件”，至于字节什么时候真的从硬盘搬上来，等你用到再说。</p>
+<aside class="primer" id="c06-mmap-page-cache">
+<h3>文件、内存映射与页缓存</h3>
+<p><dfn data-term="file" tabindex="0">文件</dfn>是硬盘上一串有名字的字节。程序不能直接对硬盘做加减乘除，数据必须先进内存。操作系统管理内存的单位叫<dfn data-term="page" tabindex="0">页</dfn>，常见大小是 4 KiB。</p>
+<p><dfn data-term="mmap" tabindex="0">内存映射</dfn>（mmap）把一个文件“挂”到进程的地址空间上：地址 base + i 就对应文件的第 i 个字节。映射建立时，操作系统只登记了对应关系，并不读数据。程序第一次访问某一页时，硬件发现这页还不在内存里，触发<dfn data-term="page-fault" tabindex="0">缺页</dfn>。操作系统接手，从硬盘把这一页读进来，再让程序接着执行。程序自己完全察觉不到这次停顿，只是那一下变慢了。</p>
+<p>读进来的页不会马上丢掉，而是留在<dfn data-term="page-cache" tabindex="0">页缓存</dfn>里。同一个文件再被访问，直接从内存拿，这就是“第二次打开快得多”的原因。内存紧张时，操作系统会把一段时间没用的干净页回收，以后要用再从硬盘读。专栏后的图 6-2 画出了这三层关系。</p>
+<p>和本章的关系：Strata 读 GGUF 文件头用的是 mmap，在低内存模式下读专家一般也用 mmap（例外见 6.3 节）。所以“映射成功”只说明地址准备好了，不说明数据已经在内存里，更不说明以后访问不会卡在硬盘上。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/内存映射文件" target="_blank" rel="noopener noreferrer">维基百科：内存映射文件</a> · <a href="https://zh.wikipedia.org/zh-cn/页缺失" target="_blank" rel="noopener noreferrer">维基百科：页缺失</a> · <a href="https://en.wikipedia.org/wiki/Page_cache" target="_blank" rel="noopener noreferrer">Wikipedia: Page cache</a> · <a href="https://man7.org/linux/man-pages/man2/mmap.2.html" target="_blank" rel="noopener noreferrer">Linux 手册：mmap(2)</a> · <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys.pdf" target="_blank" rel="noopener noreferrer">OSTEP 第 21 章：超出物理内存</a></p>
+</aside>
+<figure class="fig"><svg viewBox="0 0 400 226" role="img" aria-label="图 6-2：mmap 之后 8 页都有地址，只有被访问过的页在内存里；访问一个还没读入的页会触发缺页，从硬盘读入">
+<text class="f-text" fill="#182f2b" x="20" y="18" font-size="12" font-weight="600">进程的地址空间：mmap 之后 8 页都有地址</text>
+<rect class="f-accent" fill="#136d5a" x="20" y="26" width="40" height="28" rx="3"/><text class="f-on" fill="#ffffff" x="40" y="45" font-size="12" text-anchor="middle">页0</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="65" y="26" width="40" height="28" rx="3"/><text class="f-muted" fill="#5c6d66" x="85" y="45" font-size="12" text-anchor="middle">页1</text>
+<rect class="f-accent" fill="#136d5a" x="110" y="26" width="40" height="28" rx="3"/><text class="f-on" fill="#ffffff" x="130" y="45" font-size="12" text-anchor="middle">页2</text>
+<rect class="f-warn" fill="#9e5d24" x="155" y="26" width="40" height="28" rx="3"/><text class="f-on" fill="#ffffff" x="175" y="45" font-size="12" text-anchor="middle">页3</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="200" y="26" width="40" height="28" rx="3"/><text class="f-muted" fill="#5c6d66" x="220" y="45" font-size="12" text-anchor="middle">页4</text>
+<rect class="f-accent" fill="#136d5a" x="245" y="26" width="40" height="28" rx="3"/><text class="f-on" fill="#ffffff" x="265" y="45" font-size="12" text-anchor="middle">页5</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="290" y="26" width="40" height="28" rx="3"/><text class="f-muted" fill="#5c6d66" x="310" y="45" font-size="12" text-anchor="middle">页6</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="335" y="26" width="40" height="28" rx="3"/><text class="f-muted" fill="#5c6d66" x="355" y="45" font-size="12" text-anchor="middle">页7</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" stroke-dasharray="4 3" d="M175 124V60M169 68L175 58L181 68"/>
+<text class="f-text" fill="#182f2b" x="186" y="86" font-size="12">访问页 3 → 缺页</text>
+<text class="f-text" fill="#182f2b" x="186" y="102" font-size="12">操作系统从硬盘读入这一页</text>
+<text class="f-text" fill="#182f2b" x="20" y="120" font-size="12" font-weight="600">硬盘上的模型文件</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="20" y="128" width="355" height="28" rx="3"/>
+<text class="f-muted" fill="#5c6d66" x="197" y="147" font-size="12" text-anchor="middle">第 0 页 … 第 7 页（每页 4 KiB）</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="180" font-size="12">高亮：已在内存（页缓存）· 警示：此刻缺页</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="198" font-size="12">浅底：有地址，还没读入</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="216" font-size="12">读过的页留在页缓存里，下次访问直接命中</text>
+</svg><figcaption>图 6-2　mmap 只发“借阅证”，不搬书。字节在第一次被访问时才从硬盘读入，之后留在页缓存里，直到内存紧张被回收。</figcaption></figure>
+<p>Strata 的 GGUF 读取器在 Linux 上用 <code>mmap</code> 以只读方式映射整个文件，在 Windows 上用对应的 <code>MapViewOfFile</code>，然后在映射出来的地址上解析文件头。<span class="ev ev-code">代码事实</span>（<code>gguf_reader.hpp</code> 第 470–502 行）</p>
+<p class="bridge"><strong>学过计算机的同学：</strong>这就是《操作系统》里的按需调页（demand paging）。mmap 把“文件 I/O”变成了“访问内存”，缺页处理程序替你做了 <code>read</code>。虚拟内存和<span class="term-ref" data-term="page-table" tabindex="0">页表</span>的细节在第 14 章展开。</p>
+<p>页缓存是好帮手，但它按自己的规则决定留谁、丢谁。规则和你的访问方式不合拍，会发生什么？Strata 的源码里记着一次真实的教训。<span class="ev ev-code">代码事实</span> 早期版本在 Windows 上打开专家文件时，给操作系统加了一个“随机访问”提示。这个提示让系统关掉预读，并且尽快丢弃读过的页，理由是“大文件随机访问，读过的不会再读”。可专家文件恰恰相反：每个 <span class="term-ref" data-term="token" tabindex="0">token</span> 选的专家看似随机，读过的字节下一个 token 几乎都会再读。结果是速度只剩 1.93 GB/s，每个 token 要 344 ms，跑了 25 个 token 也没热起来，因为页被淘汰得和读进来一样快。注释的结论是：正确的提示就是不加提示，能不能留住页才是关键（<code>expert_source.cpp</code> 第 1607–1617 行）。</p>
+<p>下面的模拟器把这件事缩小到 16 段文件。每个 token 都按顺序读同样的 W 段，页缓存按“最久没用的先淘汰”（<span class="term-ref" data-term="lru" tabindex="0">LRU</span>）腾位置：</p>
+<figure class="fig"><svg viewBox="0 0 400 180" role="img" aria-label="图 6-3：每个 token 按顺序读 6 段。页缓存有 8 个槽位时只有第一个 token 缺页；只有 5 个槽位时每次都缺页">
+<text class="f-text" fill="#182f2b" x="10" y="16" font-size="12" font-weight="600">每个 token 按顺序读 6 段（W = 6），LRU 淘汰</text>
+<text class="f-muted" fill="#5c6d66" x="185" y="38" font-size="12" text-anchor="middle">token 1</text>
+<text class="f-muted" fill="#5c6d66" x="259" y="38" font-size="12" text-anchor="middle">token 2</text>
+<text class="f-muted" fill="#5c6d66" x="333" y="38" font-size="12" text-anchor="middle">token 3</text>
+<text class="f-text" fill="#182f2b" x="10" y="61" font-size="12">C = 8：装得下</text>
+<rect class="f-warn" fill="#9e5d24" x="152" y="48" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="163" y="48" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="174" y="48" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="185" y="48" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="196" y="48" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="207" y="48" width="10" height="18"/>
+<rect class="f-accent" fill="#136d5a" x="226" y="48" width="10" height="18"/><rect class="f-accent" fill="#136d5a" x="237" y="48" width="10" height="18"/><rect class="f-accent" fill="#136d5a" x="248" y="48" width="10" height="18"/><rect class="f-accent" fill="#136d5a" x="259" y="48" width="10" height="18"/><rect class="f-accent" fill="#136d5a" x="270" y="48" width="10" height="18"/><rect class="f-accent" fill="#136d5a" x="281" y="48" width="10" height="18"/>
+<rect class="f-accent" fill="#136d5a" x="300" y="48" width="10" height="18"/><rect class="f-accent" fill="#136d5a" x="311" y="48" width="10" height="18"/><rect class="f-accent" fill="#136d5a" x="322" y="48" width="10" height="18"/><rect class="f-accent" fill="#136d5a" x="333" y="48" width="10" height="18"/><rect class="f-accent" fill="#136d5a" x="344" y="48" width="10" height="18"/><rect class="f-accent" fill="#136d5a" x="355" y="48" width="10" height="18"/>
+<text class="f-text" fill="#182f2b" x="10" y="99" font-size="12">C = 5：差 1 个槽位</text>
+<rect class="f-warn" fill="#9e5d24" x="152" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="163" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="174" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="185" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="196" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="207" y="86" width="10" height="18"/>
+<rect class="f-warn" fill="#9e5d24" x="226" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="237" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="248" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="259" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="270" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="281" y="86" width="10" height="18"/>
+<rect class="f-warn" fill="#9e5d24" x="300" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="311" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="322" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="333" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="344" y="86" width="10" height="18"/><rect class="f-warn" fill="#9e5d24" x="355" y="86" width="10" height="18"/>
+<text class="f-text" fill="#182f2b" x="10" y="128" font-size="12">C = 8：从第 2 个 token 起，命中率 100%</text>
+<text class="f-text" fill="#182f2b" x="10" y="146" font-size="12">C = 5：命中率一直是 0%</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="170" font-size="12">高亮格：命中，直接用内存里的页 · 警示格：缺页</text>
+</svg><figcaption>图 6-3　<span class="term-ref" data-term="working-set" tabindex="0">工作集</span>装得下，只有第一轮缺页；比缓存多出一段，按顺序循环读时每次都缺页。缓存的收益常常是“全有或全无”。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="page-cache"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>这个“全有或全无”的现象，在第 12 章讲缓存替换时还会再见到。各层存储的<span class="term-ref" data-term="bandwidth" tabindex="0">带宽</span>差多少，见第 1 章的<a href="/strata-inference/chapters/01-token-journey#c01-memory-hierarchy">「存储层次结构」</a>专栏。</p>
+<h2 id="sec-3" tabindex="-1">6.3 Strata 把字节放在哪：拷贝、映射、直读 <a class="header-anchor" href="#sec-3" aria-label="Permalink to “6.3 Strata 把字节放在哪：拷贝、映射、直读”">&#8203;</a></h2>
+<p>同一个引擎，对不同的数据用了三种完全不同的放法，见图 6-4。选哪种，取决于两个问题：这份数据每个 token 都要反复读吗？内存装得下吗？</p>
+<figure class="fig"><svg viewBox="0 0 400 214" role="img" aria-label="图 6-4：Strata 的三种放法。常规模式把专家拷进内存并锁页；低内存模式用 mmap 让页缓存代管；n-gram 表绕过页缓存直接读硬盘">
+<rect class="f-accent" fill="#136d5a" x="8" y="8" width="122" height="34" rx="6"/>
+<text class="f-on" fill="#ffffff" x="69" y="30" font-size="13" font-weight="600" text-anchor="middle">常规：拷贝</text>
+<rect class="f-accent" fill="#136d5a" x="139" y="8" width="122" height="34" rx="6"/>
+<text class="f-on" fill="#ffffff" x="200" y="30" font-size="13" font-weight="600" text-anchor="middle">低内存：映射</text>
+<rect class="f-accent" fill="#136d5a" x="270" y="8" width="122" height="34" rx="6"/>
+<text class="f-on" fill="#ffffff" x="331" y="30" font-size="13" font-weight="600" text-anchor="middle">n-gram 表：直读</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="8" y="50" width="122" height="104" rx="6"/>
+<text class="f-text" fill="#182f2b" x="69" y="72" font-size="12" text-anchor="middle">全部专家</text>
+<text class="f-text" fill="#182f2b" x="69" y="92" font-size="12" text-anchor="middle">拷进内存并锁页</text>
+<text class="f-text" fill="#182f2b" x="69" y="112" font-size="12" text-anchor="middle">不会被换出</text>
+<text class="f-text" fill="#182f2b" x="69" y="132" font-size="12" text-anchor="middle">显卡可直接 DMA</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="139" y="50" width="122" height="104" rx="6"/>
+<text class="f-text" fill="#182f2b" x="200" y="72" font-size="12" text-anchor="middle">mmap 映射</text>
+<text class="f-text" fill="#182f2b" x="200" y="92" font-size="12" text-anchor="middle">experts.bin</text>
+<text class="f-text" fill="#182f2b" x="200" y="112" font-size="12" text-anchor="middle">页缓存按需读入</text>
+<text class="f-text" fill="#182f2b" x="200" y="132" font-size="12" text-anchor="middle">内存紧张可归还</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="270" y="50" width="122" height="104" rx="6"/>
+<text class="f-text" fill="#182f2b" x="331" y="72" font-size="12" text-anchor="middle">28.8 GB 的表</text>
+<text class="f-text" fill="#182f2b" x="331" y="92" font-size="12" text-anchor="middle">一直留在硬盘</text>
+<text class="f-text" fill="#182f2b" x="331" y="112" font-size="12" text-anchor="middle">绕过页缓存直读</text>
+<text class="f-text" fill="#182f2b" x="331" y="132" font-size="12" text-anchor="middle">按 4 KiB 对齐</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="8" y="162" width="122" height="40" rx="6"/>
+<text class="f-warn" fill="#9e5d24" x="69" y="187" font-size="12" text-anchor="middle">占 23–50 GB 内存</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="139" y="162" width="122" height="40" rx="6"/>
+<text class="f-warn" fill="#9e5d24" x="200" y="187" font-size="12" text-anchor="middle">显卡小时常读硬盘</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="270" y="162" width="122" height="40" rx="6"/>
+<text class="f-warn" fill="#9e5d24" x="331" y="187" font-size="12" text-anchor="middle">每 token 读 16 行</text>
+</svg><figcaption>图 6-4　三种放法，三种代价。反复要读、内存装得下的，拷进来锁住；装不下的，交给页缓存代管；很大、每次只读几行的，干脆不进内存。</figcaption></figure>
+<p><strong>常规模式：拷进来，锁住。</strong>内存够大时，全部专家被拷进内存并<dfn data-term="pinned-memory" tabindex="0">锁页</dfn>。Strata 默认的几种模型包，专家占 23–50 GB。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a> v0.1.44 起，Unsloth 的 4 到 8 位文件在内存够用时也这样放，它们的专家有 55.4 到 119.5 GiB。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/QUANTS.md#L14-L22" target="_blank" rel="noopener noreferrer">QUANTS.md</a>）锁页的意思是告诉操作系统：这些页不许<span class="term-ref" data-term="swap-out" tabindex="0">换出</span>到硬盘。锁住之后，显卡可以通过 <span class="term-ref" data-term="dma" tabindex="0">DMA</span> 直接从这块内存取数据，不用 CPU 先倒一手。<a class="strata-ref" href="/strata-inference/sources#s06" title="专家来源与所有权">S06</a> 平台层的锁页函数在 Linux 上调用 <code>mlock</code>，在 Windows 上调用 <code>VirtualLock</code>，只锁住一部分时会如实报告，而不是假装成功。<span class="ev ev-code">代码事实</span>（<code>platform/memory.hpp</code> 第 1–31 行）</p>
+<p><strong>低内存模式：映射，让页缓存代管。</strong>内存放不下全部专家时（引擎 0.1.26 起），安装程序改为映射专家文件：模型目录里的 <code>experts.bin</code>；原生模型包没有 <code>experts.bin</code> 时，<span class="term-ref" data-term="direct-mapped" tabindex="0">直接映射</span> GGUF 分片本身。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L262-L268" target="_blank" rel="noopener noreferrer">DETAILS.md</a>）显卡没缓存的专家由操作系统的文件缓存代管，内存紧张时可以还回去。设了内存预算（<code>--resident-budget-gib</code>）时，最热的专家拷进内存，其余的从文件读。如果剩下的内存连这些要读的字节都留不住，引擎就不再走映射，改为绕过页缓存、直接从硬盘读专家。Windows 的规则是：页缓存必须留得住全部要读的字节。Linux 从 v0.1.40 起也会这样直读，用的是 <code>O_DIRECT</code>，但条件宽松得多（为 AMD MI50 编译的版本除外，它仍要求留得住全部要读的字节）：页缓存只要留得住其中约 1/20（至少 1.5 GiB），就继续走映射。原因是这些读取很偏：最热的专家已经在显卡和内存里，剩下的读取里，总是同一小批专家反复出现，缓存一小部分就能接住大部分重复读取。设 <code>STRATA_UNBUFFERED_LOAD=1</code> 或 <code>0</code> 可以强制选一边。<span class="ev ev-code">代码事实</span>（<code>expert_source.cpp</code> 第 980–1024 行；<code>platform/memory.hpp</code> 第 39–61 行）v0.2.1 起，Linux 上还有一道判断（MI50 版本没有）：按上面的规则缓存留得住，但只能留住不到一半的专家时，引擎启动时给“直读”和“走缓存”各计一次速度，只有直读达到 4 GB/s 以上、并且明显更快，才改成直读。<span class="ev ev-code">代码事实</span>（<code>expert_source.cpp</code> 第 1027–1047 行；<code>platform/memory.hpp</code> 第 63–78 行）上游在一块 <span class="term-ref" data-term="pcie" tabindex="0">PCIe</span> 5 固态盘上测到：走缓存时 prompt 速度只有直读的一半，解码慢 3 到 4 倍。<span class="ev ev-report">上游报告</span> <code>STRATA_FILE_TIER_PROBE=0</code> 关掉这次计时。上游报告，Coder 版本的引擎已提交内存从 36 GB 降到约 13 GB，回答不变；但显卡小的话，多数专家要从硬盘读，会慢很多。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a></p>
+<p><strong>Linux 上的补充：原地读 GGUF（v0.2.0 起）。</strong>专家直接从 GGUF 文件读时，Linux 默认开三件事。一，页缓存里已有整个专家的页，就直接在映射上算，不再拷到暂存区（零拷贝）。二，I/O 线程提前把这一层没缓存的专家、和路由预测下几层会用的专家读进页缓存（I/O 预取）。三，每 16 个解码窗口评估一次预取，页缓存装不下专家、或预取不划算时就停（解码闸门）。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L312-L318" target="_blank" rel="noopener noreferrer">DETAILS.md</a>）关闭开关是 <code>STRATA_COLD_OVERLAP=0</code>、<code>STRATA_IO_PREFETCH=0</code> 和 <code>STRATA_IO_PF_GATE=0</code>。上游在一块 72 GB 的显卡上模拟 12 GB 显存、再用 cgroup 限制内存，报告：RAM 限制为 32 GB 时，解码快 1.70 到 2.88 倍，prompt 快 1.54 到 1.91 倍；RAM 只有 16 GB 时，解码快 1.16 到 1.25 倍。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/release-notes-0.2.0.md#L60" target="_blank" rel="noopener noreferrer">v0.2.0 发布说明</a>）打包成 <code>experts.bin</code> 的模型保持旧行为；v0.2.1 起，页缓存放得下至少 55% 的专家时，预取和闸门也对它们打开。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L322-L323" target="_blank" rel="noopener noreferrer">DETAILS.md</a>）这些改动靠的都是页缓存：留得住才有收益，和 6.2 节的结论一致。</p>
+<p><strong><span class="term-ref" data-term="n-gram" tabindex="0">n-gram</span> 表：不进内存，直接读硬盘。</strong>这张表有 320,001,536 行，默认的表按 IQ4_NL 格式每行 90 字节，合计约 28.8 GB（26.8 GiB）。<span class="ev ev-code">代码事实</span> v0.1.40 起，读取器也接受 Q4_0、Q5_1、Q8_0、BF16 等格式的表，每行 90 到 320 字节（<code>ngram.hpp</code> 第 51–64 行）。读取器的设计要求它<strong>永远不占内存</strong>，连页缓存也不占：每一行都用不经缓冲的 4 KiB 读取直接从硬盘取，每个 token 要读 16 行，分布在 16 个不同的页上（<code>ple_reader.hpp</code> 第 1–5 行）。底层的直读模块写明了原因：内存映射做不到“不进页缓存”的承诺，不经缓冲的读取可以；代价是偏移、长度和缓冲区地址都必须是 4096 的倍数（<code>direct_file.hpp</code> 第 3–9 行）。v0.2.7 起有一个例外。内存放得下“这张表 + 专家的内存副本 + 8 GiB 余量”时，引擎启动时自动改用 <code>--ple-io ram</code>，把整张表锁进内存。<span class="ev ev-code">代码事实</span>（<code>generate.cpp</code> 第 6563–6635 行；<code>ple_residency.hpp</code> 第 13–37 行）只算“表 + 8 GiB”的第一版规则，在一台 64 GB 的 Windows 机器上失败过：表锁住后，专家装载因为锁页配额不够而出错。所以现在要把专家副本也算进去。<span class="ev ev-report">上游报告</span>上游在 R9700 上量到，8K prompt 里 PLE 一段，直读 845 ms，mmap 451 ms，常驻内存 132 ms，三种方式的答案 md5 相同。<span class="ev ev-report">上游报告</span> 你自己写了 <code>--ple-io</code> 时以你的为准；<code>STRATA_PLE_AUTO_RAM=0</code> 或 <code>STRATA_DEFAULTS=026</code> 关掉这条策略。<span class="ev ev-code">代码事实</span> 下面讲的是策略没有触发、表仍走直读的机器。v0.1.42 起，仍是直读时，引擎启动时先花约 0.6 秒测一次直读速度。在某些盘上（比如没有 DRAM 缓存的 NVMe 盘，或 Windows 上的直读），测得每秒不到 15,000 行，约等于每秒 60 MB 的 4 KiB 随机读。v0.1.42 这时会自动改用内存映射，让页缓存接手。v0.1.43.1 起，引擎只给警告，继续直读：这个门槛是按 NVMe 盘定的，在 SATA 固态盘上，改用映射反而慢了约 7 倍。要让页缓存接手，得自己写 <code>--ple-io mmap</code>，或者设 <code>STRATA_PLE_AUTO_MMAP=1</code> 找回旧的自动切换。<span class="ev ev-code">代码事实</span>（<code>generate.cpp</code> 第 3503–3529、6636–6670 行）这张表是做什么用的，第 11 章细讲。</p>
+<h2 id="sec-4" tabindex="-1">6.4 每个张量都要过安检 <a class="header-anchor" href="#sec-4" aria-label="Permalink to “6.4 每个张量都要过安检”">&#8203;</a></h2>
+<p>目录说“张量 X 从偏移 o 开始，长 n 字节”。引擎能信吗？文件可能下载到一半就断了，可能被别的工具写坏了，也可能根本是另一个模型的文件。引擎读张量之前，必须先证明 [o, o+n) 这一段完整地落在文件里。</p>
+<p>最顺手的写法是 <code>o + n ≤ F</code>（F 是数据区的长度）。可计算机里的整数位数是固定的。<dfn data-term="unsigned-integer" tabindex="0">无符号整数</dfn>算出的结果超过上限时，会悄悄“绕回”到很小的数，这叫<dfn data-term="integer-overflow" tabindex="0">溢出</dfn>。如果目录里的 o 被写坏成一个极大的数，o + n 绕回成一个小数，检查就被骗过去了。</p>
+<p>Strata 用的是不会溢出的写法：先确认 <code>o ≤ F</code>，再确认 <code>n ≤ F − o</code>。第一步保证了减法不会出负数，第二步不再做加法。<span class="ev ev-code">代码事实</span>（<code>gguf_reader.hpp</code> 第 639–645 行）下面的模拟器把整数缩小到 8 位，让溢出看得见：</p>
+<figure class="fig"><svg viewBox="0 0 400 210" role="img" aria-label="图 6-5：8 位整数里 200 加 100 绕回成 44，写法 A 误判越界张量合法，写法 B 先检查偏移，正确拒绝">
+<text class="f-text" fill="#182f2b" x="20" y="16" font-size="12" font-weight="600">8 位无符号整数：F = 128，o = 200，n = 100</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="36" width="120" height="18"/>
+<text class="f-text" fill="#182f2b" x="26" y="49" font-size="12">文件 [0, 128)</text>
+<rect class="f-warn" fill="#9e5d24" x="207.5" y="62" width="93.8" height="18"/>
+<text class="f-muted" fill="#5c6d66" x="207" y="96" font-size="12">张量声称 [200, 300)</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.2" stroke-dasharray="4 3" d="M260 36V112"/>
+<text class="f-muted" fill="#5c6d66" x="264" y="48" font-size="12">上限 255</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="2" stroke-dasharray="2 2" d="M61.3 62V112"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1" d="M20 116H380M20 112V120M140 112V120M260 112V120M380 112V120"/>
+<text class="f-muted" fill="#5c6d66" x="20" y="134" font-size="12" text-anchor="middle">0</text>
+<text class="f-warn" fill="#9e5d24" x="61.3" y="134" font-size="12" text-anchor="middle">44</text>
+<text class="f-muted" fill="#5c6d66" x="140" y="134" font-size="12" text-anchor="middle">128</text>
+<text class="f-muted" fill="#5c6d66" x="260" y="134" font-size="12" text-anchor="middle">256</text>
+<text class="f-muted" fill="#5c6d66" x="380" y="134" font-size="12" text-anchor="middle">384</text>
+<text class="f-text" fill="#182f2b" x="20" y="158" font-size="12">200 + 100 = 300，在 8 位里绕回成 300 − 256 = 44</text>
+<text class="f-text" fill="#182f2b" x="20" y="180" font-size="12">写法 A：44 ≤ 128 → 放行（错）</text>
+<text class="f-text" fill="#182f2b" x="20" y="200" font-size="12">写法 B：先查 200 ≤ 128，不成立 → 拒绝（对）</text>
+</svg><figcaption>图 6-5　同一个越界张量，两种检查写法给出相反的结论。先查偏移、再做减法的写法不会溢出，所以不会被骗。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="range-check"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p class="bridge"><strong>学过计算机的同学：</strong>在 C/C++ 里，无符号整数溢出是“定义良好”的：按 2<sup>64</sup> 取模，不报错，不崩溃。正因为它安静，才危险。有符号整数溢出则是未定义行为，<span class="term-ref" data-term="compiler" tabindex="0">编译器</span>甚至可能把你的检查优化掉。</p>
+<p>算字节数时的乘法也会溢出。一个张量的元素个数是各维长度相乘，四个维度相乘很容易超过 64 位。Strata 每乘一个维度 d 之前，先检查“当前积 ≤ 上限 ÷ d”，不满足就返回 0，表示“这个形状算不出合法大小”。<span class="ev ev-code">代码事实</span>（<code>gguf_reader.hpp</code> 第 578–589 行）</p>
+<p>这只是安检的一部分。同一个读取器还会拒绝这些文件：两个张量重名（否则查找时谁排前面谁赢，悄悄用错张量）；维度数是 0 或超过 4；元数据数组长度超过 2<sup>24</sup>；文件里有张量，数据区起点却落在文件末尾之后。只放元数据、没有张量的分片（比如分片模型的第一片）不受这条限制。<span class="ev ev-code">代码事实</span>（<code>gguf_reader.hpp</code> 第 391、532–540、551–559 行）映射专家文件之前，引擎还会核对文件大小是否<strong>正好</strong>等于专家布局要求的字节数，差一个字节都拒绝（<code>expert_source.cpp</code> 第 1630–1639、1662–1671 行）。</p>
+<p>字节范围对了，形状也要对。<code>layout.hpp</code> 在加载时逐层核对每个张量的形状：名字对应的张量是不是内核以为的那个形状。头文件里写着它的目标：在<strong>加载时</strong>报出张量名、实际形状和要求的形状，而不是在第 4000 个 token 时变成矩阵乘法里的一个错数。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/layout.hpp#L13-L14" target="_blank" rel="noopener noreferrer">layout.hpp</a>）</p>
+<h2 id="sec-5" tabindex="-1">6.5 字节对不对：校验和与哈希 <a class="header-anchor" href="#sec-5" aria-label="Permalink to “6.5 字节对不对：校验和与哈希”">&#8203;</a></h2>
+<p>区间检查回答的是“字节在不在文件里”。还有一个问题它答不了：这些字节是不是原本的那些？下载时坏了一个字节，文件大小不变，区间检查照样通过。要回答这个问题，需要给数据算一个“指纹”。</p>
+<aside class="primer" id="c06-checksum-hash">
+<h3>校验和与哈希</h3>
+<p>直觉：寄一大箱书，怎么知道路上没丢、没换？可以先数一遍总页数写在箱子上，收到后再数一遍。这个“总页数”就是最朴素的<dfn data-term="checksum" tabindex="0">校验和</dfn>：用很短的一个数概括一大块数据，两边一比就知道有没有变。</p>
+<p>最简单的校验和是把所有字节加起来。它能发现“某个字节变了”，却发现不了“两个字节换了位置”，因为加法不在乎顺序。更好的校验算法，例如 <dfn data-term="crc" tabindex="0">CRC</dfn>（循环冗余校验），对顺序敏感，常用来发现传输和存储中的随机错误。</p>
+<p><dfn data-term="cryptographic-hash" tabindex="0">密码学哈希</dfn>更进一步，例如 SHA-256。它把任意长的数据变成 256 位的摘要，并且有两个性质：输入改一个比特，摘要大约一半的位都会变（<dfn data-term="avalanche-effect" tabindex="0">雪崩效应</dfn>）；想故意造出两份摘要相同的不同文件，在现有计算能力下做不到。所以它不但能发现意外损坏，也能发现有人故意替换。专栏后的图 6-6 是一个小例子。</p>
+<p>和本章的关系：几十 GB 的模型文件，靠文件名和大小只能证明“有个差不多大的文件”；算一遍<span class="term-ref" data-term="hash-function" tabindex="0">哈希</span>，才能证明“就是那个文件”。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/校验和" target="_blank" rel="noopener noreferrer">维基百科：校验和</a> · <a href="https://zh.wikipedia.org/zh-cn/散列函數" target="_blank" rel="noopener noreferrer">维基百科：散列函数</a> · <a href="https://zh.wikipedia.org/zh-cn/SHA-2" target="_blank" rel="noopener noreferrer">维基百科：SHA-2</a> · <a href="https://oi-wiki.org/string/hash/" target="_blank" rel="noopener noreferrer">OI Wiki：字符串哈希</a> · <a href="https://developer.mozilla.org/zh-CN/docs/Web/API/SubtleCrypto/digest" target="_blank" rel="noopener noreferrer">MDN：在浏览器里计算 SHA-256</a> · <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/file-integrity.pdf" target="_blank" rel="noopener noreferrer">OSTEP 第 45 章：数据完整性</a></p>
+</aside>
+<figure class="fig"><svg viewBox="0 0 400 178" role="img" aria-label="图 6-6：交换两个字节后，字节和不变，SHA-256 摘要完全不同">
+<text class="f-muted" fill="#5c6d66" x="20" y="18" font-size="12">输入</text>
+<text class="f-muted" fill="#5c6d66" x="70" y="18" font-size="12">字节和</text>
+<text class="f-muted" fill="#5c6d66" x="190" y="18" font-size="12">SHA-256 的前 16 个十六进制位</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="12" y="26" width="376" height="36" rx="6"/>
+<text class="f-text" fill="#182f2b" x="20" y="49" font-size="13">“AB”</text>
+<text class="f-text" fill="#182f2b" x="70" y="49" font-size="13">65 + 66 = 131</text>
+<text class="f-text" fill="#182f2b" x="190" y="49" font-size="13">38164fbd17603d73</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="12" y="70" width="376" height="36" rx="6"/>
+<text class="f-text" fill="#182f2b" x="20" y="93" font-size="13">“BA”</text>
+<text class="f-text" fill="#182f2b" x="70" y="93" font-size="13">66 + 65 = 131</text>
+<text class="f-text" fill="#182f2b" x="190" y="93" font-size="13">296d71a7f66e75b7</text>
+<text class="f-warn" fill="#9e5d24" x="20" y="134" font-size="12">字节和：两次都是 131，看不出数据变了</text>
+<text class="f-text" fill="#182f2b" x="20" y="156" font-size="12">SHA-256：只差两个字节的顺序，摘要已面目全非</text>
+</svg><figcaption>图 6-6　朴素校验和对“换位置”视而不见；密码学哈希对任何改动都极其敏感。</figcaption></figure>
+<p>Strata 的安装脚本对 Unsloth 的五种模型文件做了完整的哈希核对：从 v0.1.39 起就是常规选项的 UD-IQ4_XS（3 个分片），UD-Q4_K_XL（4 个分片），以及 v0.1.44 新增的 UD-Q5_K_XL、UD-Q6_K_XL 和 Q8_0（各 6 个分片）。<span class="ev ev-code">代码事实</span> 每个分片的字节数和 SHA-256 都写死在脚本里。v0.1.44 新增的 NVFP4 模型包和 Qwen3.6 的文件，也这样逐个钉住。v0.2.0 起，范围扩大到安装脚本下载的每一个 Hugging Face 文件：默认的几种模型包、Swift、Coder、Gyro 也都有钉死的提交、字节数和 SHA-256（<code>REPO_PINS</code>）。钉住的版本在 Hugging Face 上被删掉时，下载会停下来，不会悄悄换成当前的文件；只有测试者设 <code>STRATA_ALLOW_UNPINNED=1</code> 才能绕过。下载完成后，先比字节数，不对就直接报错；再以每次 16 MiB 的块读完整个文件，算 SHA-256。算一遍 111 GB 的 UD-Q4_K_XL 大约要 5 分钟，所以结果会记在一个“完成标记”文件里，下次启动不再重算（<code>setup.py</code> 第 120–124、332–419、604–661、805–810、1008–1017、4206–4314 行）。</p>
+<p>哈希和钉死的值不一致时，v0.2.2 起不再整个删掉重下。安装脚本先和服务器逐片比较（文件在 256 MB 以上、且有多条连接时，每片 32 MiB），只把损坏的几片重写，再整体核对一次。仍然不对，才删文件，提示重新下载。<span class="ev ev-code">代码事实</span>（<code>setup.py</code> 第 2959–2965、4261–4314 行）上游做过一次破坏性测试：907 MB 的文件经过一个会断连接、翻转 3 个字节、被杀掉两次的中转站，结果是“28 片里有 2 片不同，已重写”，最后哈希对上；v0.2.1 的下载器对同样的输入会把文件删掉。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/release-notes-0.2.2.md#L51" target="_blank" rel="noopener noreferrer">v0.2.2 发布说明</a>）你自己放进来的 GGUF 不会被删：<code>--gguf-dir</code> 给的文件，以及 v0.2.2 起 <code>strata models import</code> 导入的文件，大小或哈希不对时，安装脚本报错并留下你的文件。v0.2.5 起，只要它读起来是完整的 GGUF，安装脚本就警告一句，照用。<span class="ev ev-code">代码事实</span>（<code>setup.py</code> 第 4228–4314 行）没有钉死哈希的文件，安装脚本也不只看名字和大小，而是读一遍它们的张量目录来核对（第 603 行的注释）。</p>
+<p>哈希管的是“文件对不对”。字节从内存搬到显存之后，还要再确认一次。专家缓存有一个 <code>verify_slot</code> 函数：把显存里某个槽位的字节读回来，和内存里的原件逐字节比较。注释说，这是“唯一能证明缓存里装的就是它声称的那个专家”的东西，因为槽位编号对、字节错，产出的是一个看起来合理的错 token。<a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 它还真的抓到过问题：第一版启动填充用了异步拷贝，与读回检查不在同一个执行顺序里，检查直接拒绝了整次运行，报“slot 0 differs from the arena at byte 0”。注释的评价是：这正是检查在尽它的职责。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a></p>
+<h2 id="sec-6" tabindex="-1">6.6 动手：不下载模型也能练加载器 <a class="header-anchor" href="#sec-6" aria-label="Permalink to “6.6 动手：不下载模型也能练加载器”">&#8203;</a></h2>
+<p>本章没有独立的实验页，上面两个交互图就是实验。建议按这个顺序玩：</p>
+<ol>
+<li>在「页缓存模拟器」里先让 C ≥ W 跑 10 个 token，再把 C 调成 W − 1。记下两次的<span class="term-ref" data-term="hit-rate" tabindex="0">命中率</span>，用一句话解释为什么差一个槽位就从接近 100% 掉到 0%。</li>
+<li>在「区间检查」里把 n 固定为 100，从 o = 150 开始往上拖，找出写法 A 第一次被骗的 o 值，并用 o + n − 256 验证你的答案。</li>
+</ol>
+<p>进阶练习：自己设计一个 128 字节的假 GGUF 文件，目录里写三个张量。依次测试：合法区间、恰好到末尾、越界 1 字节、极大的偏移、维度相乘溢出、两个张量重名。验收标准不是“坏文件会崩溃”，而是<strong>在任何计算开始之前，给出一句人能看懂的拒绝原因</strong>。</p>
+<div class="recap"><h3>记住这三点</h3><ol>
+<li>mmap 只建立“地址 ↔ 文件”的对应关系，字节在第一次访问时才因缺页从硬盘读入，然后留在页缓存里。映射成功不等于数据已在内存。</li>
+<li>Strata 按访问方式选放法：反复读又装得下的专家拷进内存并锁页；装不下时交给页缓存；28.8 GB 的 n-gram 表默认绕过页缓存直接读硬盘，盘太慢时只给警告，要不要改走页缓存由你决定；内存宽裕时（v0.2.7 起），引擎自己把它锁进内存。</li>
+<li>每个张量都要过安检：区间检查写成 <code>o ≤ F 且 n ≤ F − o</code> 才不会溢出；形状在加载时核对；文件整体用 SHA-256 这类哈希证明“就是那个文件”。</li>
+</ol></div>
+<div class="myth"><p><strong>常见误解：“mmap 成功了，模型就已经在内存里了。”</strong></p>
+<p>mmap 返回时，操作系统只登记了对应关系，可能一页都还没读。真正的读取发生在第一次访问时，而且读进来的页在内存紧张时还可能被回收，下次访问再从硬盘读。Strata 的源码里就记录过：页被淘汰得和读进来一样快时，速度会掉到硬盘水平。</p></div>
+<details class="deep"><summary>深入一层：一致不等于正确、所有权与生命周期、文档和代码打架时信谁</summary>
+<h3>两个工具一致，也可能一起错</h3>
+<p><code>layer.cpp</code> 里保留了两段很有价值的故障记录。<a class="strata-ref" href="/strata-inference/sources#s14" title="张量存储契约">S14</a> 第一段：有个函数自己重新推导<span class="term-ref" data-term="quantization" tabindex="0">量化</span>张量三块数据（编码、<span class="term-ref" data-term="scale" tabindex="0">缩放系数</span>、偏移）的大小，假设每个缩放系数占 4 字节。可 303 个量化张量里有 90 个的缩放系数是 2 字节的 fp16，包括全部 58 个 Q2_0 专家张量。于是算出来的缩放系数块大了一倍，三块加起来对不上张量总大小。第一反应是怀疑清单里的分组大小写错了；审计全部 303 个张量后发现分组大小没问题，<strong>被漏查的输入是缩放系数的宽度</strong>。</p>
+<p>第二段：两个打包工具都去找名叫 <code>mins</code> 的数据块，可真正的键名是 <code>offsets</code>。两个工具“一致地”漏掉了 54 个 Q4_K/Q5_K 张量的偏移块：内存预算少算了 136 MiB，这些字节也没拷进去。注释的结论是：两个工具一致，只有在它们不共享同一个错误假设时才算证据。现在的 <code>plane_ptrs</code> 不再自己推导，只核对加载器记录的三块大小之和是否等于张量总字节数，以及“有没有偏移块”的标志是否和偏移块大小一致，不符就拒绝。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s14" title="张量存储契约">S14</a></p>
+<p>测试设计上的启发：两个 oracle（判定对错的参考实现）要真正独立。一个按格式规范顺序解析，另一个用手工构造、逐字节核对过的固定样本；不要让它们共用同一个布局推导函数，再把“结果相同”当成强证据。</p>
+<h3>表头游标里的一处加法</h3>
+<p>读文件头用的 <code>Cursor::need</code> 写的是 <code>pos_ + n &gt; size_</code>（<code>gguf_reader.hpp</code> 第 305–307 行），正是 6.4 节说的加法写法。头部的定长字段很小，这没问题；但字符串长度 n 是从文件里读出来的。练习：如果 n 被篡改成接近 2<sup>64</sup>，这次比较会不会被绕回骗过？提示：即使骗过了，下一行用 n 构造 <code>std::string</code> 时，长度超过上限会抛出异常，文件仍会被拒绝，只是报错信息不再是那句精确的“unexpected end of file”。这说明安全往往靠多层防线，但每一层都值得写对。</p>
+<h3>RAII 管得住的，和管不住的</h3>
+<p>C++ 的 <dfn data-term="raii" tabindex="0">RAII</dfn>（资源获取即初始化）让对象在析构时自动释放资源：GGUF 读取器在构造中途失败时，会先解除映射、关闭文件，再把异常抛出去（<code>gguf_reader.hpp</code> 第 408–411、504–513 行）。可推理引擎里的资源不只是内存和文件句柄，还有显存、锁页内存、CUDA stream 和 event。智能指针只认识它被告知的所有权，<strong>不会</strong>替你等异步拷贝完成。</p>
+<p>所以接口契约要写成“调用者持有这块缓冲，直到拷贝完成事件被确认”，而不是“传入一个地址”。<code>expert_source.hpp</code> 就把指针的寿命写得很清楚：普通来源返回的指针只保证活到下一次 <code>blob()</code> 调用；带缓存的来源必须返回指向缓存本身的指针，不能指向一块会被复用的暂存区，否则 CPU 算这个专家时，读到的可能已经是下一个专家的字节。从 GGUF 分片现拼出来的“临时”专家块，只保证在当前层和之后一两层内有效；要留得更久，必须用 <code>copy_blob</code> 拷一份。<a class="strata-ref" href="/strata-inference/sources#s06" title="专家来源与所有权">S06</a> 释放会话内存之前，<code>session_release</code> 还要先撤销别的模块登记过的外部指针（比如<span class="term-ref" data-term="rope" tabindex="0">旋转位置编码</span>的角度表），免得新会话拿着已释放的地址去算。<a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a></p>
+<h3>文档和代码说法不一时，信谁</h3>
+<p>Strata 的说明文档写 n-gram 表“通过操作系统缓存读几行”（<code>docs/HOW_IT_WORKS.md</code> 第 31 行），而读取器的头文件写的是“永远不进内存，每行都用不经缓冲的 4 KiB 读取”（<code>ple_reader.hpp</code> 第 3–4 行）。本书按固定提交的源码叙述，并把这种分歧原样指出来。v0.1.42 曾经又加了一层：引擎启动时测得直读太慢，就自动改走页缓存，于是这两种说法在不同的盘上各对一半。v0.1.43.1 撤回了这个自动切换，因为它在 SATA 固态盘上反而更慢。v0.2.7 又加了第三种情况：内存宽裕时，引擎自己把表锁进内存，这时两种说法都不对。另一份文档 <code>docs/DETAILS.md</code> 第 1232 行已经写明“只警告、不切换”，可引擎里探测代码上方的注释还停在旧行为上（<code>generate.cpp</code> 第 6636–6637 行）。读开源项目时，文档是作者的意图，代码是实际的行为；二者不一致时，以能运行、能测试的那一方为准，同时记下分歧，别替任何一方圆场。</p>
+<h3>为什么“异步返回”不能当成“拷贝完成”</h3>
+<p>异步拷贝函数返回，只表示任务已经排进队列，DMA 引擎可能还没读源缓冲。此时复用或释放源缓冲，拷过去的可能是一半旧、一半新的字节。正确的复用许可，是同一个 stream 上的完成事件，或明确写在契约里的同步点。<code>expert_cache.hpp</code> 里那次 “slot 0 differs” 的失败，本质上就是两条执行顺序没有对齐。<a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a></p>
+</details>
+<div class="strata-card strata-sources"><p class="strata-label">本章源码与资料</p><p class="strata-hint">链接固定到本版 SHA 的相关阅读窗口；接口事实不等于全路径运行验证。</p><ul><li><a href="/strata-inference/sources#s03"><code>S03</code> 版本化性能与可复现性</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s04"><code>S04</code> 模型几何与形状契约</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s05"><code>S05</code> 专家缓存存储与校验</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s06"><code>S06</code> 专家来源与所有权</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s13"><code>S13</code> 序列状态与执行顺序</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s14"><code>S14</code> 张量存储契约</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#r02"><code>R02</code> Operating Systems: Three Easy Pieces</a><span class="strata-kind">原理</span></li></ul></div><h2 id="quiz" tabindex="-1">检查理解 <a class="header-anchor" href="#quiz" aria-label="Permalink to “检查理解”">&#8203;</a></h2><p class="strata-hint">3 道自测公开附解析，适合学习反馈，不作为保密考试。先自己选，再展开答案。</p><div class="strata-quiz"><p><strong>1. 用 mmap 映射一个 30 GB 的模型文件，函数刚返回时，最准确的说法是？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 30 GB 已经全部读进内存</li><li><span class="strata-letter">B.</span> 只建立了地址和文件的对应关系，数据在第一次访问时才读入</li><li><span class="strata-letter">C.</span> 文件已经被拷到显存里了</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> mmap 只登记对应关系。第一次访问某一页时触发缺页，操作系统才从硬盘读入这一页，并把它留在页缓存里。</p></details></div><div class="strata-quiz"><p><strong>2. 在 8 位无符号整数里，文件长 F = 128，张量偏移 o = 200、长度 n = 100。哪种检查会错误地放行它？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> o + n ≤ F</li><li><span class="strata-letter">B.</span> o ≤ F 且 n ≤ F − o</li><li><span class="strata-letter">C.</span> 两种都会放行</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>A.</strong> 200 + 100 = 300 超过 255，绕回成 44，44 ≤ 128 成立，于是越界张量被放行。安全写法先查 o ≤ F，这一步就不成立，直接拒绝。</p></details></div><div class="strata-quiz"><p><strong>3. 下载的文件里有两个相邻字节互换了位置。哪种检查最可能发现不了？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 把所有字节加起来的校验和</li><li><span class="strata-letter">B.</span> SHA-256 哈希</li><li><span class="strata-letter">C.</span> 逐字节和原件比较</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>A.</strong> 加法不在乎顺序，交换两个字节后总和不变。SHA-256 对任何改动都极其敏感，逐字节比较当然也能发现。</p></details></div><h2 id="open-problem" tabindex="-1">开放题 · 把条件说完整 <a class="header-anchor" href="#open-problem" aria-label="Permalink to “开放题 · 把条件说完整”">&#8203;</a></h2><p>Strata 早期版本在 Windows 上打开专家文件时加了“随机访问”提示，结果速度掉到 1.93 GB/s、每个 token 344 ms，而且一直热不起来。用页缓存的原理解释原因，并说明为什么“专家选择看起来随机”不等于“适合随机访问提示”。</p><details class="strata-answer"><summary>参考论证与评分要点</summary><p>“随机访问”提示让系统关闭预读，并尽快丢弃读过的页，因为它假设随机访问的大文件读过就不会再读。可专家文件的访问模式是：每个 token 选的专家分散，但读过的字节下一个 token 几乎都会再读。缓存的价值取决于“读过的会不会再读”（重用），不取决于单次访问是否连续。页被丢得和读进来一样快，每次访问都变成缺页，速度就掉到硬盘水平。正确做法是不加提示，让页缓存把反复使用的页留住；内存够时更进一步，把专家拷进内存并锁页。</p></details>
+</div>

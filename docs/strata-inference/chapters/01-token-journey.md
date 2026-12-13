@@ -1,0 +1,282 @@
+---
+# 由 scripts/import-strata-textbook.py 从上游教材（0edfde0）生成，请勿手改
+title: "第 1 章 · 从一个 token，看见整台计算机"
+description: "你在聊天框里打出一句话，电脑里发生了什么？先把整张地图画出来。"
+pageClass: strata-book
+outline: [2, 2]
+---
+
+# 第 1 章 · 从一个 token，看见整台计算机
+
+<div class="strata-body" v-pre>
+<p class="strata-deck">你在聊天框里打出一句话，电脑里发生了什么？先把整张地图画出来。</p><p class="strata-meta">I · 计算基础 · 入门 · 关联课程：计算机导论、软件工程</p><div class="strata-goals"><p class="strata-label">学习后，你应能做到</p><ol><li>说清模型、推理引擎、应用各自负责什么</li><li>画出一句话从输入到输出经过的路径</li><li>分辨一个数字是代码事实、上游报告还是推算</li></ol><p class="strata-prereq">先修建议：无。用过 ChatGPT 之类的聊天 AI 就够了。</p></div><div class="hook"><span class="eyebrow">先从一件怪事说起</span>
+<p>Strata v0.1.45 的 README 开头写着：在你自己的游戏电脑上，运行一个 1250 亿参数的 AI 模型。它对显卡的要求是 12 GB 显存起步。<span class="ev ev-report">上游报告</span><a href="https://github.com/Niko1221/Strata/blob/477ac13cbe8e582c20484871ce459d20d82df09d/README.md#L5-L6" target="_blank" rel="noopener noreferrer">README 第 5–6 行</a> 现在的文档换了说法：这类模型通常跑在有几百 GB 显存的服务器上，而你的显卡只有 12–24 GB。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a></p>
+<p>按常识算一下：1250 亿个参数，就算每个只占 1 字节，也要 125 GB。一张 12 GB 的显卡，怎么装得下？这本书要回答的就是这类问题：一个 AI 模型在你的电脑里，到底是怎样跑起来的。顺着这个问题，我们会把计算机组成、操作系统、算法、网络这些基础知识串起来。</p></div>
+<p class="tldr"><strong>一句话：</strong>聊天 AI 每次只生成一个 token。生成这一个 token，要动用显卡、内存、处理器和硬盘。Strata 的本事，是把这四样东西安排得刚好够用。</p>
+<h2 id="sec-1" tabindex="-1">1.1 你按下回车之后，发生了什么 <a class="header-anchor" href="#sec-1" aria-label="Permalink to “1.1 你按下回车之后，发生了什么”">&#8203;</a></h2>
+<p>你在聊天框里输入一句话，按下回车。几秒后，回答一个字一个字地冒出来。这中间，你的话经历了六次转换，见图 1-1。</p>
+<figure class="fig"><svg viewBox="0 0 400 486" role="img" aria-label="图 1-1：一句话从输入到输出的六次转换，第 4 到第 6 步每生成一个 token 重复一次">
+<rect class="f-soft" fill="#e5f1df" x="40" y="8" width="300" height="50" rx="10"/>
+<text class="f-text" fill="#182f2b" x="190" y="30" font-size="14" font-weight="600" text-anchor="middle">① 你的消息</text>
+<text class="f-muted" fill="#5c6d66" x="190" y="48" font-size="12" text-anchor="middle">“帮我解释一下 MoE 是什么”</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="40" y="80" width="300" height="50" rx="10"/>
+<text class="f-text" fill="#182f2b" x="190" y="102" font-size="14" font-weight="600" text-anchor="middle">② 聊天模板</text>
+<text class="f-muted" fill="#5c6d66" x="190" y="120" font-size="12" text-anchor="middle">加上角色标记、系统提示、工具说明</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="40" y="152" width="300" height="50" rx="10"/>
+<text class="f-text" fill="#182f2b" x="190" y="174" font-size="14" font-weight="600" text-anchor="middle">③ 分词器</text>
+<text class="f-muted" fill="#5c6d66" x="190" y="192" font-size="12" text-anchor="middle">文字 → 一串 token 编号（整数）</text>
+<rect class="f-accent" fill="#136d5a" x="40" y="224" width="300" height="50" rx="10"/>
+<text class="f-on" fill="#ffffff" x="190" y="246" font-size="14" font-weight="600" text-anchor="middle">④ 推理引擎：逐层计算</text>
+<text class="f-on" fill="#ffffff" x="190" y="264" font-size="12" text-anchor="middle">48 层算完 → 下一个 token 的概率</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="40" y="296" width="300" height="50" rx="10"/>
+<text class="f-text" fill="#182f2b" x="190" y="318" font-size="14" font-weight="600" text-anchor="middle">⑤ 采样</text>
+<text class="f-muted" fill="#5c6d66" x="190" y="336" font-size="12" text-anchor="middle">按概率挑出一个 token</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="40" y="368" width="300" height="50" rx="10"/>
+<text class="f-text" fill="#182f2b" x="190" y="390" font-size="14" font-weight="600" text-anchor="middle">⑥ 解码与推送</text>
+<text class="f-muted" fill="#5c6d66" x="190" y="408" font-size="12" text-anchor="middle">编号 → 文字，推到你的屏幕上</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M190 58V78M190 130V150M190 202V222M190 274V294M190 346V366"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" stroke-dasharray="4 4" d="M340 393H372V249H346"/>
+<path class="f-muted" fill="#5c6d66" d="M346 249l8-5v10z"/>
+<text class="f-muted" fill="#5c6d66" x="190" y="446" font-size="12" text-anchor="middle">虚线：回答没写完，就把新 token 接到末尾，</text>
+<text class="f-muted" fill="#5c6d66" x="190" y="464" font-size="12" text-anchor="middle">回到第 ④ 步再来一轮。一轮只产出一个 token。</text>
+</svg><figcaption>图 1-1　一句话的六次转换。第 ④–⑥ 步每生成一个 token 就重复一次。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="token-journey"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>图里有几个新词，先用大白话解释。</p>
+<p><dfn data-term="token" tabindex="0">token</dfn>是模型读写文字的最小单位。它可能是一个汉字、一个词、半个英文单词，或者一个标点。模型不直接认字，只认 token 的编号。<dfn data-term="tokenizer" tabindex="0">分词器</dfn>就是把文字切成 token、再换成编号的程序，见图 1-2。</p>
+<figure class="fig"><svg viewBox="0 0 400 196" role="img" aria-label="图 1-2：分词器把一句话切成 token，再换成整数编号，模型只看到编号">
+<text class="f-muted" fill="#5c6d66" x="200" y="20" font-size="12" text-anchor="middle">原文：推理引擎把文字变成数字</text>
+<rect class="f-soft" fill="#e5f1df" x="27" y="34" width="56" height="34" rx="7"/><text class="f-text" fill="#182f2b" x="55" y="56" font-size="14" text-anchor="middle">推理</text>
+<rect class="f-soft" fill="#e5f1df" x="89" y="34" width="56" height="34" rx="7"/><text class="f-text" fill="#182f2b" x="117" y="56" font-size="14" text-anchor="middle">引擎</text>
+<rect class="f-soft" fill="#e5f1df" x="151" y="34" width="36" height="34" rx="7"/><text class="f-text" fill="#182f2b" x="169" y="56" font-size="14" text-anchor="middle">把</text>
+<rect class="f-soft" fill="#e5f1df" x="193" y="34" width="56" height="34" rx="7"/><text class="f-text" fill="#182f2b" x="221" y="56" font-size="14" text-anchor="middle">文字</text>
+<rect class="f-soft" fill="#e5f1df" x="255" y="34" width="56" height="34" rx="7"/><text class="f-text" fill="#182f2b" x="283" y="56" font-size="14" text-anchor="middle">变成</text>
+<rect class="f-soft" fill="#e5f1df" x="317" y="34" width="56" height="34" rx="7"/><text class="f-text" fill="#182f2b" x="345" y="56" font-size="14" text-anchor="middle">数字</text>
+<text class="f-muted" fill="#5c6d66" x="55" y="88" font-size="11" text-anchor="middle">18723</text><text class="f-muted" fill="#5c6d66" x="117" y="88" font-size="11" text-anchor="middle">40121</text><text class="f-muted" fill="#5c6d66" x="169" y="88" font-size="11" text-anchor="middle">1204</text><text class="f-muted" fill="#5c6d66" x="221" y="88" font-size="11" text-anchor="middle">29871</text><text class="f-muted" fill="#5c6d66" x="283" y="88" font-size="11" text-anchor="middle">31650</text><text class="f-muted" fill="#5c6d66" x="345" y="88" font-size="11" text-anchor="middle">26425</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M200 100V118"/>
+<path class="f-muted" fill="#5c6d66" d="M200 124l-5-8h10z"/>
+<rect class="f-accent" fill="#136d5a" x="30" y="130" width="340" height="32" rx="8"/>
+<text class="f-on" fill="#ffffff" x="200" y="151" font-size="12" text-anchor="middle">模型只看到：[18723, 40121, 1204, 29871, 31650, 26425]</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="186" font-size="11" text-anchor="middle">示意：真实的切分方式和编号，由模型自带的分词器决定</text>
+</svg><figcaption>图 1-2　分词：文字先被切成 token，再查表换成编号。模型从头到尾只和这些整数打交道。</figcaption></figure>
+<p><dfn data-term="sampling" tabindex="0">采样</dfn>是第 ⑤ 步。模型不会直接“说出”下一个词，而是给出每个候选 token 的概率，采样就是按这些概率挑一个。第 2 章细讲。</p>
+<p>注意图 1-1 里那条虚线。模型每一轮只生成一个 token：要写 300 个 token 的回答，第 ④ 到第 ⑥ 步就要重复 300 次。所以“生成速度”通常用每秒多少个 token 来衡量，写作 token/s。</p>
+<p class="bridge"><strong>学过计算机的同学：</strong>整个生成过程就是一个循环：<code>while 没结束: 概率 = 模型(已有 token); t = 采样(概率); 已有 token.append(t)</code>。每一轮的输入都包含上一轮的输出，这种“用自己的输出喂自己”的模型叫<dfn data-term="autoregressive" tabindex="0">自回归</dfn>模型。</p>
+<h2 id="sec-2" tabindex="-1">1.2 为什么第一个字总是慢一点 <a class="header-anchor" href="#sec-2" aria-label="Permalink to “1.2 为什么第一个字总是慢一点”">&#8203;</a></h2>
+<p>你可能注意到：发出问题后，要等一会儿才出现第一个字；之后的字就出得很快。这是因为一次回答分成两个阶段，见图 1-3。</p>
+<figure class="fig"><svg viewBox="0 0 400 214" role="img" aria-label="图 1-3：一次回答的时间线。先一次性读完整段提问，再一轮一个 token 地写答案">
+<text class="f-muted" fill="#5c6d66" x="10" y="18" font-size="12">一次回答的时间线（示意，不按比例）</text>
+<rect class="f-accent" fill="#136d5a" x="10" y="32" width="150" height="48" rx="8"/>
+<text class="f-on" fill="#ffffff" x="85" y="52" font-size="13" font-weight="600" text-anchor="middle">读题（prefill）</text>
+<text class="f-on" fill="#ffffff" x="85" y="70" font-size="11" text-anchor="middle">整段提问一起算</text>
+<rect class="f-soft" fill="#e5f1df" x="168" y="32" width="14" height="48" rx="3"/><rect class="f-soft" fill="#e5f1df" x="186" y="32" width="14" height="48" rx="3"/><rect class="f-soft" fill="#e5f1df" x="204" y="32" width="14" height="48" rx="3"/><rect class="f-soft" fill="#e5f1df" x="222" y="32" width="14" height="48" rx="3"/><rect class="f-soft" fill="#e5f1df" x="240" y="32" width="14" height="48" rx="3"/><rect class="f-soft" fill="#e5f1df" x="258" y="32" width="14" height="48" rx="3"/><rect class="f-soft" fill="#e5f1df" x="276" y="32" width="14" height="48" rx="3"/><rect class="f-soft" fill="#e5f1df" x="294" y="32" width="14" height="48" rx="3"/><rect class="f-soft" fill="#e5f1df" x="312" y="32" width="14" height="48" rx="3"/><rect class="f-soft" fill="#e5f1df" x="330" y="32" width="14" height="48" rx="3"/><rect class="f-soft" fill="#e5f1df" x="348" y="32" width="14" height="48" rx="3"/><rect class="f-soft" fill="#e5f1df" x="366" y="32" width="14" height="48" rx="3"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1" d="M10 88V94H160V88M168 88V94H380V88"/>
+<text class="f-muted" fill="#5c6d66" x="85" y="110" font-size="11" text-anchor="middle">等第一个字的时间</text>
+<text class="f-muted" fill="#5c6d66" x="274" y="110" font-size="11" text-anchor="middle">写答案（decode）：一轮一个 token</text>
+<text class="f-text" fill="#182f2b" x="10" y="142" font-size="12">上游实测（RTX 5070 12 GB，Q2_0，4K 长度的提问）：</text>
+<text class="f-text" fill="#182f2b" x="10" y="164" font-size="12">· 读题：每秒约 1,299 个 token</text>
+<text class="f-text" fill="#182f2b" x="10" y="184" font-size="12">· 写答案：每秒约 93 个 token</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="206" font-size="11">读题快十几倍，因为提问里的 token 能一起算（第 16 章）</text>
+</svg><figcaption>图 1-3　先读题，后写答案。读题时整段提问一起算，所以单位时间处理的 token 多得多；写答案只能一个接一个。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="first-token-wait"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>第一阶段叫 <dfn data-term="prefill" tabindex="0">prefill</dfn>（读题）：模型把你的整段提问一次读进去。提问里的 token 都是已知的，可以一起算。第二阶段叫 <dfn data-term="decode" tabindex="0">decode</dfn>（写答案）：每个新 token 都依赖上一个，只能一个一个来。</p>
+<p>Strata 的上游测量显示，同一台机器上，读题每秒能处理约 1,299 个 token，写答案每秒约 93 个。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a> 所以提问越长，等第一个字的时间越长。（这些速度是上游用引擎 0.1.26 测的，没有重测。）上游文档也提醒：长文是一大块一大块读的，速度在每秒 1,000 个 token 以上；一段对话的第一条消息要完整读一遍，之后的追问只读新增部分，几秒就能开始回答。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a></p>
+<h2 id="sec-3" tabindex="-1">1.3 模型、引擎、应用：三个常被混为一谈的角色 <a class="header-anchor" href="#sec-3" aria-label="Permalink to “1.3 模型、引擎、应用：三个常被混为一谈的角色”">&#8203;</a></h2>
+<p>用一家餐厅来比喻，见图 1-4。Strata 自己的文档也用了厨房的比喻。<a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a></p>
+<figure class="fig"><svg viewBox="0 0 400 292" role="img" aria-label="图 1-4：应用、推理引擎、模型三个角色，分别对应餐厅的前台、厨房和配方">
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="10" width="110" height="70" rx="10"/>
+<text class="f-text" fill="#182f2b" x="65" y="40" font-size="15" font-weight="600" text-anchor="middle">应用</text>
+<text class="f-muted" fill="#5c6d66" x="65" y="62" font-size="12" text-anchor="middle">餐厅前台</text>
+<text class="f-text" fill="#182f2b" x="134" y="30" font-size="12">接待你，整理好话，再端上菜</text>
+<text class="f-muted" fill="#5c6d66" x="134" y="50" font-size="12">套模板、分词、把输出解析成文字</text>
+<text class="f-muted" fill="#5c6d66" x="134" y="70" font-size="12">Strata：serve/ 下的 Python 服务</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M65 80V108"/>
+<text class="f-muted" fill="#5c6d66" x="74" y="99" font-size="11">token 编号</text>
+<rect class="f-accent" fill="#136d5a" x="10" y="110" width="110" height="70" rx="10"/>
+<text class="f-on" fill="#ffffff" x="65" y="140" font-size="15" font-weight="600" text-anchor="middle">推理引擎</text>
+<text class="f-on" fill="#ffffff" x="65" y="162" font-size="12" text-anchor="middle">厨房和厨师</text>
+<text class="f-text" fill="#182f2b" x="134" y="130" font-size="12">在你的硬件上把计算做出来</text>
+<text class="f-muted" fill="#5c6d66" x="134" y="150" font-size="12">安排显存、内存、CPU 和 GPU</text>
+<text class="f-muted" fill="#5c6d66" x="134" y="170" font-size="12">Strata 本体：C++ / CUDA / HIP / Metal 等</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M65 180V208"/>
+<text class="f-muted" fill="#5c6d66" x="74" y="199" font-size="11">读取参数</text>
+<rect class="f-soft" fill="#e5f1df" x="10" y="210" width="110" height="70" rx="10"/>
+<text class="f-text" fill="#182f2b" x="65" y="240" font-size="15" font-weight="600" text-anchor="middle">模型</text>
+<text class="f-muted" fill="#5c6d66" x="65" y="262" font-size="12" text-anchor="middle">配方</text>
+<text class="f-text" fill="#182f2b" x="134" y="230" font-size="12">训练好的参数 ＋ 固定的计算规则</text>
+<text class="f-muted" fill="#5c6d66" x="134" y="250" font-size="12">约 1250 亿个参数</text>
+<text class="f-muted" fill="#5c6d66" x="134" y="270" font-size="12">Qwen3.8-Flash-Next</text>
+</svg><figcaption>图 1-4　三个角色各管一段。应用交给引擎的是一串 token 编号，引擎按模型的配方计算。</figcaption></figure>
+<ul>
+<li><strong>模型是配方。</strong>它是训练好的一大堆数字（叫“参数”或“权重”），加上一套固定的计算规则。Qwen3.8-Flash-Next 就是一个模型。Strata 现在还能运行 Qwen3.6-35B-A3B，以及较新的 Qwen4-35B-A3B、Tencent Hy4-Flash 和 Inkling 2 Mini。v0.2.4 到 v0.2.13 也跑过 DeepSeek-V4.1-Flash（v0.2.14 起移除），见 <a href="/strata-inference/deepseek/overview">DeepSeek 专栏</a>。本书跟的是 Qwen3.8-Flash-Next 这一条线。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s01" title="项目定位与使用边界">S01</a></li>
+<li><strong>推理引擎是厨房和厨师。</strong>它负责在你的硬件上，按配方把计算做出来。Strata 就是一个推理引擎；llama.cpp、vLLM 也是。Strata 的引擎有几种后端：NVIDIA 显卡（<span class="term-ref" data-term="cuda" tabindex="0">CUDA</span>，含 Linux ARM64 的 DGX Spark）、AMD 显卡（<span class="term-ref" data-term="hip" tabindex="0">HIP</span>）、Intel Arc（SYCL，仅 Linux）和 Apple Silicon Mac（Metal）。README 的支持列表里，只有 AMD RX 6000 还标着 experimental。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s01" title="项目定位与使用边界">S01</a> 引擎是单独的安装包：Windows 和 Linux 的安装包里不带引擎，应用第一次启动时按你的显卡下载（Mac 的包里带着小的 Metal 引擎）。<span class="ev ev-report">上游报告</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/INSTALL.md#L36-L47" target="_blank" rel="noopener noreferrer">INSTALL.md 第 36–47 行</a></li>
+<li><strong>应用是前台。</strong>它接待你，把你的话整理好交给厨房，再把做好的菜端给你。Strata 自带的桌面应用（聊天、文件和实时预览）、终端里的 <code>strata launch</code>，以及通过 API 接入的编程工具（Claude Code、Codex CLI 等），都在这一层。<a class="strata-ref" href="/strata-inference/sources#s01" title="项目定位与使用边界">S01</a></li>
+</ul>
+<p>分清这三层，排查问题时就不会找错地方。引擎做得再快，模型也不会变聪明：配方不变，换个厨房，菜的味道应该一样。反过来，如果回答质量变差，原因可能在配方（换了模型或压缩得太狠），可能在厨房（引擎有 bug，算错了），也可能在前台（模板或协议把你的话传错了）。</p>
+<h2 id="sec-4" tabindex="-1">1.4 一台电脑里的三层“仓库” <a class="header-anchor" href="#sec-4" aria-label="Permalink to “1.4 一台电脑里的三层“仓库””">&#8203;</a></h2>
+<p>厨房快不快，很大程度取决于东西放在哪。电脑也一样。和推理有关的存储有三层，见图 1-5。</p>
+<figure class="fig"><svg viewBox="0 0 400 352" role="img" aria-label="图 1-5：显存、内存、硬盘三层存储，越往上越快越小，以及 Strata 在每一层放了什么">
+<rect class="f-accent" fill="#136d5a" x="90" y="10" width="220" height="92" rx="10"/>
+<text class="f-on" fill="#ffffff" x="200" y="34" font-size="14" font-weight="600" text-anchor="middle">显卡显存（VRAM）12–24 GB</text>
+<text class="f-on" fill="#ffffff" x="200" y="54" font-size="12" text-anchor="middle">台面：伸手就拿</text>
+<text class="f-on" fill="#ffffff" x="200" y="74" font-size="11" text-anchor="middle">每个 token 都要用的部分</text>
+<text class="f-on" fill="#ffffff" x="200" y="91" font-size="11" text-anchor="middle">＋ 最常用的几千个专家 ＋ 对话历史</text>
+<rect class="f-soft" fill="#e5f1df" x="50" y="118" width="300" height="92" rx="10"/>
+<text class="f-text" fill="#182f2b" x="200" y="142" font-size="14" font-weight="600" text-anchor="middle">内存（RAM）32–64 GB</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="162" font-size="12" text-anchor="middle">储藏室：走几步才能拿到</text>
+<text class="f-text" fill="#182f2b" x="200" y="182" font-size="11" text-anchor="middle">全部 24,576 个专家</text>
+<text class="f-text" fill="#182f2b" x="200" y="199" font-size="11" text-anchor="middle">显卡上没有的专家，由处理器（CPU）就地计算</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="10" y="226" width="380" height="80" rx="10"/>
+<text class="f-text" fill="#182f2b" x="200" y="250" font-size="14" font-weight="600" text-anchor="middle">固态硬盘（SSD）</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="270" font-size="12" text-anchor="middle">地下仓库：最大，也最慢</text>
+<text class="f-text" fill="#182f2b" x="200" y="290" font-size="11" text-anchor="middle">一张 28.8 GB 的查找表，每个 token 只读其中几行</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="334" font-size="12" text-anchor="middle">越往上：越快、越小、越贵</text>
+</svg><figcaption>图 1-5　Strata 怎样使用三层存储。显存 12–24 GB 和分工来自上游文档；内存 32–64 GB 取自<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/MODELS.md#L60-L83" target="_blank" rel="noopener noreferrer">MODELS.md 的配置说明</a>（64 GB 能跑全部尺寸；32 GB 只能靠低内存模式，一部分<span class="term-ref" data-term="expert" tabindex="0">专家</span>留在硬盘上）。<a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a></figcaption></figure>
+<p>显卡（GPU）算得最快，但显存最小，常见的游戏卡只有 12–24 GB。内存（RAM）大得多，但它离显卡远，数据要经过一条叫 <span class="term-ref" data-term="pcie" tabindex="0">PCIe</span> 的总线才能送过去。硬盘（SSD）最大，也最慢。</p>
+<p>Strata 的分工是这样的 <span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a>：</p>
+<ol>
+<li>每个 token 都要用的部分，加上最常被用到的几千个“专家”，放在显存里。</li>
+<li>全部专家放在内存里。显卡上没有的那些，由处理器在内存里就地计算，和显卡同时干活。实际的分工还要细一些，第 10、13 章再讲。</li>
+<li>硬盘上放一张 28.8 GB 的查找表，每个 token 只读其中几行。</li>
+</ol>
+<p>“专家”是什么，第 10 章专门讲。现在只需要知道：它是 Strata 能在小显卡上跑大模型的关键。</p>
+<aside class="primer" id="c01-memory-hierarchy">
+<h3>存储层次结构</h3>
+<p>计算机里的存储设备，总是在“快”“大”“便宜”三者之间取舍：越快的越小、越贵，越大的越慢。于是计算机把它们叠成一座金字塔：最常用的数据放在最快的一层，不常用的放在下面，需要时再往上搬。这就是<dfn data-term="memory-hierarchy" tabindex="0">存储层次结构</dfn>。</p>
+<p>衡量“快”有两个指标。<dfn data-term="bandwidth" tabindex="0">带宽</dfn>是每秒能搬多少字节，像水管的粗细；<dfn data-term="latency" tabindex="0">延迟</dfn>是从发出请求到拿到第一个字节要等多久，像水从龙头流到杯子的时间。推理引擎每生成一个 token 都要读大量参数，所以最在意带宽。图 1-6 是上游测速机器上各层的理论带宽。</p>
+<figure class="fig"><svg viewBox="0 0 400 216" role="img" aria-label="图 1-6：上游测速机器各层存储的理论带宽，显存约 672 GB/s，内存约 83 GB/s，PCIe 5.0 约 63 GB/s，固态硬盘约 7 GB/s">
+<text class="f-muted" fill="#5c6d66" x="10" y="18" font-size="12">理论峰值带宽，单位 GB/s（条长按比例）</text>
+<text class="f-text" fill="#182f2b" x="10" y="48" font-size="12">显存</text>
+<rect class="f-accent" fill="#136d5a" x="92" y="36" width="250" height="16" rx="3"/>
+<text class="f-text" fill="#182f2b" x="348" y="49" font-size="12">672</text>
+<text class="f-text" fill="#182f2b" x="10" y="84" font-size="12">内存</text>
+<rect class="f-accent" fill="#136d5a" x="92" y="72" width="31" height="16" rx="3"/>
+<text class="f-text" fill="#182f2b" x="129" y="85" font-size="12">83（DDR5-5200 双通道）</text>
+<text class="f-text" fill="#182f2b" x="10" y="120" font-size="12">PCIe 总线</text>
+<rect class="f-accent" fill="#136d5a" x="92" y="108" width="23" height="16" rx="3"/>
+<text class="f-text" fill="#182f2b" x="121" y="121" font-size="12">约 63（PCIe 5.0 x16，单向）</text>
+<text class="f-text" fill="#182f2b" x="10" y="156" font-size="12">固态硬盘</text>
+<rect class="f-accent" fill="#136d5a" x="92" y="144" width="3" height="16" rx="1"/>
+<text class="f-text" fill="#182f2b" x="101" y="157" font-size="12">约 7（常见 NVMe 顺序读）</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="190" font-size="12">显存按 RTX 5070 规格，内存按上游测速机；实测通常更低。</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="207" font-size="12">从显存读数据，比从硬盘读快约一百倍。</text>
+</svg><figcaption>图 1-6　同一台电脑里，各层存储的带宽相差可达百倍。把常用数据放在快的一层，是一切缓存设计的出发点。</figcaption></figure>
+<p>Strata 的全部设计，都可以看成在这座金字塔上摆放数据：热门的专家放显存，全部专家放内存，大查找表放硬盘。后面的章节会反复回到这张图。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/記憶體階層" target="_blank" rel="noopener noreferrer">维基百科：存储器层次结构</a> · <a href="https://en.wikipedia.org/wiki/Memory_hierarchy" target="_blank" rel="noopener noreferrer">Wikipedia: Memory hierarchy</a> · <a href="https://csapp.cs.cmu.edu/" target="_blank" rel="noopener noreferrer">《深入理解计算机系统》（CS:APP）第 6 章</a></p>
+</aside>
+<p class="bridge"><strong>学过计算机的同学：</strong>这就是《计算机组成原理》里的存储层次，只是多了显存这一层。对 CPU 来说，显存是另一块设备上的内存，CPU 不能像访问自己的内存那样直接读写它，数据要经 PCIe 搬运（第 14 章讲 <span class="term-ref" data-term="dma" tabindex="0">DMA</span>）。</p>
+<h2 id="sec-5" tabindex="-1">1.5 算一笔账：24,576 和 480 <a class="header-anchor" href="#sec-5" aria-label="Permalink to “1.5 算一笔账：24,576 和 480”">&#8203;</a></h2>
+<p>上游的 HOW_IT_WORKS 文档说，这个模型由 24,576 个“专家”组成，每写一个词只需要其中 10 个。<a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a> 为了好懂，这句话做了简化。我们去源码里核对一下。</p>
+<p>源码定义的模型结构是 48 层、每层 512 个专家 <span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s04" title="模型几何与形状契约">S04</a>；每个 token 在<strong>每一层</strong>选 10 个专家 <span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a>。图 1-7 把这个结构画了出来。</p>
+<figure class="fig"><svg viewBox="0 0 400 236" role="img" aria-label="图 1-7：48 层，每层 512 个专家，每层选中 10 个，一个 token 一共做 480 次专家选择">
+<text class="f-muted" fill="#5c6d66" x="10" y="18" font-size="11">每一行是一层的 512 个专家；高亮的是这一层选中的 10 个</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="43" font-size="11">第 1 层</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="34" width="330" height="10" rx="2"/>
+<rect class="f-accent" fill="#136d5a" x="87.2" y="34" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="101.7" y="34" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="121.9" y="34" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="165.3" y="34" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="212.0" y="34" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="285.1" y="34" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="301.5" y="34" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="318.5" y="34" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="341.8" y="34" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="355.6" y="34" width="4" height="10"/>
+<text class="f-muted" fill="#5c6d66" x="10" y="61" font-size="11">第 2 层</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="52" width="330" height="10" rx="2"/>
+<rect class="f-accent" fill="#136d5a" x="118.1" y="52" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="160.9" y="52" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="180.5" y="52" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="195.6" y="52" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="209.5" y="52" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="268.1" y="52" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="287.6" y="52" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="301.5" y="52" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="311.5" y="52" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="323.5" y="52" width="4" height="10"/>
+<text class="f-muted" fill="#5c6d66" x="10" y="79" font-size="11">第 3 层</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="70" width="330" height="10" rx="2"/>
+<rect class="f-accent" fill="#136d5a" x="72.7" y="70" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="84.7" y="70" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="124.4" y="70" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="134.5" y="70" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="147.1" y="70" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="215.1" y="70" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="256.1" y="70" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="314.1" y="70" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="344.3" y="70" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="355.6" y="70" width="4" height="10"/>
+<text class="f-muted" fill="#5c6d66" x="10" y="115" font-size="11">第 46 层</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="106" width="330" height="10" rx="2"/>
+<rect class="f-accent" fill="#136d5a" x="64.5" y="106" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="87.8" y="106" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="119.3" y="106" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="147.1" y="106" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="177.3" y="106" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="194.3" y="106" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="203.8" y="106" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="217.0" y="106" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="259.2" y="106" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="328.5" y="106" width="4" height="10"/>
+<text class="f-muted" fill="#5c6d66" x="10" y="133" font-size="11">第 47 层</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="124" width="330" height="10" rx="2"/>
+<rect class="f-accent" fill="#136d5a" x="92.2" y="124" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="106.7" y="124" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="147.7" y="124" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="181.7" y="124" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="207.6" y="124" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="219.5" y="124" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="260.5" y="124" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="271.8" y="124" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="297.0" y="124" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="383.4" y="124" width="4" height="10"/>
+<text class="f-muted" fill="#5c6d66" x="10" y="151" font-size="11">第 48 层</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="142" width="330" height="10" rx="2"/>
+<rect class="f-accent" fill="#136d5a" x="76.5" y="142" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="92.2" y="142" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="155.9" y="142" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="176.7" y="142" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="227.7" y="142" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="244.7" y="142" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="268.1" y="142" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="296.4" y="142" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="328.5" y="142" width="4" height="10"/>
+<rect class="f-accent" fill="#136d5a" x="345.6" y="142" width="4" height="10"/>
+<text class="f-muted" fill="#5c6d66" x="225" y="97" font-size="13" text-anchor="middle">⋮（中间还有 42 层）</text>
+<text class="f-text" fill="#182f2b" x="200" y="180" font-size="13" font-weight="600" text-anchor="middle">48 层 × 每层 10 个 ＝ 480 次选择</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="202" font-size="12" text-anchor="middle">48 层 × 每层 512 个 ＝ 24,576 个专家（总数）</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="224" font-size="11" text-anchor="middle">“每个词只要 10 个专家”，说的是每一层</text>
+</svg><figcaption>图 1-7　一个 token 要走完 48 层，每层都重新挑 10 个专家，所以一共是 480 次选择，而不是 10 次。</figcaption></figure>
+<ul>
+<li>48 × 512 = <strong>24,576</strong>，这是专家的总数。</li>
+<li>一个 token 要走完 48 层，每层选 10 个，一共 48 × 10 = <strong>480</strong> 次专家选择。</li>
+</ul>
+<p>“10 个”说的是每一层，不是整个模型。如果理解成整个模型只用 10 个专家，你估算的计算量和数据搬运量会少 48 倍。这是本书反复强调的习惯：<strong>一个数字要带着它的单位和范围</strong>。</p>
+<h2 id="sec-6" tabindex="-1">1.6 读这本书的方法：每个数字都有出处 <a class="header-anchor" href="#sec-6" aria-label="Permalink to “1.6 读这本书的方法：每个数字都有出处”">&#8203;</a></h2>
+<p>本书的每个结论，都会标明它属于哪一类证据：</p>
+<ul>
+<li><span class="ev ev-code">代码事实</span>从固定版本的源码里直接读到的。例如“48 层”。</li>
+<li><span class="ev ev-report">上游报告</span>Strata 作者在文档里写的说明或测得的数据，本书没有自己复测。例如“RTX 5070 上每秒生成 93 个 token”（Q2_0，4K 提问）。<a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a></li>
+<li><span class="ev ev-est">教学推演</span>本书用简化模型推算的结果，用来帮你建立直觉，不是实测。浏览器里的交互实验都属于这一类。</li>
+<li>基础原理：数学或计算机的通用规律，不依赖 Strata，不另加标签。</li>
+</ul>
+<p>为什么要这么讲究？因为 AI 圈里的数字特别容易被搬错地方。别人显卡上的速度、某个配置下的显存占用、一张宣传图里的简化说法，一旦脱离了条件，就可能误导人。学会问“这个数字是在什么条件下得到的”，比记住任何一个数字都有用。</p>
+<p>本书的源码阅读固定在 Strata v0.2.28 上，也就是 2026-12-05 的提交 e654c315…，页脚有它的完整编号。书里的事实在 2026-12-07 核对过。本书的上几版固定在 v0.2.9（2026-10-31，提交 c62d5e3a…）和 v0.1.45（2026-10-16，提交 477ac13…）；个别句子仍引用那些版本，句中会写明。Strata 还在快速迭代，新版本里的数字可能已经不同。</p>
+<p><strong>动手：</strong>打开本章的交互实验「一个 token 的旅程」。它把图 1-1 的路径拆成可以逐步检查的环节，让你看清每一步的输入和输出。试着为其中一条箭头想一个“出错会怎样”的例子：比如模板换了，或者分词器和模型不配套。实验里的数字都是教学推演，不是你电脑上的实测。</p>
+<div class="recap"><h3>记住这三点</h3><ol>
+<li>模型是配方，推理引擎是厨房，应用是前台。三者各管一段。</li>
+<li>先读题、后写答案：读题时整段提问一起算，写答案只能一轮一个 token。</li>
+<li>每个数字都要问：它是代码事实、上游报告，还是推算？它的单位和范围是什么？</li>
+</ol></div>
+<div class="myth"><p><strong>常见误解：“模型文件多大，就要多大显存。”</strong></p>
+<p>不一定。文件大小只说明权重在硬盘上占多少字节。运行时，一部分权重可以留在内存里，由 CPU 计算或按需送到显卡；显存里还要放对话历史和临时数据。Strata 的 Q2_0、IQ2_XS、IQ3_XXS 三个包要下载 66 到 76 GB，却能在 12 GB 显卡上运行。<span class="ev ev-report">上游报告</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/MODELS.md#L87" target="_blank" rel="noopener noreferrer">MODELS.md 第 87 行</a></p></div>
+<details class="deep"><summary>深入一层：给想读源码的人</summary>
+<h3>服务层和引擎的真实边界</h3>
+<p>在 Strata 的服务代码里，应用层交给引擎的不是 <span class="term-ref" data-term="http" tabindex="0">HTTP</span> 请求，也不是原始 <span class="term-ref" data-term="json" tabindex="0">JSON</span>，而是一串 token 编号：接口是 <code>Engine.generate(ids, max_new, sampling, cancel)</code>，返回一个逐个产出 token 编号的迭代器。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s15" title="HTTP 与引擎边界">S15</a> 模板渲染、分词、协议解析都在这条边界之外。所以排查问题时，第一步是判断错误发生在边界的哪一侧。</p>
+<p>同一个文件开头还写着：服务一次只处理一个序列，请求按先来先服务（<span class="term-ref" data-term="fifo" tabindex="0">FIFO</span>）排队。<a class="strata-ref" href="/strata-inference/sources#s15" title="HTTP 与引擎边界">S15</a> 这是默认行为。从 v0.1.39 起，在模型的配置文件里写 <code>"parallel": N</code>，引擎就能同时解码最多 N 段对话；不写或写 1，仍是一次一个。引擎的一个批处理窗口，在 CUDA 的默认构建、SYCL 和 Metal 里最多放 8 行，所以 N 默认最大是 8。v0.1.40 新增了可选的 <code>--batch-mtp</code>：打开后，只要显存够，超过 8 段对话也能轮流使用这些 8 行的窗口。<span class="ev ev-code">代码事实</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/terminal/serve/server_parts/engines.py#L811-L859" target="_blank" rel="noopener noreferrer">engines.py</a> v0.2.8 起，AMD（HIP）构建的窗口能放 16 行。构建选项 <code>STRATA_WINDOW_MAX_T</code> 取 auto、8、12 或 16，auto 在 HIP 上是 16，在 CUDA 上是 8。<span class="ev ev-code">代码事实</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/kernels/window_limits.hpp#L1-L27" target="_blank" rel="noopener noreferrer">window_limits.hpp</a><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/CMakeLists.txt#L125-L126" target="_blank" rel="noopener noreferrer">CMakeLists.txt</a> 这些说的是单卡。多卡<span class="term-ref" data-term="layer-split" tabindex="0">层切分</span>时，v0.1.43.1 起只要没写 <code>--batch-groups</code>，引擎就把对话分组、按<span class="term-ref" data-term="pipelining" tabindex="0">流水线</span>跑，并关掉 <code>--batch-mtp</code>，日志里会说明（第 25 章）。<span class="ev ev-code">代码事实</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/program/generate.cpp#L8213-L8246" target="_blank" rel="noopener noreferrer">generate.cpp</a> v0.1.45 起，层切分时每组对话各用一个窗口，所以总数可以超过 8，只要每组不超过窗口的行数：8 行，HIP 构建是 16 行。例如 4 张卡上的 16 段对话，分成 4 组，每组 4 段；4 张 AMD 卡上的 64 段，可以分成 4 组，每组 16 段。<span class="ev ev-code">代码事实</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/program/generate.cpp#L8309-L8340" target="_blank" rel="noopener noreferrer">generate.cpp</a><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/BATCHING.md#L581-L583" target="_blank" rel="noopener noreferrer">BATCHING.md</a> 上游的并行文档在 RTX 5070 12 GB 上实测：同时发 2 或 4 个请求，总速度比一次一个低 11 到 24 %；但 4 个请求一起到、设 <code>"parallel": 4</code> 时，最后一个请求的首 token 等待从 11.2 秒降到 1.8 秒。槽位买到的是等待时间，不是速度，所以设置向导让 12 GB 显卡保持一次一个。<span class="ev ev-report">上游报告</span><a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/BATCHING.md#L683-L703" target="_blank" rel="noopener noreferrer">BATCHING.md 第 683–703 行</a> “支持 OpenAI 兼容 API”仍不等于“支持多人同时使用”，第 25 章会讨论把它扩展到多用户需要什么。</p>
+<h3>不同层次的“缓存”不能混为一谈</h3>
+<p>CPU 的硬件缓存保存最近访问过的内存行；Strata 的专家缓存把部分权重放进显存；<span class="term-ref" data-term="kv-cache" tabindex="0">KV 缓存</span>保存对话历史的中间结果；会话缓存保存可以恢复的整段序列状态；查找表的<span class="term-ref" data-term="row-cache" tabindex="0">行缓存</span>保存从硬盘读到的表行。它们缓存的对象、生命周期和失效条件完全不同。“加个缓存”只有说清<strong>缓存什么、怎样确认还是同一个对象、何时失效</strong>，才有意义。</p>
+<h3>注释不等于事实</h3>
+<p>源码注释可能停留在旧的开发阶段。例如 <code>expert_source.hpp</code> 开头写着“Phase 2 没有缓存（<span class="term-ref" data-term="hit-rate" tabindex="0">命中率</span> h = 0）”，并说明 Phase 3 会用显存缓存替换这个对象。<a class="strata-ref" href="/strata-inference/sources#s06" title="专家来源与所有权">S06</a> 而当前版本的引擎确实有专家缓存。<a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 遇到这种矛盾，不能只凭一句注释下结论，要追踪当前的调用链、默认配置和测试。本书的源码导读审阅的是列出的关键文件窗口，<strong>不是逐行审计整个仓库</strong>。</p>
+<h3>课堂活动：为一个 token 画责任边界</h3>
+<p>在纸上画五个框：<span class="term-ref" data-term="serving-layer" tabindex="0">服务层</span>、序列状态、权重存储、计算内核、硬件。为每个框写一个输入、一个输出、一个必须一直成立的条件，例如“序列状态只属于它自己的那段对话”。然后把三种故障分别放进可能的框里：“答案正确但很慢”“答案每次随机变化”“后半段文字乱码”。目标不是立刻猜中，而是学会设计能区分这些假设的实验。</p>
+</details>
+<div class="strata-card strata-lab-link"><p class="strata-label">本章实验</p><p><a href="/strata-inference/labs/journey"><strong>一个 token 的旅程</strong></a>：逐步检查消息、状态、执行与输出的边界。</p></div><div class="strata-card strata-sources"><p class="strata-label">本章源码与资料</p><p class="strata-hint">链接固定到本版 SHA 的相关阅读窗口；接口事实不等于全路径运行验证。</p><ul><li><a href="/strata-inference/sources#s01"><code>S01</code> 项目定位与使用边界</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s02"><code>S02</code> 异构分工说明</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s04"><code>S04</code> 模型几何与形状契约</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s05"><code>S05</code> 专家缓存存储与校验</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s06"><code>S06</code> 专家来源与所有权</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s13"><code>S13</code> 序列状态与执行顺序</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s15"><code>S15</code> HTTP 与引擎边界</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s03"><code>S03</code> 版本化性能与可复现性</a><span class="strata-kind">文档</span></li></ul></div><h2 id="quiz" tabindex="-1">检查理解 <a class="header-anchor" href="#quiz" aria-label="Permalink to “检查理解”">&#8203;</a></h2><p class="strata-hint">3 道自测公开附解析，适合学习反馈，不作为保密考试。先自己选，再展开答案。</p><div class="strata-quiz"><p><strong>1. 上游文档说“每写一个词只需要 10 个专家”。按源码，生成一个 token 一共要做多少次专家选择？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 10 次</li><li><span class="strata-letter">B.</span> 480 次</li><li><span class="strata-letter">C.</span> 24,576 次</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 10 是每一层选的数量。48 层每层选 10 个，一共 480 次；24,576 是专家总数，不是每次用到的数量。</p></details></div><div class="strata-quiz"><p><strong>2. 浏览器实验里显示“120 token/s”，这个数字是什么？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> Strata 在你显卡上的实测速度</li><li><span class="strata-letter">B.</span> 按教学假设算出的估计</li><li><span class="strata-letter">C.</span> 任何电脑都能达到的速度</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 浏览器实验没有运行真实模型，也没有在你的硬件上计时，它属于教学推演，不能叫实测。</p></details></div><div class="strata-quiz"><p><strong>3. 源码注释写着“这里还没有缓存”，你下一步该做什么？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 直接断定这个功能不存在</li><li><span class="strata-letter">B.</span> 去追踪当前的调用代码和默认配置</li><li><span class="strata-letter">C.</span> 把这段代码删掉</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 注释可能停留在旧的开发阶段。要看当前的调用链、默认配置和测试，才能下结论。</p></details></div><h2 id="open-problem" tabindex="-1">开放题 · 把条件说完整 <a class="header-anchor" href="#open-problem" aria-label="Permalink to “开放题 · 把条件说完整”">&#8203;</a></h2><p>朋友说：“Strata 能在 12 GB 显卡上跑 1250 亿参数的模型，说明它把模型压缩到了 12 GB 以内。”这句话哪里不对？用本章的知识改写成一句准确的话。</p><details class="strata-answer"><summary>参考论证与评分要点</summary><p>量化确实压缩了模型：以 Q2_0 包为例，专家部分每个参数约 2.25 bit，但全部专家加起来仍有约 34 GB，远超 12 GB。Strata 靠的是分层存放：每个 token 都要用的部分和最常用的专家放在显存，全部专家放在内存，显卡上没有的专家，一部分由 CPU 在内存里就地计算，一部分经 PCIe 送到显卡上算（第 13 章讲怎样分）。准确的说法是：Strata 把模型分放在显卡、内存和硬盘上，只把最常用的部分留在显卡里。</p></details>
+</div>

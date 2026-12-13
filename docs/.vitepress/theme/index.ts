@@ -20,6 +20,7 @@ import MoeHeadline from './moe/MoeHeadline.vue'
 import './style.css'
 import './reader/reader.css'
 import './moe/moe-book.css'
+import './strata/strata-book.css'
 
 export default {
   extends: DefaultTheme,

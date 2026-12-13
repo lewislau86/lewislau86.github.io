@@ -1,0 +1,231 @@
+---
+# 由 scripts/import-strata-textbook.py 从上游教材（0edfde0）生成，请勿手改
+title: "第 12 章 · 专家缓存：放谁、怎么分、何时换"
+description: "命中率的分母、按频率的开局名单、每层一段槽位、衰减计数的替换，以及“先拷贝、后登记”的交换顺序。"
+pageClass: strata-book
+outline: [2, 2]
+---
+
+# 第 12 章 · 专家缓存：放谁、怎么分、何时换
+
+<div class="strata-body" v-pre>
+<p class="strata-deck">命中率的分母、按频率的开局名单、每层一段槽位、衰减计数的替换，以及“先拷贝、后登记”的交换顺序。</p><p class="strata-meta">III · 异构执行 · 核心 · 关联课程：数据结构、操作系统、性能建模</p><div class="strata-goals"><p class="strata-label">学习后，你应能做到</p><ol><li>说清命中率的分母，并解释单个专家命中率和整层全命中率为什么差十几倍</li><li>比较 LRU、LFU 和带衰减的计数，说出 Strata 专家缓存的调整规则（每 4 轮、资格 2、领先 1.5、乘 0.7）</li><li>写出一次换入换出的正确顺序：先撤表项，等拷贝完成，再登记</li></ol><p class="strata-prereq">先修建议：第 10 章（MoE 与专家缓存的直觉）、第 11 章（组相联缓存）。</p></div><div class="hook"><span class="eyebrow">接着第 10 章往下问</span>
+<p>第 10 章说过：Strata 把最常被选中的<span class="term-ref" data-term="expert" tabindex="0">专家</span>放在显存里，其余的留在内存，由 CPU 就地计算；话题变了，显存里的专家也跟着换。听起来很顺。可真要写代码，问题一个接一个：开局先放谁？显存一共几千个位置，48 层怎么分？什么时候换、换谁？换到一半时，正好有 <span class="term-ref" data-term="token" tabindex="0">token</span> 要用这个专家，怎么办？</p>
+<p>这些都是缓存的老问题。这一章用 Strata 的专家缓存，把它们一个个讲清楚。</p></div>
+<p class="tldr"><strong>一句话：</strong>专家缓存开局按历史频率填满，每层分一段槽位；之后每 4 轮按“衰减计数”换掉冷门、换进热门；换的时候先撤表项、等字节拷贝完，再登记，绝不让 GPU 读到半新半旧的槽位。</p>
+<h2 id="sec-1" tabindex="-1">12.1 命中率：先说清楚分母 <a class="header-anchor" href="#sec-1" aria-label="Permalink to “12.1 命中率：先说清楚分母”">&#8203;</a></h2>
+<p>缓存好不好，第一个看的数是<dfn data-term="hit-rate" tabindex="0">命中率</dfn>：要用的东西有多大比例已经在缓存里。对专家缓存来说，“命中”就是被选中的专家正好在显存里，GPU 直接算；“未命中”就要 CPU 从内存里读这个专家的 1.38 MB 来算。</p>
+<p>上游在开发这个缓存时测过：显存放 4,105 个专家时，单个专家的命中率是 0.6447，十折留出评估的区间是 0.6110 到 0.6750。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 同一段注释还记了另一个数：一层的 10 个专家<strong>全部</strong>命中的比例，只有 0.0456。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 两个数都叫“命中率”，差了十几倍，因为分母不同，见图 12-1。</p>
+<figure class="fig"><svg viewBox="0 0 400 262" role="img" aria-label="图 12-1：同一次运行，单个专家命中率 64.5%，一层 10 个专家全部命中只有 4.6%，若各专家独立则只有约 1.2%">
+<text class="f-muted" fill="#5c6d66" x="20" y="20" font-size="14">4,105 个槽位，留出法评估（上游开发期）</text>
+<text class="f-text" fill="#182f2b" x="20" y="52" font-size="14">单个专家命中</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="60" width="300" height="22"/>
+<rect class="f-accent" fill="#136d5a" x="20" y="60" width="193" height="22"/>
+<text class="f-text" fill="#182f2b" x="328" y="77" font-size="14">64.5%</text>
+<text class="f-text" fill="#182f2b" x="20" y="114" font-size="14">一层 10 个全命中：实测</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="122" width="300" height="22"/>
+<rect class="f-accent" fill="#136d5a" x="20" y="122" width="14" height="22"/>
+<text class="f-text" fill="#182f2b" x="328" y="139" font-size="14">4.6%</text>
+<text class="f-text" fill="#182f2b" x="20" y="176" font-size="14">一层 10 个全命中：若各自独立</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="184" width="300" height="22"/>
+<rect class="f-warn" fill="#9e5d24" x="20" y="184" width="4" height="22"/>
+<text class="f-text" fill="#182f2b" x="328" y="201" font-size="14">1.2%</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="232" font-size="14">0.645¹⁰ ≈ 1.2%；实测更高，说明同一层</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="252" font-size="14">被选中的专家常常一起热、一起冷</text>
+</svg><figcaption>图 12-1　两个都叫“命中率”的数。按专家算是 64.5%，按“整层都命中”算只有 4.6%。报告命中率，必须先说分母是什么。</figcaption></figure>
+<p>这件事直接影响设计。如果只有“整层全命中”才能走某条快路径，那 64.5% 的专家命中率帮不上忙：这样的层只占 4.6%。上游注释据此得出结论：不能按“整层”分组设计 GPU 内核，要允许同一层里一部分专家在 GPU、一部分在 CPU。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a></p>
+<aside class="primer" id="c12-hit-rate">
+<h3>命中率与工作集</h3>
+<p><dfn data-term="hit-rate" tabindex="0">命中率</dfn> = 命中次数 ÷ 访问次数。看起来简单，难在“一次访问”怎么数：按 token 数、按“层 × token”数、按专家调用数、按去重后的专家数，还是按字节数？分母一换，数字可以差出一个数量级。报命中率时，还要写清缓存多大、冷启动还是预热后、在什么数据上测。</p>
+<p>一个有用的概念是<dfn data-term="working-set" tabindex="0">工作集</dfn>：最近一段时间里真正用到的东西的集合。比如最近 100 个 token 里，第 7 层一共选过 60 个不同的专家，这 60 个就是第 7 层此刻的工作集。缓存装得下工作集，命中率就高；装不下，就会刚换进来又被挤出去，反复搬运，这叫<dfn data-term="thrashing" tabindex="0">颠簸</dfn>。</p>
+<p>工作集会随时间漂移。写代码时常用的专家，和写散文时常用的不一样。所以缓存要回答两个问题：现在的工作集是谁（统计），以及怎样跟上它的变化（替换策略，见 12.4）。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/工作集" target="_blank" rel="noopener noreferrer">维基百科：工作集</a> · <a href="https://en.wikipedia.org/wiki/Working_set" target="_blank" rel="noopener noreferrer">Wikipedia: Working set</a> · <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf" target="_blank" rel="noopener noreferrer">OSTEP 第 22 章：换页策略</a></p>
+</aside>
+<h2 id="sec-2" tabindex="-1">12.2 开局放谁：按历史频率排一张名单 <a class="header-anchor" href="#sec-2" aria-label="Permalink to “12.2 开局放谁：按历史频率排一张名单”">&#8203;</a></h2>
+<p>最省事的开局是“先来先占”：运行起来以后，前几千个被选中的不同专家依次占位，满了就不再变。问题在于，开头碰到谁，全凭这次对话的第一段提示词。上游测过，这样的命中率只有 0.4864。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a></p>
+<p>Strata 的做法是事先准备一份<dfn data-term="expert-profile" tabindex="0">专家档案</dfn>（profile）：在一大段访问记录上统计每个（层，专家）被选中的频率，从高到低排成名单，开局照名单填满显存。同样 4,105 个槽位，留出评估的命中率是 0.6447。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 见图 12-2。</p>
+<figure class="fig"><svg viewBox="0 0 400 200" role="img" aria-label="图 12-2：开局先来先占的命中率是 0.4864，按频率名单填充是 0.6447">
+<text class="f-muted" fill="#5c6d66" x="20" y="20" font-size="14">同样的槽位，两种开局（上游开发期测量）</text>
+<text class="f-text" fill="#182f2b" x="20" y="52" font-size="14">先来先占：前 S 个不同专家</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="60" width="300" height="24"/>
+<rect class="f-warn" fill="#9e5d24" x="20" y="60" width="146" height="24"/>
+<text class="f-text" fill="#182f2b" x="328" y="78" font-size="14">0.486</text>
+<text class="f-text" fill="#182f2b" x="20" y="116" font-size="14">按频率名单（profile）</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="124" width="300" height="24"/>
+<rect class="f-accent" fill="#136d5a" x="20" y="124" width="193" height="24"/>
+<text class="f-text" fill="#182f2b" x="328" y="142" font-size="14">0.645</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="180" font-size="14">CPU 要算的专家数和“1 − 命中率”成正比</text>
+</svg><figcaption>图 12-2　开局填谁，差别很大。名单来自一份访问记录的统计，评估要用另一份没见过的记录。</figcaption></figure>
+<p>注释特别强调了一点：名单从文件读入，好处是可以“用这份提示词做名单，在另一份提示词上打分”，这才知道它能不能推广。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 用同一段记录既排名单又打分，等于开卷考试，分数偏高。注释提到，README 曾公布过 0.6573，那是“在样本内”测出来的数；0.6447 才是留出评估。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a></p>
+<p class="bridge"><strong>学过机器学习的同学：</strong>这就是训练集和测试集要分开。缓存策略里的“统计热门”也是一种拟合，同样会过拟合。</p>
+<h2 id="sec-3" tabindex="-1">12.3 别让前几层抢光：每层一段槽位 <a class="header-anchor" href="#sec-3" aria-label="Permalink to “12.3 别让前几层抢光：每层一段槽位”">&#8203;</a></h2>
+<p>槽位怎么在 48 层之间分？上游踩过一个很有教学价值的坑。早期的准入规则是：所有层共用一个计数器，按到达顺序发槽位，发完为止。一个 token 从第 0 层往后走，每层选 10 个专家；256 个槽位，大约走到第 26 层就发光了。后面的层永远拿不到槽位，整个运行期间缓存只在前面几层起作用。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a></p>
+<figure class="fig"><svg viewBox="0 0 400 286" role="img" aria-label="图 12-3：全局先到先得时，256 个槽位被前 26 层占光，命中率 2.97%；按层分配时每层一段，同一记录上估算每层 8 槽可达 21.4%">
+<text class="f-text" fill="#182f2b" x="20" y="20" font-size="15" font-weight="600">全局先到先得</text>
+<rect class="f-accent" fill="#136d5a" x="20" y="34" width="190" height="40"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="210" y="34" width="170" height="40"/>
+<text class="f-on" fill="#ffffff" x="115" y="59" font-size="14" text-anchor="middle">第 0–25 层占满</text>
+<text class="f-muted" fill="#5c6d66" x="295" y="59" font-size="14" text-anchor="middle">后面的层：0 个</text>
+<text class="f-text" fill="#182f2b" x="20" y="98" font-size="14">实测 256 槽：1,781 ÷ 60,000 ＝ 2.97%</text>
+<text class="f-text" fill="#182f2b" x="20" y="146" font-size="15" font-weight="600">按层分：每层只能用自己那一段</text>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="20" y="160" width="360" height="40"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1" d="M65 160V200M110 160V200M155 160V200M200 160V200M245 160V200M290 160V200M335 160V200"/>
+<text class="f-muted" fill="#5c6d66" x="20" y="222" font-size="14">第 0 层 ………………………………… 第 47 层</text>
+<text class="f-text" fill="#182f2b" x="20" y="250" font-size="14">同一记录上估算：每层 8 槽 → 21.4%</text>
+<text class="f-text" fill="#182f2b" x="20" y="274" font-size="14">每层 64 槽 → 70.4%</text>
+</svg><figcaption>图 12-3　缓存不缺容量，缺的是公平。全局先到先得把槽位全发给了最早出现的几层。</figcaption></figure>
+<p>注释里的数字很扎眼：用 256 个槽位跑，命中 1,781 次、访问 60,000 次，命中率 2.97%；而在同一份路由记录上估算，每层给 8 个槽就能到 21.4%，每层 64 个能到 70.4%。注释的结论是：缓存从来不缺容量，缺的是公平的分配。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a></p>
+<p>修法很直接：打开按层准入后，第 l 层只能用第 l·q 到 (l+1)·q 的槽位，q 是总槽位数除以层数，最后一层拿余数。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 这条修复只改“谁能用哪个槽”，不改别的。这里的教训比修法更重要：命中率低，不一定是缓存太小；先看分配是不是和访问顺序缠在了一起。</p>
+<h2 id="sec-4" tabindex="-1">12.4 热门会变：LRU、LFU 和带衰减的计数 <a class="header-anchor" href="#sec-4" aria-label="Permalink to “12.4 热门会变：LRU、LFU 和带衰减的计数”">&#8203;</a></h2>
+<p>名单只管开局。聊着聊着，话题变了，热门专家也变了。缓存要跟上，就得决定“换谁出去”，这叫<dfn data-term="replacement-policy" tabindex="0">替换策略</dfn>。先看几种经典做法。</p>
+<aside class="primer" id="c12-cache-replacement">
+<h3>缓存替换策略：LRU、LFU 及其他</h3>
+<p>缓存满了，新东西要进来，必须请一个旧的出去。请谁？</p>
+<ul>
+<li><dfn data-term="opt" tabindex="0">OPT</dfn>（最优策略）：请“下一次被用到最晚”的那个出去。它是理论上的最好成绩，但要预知未来，只能拿来当参照。</li>
+<li><dfn data-term="fifo" tabindex="0">FIFO</dfn>（先进先出）：谁最早进来就请谁出去。简单，但会把常用的老东西也赶走。第 11 章的轮换指针就是每组一个 FIFO。</li>
+<li><dfn data-term="lru" tabindex="0">LRU</dfn>（最近最少使用）：请最久没被用过的出去。理由是“最近用过的，很可能马上还要用”。它反应快，但怕“一次性扫过”：一串只用一次的冷门数据，就能把热门的全挤掉。</li>
+<li><dfn data-term="lfu" tabindex="0">LFU</dfn>（最不经常使用）：请累计次数最少的出去。它不怕偶尔的冷门数据，但记性太好：过去攒下大次数的老热门，换了话题也赖着不走。</li>
+<li><dfn data-term="clock" tabindex="0">CLOCK</dfn>（第二次机会）：给每格一个“最近用过”标记，指针转一圈，碰到有标记的就清掉标记、放它一马，碰到没标记的才换掉。它用很小的开销近似 LRU，操作系统换页常用它。</li>
+</ul>
+<p>LFU 的毛病有个经典补丁：让次数随时间<dfn data-term="decay" tabindex="0">衰减</dfn>，比如每隔一段时间所有次数乘 0.7。这样旧功劳会慢慢褪色，新热门有机会超过老热门。这类做法常叫“老化”（aging）。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/快取文件置換機制" target="_blank" rel="noopener noreferrer">维基百科：缓存文件置换机制</a> · <a href="https://en.wikipedia.org/wiki/Cache_replacement_policies" target="_blank" rel="noopener noreferrer">Wikipedia: Cache replacement policies</a> · <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/vm-beyondphys-policy.pdf" target="_blank" rel="noopener noreferrer">OSTEP 第 22 章：换页策略</a></p>
+</aside>
+<p>Strata 的专家缓存选的正是“带衰减的计数”。规则藏在生成程序里，几个数字都能对上：<span class="ev ev-code">代码事实</span>（<code>engine/src/program/generate.cpp</code>、<code>engine/src/core/expert_source.cpp</code>）</p>
+<ol>
+<li><strong>记次数</strong>：每层每选中一个专家，它的计数加 1，不管它在不在显存里。</li>
+<li><strong>定期调整</strong>：默认每 4 轮调整一次。一轮就是大模型做一次前向，验证一批草稿，产出一个或几个 token。</li>
+<li><strong>够格才换</strong>：在同一层里，不在显存的专家计数至少到 2，才算候选；候选要比显存里最冷的那个多出 1.5 以上，才真的交换。一次调整最多换 96 个。</li>
+<li><strong>全体褪色</strong>：调整完，所有计数乘 0.7。</li>
+</ol>
+<p>乘 0.7 意味着什么？一个专家如果不再被选中，它的计数每调整约 2 次就减半（0.7² ≈ 0.49）。反过来，某一次的“被选中”，算上后面所有的褪色，总共贡献 1 + 0.7 + 0.49 + … = 1 ÷ (1 − 0.7) ≈ 3.3。源码注释正是用这个和来说明累计“热度”。<span class="ev ev-est">教学推演</span> 图 12-4 画出了褪色的过程。</p>
+<figure class="fig"><svg viewBox="0 0 400 252" role="img" aria-label="图 12-4：一个专家不再被选中后，计数每次调整乘 0.7：10、7、4.9、3.4、2.4、1.7，第 5 次调整后降到 2 以下">
+<text class="f-muted" fill="#5c6d66" x="20" y="20" font-size="14">一个不再被选中的专家，计数怎样褪色</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.2" stroke-dasharray="4 3" d="M30 182H390"/>
+<text class="f-warn" fill="#9e5d24" x="390" y="44" font-size="14" text-anchor="end">虚线：资格线 2</text>
+<rect class="f-accent" fill="#136d5a" x="40" y="86" width="40" height="120"/>
+<rect class="f-accent" fill="#136d5a" x="100" y="122" width="40" height="84"/>
+<rect class="f-accent" fill="#136d5a" x="160" y="147" width="40" height="59"/>
+<rect class="f-accent" fill="#136d5a" x="220" y="165" width="40" height="41"/>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="280" y="177" width="40" height="29"/>
+<rect class="f-soft" fill="#e5f1df" stroke="#dce3d9" x="340" y="186" width="40" height="20"/>
+<text class="f-text" fill="#182f2b" x="60" y="78" font-size="14" text-anchor="middle">10</text>
+<text class="f-text" fill="#182f2b" x="120" y="114" font-size="14" text-anchor="middle">7</text>
+<text class="f-text" fill="#182f2b" x="180" y="139" font-size="14" text-anchor="middle">4.9</text>
+<text class="f-text" fill="#182f2b" x="240" y="157" font-size="14" text-anchor="middle">3.4</text>
+<text class="f-text" fill="#182f2b" x="300" y="169" font-size="14" text-anchor="middle">2.4</text>
+<text class="f-text" fill="#182f2b" x="360" y="168" font-size="14" text-anchor="middle">1.7</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1" d="M30 206H390"/>
+<text class="f-muted" fill="#5c6d66" x="60" y="226" font-size="14" text-anchor="middle">0</text>
+<text class="f-muted" fill="#5c6d66" x="120" y="226" font-size="14" text-anchor="middle">1</text>
+<text class="f-muted" fill="#5c6d66" x="180" y="226" font-size="14" text-anchor="middle">2</text>
+<text class="f-muted" fill="#5c6d66" x="240" y="226" font-size="14" text-anchor="middle">3</text>
+<text class="f-muted" fill="#5c6d66" x="300" y="226" font-size="14" text-anchor="middle">4</text>
+<text class="f-muted" fill="#5c6d66" x="360" y="226" font-size="14" text-anchor="middle">5</text>
+<text class="f-muted" fill="#5c6d66" x="210" y="246" font-size="14" text-anchor="middle">调整次数（默认每 4 轮一次）</text>
+</svg><figcaption>图 12-4　每次调整乘 0.7：约 2 次减半。旧热门会慢慢褪色，新热门才有机会超过它。<span class="ev ev-est">教学推演</span></figcaption></figure>
+<p>这套规则和 LRU、LFU 比，到底好在哪？下面的模拟器把一层缩小成 24 个专家、每个 token 选 4 个、显存只放 6 个，三种策略看同一串路由。第 30 个 token 起话题改变；你还可以插入一段“冷门插曲”。</p>
+<figure class="fig"><svg viewBox="0 0 400 270" role="img" aria-label="图 12-5：教学模型中三种策略的结果。总命中率 LRU 40%、LFU 37%、衰减计数 44%；换话题后前 15 个 token，LRU 命中 26 次、LFU 5 次、衰减计数 10 次">
+<text class="f-muted" fill="#5c6d66" x="20" y="20" font-size="14">教学模型：60 个 token，第 30 个起换话题</text>
+<text class="f-text" fill="#182f2b" x="20" y="50" font-size="14" font-weight="600">总命中率</text>
+<text class="f-text" fill="#182f2b" x="20" y="78" font-size="14">LRU</text>
+<rect class="f-accent" fill="#136d5a" x="110" y="64" width="160" height="18"/>
+<text class="f-text" fill="#182f2b" x="278" y="78" font-size="14">40%</text>
+<text class="f-text" fill="#182f2b" x="20" y="104" font-size="14">LFU</text>
+<rect class="f-accent" fill="#136d5a" x="110" y="90" width="148" height="18"/>
+<text class="f-text" fill="#182f2b" x="266" y="104" font-size="14">37%</text>
+<text class="f-text" fill="#182f2b" x="20" y="130" font-size="14">衰减计数</text>
+<rect class="f-accent" fill="#136d5a" x="110" y="116" width="176" height="18"/>
+<text class="f-text" fill="#182f2b" x="294" y="130" font-size="14">44%</text>
+<text class="f-text" fill="#182f2b" x="20" y="166" font-size="14" font-weight="600">换话题后前 15 个 token 的命中次数</text>
+<text class="f-text" fill="#182f2b" x="20" y="194" font-size="14">LRU</text>
+<rect class="f-warn" fill="#9e5d24" x="110" y="180" width="156" height="18"/>
+<text class="f-text" fill="#182f2b" x="274" y="194" font-size="14">26</text>
+<text class="f-text" fill="#182f2b" x="20" y="220" font-size="14">LFU</text>
+<rect class="f-warn" fill="#9e5d24" x="110" y="206" width="30" height="18"/>
+<text class="f-text" fill="#182f2b" x="148" y="220" font-size="14">5</text>
+<text class="f-text" fill="#182f2b" x="20" y="246" font-size="14">衰减计数</text>
+<rect class="f-warn" fill="#9e5d24" x="110" y="232" width="60" height="18"/>
+<text class="f-text" fill="#182f2b" x="178" y="246" font-size="14">10</text>
+</svg><figcaption>图 12-5　LRU 反应最快，LFU 被旧话题攒下的次数拖住，衰减计数慢几步跟上，总分最高。数字来自本书的教学模型，不是 Strata 实测。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="cache-race"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>模拟器只有一层、24 个专家，数字不能直接搬到 Strata 上。它想让你看到的是性格：LRU 灵敏但容易被冷门数据冲乱；LFU 稳但不肯忘；衰减计数用“定期调整 ＋ 门槛 ＋ 褪色”在两者之间折中。为什么只在每 4 轮调整一次，而不是每次未命中就换？每次交换都要经 <span class="term-ref" data-term="pcie" tabindex="0">PCIe</span> 搬 1.38 MB，频繁换进<span class="term-ref" data-term="swap-out" tabindex="0">换出</span>本身就有代价；设两道门槛（够 2 次、领先 1.5），也是为了不为一点点差距去搬运。<span class="ev ev-est">教学推演</span></p>
+<p>这几个数是引擎的基础默认值。v0.2.21 起，<span class="term-ref" data-term="cuda" tabindex="0">CUDA</span> 版在显存缓存装着 15% 到 65% 的专家时，默认改用更勤的一组：每 2 轮、最多换 192 个、计数每次乘 0.92；<span class="term-ref" data-term="hip" tabindex="0">HIP</span> 版默认不用。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/adapt_coverage_rules.hpp#L1-L12" target="_blank" rel="noopener noreferrer">adapt_coverage_rules.hpp</a>）最划算的取值，其实因机器而异。校准有两个入口：setup 的 <code>--calibrate</code>，和 Terminal 的 <code>strata engine calibrate</code>。后者也调用 <code>terminal/tools/calibrate.py</code>，要完整的 Strata 文件夹。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/terminal/strata_control/calibration.py#L62-L66" target="_blank" rel="noopener noreferrer">strata_control/calibration.py</a>）v0.1.40.2 起，校准也会在这台机器上试两组更积极的设置：每轮都调整，每次最多换 80 或 160 个，计数每次只乘 0.97。比默认快 3% 以上，才保留。<span class="ev ev-code">代码事实</span>（<code>terminal/tools/calibrate.py</code>）上游在一台用 DDR3 内存的 Xeon E5-2673 v3 上测到，每轮最多换 160 个，比默认快 7.9%。<span class="ev ev-report">上游报告</span> CPU 读未命中的专家越慢，多搬几个专家就越划算。</p>
+<p>推测解码里，一轮验证带 2 到 5 个 token，计数攒得慢。所以引擎有一个开局预热：前 200 轮每 2 轮调整一次，之后回到每 4 轮。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/program/generate.cpp#L5326-L5336" target="_blank" rel="noopener noreferrer">generate.cpp</a>）引擎只替 sm_86 卡设这一组值，而且要你设 <code>STRATA_SPEC_ADAPT_SM86=1</code> 才开；你自己写了 <code>--adapt-every</code>，它也不生效。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/core/nv_defaults.cpp#L340-L357" target="_blank" rel="noopener noreferrer">nv_defaults.cpp</a>）上游的复测没有复现早先 9% 到 17% 的增益（A4000 上的比值是 0.995），所以它是选配。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/core/nv_defaults.cpp#L343-L346" target="_blank" rel="noopener noreferrer">同一处注释</a>）</p>
+<p>想让缓存多命中，还有一条路：让<span class="term-ref" data-term="router" tabindex="0">路由器</span>偏向已经在显存里的专家。开关是 <code>STRATA_ROUTE_PRIOR=1.5</code>。引擎给显存里的专家的得分加一份奖励，再重选 10 个，权重仍用路由器原来的。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/core/verify.cpp#L305-L309" target="_blank" rel="noopener noreferrer">verify.cpp</a>、<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/kernels/route_prior.hpp#L8-L11" target="_blank" rel="noopener noreferrer">route_prior.hpp</a>）它改变模型自己选的专家，所以是速度和答案的交换。上游在 RTX 3060 12 GB（IQ3_XXS）上测到：写故事快 15%，写代码快 37%。可 10 个代理任务里，开着它平均做对 4.5 个，关着是 5.6 个。上游据此把它当选配。v0.2.7 曾在 13 GiB 以下的独立 NVIDIA 卡上默认打开它，v0.2.8 又关掉；现在每张卡上都是选配。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L1302-L1302" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>）</p>
+<p>Strata 里其实有好几个缓存，各用各的策略，见图 12-6。</p>
+<figure class="fig"><svg viewBox="0 0 400 290" role="img" aria-label="图 12-6：Strata 里的三个缓存和三种替换策略：PLE 行缓存用组内轮换，专家缓存用衰减计数，长上下文的 KV 页用 CLOCK">
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="8" width="380" height="84" rx="9"/>
+<text class="f-text" fill="#182f2b" x="24" y="34" font-size="15" font-weight="600">PLE 行缓存（内存）</text>
+<text class="f-text" fill="#182f2b" x="24" y="58" font-size="14">策略：每组一个轮换指针</text>
+<text class="f-muted" fill="#5c6d66" x="24" y="80" font-size="14">每行只有 90 字节，查找要快</text>
+<rect class="f-accent" fill="#136d5a" x="10" y="102" width="380" height="84" rx="9"/>
+<text class="f-on" fill="#ffffff" x="24" y="128" font-size="15" font-weight="600">专家缓存（显存）</text>
+<text class="f-on" fill="#ffffff" x="24" y="152" font-size="14">策略：衰减计数，每 4 轮调整</text>
+<text class="f-on" fill="#ffffff" x="24" y="174" font-size="14">每次交换要搬 1.38 MB，不能乱换</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="196" width="380" height="84" rx="9"/>
+<text class="f-text" fill="#182f2b" x="24" y="222" font-size="15" font-weight="600">KV 页（显存，64K 以上的长上下文）</text>
+<text class="f-text" fill="#182f2b" x="24" y="246" font-size="14">策略：CLOCK（第二次机会）</text>
+<text class="f-muted" fill="#5c6d66" x="24" y="268" font-size="14">每一步在 GPU 上直接挑要换的页</text>
+</svg><figcaption>图 12-6　同一个引擎里，三种缓存、三种策略。缓存的东西多大、多久变一次、在哪里做决定，决定了用哪种策略。</figcaption></figure>
+<p>长上下文的 KV <span class="term-ref" data-term="page-cache" tabindex="0">页缓存</span>（第 17 章细讲）在显存里放一部<span class="term-ref" data-term="paging" tabindex="0">分页</span>，每一步由 GPU 上的一个<span class="term-ref" data-term="thread-block" tabindex="0">线程块</span>用 CLOCK 扫描挑出要换掉的槽位，再从<span class="term-ref" data-term="pinned-memory" tabindex="0">锁页</span>内存里把缺的页拷进来。<span class="ev ev-code">代码事实</span>（<code>engine/include/strata/kernels/kv_stream.hpp</code>）上游文档说，上下文在 64K 及以上、内存又放得下时，安装程序会打开它。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a></p>
+<p>PLE 那一层在 v0.2.7 多了一种情形。内存放得下“整张 PLE 表 ＋ 全部专家 ＋ 8 GiB 余量”时，引擎默认把整张表锁进内存，行查找不再读 SSD；<code>STRATA_PLE_AUTO_RAM=0</code> 关掉它。Mac 上默认不这样做，要写 <code>STRATA_PLE_AUTO_RAM=1</code>。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/program/generate.cpp#L6563-L6586" target="_blank" rel="noopener noreferrer">generate.cpp</a>、<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/ple_residency.hpp#L13-L24" target="_blank" rel="noopener noreferrer">ple_residency.hpp</a>）上游在 R9700（IQ3_S，8K 提示）上量到：PLE 这一段直读 845 ms，锁在内存里 132 ms。<span class="ev ev-report">上游报告</span>（同上第 6563 至 6572 行的注释）</p>
+<p>v0.2.4 到 v0.2.13 也跑过 DeepSeek-V4.1-Flash（v0.2.14 起移除），用的是另一个引擎 <code>strata-dsv41</code>。它在内存里也有一个专家槽位缓存，替换策略默认是 LRU；选 LFU 时，每层每访问 240 次，热度乘 0.97。下面两处链接指向 v0.2.9 的代码，新版里已经没有这些文件。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/c62d5e3a15b40ea51c96aae9e8d36928965f53ab/src/dsv41/ds4_store.hpp#L62-L64" target="_blank" rel="noopener noreferrer">ds4_store.hpp</a>、<a href="https://github.com/Niko1221/Strata/blob/c62d5e3a15b40ea51c96aae9e8d36928965f53ab/src/dsv41/ds4_main.cpp#L1326-L1329" target="_blank" rel="noopener noreferrer">ds4_main.cpp</a>）整套放置见 <a href="/strata-inference/deepseek/experts">DeepSeek 专栏：专家放在哪</a>。</p>
+<h2 id="sec-5" tabindex="-1">12.5 换的时候：先拷贝，再登记 <a class="header-anchor" href="#sec-5" aria-label="Permalink to “12.5 换的时候：先拷贝，再登记”">&#8203;</a></h2>
+<p>决定了换谁，还要真的换。这一步最容易出“看起来没问题”的错。专家缓存有两样东西：一张<dfn data-term="residency-table" tabindex="0">驻留表</dfn>，记录每个（层，专家）在哪个槽位，或者不在显存；还有槽位里真正的字节。GPU 只看表：表上说 #112 在槽位 5，它就去槽位 5 读。</p>
+<p>拷贝是<dfn data-term="asynchronous" tabindex="0">异步</dfn>的：发起拷贝的函数立刻返回，字节还在 PCIe 上走（第 14 章细讲）。如果先在表上登记“#112 在槽位 5”，再开始拷贝，这中间正好有 token 选中 #112，GPU 就会读到一半新、一半旧的字节。下面的模拟器把这一过程放慢了：</p>
+<figure class="fig"><svg viewBox="0 0 400 300" role="img" aria-label="图 12-7：一次交换的正确顺序：先撤下换出专家的表项，再异步拷贝，等拷贝完成事件，最后登记换入的专家">
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="20" y="8" width="360" height="54" rx="9"/>
+<text class="f-text" fill="#182f2b" x="36" y="31" font-size="15" font-weight="600">① 撤下 #331：表项改成“无”</text>
+<text class="f-muted" fill="#5c6d66" x="36" y="52" font-size="14">此后 #331 被选中，由 CPU 算</text>
+<rect class="f-soft" fill="#e5f1df" x="20" y="72" width="360" height="54" rx="9"/>
+<text class="f-text" fill="#182f2b" x="36" y="95" font-size="15" font-weight="600">② 异步拷贝 #112 → 槽位 5</text>
+<text class="f-muted" fill="#5c6d66" x="36" y="116" font-size="14">途中 #112 被选中，仍由 CPU 算</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="20" y="136" width="360" height="54" rx="9"/>
+<text class="f-text" fill="#182f2b" x="36" y="159" font-size="15" font-weight="600">③ 拷贝完成事件到达</text>
+<text class="f-muted" fill="#5c6d66" x="36" y="180" font-size="14">槽位 5 现在完整装着 #112</text>
+<rect class="f-accent" fill="#136d5a" x="20" y="200" width="360" height="54" rx="9"/>
+<text class="f-on" fill="#ffffff" x="36" y="223" font-size="15" font-weight="600">④ 登记 #112 → 槽位 5</text>
+<text class="f-on" fill="#ffffff" x="36" y="244" font-size="14">此后 #112 被选中，由 GPU 算</text>
+<text class="f-warn" fill="#9e5d24" x="20" y="284" font-size="14">顺序反了：拷贝途中 GPU 会读到半新半旧的字节</text>
+</svg><figcaption>图 12-7　表项只在字节到齐以后才指向槽位。换出的专家先撤表，换入的专家后登记。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="expert-swap"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>Strata 的自适应缓存就是这么做的：交换一发起，被换出的专家马上在表上标成“不在显存”，源码注释写着“此刻起被逐出：期间由 CPU 计算它”；被换入的专家先记在“待定”名单里，拷贝之后记录的完成事件到了，才写进表。<span class="ev ev-code">代码事实</span>（<code>engine/src/program/generate.cpp</code>）</p>
+<p>还有一种可选的做法，开关是 <code>STRATA_ADAPT_OVERLAP=1</code>，只用在单张卡上（下面要讲的低内存驻留模式除外），规则本身没变。下一轮一开始，换入的专家就写进表；拷贝按层的顺序发出。GPU 算到某一层时，如果这一层有交换，就先等这一层的拷贝落地，再去读槽位。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/program/generate.cpp#L2310-L2335" target="_blank" rel="noopener noreferrer">generate.cpp</a>、<code>engine/include/strata/core/verify.hpp</code>）同步从“整批等完再开始”细化成“每层只等自己的”，算出的 token 不变。v0.1.43 曾在 Linux 的 NVIDIA 卡上默认打开它：上游在 RTX A4000 上测得生成快 5.5%–8.3%。可换一台机器就不一样了：一台 RTX 5090 笔记本反而慢了 21%。所以 v0.1.43.1 起，它在所有平台上都改回默认不开。v0.2.28 里只有 Tesla V100（sm_70）的默认表又默认打开了它。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L1280-L1280" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>、<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L1742-L1742" target="_blank" rel="noopener noreferrer">实测表</a>）它不能和 <code>STRATA_ADAPT_LAG</code>、<code>STRATA_ADAPT_NOWAIT</code> 同跑。下面讲的 sm_86 和 sm_60 默认表里有 <code>STRATA_ADAPT_LAG</code>，sm_60 的表里还有 <code>STRATA_ADAPT_NOWAIT</code>，所以要用它，得同时写 <code>STRATA_ADAPT_LAG=1 STRATA_ADAPT_NOWAIT=0</code>。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L1513-L1514" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>）一项优化在几台机器上更快，不等于在每台机器上都更快。不管哪种做法，GPU 读一个槽位之前，字节一定已经到齐。</p>
+<p>还有一个更隐蔽的版本。上游曾用“非阻塞地查询一下拷贝完成没有”来决定是否登记：完成了就登记，没完成就下次再说。结果同一个专家这一轮由 GPU 算、下一轮由 CPU 算，全看拷贝快慢；而 GPU 和 CPU 的舍入方式不同，同一个提示词两次运行的答案就可能不一样。现在默认改成：下一轮一开始，换入的专家一律算作在显存里，GPU 读它之前一定等拷贝落地。哪一轮第一次在 GPU 上算新专家，只取决于轮数。v0.1.40 起还有两个开关：一个让交换晚一轮再生效，结果仍可复现（<code>STRATA_ADAPT_LAG=2</code>）；另一个在后台线程里推进交换，不让某一轮等整批拷贝，但两次运行不再逐位相同（<code>--adapt-async 1</code>）。<span class="ev ev-code">代码事实</span>（<code>engine/src/program/generate.cpp</code>）<a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a>前一个从 v0.2.0 起不再是纯选配：sm_86（RTX 30 系、RTX A 系列）和 sm_60（Tesla P100）的按架构默认表里有它。sm_60 的表同时带上 <code>STRATA_ADAPT_NOWAIT=1</code>；sm_86 的表在 v0.2.15 起不再带它，因为带着它时，同一个请求两次运行的答案会不同。<code>STRATA_SM86_PERF=0</code> 和 <code>STRATA_SM60_PERF=0</code> 各关掉自己的表。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/core/nv_defaults.cpp#L42-L58" target="_blank" rel="noopener noreferrer">nv_defaults.cpp 的 sm_86 表</a>、<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/core/nv_defaults.cpp#L176-L187" target="_blank" rel="noopener noreferrer">sm_60 表</a>）上游说这些表里的开关都是逐位相同的，并用 10 个提示加 4K、20K 长提示的一致性测试验过。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L1501-L1504" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>）后一个在 v0.1.44 起也能用在全部专家都在内存里的情况。那里的代码注释说，它默认等拷贝落地再让换入的专家生效，哪一轮第一次在 GPU 上算新专家，不看计时。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/program/generate.cpp#L16094-L16099" target="_blank" rel="noopener noreferrer">generate.cpp</a>）可上游 v0.2.9 的文档对 <code>--adapt-async 1</code> 只写了“两次运行不保证逐位相同”。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L274-L276" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>）这里取文档的说法，不指望逐位复现。</p>
+<p>v0.2.5 起，引擎还会自己挑。条件是 CUDA、<code>--serve</code>、单张卡、专家都在内存里，并且没写 <code>--adapt-async</code>。它先在阻塞档上量 64 个窗口；等拷贝的时间占窗口 5% 以上，才试后台档 64 个窗口；每个 token 的耗时变差超过 2%，就退回阻塞档。<code>--adapt-async 0</code> 或 <code>STRATA_ADAPT_ASYNC=0</code> 关掉自选。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/adapt_async_default.hpp#L1-L11" target="_blank" rel="noopener noreferrer">adapt_async_default.hpp</a>、<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/adapt_async_default.hpp#L69-L75" target="_blank" rel="noopener noreferrer">阈值</a>）头注释说，这一选和自适应层本身一样，不保证逐位复现。<span class="ev ev-report">上游报告</span>下面配方里的 <code>--adapt-swaps 0</code> 把整个自适应层关掉，自选也就不会发生。</p>
+<p>说回逐字节相同的重复结果。<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L396-L399" target="_blank" rel="noopener noreferrer">上游文档</a>也提醒：要得到逐字节相同的重复结果，需要关掉自适应交换等几个开关，也就是 <code>--prompt-cache 0 --adapt-swaps 0 --pcie-frac 0</code>。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a> 光这三个还不够，还有三处会跟着计时变。第一，v0.1.41 起，单张 NVIDIA 卡读短提示时有 CPU 分担（第 16 章）：份额按实测耗时来选，同一个请求两次运行可能分得不同、答得也不同。<span class="ev ev-report">上游报告</span>（<code>docs/DETAILS.md</code>）第二，CPU 算一个专家时，一个 token 单独算和几个 token 一起算，舍入不同。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/kernels/cpu/native_expert.cpp#L540-L546" target="_blank" rel="noopener noreferrer">native_expert.cpp</a>）而一个<span class="term-ref" data-term="verify-window" tabindex="0">验证窗口</span>装几个草稿，要看计时。第三，路由尾部跳过（第 10 章；v0.1.42 到 v0.2.16 服务端默认开着，v0.2.17 起默认关）。开着时，它又让交换多了一层后果：缓存装着谁，还决定了某些排名靠后的专家算不算；而跳不跳，看的是窗口里的每个 token。<span class="ev ev-code">代码事实</span>（<code>engine/src/core/expert_source.cpp</code>）v0.1.45 起还有一处更靠前：服务端不再默认<span class="term-ref" data-term="greedy" tabindex="0">贪心</span>。请求没写<span class="term-ref" data-term="sampling" tabindex="0">采样</span>参数时，服务端用模型卡推荐的采样参数（模型卡是模型发布方写的说明页；Flash-Next 开着思考时温度是 1.0）；请求没带种子时，引擎拿时钟当种子，所以两次运行本来就不同。<span class="ev ev-code">代码事实</span>（<code>terminal/serve/server.py</code>、<code>engine/src/program/generate.cpp</code>）所以完整的配方是：经服务端时，先在请求里写 <code>"temperature": 0</code>（或在配置的 <code>sampling</code> 块里写 0），再加上面三个参数，以及 <code>STRATA_PREFILL_CPU_SHARE=0</code> 和 <code>STRATA_IQ_MT_MIN=1</code>。路由尾部跳过默认就是关的，只有你自己打开过，才要再写 <code>STRATA_ROUTE_TAIL_SKIP=0</code>。v0.2.24 起还有 <code>--deterministic</code>（<code>STRATA_DETERMINISTIC=1</code>），一个开关把不在显卡上的专家都放到显卡上算、让提示不用 CPU 专家、并固定验证窗口的大小，见第 26 章。上游的 <a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/OLDER_GPUS.md#L267-L269" target="_blank" rel="noopener noreferrer">docs/OLDER_GPUS.md</a> 列的是三个参数加三个环境变量（含 <code>STRATA_ROUTE_TAIL_SKIP=0</code>）。<span class="ev ev-report">上游报告</span>它只讲“没有 AVX-512 的 CPU”上的贪心回答，没写 temperature 0。可代码里这条舍入规则并不看 AVX-512，所以按代码，哪台机器都要加。<span class="ev ev-code">代码事实</span>v0.1.45 的同一份文档（<a href="https://github.com/Niko1221/Strata/blob/477ac13cbe8e582c20484871ce459d20d82df09d/docs/OLDER_GPUS.md#L145-L148" target="_blank" rel="noopener noreferrer">第 145 至 148 行</a>）还写着“一个窗口装几个草稿，要看计时”；v0.2.9 的文档删掉了这半句，本书这一条以 v0.1.45 的文字为据。<code>docs/DETAILS.md</code> 讲逐字节重复的那一段（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L396-L404" target="_blank" rel="noopener noreferrer">第 396 至 404 行</a>）现在写了“温度 0”，列了 <code>STRATA_IQ_MT_MIN=1</code>、三个参数和 <code>STRATA_PREFILL_CPU_SHARE=0</code>，要求路由尾部跳过保持关闭，还要每次启动用同样多的专家槽（固定 <code>--expert-cache N</code>）。同一份文档讲采样的那一段（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L629-L635" target="_blank" rel="noopener noreferrer">第 629 至 635 行</a>）写明了默认不是贪心。本书以代码为准。两个补充。采样的请求要逐位复现，还得加 <code>--adapt-every 100000</code>。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/DETAILS.md#L634-L635" target="_blank" rel="noopener noreferrer">docs/DETAILS.md</a>）和 v0.2.6 或更早的版本逐字节比较，另加 <code>STRATA_DEFAULTS=026</code>：它把 v0.2.6 之后 Qwen 引擎改的默认退回去：v0.2.7 的那几项（超连接的宽读和分流读、int8 提示<span class="term-ref" data-term="attention" tabindex="0">注意力</span>、gfx12 的四个解码开关、PLE 驻留策略、gfx12 的未命中拆分），以及后来加的，例如 NVIDIA 的 32768 提示上限和 CPU 与上传的份额跟随 CPU 池。你自己设的开关仍然优先。它不退回 v0.2.0 到 v0.2.6 的按架构默认，也管不到 Linux 上引擎自己设的 <span class="term-ref" data-term="gdn" tabindex="0">GDN</span> 开关。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/defaults_026.hpp#L1-L9" target="_blank" rel="noopener noreferrer">defaults_026.hpp</a>）v0.2.9 的 Linux 服务端自己设这些 GDN 开关；v0.2.13 起改成引擎自己设。所以 Linux 上，CUDA 要再写 <code>STRATA_GDN_TC=0</code> 和 <code>STRATA_GDN_CONVL2=0</code>，gfx12 上写 <code>STRATA_GDN_CHUNKED=0</code>。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/core/arch_defaults.cpp#L263-L283" target="_blank" rel="noopener noreferrer">arch_defaults.cpp</a>）和更老的版本比，配方更长，见<a href="/strata-inference/chapters/26-correctness-testing#sec-6">第 26 章</a>。</p>
+<p>低内存的“驻留”模式又多一层约束：内存里只存显卡没有的那些专家。换出的专家，字节要先从显存拷回内存里，占住换入专家腾出的位置，内存这份副本才能继续“恰好补齐”显卡缺的部分。v0.1.40 起有一个可选开关，让拷回用的缓冲区直接顶替换入专家的位置，省掉内存里的再一次复制。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a> 接口里专门有一个函数做这件事。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s06" title="专家来源与所有权">S06</a></p>
+<p class="bridge"><strong>学过操作系统的同学：</strong>这和换页时“先把<span class="term-ref" data-term="page-table" tabindex="0">页表</span>项设为无效、写回完成后再复用页框”是同一个道理：映射关系的每次改变，都要等它所依赖的数据真正到位。</p>
+<p>怎样证明槽位里装的就是表上说的那个专家？缓存提供了一个逐字节比对的函数：把槽位读回主机，和内存里的原件一字节一字节比。注释说，这是“唯一能证明缓存装着它声称的专家的东西”；表的索引对、字节错，会产出一个看似合理的 token，而这正是这个项目吃亏最多的一类错误。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a></p>
+<h2 id="sec-6" tabindex="-1">12.6 动手：让三种策略赛跑 <a class="header-anchor" href="#sec-6" aria-label="Permalink to “12.6 动手：让三种策略赛跑”">&#8203;</a></h2>
+<p>先在「三种替换策略赛跑」里跑完 60 个 token，记下三条命中小格在第 30 个 token 之后的样子；再打开“冷门插曲”重跑，看谁的槽位被冲乱。然后到「一次换入换出」里，用错误顺序走一遍，体会“标签对、字节错”为什么最危险。</p>
+<p>最后打开本章的交互实验「缓存轨迹与冲突」。在同一串访问上比较 LRU、LFU、FIFO 和八路轮换。实验里的策略都是教科书版本，不是 Strata 的衰减计数；它让你练习的是：同一个容量，策略不同，命中率能差多少；以及怎样构造一串访问，专门让某种策略吃亏。</p>
+<div class="recap"><h3>记住这三点</h3><ol>
+<li>命中率先说分母：按专家算 64.5%，按“整层全命中”算只有 4.6%。评估名单要用没见过的记录。</li>
+<li>开局按频率名单填满，每层分一段槽位；全局先到先得会让前几层抢光槽位，命中率掉到 3%。</li>
+<li>之后默认每 4 轮按衰减计数交换（够 2 次、领先 1.5、全体乘 0.7）。交换时先撤表项、等拷贝完成再登记。</li>
+</ol></div>
+<div class="myth"><p><strong>常见误解：“命中率低，说明缓存太小，加显存就好。”</strong></p>
+<p>不一定。上游的早期版本用 256 个槽位只命中 2.97%，同一份访问记录上，每层分 8 个槽就能到 21.4%。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 容量没变多少，变的是“槽位给谁”。命中率低时，先查分配是否公平、策略是否和访问顺序纠缠、统计口径对不对，再谈加容量。</p></div>
+<details class="deep"><summary>深入一层：历史注释、正确性不变量与评估方法</summary>
+<h3>“缓存从不淘汰”和“缓存会换”怎么同时成立</h3>
+<p><code>expert_cache.hpp</code> 开头写着：这个文件只是槽位存储和驻留表，自己不做任何计算；GPU 在验证窗口的分组内核和读题路径里算它缓存的专家，其余的交给 CPU 池。括号里补了一句：这段话最初写于“还没有代码用这些槽位、<code>--expert-cache</code> 默认是 0”的时候，现在安装程序的配置用 <code>auto</code>。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> v0.1.38 的版本还写着“打开缓存只会更慢”，直到 v0.1.39 才改掉，这是注释落后于代码的一个实例。它的准入函数也明说“从不淘汰”，因为淘汰策略要靠实测决定，放一个占位策略会让下游所有设计都按错误的命中率来定。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 这些注释写于开发早期。当前的引擎确实会换专家，但换的动作不在这个类里：生成程序按衰减计数挑出交换对，直接把新专家的字节拷进旧专家的槽位，再改驻留表。v0.1.39 给这个类加了一个小函数 <code>replace</code>，在拷贝完成后把同一层旧专家的槽位转记到新专家名下；目前只有新加的多卡远程专家路径调用它。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 读代码时要分清“这个类不做什么”和“整个系统不做什么”。</p>
+<h3>槽位总数怎么定</h3>
+<p>安装程序写的 <code>--expert-cache auto</code>，按“加载完权重、会话和草稿头之后还剩的显存”减去保留值（<code>--vram-reserve-mib</code>）来定槽位数。v0.2.8 起，它再多留 256 MiB。这笔钱是缓存之后才分配的东西：cuBLAS 句柄、延迟加载的模块、验证器的小缓冲。以前没有人给它记账，卡上最后剩的空闲显存比保留值少。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/auto_cache.hpp#L1-L23" target="_blank" rel="noopener noreferrer">auto_cache.hpp</a>）上游在 RTX A4000 和 RTX A6000 上量到，少掉约 240 MiB；缓存因此少约 100 个槽位，16 GB 卡上约 1.8%。<span class="ev ev-report">上游报告</span>（提交 cfa197e2 的说明，v0.2.8）<code>STRATA_DEFAULTS=026</code> 回到旧算法。</p>
+<h3>一次交换必须保持的条件</h3>
+<ul>
+<li>GPU 读到的任何一个有效表项，都指向已经完整填好的槽位。</li>
+<li>正在被计算读取的槽位，不能被覆盖。</li>
+<li>换出后，旧的映射立即失效；换入的映射在字节落地后才生效。</li>
+<li>不同大小的专家块（有的<span class="term-ref" data-term="quantization" tabindex="0">量化</span>格式每层不同），不能越过槽位边界；槽位一旦按某层的大小分好，就不挪给别的层。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a></li>
+<li>驻留模式下，换出专家的字节先拷回内存，内存副本才能继续“恰好补齐”显卡缺的部分。</li>
+<li>Pascal GP100 的选配开关 <code>STRATA_EXPERT_NIBBLE=1</code>（v0.2.7）把 IQ2_S、IQ3_XXS、IQ3_S 层的 gate/up 专家存成 4 位编码，槽位是 <span class="term-ref" data-term="gguf" tabindex="0">GGUF</span> 块的 1.25 到 1.68 倍。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/expert_nibble.hpp#L1-L12" target="_blank" rel="noopener noreferrer">expert_nibble.hpp</a> 头注释）启动时填完、逐块核对后，缓存被“封印”：此后任何写槽位的调用都会让引擎停下，因为槽位里装错专家只会得到一个看似合理的 token。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/include/strata/core/expert_cache.hpp#L227-L233" target="_blank" rel="noopener noreferrer">expert_cache.hpp</a>）开着它，自适应层是关的。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/OLDER_GPUS.md#L200-L231" target="_blank" rel="noopener noreferrer">docs/OLDER_GPUS.md</a>）</li>
+</ul>
+<h3>同步还是异步：开机填充为什么要阻塞</h3>
+<p>平时的填充是异步的，因为拷贝和随后读它的内核排在同一条流上，顺序天然成立。开机按名单填充时没有这种保证：源数据在普通内存里，逐字节校验又在另一条“传统流”上读回，而传统流和非阻塞流之间没有顺序关系。第一版用了异步填充，结果校验报告“槽位 0 第 0 字节就和原件不同”，拒绝运行。注释说：这是校验在尽职。于是有了专门的阻塞版填充。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a></p>
+<h3>名单能存下来</h3>
+<p>上游文档说，引擎 0.1.36 起有一个可选功能：把自适应缓存学到的排名存成新名单，下次启动从这里开始。排序规则是：此刻在显存里的排前面，其次按这次运行累计的热度，再按原名单的位置。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a> 写文件时先写到一个临时文件，写完再改名覆盖，所以进程崩溃也不会留下半个文件。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s05" title="专家缓存存储与校验">S05</a></p>
+<h3>怎样公平地比较策略</h3>
+<p>报告一个缓存策略，至少写清：缓存总容量和每层分配、命中率的分母、冷启动还是预热后、访问记录从哪来、名单和评估是否用了不同的记录、换话题后多久恢复、每秒换入换出多少字节。只说一句“命中率 70%”，既不能复现，也不能拿来估算显存预算。</p>
+</details>
+<div class="strata-card strata-lab-link"><p class="strata-label">本章实验</p><p><a href="/strata-inference/labs/cache"><strong>缓存轨迹与冲突</strong></a>：对同一 trace 比较 LRU、LFU、FIFO 与八路轮换。</p></div><div class="strata-card strata-sources"><p class="strata-label">本章源码与资料</p><p class="strata-hint">链接固定到本版 SHA 的相关阅读窗口；接口事实不等于全路径运行验证。</p><ul><li><a href="/strata-inference/sources#s03"><code>S03</code> 版本化性能与可复现性</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s05"><code>S05</code> 专家缓存存储与校验</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s06"><code>S06</code> 专家来源与所有权</a><span class="strata-kind">代码</span></li></ul></div><h2 id="quiz" tabindex="-1">检查理解 <a class="header-anchor" href="#quiz" aria-label="Permalink to “检查理解”">&#8203;</a></h2><p class="strata-hint">3 道自测公开附解析，适合学习反馈，不作为保密考试。先自己选，再展开答案。</p><div class="strata-quiz"><p><strong>1. 某层每个专家的命中率是 70%。如果各专家互相独立，这一层 10 个专家全部命中的概率大约是多少？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 70%</li><li><span class="strata-letter">B.</span> 约 2.8%</li><li><span class="strata-letter">C.</span> 100%</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 全部命中要求 10 个都命中：0.7 的 10 次方 ≈ 0.028。两个指标的分母不同，不能互相替代；真实路由并不独立，实测还要另外量。</p></details></div><div class="strata-quiz"><p><strong>2. 交换专家时，驻留表已经写上“#112 在槽位 5”，但字节还在拷贝途中。此时 GPU 按表去算 #112，结果会怎样？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 没问题，只是慢一点</li><li><span class="strata-letter">B.</span> 可能读到半新半旧的字节，算错且不报错</li><li><span class="strata-letter">C.</span> 程序一定会崩溃</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 表项和字节必须同时有效。异步拷贝的函数返回不等于字节已到；提前登记会产生“标签对、字节错”的伪命中，输出看起来正常，其实已经错了。</p></details></div><div class="strata-quiz"><p><strong>3. 早期的专家缓存所有层共用一个计数器、按到达顺序发槽位，命中率只有约 3%。主要原因是？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 显存太小</li><li><span class="strata-letter">B.</span> 前面的层先到，把槽位全占光了，后面的层永远分不到</li><li><span class="strata-letter">C.</span> GPU 算不了后面的层</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 一个 token 从第 0 层往后走，256 个槽位大约到第 26 层就发完了。容量够用，问题出在分配和访问顺序纠缠在一起；改成每层一段槽位就好了。</p></details></div><h2 id="open-problem" tabindex="-1">开放题 · 把条件说完整 <a class="header-anchor" href="#open-problem" aria-label="Permalink to “开放题 · 把条件说完整”">&#8203;</a></h2><p>低内存的驻留模式下，内存里只放显卡没有的专家。为这种模式下的一次专家交换，列出必须保持的三个条件。</p><details class="strata-answer"><summary>参考论证与评分要点</summary><p>第一，换入的专家在 GPU 可见（登记进驻留表）之前，字节已经完整拷进显存槽位。第二，换出的专家在槽位被覆盖之前，已经被撤下表项（之后由 CPU 计算），并且它的完整字节已经拷回内存，占住换入专家原来的位置，让内存副本继续恰好补齐显卡缺的部分。第三，表的改变要和并发的读者同步：拷贝途中任何选中这两个专家的 token，都只能走 CPU 路径，不能读到半新半旧的状态。另外还要检查专家块的大小不越过槽位边界、出错时能回退、内存预算不超。</p></details>
+</div>

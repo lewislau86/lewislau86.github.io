@@ -7,7 +7,7 @@ const SKIP = [
   '.reader-ignore', '.anim-card', '.paper-map', '.tinyllm-map', '.mr-map', '.agent-map',
   '.representation-map', '.representation-book-home', '.reader-comments',
   // 《终极 MoE 训练手册》的交互图外框和代码窗口工具条
-  '.viz-box', '.code-toolbar', '.moe-headline',
+  '.viz-box', '.code-toolbar', '.moe-headline', '.strata-widget',
 ].join(', ')
 
 export interface Quote {

@@ -10,7 +10,7 @@ title: 文档首页
 
 ## 深度学习 · 从基础到进阶
 
-建议顺序：理解深度学习的基本概念 → 动手搭建语言模型 → 学习表征与评估 → 深入 MoE 训练专题。
+建议顺序：理解深度学习的基本概念 → 动手搭建语言模型 → 学习表征与评估 → 深入 MoE 训练专题 → 看推理引擎怎样把模型跑起来。
 
 ### [理解深度学习 · 中文译本](./understanding-deep-learning/index.md)
 
@@ -35,6 +35,12 @@ Simon J. D. Prince 的深度学习教材，涵盖神经网络基础、模型训�
 Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按路由器、负载均衡、专家配置、训练稳定性和系统性能逐项讲解，并保留原有的交互图表。原作者为 Nouamane Tazi、Leandro von Werra、Thomas Wolf；中文译者为 [leonyuhe](https://github.com/leonyuhe/moe-handbook-zh)。译本按 CC BY 4.0 许可转载，详见[原文](https://huggingface.co/spaces/huggingface/moe-blogpost)与[译文仓库](https://github.com/leonyuhe/moe-handbook-zh)。
 
 [阅读终极 MoE 训练手册 →](./moe-handbook-zh/index.md)
+
+### [从 Strata 学推理系统](./strata-inference/index.md)
+
+以开源推理引擎 [Strata](https://github.com/Niko1221/Strata) 为案例的推理系统教材：一个 token 怎样在显卡、内存和硬盘之间被算出来，量化、注意力与 GDN、MoE 专家缓存、CPU 与 GPU 分工、KV 缓存、投机解码、服务与调度逐章展开，并顺带串起计算机组成、操作系统、并行计算等基础课。全书 28 章，另有 DeepInfer 与 DeepSeek 两个专栏共 10 篇、14 个交互实验、术语表和 16 周授课材料，每章都有可以上手调参数的交互图。原书由 [Jackwwg83](https://github.com/Jackwwg83/strata-inference-textbook) 用 AI 辅助编写，尚未经过同行审阅，按 CC BY-SA 4.0 转载。
+
+[阅读从 Strata 学推理系统 →](./strata-inference/index.md)
 
 ## Agent 工程实践
 

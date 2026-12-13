@@ -1,0 +1,242 @@
+---
+# 由 scripts/import-strata-textbook.py 从上游教材（0edfde0）生成，请勿手改
+title: "第 16 章 · Prefill：把许多 token 变成批量问题"
+description: "同一台电脑，读题比写答案快二十多倍：秘密是批量和流水线。"
+pageClass: strata-book
+outline: [2, 2]
+---
+
+# 第 16 章 · Prefill：把许多 token 变成批量问题
+
+<div class="strata-body" v-pre>
+<p class="strata-deck">同一台电脑，读题比写答案快二十多倍：秘密是批量和流水线。</p><p class="strata-meta">III · 异构执行 · 核心 · 关联课程：并行计算、算法设计、操作系统</p><div class="strata-goals"><p class="strata-label">学习后，你应能做到</p><ol><li>用矩阵乘向量与矩阵乘矩阵解释读题为什么比写答案快</li><li>说明按专家分组和块大小 C 的取舍：复用、临时显存、取消延迟</li><li>画出搬运与计算重叠的流水线，并说出读完一块后必须交接哪些状态</li></ol><p class="strata-prereq">先修建议：第 3、5、10、14 章（矩阵乘法、带宽与算术强度、MoE 专家、DMA 与异步）。</p></div><div class="hook"><span class="eyebrow">同一台电脑，两种速度</span>
+<p>Strata 的上游测速表里有两列数字。同一台装着 RTX 5070 的电脑，读一段 32K <span class="term-ref" data-term="token" tabindex="0">token</span> 的提问，每秒能读 2,171 个 token；可写答案时，每秒只写 81.8 个。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a></p>
+<p>同一个模型、同样 48 层、同一张显卡，为什么“读”比“写”快二十多倍？秘密只有一个词：批量。这一章讲清楚为什么一起算比一个个算快，一块切多大合适，以及怎样让搬运和计算同时进行。</p></div>
+<p class="tldr"><strong>一句话：</strong>写答案时每次只能算一个 token，权重读一遍只用一次；读题时提示词全都已知，可以几千个 token 一块算，权重读一遍供整块共用。Strata 每块最多读 32,768 个 token（较大的 NVIDIA 单卡上的默认上限，小卡和<span class="term-ref" data-term="layer-split" tabindex="0">层切分</span>是 8,192），并让下一层的<span class="term-ref" data-term="expert" tabindex="0">专家</span>在当前层计算时就开始搬运。</p>
+<h2 id="sec-1" tabindex="-1">16.1 为什么读题比写答案快二十多倍 <a class="header-anchor" href="#sec-1" aria-label="Permalink to “16.1 为什么读题比写答案快二十多倍”">&#8203;</a></h2>
+<p>先看数字。图 16-1 是上游在同一台电脑上测的两种速度。</p>
+<figure class="fig"><svg viewBox="0 0 400 252" role="img" aria-label="图 16-1：上游实测读题与写答案的速度。读题每秒 536 到 2171 个 token，写答案每秒 74 到 93 个">
+<text class="f-muted" fill="#5c6d66" x="10" y="16" font-size="12">上游实测：同一台电脑，读题和写答案的速度（token/s）</text>
+<text class="f-text" fill="#182f2b" x="10" y="48" font-size="12">1K</text>
+<rect class="f-accent" fill="#136d5a" x="60" y="36" width="69.1" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="135" y="46" font-size="12">536</text>
+<rect class="f-warn" fill="#9e5d24" x="60" y="52" width="11.3" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="77" y="62" font-size="12">87.3</text>
+<text class="f-text" fill="#182f2b" x="10" y="98" font-size="12">4K</text>
+<rect class="f-accent" fill="#136d5a" x="60" y="86" width="167.5" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="233" y="96" font-size="12">1,299</text>
+<rect class="f-warn" fill="#9e5d24" x="60" y="102" width="12" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="78" y="112" font-size="12">93.0</text>
+<text class="f-text" fill="#182f2b" x="10" y="148" font-size="12">32K</text>
+<rect class="f-accent" fill="#136d5a" x="60" y="136" width="280" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="346" y="146" font-size="12">2,171</text>
+<rect class="f-warn" fill="#9e5d24" x="60" y="152" width="10.6" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="77" y="162" font-size="12">81.8</text>
+<text class="f-text" fill="#182f2b" x="10" y="198" font-size="12">128K</text>
+<rect class="f-accent" fill="#136d5a" x="60" y="186" width="271.8" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="338" y="196" font-size="12">2,107</text>
+<rect class="f-warn" fill="#9e5d24" x="60" y="202" width="9.5" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="76" y="212" font-size="12">73.7</text>
+<rect class="f-accent" fill="#136d5a" x="10" y="226" width="10" height="10"/><text class="f-muted" fill="#5c6d66" x="24" y="235" font-size="12">读题</text>
+<rect class="f-warn" fill="#9e5d24" x="62" y="226" width="10" height="10"/><text class="f-muted" fill="#5c6d66" x="76" y="235" font-size="12">写答案</text>
+<text class="f-muted" fill="#5c6d66" x="128" y="235" font-size="12">RTX 5070 12 GB，Q2_0，引擎 0.1.26</text>
+</svg><figcaption>图 16-1　同一台电脑，读题比写答案快约 6 到近 30 倍。条长按比例；写答案的条短得几乎看不见。数据来自上游文档。<a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a></figcaption></figure>
+<p>测试条件写在上游文档里：RTX 5070 12 GB 显卡，Ryzen 5 7600 处理器，64 GB DDR5-5200 内存，Windows，引擎 0.1.26，Q2_0 模型，写答案时开着<span class="term-ref" data-term="speculative-decoding" tabindex="0">投机解码</span>。<span class="ev ev-report">上游报告</span><a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a></p>
+<p>差别来自两个阶段的本质不同。<dfn data-term="decode" tabindex="0">decode</dfn>（写答案）时，下一个 token 要等上一个 token 选出来才知道是什么，只能一个一个来。<dfn data-term="prefill" tabindex="0">prefill</dfn>（读题）时，提示词里的每个 token 都已经摆在那里，可以一大块一起送进模型。注意，“一起算”不等于“互相偷看”：第 5 个 token 仍然只能看到前 4 个，模型的因果规则一点没变，变的只是计算怎么组织。</p>
+<h2 id="sec-2" tabindex="-1">16.2 一起算为什么快：矩阵乘向量与矩阵乘矩阵 <a class="header-anchor" href="#sec-2" aria-label="Permalink to “16.2 一起算为什么快：矩阵乘向量与矩阵乘矩阵”">&#8203;</a></h2>
+<p>想象一位老师批改选择题。每改一份卷子，都要从柜子里取出标准答案，对完再放回去。如果一次只来一份卷子，大半时间花在取放答案上；如果一次来 50 份，取一次答案，对 50 份，再放回去，平摊下来几乎不花时间。</p>
+<p>模型里的“标准答案”就是权重。每算一层，都要把这一层的权重从显存读进计算单元。图 16-2 把两种情况画在一起。</p>
+<figure class="fig"><svg viewBox="0 0 400 226" role="img" aria-label="图 16-2：矩阵乘向量时权重读一遍只用于一个 token；矩阵乘矩阵时权重读一遍供一整块 token 共用">
+<text class="f-text" fill="#182f2b" x="100" y="18" font-size="12" font-weight="600" text-anchor="middle">矩阵乘向量：1 个 token</text>
+<rect class="f-soft" fill="#e5f1df" x="20" y="34" width="100" height="100" rx="4"/>
+<text class="f-text" fill="#182f2b" x="70" y="89" font-size="13" text-anchor="middle">权重 W</text>
+<text class="f-text" fill="#182f2b" x="137" y="89" font-size="14" text-anchor="middle">×</text>
+<rect class="f-accent" fill="#136d5a" x="152" y="34" width="12" height="100" rx="2"/>
+<text class="f-muted" fill="#5c6d66" x="158" y="152" font-size="12" text-anchor="middle">1 列</text>
+<text class="f-muted" fill="#5c6d66" x="100" y="176" font-size="12" text-anchor="middle">权重读一遍，只用于 1 个 token</text>
+<text class="f-text" fill="#182f2b" x="300" y="18" font-size="12" font-weight="600" text-anchor="middle">矩阵乘矩阵：C 个 token</text>
+<rect class="f-soft" fill="#e5f1df" x="220" y="34" width="100" height="100" rx="4"/>
+<text class="f-text" fill="#182f2b" x="270" y="89" font-size="13" text-anchor="middle">权重 W</text>
+<text class="f-text" fill="#182f2b" x="335" y="89" font-size="14" text-anchor="middle">×</text>
+<rect class="f-accent" fill="#136d5a" x="346" y="34" width="9" height="100" rx="2"/>
+<rect class="f-accent" fill="#136d5a" x="358" y="34" width="9" height="100" rx="2"/>
+<rect class="f-accent" fill="#136d5a" x="370" y="34" width="9" height="100" rx="2"/>
+<rect class="f-accent" fill="#136d5a" x="382" y="34" width="9" height="100" rx="2"/>
+<text class="f-muted" fill="#5c6d66" x="368" y="152" font-size="12" text-anchor="middle">C 列</text>
+<text class="f-muted" fill="#5c6d66" x="300" y="176" font-size="12" text-anchor="middle">权重读一遍，供 C 个 token 共用</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1" stroke-dasharray="3 3" d="M200 30V186"/>
+<text class="f-text" fill="#182f2b" x="200" y="212" font-size="12" text-anchor="middle">计算量随 token 数增长，权重的搬运只付一次</text>
+</svg><figcaption>图 16-2　写答案时是“矩阵乘向量”，权重读一遍只服务一个 token；读题时是“矩阵乘矩阵”，同一份权重服务一整块 token。</figcaption></figure>
+<aside class="primer" id="c16-batching">
+<h3>批处理：矩阵乘向量与矩阵乘矩阵</h3>
+<p>直觉：搬运和计算是两笔账。一个 token 一个 token 地算，每次都要把整份权重搬一遍，搬运成了大头；一批 token 一起算，搬运只付一次，计算却一点没少，于是“每搬一个字节做的计算”变多了。第 5 章讲过，这个比值叫<span class="term-ref" data-term="arithmetic-intensity" tabindex="0">算术强度</span>，它决定了程序受<span class="term-ref" data-term="bandwidth" tabindex="0">带宽</span>限制还是受<span class="term-ref" data-term="compute-throughput" tabindex="0">算力</span>限制。</p>
+<p>定义：一层的权重是一个 m × n 的矩阵 W。一个 token 的输入是长度 n 的向量 x，算 W·x 叫<dfn data-term="gemv" tabindex="0">矩阵向量乘</dfn>（GEMV）：读 m × n 个权重，做约 2mn 次乘加。把 C 个 token 的向量排成一个 n × C 的矩阵 X，算 W·X 叫<dfn data-term="gemm" tabindex="0">矩阵矩阵乘</dfn>（GEMM）：权重还是读 m × n 个，计算变成约 2mnC 次。算术强度提高到原来的约 C 倍。</p>
+<p>一个具体数字：Strata 的投机解码控制器里有一张默认表，记录“同时算 n 个 token 的稠密部分，要花单个 token 的几倍时间”：2 个 token 是 1.05 倍，4 个是 1.45 倍，8 个是 3.0 倍。<span class="ev ev-code">代码事实</span> 也就是说，8 个 token 一起算，平均每个只要单独算时的 3.0 ÷ 8 ≈ 38%。<span class="ev ev-est">教学推演</span></p>
+<p>和本章的关系：读题时 C 可以是几千，所以读题快得多。批处理也有代价：要更多临时存储放这一整块的中间结果，单块的完成时间也更长。</p>
+<p class="further">延伸阅读：<a href="https://oi-wiki.org/math/linear-algebra/matrix/" target="_blank" rel="noopener noreferrer">OI Wiki：矩阵</a> · <a href="https://zh.wikipedia.org/zh-cn/矩陣乘法" target="_blank" rel="noopener noreferrer">维基百科：矩阵乘法</a> · <a href="https://en.wikipedia.org/wiki/Basic_Linear_Algebra_Subprograms" target="_blank" rel="noopener noreferrer">Wikipedia: BLAS（GEMV 与 GEMM 的来历）</a></p>
+</aside>
+<figure class="fig"><svg viewBox="0 0 400 230" role="img" aria-label="图 16-3：把 n 个 token 放进一次稠密计算，2 个只多花 5%，4 个花 1.45 倍，8 个花 3 倍，远少于一个个算的 n 倍">
+<text class="f-muted" fill="#5c6d66" x="10" y="16" font-size="12">n 个 token 一起算稠密部分，要花单个 token 的几倍时间</text>
+<text class="f-text" fill="#182f2b" x="10" y="44" font-size="12">n = 1</text>
+<rect class="f-accent" fill="#136d5a" x="60" y="34" width="35" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="101" y="44" font-size="12">1.0 倍</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="49" width="35" height="12" rx="2"/>
+<text class="f-text" fill="#182f2b" x="10" y="88" font-size="12">n = 2</text>
+<rect class="f-accent" fill="#136d5a" x="60" y="78" width="36.8" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="103" y="88" font-size="12">1.05 倍</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="93" width="70" height="12" rx="2"/><text class="f-muted" fill="#5c6d66" x="136" y="103" font-size="12">2 倍</text>
+<text class="f-text" fill="#182f2b" x="10" y="132" font-size="12">n = 4</text>
+<rect class="f-accent" fill="#136d5a" x="60" y="122" width="50.8" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="117" y="132" font-size="12">1.45 倍</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="137" width="140" height="12" rx="2"/><text class="f-muted" fill="#5c6d66" x="206" y="147" font-size="12">4 倍</text>
+<text class="f-text" fill="#182f2b" x="10" y="176" font-size="12">n = 8</text>
+<rect class="f-accent" fill="#136d5a" x="60" y="166" width="105" height="12" rx="2"/><text class="f-text" fill="#182f2b" x="171" y="176" font-size="12">3.0 倍</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="181" width="280" height="12" rx="2"/><text class="f-muted" fill="#5c6d66" x="346" y="191" font-size="12">8 倍</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="220" font-size="12">主色：上游默认的实测比例　浅底：一个一个算（n 倍）</text>
+</svg><figcaption>图 16-3　一起算的稠密部分远比一个个算便宜：8 个 token 只花 3 倍时间。数字是 engine/include/strata/spec/controller.hpp 里的默认值，注释说来自上游的矩阵向量乘测量。交互版可以拖动 n 逐个看。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="batch-reuse"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>Strata 在别处也用了同一招。投机解码的<span class="term-ref" data-term="verify-window" tabindex="0">验证窗口</span>一次送进几个 token，源码说这个窗口的代价是“稠密权重只读一次，供 T 个 token 共用”。<a class="strata-ref" href="/strata-inference/sources#s08" title="验证窗口与提交">S08</a> 混合残差的融合读取也有多 token 版本，最多 8 个 token 共享权重，“权重为它们全体只读一次”。<span class="ev ev-code">代码事实</span></p>
+<p class="bridge"><strong>学过计算机的同学：</strong>这就是《计算机组成原理》里的“访存局部性”和《数值线性代数》里 BLAS 分级的道理：BLAS-2（矩阵乘向量）受带宽限制，BLAS-3（矩阵乘矩阵）才能把算力吃满。读题把一串 BLAS-2 合成了 BLAS-3。</p>
+<h2 id="sec-3" tabindex="-1">16.3 专家怎么批：按专家分组 <a class="header-anchor" href="#sec-3" aria-label="Permalink to “16.3 专家怎么批：按专家分组”">&#8203;</a></h2>
+<p>稠密部分好办，所有 token 用同一份权重。专家部分麻烦一点：每个 token 每层选 10 个专家，不同 token 选的不一样。Strata 的做法是先<strong>按专家分组</strong>：把选了同一个专家的 token 归到一起，这个专家的权重读一次，算完一组。<a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a> 图 16-4 是一个缩小的示意。</p>
+<figure class="fig"><svg viewBox="0 0 400 246" role="img" aria-label="图 16-4：六个 token 各选两个专家，按专家重新分组后，每个专家的权重只读一次，一起算选中它的所有 token">
+<text class="f-text" fill="#182f2b" x="10" y="16" font-size="12" font-weight="600">按 token 看（示意：每个 token 选 2 个专家）</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="10" y="26" width="58" height="40" rx="6"/><text class="f-text" fill="#182f2b" x="39" y="42" font-size="12" text-anchor="middle">t1</text><text class="f-muted" fill="#5c6d66" x="39" y="58" font-size="12" text-anchor="middle">E3 E7</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="74" y="26" width="58" height="40" rx="6"/><text class="f-text" fill="#182f2b" x="103" y="42" font-size="12" text-anchor="middle">t2</text><text class="f-muted" fill="#5c6d66" x="103" y="58" font-size="12" text-anchor="middle">E3 E5</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="138" y="26" width="58" height="40" rx="6"/><text class="f-text" fill="#182f2b" x="167" y="42" font-size="12" text-anchor="middle">t3</text><text class="f-muted" fill="#5c6d66" x="167" y="58" font-size="12" text-anchor="middle">E1 E7</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="202" y="26" width="58" height="40" rx="6"/><text class="f-text" fill="#182f2b" x="231" y="42" font-size="12" text-anchor="middle">t4</text><text class="f-muted" fill="#5c6d66" x="231" y="58" font-size="12" text-anchor="middle">E1 E3</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="266" y="26" width="58" height="40" rx="6"/><text class="f-text" fill="#182f2b" x="295" y="42" font-size="12" text-anchor="middle">t5</text><text class="f-muted" fill="#5c6d66" x="295" y="58" font-size="12" text-anchor="middle">E5 E7</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="330" y="26" width="58" height="40" rx="6"/><text class="f-text" fill="#182f2b" x="359" y="42" font-size="12" text-anchor="middle">t6</text><text class="f-muted" fill="#5c6d66" x="359" y="58" font-size="12" text-anchor="middle">E3 E7</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M200 70V88"/>
+<text class="f-muted" fill="#5c6d66" x="210" y="84" font-size="12">按专家重新分组</text>
+<rect class="f-accent" fill="#136d5a" x="10" y="96" width="44" height="24" rx="5"/><text class="f-on" fill="#ffffff" x="32" y="113" font-size="12" text-anchor="middle">E1</text>
+<rect class="f-soft" fill="#e5f1df" x="64" y="96" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="86" y="113" font-size="12" text-anchor="middle">t3</text>
+<rect class="f-soft" fill="#e5f1df" x="114" y="96" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="136" y="113" font-size="12" text-anchor="middle">t4</text>
+<text class="f-muted" fill="#5c6d66" x="390" y="113" font-size="12" text-anchor="end">读 1 次，算 2 个</text>
+<rect class="f-accent" fill="#136d5a" x="10" y="126" width="44" height="24" rx="5"/><text class="f-on" fill="#ffffff" x="32" y="143" font-size="12" text-anchor="middle">E3</text>
+<rect class="f-soft" fill="#e5f1df" x="64" y="126" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="86" y="143" font-size="12" text-anchor="middle">t1</text>
+<rect class="f-soft" fill="#e5f1df" x="114" y="126" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="136" y="143" font-size="12" text-anchor="middle">t2</text>
+<rect class="f-soft" fill="#e5f1df" x="164" y="126" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="186" y="143" font-size="12" text-anchor="middle">t4</text>
+<rect class="f-soft" fill="#e5f1df" x="214" y="126" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="236" y="143" font-size="12" text-anchor="middle">t6</text>
+<text class="f-muted" fill="#5c6d66" x="390" y="143" font-size="12" text-anchor="end">读 1 次，算 4 个</text>
+<rect class="f-accent" fill="#136d5a" x="10" y="156" width="44" height="24" rx="5"/><text class="f-on" fill="#ffffff" x="32" y="173" font-size="12" text-anchor="middle">E5</text>
+<rect class="f-soft" fill="#e5f1df" x="64" y="156" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="86" y="173" font-size="12" text-anchor="middle">t2</text>
+<rect class="f-soft" fill="#e5f1df" x="114" y="156" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="136" y="173" font-size="12" text-anchor="middle">t5</text>
+<text class="f-muted" fill="#5c6d66" x="390" y="173" font-size="12" text-anchor="end">读 1 次，算 2 个</text>
+<rect class="f-accent" fill="#136d5a" x="10" y="186" width="44" height="24" rx="5"/><text class="f-on" fill="#ffffff" x="32" y="203" font-size="12" text-anchor="middle">E7</text>
+<rect class="f-soft" fill="#e5f1df" x="64" y="186" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="86" y="203" font-size="12" text-anchor="middle">t1</text>
+<rect class="f-soft" fill="#e5f1df" x="114" y="186" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="136" y="203" font-size="12" text-anchor="middle">t3</text>
+<rect class="f-soft" fill="#e5f1df" x="164" y="186" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="186" y="203" font-size="12" text-anchor="middle">t5</text>
+<rect class="f-soft" fill="#e5f1df" x="214" y="186" width="44" height="24" rx="5"/><text class="f-text" fill="#182f2b" x="236" y="203" font-size="12" text-anchor="middle">t6</text>
+<text class="f-muted" fill="#5c6d66" x="390" y="203" font-size="12" text-anchor="end">读 1 次，算 4 个</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="236" font-size="12">算完把结果放回各自 token 的位置，再按路由权重相加</text>
+</svg><figcaption>图 16-4　按专家分组：12 次“专家调用”只读了 4 次专家权重。真实规模大得多，复用也多得多。</figcaption></figure>
+<p>放大到真实规模：一块 8,192 个 token，每个 token 每层选 10 个专家，一层就有 81,920 次专家调用，而每层只有 512 个专家。平均下来，每个专家被 81,920 ÷ 512 = 160 个 token 共用。<span class="ev ev-est">教学推演</span> 源码注释也说，块大到 1,024 个 token 以上时，每层 512 个专家“几乎全都会被选到”。<span class="ev ev-code">代码事实</span></p>
+<p>分组之后，专家从哪来？显存里缓存着的热门专家直接读；不在显存的，从内存里的专家区经一条<span class="term-ref" data-term="pinned-memory" tabindex="0">锁页</span>内存“环形队列”、用单独的拷贝流送上 GPU。<a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a> 算完之后，结果要按原来的 token 顺序放回去，再按各自的路由权重相加。顺序放错一个，结果就加到了别的 token 身上。</p>
+<p>注意这和写答案时的分工不同：写答案时没命中的专家主要由 CPU 在内存里就地计算（第 10 章）；读题时专家被成百上千个 token 共用，搬上 GPU 一起算就划算了。只有一个例外：块不到 3,072 个 token 时（v0.1.41 起这个上限是 1,024，后来改为 3,072；比如智能体调用工具后读回的一小段输出），引擎会把只被少数几个 token 选中的非驻留专家，交给此时闲着的 CPU <span class="term-ref" data-term="expert-pool" tabindex="0">专家池</span>去算，其余照常经 <span class="term-ref" data-term="pcie" tabindex="0">PCIe</span> 搬运。v0.1.41 起，这个 CPU 分担在单张 NVIDIA 卡上默认打开（<span class="term-ref" data-term="cuda" tabindex="0">CUDA</span> 版，不开 <code>--batch</code>）；后来的版本又把两张卡的层切分（服务端）、单张 gfx12 或离散 RDNA3 的 AMD 卡也加进了默认；批槽位、三张卡以上的层切分和其他 AMD 卡仍默认关闭。v0.1.42 起又多了几道门：全部专家都在显存里（没有可分的活），或者内存紧张（比如可用内存不到分担自己的缓冲加 3 GiB，Windows 上提交余量不到缓冲加 4 GiB），默认就不打开，日志里有一行说明原因。<span class="ev ev-code">代码事实</span>（<code>engine/src/program/generate.cpp</code>）代价是 CPU 用自己的激活格式，算出的结果和 GPU 不逐位相同。设 <code>STRATA_PREFILL_CPU_SHARE=0</code> 就关掉它，读题这一步的结果就和不分担时逐字节相同。<span class="ev ev-code">代码事实</span>（<code>engine/src/prefill/prefill.cpp</code>）<a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a> 整段回答要回到旧版本的字节，这还不够。v0.1.45 起，服务端对没写<span class="term-ref" data-term="sampling" tabindex="0">采样</span>参数的请求默认按模型卡推荐的采样参数（模型卡是模型发布方写的说明页）采样，不再<span class="term-ref" data-term="greedy" tabindex="0">贪心</span>，所以请求里要写 <code>"temperature": 0</code>（或在配置的 <code>sampling</code> 块里写 0）。<span class="ev ev-code">代码事实</span>（<code>terminal/serve/server.py</code>）v0.1.42 到 v0.2.16，服务端写答案时默认还有一层近似，叫路由尾部跳过（第 18 章），要设 <code>STRATA_ROUTE_TAIL_SKIP=0</code> 关掉；v0.2.17 起它默认关闭，不用再设；PCIe 份额也要用 <code>--pcie-frac</code> 固定。<span class="ev ev-code">代码事实</span> v0.1.44 起又多了两处：AMD RDNA4（后来还有离散 RDNA3）显卡上要设 <code>STRATA_HC_Q8=0</code>；用 Unsloth 的模型文件时，setup 写进配置 <code>env</code> 的几项（比如 <code>STRATA_MMQ_KQ</code>）也要删掉，NVIDIA 引擎默认会读文件自带的 Q8_0 超连接投影，同样要设 <code>STRATA_HC_Q8=0</code>。<span class="ev ev-code">代码事实</span>（<code>engine/src/core/native_dense.cpp</code>、<code>terminal/setup.py</code>）和 v0.1.44.1 或更早的版本比，配置里还要写 <code>"answer_room": false</code>：v0.1.45 起，开着思考模式、没设思考预算（<code>reasoning_budget_tokens</code>）、<code>max_tokens</code> 至少 1,024 的请求，会提早收起思考，给回答留出约四分之一的上限。不思考的请求在当时还要写 <code>"presence_penalty": 0</code>：模型卡给不思考模式配了 1.5，只写 temperature 0 时它照样被合并进来，贪心时这个惩罚照样生效。v0.2.16 起，贪心请求不再带模型卡的惩罚项，新版本不用再写。<span class="ev ev-code">代码事实</span>（<code>terminal/serve/server.py</code>、<code>engine/src/kernels/cuda/sampler.cu</code>）和 v0.2.6 或更早的版本比，还要设 <code>STRATA_DEFAULTS=026</code>：它撤回 v0.2.7 起加进默认的那些开关，自己设的开关仍然优先。Linux 上 v0.2.9 的 <span class="term-ref" data-term="gdn" tabindex="0">GDN</span> tensor core 默认值不在其中，要按 16.4 节另行关掉。<span class="ev ev-code">代码事实</span>（<code>terminal/serve/server.py</code>、<code>engine/src/core/arch_defaults.cpp</code>）同一个版本反复运行、每次得到同一串字节的完整配方，见第 26 章（26.6 节）。 上游在三张 NVIDIA 卡上测过：512 和 1,000 个 token 的提示，读题时间缩短 20% 到 34%；和关闭分担相比，KL 散度平均约 0.004。<span class="ev ev-report">上游报告</span> 注意，<code>prefill.hpp</code> 里 <code>set_cpu_pool</code> 的注释还写着“不设就不分担”，紧挨着的 <code>arm_cpu_share</code> 注释和代码已经改成默认打开。两者不一致时，以代码为准。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a></p>
+<h2 id="sec-4" tabindex="-1">16.4 一块切多大：块越大越好吗 <a class="header-anchor" href="#sec-4" aria-label="Permalink to “16.4 一块切多大：块越大越好吗”">&#8203;</a></h2>
+<p>提示词会被切成一<dfn data-term="chunk" tabindex="0">块</dfn>（chunk）一块地读，每块走完全部 48 层，再接下一块。<a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a> 块越大，权重和专家被越多 token 共用；但块也不是越大越好。下面的教学模型把这个取舍画了出来：</p>
+<figure class="fig"><svg viewBox="0 0 400 220" role="img" aria-label="图 16-5：教学模型下，块从 1 个 token 增大到 2048 个时读题速度快速上升，之后接近上限 2500 token 每秒">
+<text class="f-muted" fill="#5c6d66" x="10" y="14" font-size="12">教学模型：32K 提示词，不同块大小 C 的读题速度（token/s）</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="14" y="179" width="36" height="1"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="62" y="178.5" width="36" height="1.5"/>
+<rect class="f-accent" fill="#136d5a" x="110" y="174" width="36" height="6"/>
+<rect class="f-accent" fill="#136d5a" x="158" y="156.2" width="36" height="23.8"/>
+<rect class="f-accent" fill="#136d5a" x="206" y="85.8" width="36" height="94.2"/>
+<rect class="f-accent" fill="#136d5a" x="254" y="42.1" width="36" height="137.9"/>
+<rect class="f-accent" fill="#136d5a" x="302" y="41.1" width="36" height="138.9"/>
+<rect class="f-accent" fill="#136d5a" x="350" y="40.6" width="36" height="139.4"/>
+<text class="f-text" fill="#182f2b" x="32" y="172" font-size="12" text-anchor="middle">2</text>
+<text class="f-text" fill="#182f2b" x="80" y="172" font-size="12" text-anchor="middle">27</text>
+<text class="f-text" fill="#182f2b" x="128" y="168" font-size="12" text-anchor="middle">107</text>
+<text class="f-text" fill="#182f2b" x="176" y="150" font-size="12" text-anchor="middle">425</text>
+<text class="f-text" fill="#182f2b" x="224" y="80" font-size="12" text-anchor="middle">1,683</text>
+<text class="f-text" fill="#182f2b" x="272" y="37" font-size="12" text-anchor="middle">2,462</text>
+<text class="f-text" fill="#182f2b" x="320" y="36" font-size="12" text-anchor="middle">2,481</text>
+<text class="f-text" fill="#182f2b" x="368" y="36" font-size="12" text-anchor="middle">2,490</text>
+<text class="f-muted" fill="#5c6d66" x="32" y="196" font-size="12" text-anchor="middle">1</text>
+<text class="f-muted" fill="#5c6d66" x="80" y="196" font-size="12" text-anchor="middle">16</text>
+<text class="f-muted" fill="#5c6d66" x="128" y="196" font-size="12" text-anchor="middle">64</text>
+<text class="f-muted" fill="#5c6d66" x="176" y="196" font-size="12" text-anchor="middle">256</text>
+<text class="f-muted" fill="#5c6d66" x="224" y="196" font-size="12" text-anchor="middle">1024</text>
+<text class="f-muted" fill="#5c6d66" x="272" y="196" font-size="12" text-anchor="middle">2048</text>
+<text class="f-muted" fill="#5c6d66" x="320" y="196" font-size="12" text-anchor="middle">4096</text>
+<text class="f-muted" fill="#5c6d66" x="368" y="196" font-size="12" text-anchor="middle">8192</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="214" font-size="12">假设 W = 600 ms，u = 0.4 ms，流水线打开</text>
+</svg><figcaption>图 16-5　块小时，每块的计算撑不起一次权重搬运，速度和块大小几乎成正比；块大过平衡点后，速度贴近算力上限。数字来自教学模型，不是 Strata 的实测。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="prefill-chunk"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p>真实的 Strata 怎么选块？上游的说明是：长文本按大块读，每块最多 8,192 个 token，所以长文档能读到每秒 1,000 个 token 以上。<a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a> 这份说明在 v0.2.28 里仍是这个写法，没有跟上 v0.2.11 的新默认，下面以代码为准。 设置成 <code>--prefill auto</code> 时，引擎在不超过借用上限的前提下，找放得下的最大块。用户可以显式写 <code>--prefill 16384</code> 或 <code>auto:32768</code>，显式的值不受下面的默认影响。v0.2.11 起，算力 8.0 以上（也含 V100）的 NVIDIA 单卡，自动档上限是 32,768（此前是 8,192）；显存不超过 16.5 GiB 的卡仍停在 8,192，除非设了 <code>STRATA_NV_CHUNK</code>；层切分也回到 8,192；可用内存装不下多借的槽位时，上限按 32,768、16,384、8,192 逐级退。设 <code>STRATA_NV_CHUNK=0</code> 或 <code>STRATA_DEFAULTS=026</code> 回到 8,192，<code>STRATA_NV_CHUNK=16</code> 取 16,384。<span class="ev ev-code">代码事实</span> 默认值有几处平台例外：Linux 上的 AMD RDNA4 显卡（gfx1200 / gfx1201），自动档同样到 32,768（此前是 16,384；设 <code>STRATA_GFX12_CHUNK=16</code> 取 16,384，设 <code>=0</code> 保持 8,192），层切分时同样退回 8,192。Windows 上的其他 AMD 显卡，自动档上限 6,144，因为 8,192 的块曾让一张 RX 7900 XTX 耗尽提交内存而崩溃。Windows 上的 Strix Halo（gfx1151）不在其中：它从 v0.2.3 起重新能读 8,192 的块，v0.2.9 起自动档默认 16,384，设 <code>STRATA_GFX1151_CHUNK=0</code>（或 <code>STRATA_GFX1151_DEFAULTS=0</code>）才退回 6,144。<span class="ev ev-code">代码事实</span>（<code>engine/src/program/generate.cpp</code>） 怎么找，v0.1.39 改过一次。以前引擎从一张固定的候选表（32,768、16,384、8,192、6,144……）里挑第一个放得下的。这张表太粗：一台能放下约 8,700 个 token 的机器，只能拿到 8,192。现在改成在 256 个 token 的网格上二分查找：块越大，要借的显存只会越多，所以“放得下的最大块”可以二分。<span class="ev ev-code">代码事实</span> 不过“只会越多”只在同一种环规则之内成立（环见 16.5 节）。v0.1.43.1 修了一个反例：块跨过新旧环规则的分界时，小一点的块反而可能要借更多槽位，启动后马上来一个短提示，曾让引擎直接退出。现在每个请求按自己那一块的需要重新算借用，还放不下就把块减半。<span class="ev ev-code">代码事实</span> 从 v0.2.0-beta 起，找块又加了一层：先在显存里挑出块和环，再拿主机这边给整套方案定价（仅 Linux，专家文件主要放硬盘时）——文件集装不进<span class="term-ref" data-term="page-cache" tabindex="0">页缓存</span>时，挑预测读取字节最少的块+环组合；比规划块更长的提示词，按它切成一样大的块。设 <code>STRATA_PREFILL_HOST_PLAN=0</code> 就回到只看显存的 v0.1.39 扫描。<span class="ev ev-code">代码事实</span> 服务端为了估算“读题要等多久”，也按每块最多 32,768 个 token 来算。<a class="strata-ref" href="/strata-inference/sources#s15" title="HTTP 与引擎边界">S15</a></p>
+<p>共享内存的集成 Radeon 还多一套用矩阵核心读题的内核。它会改动结果的末几位，所以只在测过的机器上默认打开：Linux 上的 Radeon 780M（gfx1103），以及 v0.2.9 起 Windows 上的 Strix Halo（gfx1151）。其他集成显卡要自己打开（<code>STRATA_IGPU_PROMPT_SET=1</code>），Linux 上的 Strix Halo 也一样。<span class="ev ev-code">代码事实</span>（<code>engine/src/core/arch_defaults.cpp</code> 的 <code>igpu_prompt_set_enabled</code>；<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/AMD_HIP.md#L455-L461" target="_blank" rel="noopener noreferrer">AMD_HIP.md</a> 这一段还没改，仍写“只有 780M 默认打开”，以代码为准）Windows 上的 Strix Halo 连同下面说的自用缓冲，实测让 4K 到 64K 的提示快约 1.6 到 1.7 倍。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/STRIX_HALO.md#L146-L152" target="_blank" rel="noopener noreferrer">STRIX_HALO.md</a>）设 <code>STRATA_IGPU_PROMPT_SET=0</code> 只关这套内核；设 <code>STRATA_GFX1151_DEFAULTS=0</code> 关掉的是块大小和自用缓冲这两处。<span class="ev ev-code">代码事实</span>（<code>engine/src/program/generate.cpp</code>）</p>
+<p>NVIDIA 卡和全是 gfx12 的 Radeon 上还有另一处。v0.2.9 起，Linux 上默认把 Qwen3.8 的 GDN 读题 kernel 放到 tensor core 上跑（算力 8 以上的 NVIDIA 卡；更老的卡自动退回旧 kernel）。这个默认值原先由 Python 服务端设置，现在由引擎启动代码自己设置。v0.2.9 注释里的实测：NVIDIA 卡上 4K 的提示快 4.4%，32K 快 5.7%；Radeon R9700 上 4K 快 3.5%，16K 快 5.5%（现在 RDNA4 上的分块扫描只对 30,000 个 token 以上的块打开）。这会改变舍入，所以和旧版比逐字节答案时要关掉：NVIDIA 设 <code>STRATA_GDN_TC=0</code> 和 <code>STRATA_GDN_CONVL2=0</code>，Radeon 设 <code>STRATA_GDN_CHUNKED=0</code>。<span class="ev ev-report">上游报告</span>（实测数字来自 v0.2.9 服务端的注释；变量名、Linux 限定和“只在每张可见卡都是 gfx12 时才给 Radeon 打开”是 <span class="ev ev-code">代码事实</span>，见 <a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/program/generate.cpp#L4617" target="_blank" rel="noopener noreferrer">generate.cpp</a> 和 <a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/core/arch_defaults.cpp#L263-L281" target="_blank" rel="noopener noreferrer">arch_defaults.cpp</a>）</p>
+<p>块大的代价是临时显存。一块 8,192 个 token 的中间结果要占不少地方，Strata 的办法是向专家缓存“借”：读题期间把缓存末尾的一些槽位借给块缓冲，读完再把原来的专家填回去。每个请求只借自己的提示词需要的大小。<a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a> Windows 上的 Strix Halo 是例外：v0.2.9 起它读题用自己的缓冲，不再借缓存槽位，专家都留在缓存里（设 <code>STRATA_PREFILL_BORROW=1</code> 恢复借用）。<span class="ev ev-code">代码事实</span>（<code>engine/src/program/generate.cpp</code>）图 16-6 是源码注释里的一组实测。</p>
+<figure class="fig"><svg viewBox="0 0 400 198" role="img" aria-label="图 16-6：12 GB 显卡读 32K 提示词，块大小 4096、6144、8192 分别读到每秒 791、878、973 个 token">
+<text class="f-muted" fill="#5c6d66" x="10" y="16" font-size="12">上游源码注释：12 GB 显卡，Q2_0，32K 提示词</text>
+<text class="f-text" fill="#182f2b" x="10" y="48" font-size="12">块 4096</text>
+<rect class="f-accent" fill="#136d5a" x="90" y="35" width="162.6" height="18" rx="3"/><text class="f-text" fill="#182f2b" x="258" y="48" font-size="12">791 token/s</text>
+<text class="f-text" fill="#182f2b" x="10" y="88" font-size="12">块 6144</text>
+<rect class="f-accent" fill="#136d5a" x="90" y="75" width="180.4" height="18" rx="3"/><text class="f-text" fill="#182f2b" x="276" y="88" font-size="12">878 token/s</text>
+<text class="f-text" fill="#182f2b" x="10" y="128" font-size="12">块 8192</text>
+<rect class="f-accent" fill="#136d5a" x="90" y="115" width="200" height="18" rx="3"/><text class="f-text" fill="#182f2b" x="296" y="128" font-size="12">973 token/s</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="164" font-size="12">块 8192 时，专家缓存有 69% 的槽位借给了读题缓冲</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="186" font-size="12">块越大越快，借走的显存也越多</text>
+</svg><figcaption>图 16-6　真实引擎里，块从 4,096 加到 8,192，读题快了约 23%；代价是读题期间借走了大部分专家缓存。注释没有写明引擎版本。</figcaption></figure>
+<p>速度提升 973 ÷ 791 ≈ 1.23 倍。<span class="ev ev-est">教学推演</span> 块再大还能快一些：注释记录了一张 RTX 5090 读 32K 提示词的例子，用 8,192 的块每秒 5,624 个 token，整段一块（32,768）每秒 6,465 个。但这要显存足够大；v0.2.11 起，较大的 NVIDIA 单卡把 32,768 当作自动档上限（见上）。源码注释里仍写着“32,768 要手动打开”，以代码为准。<span class="ev ev-code">代码事实</span></p>
+<p>块也不能太小。源码注释提到，块小于大约 1,000 个 token 时，引擎会换用另一套 kernel，Q2_0 的输出就会变，所以“所有专家一律搬运”的模式以 1,024 为下限。CPU 分担默认覆盖到 3,072 个 token 以内的块，这个下限也跟着是 3,072；设 <code>STRATA_PREFILL_CPU_SHARE_MAX=1024</code> 回到 1,024。<span class="ev ev-code">代码事实</span> 另外，引擎在每块开始前检查一次“要不要停”，所以块越大，取消请求后要等的时间也越长。<a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a></p>
+<h2 id="sec-5" tabindex="-1">16.5 流水线：这一层在算，下一层已经在路上 <a class="header-anchor" href="#sec-5" aria-label="Permalink to “16.5 流水线：这一层在算，下一层已经在路上”">&#8203;</a></h2>
+<p>块切好了，每块还要走 48 层。每一层都分两件事：把这一层要用的专家搬上 GPU，再计算。如果两件事轮流做，GPU 算的时候拷贝通道闲着，搬的时候 GPU 闲着。Strata 让它们重叠：当前层在算<span class="term-ref" data-term="attention" tabindex="0">注意力</span>时，下一层的专家已经在经 PCIe 搬来。<a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a></p>
+<aside class="primer" id="c16-pipeline">
+<h3>流水线：让几道工序同时开工</h3>
+<p>直觉：洗衣服分“洗”和“烘”两步。只有一台洗衣机和一台烘干机时，聪明的做法是第一筐进烘干机的同时，第二筐进洗衣机。每筐用时不变，但一堆衣服的总用时短了很多。</p>
+<p>定义：把一件工作拆成几道前后相连的工序，每道工序由不同的部件做；第 i 件工作在做第 2 道工序时，第 i+1 件已经开始第 1 道。这就是<dfn data-term="pipelining" tabindex="0">流水线</dfn>。稳定以后，总用时由最慢的那道工序决定，而不是各道工序之和。图 16-7 是两道工序、四层的例子。</p>
+<p>流水线的前提是：两道工序用不同的部件（这里是<span class="term-ref" data-term="copy-engine" tabindex="0">拷贝引擎</span>和计算单元），中间有缓冲区存放“搬来了、还没算”的东西。缓冲区太小，搬运就会停下来等。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/流水线_(计算机)" target="_blank" rel="noopener noreferrer">维基百科：流水线（计算机）</a> · <a href="https://zh.wikipedia.org/zh-cn/指令管線化" target="_blank" rel="noopener noreferrer">维基百科：指令流水线</a> · <a href="https://en.wikipedia.org/wiki/Pipeline_(computing)" target="_blank" rel="noopener noreferrer">Wikipedia: Pipeline (computing)</a></p>
+</aside>
+<figure class="fig"><svg viewBox="0 0 400 190" role="img" aria-label="图 16-7：搬运和计算轮流做要 8 格时间，重叠起来只要 5 格时间">
+<text class="f-text" fill="#182f2b" x="10" y="16" font-size="12" font-weight="600">不重叠：先搬后算，轮流进行</text>
+<text class="f-text" fill="#182f2b" x="390" y="16" font-size="12" text-anchor="end">8 格</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="38" font-size="12">搬运</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="58" font-size="12">计算</text>
+<rect class="f-soft" fill="#e5f1df" x="60" y="26" width="39" height="16"/><text class="f-text" fill="#182f2b" x="79.5" y="38" font-size="12" text-anchor="middle">1层</text>
+<rect class="f-accent" fill="#136d5a" x="100" y="46" width="39" height="16"/><text class="f-on" fill="#ffffff" x="119.5" y="58" font-size="12" text-anchor="middle">1层</text>
+<rect class="f-soft" fill="#e5f1df" x="140" y="26" width="39" height="16"/><text class="f-text" fill="#182f2b" x="159.5" y="38" font-size="12" text-anchor="middle">2层</text>
+<rect class="f-accent" fill="#136d5a" x="180" y="46" width="39" height="16"/><text class="f-on" fill="#ffffff" x="199.5" y="58" font-size="12" text-anchor="middle">2层</text>
+<rect class="f-soft" fill="#e5f1df" x="220" y="26" width="39" height="16"/><text class="f-text" fill="#182f2b" x="239.5" y="38" font-size="12" text-anchor="middle">3层</text>
+<rect class="f-accent" fill="#136d5a" x="260" y="46" width="39" height="16"/><text class="f-on" fill="#ffffff" x="279.5" y="58" font-size="12" text-anchor="middle">3层</text>
+<rect class="f-soft" fill="#e5f1df" x="300" y="26" width="39" height="16"/><text class="f-text" fill="#182f2b" x="319.5" y="38" font-size="12" text-anchor="middle">4层</text>
+<rect class="f-accent" fill="#136d5a" x="340" y="46" width="39" height="16"/><text class="f-on" fill="#ffffff" x="359.5" y="58" font-size="12" text-anchor="middle">4层</text>
+<text class="f-text" fill="#182f2b" x="10" y="96" font-size="12" font-weight="600">重叠：算第 l 层时，搬第 l+1 层</text>
+<text class="f-text" fill="#182f2b" x="390" y="96" font-size="12" text-anchor="end">5 格</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="118" font-size="12">搬运</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="138" font-size="12">计算</text>
+<rect class="f-soft" fill="#e5f1df" x="60" y="106" width="39" height="16"/><text class="f-text" fill="#182f2b" x="79.5" y="118" font-size="12" text-anchor="middle">1层</text>
+<rect class="f-soft" fill="#e5f1df" x="100" y="106" width="39" height="16"/><text class="f-text" fill="#182f2b" x="119.5" y="118" font-size="12" text-anchor="middle">2层</text>
+<rect class="f-soft" fill="#e5f1df" x="140" y="106" width="39" height="16"/><text class="f-text" fill="#182f2b" x="159.5" y="118" font-size="12" text-anchor="middle">3层</text>
+<rect class="f-soft" fill="#e5f1df" x="180" y="106" width="39" height="16"/><text class="f-text" fill="#182f2b" x="199.5" y="118" font-size="12" text-anchor="middle">4层</text>
+<rect class="f-accent" fill="#136d5a" x="100" y="126" width="39" height="16"/><text class="f-on" fill="#ffffff" x="119.5" y="138" font-size="12" text-anchor="middle">1层</text>
+<rect class="f-accent" fill="#136d5a" x="140" y="126" width="39" height="16"/><text class="f-on" fill="#ffffff" x="159.5" y="138" font-size="12" text-anchor="middle">2层</text>
+<rect class="f-accent" fill="#136d5a" x="180" y="126" width="39" height="16"/><text class="f-on" fill="#ffffff" x="199.5" y="138" font-size="12" text-anchor="middle">3层</text>
+<rect class="f-accent" fill="#136d5a" x="220" y="126" width="39" height="16"/><text class="f-on" fill="#ffffff" x="239.5" y="138" font-size="12" text-anchor="middle">4层</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="176" font-size="12">Strata：当前层算注意力时，下一层的专家已经在经 PCIe 搬来</text>
+</svg><figcaption>图 16-7　两道工序一样长时，重叠能把 8 格时间压到 5 格。层数越多，越接近“只付一道工序的钱”。</figcaption></figure>
+<p>Strata 的缓冲区就是那条锁页内存环形队列。源码注释记录了它的大小有多重要：用 8,192 的块读 Q2_0 时，环形队列 96 个槽位每秒读 1,153 个 token，加到 384 个槽位每秒 1,294 个，因为“下一层的专家能在本层的注意力阶段就到位”。<span class="ev ev-code">代码事实</span></p>
+<p>环形队列和块缓冲借的是同一份显存，v0.1.39 因此把两者放在一起算。环的大小改按字节定：一个槽装一个完整的专家，专家大的模型分到的槽就少。自动选块时，找的是“环形队列仍然装满”的最大块。源码注释记录了理由：在一台 4 卡机器上读 120K 的提示词，环多一个槽约值每秒 0.53 个 token，块多一个 token 只值约 0.05 个，所以先保住环，再加大块。能装进旧规则那一块的提示词仍用旧的环，结果逐位不变。<span class="ev ev-code">代码事实</span> 更长的提示词，专家在“缓存里算”和“搬上来算”之间的分配变了，逐位结果也跟着变；上游拿 FP16 的读题路径作对照测过，质量仍在原来的范围内。<span class="ev ev-report">上游报告</span></p>
+<p>多张显卡时，流水线又多了一层：每张卡负责一段层，前一段把一块的中间结果交给后一段之后，马上开始读下一块。用接口注释的话说，后一段在读第 c 块时，前一段已经在读第 c+1 块。<a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a> 0.2.7 起，两张 CUDA 卡的层切分默认再叠一层"层主序"预填充（layer-major prefill）：整段提示词按层排成大块，每层的专家一个大块只搬一次，不再每 8,192 个 token 搬一遍。在 2×RTX A4000 16 GB 上实测，32K 提示词的<span class="term-ref" data-term="ttft" tabindex="0">首字延迟</span> 27.7 秒对 141.8 秒。显存放不下的卡自动退回老路径；单卡、Radeon 和 approximate-read 模式也保持老路径。它只在 NVIDIA 双卡上验证过，Radeon 和三张以上的卡没有测过。<span class="ev ev-report">上游报告</span></p>
+<p>v0.2.7 还加了一个更激进的长提示开关 KVA（Faster long prompts）。打开后，第 36–47 层读提示时不再完整计算：只建出后面写答案要用的状态（GDN 递推状态、KV 页、索引键），跳过这些层的注意力输出和专家；提示词最后 2,048 个 token 仍完整计算。它能省时间，也会改变答案，所以默认关闭，设 <code>STRATA_KVA=1</code> 才打开；只用于单卡、首次读 4,096 个 token 以上的提示。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/KVA.md#L1-L13" target="_blank" rel="noopener noreferrer">KVA.md</a>；条件见 <a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/KVA.md#L51-L53" target="_blank" rel="noopener noreferrer">第 51–53 行</a>）</p>
+<p>最后别忘了交接。一块读完，引擎要把会话状态留在“逐个 token 读到这里时应有的样子”：GDN 的递推状态和卷积历史、<span class="term-ref" data-term="qsa" tabindex="0">QSA</span> 的 <span class="term-ref" data-term="kv-cache" tabindex="0">KV 缓存</span>和<span class="term-ref" data-term="indexer" tabindex="0">索引器</span>、PLE 的历史，一样不能少，写答案才能从下一个 token 无缝接上。<a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a></p>
+<h2 id="sec-6" tabindex="-1">16.6 动手：找出既快又放得下的块 <a class="header-anchor" href="#sec-6" aria-label="Permalink to “16.6 动手：找出既快又放得下的块”">&#8203;</a></h2>
+<ol>
+<li>先玩上面的交互图（图 16-5）。把 C 从 1 拉到 8192，看柱子在哪里由“上涨”变成“平台”。再关掉流水线，在 C = 1024 时各播放一次，比较两次的“每块用时”。</li>
+<li>打开本书的交互实验「分块与空间取舍」。它在一条显式给定的复用曲线下，同时算每块的速度和所需空间。先找绝对最快的块，再排除超出显存预算的那些，比较“可行的最优”和“绝对最优”差多少。实验里的复用曲线和每 token 空间都是人为参数，不是 Strata 的分配器。</li>
+<li>想一想：同一段提示词用 C = 1 和 C = 8192 读，最后的状态应该一样吗？读完“深入一层”再回答。</li>
+</ol>
+<div class="recap"><h3>记住这三点</h3><ol>
+<li>写答案是矩阵乘向量，权重读一遍只服务一个 token；读题是矩阵乘矩阵，权重读一遍服务一整块。同一台电脑上，读题能比写答案快二十多倍。</li>
+<li>专家部分靠按专家分组来批量：选了同一个专家的 token 归到一起，权重只读一次。块越大复用越多，但要借更多显存，取消也更慢。Strata 在较大的 NVIDIA 单卡上默认每块最多 32,768 个 token。</li>
+<li>流水线让搬运和计算重叠：当前层计算时，下一层的专家已经在路上。总用时由最慢的工序决定。</li>
+</ol></div>
+<div class="myth"><p><strong>常见误解：“读题时 token 都已知，所以它们可以互相看见，因果规则不用管了。”</strong></p>
+<p>不对。批量只是改变了计算怎么组织，没有改变模型的规则：第 i 个 token 仍然只能看到它前面的 token。读题阶段照样要用<span class="term-ref" data-term="causal-mask" tabindex="0">因果掩码</span>，递推层照样要按顺序走完整块。输入“已知”和语义上“允许看未来”是两回事。</p></div>
+<details class="deep"><summary>深入一层：状态交接、舍入差异与借用显存的安全条件</summary>
+<h3>状态交接不是只留下最后一个向量</h3>
+<p>一块读完，需要交接的状态包括：GDN 的递推状态和卷积状态、QSA 的 KV 和索引器、PLE 的历史，以及与草稿层相关的状态。<a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a> 如果只保留最后一行 logits，丢掉这些状态，下一步写答案就不再是同一段历史。</p>
+<p>一个有力的测试：同一串 token 分别用 C = 1、C = 7、C = 32 等不同切法读完，比较块边界处的状态和之后固定历史下的输出。最容易出错的样本是：长度恰好跨过块边界、最后一块不满、提示词极短、读到一半被取消、读完马上接着写答案。</p>
+<h3>批量会改变舍入，但不能拿“浮点”当万能借口</h3>
+<p>批量计算和逐个计算可能走不同的舍入路径。上游文档举过例子：使用 IQ 系列模型时，CPU 算一个 token 的专家用一个 token 的<span class="term-ref" data-term="dot-product" tabindex="0">点积</span>（早期文档写它是 ggml 的），算多个 token 时用 Strata 自己的多 token kernel，两者舍入略有不同；于是温度为 0 时，同一个提示词也可能因为草稿不同而得到另一个同样合理的回答。上游为此提供了一个开关，让所有分组都用多 token kernel。<a class="strata-ref" href="/strata-inference/sources#s03" title="版本化性能与可复现性">S03</a> v0.1.41 起，默认路径上也有一个这样的例子：单张 NVIDIA 卡读不到 1,024 个 token 的块时，CPU 分担的那部分专家用 CPU 自己的激活格式算（16.3 节）。v0.1.41 时期的上游文档在 500 和 1,000 个 token 的提示上比较过开和关：32 个 token 的贪心回答约一半完全相同，其余在约第 23 个 token、两个候选几乎打平的地方分岔。<span class="ev ev-report">上游报告</span> 同一份文档还写明，自动份额按实测耗时定，同一个请求两次运行可能分得不同、答得也不同：一段续接对话的重读，在 1,536 个 teacher-forced 的 argmax token 里有 31 个不同；固定份额就能重复。<span class="ev ev-report">上游报告</span>（<a href="https://github.com/Niko1221/Strata/blob/477ac13cbe8e582c20484871ce459d20d82df09d/docs/DETAILS.md#L1738-L1742" target="_blank" rel="noopener noreferrer">v0.1.45 的 DETAILS.md 第 1738–1742 行</a>；v0.2.9 的文档重写删掉了这两组对比，开关本身还在）</p>
+<p>所以 C = 1 和大 C 的输出不完全逐字相同，既不能立刻断定某一边有 bug，也不能一句“只是浮点”就放过。应该在同一段固定历史上比较中间<span class="term-ref" data-term="tensor" tabindex="0">张量</span>、选中的专家和索引编号、误差从哪一层开始增长，再按事先定好的容差和质量门槛判断。状态位置、因果掩码、索引编号这些“非数值契约”必须单独精确核对。</p>
+<h3>借用显存的安全条件</h3>
+<p>块缓冲向专家缓存借槽位，带来两个问题。第一，借用期间，被借走槽位里原来的专家已经不在了，路由表不能再把它们当作“命中”；源码里，这些专家在读题期间改为从内存搬运，读完再填回去。<a class="strata-ref" href="/strata-inference/sources#s12" title="分块预填充接口">S12</a> 第二，填回必须完成之后，才能重新宣布这些槽位里是哪个专家。只算“预算加起来没超显存”，证明不了借用是安全的；要证明的是“任何时刻，标签和槽位里的字节一致”。</p>
+<h3>文档里的几个块大小</h3>
+<p>上游不同地方出现过不同的块大小：说明文档写“最多 8,192 个 token”<a class="strata-ref" href="/strata-inference/sources#s02" title="异构分工说明">S02</a>；详情文档讲内部原理的那一段，在 v0.1.38 还写着 2,048，到 v0.1.39 才改成“最多 8,192，32,768 需手动打开”，讲 0.1.13 改动的历史段落到 v0.2.6 的文档重写后只剩“Prompt chunks of 8,192”一句，不再提“以前是 2,048”；服务端为了估计等待时间用 32,768 作上限<a class="strata-ref" href="/strata-inference/sources#s15" title="HTTP 与引擎边界">S15</a>；引擎的自动档，较大的 NVIDIA 单卡和 Linux 上的 AMD RDNA4 默认最大 32,768（层切分时是 8,192，内存紧张时逐级退到 16,384 或 8,192），其他卡默认最大 8,192，都可以显式放开到 32,768，Windows 上的其他 AMD 显卡默认最多 6,144（Strix Halo 除外：它的自动档默认是 16,384）；Mac 版另有自己的默认，一般是 2,048，从 SSD 流式读专家时，96 GB 以上的 Mac 用 4,096，更小的用 1,024。<span class="ev ev-code">代码事实</span> 这些数字不矛盾，它们回答的是不同的问题（默认值、历史值、上限）。写公式时，本书一律把块大小记作变量 C。</p>
+<h3>教学成本式的边界</h3>
+<p>本章交互图和「分块与空间取舍」实验都用了简化的成本式，形如 T ≈ N ÷ r(C) ＋ ⌈N ÷ C⌉ × 每块固定开销，其中 r(C) 是显式设定的复用曲线。它能说明“固定开销被摊薄”和“空间约束”这两件事，不能预测 Strata 的真实吞吐。真实速度还取决于专家<span class="term-ref" data-term="hit-rate" tabindex="0">命中率</span>、PCIe 带宽、CPU 拷贝线程、注意力随上下文变长而增加的计算等。</p>
+<p>做 GPU 进阶实验时，每次只改 C，其余设置（<span class="term-ref" data-term="quantization" tabindex="0">量化</span>、KV 格式、草稿、输入、缓存状态）保持不变，再解释速度和质量的变化。</p>
+</details>
+<div class="strata-card strata-lab-link"><p class="strata-label">本章实验</p><p><a href="/strata-inference/labs/prefill"><strong>分块与空间取舍</strong></a>：在显式教学成本曲线下选择可行 chunk。</p></div><div class="strata-card strata-sources"><p class="strata-label">本章源码与资料</p><p class="strata-hint">链接固定到本版 SHA 的相关阅读窗口；接口事实不等于全路径运行验证。</p><ul><li><a href="/strata-inference/sources#s02"><code>S02</code> 异构分工说明</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s03"><code>S03</code> 版本化性能与可复现性</a><span class="strata-kind">文档</span></li><li><a href="/strata-inference/sources#s08"><code>S08</code> 验证窗口与提交</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s12"><code>S12</code> 分块预填充接口</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s13"><code>S13</code> 序列状态与执行顺序</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s15"><code>S15</code> HTTP 与引擎边界</a><span class="strata-kind">代码</span></li></ul></div><h2 id="quiz" tabindex="-1">检查理解 <a class="header-anchor" href="#quiz" aria-label="Permalink to “检查理解”">&#8203;</a></h2><p class="strata-hint">3 道自测公开附解析，适合学习反馈，不作为保密考试。先自己选，再展开答案。</p><div class="strata-quiz"><p><strong>1. 读题时提示词里的 token 都已经知道了，那么第 5 个 token 能不能“看到”第 6 个？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 能，反正都已知</li><li><span class="strata-letter">B.</span> 不能，因果规则不变，批量只改变计算怎么组织</li><li><span class="strata-letter">C.</span> 只有英文提示词可以</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 输入已知不等于模型允许看未来。读题阶段照样使用因果掩码，递推层照样按顺序走完整块。</p></details></div><div class="strata-quiz"><p><strong>2. 为什么 8 个 token 一起算稠密部分，只要单个 token 约 3 倍的时间，而不是 8 倍？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 因为 GPU 会跳过一半的 token</li><li><span class="strata-letter">B.</span> 因为权重只读一次就供 8 个 token 共用，搬运成本被摊薄</li><li><span class="strata-letter">C.</span> 因为一起算时用了更低的精度</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 矩阵乘向量时权重读一遍只服务一个 token；矩阵乘矩阵时同一份权重服务整批，计算量照算，搬运只付一次。spec/controller.hpp 的默认表里 8 个 token 是 3.0 倍。</p></details></div><div class="strata-quiz"><p><strong>3. Strata 读题时把块缓冲放在从专家缓存借来的槽位里。读题期间，这些槽位原来的专家还能当作“命中”吗？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 能，地址没变</li><li><span class="strata-letter">B.</span> 不能，字节已被覆盖，必须改为搬运并在读完后填回</li><li><span class="strata-letter">C.</span> 只要预算加起来没超显存就能</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 地址还在，内容已经变成块缓冲。安全条件是任何时刻标签和槽位里的字节一致：借出期间不算命中，填回完成后才能重新宣布。</p></details></div><h2 id="open-problem" tabindex="-1">开放题 · 把条件说完整 <a class="header-anchor" href="#open-problem" aria-label="Permalink to “开放题 · 把条件说完整”">&#8203;</a></h2><p>同一段提示词，用 C = 1 读和用 C = 8192 读，最后写出的答案不完全逐字相同。为什么不能立刻断定某一边有 bug，也不能一句“只是浮点”就放过？</p><details class="strata-answer"><summary>参考论证与评分要点</summary><p>批量计算和逐个计算可能走不同的舍入路径（上游就记录过 IQ 模型单 token 与多 token 专家 kernel 舍入不同），微小的 logits 差异可能让某个 token 分叉；但差异也可能来自真正的状态交接、因果掩码或布局错误。应该在同一段固定历史上比较中间张量、选中的专家和索引编号、误差从哪一层开始增长，再按事先定好的容差和质量门槛判断；状态位置、掩码、编号这些非数值契约要单独精确核对。</p></details>
+</div>

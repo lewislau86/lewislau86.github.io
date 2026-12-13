@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- 由 scripts/import-strata-textbook.py 生成：单独挂载《从 Strata 学推理系统》的一个交互图或实验面板。
+     用法：widget.html?viz=<交互图名> 或 widget.html?lab=<实验名>，加 &theme=dark 用深色。
+     交互图代码来自上游 src/（MIT），见 ../LICENSE.txt。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><link rel="icon" href="data:,">
+<title>交互图</title>
+<script>
+var Q = new URLSearchParams(location.search);
+if (Q.get('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+</script>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="machine.css"><link rel="stylesheet" href="site.css">
+</head><body><div id="strata-widget"></div>
+<script src="lab-math.js"></script><script src="core.js"></script><script src="math.js"></script>
+<script>
+(function () {
+  var NAMES = {"token-journey":"01-journey","first-token-wait":"01-journey","softmax-temperature":"02-sampling","sampling-dice":"02-sampling","matvec-steps":"03-tensor","stride-explorer":"03-tensor","float-bits":"04-quant","quant-block":"04-quant","roofline-lab":"05-roofline","amdahl-bar":"05-roofline","page-cache":"06-loader","range-check":"06-loader","layer-walk":"07-layer","norm-compare":"07-layer","attention-step":"08-attention","attention-cost":"08-attention","delta-memory":"09-gdn","gdn-order":"09-gdn","moe-router":"10-moe","transfer-race":"10-moe","ngram-hash":"11-ple","row-cache":"11-ple","cache-race":"12-cache","expert-swap":"12-cache","layer-timeline":"13-hetero","simd-lanes":"13-hetero","double-buffer":"14-dma","pin-dma":"14-dma","kernel-launch":"15-launch","graph-freeze":"15-launch","prefill-chunk":"16-prefill","batch-reuse":"16-prefill","kv-budget":"17-kv","kv-paging":"17-kv","spec-verify":"18-spec","draft-window":"19-draft","draft-ema":"19-draft","prefix-match":"20-prefix","prefix-cow":"20-prefix","layer-pipeline":"21-pipeline","link-budget":"21-pipeline","portable-build":"22-portable","cpu-dispatch":"22-portable","sse-chunk-split":"23-sse","think-tag-holdback":"23-sse","request-lifecycle":"24-lifecycle","key-compare-timing":"24-lifecycle","sched-race":"25-sched","queue-load":"25-sched","tolerance-lab":"26-testing","test-mutants":"26-testing","bench-warmup":"27-bench","rate-clock":"27-bench","slice-planner":"28-project","rubric-check":"28-project","di-determinism-reduce":"di-determinism","di-determinism-mask":"di-determinism","di-overview-arch":"di-overview","di-pd-kv-hit":"di-pd-kv","di-pd-kv-timeline":"di-pd-kv","di-spec-sched-zos":"di-spec-sched","di-spec-sched-varlen":"di-spec-sched","di-wide-ep-width":"di-wide-ep","di-wide-ep-eplb":"di-wide-ep","ds-attention-state":"ds-attention-state","ds-draft-window":"ds-draft-window","ds-engram-read":"ds-engram-read","ds-experts-faster":"ds-experts-faster","ds-overview-tiers":"ds-overview-tiers"};
+  var box = document.getElementById('strata-widget');
+  function report() { parent.postMessage({ strataWidget: true, h: Math.ceil(box.getBoundingClientRect().height) + 2 }, '*'); }
+  function load(src, done) { var s = document.createElement('script'); s.src = src; s.onload = done; s.onerror = function () { box.textContent = '交互图加载失败。'; report(); }; document.body.appendChild(s); }
+  var viz = Q.get('viz'), lab = Q.get('lab');
+  function mount() {
+    if (viz) { box.innerHTML = '<div class="viz" data-viz="' + viz.replace(/[^a-z0-9-]/g, '') + '"></div>'; Viz.mountAll(box); }
+    else if (lab) { var el = document.createElement('div'); box.appendChild(el); LabViews.mount(lab.replace(/[^a-z0-9-]/g, ''), el); }
+    if (window.ResizeObserver) new ResizeObserver(report).observe(box);
+    report();
+  }
+  if (viz && NAMES[viz]) load('viz/' + NAMES[viz] + '.js', mount);
+  else if (lab) load('labs.js', mount);
+  else { box.textContent = '没有这个交互图。'; report(); }
+})();
+</script>
+</body></html>

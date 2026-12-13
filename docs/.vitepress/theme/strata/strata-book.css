@@ -1,0 +1,411 @@
+/* 《从 Strata 学推理系统》导入页：原书的正文组件换成本站的配色与排版（VitePress 主题变量） */
+
+.strata-book .strata-body {
+  --st-accent: var(--vp-c-brand-1);
+  --st-soft: var(--vp-c-brand-soft);
+  --st-warn: var(--vp-c-warning-1);
+  --st-warn-soft: var(--vp-c-warning-soft);
+  --st-line: var(--vp-c-divider);
+}
+
+/* ---------- 章首：导语、元信息、学习目标 ---------- */
+.strata-book .strata-body .strata-deck {
+  margin-top: 0;
+  color: var(--vp-c-text-2);
+  font-size: 1.06rem;
+}
+.strata-book .strata-body .strata-meta {
+  margin: 0.4rem 0 1rem;
+  color: var(--vp-c-text-2);
+  font-size: 0.8125rem;
+}
+.strata-book .strata-body .strata-label {
+  margin: 0 0 0.35rem;
+  color: var(--st-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.strata-book .strata-body .strata-goals,
+.strata-book .strata-body .strata-card {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--st-line);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+}
+.strata-book .strata-body .strata-goals ol,
+.strata-book .strata-body .strata-card ol,
+.strata-book .strata-body .strata-card ul {
+  margin: 0.3rem 0;
+}
+.strata-book .strata-body .strata-prereq,
+.strata-book .strata-body .strata-hint {
+  margin: 0.5rem 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.8125rem;
+}
+.strata-book .strata-body .strata-card .strata-hint {
+  margin-top: 0;
+}
+.strata-book .strata-body .strata-kind {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  vertical-align: 1px;
+}
+.strata-book .strata-body .strata-sources ul {
+  padding-left: 1.1rem;
+}
+.strata-book .strata-body .strata-list li + li {
+  margin-top: 0.4rem;
+}
+.strata-book .strata-body .strata-callout {
+  margin: 1rem 0;
+  padding: 0.7rem 1rem;
+  border-left: 3px solid var(--st-accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--st-soft);
+  font-size: 0.875rem;
+}
+.strata-book .strata-body .strata-callout.strata-warn {
+  border-left-color: var(--st-warn);
+  background: var(--st-warn-soft);
+}
+
+/* ---------- 原书的正文组件 ---------- */
+.strata-book .strata-body .eyebrow {
+  display: block;
+  margin-bottom: 0.3rem;
+  color: var(--st-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.strata-book .strata-body .hook {
+  margin: 0 0 1.5rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 8px;
+  background: var(--st-soft);
+}
+.strata-book .strata-body .hook p:last-child,
+.strata-book .strata-body .myth p:last-child,
+.strata-book .strata-body .bridge p:last-child,
+.strata-book .strata-body .callout p:last-child {
+  margin-bottom: 0;
+}
+.strata-book .strata-body .hook > p:first-of-type {
+  margin-top: 0;
+  font-weight: 600;
+}
+.strata-book .strata-body .tldr {
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 1rem;
+  border-left: 4px solid var(--st-accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--vp-c-bg-soft);
+}
+.strata-book .strata-body .primer {
+  margin: 1.75rem 0;
+  padding: 0.2rem 1.2rem 0.6rem;
+  border: 1px solid var(--st-line);
+  border-top: 3px solid var(--st-accent);
+  border-radius: 8px;
+}
+.strata-book .strata-body .primer > h3:first-child {
+  margin-top: 0.9rem;
+}
+.strata-book .strata-body .primer > h3:first-child::before {
+  content: "基础知识";
+  display: inline-block;
+  margin-right: 0.6rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  background: var(--st-accent);
+  color: var(--vp-c-bg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.7;
+  vertical-align: 2px;
+}
+.strata-book .strata-body .further {
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--st-line);
+  color: var(--vp-c-text-2);
+  font-size: 0.8125rem;
+}
+.strata-book .strata-body .myth {
+  margin: 1.25rem 0;
+  padding: 0.8rem 1.1rem;
+  border-left: 4px solid var(--st-warn);
+  border-radius: 0 8px 8px 0;
+  background: var(--st-warn-soft);
+}
+.strata-book .strata-body .bridge {
+  margin: 1.25rem 0;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  font-size: 0.9375rem;
+}
+.strata-book .strata-body .bridge strong:first-child {
+  color: var(--st-accent);
+}
+.strata-book .strata-body .recap {
+  margin: 2rem 0 1.25rem;
+  padding: 0.2rem 1.2rem 0.4rem;
+  border: 1px solid var(--st-line);
+  border-radius: 8px;
+}
+.strata-book .strata-body .recap h3 {
+  margin-top: 0.9rem;
+}
+.strata-book .strata-body details.deep,
+.strata-book .strata-body details.strata-answer {
+  margin: 1.5rem 0;
+  padding: 0 1.2rem;
+  border: 1px dashed var(--st-line);
+  border-radius: 8px;
+}
+.strata-book .strata-body details.strata-answer {
+  margin: 0.6rem 0 1.25rem;
+  border-style: solid;
+}
+.strata-book .strata-body details > summary {
+  padding: 0.6rem 0;
+  color: var(--st-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.strata-book .strata-body details[open] > summary {
+  margin-bottom: 0.6rem;
+  border-bottom: 1px solid var(--st-line);
+}
+.strata-book .strata-body .callout {
+  margin: 1.25rem 0;
+  padding: 0.7rem 1rem;
+  border-left: 3px solid var(--st-accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--st-soft);
+  font-size: 0.9375rem;
+}
+.strata-book .strata-body .callout.vs {
+  border-left-color: var(--vp-c-text-3);
+  background: var(--vp-c-bg-soft);
+}
+.strata-book .strata-body .equation {
+  margin: 1.25rem 0;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--st-line);
+  border-radius: 8px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.strata-book .strata-body .ev {
+  display: inline-block;
+  margin: 0 2px 0 4px;
+  padding: 0 0.45rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.7;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.strata-book .strata-body .ev-code {
+  background: var(--st-soft);
+  color: var(--st-accent);
+}
+.strata-book .strata-body .ev-report {
+  background: var(--st-warn-soft);
+  color: var(--st-warn);
+}
+.strata-book .strata-body .ev-est {
+  border: 1px solid var(--st-line);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+}
+.strata-book .strata-body a.strata-ref {
+  margin: 0 1px;
+  padding: 0 0.3rem;
+  border-radius: 4px;
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.75rem;
+  text-decoration: none;
+  vertical-align: 1px;
+}
+.strata-book .strata-body a.strata-ref:hover {
+  color: var(--st-accent);
+}
+.strata-book .strata-body dfn {
+  border-bottom: 1.5px dotted var(--st-accent);
+  font-style: normal;
+  font-weight: 600;
+  cursor: help;
+}
+.strata-book .strata-body .term-ref {
+  border-bottom: 1px dotted var(--vp-c-text-3);
+  cursor: help;
+}
+.strata-book .strata-body .table-wrap {
+  overflow-x: auto;
+}
+.strata-book .strata-body pre {
+  padding: 0.8rem 1rem;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: var(--vp-code-block-bg);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.strata-book .strata-body pre code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+/* ---------- 静态图（内联 SVG，按类名上色） ---------- */
+.strata-book .strata-body .fig {
+  margin: 1.75rem 0;
+  text-align: center;
+}
+.strata-book .strata-body .fig svg {
+  display: inline-block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  font-family: var(--vp-font-family-base);
+}
+.strata-book .strata-body .fig figcaption {
+  margin-top: 0.4rem;
+  color: var(--vp-c-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.strata-book .strata-body .f-box { fill: var(--vp-c-bg); stroke: var(--vp-c-divider); }
+.strata-book .strata-body .f-soft { fill: var(--vp-c-brand-soft); }
+.strata-book .strata-body .f-accent { fill: var(--vp-c-brand-1); }
+.strata-book .strata-body .f-side { fill: var(--vp-c-bg-soft); stroke: var(--vp-c-divider); }
+.strata-book .strata-body .f-text { fill: var(--vp-c-text-1); }
+.strata-book .strata-body .f-muted { fill: var(--vp-c-text-2); }
+.strata-book .strata-body .f-on { fill: var(--vp-c-bg); }
+.strata-book .strata-body .f-line { fill: none; stroke: var(--vp-c-text-2); }
+.strata-book .strata-body .f-warn { fill: var(--vp-c-warning-1); }
+
+/* ---------- 交互图（iframe） ---------- */
+.strata-book .strata-body .strata-widget {
+  margin: 1rem 0 1.75rem;
+}
+.strata-book .strata-body .strata-widget iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color-scheme: normal;
+}
+.strata-book .strata-body .strata-widget-hint {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border: 1px dashed var(--st-line);
+  border-radius: 8px;
+  color: var(--vp-c-text-3);
+  font-size: 0.8125rem;
+}
+.strata-book .strata-body .strata-widget.loaded .strata-widget-hint,
+.strata-book .strata-body .strata-widget:has(iframe) .strata-widget-hint {
+  display: none;
+}
+
+/* ---------- 自测、实验与术语表 ---------- */
+.strata-book .strata-body .strata-quiz {
+  margin: 1.25rem 0 0;
+}
+.strata-book .strata-body .strata-quiz > p {
+  margin-bottom: 0.4rem;
+}
+.strata-book .strata-body ol.strata-choices {
+  margin: 0.2rem 0 0.4rem;
+  padding-left: 0;
+  list-style: none;
+}
+.strata-book .strata-body ol.strata-choices li {
+  margin: 0.15rem 0;
+}
+.strata-book .strata-body .strata-letter {
+  display: inline-block;
+  width: 1.4rem;
+  color: var(--st-accent);
+  font-weight: 600;
+}
+.strata-book .strata-body dl.strata-terms dt {
+  margin-top: 0.9rem;
+  font-weight: 600;
+}
+.strata-book .strata-body dl.strata-terms dd {
+  margin: 0.15rem 0 0;
+  color: var(--vp-c-text-2);
+}
+.strata-book .strata-body .strata-en {
+  margin-left: 0.4rem;
+  color: var(--vp-c-text-3);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
+.strata-book .strata-body pre.strata-code {
+  margin: 0.6rem 0;
+}
+
+/* ---------- 术语浮窗 ---------- */
+.strata-term-pop {
+  position: fixed;
+  z-index: 70;
+  width: min(360px, calc(100vw - 16px));
+  padding: 10px 14px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-elv);
+  box-shadow: var(--vp-shadow-3);
+  color: var(--vp-c-text-1);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.strata-term-pop p {
+  margin: 0;
+}
+.strata-term-pop .tp-en {
+  margin-left: 0.5rem;
+  color: var(--vp-c-text-3);
+}
+.strata-term-pop .tp-meaning {
+  margin-top: 4px;
+  color: var(--vp-c-text-2);
+}
+.strata-term-pop .tp-link {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--vp-c-brand-1);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+.strata-term-pop .tp-link:hover {
+  text-decoration: underline;
+}
+
+/* 窄屏：表格在 .table-wrap 里横向滚动，列宽保持可读 */
+@media (max-width: 640px) {
+  .strata-book .strata-body th,
+  .strata-book .strata-body td {
+    min-width: 7.5rem;
+  }
+  .strata-book .strata-body th:first-child,
+  .strata-book .strata-body td:first-child {
+    min-width: 3rem;
+  }
+}

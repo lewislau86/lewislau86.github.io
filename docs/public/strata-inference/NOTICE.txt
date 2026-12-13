@@ -1,0 +1,20 @@
+本站转载的《从 Strata 学推理系统》
+
+原书：从 Strata 学推理系统 · Jackwwg83 · AI 辅助编写
+仓库：https://github.com/Jackwwg83/strata-inference-textbook
+本站导入的提交：0edfde0a392654808e24bf34fa6d45aa3e343019
+
+许可
+- 正文与课程内容（content/）：CC BY-SA 4.0，见 LICENSE-CONTENT.txt。
+  本站的转载页（docs/strata-inference/）同样按 CC BY-SA 4.0 共享。
+- 交互图与实验的教学代码（src/、labs/）：MIT，见 LICENSE.txt。
+- 书中摘编的 Strata 源码：上游 MIT，见 Strata-MIT.txt。
+- 原书不是 Strata 官方作品，不代表上游作者背书。
+
+本站做的修改
+- 用 scripts/import-strata-textbook.py 把上游构建出的整本书数据转换成本站的 VitePress 页面：
+  28 章、两个专栏 10 篇、14 个实验、源码地图、术语表、课程关联图、授课材料各成一页；
+- 换成本站的排版与配色；站内链接改成本站地址；
+- 每章的自测题和开放题改成“题目 + 折叠答案”，原书的进度、书签、笔记功能改用本站的阅读工具；
+- 交互图沿用上游教学代码，放在独立页面 widget.html 里嵌入，配色换成本站的；
+- 未翻译、未删改正文文字；原书的匿名访问统计、多语言版本和更新日志未转载。

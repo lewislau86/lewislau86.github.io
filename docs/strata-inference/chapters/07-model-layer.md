@@ -1,0 +1,254 @@
+---
+# 由 scripts/import-strata-textbook.py 从上游教材（0edfde0）生成，请勿手改
+title: "第 7 章 · 一个模型层：归一化、残差与模块契约"
+description: "48 位编辑轮流在页边写修改意见：一层怎样读、算、写回。"
+pageClass: strata-book
+outline: [2, 2]
+---
+
+# 第 7 章 · 一个模型层：归一化、残差与模块契约
+
+<div class="strata-body" v-pre>
+<p class="strata-deck">48 位编辑轮流在页边写修改意见：一层怎样读、算、写回。</p><p class="strata-meta">II · 模型与状态 · 核心 · 关联课程：线性代数、数值分析、软件工程</p><div class="strata-goals"><p class="strata-label">学习后，你应能做到</p><ol><li>说清一层的两个半层：读残差 → 混合器或 MoE → 写回，并认出哪些层是 QSA、哪些是 GDN</li><li>手算 L2 与 RMS 归一化，解释二者为什么差 √d 倍</li><li>举出一个“形状正确、数值正常、意思错误”的接口错误，并说明怎样用组合测试发现它</li></ol><p class="strata-prereq">先修建议：第 3 章的矩阵乘法；第 10 章的专家概念（读到 MoE 时再回看也可以）。</p></div><div class="hook"><span class="eyebrow">先打个比方</span>
+<p>一份稿子要经过 48 位编辑。如果每位编辑都把全文重抄一遍再改，抄到第 48 遍，原文早就走样了。更聪明的做法是：每人只在页边贴便利贴，写下自己的修改意见，原文一直保留。</p>
+<p>Strata 跑的模型正是 48 层，每一层就是一位编辑。这一章拆开一层看：它读什么、算什么、怎样把结果“贴”回去；再看几处形状完全正确、意思却可能悄悄出错的接口。</p></div>
+<p class="tldr"><strong>一句话：</strong>一层分两半：先“混合历史”（36 层用 GDN，12 层用 QSA <span class="term-ref" data-term="attention" tabindex="0">注意力</span>），再“<span class="term-ref" data-term="expert" tabindex="0">专家</span>加工”（<span class="term-ref" data-term="moe" tabindex="0">MoE</span>）。每一半都是“读残差 → 归一化 → 计算一个小修正 → 加回残差”。Strata 的残差不是一根向量，而是 4 条并行的车道。</p>
+<h2 id="sec-1" tabindex="-1">7.1 一层在做什么：数进，数出 <a class="header-anchor" href="#sec-1" aria-label="Permalink to “7.1 一层在做什么：数进，数出”">&#8203;</a></h2>
+<p>对模型来说，一个 <span class="term-ref" data-term="token" tabindex="0">token</span> 在每一层之间就是一串数。Strata 用的模型里，这串数有 2560 个，叫<dfn data-term="hidden-state" tabindex="0">隐藏向量</dfn>。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s04" title="模型几何与形状契约">S04</a> 每一层读进一串 2560 个数，吐出一串同样长的数，交给下一层。层与层之间传的，就是这串数里越来越丰富的“理解”。 本章讲的模型是 Qwen3.8-Flash-Next。v0.1.44 起，同一个 Strata 程序在 NVIDIA 和 AMD 显卡上还能跑另一个模型家族 Qwen3.6-35B-A3B。它走自己的一条引擎路径，层数和宽度都不同，残差也只是普通的一根向量。v0.2.4 到 v0.2.13 还跑过 DeepSeek-V4.1-Flash（v0.2.14 起移除）。当时它由另一个引擎 strata-dsv41 运行，不走本章这条路径，见 <a href="/strata-inference/deepseek/overview">DeepSeek 专栏</a>。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/qwen35/q36_engine.cu#L1-L8" target="_blank" rel="noopener noreferrer">q36_engine.cu</a> · <a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/tests/core/model_family_test.cpp#L259-L267" target="_blank" rel="noopener noreferrer">model_family_test.cpp</a>）</p>
+<aside class="primer" id="c07-layer-activation">
+<h3>神经网络的层与激活函数</h3>
+<p>直觉：一层神经网络像一排调音台。每个输出旋钮，都是把所有输入按不同比例混在一起。这一步就是第 3 章的矩阵乘法：输出 = 权重矩阵 × 输入。权重矩阵里的数，就是训练学出来的“参数”。</p>
+<p>只有矩阵乘法还不够。两次矩阵乘法连起来，等于一次矩阵乘法：A(Bx) = (AB)x。叠 100 层也只相当于 1 层，学不出弯弯绕绕的规律。所以每次矩阵乘法之后，要过一个<dfn data-term="activation-function" tabindex="0">激活函数</dfn>：一个逐个作用在每个数上的非线性函数，把直线“掰弯”。常见的三个如下，曲线见专栏后的图 7-2：</p>
+<ul>
+<li><dfn data-term="relu" tabindex="0">ReLU</dfn>：负数变 0，正数不变。最简单。</li>
+<li><dfn data-term="sigmoid" tabindex="0">sigmoid</dfn>（σ）：σ(z) = 1 ÷ (1 + e<sup>−z</sup>)，把任何数压到 0 到 1 之间，所以常用来当“开关”或“门”：0 是关，1 是全开。</li>
+<li><dfn data-term="silu" tabindex="0">SiLU</dfn>：SiLU(z) = z × σ(z)。它长得像平滑版的 ReLU，负数区域会微微下沉。</li>
+</ul>
+<p>和本章的关系：Strata 的每一层里，sigmoid 和 SiLU 出现在不同的位置。它们的名字常被统称为“门”，但用错一个，数值就全变了，见 7.5 节。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/人工神经网络" target="_blank" rel="noopener noreferrer">维基百科：人工神经网络</a> · <a href="https://zh.wikipedia.org/zh-cn/激活函数" target="_blank" rel="noopener noreferrer">维基百科：激活函数</a> · <a href="https://zh.wikipedia.org/zh-cn/S型函数" target="_blank" rel="noopener noreferrer">维基百科：S 型函数</a> · <a href="https://pytorch.org/docs/stable/generated/torch.nn.SiLU.html" target="_blank" rel="noopener noreferrer">PyTorch 文档：SiLU</a></p>
+</aside>
+<figure class="fig"><svg viewBox="0 0 400 270" role="img" aria-label="图 7-2：ReLU、sigmoid 和 SiLU 三条激活函数曲线，sigmoid 被压在 0 到 1 之间">
+<text class="f-text" fill="#182f2b" x="20" y="18" font-size="12" font-weight="600">三个激活函数（横轴 z 从 −4 到 4）</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1" d="M40 196H360M200 60V214"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="0.6" stroke-dasharray="2 3" d="M40 164H360"/>
+<text class="f-muted" fill="#5c6d66" x="40" y="232" font-size="12" text-anchor="middle">−4</text>
+<text class="f-muted" fill="#5c6d66" x="200" y="232" font-size="12" text-anchor="middle">0</text>
+<text class="f-muted" fill="#5c6d66" x="360" y="232" font-size="12" text-anchor="middle">4</text>
+<text class="f-muted" fill="#5c6d66" x="192" y="168" font-size="12" text-anchor="end">1</text>
+<text class="f-muted" fill="#5c6d66" x="192" y="72" font-size="12" text-anchor="end">4</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="2.5" d="M40 196L200 196L360 68"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="2" stroke-dasharray="6 3" d="M40.0 198.3L50.0 198.8L60.0 199.3L70.0 199.9L80.0 200.6L90.0 201.3L100.0 202.1L110.0 202.9L120.0 203.6L130.0 204.3L140.0 204.8L150.0 204.9L160.0 204.6L170.0 203.7L180.0 202.0L190.0 199.5L200.0 196.0L210.0 191.5L220.0 186.0L230.0 179.7L240.0 172.6L250.0 164.9L260.0 156.8L270.0 148.3L280.0 139.6L290.0 130.9L300.0 122.1L310.0 113.3L320.0 104.6L330.0 95.9L340.0 87.3L350.0 78.8L360.0 70.3"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="3" stroke-dasharray="1 3" d="M40.0 195.4L50.0 195.3L60.0 195.1L70.0 194.8L80.0 194.5L90.0 194.1L100.0 193.6L110.0 192.9L120.0 192.2L130.0 191.3L140.0 190.2L150.0 188.9L160.0 187.4L170.0 185.7L180.0 183.9L190.0 182.0L200.0 180.0L210.0 178.0L220.0 176.1L230.0 174.3L240.0 172.6L250.0 171.1L260.0 169.8L270.0 168.7L280.0 167.8L290.0 167.1L300.0 166.4L310.0 165.9L320.0 165.5L330.0 165.2L340.0 164.9L350.0 164.7L360.0 164.6"/>
+<text class="f-text" fill="#182f2b" x="300" y="98" font-size="12">ReLU（实线）</text>
+<text class="f-text" fill="#182f2b" x="232" y="136" font-size="12">SiLU（虚线）</text>
+<text class="f-text" fill="#182f2b" x="270" y="156" font-size="12">sigmoid（点线）</text>
+<text class="f-muted" fill="#5c6d66" x="40" y="246" font-size="12">sigmoid 永远在 0 和 1 之间，适合当“门”</text>
+<text class="f-muted" fill="#5c6d66" x="40" y="264" font-size="12">SiLU 和 ReLU 没有这个上限</text>
+</svg><figcaption>图 7-2　三条激活函数曲线。它们都能把直线掰弯，但取值范围不同，所以不能随便互换。</figcaption></figure>
+<p>Strata 的 GDN 层里，激活函数的位置写得一清二楚：卷积之后对<strong>整段</strong> 10240 个数做 SiLU，然后才切成 q、k、v；写入强度 β 要先过 sigmoid；最后的输出乘的是 sigmoid(z)。<span class="ev ev-code">代码事实</span>（<code>layer.hpp</code> 第 10–22 行）这三处任何一处换个顺序、换个函数，结果都还是一串正常的数，只是错的。</p>
+<h2 id="sec-2" tabindex="-1">7.2 48 层不是一个样：36 层 GDN + 12 层 QSA <a class="header-anchor" href="#sec-2" aria-label="Permalink to “7.2 48 层不是一个样：36 层 GDN + 12 层 QSA”">&#8203;</a></h2>
+<p>每一层的前半段都要“回看历史”：当前 token 要从前文里找到相关信息。Strata 的模型准备了两种回看方式。<dfn data-term="qsa" tabindex="0">QSA</dfn> 是一种注意力：保留前文每个位置的记录，需要时挑出相关的去看（第 8 章）。<dfn data-term="gdn" tabindex="0">GDN</dfn> 则把前文压缩进一块固定大小的“白板”，每来一个 token 就擦写一次（第 9 章）。</p>
+<p>哪一层用哪种，由一条规则决定：层号除以 4 余 3 的是 QSA，其余是 GDN。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s04" title="模型几何与形状契约">S04</a> 层号从 0 开始数，所以 QSA 层是 3、7、11……47，共 12 层，其余 36 层是 GDN。见图 7-3。</p>
+<figure class="fig"><svg viewBox="0 0 400 196" role="img" aria-label="图 7-3：48 层按编号排成两行，每 4 层的最后一层是 QSA 注意力层，共 12 层，其余 36 层是 GDN">
+<text class="f-text" fill="#182f2b" x="20" y="18" font-size="12" font-weight="600">48 层的分工（每格一层，按编号排）</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="35" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="50" y="30" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="65" y="30" width="13" height="26"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="80" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="95" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="110" y="30" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="125" y="30" width="13" height="26"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="140" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="155" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="170" y="30" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="185" y="30" width="13" height="26"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="200" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="215" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="230" y="30" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="245" y="30" width="13" height="26"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="260" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="275" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="290" y="30" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="305" y="30" width="13" height="26"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="320" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="335" y="30" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="350" y="30" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="365" y="30" width="13" height="26"/>
+<text class="f-muted" fill="#5c6d66" x="26.5" y="72" font-size="12" text-anchor="middle">0</text>
+<text class="f-muted" fill="#5c6d66" x="71.5" y="72" font-size="12" text-anchor="middle">3</text>
+<text class="f-muted" fill="#5c6d66" x="131.5" y="72" font-size="12" text-anchor="middle">7</text>
+<text class="f-muted" fill="#5c6d66" x="371.5" y="72" font-size="12" text-anchor="middle">23</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="20" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="35" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="50" y="84" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="65" y="84" width="13" height="26"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="80" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="95" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="110" y="84" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="125" y="84" width="13" height="26"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="140" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="155" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="170" y="84" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="185" y="84" width="13" height="26"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="200" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="215" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="230" y="84" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="245" y="84" width="13" height="26"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="260" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="275" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="290" y="84" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="305" y="84" width="13" height="26"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="320" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="335" y="84" width="13" height="26"/><rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="350" y="84" width="13" height="26"/><rect class="f-accent" fill="#136d5a" x="365" y="84" width="13" height="26"/>
+<text class="f-muted" fill="#5c6d66" x="26.5" y="126" font-size="12" text-anchor="middle">24</text>
+<text class="f-muted" fill="#5c6d66" x="371.5" y="126" font-size="12" text-anchor="middle">47</text>
+<text class="f-text" fill="#182f2b" x="20" y="152" font-size="12">高亮：QSA 注意力层，共 12 层（零基编号 3、7、11 … 47）</text>
+<text class="f-text" fill="#182f2b" x="20" y="172" font-size="12">浅底：GDN 层，共 36 层</text>
+<text class="f-muted" fill="#5c6d66" x="20" y="190" font-size="12">规则：层号 % 4 == 3 → QSA，否则 GDN</text>
+</svg><figcaption>图 7-3　每 4 层的最后一层是 QSA。注意零基编号 3 是人类数法的“第 4 层”，规则是“每 4 层一次”，不是“每 3 层一次”。</figcaption></figure>
+<p>不管前半段用哪种混合器，一层的骨架都一样。源码把一层的操作顺序写成两行 <span class="ev ev-code">代码事实</span>（<code>layer.hpp</code> 第 538–545 行）：</p>
+<ul>
+<li>前半层：读残差 → 混合器（GDN 或 QSA）→ 写回残差</li>
+<li>后半层：读残差 → MoE（第 10 章的专家）→ 写回残差</li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 400 364" role="img" aria-label="图 7-1：一层的六个步骤。前半层读残差、混合器、写回；后半层读残差、MoE、写回；重复 48 层">
+<rect class="f-soft" fill="#e5f1df" x="80" y="8" width="240" height="34" rx="8"/>
+<text class="f-text" fill="#182f2b" x="200" y="30" font-size="13" text-anchor="middle">残差：4 条车道 × 2560 个数</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="80" y="58" width="240" height="34" rx="8"/>
+<text class="f-text" fill="#182f2b" x="200" y="80" font-size="13" text-anchor="middle">① 读残差：归一化，合成一个向量</text>
+<rect class="f-accent" fill="#136d5a" x="80" y="108" width="240" height="46" rx="8"/>
+<text class="f-on" fill="#ffffff" x="200" y="128" font-size="13" font-weight="600" text-anchor="middle">② 混合器：回看历史</text>
+<text class="f-on" fill="#ffffff" x="200" y="146" font-size="12" text-anchor="middle">GDN（36 层）或 QSA（12 层）</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="80" y="170" width="240" height="34" rx="8"/>
+<text class="f-text" fill="#182f2b" x="200" y="192" font-size="13" text-anchor="middle">③ 写回：修正加到每条车道</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="80" y="220" width="240" height="34" rx="8"/>
+<text class="f-text" fill="#182f2b" x="200" y="242" font-size="13" text-anchor="middle">④ 再读残差</text>
+<rect class="f-accent" fill="#136d5a" x="80" y="270" width="240" height="46" rx="8"/>
+<text class="f-on" fill="#ffffff" x="200" y="290" font-size="13" font-weight="600" text-anchor="middle">⑤ MoE：专家加工</text>
+<text class="f-on" fill="#ffffff" x="200" y="308" font-size="12" text-anchor="middle">挑 10 个专家，加权相加</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="80" y="322" width="240" height="34" rx="8"/>
+<text class="f-text" fill="#182f2b" x="200" y="344" font-size="13" text-anchor="middle">⑥ 写回 → 交给下一层</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M200 42V56M200 92V106M200 154V168M200 204V218M200 254V268M200 316V320"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.2" d="M70 58V204M70 220V356"/>
+<text class="f-muted" fill="#5c6d66" x="14" y="136" font-size="12">前半层</text>
+<text class="f-muted" fill="#5c6d66" x="14" y="292" font-size="12">后半层</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.2" stroke-dasharray="4 3" d="M320 339H346V25H320"/>
+<text class="f-muted" fill="#5c6d66" x="352" y="186" font-size="12">× 48</text>
+</svg><figcaption>图 7-1　一层的骨架：两个“读 → 算 → 写回”的半层。混合器负责“看前文”，MoE 负责“加工当前这个 token”。48 层都是这个骨架。</figcaption></figure>
+<p>还有一个容易忽略的差别：QSA 层要知道当前 token 的位置，GDN 层根本没有位置参数。GDN 每个 token 的全部输入就是那串数，在 token 之间往前推进的，是它的白板状态。<span class="ev ev-code">代码事实</span>（<code>layer.hpp</code> 第 543–545 行）</p>
+<h2 id="sec-3" tabindex="-1">7.3 归一化：先把音量调一致 <a class="header-anchor" href="#sec-3" aria-label="Permalink to “7.3 归一化：先把音量调一致”">&#8203;</a></h2>
+<p>数字在 48 层里一路加加减减，有的会越变越大，有的越变越小。如果不管，下一层的矩阵乘法一会儿收到“耳语”，一会儿收到“吼叫”，很难学好。所以几乎每次计算前，都要先把向量“调到标准音量”。</p>
+<aside class="primer" id="c07-normalization">
+<h3>归一化：L2 与 RMS</h3>
+<p><dfn data-term="normalization" tabindex="0">归一化</dfn>就是把一个向量除以它的“大小”，只保留方向。问题在于“大小”怎么量。两种常见量法只差一个除号：</p>
+<ul>
+<li><dfn data-term="l2-norm" tabindex="0">L2 范数</dfn>：‖x‖ = √(x₁² + x₂² + … + x_d²)，就是向量的几何长度。L2 归一化后，向量长度是 1。</li>
+<li><dfn data-term="rms" tabindex="0">均方根</dfn>（RMS）：√((x₁² + … + x_d²) ÷ d)，先求平方的<strong>平均</strong>再开根。RMS 归一化后，每个分量的“平均音量”是 1。</li>
+</ul>
+<p>例子：x = [3, 4]。L2 长度是 √(9 + 16) = 5，归一化得 [0.6, 0.8]。RMS 是 √(25 ÷ 2) ≈ 3.54，归一化得约 [0.85, 1.13]。两种结果方向相同，大小差 √2 倍。一般地，d 维向量的两种结果相差 √d 倍。</p>
+<p>实际公式里还有一个很小的数 ε（epsilon），加在根号<strong>里面</strong>，防止向量全是 0 时除以 0。<dfn data-term="rmsnorm" tabindex="0">RMSNorm</dfn> 还会再乘一组学出来的系数，让每个分量可以有自己的音量。</p>
+<p>和本章的关系：Strata 里两种都用，而且用在不同地方。用错一个，不会报错，只会差 √d 倍。</p>
+<p class="further">延伸阅读：<a href="https://en.wikipedia.org/wiki/Normalization_(machine_learning)" target="_blank" rel="noopener noreferrer">Wikipedia: Normalization (machine learning)</a> · <a href="https://arxiv.org/abs/1910.07467" target="_blank" rel="noopener noreferrer">RMSNorm 原始论文</a> · <a href="https://pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html" target="_blank" rel="noopener noreferrer">PyTorch 文档：RMSNorm</a> · <a href="https://oi-wiki.org/math/linear-algebra/vector/" target="_blank" rel="noopener noreferrer">OI Wiki：向量</a></p>
+</aside>
+<p>在 Strata 里：残差每次被读出时，每条车道各自做 RMS 归一化；GDN 层对 q 和 k 做的是 L2 归一化，v 不做。<span class="ev ev-code">代码事实</span>（<code>gr.hpp</code> 第 83 行；<code>layer.hpp</code> 第 12、23 行）GDN 的头文件专门提醒：ε 是加在<strong>平方和</strong>上的下限，不是加在平均数上，所以不能除以宽度；如果误读成“均方”，每个头 128 维，结果会差 √128 ≈ 11.3 倍。<a class="strata-ref" href="/strata-inference/sources#s17" title="GDN 数学与内存布局">S17</a> 这个模型的 RMS 归一化 ε 取 10<sup>−6</sup>。<a class="strata-ref" href="/strata-inference/sources#s14" title="张量存储契约">S14</a><a class="strata-ref" href="/strata-inference/sources#s18" title="QSA 索引、分页与选择">S18</a></p>
+<p>下面的小工具算给你看。选不同的输入，比较两种归一化：</p>
+<figure class="fig"><svg viewBox="0 0 400 236" role="img" aria-label="图 7-5：输入 3 和 4，L2 归一化得 0.6 和 0.8，RMS 归一化得 0.85 和 1.13，两者相差根号 2 倍">
+<text class="f-text" fill="#182f2b" x="10" y="44" font-size="12">输入 x</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="100" y="28" width="180" height="14"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="100" y="46" width="240" height="14"/>
+<text class="f-text" fill="#182f2b" x="286" y="40" font-size="12">3</text>
+<text class="f-text" fill="#182f2b" x="346" y="58" font-size="12">4</text>
+<text class="f-text" fill="#182f2b" x="10" y="104" font-size="12">L2 归一化</text>
+<rect class="f-accent" fill="#136d5a" x="100" y="88" width="36" height="14"/>
+<rect class="f-accent" fill="#136d5a" x="100" y="106" width="48" height="14"/>
+<text class="f-text" fill="#182f2b" x="142" y="100" font-size="12">0.60</text>
+<text class="f-text" fill="#182f2b" x="154" y="118" font-size="12">0.80</text>
+<text class="f-text" fill="#182f2b" x="10" y="164" font-size="12">RMS 归一化</text>
+<rect class="f-warn" fill="#9e5d24" x="100" y="148" width="50.9" height="14"/>
+<rect class="f-warn" fill="#9e5d24" x="100" y="166" width="67.9" height="14"/>
+<text class="f-text" fill="#182f2b" x="157" y="160" font-size="12">0.85</text>
+<text class="f-text" fill="#182f2b" x="174" y="178" font-size="12">1.13</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="208" font-size="12">L2：除以 √(9 + 16) = 5　RMS：除以 √(25 ÷ 2) ≈ 3.54</text>
+<text class="f-muted" fill="#5c6d66" x="10" y="228" font-size="12">方向相同，大小相差 √2 ≈ 1.41 倍；d 维时相差 √d 倍</text>
+</svg><figcaption>图 7-5　同一个输入，两种归一化只差一个“除以 d”。d = 128 时，这个差别是 11.3 倍。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="norm-compare"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<h2 id="sec-4" tabindex="-1">7.4 残差：每层只写“修改意见” <a class="header-anchor" href="#sec-4" aria-label="Permalink to “7.4 残差：每层只写“修改意见””">&#8203;</a></h2>
+<p>回到开头的编辑比喻。每层不重写这串数，只算出一个“修正”，再加回去。这条“原文一直保留、修正不断叠加”的通道，叫残差。</p>
+<aside class="primer" id="c07-residual">
+<h3>残差连接</h3>
+<p><dfn data-term="residual" tabindex="0">残差连接</dfn>把一层写成 x′ = x + f(x)：输出等于输入，加上这一层算出的修正 f(x)。如果某一层“没什么可改”，它只要让 f(x) 接近 0，输入就原样通过。</p>
+<p>为什么这很重要？没有残差时，信息要穿过每一层的矩阵乘法和激活函数，层数一多，原始信号就像传话游戏一样走样；训练时，误差信号往回传也会越来越弱。有了残差，就多了一条“直通车道”：第 1 层的信息可以几乎原样到达第 48 层，误差信号也能沿着这条车道传回来。2015 年的 ResNet 用这个想法，把图像网络稳定地训练到了上百层。</p>
+<p>现代语言模型通常写成 x′ = x + f(norm(x))：先归一化，再计算，再加回原来的 x。注意加回去的是<strong>没归一化</strong>的 x。</p>
+<p>和本章的关系：Strata 的模型把这条直通车道扩成了 4 条，加回去时还带着可学习的权重。</p>
+<p class="further">延伸阅读：<a href="https://zh.wikipedia.org/zh-cn/残差神经网络" target="_blank" rel="noopener noreferrer">维基百科：残差神经网络</a> · <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener noreferrer">ResNet 原始论文</a> · <a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener noreferrer">The Illustrated Transformer（图解，含残差与归一化）</a></p>
+</aside>
+<p>Strata 的残差是 4 条并行的车道，每条 2560 个数。<span class="ev ev-code">代码事实</span><a class="strata-ref" href="/strata-inference/sources#s04" title="模型几何与形状契约">S04</a><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a> 读的时候，4 条车道各自归一化，再合成一个向量交给混合器或 MoE；写回的时候，同一个修正加到<strong>每一条</strong>车道上，只是每条车道乘的权重不同。权重是 w = 2 × sigmoid(inject ÷ 4)，其中 inject 是读残差时顺便算出的一个数。（<code>gr.hpp</code> 第 6–8、121–127 行）</p>
+<p>这个“2 倍 sigmoid”的设计很巧：sigmoid(0) = 0.5，所以 inject = 0 时 w 正好是 1，写回就退化成普通的残差相加。源码注释也特别指出了这一点，测试里还专门断言了它。权重可以在 0 到 2 之间变化，让模型自己决定每条车道“多听一点”还是“少听一点”。见图 7-4。</p>
+<figure class="fig"><svg viewBox="0 0 400 266" role="img" aria-label="图 7-4：从 4 条残差车道读出一个向量，计算修正 Δ，再把 Δ 乘以各自的权重加回每条车道">
+<text class="f-text" fill="#182f2b" x="8" y="43" font-size="12">车道 0</text>
+<text class="f-text" fill="#182f2b" x="8" y="73" font-size="12">车道 1</text>
+<text class="f-text" fill="#182f2b" x="8" y="103" font-size="12">车道 2</text>
+<text class="f-text" fill="#182f2b" x="8" y="133" font-size="12">车道 3</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="31" width="320" height="14" rx="3"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="61" width="320" height="14" rx="3"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="91" width="320" height="14" rx="3"/>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="60" y="121" width="320" height="14" rx="3"/>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M100 38V160"/>
+<circle class="f-text" fill="#182f2b" cx="100" cy="38" r="3"/><circle class="f-text" fill="#182f2b" cx="100" cy="68" r="3"/><circle class="f-text" fill="#182f2b" cx="100" cy="98" r="3"/><circle class="f-text" fill="#182f2b" cx="100" cy="128" r="3"/>
+<text class="f-muted" fill="#5c6d66" x="106" y="154" font-size="12">① 读出</text>
+<rect class="f-accent" fill="#136d5a" x="60" y="162" width="160" height="36" rx="8"/>
+<text class="f-on" fill="#ffffff" x="140" y="185" font-size="12" text-anchor="middle">② 算修正 Δ</text>
+<path class="f-line" fill="none" stroke="#5c6d66" stroke-width="1.5" d="M220 180H320V38"/>
+<circle class="f-text" fill="#182f2b" cx="320" cy="38" r="3"/><circle class="f-text" fill="#182f2b" cx="320" cy="68" r="3"/><circle class="f-text" fill="#182f2b" cx="320" cy="98" r="3"/><circle class="f-text" fill="#182f2b" cx="320" cy="128" r="3"/>
+<text class="f-text" fill="#182f2b" x="328" y="28" font-size="12">+Δ×w₀</text>
+<text class="f-text" fill="#182f2b" x="328" y="58" font-size="12">+Δ×w₁</text>
+<text class="f-text" fill="#182f2b" x="328" y="88" font-size="12">+Δ×w₂</text>
+<text class="f-text" fill="#182f2b" x="328" y="118" font-size="12">+Δ×w₃</text>
+<text class="f-muted" fill="#5c6d66" x="236" y="174" font-size="12">③ 写回</text>
+<text class="f-muted" fill="#5c6d66" x="8" y="222" font-size="12">写回权重 w = 2 × sigmoid(inject ÷ 4)</text>
+<text class="f-muted" fill="#5c6d66" x="8" y="240" font-size="12">inject = 0 时 w = 1，就是普通的相加</text>
+<text class="f-muted" fill="#5c6d66" x="8" y="258" font-size="12">同一个修正 Δ 加到每条车道，只有权重不同</text>
+</svg><figcaption>图 7-4　Strata 的残差有 4 条车道。读出时合成一个向量；写回时，同一个修正乘以各自的权重，加到每一条车道上。</figcaption></figure><div class="strata-widget reader-ignore" data-viz="layer-walk"><p class="strata-widget-hint">交互图加载中……（需要 JavaScript）</p></div>
+<p class="bridge"><strong>学过计算机的同学：</strong>残差连接有点像版本控制里的“补丁”：每层提交一个 diff，而不是重写整个文件。48 个补丁依次打上去，原始内容始终在。代价是：任何一层的补丁打错了，错误也会沿着这条直通车道一路传到最后，不会被“冲淡”。</p>
+<h2 id="sec-5" tabindex="-1">7.5 形状对了，意思也要对：模块契约 <a class="header-anchor" href="#sec-5" aria-label="Permalink to “7.5 形状对了，意思也要对：模块契约”">&#8203;</a></h2>
+<p>一层由十几个小步骤组成，每个步骤单独测试都对，拼起来仍可能错。最危险的错误，是那些<strong>形状完全正确、数值完全正常</strong>的错误：不崩溃，不出 <span class="term-ref" data-term="nan" tabindex="0">NaN</span>，只是悄悄算出另一个答案。Strata 的源码里记着好几处这样的“契约”，图 7-6 挑了四个。</p>
+<figure class="fig"><svg viewBox="0 0 400 250" role="img" aria-label="图 7-6：四个模块契约。每一个写错了，结果都仍然是正常的数字">
+<text class="f-muted" fill="#5c6d66" x="14" y="18" font-size="12">契约</text>
+<text class="f-muted" fill="#5c6d66" x="90" y="18" font-size="12">对</text>
+<text class="f-muted" fill="#5c6d66" x="246" y="18" font-size="12">错（照样是正常的数）</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="8" y="28" width="72" height="48" rx="4"/>
+<text class="f-text" fill="#182f2b" x="14" y="56" font-size="12">β 写入门</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="84" y="28" width="152" height="48" rx="4"/>
+<text class="f-text" fill="#182f2b" x="90" y="47" font-size="12">先过 sigmoid</text>
+<text class="f-muted" fill="#5c6d66" x="90" y="66" font-size="12">落在 0 到 1 之间</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="240" y="28" width="152" height="48" rx="4"/>
+<text class="f-warn" fill="#9e5d24" x="246" y="47" font-size="12">忘了 sigmoid</text>
+<text class="f-muted" fill="#5c6d66" x="246" y="66" font-size="12">写入强度无界、可正可负</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="8" y="82" width="72" height="48" rx="4"/>
+<text class="f-text" fill="#182f2b" x="14" y="110" font-size="12">输出门</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="84" y="82" width="152" height="48" rx="4"/>
+<text class="f-text" fill="#182f2b" x="90" y="101" font-size="12">乘 sigmoid(z)</text>
+<text class="f-muted" fill="#5c6d66" x="90" y="120" font-size="12">本模型的写法</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="240" y="82" width="152" height="48" rx="4"/>
+<text class="f-warn" fill="#9e5d24" x="246" y="101" font-size="12">照搬 qwen3.5 的 SiLU</text>
+<text class="f-muted" fill="#5c6d66" x="246" y="120" font-size="12">形状一样，数值全变</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="8" y="136" width="72" height="48" rx="4"/>
+<text class="f-text" fill="#182f2b" x="14" y="164" font-size="12">路由权重</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="84" y="136" width="152" height="48" rx="4"/>
+<text class="f-text" fill="#182f2b" x="90" y="155" font-size="12">只在合并时乘一次</text>
+<text class="f-muted" fill="#5c6d66" x="90" y="174" font-size="12">系数 0.2</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="240" y="136" width="152" height="48" rx="4"/>
+<text class="f-warn" fill="#9e5d24" x="246" y="155" font-size="12">专家池也乘一次</text>
+<text class="f-muted" fill="#5c6d66" x="246" y="174" font-size="12">0.2 × 0.2 = 0.04</text>
+<rect class="f-side" fill="#f0f3ed" stroke="#dce3d9" x="8" y="190" width="72" height="48" rx="4"/>
+<text class="f-text" fill="#182f2b" x="14" y="218" font-size="12">专家输出</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="84" y="190" width="152" height="48" rx="4"/>
+<text class="f-text" fill="#182f2b" x="90" y="209" font-size="12">本层选中的专家</text>
+<text class="f-muted" fill="#5c6d66" x="90" y="228" font-size="12">配本层的权重</text>
+<rect class="f-box" fill="#ffffff" stroke="#dce3d9" x="240" y="190" width="152" height="48" rx="4"/>
+<text class="f-warn" fill="#9e5d24" x="246" y="209" font-size="12">上一层选中的专家</text>
+<text class="f-muted" fill="#5c6d66" x="246" y="228" font-size="12">配本层的权重</text>
+</svg><figcaption>图 7-6　四个契约，四种“看起来完全正常”的错法。它们都不会让程序崩溃，只会让模型说出另一句话。</figcaption></figure>
+<ul>
+<li><strong>β 要先过 sigmoid，而且由层负责。</strong>GDN 的单步内核不做这一步，它的契约是“收到的 β 已经是 0 到 1 之间的分数”。头文件用大写写着：内核不做，层必须做。<a class="strata-ref" href="/strata-inference/sources#s17" title="GDN 数学与内存布局">S17</a></li>
+<li><strong>输出门是 sigmoid，不是 SiLU。</strong>qwen3.5 模型在这里用 SiLU，这个模型不是。<a class="strata-ref" href="/strata-inference/sources#s17" title="GDN 数学与内存布局">S17</a> 两个函数的名字都和“门”有关，形状一样，数值完全不同。</li>
+<li><strong>路由权重只乘一次。</strong><span class="term-ref" data-term="expert-pool" tabindex="0">专家池</span><strong>不</strong>乘路由权重，乘权重由显卡上的合并步骤统一完成。如果两边都乘，单看一层几乎发现不了，叠加 48 层后误差越滚越大。<a class="strata-ref" href="/strata-inference/sources#s06" title="专家来源与所有权">S06</a></li>
+<li><strong>专家输出要配本层的权重。</strong>为了让 CPU 算专家和 GPU 干活同时进行，早期版本把第 l 层的专家结果交给第 l+1 层去合并，于是用了第 l+1 层的权重。注释称它产出的是“一个有限、流畅、确定，但不属于这个模型的 token”。修复办法是把一层拆成两段图：路由完先让 CPU 算，算完再用本层的权重合并。<span class="ev ev-code">代码事实</span>（<code>layer.hpp</code> 第 150–169、181–183 行）</li>
+</ul>
+<p class="bridge"><strong>学过计算机的同学：</strong>这是《软件工程》里“接口契约”和“<span class="term-ref" data-term="integration-test" tabindex="0">集成测试</span>”的活教材。每个函数的<span class="term-ref" data-term="unit-test" tabindex="0">单元测试</span>都通过，不代表组合起来对。契约要写清楚“谁负责做什么”（谁过 sigmoid、谁乘权重），集成测试要拿整层、整个 token 的输出去和参考实现比。</p>
+<h2 id="sec-6" tabindex="-1">7.6 动手：看一层怎样读、算、写 <a class="header-anchor" href="#sec-6" aria-label="Permalink to “7.6 动手：看一层怎样读、算、写”">&#8203;</a></h2>
+<p>本章没有独立的实验页，两个交互图就是实验：</p>
+<ol>
+<li>在「走一遍一层」里，从第 0 层连按 6 次单步，观察车道上的数每次只变一点点；再把起始层拉到 3，确认混合器换成了 QSA；最后把车道 0 的注入值拉到 0，验证写回权重正好是 1。</li>
+<li>在「L2 vs RMS」里，依次点 [3, 4] 和 128 维，记下两次的比值，验证它等于 √d。</li>
+</ol>
+<p>纸笔练习：两个专家的输出是 [2, 0] 和 [0, 4]，路由权重是 0.25 和 0.75。正确的合并结果是 0.25 × [2, 0] + 0.75 × [0, 4] = [0.5, 3]。如果专家池已经乘过一次权重，合并时又乘一次，结果会是多少？为什么这种错误很难靠“看输出是否正常”发现？</p>
+<div class="recap"><h3>记住这三点</h3><ol>
+<li>一层 = 两个半层：读残差 → 混合器（36 层 GDN，12 层 QSA，规则是层号 % 4 == 3 为 QSA）→ 写回；读残差 → MoE → 写回。</li>
+<li>归一化把向量调到标准大小。L2 除以平方和的根，RMS 除以平方平均的根，二者差 √d 倍；GDN 的 q、k 用 L2，用错会差 11.3 倍。</li>
+<li>残差让每层只写“修正”。Strata 的残差有 4 条车道，写回权重 w = 2 × sigmoid(inject ÷ 4)，inject = 0 时就是普通相加。</li>
+</ol></div>
+<div class="myth"><p><strong>常见误解：“每个算子都测过了，拼起来的层就一定对。”</strong></p>
+<p>算子各自正确，拼的时候仍可能传错层、少过一次 sigmoid、多乘一次权重、用错归一化的分母。这些错误都产出正常的数字，单元测试看不见。必须拿整层、整个 token 的输出和参考实现对比，才能抓住它们。</p></div>
+<details class="deep"><summary>深入一层：多车道残差的真实公式、按类型选激活格式、怎样定位是哪一层错了</summary>
+<h3>教学式 x′ = x + f(norm(x)) 不是 Strata 的逐项等式</h3>
+<p>本章正文用单向量的残差公式建立直觉。真实的模型几何里有 <code>hc = 4</code>，会话状态里的残差 R 是 4 × 2560 的多车道结构。<a class="strata-ref" href="/strata-inference/sources#s04" title="模型几何与形状契约">S04</a><a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a> 把它换成普通的单向量残差，模型就变了。</p>
+<p>读残差（<code>gr_read</code>）的完整步骤是：每条车道各自做 RMS 归一化得到 xn（归一化系数在存储时就写成了 1 + w 的形式）；把 4 条车道拼起来，经过一个 320 维的“瓶颈”：lo = SiLU((xn 的 BF16 版本 × w_down) ÷ hc)；注意除以 hc 是在 SiLU <strong>里面</strong>，很容易看漏，而且会实质改变结果。然后 mixed = 各车道上 xn × sigmoid(lo × w_up) 的平均；inject = xn × w_inject。最后一层之后的“最终混合”没有 inject，因为后面没有写回了。（<code>gr.hpp</code> 第 81–93 行）</p>
+<p>写回（<code>gr_write</code>）是 R_out[c] = R[c] + block_out × w[c]，w[c] = 2 × sigmoid(inject[c] ÷ hc)。（<code>gr.hpp</code> 第 121–127 行）</p>
+<p>在 Strata 默认的模型包里，这些车道权重都是 BF16 格式。打包文件为了解码简单，把它们放大成 32 位存储；引擎加载时再收回 16 位，不损失任何精度，却省下 5.305 GiB 稠密权重中的 1.374 GiB。注释说，这正是“稠密权重能和专家缓存一起放进显存”与“放不下”的区别。（<code>gr.hpp</code> 第 10–14 行）v0.1.44 起，AMD RDNA4 显卡和 Mac 默认不这样读（独立 RDNA3 显卡后来也加入）：加载时把这些投影再<span class="term-ref" data-term="quantization" tabindex="0">量化</span>成 Q8_0，读的是 8 位的副本。源码注释记着，这在 RDNA4 的 R9700 上让解码快 2.5%–4%，代价是答案会略有不同。<span class="ev ev-report">上游报告</span>v0.2.3 起，Strix Halo（gfx1151）也默认这样读，源码注释记的解码提速约 9.5%。<span class="ev ev-report">上游报告</span>设 <code>STRATA_HC_Q8=0</code> 就回到 BF16 读法。<span class="ev ev-code">代码事实</span>（<a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/engine/src/core/native_dense.cpp#L48-L99" target="_blank" rel="noopener noreferrer">native_dense.cpp</a> · <a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/MAC.md#L145-L146" target="_blank" rel="noopener noreferrer">MAC.md</a> · <a href="https://github.com/Niko1221/Strata/blob/e654c31512de7dce66cd767c210ffb28d8e26fb9/docs/AMD_HIP.md#L747-L751" target="_blank" rel="noopener noreferrer">AMD_HIP.md</a>）</p>
+<h3>激活格式跟着张量类型走，不跟着名字走</h3>
+<p>量化权重在做矩阵乘法前，要把输入向量也转换成匹配的格式。<code>layer.cpp</code> 记录了一个教训：同一个名字的<span class="term-ref" data-term="tensor" tabindex="0">张量</span>，在不同层用的量化类型可能不同。比如 36 个 GDN 层的 <code>attn_qkv</code>，有 13 层是 IQ4_XS、18 层是 Q3_K、4 层是 Q4_K、1 层是 Q2_0。规则是按<strong>类型</strong>定的：2 位编码配 Q8_0 格式的输入，其他量化类型配 Q8_K。选错格式会让矩阵乘法偏差 0.6%–1.4%，得到的是一个“看起来合理”的向量，而不是坏掉的向量。<a class="strata-ref" href="/strata-inference/sources#s14" title="张量存储契约">S14</a></p>
+<h3>怎样知道是哪一层、哪一步错了</h3>
+<p>Strata 准备了两级“对账单”。逐层的残差记录（residual ladder）告诉你<strong>从哪一层开始</strong>和参考实现分道扬镳；半层级的记录再把每层拆成“注意力半层的输出”“MoE 半层的输出”和两组 inject，告诉你<strong>是哪一步</strong>。这些拷贝本身被录进每层的 <span class="term-ref" data-term="cuda" tabindex="0">CUDA</span> 图里，随层一起重放；不开启时没有任何开销。（<code>layer.hpp</code> 第 475–483 行）</p>
+<p>还有一个调试开关 <code>--sync-every-layer</code>：每层之后插一次同步和错误检查。它能抓住“某个内核读了一块后面的层才会写的缓冲区”这类错误，平时看不见；代价是正好违反了快速路径“不许同步”的要求，所以它是运行时参数，而不是默认行为。<a class="strata-ref" href="/strata-inference/sources#s13" title="序列状态与执行顺序">S13</a></p>
+<h3>为什么组合测试必不可少</h3>
+<p>模块之间可能传错层的激活、重复归一化、重复加权、用错布局或错的状态。每一种都能通过各自的单元测试。正确的做法是：固定输入和历史，拿整层输出、半层输出这些中间检查点，去和独立的参考实现逐项比较。只比最后一个 token 对不对，往往太晚，也太粗。</p>
+</details>
+<div class="strata-card strata-sources"><p class="strata-label">本章源码与资料</p><p class="strata-hint">链接固定到本版 SHA 的相关阅读窗口；接口事实不等于全路径运行验证。</p><ul><li><a href="/strata-inference/sources#s04"><code>S04</code> 模型几何与形状契约</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s06"><code>S06</code> 专家来源与所有权</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s13"><code>S13</code> 序列状态与执行顺序</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s14"><code>S14</code> 张量存储契约</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s17"><code>S17</code> GDN 数学与内存布局</a><span class="strata-kind">代码</span></li><li><a href="/strata-inference/sources#s18"><code>S18</code> QSA 索引、分页与选择</a><span class="strata-kind">代码</span></li></ul></div><h2 id="quiz" tabindex="-1">检查理解 <a class="header-anchor" href="#quiz" aria-label="Permalink to “检查理解”">&#8203;</a></h2><p class="strata-hint">3 道自测公开附解析，适合学习反馈，不作为保密考试。先自己选，再展开答案。</p><div class="strata-quiz"><p><strong>1. Strata 的规则是“层号 % 4 == 3 的是 QSA 层”，层号从 0 开始。下面哪种说法对？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 每 3 层出现一次 QSA</li><li><span class="strata-letter">B.</span> 每 4 层的最后一层是 QSA，48 层里共 12 层</li><li><span class="strata-letter">C.</span> 只有第 3 层是 QSA</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> 余 3 的层号是 3、7、11……47，零基的 3 就是人数法的第 4 层。所以是每 4 层一次，共 12 层，其余 36 层是 GDN。</p></details></div><div class="strata-quiz"><p><strong>2. x = [3, 4]。L2 归一化得 [0.6, 0.8]，RMS 归一化的结果大约是多少？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> [0.6, 0.8]，两者一样</li><li><span class="strata-letter">B.</span> 约 [0.85, 1.13]，是 L2 结果的 √2 倍</li><li><span class="strata-letter">C.</span> 约 [0.3, 0.4]，是 L2 结果的一半</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>B.</strong> RMS = √((9 + 16) ÷ 2) ≈ 3.54，3 ÷ 3.54 ≈ 0.85，4 ÷ 3.54 ≈ 1.13。L2 除以 5，RMS 除以 5 ÷ √2，所以大 √2 倍；d 维时大 √d 倍。</p></details></div><div class="strata-quiz"><p><strong>3. 某个专家的路由权重是 0.2。如果专家池已经乘过一次 0.2，合并时又乘一次，这个专家最后的系数是多少？</strong></p><ol class="strata-choices"><li><span class="strata-letter">A.</span> 0.2</li><li><span class="strata-letter">B.</span> 0.4</li><li><span class="strata-letter">C.</span> 0.04</li></ol><details class="strata-answer"><summary>参考答案</summary><p><strong>C.</strong> 0.2 × 0.2 = 0.04，贡献被错误地缩小了 5 倍。结果仍是正常的数字，不会报错，所以要靠契约（只在合并时乘一次）和整层的对比测试来防。</p></details></div><h2 id="open-problem" tabindex="-1">开放题 · 把条件说完整 <a class="header-anchor" href="#open-problem" aria-label="Permalink to “开放题 · 把条件说完整”">&#8203;</a></h2><p>为什么一组“每个算子各自正确”的单元测试，仍不能证明一层是对的？请结合本章的一个契约举例，并说明应该补什么测试。</p><details class="strata-answer"><summary>参考论证与评分要点</summary><p>单元测试只检查每个算子对给定输入的输出，检查不到算子之间“谁负责做什么”。例如 GDN 的单步内核约定收到的 β 已经过 sigmoid；如果层忘了做，内核照样算出一串正常的数，单测全过。类似地，路由权重被专家池和合并步骤各乘一次、上一层的专家结果配了本层的权重、L2 和 RMS 归一化用错，都只产出“看起来合理”的数字。应补组合测试：固定输入和历史状态，把整层输出以及半层输出、inject 等中间检查点，与独立的参考实现逐项比较；Strata 的逐层残差记录和半层记录正是为此准备的。</p></details>
+</div>
