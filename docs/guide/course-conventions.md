@@ -16,6 +16,15 @@
 | Learn Agent by Rust | `docs/learn-agent-rust/` | `docs/public/learn-agent-rust/{code,outputs,figures}/`，独立工程与章节 zip | `learn-agent-rust-sidebar.json` | 正文状态以章节清单为准，实验状态见各章 |
 | 思考与行动之间 | `docs/thinking-and-acting/` | `docs/public/thinking-and-acting/{code,figures}/`，配图由 `scripts/generate-thinking-acting-figures.py` 生成（`--only transformer` / `--only gpt2` / `--only scaling` / `--only kaplan` / `--only chinchilla` / `--only math` / `flash` / `flash2` / `kv` / `rope` / `sink` / `linear` / `sparse` / `hybrid` / `kvc` / `kvs` / `heads` / `numerics` / `frontier` / `arch`（专题一 1.0、1.2–1.13 与专题二，实现在 `scripts/thinking-acting-attention-figures.py`） / `--only agent-memory` / `--only mindmem` / `--only hy-memory`；引用他人文章的数据先转录到 `scripts/data/thinking-acting/`） | `thinking-and-acting-sidebar.json` | 论文研读；模型机制链接到 TinyLLM，不在本书重复 |
 
+**转载的两本书是例外。** 《理解深度学习》和《终极 MoE 训练手册》是他人的中文译本，按许可原样转载、不改译文，所以正文由脚本从上游导入，不在本仓库手改（页面顶部有“由脚本生成”的注释）。它们和课程一样是站内原生页面，共用主题、侧栏、搜索和阅读工具；每页末尾由 `theme/components/BookSource.vue` 自动加上来源与许可说明。
+
+| 书 | 正文 | 静态资源 | 侧栏 | 导入 |
+| --- | --- | --- | --- | --- |
+| 理解深度学习 | `docs/understanding-deep-learning/book/`（书首页 `index.md` 手写） | `docs/public/understanding-deep-learning/book/{figures,LICENSE.txt,NOTICE.txt}` | `understanding-deep-learning-sidebar.json` | `python3 scripts/import-understanding-deep-learning.py <上游仓库目录>` |
+| 终极 MoE 训练手册 | `docs/moe-handbook-zh/`（封面 `index.md` 手写） | `docs/public/moe-handbook-zh/{viz,headline-*,figures,fn-data.json}` | `moe-handbook-sidebar.json` | `python3 scripts/import-moe-handbook.py <上游构建出的 index.html>`，同时生成脚注数据和 `theme/moe/{anchors,pages}.json`；交互图、脚注浮窗、复制代码由 `theme/moe/MoeHandbook.vue` 接上 |
+
+上游更新后重新运行导入脚本，用 `git diff` 检查改动，再本地构建一次。
+
 ## 2. 文件名与 URL
 
 - **文件名用主题，不用编号。** 例如 `tinyllm/normalization.md`，而不是 `chapter4_normalization.md`。章节号只出现在标题和侧栏里，调整顺序时 URL 不变。

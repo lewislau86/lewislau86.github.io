@@ -7,13 +7,13 @@ import WalineComments from './components/WalineComments.vue'
 import ReaderBar from './reader/ReaderBar.vue'
 import ReaderHighlighter from './reader/ReaderHighlighter.vue'
 import ChapterNote from './reader/ChapterNote.vue'
+import BookSource from './components/BookSource.vue'
+import MoeHandbook from './moe/MoeHandbook.vue'
 
 const route = useRoute()
 const { frontmatter, page } = useData()
-const showBookHomeLink = computed(() =>
-  route.path.startsWith('/representation-learning/') ||
-  /^\/understanding-deep-learning\/(?:index\.html)?$/.test(route.path),
-)
+const showBookHomeLink = computed(() => route.path.startsWith('/representation-learning/'))
+const isMoeHandbook = computed(() => route.path.startsWith('/moe-handbook-zh/'))
 // 阅读工具（书签、高亮批注、本章笔记）：文档页默认开启；站点首页、关于、讨论和 frontmatter 写了 readerTools: false 的页面（如“我的笔记”）关闭
 const showReader = computed(() =>
   !page.value.isNotFound &&
@@ -40,6 +40,9 @@ const showComments = computed(() =>
         <ReaderBar v-if="showReader" :key="route.path" />
       </ClientOnly>
     </template>
+    <template #doc-footer-before>
+      <BookSource />
+    </template>
     <template #doc-after>
       <ClientOnly>
         <ChapterNote v-if="showReader" :key="route.path" />
@@ -49,6 +52,7 @@ const showComments = computed(() =>
     <template #layout-bottom>
       <ClientOnly>
         <ReaderHighlighter v-if="showReader" />
+        <MoeHandbook v-if="isMoeHandbook" />
       </ClientOnly>
       <VisitCounter />
     </template>

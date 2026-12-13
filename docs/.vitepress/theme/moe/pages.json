@@ -1,0 +1,72 @@
+[
+ [
+  "1-introduction",
+  "1. 引言",
+  2
+ ],
+ [
+  "2-setup-and-first-run",
+  "2. 环境准备与首次运行",
+  2
+ ],
+ [
+  "3-anatomy-of-moe-training",
+  "3. MoE 训练剖析",
+  2
+ ],
+ [
+  "3-1-router-scoring",
+  "3.1 路由器打分：logits 如何变成权重",
+  3
+ ],
+ [
+  "3-2-routing-strategy",
+  "3.2 路由策略：由谁选择，以及如何选择",
+  3
+ ],
+ [
+  "3-3-load-balancing",
+  "3.3 负载均衡",
+  3
+ ],
+ [
+  "3-4-experts",
+  "3.4 专家：多少个、多大、是否共享",
+  3
+ ],
+ [
+  "3-5-block-layout",
+  "3.5 模块布局",
+  3
+ ],
+ [
+  "3-6-training-and-stability",
+  "3.6 训练：起点、优化器与稳定性",
+  3
+ ],
+ [
+  "3-7-systems",
+  "3.7 系统层面：时间花在哪里，如何拿回来",
+  3
+ ],
+ [
+  "4-from-training-to-serving",
+  "4. 从训练到推理服务",
+  2
+ ],
+ [
+  "5-conclusion",
+  "5. 结论",
+  2
+ ],
+ [
+  "appendix",
+  "附录",
+  2
+ ],
+ [
+  "references",
+  "参考文献",
+  2
+ ]
+]

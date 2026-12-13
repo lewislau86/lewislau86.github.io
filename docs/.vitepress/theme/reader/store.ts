@@ -35,6 +35,7 @@ export const BOOKS: [string, string][] = [
   ['/learn-agent-rust/', 'Learn Agent by Rust'],
   ['/representation-learning/', '表征学习'],
   ['/understanding-deep-learning/', '理解深度学习'],
+  ['/moe-handbook-zh/', '终极 MoE 训练手册'],
   ['/nautilus-trader/', '深入理解 NautilusTrader'],
   ['/mini-redis/', 'mini-redis 源码分析'],
   ['/burn/', 'Burn · 深度学习框架'],

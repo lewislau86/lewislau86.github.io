@@ -4,9 +4,15 @@
 固定提交：f4ce1efe9501478ceef5e7c9811dd1208bbaca8a
 原文：https://huggingface.co/spaces/huggingface/moe-blogpost
 
-本站复制了该提交 docs/ 中的完整阅读页及图片、交互图资源。
-正文与资源文件未经修改；仅省略预压缩的 .gz 副本、根目录的
-.nojekyll 和 robots.txt，并将本说明、LICENSE.txt、NOTICE.txt 放入目录。
+本站转载方式（2026-12-13 起）：
+- 正文由 scripts/import-moe-handbook.py 从该提交的 docs/index.html（上游构建好的单页）
+  导入为本站的原生页面 docs/moe-handbook-zh/*.md：按章拆分（第 3 章按 3.0～3.7 再拆），
+  标题层级随之调整并补上锚点，跨页锚点与脚注链接改写到对应页面；
+  正文中的内联脚本和样式改由本站主题实现（theme/moe/），一张示意图预先渲染为 SVG；
+  排版换成本站样式。译文文字未改动。
+- 本目录保留交互图（viz/）、封面横幅（headline-iso/、headline-overlap/）、配图（figures/），
+  这些文件来自该提交的 docs/，未经修改；fn-data.json 是从原页面提取的脚注浮窗数据。
+- 省略了原页面的 _astro/ 构建产物、llms.txt 与 HF Space 嵌入脚本。
 
 原作者：Nouamane Tazi、Leandro von Werra、Thomas Wolf（Hugging Face）
 中文译者：leonyuhe

@@ -16,8 +16,10 @@ import KVCacheRace from './components/KVCacheRace.vue'
 import ResidualStreamLens from './components/ResidualStreamLens.vue'
 import QuickAttention from './components/QuickAttention.vue'
 import MyNotes from './reader/MyNotes.vue'
+import MoeHeadline from './moe/MoeHeadline.vue'
 import './style.css'
 import './reader/reader.css'
+import './moe/moe-book.css'
 
 export default {
   extends: DefaultTheme,
@@ -42,5 +44,7 @@ export default {
     app.component('QuickAttention', QuickAttention)       // 30 分钟快速体验，步骤 3
     // 阅读工具的汇总页（docs/notes.md）；书签、高亮、章末笔记在 Layout.vue 里挂载
     app.component('MyNotes', MyNotes)
+    // 《终极 MoE 训练手册》封面横幅（docs/moe-handbook-zh/index.md）
+    app.component('MoeHeadline', MoeHeadline)
   }
 } satisfies Theme

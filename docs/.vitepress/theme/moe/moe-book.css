@@ -1,0 +1,404 @@
+/* 《终极 MoE 训练手册》导入页：把上游模板的组件样式换成本站的配色与排版（VitePress 主题变量） */
+
+.moe-book .moe-body {
+  --moe-code-bg: var(--vp-code-block-bg);
+  --moe-rec: var(--vp-c-brand-1);
+  --moe-watch: var(--vp-c-danger-1);
+}
+
+/* ---------- 侧注（如“阅读时间”）、建议与注意 ---------- */
+.moe-book .moe-body span.sn {
+  display: block;
+  margin: 0 0 0.5rem;
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  font-size: 0.875rem;
+}
+.moe-book .moe-body p.rec,
+.moe-book .moe-body p.watch {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border-left: 3px solid var(--moe-rec);
+  background: var(--vp-c-tip-soft);
+}
+.moe-book .moe-body p.watch {
+  border-left-color: var(--moe-watch);
+  background: var(--vp-c-danger-soft);
+}
+.moe-book .moe-body p.rec::before,
+.moe-book .moe-body p.watch::before {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.moe-book .moe-body p.rec::before {
+  content: "建议";
+  color: var(--moe-rec);
+}
+.moe-book .moe-body p.watch::before {
+  content: "注意";
+  color: var(--moe-watch);
+}
+.moe-book .moe-body p.meta {
+  margin: 0.4rem 0;
+  color: var(--vp-c-text-2);
+  font-size: 0.875rem;
+}
+.moe-book .moe-body h5 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.moe-book .moe-body .nw {
+  white-space: nowrap;
+}
+.moe-book .moe-body a.xref {
+  font-weight: 500;
+}
+.moe-book .moe-body sup a[data-footnote-ref] {
+  padding: 0 1px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* ---------- 交互图 ---------- */
+.moe-book .moe-body figure.viz {
+  margin: 1.5rem 0;
+}
+.moe-book .moe-body .viz-box {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--vp-c-bg-soft);
+}
+.moe-book .moe-body .viz-box iframe {
+  /* 加载完成前叠在海报上、不可见；完成后取代海报 */
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border: 0;
+  background: #fff;
+  opacity: 0;
+}
+.moe-book .moe-body .viz-box.loaded iframe {
+  position: static;
+  opacity: 1;
+}
+.moe-book .moe-body .viz-box .viz-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+.moe-book .moe-body .viz-box.loaded .viz-poster {
+  display: none;
+}
+.dark .moe-book .moe-body .viz-box iframe,
+.dark .moe-book .moe-body .viz-box .viz-poster,
+.dark .moe-book .moe-body figure:not(.viz) img {
+  filter: invert(0.93) hue-rotate(180deg);
+}
+.moe-book .moe-body figure figcaption {
+  margin-top: 0.4rem;
+  color: var(--vp-c-text-2);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* ---------- 代码窗口与源码折叠 ---------- */
+.moe-book .moe-body .code-window {
+  margin: 1rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--moe-code-bg);
+}
+.moe-book .moe-body .code-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+.moe-book .moe-body .window-dots {
+  display: flex;
+  gap: 6px;
+}
+.moe-book .moe-body .window-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vp-c-text-3);
+  opacity: 0.5;
+}
+.moe-book .moe-body .code-label {
+  color: var(--vp-c-text-2);
+  font-size: 0.75rem;
+}
+.moe-book .moe-body .copy-code {
+  margin-left: auto;
+  padding: 1px 9px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 5px;
+  color: var(--vp-c-text-2);
+  font-size: 0.75rem;
+}
+.moe-book .moe-body .copy-code:hover {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+}
+.moe-book .moe-body pre.code-content {
+  margin: 0;
+  padding: 14px 18px;
+  overflow-x: auto;
+  background: none;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  tab-size: 4;
+}
+.moe-book .moe-body pre.code-content code {
+  padding: 0;
+  background: none;
+  font-size: inherit;
+  white-space: pre;
+}
+.moe-book .moe-body .syntax-comment,
+.moe-book .moe-body pre.src .hl-c,
+.moe-book .moe-body pre.src .cm {
+  color: var(--vp-c-text-3);
+}
+.moe-book .moe-body .syntax-keyword,
+.moe-book .moe-body pre.src .hl-k {
+  color: #8250df;
+}
+.moe-book .moe-body .syntax-string,
+.moe-book .moe-body pre.src .hl-s {
+  color: #0a7a52;
+}
+.moe-book .moe-body .syntax-variable,
+.moe-book .moe-body pre.src .hl-f {
+  color: #0550ae;
+}
+.moe-book .moe-body pre.src .hl-m,
+.moe-book .moe-body pre.src .hl-d {
+  color: #b35900;
+}
+.moe-book .moe-body pre.src .hl-b {
+  color: #0e7490;
+}
+.dark .moe-book .moe-body .syntax-keyword,
+.dark .moe-book .moe-body pre.src .hl-k {
+  color: #d2a8ff;
+}
+.dark .moe-book .moe-body .syntax-string,
+.dark .moe-book .moe-body pre.src .hl-s {
+  color: #7ee2a8;
+}
+.dark .moe-book .moe-body .syntax-variable,
+.dark .moe-book .moe-body pre.src .hl-f {
+  color: #83b6ff;
+}
+.dark .moe-book .moe-body pre.src .hl-m,
+.dark .moe-book .moe-body pre.src .hl-d {
+  color: #f5b971;
+}
+.dark .moe-book .moe-body pre.src .hl-b {
+  color: #5fd4e8;
+}
+
+.moe-book .moe-body details.src,
+.moe-book .moe-body details.fold {
+  margin: 0.75rem 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.moe-book .moe-body details.src + details.src {
+  margin-top: -0.5rem;
+}
+.moe-book .moe-body details > summary {
+  padding: 6px 12px;
+  color: var(--vp-c-text-2);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.moe-book .moe-body details.src > summary code {
+  padding: 0;
+  background: none;
+  color: var(--vp-c-brand-1);
+  font-size: 0.8125rem;
+}
+.moe-book .moe-body details.fold > .code-window {
+  margin: 0;
+  border-radius: 0;
+}
+.moe-book .moe-body pre.src {
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--moe-code-bg);
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: anywhere;
+}
+.moe-book .moe-body pre.src .line {
+  display: flex;
+}
+.moe-book .moe-body pre.src .ln {
+  flex: none;
+  width: 5.5ch;
+  padding-right: 1.5ch;
+  color: var(--vp-c-text-3);
+  text-align: right;
+  user-select: none;
+}
+.moe-book .moe-body pre.src .code {
+  flex: 1;
+  min-width: 0;
+  padding-left: calc(var(--i) + 4ch);
+  text-indent: -4ch;
+}
+
+/* ---------- 速览表与参考文献 ---------- */
+.moe-book .moe-body table.glance {
+  display: block;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+}
+.moe-book .moe-body table.glance th,
+.moe-book .moe-body table.glance td {
+  padding: 6px 10px;
+  vertical-align: top;
+}
+.moe-book .moe-body table.glance td:first-child code {
+  white-space: nowrap;
+}
+.moe-book .moe-body ol.references {
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+.moe-book .moe-body ol.references li {
+  margin-bottom: 0.5rem;
+}
+.moe-book .moe-body ol.references li:target {
+  border-radius: 4px;
+  background: var(--vp-c-brand-soft);
+}
+
+/* ---------- 正文里的两张示意图（原为内联样式） ---------- */
+.moe-book .megatron-tokenization-format,
+.moe-book .dense-vs-experts {
+  --ink: var(--vp-c-text-1);
+  --muted: var(--vp-c-text-2);
+  --line: var(--vp-c-text-3);
+  --bar: var(--vp-c-default-soft);
+  margin: 1rem 0;
+  color: var(--ink);
+}
+.moe-book .megatron-tokenization-format svg,
+.moe-book .dense-vs-experts svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.moe-book .megatron-tokenization-format text { fill: var(--ink); font-size: 13px; text-anchor: middle; }
+.moe-book .megatron-tokenization-format .label { font-size: 14px; font-weight: 600; text-anchor: start; }
+.moe-book .megatron-tokenization-format .token { font-variant-numeric: tabular-nums; }
+.moe-book .megatron-tokenization-format .document { fill: var(--muted); }
+.moe-book .megatron-tokenization-format .a,
+.moe-book .megatron-tokenization-format .b { fill: var(--bar); stroke: var(--line); stroke-width: 0.75; }
+.moe-book .megatron-tokenization-format .index { fill: var(--vp-c-bg); stroke: var(--line); stroke-width: 1; }
+.moe-book .megatron-tokenization-format .link { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.moe-book .megatron-tokenization-format .arrowhead { fill: var(--line); }
+.moe-book .dense-vs-experts text { fill: var(--ink); font-size: 13px; }
+.moe-book .dense-vs-experts .row { font-size: 14px; font-weight: 600; text-anchor: end; }
+.moe-book .dense-vs-experts .sub { fill: var(--muted); text-anchor: end; }
+.moe-book .dense-vs-experts .eq { fill: var(--muted); font-variant-numeric: tabular-nums; }
+.moe-book .dense-vs-experts .eq tspan.v { fill: var(--ink); font-weight: 600; }
+.moe-book .dense-vs-experts .in { fill: #fff; font-size: 12px; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.dark .moe-book .dense-vs-experts .in { fill: #0b1220; }
+.moe-book .dense-vs-experts .on { fill: var(--vp-c-brand-1); }
+.moe-book .dense-vs-experts .off { fill: var(--vp-c-default-soft); }
+.moe-book .dense-vs-experts .drop { stroke: var(--vp-c-brand-1); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: 0.7; }
+
+/* ---------- 封面横幅与脚注浮窗 ---------- */
+.moe-headline {
+  margin: 1rem 0 1.5rem;
+}
+.moe-headline iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+}
+.moe-fn-pop {
+  position: fixed;
+  z-index: 70;
+  width: min(440px, calc(100vw - 16px));
+  max-height: min(70vh, 520px);
+  overflow-y: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-elv);
+  box-shadow: var(--vp-shadow-3);
+  color: var(--vp-c-text-1);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+.moe-fn-pop .fp-card { padding: 10px 14px; }
+.moe-fn-pop .fp-card + .fp-card { border-top: 1px solid var(--vp-c-divider); }
+.moe-fn-pop a { color: var(--vp-c-brand-1); text-decoration: none; }
+.moe-fn-pop a:hover { text-decoration: underline; }
+.moe-fn-pop .fp-title { font-size: 0.875rem; font-weight: 600; line-height: 1.35; }
+.moe-fn-pop .fp-title a { color: var(--vp-c-text-1); }
+.moe-fn-pop .fp-meta,
+.moe-fn-pop .fp-cap { margin-top: 2px; color: var(--vp-c-text-2); font-size: 0.75rem; }
+.moe-fn-pop .fp-loc { margin-top: 8px; }
+.moe-fn-pop .fp-detail { margin-top: 6px; padding: 6px 8px; border-radius: 4px; background: var(--vp-c-bg-soft); }
+.moe-fn-pop .fp-quote {
+  margin: 8px 0 0;
+  padding: 2px 0 2px 10px;
+  border-left: 2px solid var(--vp-c-divider);
+  font-style: italic;
+}
+.moe-fn-pop .fp-quote::before { content: "“"; }
+.moe-fn-pop .fp-quote::after { content: "”"; }
+.moe-fn-pop code { font-size: 0.75rem; }
+
+/* 两本导入书的来源与许可说明（Layout.vue 的 BookSource） */
+.book-source {
+  margin-top: 2.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+.book-source a {
+  color: var(--vp-c-brand-1);
+}
+
+/* 《理解深度学习》：窄屏上较宽的公式单独横向滚动（原 reader.css） */
+.udl-book .vp-doc mjx-container[jax="SVG"] {
+  min-width: 0 !important;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.udl-book .vp-doc mjx-container[jax="SVG"]:not([display="true"]) {
+  display: inline-block;
+  vertical-align: middle;
+  scrollbar-width: none;
+}
+.udl-book .vp-doc mjx-container[jax="SVG"][display="true"] > svg {
+  flex-shrink: 0;
+}

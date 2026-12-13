@@ -1,0 +1,95 @@
+[
+  {
+    "text": "终极 MoE 训练手册",
+    "items": [
+      {
+        "text": "返回知识库",
+        "link": "/"
+      },
+      {
+        "text": "封面与目录",
+        "link": "/moe-handbook-zh/"
+      }
+    ]
+  },
+  {
+    "text": "开始",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "1. 引言",
+        "link": "/moe-handbook-zh/1-introduction"
+      },
+      {
+        "text": "2. 环境准备与首次运行",
+        "link": "/moe-handbook-zh/2-setup-and-first-run"
+      }
+    ]
+  },
+  {
+    "text": "3. MoE 训练剖析",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "3.0 概览与监控",
+        "link": "/moe-handbook-zh/3-anatomy-of-moe-training"
+      },
+      {
+        "text": "3.1 路由器打分：logits 如何变成权重",
+        "link": "/moe-handbook-zh/3-1-router-scoring"
+      },
+      {
+        "text": "3.2 路由策略：由谁选择，以及如何选择",
+        "link": "/moe-handbook-zh/3-2-routing-strategy"
+      },
+      {
+        "text": "3.3 负载均衡",
+        "link": "/moe-handbook-zh/3-3-load-balancing"
+      },
+      {
+        "text": "3.4 专家：多少个、多大、是否共享",
+        "link": "/moe-handbook-zh/3-4-experts"
+      },
+      {
+        "text": "3.5 模块布局",
+        "link": "/moe-handbook-zh/3-5-block-layout"
+      },
+      {
+        "text": "3.6 训练：起点、优化器与稳定性",
+        "link": "/moe-handbook-zh/3-6-training-and-stability"
+      },
+      {
+        "text": "3.7 系统层面：时间花在哪里，如何拿回来",
+        "link": "/moe-handbook-zh/3-7-systems"
+      }
+    ]
+  },
+  {
+    "text": "推理与总结",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "4. 从训练到推理服务",
+        "link": "/moe-handbook-zh/4-from-training-to-serving"
+      },
+      {
+        "text": "5. 结论",
+        "link": "/moe-handbook-zh/5-conclusion"
+      }
+    ]
+  },
+  {
+    "text": "附录",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "附录",
+        "link": "/moe-handbook-zh/appendix"
+      },
+      {
+        "text": "参考文献",
+        "link": "/moe-handbook-zh/references"
+      }
+    ]
+  }
+]
