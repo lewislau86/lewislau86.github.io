@@ -11,7 +11,7 @@ pageClass: tinyllm-course
 ::: tip 本章学习目标
 读完后，你能把 MoE 的九年演进串成几个关键判断：稀疏能用很少的计算换很多参数（Shazeer、GShard、Switch），专家要多而小、再加一个总被激活的共享专家（DeepSeekMoE），负载均衡不必靠辅助损失、而且要在更大的批上统计（DeepSeek-V3、Qwen），激活比例越低越划算（稀疏度的规模定律）；能说出 Switch 的“7 倍加速”、DeepSeek-V3 的“无辅助损失”到底指什么；还能读懂 2026 年旗舰 MoE 模型的配置。
 
-**前置：** 读过[第 2.1 章](./block-evolution.md)。MoE 的完整工程实现、路由的代码和部署见 [《MoE 手册》](/moe-handbook/)和 [TinyLLM 第 26 章](/tinyllm/mixture-of-experts)；本章只从论文的论证出发。
+**前置：** 读过[第 2.1 章](./block-evolution.md)。MoE 的完整工程实现、路由的代码和部署见 <a href="/moe-handbook-zh/" target="_self">《终极 MoE 训练手册》</a>和 [TinyLLM 第 26 章](/tinyllm/mixture-of-experts)；本章只从论文的论证出发。
 
 **实践方式：** 对照 [Switch Transformer](https://arxiv.org/abs/2101.03961)、[DeepSeekMoE](https://arxiv.org/abs/2401.06066)、[Auxiliary-Loss-Free Load Balancing](https://arxiv.org/abs/2408.15664)、[DeepSeek-V3](https://arxiv.org/abs/2412.19437) 阅读。配套代码是 <a href="/thinking-and-acting/code/arch-lab.py" download>arch-lab.py</a> 的 `--part moe`（4 核 CPU 约 30 分钟）。
 :::
