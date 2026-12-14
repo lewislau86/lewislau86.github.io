@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 4.4 章：Chinchilla——算力最优与过度训练
 
-[全书总览](./index.md) · [回看：3.2 Kaplan 规模定律](./kaplan-scaling-laws.md) · 上一章：3.3 GPT-3（规划中） · 下一章：3.5 涌现能力（规划中）
+[全书总览](./index.md) · [回看：4.2 Kaplan 规模定律](./kaplan-scaling-laws.md) · 上一章：4.3 GPT-3（规划中） · 下一章：4.5 涌现能力（规划中）
 
 ::: tip 本章学习目标
 读完后，你能说出 Chinchilla 的三种做法各自怎样估计“算力该怎么分”，为什么三者一致是一个有力的论证；能读懂 Chinchilla 与 Gopher 的对比证明了什么、没证明什么；能用实验说明 Chinchilla 对 Kaplan 偏差的解释哪一半成立；能解释第三种做法那个窄得可疑的置信区间从哪里来；还能说清“每个参数 20 个 token”什么时候适用，什么时候不适用。
@@ -361,4 +361,4 @@ Chinchilla 的论证建立在三种做法的一致上：训练曲线的包络、
 - TinyLLM [第 24 章：缩放定律与算力预算](/tinyllm/scaling-laws)——IsoFLOP、外推与推理成本的动手版本。
 - 本章代码：<a href="/thinking-and-acting/code/chinchilla.py" download>chinchilla.py</a>、<a href="/thinking-and-acting/code/scaling-law-lab.py" download>scaling-law-lab.py</a>（[在 GitHub 上查看](https://github.com/lewislau86/lewislau86.github.io/tree/master/docs/public/thinking-and-acting/code)）；论文数字转录在 `scripts/data/thinking-acting/chinchilla-paper.json`，实验汇总在 `scripts/data/thinking-acting/scaling-law-lab.json`；配图脚本：`scripts/generate-thinking-acting-figures.py --only chinchilla`。
 
-[返回全书总览](./index.md) · [回看：3.2 Kaplan 规模定律](./kaplan-scaling-laws.md) · 上一章：3.3 GPT-3（规划中） · 下一章：3.5 涌现能力（规划中）
+[返回全书总览](./index.md) · [回看：4.2 Kaplan 规模定律](./kaplan-scaling-laws.md) · 上一章：4.3 GPT-3（规划中） · 下一章：4.5 涌现能力（规划中）

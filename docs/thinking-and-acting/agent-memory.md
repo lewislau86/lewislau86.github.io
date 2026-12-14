@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 7.1 章：Agent 记忆——笔记、做梦与记忆层级
 
-[全书总览](./index.md) · [下一章：6.2 Claude Code、Codex 与 ChatGPT 的记忆](./claude-code-memory.md)
+[全书总览](./index.md) · [下一章：7.2 Claude Code、Codex 与 ChatGPT 的记忆](./claude-code-memory.md)
 
 ::: tip 本章学习目标
 读完后，你能画出 Agent 记忆的四层结构，说清每一层由谁写、何时写、出错会怎样；能用原文的实验数据解释“记得多不等于记得好”“规定写法反而有害”“wiki 何时值得建”；还能区分这篇文章证明了什么、只展示了什么。
@@ -360,4 +360,4 @@ Agent 记忆不是一个“存储”问题，而是一个“预测”问题：�
 - 动手实践：[做梦入门 cookbook](https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow)、[知识 wiki 示例](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki)；本站 Learn Agent by Rust 的[跨会话记忆](/learn-agent-rust/memory)、[上下文压缩](/learn-agent-rust/context-compaction)、[RAG：检索、证据与回答](/learn-agent-rust/retrieval-augmented-generation)。
 - 本章配图由 [`scripts/generate-thinking-acting-figures.py`](https://github.com/lewislau86/lewislau86.github.io/blob/master/scripts/generate-thinking-acting-figures.py) 生成，数据见 [`scripts/data/thinking-acting/agent-memory-official.json`](https://github.com/lewislau86/lewislau86.github.io/blob/master/scripts/data/thinking-acting/agent-memory-official.json)。
 
-[返回全书总览](./index.md) · [下一章：6.2 Claude Code、Codex 与 ChatGPT 的记忆](./claude-code-memory.md)
+[返回全书总览](./index.md) · [下一章：7.2 Claude Code、Codex 与 ChatGPT 的记忆](./claude-code-memory.md)

@@ -1,6 +1,6 @@
 """《思考与行动之间》专题一（注意力机制）1.2–1.9 的配图。
 
-由 scripts/generate-thinking-acting-figures.py 调用（--only flash / flash2 / kv / rope / sink / linear / sparse / hybrid），
+由 scripts/generate-thinking-acting-figures.py 调用（--only flash / flash2 / kv / rope / sink / linear / sparse / hybrid / arch / act 等），
 也可以单独运行：python scripts/thinking-acting-attention-figures.py [名字 ...]
 
 数据图只读取 scripts/data/thinking-acting/ 下由各章代码 --export 生成的 JSON，
@@ -1416,6 +1416,135 @@ def arch_figures():
 
 
 FIGURES["arch"] = arch_figures
+
+
+# =====================================================================
+# 专题三 激活函数（activation-lab.py --export activation-lab.json）
+# =====================================================================
+
+ACT_NAMES = {"swiglu": "SwiGLU", "geglu": "GeGLU", "reglu": "ReGLU", "drelu": "dReLU", "oai": "gpt-oss\n截断",
+             "v4": "V4\n截断", "situ": "SiTU", "powlu": "PowLU", "gelu": "GELU", "relu2": "ReLU²",
+             "xielu": "xIELU", "polynorm": "PolyNorm"}
+
+
+def act_compare_plot():
+    d = load("activation-lab.json")["compare"]
+    names = sorted(d, key=lambda k: sum(d[k]["val"]) / 3)
+    base = sum(d["swiglu"]["val"]) / 3
+    fig, ax = plt.subplots(figsize=(12.0, 4.8))
+    vals = [sum(d[n]["val"]) / 3 for n in names]
+    lo = [v - min(d[n]["val"]) for v, n in zip(vals, names)]
+    hi = [max(d[n]["val"]) - v for v, n in zip(vals, names)]
+    colors = [TEAL if n in ("polynorm", "relu2") else RED if n in ("gelu", "drelu") else BLUE if n == "swiglu" else GRAY for n in names]
+    ax.bar(range(len(names)), vals, color=colors, yerr=[lo, hi], capsize=3, ecolor=INK)
+    for i, v in enumerate(vals):
+        ax.text(i, v + hi[i] + 0.006, f"{v:.3f}", ha="center", fontsize=9)
+    ax.axhline(base, color=BLUE, ls="--", lw=1)
+    ax.set_xticks(range(len(names)), [ACT_NAMES[n] for n in names], fontsize=10)
+    ax.set_ylim(4.3, 4.62)
+    ax.set_ylabel("验证损失（3 个种子，误差线为范围）")
+    ax.set_title("12 种前馈层激活：4 层、宽 128、600 步，参数量对齐（蓝色虚线为 SwiGLU）", fontsize=12)
+    ax.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, "本站 activation-lab.py --part compare：唐诗按字建模；门控激活隐藏层 344，不带门控的 512。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "act-compare.svg", "本站实验：12 种前馈层激活的验证损失",
+         "；".join(f"{ACT_NAMES[n].replace(chr(10), '')} {v:.3f}" for n, v in zip(names, vals)) + "。")
+
+
+def act_stability_plot():
+    q = load("activation-lab.json")["qwen"]
+    layers = list(range(24))
+    rows = q["layers"]
+    hmax = [max(r["amax"] for r in rows if r["layer"] == l) for l in layers]
+    resid = [max(r["resid"] for r in rows if r["layer"] == l) for l in layers]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.0, 4.9), gridspec_kw={"width_ratios": [1.35, 1]})
+    a1.plot(layers, hmax, "o-", color=RED, lw=2, label="前馈层 down 的输入 h，最大值")
+    a1.plot(layers, resid, "s--", color=BLUE, lw=1.5, label="该层之后的残差流，最大值")
+    a1.set_yscale("log")
+    a1.set_xlabel("层")
+    a1.set_ylabel("8 段文本里的最大绝对值（对数坐标）")
+    a1.set_title("Qwen2.5-0.5B：激活尖峰在第 2、3、21 层的第一个 token", fontsize=12)
+    a1.legend(fontsize=9.5)
+    a1.grid(alpha=0.25, which="both")
+    labels = ["原样", "截断 30", "截断 10\n（V4）", "截断 7", "SiTU\n平滑上限", "FP8\n整张量", "FP8\n每个 token", "FP8\n按通道"]
+    keys = ["base", "act:截断 30", "act:截断 10（DeepSeek-V4）", "act:截断 7（只截，不改门的形状）", "act:SiTU 平滑上限（4 / 25）",
+            "fp8:整张量一个缩放", "fp8:每个 token 一个缩放", "fp8:每个通道先缩放"]
+    vals = [q[k] for k in keys]
+    a2.bar(range(len(keys)), vals, color=[GRAY, TEAL, ORANGE, RED, PURPLE, BLUE, BLUE, TEAL])
+    for i, v in enumerate(vals):
+        a2.text(i, v + 1, f"{v:.1f}", ha="center", fontsize=9)
+    a2.axhline(q["base"], color=GRAY, ls="--", lw=1)
+    a2.set_xticks(range(len(keys)), labels, fontsize=9)
+    a2.set_ylim(60, 112)
+    a2.set_ylabel("困惑度（8 段验证集唐诗）")
+    a2.set_title("不重新训练，推理时改激活或量化 down 的输入", fontsize=12)
+    a2.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, "本站 activation-lab.py --part qwen：8 段、每段 256 个 token；截断只作用于推理，模型训练时没有截断。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "act-stability.svg", "本站实验：Qwen2.5-0.5B 的激活尖峰，以及推理时截断与 FP8 量化的代价",
+         f"左：第 2、3、21 层 down 输入的最大值为 {hmax[2]:.0f}、{hmax[3]:.0f}、{hmax[21]:.0f}，其余层在 7 到 211 之间；"
+         f"残差流最大值第 2 层后 812、第 3 层后约 1700，第 21 层后回落到约 80。右：困惑度原样 {vals[0]:.1f}，截断 30 为 {vals[1]:.1f}，"
+         f"截断 10 为 {vals[2]:.1f}，截断 7 为 {vals[3]:.1f}，SiTU 为 {vals[4]:.1f}；FP8 整张量 {vals[5]:.1f}、每个 token {vals[6]:.1f}、按通道 {vals[7]:.1f}。")
+
+
+def act_sparsity_plot():
+    d = load("activation-lab.json")
+    c, q = d["compare"], d["qwen"]
+    fig, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15.0, 4.8))
+    ps = [0, 0.5, 0.7, 0.9]
+    for n, col in [("swiglu", BLUE), ("relu2", TEAL), ("drelu", PURPLE), ("gelu", RED), ("xielu", ORANGE)]:
+        ys = [sum(x["curve"][str(p) if p else "0"] for x in c[n]["an"]) / 3 for p in ps]
+        a1.plot([p * 100 for p in ps], [y - ys[0] for y in ys], "o-", color=col, lw=2, label=ACT_NAMES[n])
+    a1.set_xlabel("每个 token 置零的比例（%）")
+    a1.set_ylabel("验证损失比不置零高多少")
+    a1.set_title("唐诗小模型：按幅值置零 down 的输入", fontsize=12)
+    a1.legend(fontsize=9.5)
+    a1.grid(alpha=0.25)
+    tp = [0.25, 0.4, 0.5, 0.6, 0.7, 0.8]
+    a2.plot([p * 100 for p in tp], [q[f"teal:{p}"] for p in tp], "o-", color=BLUE, lw=2, label="按 |h|（TEAL 式）")
+    cp = [0.25, 0.5, 0.7]
+    a2.plot([p * 100 for p in cp], [q[f"cats:{p}"] for p in cp], "s--", color=RED, lw=2, label="按 |SiLU(g)|（CATS 式）")
+    a2.axhline(q["base"], color=GRAY, ls="--", lw=1)
+    a2.set_yscale("log")
+    a2.set_xlabel("down 输入置零的比例（%）")
+    a2.set_ylabel("困惑度（对数坐标）")
+    a2.set_title("Qwen2.5-0.5B：按乘积还是按门置零", fontsize=12)
+    a2.legend(fontsize=9.5)
+    a2.grid(alpha=0.25, which="both")
+    Bs = [1, 4, 16, 64]
+    for n, kind, col, lab in [("relu2", "union_natural", TEAL, "ReLU²：自然的 0"), ("drelu", "union_natural", PURPLE, "dReLU：自然的 0"),
+                              ("swiglu", "union_p70", BLUE, "SwiGLU：按幅值留 30%")]:
+        a3.plot(Bs, [100 * sum(x[kind][str(B)] for x in c[n]["an"]) / 3 for B in Bs], "o-", color=col, lw=2, label="小模型 " + lab)
+    qB = [int(k) for k in q["union"]]
+    a3.plot(qB, [100 * q["union"][str(B)] for B in qB], "s--", color=RED, lw=2, label="Qwen：每个 token 置零 50%")
+    a3.set_xscale("log", base=2)
+    a3.set_xticks(qB, [str(b) for b in qB])
+    a3.set_ylim(0, 105)
+    a3.set_xlabel("同时处理的相邻 token 数 B")
+    a3.set_ylabel("down 矩阵要读的行（%）")
+    a3.set_title("batch 的墙：并起来很快就是全部", fontsize=12)
+    a3.legend(fontsize=9)
+    a3.grid(alpha=0.25)
+    fig.text(0.5, 0.005, "本站 activation-lab.py --part compare / --part qwen；小模型为 3 个种子的平均。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "act-sparsity.svg", "本站实验：按幅值置零的代价，以及同时处理多个 token 时要读的行",
+         "左：置零 70% 时 SwiGLU 的验证损失升 0.010，GELU 升 0.112，ReLU² 与 dReLU 几乎不变。"
+         f"中：Qwen 按 |h| 置零 25%、50%、70% 的困惑度为 {q['teal:0.25']:.1f}、{q['teal:0.5']:.1f}、{q['teal:0.7']:.1f}，"
+         f"按门置零为 {q['cats:0.25']:.1f}、{q['cats:0.5']:.1f}、{q['cats:0.7']:.1f}。"
+         "右：要读的行随 B 增加迅速接近 100%，Qwen 在 B = 4 时约 90%，B = 16 时 99.8%。")
+
+
+def act_figures():
+    configure()
+    act_compare_plot()
+    act_stability_plot()
+    act_sparsity_plot()
+
+
+FIGURES["act"] = act_figures
 
 
 if __name__ == "__main__":

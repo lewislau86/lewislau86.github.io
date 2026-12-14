@@ -382,14 +382,14 @@ def kurtosis(t):
 
 @torch.no_grad()
 def act_stats(model):
-    """down 输入 h 的统计（各层取平均或最大）：恰好为 0 的比例、峰度、最大值是中位数的多少倍；残差流的最大值。"""
+    """down 输入 h 的统计（各层取平均或最大）：恰好为 0 的比例、峰度、最大值是非零值中位数的多少倍；残差流的最大值/中位数。"""
     hs, resid = collect(model)
     a = [h.abs() for h in hs]
     return {
         "zero": mean([(h == 0).float().mean().item() for h in hs]),
         "kurt": mean([kurtosis(h) for h in hs]),
         "amax": max(x.max().item() for x in a),
-        "ratio": max((x.max() / x.median().clamp_min(1e-12)).item() for x in a),
+        "ratio": max((x.max() / x[x > 0].median()).item() for x in a),     # 中位数只取非零的值（ReLU 系一大半是 0）
         "resid_ratio": max((r.abs().max() / r.abs().median()).item() for r in resid),
     }
 
@@ -408,6 +408,22 @@ def alignment(model):
         ra, rc = amax.argsort().argsort().float(), cos.argsort().argsort().float()
         rho.append(torch.corrcoef(torch.stack([ra, rc]))[0, 1].item())
     return {"top_cos": mean(top), "median_cos": mean(med), "rho": mean(rho)}
+
+
+@torch.no_grad()
+def pre_stats(model):
+    """门控激活在“进激活之前”的门 g 和值 u：最大值，以及超过 7、10 的比例（gpt-oss、DeepSeek-V4 的截断线）。"""
+    gs, us = [], []
+    hooks = [b.ffn.gate.register_forward_hook(lambda m, i, o: gs.append(o)) for b in model.blocks]
+    hooks += [b.ffn.up.register_forward_hook(lambda m, i, o: us.append(o)) for b in model.blocks]
+    model.eval()
+    model(PROBE_X)
+    model.train()
+    for h in hooks:
+        h.remove()
+    g, u = torch.cat([x.flatten() for x in gs]), torch.cat([x.flatten() for x in us]).abs()
+    return {"gmax": g.max().item(), "umax": u.max().item(), "g7": (g > 7).float().mean().item(),
+            "u7": (u > 7).float().mean().item(), "g10": (g > 10).float().mean().item(), "u10": (u > 10).float().mean().item()}
 # endregion stats
 
 
@@ -447,13 +463,14 @@ def analyze(model):
     res = {**act_stats(model), "curve": sparsity_curve(model)}
     if model.c.act in GATED:
         res.update(alignment(model))
+        res.update(pre_stats(model))
     # 同时处理 B 个 token 时要读的行：自然的 0（ReLU 系）和按幅值留 30%（p = 0.7）两种口径
     res["union_natural"] = {B: mean([union_fraction(h != 0, B) for h in hs]) for B in (1, 4, 16, 64)}
     res["union_p70"] = {B: mean([union_fraction(keep_top(h, 0.7) != 0, B) for h in hs]) for B in (1, 4, 16, 64)}
     return res
 
 
-ANALYSIS_VERSION = 1
+ANALYSIS_VERSION = 3
 
 
 def analysis(key, model):
@@ -505,6 +522,12 @@ if want("compare"):
             a = rows[act]["an"]
             print(f"{NAMES[act]:22s}最大通道 {mean([x['top_cos'] for x in a]):.3f}   全部通道中位数 {mean([x['median_cos'] for x in a]):.3f}   "
                   f"秩相关 {mean([x['rho'] for x in a]):+.2f}")
+        print("\n门控激活在进激活之前：门 g 的最大值、|值 u| 的最大值，以及超过 7、10 的比例（3 个种子平均）")
+        for act in ["swiglu", "oai", "v4", "situ"]:
+            a = rows[act]["an"]
+            print(f"{NAMES[act]:22s}g 最大 {mean([x['gmax'] for x in a]):5.1f}  |u| 最大 {mean([x['umax'] for x in a]):5.1f}  "
+                  f"g>7 {mean([x['g7'] for x in a]):.4%}  |u|>7 {mean([x['u7'] for x in a]):.4%}  "
+                  f"g>10 {mean([x['g10'] for x in a]):.4%}  |u|>10 {mean([x['u10'] for x in a]):.4%}")
         export("compare", {k: {"val": v["val"], "params": v["params"], "an": v["an"]} for k, v in rows.items()})
 
 
@@ -522,7 +545,7 @@ if want("align"):
         return out
 
     traj = {}
-    for act in ["swiglu", "situ", "relu2"]:
+    for act in [a for a in ["swiglu", "situ", "relu2"] if not args.only or a in args.only.split(",")]:
         c = Cfg(act=act)
 
         def fn(c=c):
@@ -568,8 +591,8 @@ if want("qwen"):
         return x * cos + torch.cat([-x[..., HD // 2:], x[..., :HD // 2]], -1) * sin
 
     @torch.no_grad()
-    def qwen(ids, act=swiglu, hook=None, probe=None):
-        """返回每个位置预测下一个 token 的交叉熵。act(g, u) 换前馈层的激活；hook(l, h) 改第 l 层 down 的输入；
+    def qwen(ids, act=swiglu, hook=None, probe=None, layer_act=None):
+        """返回每个位置预测下一个 token 的交叉熵。act(g, u) 换前馈层的激活（layer_act(l, g, u) 可以逐层不同）；hook(l, h) 改第 l 层 down 的输入；
         probe 是列表时，按层收集 (g, u, h, 残差流)。"""
         T = ids.shape[0]
         x = W["model.embed_tokens.weight"][ids]
@@ -585,7 +608,7 @@ if want("qwen"):
             x = x + o @ W[p + "self_attn.o_proj.weight"].T
             h2 = rms(x, W[p + "post_attention_layernorm.weight"])
             g, u = h2 @ W[p + "mlp.gate_proj.weight"].T, h2 @ W[p + "mlp.up_proj.weight"].T
-            m = act(g, u)
+            m = layer_act(l, g, u) if layer_act is not None else act(g, u)
             if hook is not None:
                 m = hook(l, m)
             x = x + m @ W[p + "mlp.down_proj.weight"].T
@@ -652,6 +675,15 @@ if want("qwen"):
     for name, act in [("截断 7（只截，不改门的形状）", lambda g, u: swiglu_v4(g, u, 7.0)), ("截断 10（DeepSeek-V4）", swiglu_v4),
                       ("SiTU 平滑上限（4 / 25）", situ), ("截断 30", lambda g, u: swiglu_v4(g, u, 30.0))]:
         print(f"  {name:28s}困惑度 {ppl('act:' + name, act=act):.3f}")
+    # 截在 10 时被截掉的值大多在哪一层？分开截，看困惑度的上升来自哪里
+    print(f"  {'截断 10，只截最后一层':24s}困惑度 {ppl('layer:only23', layer_act=lambda l, g, u: swiglu_v4(g, u) if l == L - 1 else swiglu(g, u)):.3f}")
+    print(f"  {'截断 10，最后一层不截':24s}困惑度 {ppl('layer:not23', layer_act=lambda l, g, u: swiglu(g, u) if l == L - 1 else swiglu_v4(g, u)):.3f}")
+    print(f"  {'截断 10，只截第 2、3、21 层':22s}困惑度 {ppl('layer:spikes', layer_act=lambda l, g, u: swiglu_v4(g, u) if l in (2, 3, 21) else swiglu(g, u)):.3f}")
+    share = {}
+    for k in ("g10", "u10"):
+        tot = sum(r[k] for r in stats)
+        share[k] = sum(r[k] for r in stats if r["layer"] == L - 1) / tot
+    print(f"  超过 10 的值里，最后一层（第 {L - 1} 层）占：门 g {share['g10']:.0%}，值 u {share['u10']:.0%}")
     # endregion qwen-clamp
 
     # region qwen-fp8

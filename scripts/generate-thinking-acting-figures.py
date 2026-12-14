@@ -1894,7 +1894,7 @@ def hy_memory_agent_eval():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    attention = ["math", "flash", "flash2", "kv", "rope", "sink", "linear", "sparse", "hybrid", "kvc", "kvs", "heads", "numerics", "frontier", "arch"]
+    attention = ["math", "flash", "flash2", "kv", "rope", "sink", "linear", "sparse", "hybrid", "kvc", "kvs", "heads", "numerics", "frontier", "arch", "act"]
     parser.add_argument("--only", choices=["transformer", "agent-memory", "mindmem", "hy-memory", "gpt2", "scaling", "kaplan", "chinchilla", *attention])
     args = parser.parse_args()
     if args.only in (None, "transformer"):

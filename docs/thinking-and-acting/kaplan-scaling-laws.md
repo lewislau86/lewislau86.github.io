@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 4.2 章：Kaplan 2020——神经语言模型的规模定律
 
-[全书总览](./index.md) · [上一章：3.1 GPT-2](./gpt2.md) · 下一章：3.3 GPT-3（规划中） · [本专题：3.4 Chinchilla](./chinchilla.md)
+[全书总览](./index.md) · [上一章：4.1 GPT-2](./gpt2.md) · 下一章：4.3 GPT-3（规划中） · [本专题：4.4 Chinchilla](./chinchilla.md)
 
 ::: tip 本章学习目标
 读完后，你能说出这篇论文怎样从“损失是参数量、数据量、算力的幂律”一路推到“算力翻 10 倍，模型放大 5.4 倍、数据只放大 1.9 倍”，以及这条推理链依赖的四个前提；能读懂 L(N, D)、L(N, S)、临界批量这些公式各自管什么；能用论文的表 6 给 GPT-3 的算力配一个模型，并解释 §6.3 的“矛盾”为什么后来不成立了。
@@ -352,4 +352,4 @@ Kaplan 等人的论文把“越大越好”变成了可以计算的工程问题�
 - TinyLLM [第 24 章：缩放定律与算力预算](/tinyllm/scaling-laws)——6ND、IsoFLOP、嵌入记账的动手版本。
 - 本章代码：<a href="/thinking-and-acting/code/kaplan-scaling-laws.py" download>kaplan-scaling-laws.py</a>、<a href="/thinking-and-acting/code/scaling-law-lab.py" download>scaling-law-lab.py</a>（[在 GitHub 上查看](https://github.com/lewislau86/lewislau86.github.io/tree/master/docs/public/thinking-and-acting/code)）；论文常数转录在 `scripts/data/thinking-acting/kaplan-paper.json`，实验汇总在 `scripts/data/thinking-acting/scaling-law-lab.json`；配图脚本：`scripts/generate-thinking-acting-figures.py --only kaplan`。
 
-[返回全书总览](./index.md) · [上一章：3.1 GPT-2](./gpt2.md) · 下一章：3.3 GPT-3（规划中） · [本专题：3.4 Chinchilla](./chinchilla.md)
+[返回全书总览](./index.md) · [上一章：4.1 GPT-2](./gpt2.md) · 下一章：4.3 GPT-3（规划中） · [本专题：4.4 Chinchilla](./chinchilla.md)

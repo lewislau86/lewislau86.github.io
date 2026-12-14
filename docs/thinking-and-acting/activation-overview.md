@@ -32,7 +32,7 @@ pageClass: tinyllm-course
 | **DeepSeek-V4** | 2026-04 | `silu` + `swiglu_limit: 10.0` | 是 | 门的输入 ≤ 10，值截在 ±10，训练全程都开 |
 | **gpt-oss** | 2025-08 | `silu` + `swiglu_limit: 7.0` | 是 | 门是 $x\cdot\sigma(1.702x)$，门 ≤ 7，值截在 ±7 再加 1 |
 | **MiniMax-M3** | 2026-06 | `swigluoai`，α = 1.702，limit = 7 | 是 | 照搬 gpt-oss 的写法 |
-| **Step-3.5-Flash** | 2026-02 | `silu`，逐层 `swiglu_limits` | 是 | 只在最后两层截断，且截在 SiLU 之后 |
+| **Step-3.5-Flash** | 2026-02 | （代码写死 SiLU）逐层 `swiglu_limits` | 是 | 只在最后两层截断，且截在 SiLU 之后 |
 | Kimi K2 / K2.5、GLM-4.5–5.3、MiniMax-M2、ERNIE 4.5、OLMo 2/3、Phi-4、SmolLM3 | 2024–2026 | `silu` | 是 | 无截断字段 |
 | **Kimi K3 / K3.1、ERNIE 5.5 Flash** | 2026-06 → 2026-11 | `situ`，β = 4 / 25 | 是 | SiTU-GLU：用 $\beta\tanh(\cdot/\beta)$ 给门和值各加平滑上限 |
 | Gemma 2 / 3 / 4 | 2024-06 → 2026-03 | `gelu_pytorch_tanh` | 是（GeGLU） | Gemma 3n 的前 10 层另加统计 top-k，95% 置零 |
@@ -42,17 +42,17 @@ pageClass: tinyllm-course
 
 约 40 个模型里，绝大多数是 SwiGLU。例外分三类：Gemma 一直用 GeGLU；NVIDIA 的 Nemotron 系列和瑞士的 Apertus 用不带门控的激活（ReLU²、xIELU），为了参数量相同把隐藏层放宽；Motif 用了 PolyNorm。
 
-真正的新动向是加粗的那几行：**给 SwiGLU 的输出封顶**。2025 年的 gpt-oss 先用硬截断，2026 年的 DeepSeek-V4、MiniMax-M3、腾讯 Hy4 跟进（Hy4 的配置里也有 `swiglu_limit: 10.0`，但它的计算代码没能核实），Kimi K3 把硬截断换成了 tanh 的平滑上限。配置里没有截断字段，并不说明训练代码里没有，表里只能写“配置没有暴露”。
+真正的新动向是 gpt-oss、DeepSeek-V4、MiniMax-M3、Step-3.5、Kimi K3 这几行：**给 SwiGLU 的输出封顶**。2025 年的 gpt-oss 先用硬截断，2026 年的 DeepSeek-V4、MiniMax-M3、腾讯 Hy4 跟进（Hy4 的配置里也有 `swiglu_limit: 10.0`，但它的计算代码没能核实），Kimi K3 把硬截断换成了 tanh 的平滑上限。配置里没有截断字段，并不说明训练代码里没有，表里只能写“配置没有暴露”。
 
 ## 2. 为什么还有人研究
 
 “选哪个函数”的答案大体定了，研究转到三个问题上。
 
-**一是数值稳定。** SwiGLU 的输出是两个分支的乘积，$\text{SiLU}(g)\cdot u$。正半轴上 SiLU 近似线性，乘上另一个线性分支，当两者一起变大时输出按平方增长。Fishman 等（2024）在 7B 模型的 FP8 训练里看到，大约 2000 亿 token 之后，个别通道的门向量和值向量越来越对齐，输出冒出离群值，训练随之发散。gpt-oss、DeepSeek-V4、Kimi K3 的截断和平滑上限，都是在这条线上给出的工程答案；蚂蚁的 PowLU、MemGLU 则尝试从函数形状上改。第 3.1 章读这条线，并在 Qwen2.5-0.5B 上量离群值、试截断和 FP8。
+**一是数值稳定。** SwiGLU 的输出是两个分支的乘积，$\text{SiLU}(g)\cdot u$。正半轴上 SiLU 近似线性，乘上另一个线性分支，当两者一起变大时输出按平方增长。Fishman 等（2024）在 7B 模型的 FP8 训练里看到，在 1250 亿到 2100 亿 token 之间，个别通道的门向量和值向量迅速对齐，约 2000 亿 token 时输出冒出离群值，训练随之发散。gpt-oss、DeepSeek-V4、Kimi K3 的截断和平滑上限，都是在这条线上给出的工程答案；蚂蚁的 PowLU 和港城大等的 MemGLU 则尝试从函数形状上改。第 3.1 章读这条线，并在 Qwen2.5-0.5B 上量离群值、试截断和 FP8。
 
 **二是激活稀疏。** ReLU 系的激活会输出大量恰好为 0 的值，推理时可以跳过对应的计算；SiLU 只在 0 这一点为 0，SwiGLU 几乎没有真正的零。于是有了两条路：把激活换回 ReLU 系（ReLU Strikes Back、ReLU² Wins、Turbo Sparse 的 dReLU），或者不改模型、推理时按幅值把小的值置零（TEAL、Prox）。它们的加速都有一个共同的前提：一次只处理很少的 token。第 3.2 章读这条线，并量出 batch 变大时这堵墙在哪里。
 
-**三是新形态。** xIELU、PolyNorm、PowLU、SiTU 都报告了比 SwiGLU 低一点的损失或更平稳的训练，但几乎所有“胜出”都来自提出者自己，差距在 0.5% 到 2% 之间；唯一的大规模独立比较（NVIDIA 的 nGPT，10 亿到 300 亿参数）里，SwiGLU 反而比 ReLU² 低 0.4% 到 1%。另一边，“门”这个结构正在从前馈层扩散到注意力输出（Gated Attention，第 1.6 章）、线性注意力的遗忘门（第 1.7 章）和 MoE 的路由打分（第 2.3 章）。第 3.3 章在唐诗小模型上把 12 种前馈层激活放进同一个对照。
+**三是新形态。** xIELU、PolyNorm 报告了比 SwiGLU 低一点的损失，PowLU、SiTU 报告了更平稳的训练（SiTU 只与硬截断作了定性比较），但几乎所有“胜出”都来自提出者自己，差距在 0.5% 到 2% 之间；唯一的大规模独立比较（NVIDIA 的 nGPT，10 亿到 300 亿参数）里，SwiGLU 反而比 ReLU² 低 0.4% 到 1%。另一边，“门”这个结构正在从前馈层扩散到注意力输出（Gated Attention，第 1.6 章）、线性注意力的遗忘门（第 1.7 章）和 MoE 的路由打分（第 2.3 章）。第 3.3 章在唐诗小模型上把 12 种前馈层激活放进同一个对照。
 
 ## 3. 本专题读什么
 
@@ -87,7 +87,7 @@ pageClass: tinyllm-course
 
    <details><summary>参考答案</summary>
 
-   在核对的约 40 个模型里，前馈层仍以 SwiGLU 为主，换成其他函数的只有少数几家，而且这些替换早在 2024 年以前就定下了（Gemma 的 GeGLU、Nemotron 的 ReLU²）。新出现的改动集中在 SwiGLU 本身：gpt-oss（2025）、DeepSeek-V4（2026）、MiniMax-M3、Step-3.5 加硬截断，Kimi K3 和 ERNIE 5.5 用平滑上限。它们针对的是同一个问题：两个分支相乘让输出按平方增长，长时间、低精度训练时会冒出离群值。
+   在核对的约 40 个模型里，前馈层仍以 SwiGLU 为主，换成其他函数的只有少数几家，其中 Gemma 的 GeGLU、Nemotron 的 ReLU² 在 2024 年初就已定下，Apertus、Motif 是 2025 年少数小厂的选择。新出现的改动集中在 SwiGLU 本身：gpt-oss（2025）、DeepSeek-V4（2026）、MiniMax-M3、Step-3.5 加硬截断，Kimi K3 和 ERNIE 5.5 用平滑上限。它们针对的是同一个问题：两个分支相乘让输出按平方增长，长时间、低精度训练时会冒出离群值。
 
    </details>
 

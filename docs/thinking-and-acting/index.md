@@ -52,9 +52,9 @@ description: 从 Transformer 到自我进化 Agent 的论文研读。
 只看 2024 年以后的工作：SwiGLU 成为默认之后，研究转向它平方增长的正尾怎样在长时间、低精度训练里制造离群值（截断与平滑上限），能不能利用激活里的零跳过计算，以及新形态到底赢了多少。旧的激活函数史只在需要时一笔带过。
 
 - [3.0 · 激活函数导读：SwiGLU 之后还剩什么问题](./activation-overview.md)（已成文）：逐个核对约 40 个模型的配置文件，例外只有 GeGLU、ReLU²、xIELU、PolyNorm；2025–2026 年真正的新动向是给 SwiGLU 封顶；三条研究线与本专题的阅读路线
-- [3.1 · 正尾与离群值：Smooth-SwiGLU、截断与平滑上限](./activation-stability.md)（已成文）
-- [3.2 · 激活稀疏：真正的零、按幅值置零与 batch 的墙](./activation-sparsity.md)（已成文）
-- [3.3 · 新形态与门控的去处：xIELU、PolyNorm、PowLU 与 SiTU](./activation-new-forms.md)（已成文）
+- [3.1 · 正尾与离群值：Smooth-SwiGLU、截断与平滑上限](./activation-stability.md)（已成文）：两个线性分支相乘为什么按平方增长、训练为什么让门和值对齐；残差流的巨大激活与前馈层的激活尖峰；Smooth-SwiGLU、gpt-oss 与 DeepSeek-V4 的截断、Kimi K3 的平滑上限、PowLU；在 Qwen2.5-0.5B 上量出第 2、3、21 层第一个 token 的尖峰，推理时补截断，截在 10 困惑度升 7%，几乎全来自那三层
+- [3.2 · 激活稀疏：真正的零、按幅值置零与 batch 的墙](./activation-sparsity.md)（已成文）：换回 ReLU 系（ReLU Strikes Back、ProSparse、Turbo Sparse）与不训练的按幅值置零（TEAL、Prox），各篇“快几倍”的口径；SwiGLU 的重尾为什么比 GELU 经得起置零；Qwen 上每个 token 只需读一半的行，4 个 token 一起就要读九成
+- [3.3 · 新形态与门控的去处：xIELU、PolyNorm、PowLU 与 SiTU](./activation-new-forms.md)（已成文）：新激活报告的收益与谁在用，唯一的大规模独立比较（nGPT：SwiGLU 胜 ReLU² 0.4%–1%）；12 种激活、每种 3 个种子的参数对齐对照；门控向注意力输出、遗忘门和路由打分扩散
 
 ## 专题四 · Scaling Law 与规模化
 

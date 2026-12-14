@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 2.5 章：最新架构与未来方向——2026 年的旗舰模型在押什么
 
-[全书总览](./index.md) · 上一章：[2.4 输入输出与训练目标](./io-and-objectives.md) · 下一章：[专题四：4.0 Scaling Law 导读](./scaling-law-overview.md)
+[全书总览](./index.md) · 上一章：[2.4 输入输出与训练目标](./io-and-objectives.md) · 下一章：[专题三：3.0 激活函数导读](./activation-overview.md)
 
 ::: tip 本章学习目标
 读完后，你能读懂 2026 年一个旗舰开源模型的架构说明：注意力用的是哪一种、残差流有没有改、前馈层是怎样的 MoE、有没有 MTP，并把每一项对应到本书的章节；能说出几条前沿方向（循环深度、按 token 分配计算、字节级输入、扩散生成、测试时训练）目前的证据停在哪个规模；还能用几条标准判断一个新的架构改动有没有可能进入生产。
@@ -118,4 +118,4 @@ Mixture-of-Depths（DeepMind，2024）让每个块只处理一部分 token，其
 - Raposo 等，[Mixture-of-Depths](https://arxiv.org/abs/2404.02258)，2024。
 - 本专题与专题一的各章，以及它们的参考资料。
 
-[返回全书总览](./index.md) · 上一章：[2.4 输入输出与训练目标](./io-and-objectives.md) · 下一章：[专题四：4.0 Scaling Law 导读](./scaling-law-overview.md)
+[返回全书总览](./index.md) · 上一章：[2.4 输入输出与训练目标](./io-and-objectives.md) · 下一章：[专题三：3.0 激活函数导读](./activation-overview.md)
