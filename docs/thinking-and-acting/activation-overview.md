@@ -18,7 +18,7 @@ pageClass: tinyllm-course
 
 <ThinkingActingMap :active="2" label="本章：3.0 激活函数导读" />
 
-前馈层占了 Transformer 大约三分之二的参数，激活函数是它唯一的非线性。2017 年的原版用 ReLU，GPT 和 BERT 换成 GELU，2020 年 Shazeer 的门控变体（第 2.1 章）之后，PaLM、LLaMA 把 SwiGLU 定成了默认。到 2026 年，“该用哪个激活函数”已经很少有人当作主问题来研究。这一专题只看 2024 年以后的工作，旧的历史只在需要时一笔带过。
+前馈层占了 Transformer 大约三分之二的参数，激活函数是它唯一的非线性。2017 年的原版用 ReLU，GPT 和 BERT 换成 GELU，2020 年 Shazeer 的门控变体（[第 2.1 章](./block-evolution.md)）之后，PaLM、LLaMA 把 SwiGLU 定成了默认。到 2026 年，“该用哪个激活函数”已经很少有人当作主问题来研究。这一专题只看 2024 年以后的工作，旧的历史只在需要时一笔带过。
 
 ## 1. 今天的模型实际用什么
 
@@ -27,7 +27,7 @@ pageClass: tinyllm-course
 | 模型 | 日期 | 配置里的激活 | 门控 | 特别之处 |
 | --- | --- | --- | --- | --- |
 | Llama 3.1 / Llama 4 | 2024-07 / 2025-04 | `silu` | 是 | — |
-| Qwen3 / Qwen3.5 / Qwen4-35B-A3B | 2025-04 → 2026-12 | `silu` | 是 | Qwen3.5 起注意力输出加 sigmoid 门（第 1.6 章） |
+| Qwen3 / Qwen3.5 / Qwen4-35B-A3B | 2025-04 → 2026-12 | `silu` | 是 | Qwen3.5 起注意力输出加 sigmoid 门（[第 1.6 章](./attention-sink-gating.md)） |
 | DeepSeek-V3 / V3.2 | 2024-12 / 2025-12 | `silu` | 是 | 无截断 |
 | **DeepSeek-V4** | 2026-04 | `silu` + `swiglu_limit: 10.0` | 是 | 门的输入 ≤ 10，值截在 ±10，训练全程都开 |
 | **gpt-oss** | 2025-08 | `silu` + `swiglu_limit: 7.0` | 是 | 门是 $x\cdot\sigma(1.702x)$，门 ≤ 7，值截在 ±7 再加 1 |
@@ -48,11 +48,11 @@ pageClass: tinyllm-course
 
 “选哪个函数”的答案大体定了，研究转到三个问题上。
 
-**一是数值稳定。** SwiGLU 的输出是两个分支的乘积，$\text{SiLU}(g)\cdot u$。正半轴上 SiLU 近似线性，乘上另一个线性分支，当两者一起变大时输出按平方增长。Fishman 等（2024）在 7B 模型的 FP8 训练里看到，在 1250 亿到 2100 亿 token 之间，个别通道的门向量和值向量迅速对齐，约 2000 亿 token 时输出冒出离群值，训练随之发散。gpt-oss、DeepSeek-V4、Kimi K3 的截断和平滑上限，都是在这条线上给出的工程答案；蚂蚁的 PowLU 和港城大等的 MemGLU 则尝试从函数形状上改。第 3.1 章读这条线，并在 Qwen2.5-0.5B 上量离群值、试截断和 FP8。
+**一是数值稳定。** SwiGLU 的输出是两个分支的乘积，$\text{SiLU}(g)\cdot u$。正半轴上 SiLU 近似线性，乘上另一个线性分支，当两者一起变大时输出按平方增长。Fishman 等（2024）在 7B 模型的 FP8 训练里看到，在 1250 亿到 2100 亿 token 之间，个别通道的门向量和值向量迅速对齐，约 2000 亿 token 时输出冒出离群值，训练随之发散。gpt-oss、DeepSeek-V4、Kimi K3 的截断和平滑上限，都是在这条线上给出的工程答案；蚂蚁的 PowLU 和港城大等的 MemGLU 则尝试从函数形状上改。[第 3.1 章](./activation-stability.md)读这条线，并在 Qwen2.5-0.5B 上量离群值、试截断和 FP8。
 
-**二是激活稀疏。** ReLU 系的激活会输出大量恰好为 0 的值，推理时可以跳过对应的计算；SiLU 只在 0 这一点为 0，SwiGLU 几乎没有真正的零。于是有了两条路：把激活换回 ReLU 系（ReLU Strikes Back、ReLU² Wins、Turbo Sparse 的 dReLU），或者不改模型、推理时按幅值把小的值置零（TEAL、Prox）。它们的加速都有一个共同的前提：一次只处理很少的 token。第 3.2 章读这条线，并量出 batch 变大时这堵墙在哪里。
+**二是激活稀疏。** ReLU 系的激活会输出大量恰好为 0 的值，推理时可以跳过对应的计算；SiLU 只在 0 这一点为 0，SwiGLU 几乎没有真正的零。于是有了两条路：把激活换回 ReLU 系（ReLU Strikes Back、ReLU² Wins、Turbo Sparse 的 dReLU），或者不改模型、推理时按幅值把小的值置零（TEAL、Prox）。它们的加速都有一个共同的前提：一次只处理很少的 token。[第 3.2 章](./activation-sparsity.md)读这条线，并量出 batch 变大时这堵墙在哪里。
 
-**三是新形态。** xIELU、PolyNorm 报告了比 SwiGLU 低一点的损失，PowLU、SiTU 报告了更平稳的训练（SiTU 只与硬截断作了定性比较），但几乎所有“胜出”都来自提出者自己，差距在 0.5% 到 2% 之间；唯一的大规模独立比较（NVIDIA 的 nGPT，10 亿到 300 亿参数）里，SwiGLU 反而比 ReLU² 低 0.4% 到 1%。另一边，“门”这个结构正在从前馈层扩散到注意力输出（Gated Attention，第 1.6 章）、线性注意力的遗忘门（第 1.7 章）和 MoE 的路由打分（第 2.3 章）。第 3.3 章在唐诗小模型上把 12 种前馈层激活放进同一个对照。
+**三是新形态。** xIELU、PolyNorm 报告了比 SwiGLU 低一点的损失，PowLU、SiTU 报告了更平稳的训练（SiTU 只与硬截断作了定性比较），但几乎所有“胜出”都来自提出者自己，差距在 0.5% 到 2% 之间；唯一的大规模独立比较（NVIDIA 的 nGPT，10 亿到 300 亿参数）里，SwiGLU 反而比 ReLU² 低 0.4% 到 1%。另一边，“门”这个结构正在从前馈层扩散到注意力输出（Gated Attention，[第 1.6 章](./attention-sink-gating.md)）、线性注意力的遗忘门（[第 1.7 章](./linear-attention.md)）和 MoE 的路由打分（[第 2.3 章](./moe-architecture.md)）。[第 3.3 章](./activation-new-forms.md)在唐诗小模型上把 12 种前馈层激活放进同一个对照。
 
 ## 3. 本专题读什么
 
@@ -93,7 +93,7 @@ pageClass: tinyllm-course
 
 ## 参考资料
 
-- Shazeer，[GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202)，2020（第 2.1 章）。
+- Shazeer，[GLU Variants Improve Transformer](https://arxiv.org/abs/2002.05202)，2020（[第 2.1 章](./block-evolution.md)）。
 - Fishman 等，[Scaling FP8 training to trillion-token LLMs](https://arxiv.org/abs/2409.12517)，ICLR 2025。
 - OpenAI，[gpt-oss-120b & gpt-oss-20b Model Card](https://arxiv.org/abs/2508.10925)，2025，§2.2 脚注 1；参考实现 [gpt_oss/torch/model.py](https://github.com/openai/gpt-oss/blob/main/gpt_oss/torch/model.py)。
 - DeepSeek-AI，[DeepSeek-V4](https://arxiv.org/abs/2606.19348)，2026，§4.2.3。
