@@ -1,0 +1,140 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region python-1
+import numpy as np
+from gguf import dequantize, GGMLQuantizationType
+from gguf.quants import Q4_K
+
+QK_K = 256
+
+def get_scale_min_k4(j, scales):
+    """从 scales[12] 解出第 j 个子块的 6-bit 尺度与 6-bit 最小值。"""
+    if j < 4:
+        sc = scales[j] & 63
+        m  = scales[j + 4] & 63
+    else:
+        sc = (scales[j + 4] & 0xF) | ((scales[j - 4] >> 6) << 4)
+        m  = (scales[j + 4] >> 4) | ((scales[j]     >> 6) << 4)
+    return sc, m
+
+def dequantize_q4_k_manual(block: bytes) -> np.ndarray:
+    """手写的 Q4_K 反量化参考实现（对照 llama.cpp dequantize_row_q4_K）。"""
+    assert len(block) == 144
+    d    = np.frombuffer(block[0:2],  dtype='<e')[0].astype(np.float32)
+    dmin = np.frombuffer(block[2:4],  dtype='<e')[0].astype(np.float32)
+    scales = np.frombuffer(block[4:16], dtype=np.uint8)
+    qs     = np.frombuffer(block[16:144], dtype=np.uint8)
+
+    y = np.zeros(QK_K, dtype=np.float32)
+    is_ = 0
+    for j in range(0, QK_K, 64):          # 每 64 值一组，对应两个子块
+        sc, m = get_scale_min_k4(is_ + 0, scales)
+        d1, m1 = d * sc, dmin * m
+        sc, m = get_scale_min_k4(is_ + 1, scales)
+        d2, m2 = d * sc, dmin * m
+
+        g = (j // 64) * 32                # 本组在 qs 中的起始位置
+        lo = qs[g:g+32] & 0x0F            # 低半字节 → 子块 is
+        hi = qs[g:g+32] >> 4              # 高半字节 → 子块 is+1
+        y[j:j+32]    = d1 * lo.astype(np.float32) - m1
+        y[j+32:j+64] = d2 * hi.astype(np.float32) - m2
+        is_ += 2
+    return y
+
+def cross_check_q4_k(n_blocks: int = 8, seed: int = 0):
+    rng = np.random.default_rng(seed)
+    x = rng.standard_normal(QK_K * n_blocks).astype(np.float32)
+
+    # 量化端：用 gguf-py 生成合法的 Q4_K 字节
+    packed = Q4_K.quantize(x)             # shape: (n_blocks*144,) uint8
+
+    # 路径 A：我们手写的反量化
+    y_manual = np.concatenate([
+        dequantize_q4_k_manual(bytes(packed[i*144:(i+1)*144]))
+        for i in range(n_blocks)])
+
+    # 路径 B：gguf-py 生态参考反量化
+    y_py = dequantize(packed, GGMLQuantizationType.Q4_K)
+
+    diff = np.abs(y_manual - y_py)
+    print("最大绝对差:", diff.max())
+    print("完全一致:", np.array_equal(y_manual, y_py))
+    return y_manual, y_py
+# endregion python-1
+
+# region python-2
+import numpy as np
+
+def error_metrics(x: np.ndarray, x_hat: np.ndarray):
+    max_abs = np.max(np.abs(x - x_hat))
+    rel_l2  = np.linalg.norm(x - x_hat) / np.linalg.norm(x)
+    return max_abs, rel_l2
+# endregion python-2
+
+# region cpp-3
+#include <vector>
+#include <cmath>
+#include <algorithm>
+
+// 返回 {max_abs, rel_l2}
+std::pair<float, float> error_metrics(const std::vector<float> & x,
+                                      const std::vector<float> & x_hat) {
+    float max_abs = 0.0f;
+    double err_sq = 0.0, x_sq = 0.0;
+    for (size_t i = 0; i < x.size(); ++i) {
+        float e = std::fabs(x[i] - x_hat[i]);
+        max_abs = std::max(max_abs, e);
+        err_sq += (double)e * e;
+        x_sq   += (double)x[i] * x[i];
+    }
+    return {max_abs, (float)(std::sqrt(err_sq) / std::sqrt(x_sq))};
+}
+# endregion cpp-3
+
+# region csharp-4
+using System;
+using System.Linq;
+
+static (float maxAbs, float relL2) ErrorMetrics(float[] x, float[] xHat)
+{
+    float maxAbs = 0f;
+    double errSq = 0, xSq = 0;
+    for (int i = 0; i < x.Length; i++)
+    {
+        float e = Math.Abs(x[i] - xHat[i]);
+        maxAbs = Math.Max(maxAbs, e);
+        errSq += (double)e * e;
+        xSq   += (double)x[i] * x[i];
+    }
+    return (maxAbs, (float)(Math.Sqrt(errSq) / Math.Sqrt(xSq)));
+}
+# endregion csharp-4
+
+# region bash-5
+# 在测试语料上测 PPL
+./llama-perplexity -m model-q4_k_m.gguf -f wiki.test.raw -c 512
+# endregion bash-5
+
+# region bash-6
+# 对比量化模型与 F16 参考模型的 KL 散度
+./llama-perplexity -m model-q4_k_m.gguf \
+    -f wiki.test.raw -c 512 \
+    --kl-divergence-base model-f16.gguf
+# endregion bash-6
+
+# region python-7
+def check_stq_patterns(qs_index: np.ndarray, sign_bits: np.ndarray):
+    """STQ1_0：断言每 4 值组恰好一个零（3:4 模式）。"""
+    for idx, sgn in zip(qs_index, sign_bits):
+        pos   = idx >> 3            # 3 bit：哪个位置是零
+        signs = idx & 0x7           # 3 bit：其余三值的符号
+        zero_at = [pos == k for k in range(4)]
+        if sum(zero_at) != 1:
+            raise ValueError(f"3:4 模式被破坏：{idx} 产生 {sum(zero_at)} 个零")
+        # 其余位置非零
+        for k in range(4):
+            if not zero_at[k] and not (signs >> (k - (1 if k > pos else 0))) & 1 in (0, 1):
+                ...  # 具体符号位分布以第 13 章的格式定义为准
+# endregion python-7

@@ -1,0 +1,381 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region python-1
+import numpy as np
+
+def uniform_quantize(x, levels):
+    xmin, xmax = x.min(), x.max()
+    d = (xmax - xmin) / (levels - 1)
+    q = np.clip(np.round((x - xmin) / d), 0, levels - 1)
+    return q, d * q.astype(np.float64) + xmin
+
+rng = np.random.default_rng(0)
+x = np.concatenate([rng.normal(0, 0.01, 30), rng.normal(0, 0.1, 20), [0.9, -0.7]]).astype(np.float64)
+
+_, xhat = uniform_quantize(x, 4)          # 2-bit → 4 级
+mse = ((x - xhat) ** 2).mean()
+unique = np.unique(xhat)
+print(f"重建 MSE = {mse:.6f}")
+print(f"只有 {len(unique)} 个不同重建值，大部分小权重被抹平：")
+print(np.round(np.unique(xhat), 4))
+# endregion python-1
+
+# region cpp-2
+#include <cmath>
+#include <vector>
+#include <algorithm>
+
+struct Hists { double mse = 0; int n_levels = 0; };
+
+Hists uniform_quantize_2bit(const std::vector<double>& x) {
+    auto [lo, hi] = std::minmax_element(x.begin(), x.end());
+    const double xmin = *lo, xmax = *hi;
+    const double d = (xmax - xmin) / 3.0;      // 4 个码字
+    double mse = 0;
+    std::vector<double> recon;
+    for (double v : x) {
+        int q = std::clamp((int)std::round((v - xmin) / d), 0, 3);
+        recon.push_back(d * q + xmin);
+        mse += (v - recon.back()) * (v - recon.back());
+    }
+    mse /= x.size();
+    std::sort(recon.begin(), recon.end());
+    recon.erase(std::unique(recon.begin(), recon.end()), recon.end());
+    return { mse, (int)recon.size() };
+}
+# endregion cpp-2
+
+# region csharp-3
+using System;
+using System.Linq;
+
+double[] x = new double[52]; /* 用 30+20+2 个样例行填充，见 Python 版本 */
+double xmin = x.Min(), xmax = x.Max();
+double d = (xmax - xmin) / 3.0;
+double mse = 0;
+var recon = new double[x.Length];
+for (int i = 0; i < x.Length; i++)
+{
+    int q = Math.Clamp((int)Math.Round((x[i] - xmin) / d), 0, 3);
+    recon[i] = d * q + xmin;
+    mse += (x[i] - recon[i]) * (x[i] - recon[i]);
+}
+mse /= x.Length;
+Console.WriteLine($"MSE={mse:F6} distinct={recon.Distinct().Count()}");
+# endregion csharp-3
+
+# region bash-4
+# 用一个 F16 模型 + 一段校准文本，生成 imatrix 文件
+./llama-imatrix -m model-f16.gguf -f calibration-data.txt -ngl 99 -o imatrix.dat
+# endregion bash-4
+
+# region c-5
+size_t quantize_q4_K(const float * src, void * dst, int64_t nrow, int64_t n_per_row,
+                     const float * quant_weights);
+# endregion c-5
+
+# region c-6
+// quantize_row_q4_K_impl 中的加权误差估计示意
+const float * qw = quant_weights + QK_K*i + 32*j;          // 当前 32 值子块的权重
+for (int l = 0; l < 32; ++l)
+    weights[l] = qw[l] * sqrtf(sigma2 + x[32*j + l]*x[32*j + l]);
+# endregion c-6
+
+# region c-7
+// ggml-common.h（片段，完整 2048 项）
+GGML_TABLE_BEGIN(uint64_t, iq1s_grid, NGRID_IQ1S)   // NGRID_IQ1S = 2048
+    0xffffffffffffffff, 0xffffffffffffff01, 0xffffffffffff0000, 0xffffffffffff01ff,
+    // ...
+GGML_TABLE_END()
+# endregion c-7
+
+# region cpp-8
+// QK_K = 256
+typedef struct {
+    ggml_half  d;            // 2 字节：FP16 全局尺度
+    uint8_t    qs[QK_K/8];   // 32 字节：4×8 个 8-bit 索引低半
+    uint16_t   qh[QK_K/32];  // 16 字节：8 组 × uint16 参数（高 bit 的逆）
+} block_iq1_s;
+static_assert(sizeof(block_iq1_s) == sizeof(ggml_half) + QK_K/8 + QK_K/16,
+              "wrong iq1_s block size/padding");
+# endregion cpp-8
+
+# region cpp-9
+#include <cstdint>
+#include <cmath>
+
+#define QK_K 256
+#define IQ1S_DELTA 0.125f
+
+// 2048 项网格（片段），真实实现是编译期常量表
+static const uint64_t iq1s_grid[2048] = { /* ... */ };
+
+void dequantize_row_iq1_s(const block_iq1_s * x, float * y, int64_t k) {
+    assert(k % QK_K == 0);
+    const int64_t nb = k / QK_K;
+    for (int64_t i = 0; i < nb; i++) {
+        const float d = GGML_FP16_TO_FP32(x[i].d);
+        const uint8_t  * qs = x[i].qs;
+        const uint16_t * qh = x[i].qh;
+
+        for (int ib = 0; ib < QK_K/32; ++ib) {            // 8 个 32 值组
+            const float dl    = d * (2 * ((qh[ib] >> 12) & 7) + 1); // (2k+1)*d
+            const float delta = (qh[ib] & 0x8000) ? -IQ1S_DELTA : IQ1S_DELTA;
+
+            for (int l = 0; l < 4; ++l) {                  // 每组的 4 个 8 值片段
+                const int8_t * grid = (const int8_t *)(iq1s_grid +
+                    (qs[l] | (((qh[ib] >> 3*l) & 7) << 8)));  // 11-bit 索引
+                for (int j = 0; j < 8; ++j) {
+                    y[j] = dl * (grid[j] + delta);          // 查表 + delta
+                }
+                y += 8;
+            }
+            qs += 4;
+        }
+    }
+}
+# endregion cpp-9
+
+# region csharp-10
+using System;
+using System.Runtime.InteropServices;
+
+public static class IQ1S
+{
+    public const int QK_K = 256;
+    public const float IQ1S_DELTA = 0.125f;
+    static readonly ulong[] Grid = { /* 2048 项，片段 */ };
+
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    public unsafe struct BlockIq1S
+    {
+        public ushort d;                 // FP16 位模式
+        public fixed byte qs[QK_K / 8];
+        public fixed ushort qh[QK_K / 32];
+    }
+
+    public static unsafe void DequantizeRow(BlockIq1S* x, float* y, int k)
+    {
+        int nb = k / QK_K;
+        for (int i = 0; i < nb; i++)
+        {
+            float d = (float)BitConverter.UInt16BitsToHalf(x[i].d);
+            for (int ib = 0; ib < QK_K / 32; ib++)
+            {
+                ushort qh = x[i].qh[ib];
+                float dl = d * (2 * ((qh >> 12) & 7) + 1);
+                float delta = (qh & 0x8000) != 0 ? -IQ1S_DELTA : IQ1S_DELTA;
+                for (int l = 0; l < 4; l++)
+                {
+                    int idx = x[i].qs[ib * 4 + l] | (((qh >> (3 * l)) & 7) << 8);
+                    long bits = (long)Grid[idx];         // 取回 8 值模板
+                    for (int j = 0; j < 8; j++)
+                    {
+                        sbyte gv = (sbyte)(bits >> (8 * j)); // 逐字节解出 int8
+                        y[j] = dl * (gv + delta);
+                    }
+                    y += 8;
+                }
+            }
+        }
+    }
+}
+# endregion csharp-10
+
+# region python-11
+import struct
+
+QK_K = 256
+IQ1S_DELTA = 0.125
+
+# 与 ggml-common.h 一致的前 4 项（示意；全表 2048 项）
+iq1s_grid = [
+    0xFFFFFFFFFFFFFFFF, 0xFFFFFFFFFFFFFF01,
+    0xFFFFFFFFFFFF0000, 0xFFFFFFFFFFFF01FF,
+]
+
+def _grid_signed(idx: int) -> list[int]:
+    bits = iq1s_grid[idx]
+    return [v if v < 0x80 else v - 256          # int8 解释：位模式 → 有符号
+            for v in ((bits >> (8 * j)) & 0xFF for j in range(8))]
+
+def dequantize_row_iq1_s(data: bytes, k: int) -> list[float]:
+    """data: 一个超级块的 50 字节；k: 元素总数（256 的倍数）。"""
+    assert k % QK_K == 0
+    nb = k // QK_K
+    y: list[float] = []
+
+    for i in range(nb):
+        base = i * 50
+        d  = struct.unpack_from('<e', data, base)[0]                  # FP16 尺度
+        qs = data[base + 2 : base + 2 + QK_K // 8]                    # 32 字节
+        qh = struct.unpack_from('<8H', data, base + 2 + QK_K // 8)    # 8×uint16
+
+        for ib in range(QK_K // 32):
+            dl    = d * (2 * ((qh[ib] >> 12) & 7) + 1)
+            delta = -IQ1S_DELTA if (qh[ib] & 0x8000) else IQ1S_DELTA
+            for l in range(4):
+                idx = qs[4 * ib + l] | (((qh[ib] >> (3 * l)) & 7) << 8)
+                grid = _grid_signed(idx)
+                for j in range(8):
+                    y.append(dl * (grid[j] + delta))
+    return y
+# endregion python-11
+
+# region python-12
+blob = struct.pack('<e', 1.0) + b'\x01' + b'\x00' * 31 + b'\x00' * 16
+y = dequantize_row_iq1_s(blob, QK_K)
+
+# 推理推导：
+#   d=1.0, qh 全 0 → 每组 dl = 1*(2*0+1) = 1，delta = +0.125
+#   第 0 组 l=0：idx = 1 | 0 = 1 → grid[1] = 0xFFFFFFFFFFFFFF01
+#   展开 = [1, -1, -1, -1, -1, -1, -1, -1]
+#   → 前 8 值 = 1*(grid[j] + 0.125) = [1.125, -0.875 × 7]
+#   其余所有片段 idx = 0 → grid = [-1 × 8] → 全 = -0.875
+assert round(y[0], 4)  == 1.125
+assert set(round(v, 4) for v in y[1:8]) == {round(-0.875, 4)}
+assert set(round(v, 4) for v in y[8:256]) == {round(-0.875, 4)}
+print("IQ1_S 手工字节验证通过，前 8 值:", [round(v, 3) for v in y[:8]])
+# endregion python-12
+
+# region cpp-13
+void dequantize_row_iq2_xxs(const block_iq2_xxs * x, float * y, int64_t k) {
+    assert(k % QK_K == 0);
+    const int64_t nb = k / QK_K;
+    uint32_t aux32[2];
+    const uint8_t * aux8 = (const uint8_t *)aux32;   // 同一个 8 字节的字节视图
+    for (int64_t i = 0; i < nb; i++) {
+        const float d = GGML_FP16_TO_FP32(x[i].d);
+        for (int ib32 = 0; ib32 < QK_K/32; ++ib32) {
+            memcpy(aux32, x[i].qs + 4*ib32, 2*sizeof(uint32_t));   // 8 字节读入
+            const float db = d * (0.5f + (aux32[1] >> 28)) * 0.25f;  // 高 4 位粗尺度
+            for (int l = 0; l < 4; ++l) {
+                const uint8_t * grid = (const uint8_t *)(iq2xxs_grid + aux8[l]);  // 逐个字节
+                const uint8_t signs = ksigns_iq2xs[(aux32[1] >> 7*l) & 127];
+                for (int j = 0; j < 8; ++j)
+                    y[j] = db * grid[j] * (signs & kmask_iq2xs[j] ? -1.f : 1.f);
+                y += 8;
+            }
+        }
+    }
+}
+# endregion cpp-13
+
+# region csharp-14
+for (int ib32 = 0; ib32 < QK_K / 32; ib32++)
+{
+    // 该组的 8 字节：前 4 字节是 4 个 8-bit 网格索引，后 4 字节是参数
+    uint a0 = (uint)(x[i].qs[ib32 * 4 + 0]) | ((uint)x[i].qs[ib32 * 4 + 1] << 16);
+    uint a1 = (uint)(x[i].qs[ib32 * 4 + 2]) | ((uint)x[i].qs[ib32 * 4 + 3] << 16);
+    float db = d * (0.5f + (a1 >> 28)) * 0.25f;          // 高 4 位粗尺度
+    for (int l = 0; l < 4; l++)
+    {
+        byte gc = (byte)(a0 >> (8 * l));                 // 每字节一个 8-bit 索引
+        byte sg = KSigns[(a1 >> (7 * l)) & 127];
+        for (int j = 0; j < 8; j++)
+            y[j] = db * Grid[gc][j] * ((sg >> j) % 2 == 1 ? -1.0f : 1.0f);
+        y += 8;
+    }
+}
+# endregion csharp-14
+
+# region python-15
+# 每 32 值组：读 8 字节参数，db 从高 4 位出
+hi = struct.unpack_from('<I', qs_bytes, 4*ib32 + 4)[0]          # 组参数
+db = d * (0.5 + (hi >> 28)) * 0.25
+for l in range(4):
+    idx  = qs_bytes[4*ib32 + l]                                  # 8-bit 网格索引
+    signs = KSIGNS[(hi >> (7*l)) & 127]                          # 7-bit 符号表
+    row  = [db * g * (1 if signs & (1 << j) else -1)             # 符号逐位施加
+            for j, g in enumerate(_grid_signed(idx))]
+    y.extend(row)
+# endregion python-15
+
+# region cpp-16
+void dequantize_row_iq3_xxs(const block_iq3_xxs * x, float * y, int64_t k) {
+    assert(k % QK_K == 0);
+    const int64_t nb = k / QK_K;
+    uint32_t aux32;
+    for (int64_t i = 0; i < nb; i++) {
+        const float d = GGML_FP16_TO_FP32(x[i].d);
+        const uint8_t * qs = x[i].qs;
+        const uint8_t * scales_and_signs = qs + QK_K/4;   // 参数区
+        for (int ib32 = 0; ib32 < QK_K/32; ++ib32) {
+            memcpy(&aux32, scales_and_signs + 4*ib32, sizeof(uint32_t));
+            const float db = d * (0.5f + (aux32 >> 28)) * 0.5f;  // 4-bit 粗尺度
+            for (int l = 0; l < 4; ++l) {
+                const uint8_t signs = ksigns_iq2xs[(aux32 >> 7*l) & 127];
+                const uint8_t * g1 = (const uint8_t *)(iq3xxs_grid + qs[2*l+0]);
+                const uint8_t * g2 = (const uint8_t *)(iq3xxs_grid + qs[2*l+1]);
+                for (int j = 0; j < 4; ++j)
+                    y[j+0] = db * g1[j] * (signs & kmask_iq2xs[j+0] ? -1.f : 1.f);
+                for (int j = 0; j < 4; ++j)
+                    y[j+4] = db * g2[j] * (signs & kmask_iq2xs[j+4] ? -1.f : 1.f);
+                y += 8;
+            }
+            qs += 8;
+        }
+    }
+}
+# endregion cpp-16
+
+# region c-17
+// ggml-common.h
+GGML_TABLE_BEGIN(int8_t, kvalues_iq4nl, 16)
+    -127, -104, -83, -65, -49, -35, -22, -10, 1, 13, 25, 38, 53, 69, 89, 113,
+GGML_TABLE_END()
+# endregion c-17
+
+# region cpp-18
+void dequantize_row_iq4_nl(const block_iq4_nl * x, float * y, int64_t k) {
+    assert(k % QK4_NL == 0);                  // QK4_NL = 32
+    const int64_t nb = k / QK4_NL;
+    for (int64_t i = 0; i < nb; i++) {
+        const uint8_t * qs = x[i].qs;
+        const float d = GGML_FP16_TO_FP32(x[i].d);
+        for (int j = 0; j < QK4_NL/2; ++j) {
+            y[j + 0]       = d * kvalues_iq4nl[qs[j] & 0x0F];
+            y[j + QK4_NL/2] = d * kvalues_iq4nl[qs[j] >> 4];
+        }
+        y  += QK4_NL;
+        qs += QK4_NL/2;
+    }
+}
+# endregion cpp-18
+
+# region csharp-19
+static readonly sbyte[] KValuesIq4Nl = { -127,-104,-83,-65,-49,-35,-22,-10, 1,13,25,38,53,69,89,113 };
+
+public static unsafe void DequantizeRowIq4Nl(BlockIq4Nl* x, float* y, int k)
+{
+    int nb = k / QK4_NL;
+    for (int i = 0; i < nb; i++)
+    {
+        float d = (float)BitConverter.UInt16BitsToHalf(x[i].d);
+        for (int j = 0; j < QK4_NL / 2; j++)
+        {
+            y[j]            = d * KValuesIq4Nl[x[i].qs[j] & 0x0F];
+            y[j + QK4_NL/2] = d * KValuesIq4Nl[x[i].qs[j] >> 4];
+        }
+        y += QK4_NL;
+    }
+}
+# endregion csharp-19
+
+# region python-20
+KVALUES_IQ4NL = [-127, -104, -83, -65, -49, -35, -22, -10, 1, 13, 25, 38, 53, 69, 89, 113]
+
+def dequantize_row_iq4_nl(data: bytes, k: int) -> list[float]:
+    assert k % 32 == 0
+    nb = k // 32
+    y = []
+    for i in range(nb):
+        d  = struct.unpack_from('<e', data, i * 18)[0]
+        qs = data[i * 18 + 2 : i * 18 + 18]
+        for j in range(16):
+            y.append(d * KVALUES_IQ4NL[qs[j] & 0x0F])
+            y.append(d * KVALUES_IQ4NL[qs[j] >> 4])
+    return y
+# endregion python-20

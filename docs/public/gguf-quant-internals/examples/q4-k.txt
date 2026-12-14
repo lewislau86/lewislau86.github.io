@@ -1,0 +1,313 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region cpp-1
+#define QK_K 256
+#define K_SCALE_SIZE 12
+
+typedef struct {
+    ggml_half d;                // 超级块尺度，FP16，2 字节
+    ggml_half dmin;             // 超级块最小值尺度，FP16，2 字节
+    uint8_t   scales[K_SCALE_SIZE]; // 12 字节：8 个 6-bit 尺度 + 8 个 6-bit 最小值（交错打包）
+    uint8_t   qs[QK_K / 2];     // 128 字节：256 个 4-bit 码
+} block_q4_K;
+
+static_assert(sizeof(block_q4_K) == 2 + 2 + 12 + 128, "wrong q4_K block size/padding");
+# endregion cpp-1
+
+# region cpp-2
+#define QK_K 256
+#define K_SCALE_SIZE 12
+
+typedef struct {
+    uint16_t d;                  // FP16 位模式，2 字节
+    uint16_t dmin;               // FP16 位模式，2 字节
+    uint8_t  scales[K_SCALE_SIZE]; // 12 字节
+    uint8_t  qs[QK_K / 2];       // 128 字节
+} block_q4_K;
+
+static_assert(sizeof(block_q4_K) == 2 + 2 + 12 + 128, "wrong q4_K block size/padding");
+# endregion cpp-2
+
+# region csharp-3
+using System.Runtime.InteropServices;
+
+public static class Q4_K
+{
+    public const int QK_K = 256;
+    public const int K_SCALE_SIZE = 12;
+
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    public unsafe struct BlockQ4K
+    {
+        public ushort d;                            // 2 字节
+        public ushort dmin;                         // 2 字节
+        public fixed byte scales[K_SCALE_SIZE];     // 12 字节
+        public fixed byte qs[QK_K / 2];             // 128 字节
+    }
+
+    // sizeof(BlockQ4K) == 144
+}
+# endregion csharp-3
+
+# region python-4
+from dataclasses import dataclass
+
+QK_K = 256
+K_SCALE_SIZE = 12
+
+@dataclass
+class BlockQ4K:
+    d: bytes          # 2 字节 FP16 位模式
+    dmin: bytes       # 2 字节 FP16 位模式
+    scales: bytes     # 12 字节
+    qs: bytes         # 128 字节
+
+    def __post_init__(self):
+        assert len(self.d) == 2 and len(self.dmin) == 2
+        assert len(self.scales) == 12 and len(self.qs) == 128
+# endregion python-4
+
+# region cpp-5
+static inline void get_scale_min_k4(int j, const uint8_t * q, uint8_t * d, uint8_t * m) {
+    if (j < 4) {
+        *d = q[j] & 63;
+        *m = q[j + 4] & 63;
+    } else {
+        *d = (q[j+4] & 0xF) | ((q[j-4] >> 6) << 4);
+        *m = (q[j+4] >>  4) | ((q[j-0] >> 6) << 4);
+    }
+}
+# endregion cpp-5
+
+# region cpp-6
+static inline void get_scale_min_k4(int j, const uint8_t * q, uint8_t * d, uint8_t * m) {
+    if (j < 4) {
+        *d = q[j] & 63;
+        *m = q[j + 4] & 63;
+    } else {
+        *d = (q[j+4] & 0xF) | ((q[j-4] >> 6) << 4);
+        *m = (q[j+4] >>  4) | ((q[j-0] >> 6) << 4);
+    }
+}
+# endregion cpp-6
+
+# region csharp-7
+public static void GetScaleMinK4(int j, byte[] q, out byte d, out byte m)
+{
+    if (j < 4)
+    {
+        d = (byte)(q[j] & 63);
+        m = (byte)(q[j + 4] & 63);
+    }
+    else
+    {
+        d = (byte)((q[j + 4] & 0x0F) | ((q[j - 4] >> 6) << 4));
+        m = (byte)((q[j + 4] >> 4) | ((q[j]      >> 6) << 4));
+    }
+}
+# endregion csharp-7
+
+# region python-8
+def get_scale_min_k4(j: int, q: bytes) -> tuple[int, int]:
+    if j < 4:
+        return q[j] & 63, q[j + 4] & 63
+    else:
+        d = (q[j + 4] & 0x0F) | ((q[j - 4] >> 6) << 4)
+        m = (q[j + 4] >> 4) | ((q[j] >> 6) << 4)
+        return d, m
+# endregion python-8
+
+# region cpp-9
+y[i].d    = GGML_FP32_TO_FP16(max_scale/63.f);
+y[i].dmin = GGML_FP32_TO_FP16(max_min/63.f);
+# endregion cpp-9
+
+# region cpp-10
+void dequantize_row_q4_K(const block_q4_K * x, float * y, int64_t k) {
+    assert(k % QK_K == 0);
+    const int nb = k / QK_K;
+
+    for (int i = 0; i < nb; i++) {
+        const uint8_t * q = x[i].qs;
+        const float d   = GGML_FP16_TO_FP32(x[i].d);
+        const float min = GGML_FP16_TO_FP32(x[i].dmin);
+
+        int is = 0;
+        uint8_t sc, m;
+        for (int j = 0; j < QK_K; j += 64) {
+            get_scale_min_k4(is + 0, x[i].scales, &sc, &m);
+            const float d1 = d * sc; const float m1 = min * m;
+            get_scale_min_k4(is + 1, x[i].scales, &sc, &m);
+            const float d2 = d * sc; const float m2 = min * m;
+            for (int l = 0; l < 32; ++l) *y++ = d1 * (q[l] & 0xF) - m1;
+            for (int l = 0; l < 32; ++l) *y++ = d2 * (q[l]  >> 4) - m2;
+            q += 32; is += 2;
+        }
+    }
+}
+# endregion cpp-10
+
+# region python-11
+import struct
+
+QK_K = 256
+K_SCALE_SIZE = 12
+
+def get_scale_min_k4(j, q):
+    if j < 4:
+        return q[j] & 63, q[j + 4] & 63
+    else:
+        d = (q[j + 4] & 0x0F) | ((q[j - 4] >> 6) << 4)
+        m = (q[j + 4] >> 4) | ((q[j] >> 6) << 4)
+        return d, m
+
+def dequantize_row_q4_K(data: bytes, k: int) -> list[float]:
+    assert k % QK_K == 0
+    nb = k // QK_K
+    y = [0.0] * k
+
+    for i in range(nb):
+        base = i * 144
+        d    = struct.unpack_from('<e', data, base + 0)[0]
+        dmin = struct.unpack_from('<e', data, base + 2)[0]
+        scales = data[base + 4 : base + 16]
+        qs     = data[base + 16 : base + 144]
+
+        pos = 0
+        is_ = 0
+        for j in range(0, QK_K, 64):          # 每 64 值一组 = 两个子块
+            sc0, m0 = get_scale_min_k4(is_, scales)
+            sc1, m1 = get_scale_min_k4(is_ + 1, scales)
+            d1, m1_ = d * sc0, dmin * m0
+            d2, m2_ = d * sc1, dmin * m1
+            for l in range(32):
+                y[i*QK_K + pos]     = d1 * (qs[l] & 0x0F) - m1_
+                y[i*QK_K + pos + 32] = d2 * (qs[l] >> 4) - m2_
+            pos += 64
+            is_ += 2
+    return y
+# endregion python-11
+
+# region python-12
+import struct
+
+# 手工构造 144 字节的 block_q4_K
+data = bytearray(144)
+struct.pack_into('<e', data, 0, 0.5)        # d
+struct.pack_into('<e', data, 2, 0.25)       # dmin
+scales = bytes([26, 10, 5, 3, 20, 12, 7, 4, 0x8a, 0x9b, 0xa7, 0xb8])
+data[4:16] = scales
+data[16] = 0x8A                              # qs[0]
+
+y = dequantize_row_q4_K(bytes(data), 256)
+print("y[0]  =", y[0],  "期望 125.0")
+print("y[32] =", y[32], "期望 37.0")
+assert abs(y[0] - 125.0) < 1e-6
+assert abs(y[32] - 37.0) < 1e-6
+print("验证通过 ✓")
+# endregion python-12
+
+# region cpp-13
+for (int j = 0; j < QK_K/32; ++j) {
+    float sum_x2 = 0;
+    for (int l = 0; l < 32; ++l) sum_x2 += x[32*j + l] * x[32*j + l];
+    float av_x = sqrtf(sum_x2/32);
+    for (int l = 0; l < 32; ++l) weights[l] = av_x + fabsf(x[32*j + l]);
+    scales[j] = make_qkx2_quants(32, 15, x + 32*j, weights, L + 32*j, &mins[j], Laux, -1.f, 0.1f, 20, false);
+}
+# endregion cpp-13
+
+# region cpp-14
+float max_scale = 0, max_min = 0;
+// ... 第一步里累计 8 个子块的最大 scale 和最大 min ...
+
+float inv_scale = max_scale > 0 ? 63.f/max_scale : 0.f;
+float inv_min   = max_min   > 0 ? 63.f/max_min   : 0.f;
+for (int j = 0; j < QK_K/32; ++j) {
+    uint8_t ls = nearest_int(inv_scale*scales[j]);
+    uint8_t lm = nearest_int(inv_min*mins[j]);
+    ls = MIN(63, ls);
+    lm = MIN(63, lm);
+    // ... 按 7.1.2 的交错规则写进 scales[12] ...
+}
+y[i].d    = GGML_FP32_TO_FP16(max_scale/63.f);
+y[i].dmin = GGML_FP32_TO_FP16(max_min/63.f);
+# endregion cpp-14
+
+# region cpp-15
+if (j < 4) {
+    y[i].scales[j]   = ls;        // 子块 0-3 尺度低 6 位
+    y[i].scales[j+4] = lm;        // 子块 0-3 最小值低 6 位
+} else {
+    y[i].scales[j+4] = (ls & 0xF) | ((lm & 0xF) << 4);  // 子块 4-7 参数的低 4 位
+    y[i].scales[j-4] |= ((ls >> 4) << 6);               // 尺度的高 2 位
+    y[i].scales[j-0] |= ((lm >> 4) << 6);               // 最小值的高 2 位
+}
+# endregion cpp-15
+
+# region cpp-16
+uint8_t sc, m;
+for (int j = 0; j < QK_K/32; ++j) {
+    get_scale_min_k4(j, y[i].scales, &sc, &m);
+    const float d  = GGML_FP16_TO_FP32(y[i].d)  * sc;
+    const float dm = GGML_FP16_TO_FP32(y[i].dmin) * m;
+    if (!d) continue;
+    for (int ii = 0; ii < 32; ++ii) {
+        int l = nearest_int((x[32*j + ii] + dm)/d);
+        l = MAX(0, MIN(15, l));
+        L[32*j + ii] = l;
+    }
+}
+# endregion cpp-16
+
+# region cpp-17
+uint8_t * q = y[i].qs;
+for (int j = 0; j < QK_K; j += 64) {
+    for (int l = 0; l < 32; ++l) q[l] = L[j + l] | (L[j + l + 32] << 4);
+    q += 32;
+}
+# endregion cpp-17
+
+# region python-18
+import numpy as np
+import struct
+
+def quant_q4_0_block(v):
+    amax = max(abs(x) for x in v)
+    max_v = next(x for x in v if abs(x) == amax)
+    d = max_v / -8.0
+    id_ = 1.0 / d if d else 0.0
+    codes = [min(15, int(x * id_ + 8.5)) for x in v]
+    return [d * (c - 8) for c in codes]
+
+def quant_q4_k_block(v):
+    # 简化版：每 32 值子块用 (max-min)/15 定尺度、min 定最小值
+    sub = np.array(v).reshape(8, 32)
+    recon = np.zeros_like(sub, dtype=float)
+    for j, s in enumerate(sub):
+        lo, hi = s.min(), s.max()
+        d_j = (hi - lo) / 15.0
+        m_j = lo
+        if d_j == 0: d_j = 1e-9
+        codes = np.clip(np.round((s - m_j) / d_j), 0, 15).astype(int)
+        recon[j] = d_j * codes + m_j
+    return recon.reshape(-1)
+
+# 构造一个"31 个小值 + 1 个大值"的异质超级块（复现第 4 章的场景，放 8 个子块）
+rng = np.random.default_rng(0)
+x = rng.normal(0, 0.01, 256)
+x[::32] = 10.0                      # 每个子块塞一个大离群值
+
+r0 = np.array(quant_q4_0_block(x))
+r1 = quant_q4_k_block(x)
+
+err0 = np.abs(r0 - x) / (np.abs(x) + 1e-9)
+err1 = np.abs(r1 - x) / (np.abs(x) + 1e-9)
+
+# 只统计 31 个"小值"的相对误差（去掉每个子块的大值）
+mask = np.ones(256, dtype=bool); mask[::32] = False
+print("Q4_0 小值平均相对误差:", err0[mask].mean().round(4))
+print("Q4_K 小值平均相对误差:", err1[mask].mean().round(4))
+# endregion python-18

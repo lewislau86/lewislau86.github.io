@@ -1,0 +1,143 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region c-1
+#define QK_K 256
+#define K_SCALE_SIZE 12
+
+typedef struct {
+    ggml_half d;              // 超级块尺度（FP16 位模式），2 字节
+    ggml_half dmin;           // 超级块最小值尺度，2 字节
+    uint8_t   scales[12];     // 子块尺度与最小值，6-bit 交错打包，12 字节
+    uint8_t   qh[QK_K/8];     // 高位平面：256 个权重的高 1 位，32 字节
+    uint8_t   qs[QK_K/2];     // 低位主体：256 个权重的低 4 位，128 字节
+} block_q5_K;
+static_assert(sizeof(block_q5_K) == 2*sizeof(ggml_half) + K_SCALE_SIZE + QK_K/2 + QK_K/8,
+              "wrong q5_K block size/padding");
+# endregion c-1
+
+# region c-2
+// 反量化一个 256 值超级块（与 ggml 的 dequantize_row_q5_K 逐行一致）
+// d: 超级块尺度；min: 超级块最小值尺度；qs/qh: 低位主体与高位平面
+static void dequantize_superblock_q5_K(float d, float min,
+                                       const uint8_t * scales,
+                                       const uint8_t * qh,
+                                       const uint8_t * qs,
+                                       float * y) {
+    uint8_t sc, m;
+    uint8_t u1 = 1, u2 = 2;                 // 掩码：bit0/bit1 → 子块 0/1
+    int is = 0;                             // 子块索引
+    for (int j = 0; j < QK_K; j += 64) {    // 每 64 值 = 两个 32 值子块
+        get_scale_min_k4(is + 0, scales, &sc, &m);
+        const float d1 = d * sc; const float m1 = min * m;
+        get_scale_min_k4(is + 1, scales, &sc, &m);
+        const float d2 = d * sc; const float m2 = min * m;
+
+        for (int l = 0; l < 32; ++l) {
+            y[l]      = d1 * ((qs[l] & 0xF)   + (qh[l] & u1 ? 16 : 0)) - m1;
+            y[l + 32] = d2 * ((qs[l] >> 4)    + (qh[l] & u2 ? 16 : 0)) - m2;
+        }
+        y += 64; qs += 32; is += 2;
+        u1 <<= 2; u2 <<= 2;                  // 下两个子块：bit2/bit3，bit4/bit5……
+    }
+}
+# endregion c-2
+
+# region cpp-3
+// 反量化一个 256 值超级块
+static void dequantize_superblock_q5_K(float d, float min,
+                                       const uint8_t * scales,
+                                       const uint8_t * qh,
+                                       const uint8_t * qs,
+                                       float * y) {
+    uint8_t u1 = 1, u2 = 2;
+    int is = 0;
+    for (int j = 0; j < QK_K; j += 64) {
+        uint8_t sc, m;
+        get_scale_min_k4(is + 0, scales, &sc, &m);
+        const float d1 = d * sc, m1 = min * m;
+        get_scale_min_k4(is + 1, scales, &sc, &m);
+        const float d2 = d * sc, m2 = min * m;
+
+        for (int l = 0; l < 32; ++l) {
+            y[l]      = d1 * ((qs[l] & 0x0F)   + (qh[l] & u1 ? 16 : 0)) - m1;
+            y[l + 32] = d2 * ((qs[l] >> 4)     + (qh[l] & u2 ? 16 : 0)) - m2;
+        }
+        y += 64; qs += 32; is += 2;
+        u1 <<= 2; u2 <<= 2;
+    }
+}
+# endregion cpp-3
+
+# region csharp-4
+static void DequantizeSuperblockQ5K(
+    float d, float min,
+    ReadOnlySpan<byte> scales, ReadOnlySpan<byte> qh, ReadOnlySpan<byte> qs,
+    Span<float> y)
+{
+    byte u1 = 1, u2 = 2;
+    int is = 0;
+    for (int j = 0; j < QK_K; j += 64)
+    {
+        GetScaleMinK4(is + 0, scales, out byte sc0, out byte m0);
+        GetScaleMinK4(is + 1, scales, out byte sc1, out byte m1);
+        float d1 = d * sc0, mm1 = min * m0;
+        float d2 = d * sc1, mm2 = min * m1;
+        for (int l = 0; l < 32; l++)
+        {
+            y[l]      = d1 * ((qs[l] & 0x0F) + (((qh[l] & u1) != 0) ? 16 : 0)) - mm1;
+            y[l + 32] = d2 * ((qs[l] >> 4)   + (((qh[l] & u2) != 0) ? 16 : 0)) - mm2;
+        }
+        y = y[64..]; qs = qs[32..]; is += 2;
+        u1 <<= 2; u2 <<= 2;
+    }
+}
+# endregion csharp-4
+
+# region python-5
+def get_scale_min_k4(j: int, scales: bytes) -> tuple[int, int]:
+    if j < 4:
+        return scales[j] & 63, scales[j + 4] & 63
+    return (scales[j + 4] & 0x0F) | ((scales[j - 4] >> 6) << 4), \
+           (scales[j + 4] >> 4)   | ((scales[j - 0] >> 6) << 4)
+
+def dequantize_superblock_q5_k(d: float, min_: float,
+                               scales: bytes, qh: bytes, qs: bytes) -> list[float]:
+    assert len(scales) == 12 and len(qh) == 32 and len(qs) == 128
+    y      = [0.0] * 256
+    u1, u2 = 0x01, 0x02                # 掩码：bit0/bit1 → 子块 0/1
+    is_    = 0
+    for j in range(0, 256, 64):
+        sc0, m0 = get_scale_min_k4(is_ + 0, scales)
+        sc1, m1 = get_scale_min_k4(is_ + 1, scales)
+        d1, m1v = d * sc0, min_ * m0
+        d2, m2v = d * sc1, min_ * m1
+        for l in range(32):
+            y[j + l]      = d1 * ((qs[l] & 0x0F) + (16 if qh[l] & u1 else 0)) - m1v
+            y[j + l + 32] = d2 * ((qs[l] >> 4)   + (16 if qh[l] & u2 else 0)) - m2v
+        qs   = qs[32:]
+        is_ += 2
+        u1 <<= 2; u2 <<= 2
+    return y
+# endregion python-5
+
+# region python-6
+import struct
+
+def fp16_to_f32(b: bytes) -> float:
+    return struct.unpack('<e', b)[0]
+
+d     = struct.pack('<e', 1.0)
+dmin  = struct.pack('<e', 0.0)
+scales = bytes([1] * 12)     # 简化：全部子块尺度/最小值系数为 1
+qh     = bytes([0x01] * 32)  # 只置 bit0 → 子块 0 的高位全部为 1
+qs     = bytes([0x11] * 128) # 每个字节低/高 nibble 都是 1
+
+y = dequantize_superblock_q5_k(
+    fp16_to_f32(d), fp16_to_f32(dmin), scales, qh, qs)
+
+assert y[0]    == 1.0 * (1 + 16)        # 子块 0：低4位=1 + 高位=1 → 17
+assert y[32]   == 1.0 * (1 + 0)         # 子块 1：低4位=1 + 高位=0 → 1
+print("交叉验证通过：y[0] =", y[0], " y[32] =", y[32])
+# endregion python-6

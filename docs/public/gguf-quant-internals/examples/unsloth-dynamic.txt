@@ -1,0 +1,101 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region python-1
+from collections import Counter
+from gguf import GGUFReader
+
+for path in ["ud-iq1_s-model.gguf", "iq1_s-plain.gguf"]:
+    reader = GGUFReader(path)
+    counter: Counter[str] = Counter(t.tensor_type.name for t in reader.tensors)
+    print(f"\n=== {path} ===")
+    for qtype, count in counter.most_common():
+        print(f"  {qtype:12s} {count:5d} 张量")
+# endregion python-1
+
+# region python-2
+from gguf import GGUFReader
+
+reader = GGUFReader("ud-iq1_s-model.gguf")
+
+# 只看非 IQ1_S 的张量（即 UD 特意"升级"的部分）
+for t in reader.tensors:
+    if t.tensor_type.name != "IQ1_S":
+        mb = t.n_bytes / (1024 * 1024)
+        print(f"{t.name:56s} {t.tensor_type.name:10s} {mb:8.2f} MB")
+# endregion python-2
+
+# region cpp-3
+#include <cstdio>
+#include <cstring>
+#include <cstdint>
+#include <vector>
+
+#pragma pack(push, 1)
+struct gguf_str_t   { uint64_t len; char   data[0]; };
+struct gguf_ti_head_t {
+    uint64_t name_len;   // name 字符串跟随其后
+    uint32_t n_dims;
+    // 然后是 dims[8] × n_dims、type(u32)、offset(u64)
+};
+#pragma pack(pop)
+
+// 读一个带长度前缀的字符串
+static std::string read_string(FILE * f) {
+    uint64_t len; fread(&len, 8, 1, f);
+    std::string s(len, '\0');
+    fread(s.data(), 1, len, f);
+    return s;
+}
+
+int main() {
+    FILE * f = fopen("ud-iq1_s-model.gguf", "rb");
+    uint32_t magic, version;
+    uint64_t tensor_count, kv_count;
+    fread(&magic,   4, 1, f); fread(&version,   4, 1, f);
+    fread(&tensor_count, 8, 1, f); fread(&kv_count, 8, 1, f);
+
+    for (uint64_t i = 0; i < kv_count; ++i) read_string(f); // 跳过 KV
+
+    for (uint64_t i = 0; i < tensor_count; ++i) {
+        std::string name = read_string(f);
+        uint32_t n_dims, type;
+        uint64_t offset;
+        fread(&n_dims, 4, 1, f);
+        std::vector<uint64_t> dims(n_dims);
+        fread(dims.data(), 8, n_dims, f);
+        fread(&type,   4, 1, f);
+        fread(&offset, 8, 1, f);
+        printf("%-56s type=%-4u\n", name.c_str(), type);
+    }
+    return 0;
+}
+# endregion cpp-3
+
+# region csharp-4
+using System;
+using System.IO;
+using System.Text;
+
+using var r = new BinaryReader(File.OpenRead("ud-iq1_s-model.gguf"));
+string ReadStr() { int n = checked((int)r.ReadUInt64()); return Encoding.UTF8.GetString(r.ReadBytes(n)); }
+
+r.ReadBytes(4); r.ReadUInt32();                 // magic, version
+ulong tensorCount = r.ReadUInt64();
+ulong kvCount     = r.ReadUInt64();
+for (ulong i = 0; i < kvCount; i++) { ReadStr(); r.ReadUInt32(); ReadValue(r); }  // 简化
+
+for (ulong i = 0; i < tensorCount; i++) {
+    string name = ReadStr();
+    int    nd   = r.ReadInt32();
+    for (int d = 0; d < nd; d++) r.ReadUInt64();
+    uint type   = r.ReadUInt32();
+    r.ReadUInt64();                              // offset
+    Console.WriteLine($"{name,-56} type={type}");
+}
+
+static void ReadValue(BinaryReader r) {
+    // 按 GGUFValueType 分派；这里为示例略过
+}
+# endregion csharp-4

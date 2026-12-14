@@ -1,0 +1,230 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region cpp-1
+#define QK4_0 32
+typedef struct {
+    ggml_half d;              // 2 字节
+    uint8_t   qs[QK4_0 / 2];  // 16 字节
+} block_q4_0;
+static_assert(sizeof(block_q4_0) == 18, "wrong q4_0 block size/padding");
+# endregion cpp-1
+
+# region python-2
+import struct
+# 整块解析：'<e' 尺度 + 16 字节 qs
+def parse_q4_0(block: bytes):
+    assert len(block) == 18
+    d  = struct.unpack_from('<e', block, 0)[0]
+    qs = block[2:18]
+    return d, qs
+# endregion python-2
+
+# region cpp-3
+#define QK4_1 32
+typedef struct {
+    ggml_half d;              // 尺度
+    ggml_half m;              // 最小值
+    uint8_t   qs[QK4_1 / 2];  // 16 字节
+} block_q4_1;
+static_assert(sizeof(block_q4_1) == 20, "wrong q4_1 block size/padding");
+# endregion cpp-3
+
+# region python-4
+def parse_q4_1(block: bytes):
+    assert len(block) == 20
+    d = struct.unpack_from('<e', block, 0)[0]
+    m = struct.unpack_from('<e', block, 2)[0]
+    qs = block[4:20]
+    return d, m, qs
+# endregion python-4
+
+# region cpp-5
+#define QK5_0 32
+typedef struct {
+    ggml_half d;              // 2 字节
+    uint8_t   qh[4];          // 第 5 bit（4 字节）
+    uint8_t   qs[QK5_0 / 2];  // 16 字节
+} block_q5_0;
+static_assert(sizeof(block_q5_0) == 22, "wrong q5_0 block size/padding");
+# endregion cpp-5
+
+# region python-6
+def parse_q5_0(block: bytes):
+    assert len(block) == 22
+    d  = struct.unpack_from('<e', block, 0)[0]
+    qh = block[2:6]
+    qs = block[6:22]
+    return d, qh, qs
+# endregion python-6
+
+# region cpp-7
+#define QK5_1 32
+typedef struct {
+    ggml_half d;              // 2 字节
+    ggml_half m;              // 2 字节
+    uint8_t   qh[4];          // 第 5 bit
+    uint8_t   qs[QK5_1 / 2];  // 16 字节
+} block_q5_1;
+static_assert(sizeof(block_q5_1) == 24, "wrong q5_1 block size/padding");
+# endregion cpp-7
+
+# region cpp-8
+#define QK8_0 32
+typedef struct {
+    ggml_half d;          // 2 字节
+    int8_t   qs[QK8_0];   // 32 字节
+} block_q8_0;
+static_assert(sizeof(block_q8_0) == 34, "wrong q8_0 block size/padding");
+# endregion cpp-8
+
+# region python-9
+def parse_q8_0(block: bytes):
+    assert len(block) == 34
+    d  = struct.unpack_from('<e', block, 0)[0]
+    qs = struct.unpack_from('<32b', block, 2)
+    return d, qs
+# endregion python-9
+
+# region cpp-10
+typedef struct {
+    uint8_t   scales[QK_K / 16]; // 16 字节
+    uint8_t   qs[QK_K / 4];      // 64 字节
+    ggml_half d;                 // 尾部
+    ggml_half dmin;              // 尾部
+} block_q2_K;
+static_assert(sizeof(block_q2_K) == 84, "wrong q2_K block size/padding");
+# endregion cpp-10
+
+# region python-11
+def parse_q2_k(block: bytes):
+    assert len(block) == 84
+    scales = block[0:16]
+    qs     = block[16:80]
+    d      = struct.unpack_from('<e', block, 80)[0]
+    dmin   = struct.unpack_from('<e', block, 82)[0]
+    return scales, qs, d, dmin
+# endregion python-11
+
+# region cpp-12
+typedef struct {
+    uint8_t   hmask[QK_K / 8]; // 32 字节
+    uint8_t   qs[QK_K / 4];    // 64 字节
+    uint8_t   scales[12];      // 12 字节
+    ggml_half d;               // 尾部
+} block_q3_K;
+static_assert(sizeof(block_q3_K) == 110, "wrong q3_K block size/padding");
+# endregion cpp-12
+
+# region python-13
+def parse_q3_k(block: bytes):
+    assert len(block) == 110
+    hmask  = block[0:32]
+    qs     = block[32:96]
+    scales = block[96:108]
+    d      = struct.unpack_from('<e', block, 108)[0]
+    return hmask, qs, scales, d
+# endregion python-13
+
+# region cpp-14
+typedef struct {
+    ggml_half d;              // 2 字节
+    ggml_half dmin;           // 2 字节
+    uint8_t   scales[K_SCALE_SIZE]; // 12 字节
+    uint8_t   qs[QK_K / 2];   // 128 字节
+} block_q4_K;
+static_assert(sizeof(block_q4_K) == 144, "wrong q4_K block size/padding");
+# endregion cpp-14
+
+# region python-15
+def parse_q4_k(block: bytes):
+    assert len(block) == 144
+    d      = struct.unpack_from('<e', block, 0)[0]
+    dmin   = struct.unpack_from('<e', block, 2)[0]
+    scales = block[4:16]
+    qs     = block[16:144]
+    return d, dmin, scales, qs
+# endregion python-15
+
+# region cpp-16
+typedef struct {
+    ggml_half d;              // 2
+    ggml_half dmin;           // 2
+    uint8_t   scales[K_SCALE_SIZE]; // 12
+    uint8_t   qh[QK_K / 8];   // 32（高 1 位平面）
+    uint8_t   qs[QK_K / 2];   // 128
+} block_q5_K;
+static_assert(sizeof(block_q5_K) == 176, "wrong q5_K block size/padding");
+# endregion cpp-16
+
+# region cpp-17
+typedef struct {
+    uint8_t   ql[QK_K / 2];      // 128
+    uint8_t   qh[QK_K / 4];      // 64
+    int8_t    scales[QK_K / 16]; // 16（int8）
+    ggml_half d;                 // 尾部
+} block_q6_K;
+static_assert(sizeof(block_q6_K) == 210, "wrong q6_K block size/padding");
+# endregion cpp-17
+
+# region python-18
+def parse_q6_k(block: bytes):
+    assert len(block) == 210
+    ql     = block[0:128]
+    qh     = block[128:192]
+    scales = struct.unpack_from('<16b', block, 192)
+    d      = struct.unpack_from('<e', block, 208)[0]
+    return ql, qh, scales, d
+# endregion python-18
+
+# region cpp-19
+typedef struct {
+    ggml_half d;               // 2
+    uint8_t   qs[QK_K / 8];    // 32
+    uint16_t  qh[QK_K / 32];   // 8 × 2 = 16
+} block_iq1_s;
+static_assert(sizeof(block_iq1_s) == 50, "wrong iq1_s block size/padding");
+# endregion cpp-19
+
+# region python-20
+def parse_iq1_s(block: bytes):
+    assert len(block) == 50
+    d  = struct.unpack_from('<e', block, 0)[0]
+    qs = block[2:34]
+    qh = struct.unpack_from('<8H', block, 34)   # 8 个 uint16
+    return d, qs, qh
+# endregion python-20
+
+# region cpp-21
+typedef struct {
+    ggml_half d;              // 2
+    uint16_t  qs[QK_K / 8];   // 32 × 2 = 64
+} block_iq2_xxs;
+static_assert(sizeof(block_iq2_xxs) == 66, "wrong iq2_xxs block size/padding");
+# endregion cpp-21
+
+# region python-22
+def parse_iq2_xxs(block: bytes):
+    assert len(block) == 66
+    d  = struct.unpack_from('<e', block, 0)[0]
+    qs = struct.unpack_from('<32H', block, 2)
+    return d, qs
+# endregion python-22
+
+# region cpp-23
+typedef struct {
+    ggml_half d;              // 2
+    uint8_t   qs[3 * QK_K / 8]; // 96
+} block_iq3_xxs;
+static_assert(sizeof(block_iq3_xxs) == 98, "wrong iq3_xxs block size/padding");
+# endregion cpp-23
+
+# region cpp-24
+#define QK4_NL 32
+typedef struct {
+    ggml_half d;             // 2
+    uint8_t   qs[QK4_NL / 2]; // 16
+} block_iq4_nl;
+static_assert(sizeof(block_iq4_nl) == 18, "wrong iq4_nl block size/padding");
+# endregion cpp-24

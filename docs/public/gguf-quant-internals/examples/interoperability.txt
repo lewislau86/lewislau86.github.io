@@ -1,0 +1,144 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region python-1
+import struct
+import numpy as np
+
+class MinimalGGUF:
+    """最小 GGUF 读取器：容器层完整，解码层只支持 F32/F16/Q4_0。"""
+
+    def __init__(self, path: str):
+        self.f = open(path, 'rb')
+
+        # header
+        magic = self.f.read(4)
+        if magic != b'GGUF':
+            raise ValueError('not a GGUF file')
+        self.version = struct.unpack('<I', self.f.read(4))[0]
+        self.tensor_count = struct.unpack('<Q', self.f.read(8))[0]
+        self.kv_count     = struct.unpack('<Q', self.f.read(8))[0]
+
+        self.fields = {}          # 元数据键值
+        for _ in range(self.kv_count):
+            k = self._read_string()
+            vtype = struct.unpack('<I', self.f.read(4))[0]
+            self.fields[k] = self._read_value(vtype)
+
+        self.tensors = []         # 张量目录
+        for _ in range(self.tensor_count):
+            name = self._read_string()
+            n_dims = struct.unpack('<I', self.f.read(4))[0]
+            dims = struct.unpack(f'<{n_dims}Q', self.f.read(8 * n_dims))
+            dtype = struct.unpack('<I', self.f.read(4))[0]
+            offset = struct.unpack('<Q', self.f.read(8))[0]
+            self.tensors.append({
+                'name': name, 'shape': dims, 'type': dtype, 'offset': offset,
+            })
+
+        # 对齐到 alignment（默认 32）
+        align = self.fields.get('general.alignment', 32)
+        pos = self.f.tell()
+        pad = (-pos) % align
+        self.f.seek(pad, 1)
+        self.data_offset = self.f.tell()   # 数据段起点
+
+    def _read_string(self):
+        n = struct.unpack('<Q', self.f.read(8))[0]
+        return self.f.read(n).decode('utf-8')
+
+    def _read_value(self, vtype):
+        # 省略：按 GGUFValueType 解码（UINT/STRING/ARRAY...）
+        raise NotImplementedError
+
+    def read_tensor(self, t) -> np.ndarray:
+        """定位并（按需）解码一个张量。offset 相对数据段起点。"""
+        self.f.seek(self.data_offset + t['offset'])
+        n_elem = int(np.prod(t['shape']))
+        raw = self.f.read(n_elem * self._type_size(t['type']))
+        if t['type'] == 0:      # F32
+            return np.frombuffer(raw, dtype='<f4').copy()
+        if t['type'] == 2:      # Q4_0：18 字节/32 值
+            return dequantize_q4_0(np.frombuffer(raw, dtype=np.uint8))
+        raise NotImplementedError(f'type id {t["type"]} 未实现')
+# endregion python-1
+
+# region cpp-2
+#include <cstdio>
+#include <cstdint>
+#include <cstring>
+#include <vector>
+
+struct gguf_header_t {
+    uint32_t magic;
+    uint32_t version;
+    uint64_t tensor_count;
+    uint64_t kv_count;
+};
+static_assert(sizeof(gguf_header_t) == 4 + 4 + 8 + 8, "wrong gguf header size");
+
+int main(int argc, char ** argv) {
+    FILE * f = fopen(argv[1], "rb");
+    gguf_header_t hdr;
+    fread(&hdr, sizeof(hdr), 1, f);
+    if (hdr.magic != 0x46554747) { fprintf(stderr, "not GGUF\n"); return 1; }
+
+    // 读 kv_count 个键值对（此处仅跳过）
+    for (uint64_t i = 0; i < hdr.kv_count; ++i) {
+        uint64_t klen; fread(&klen, 8, 1, f); fseek(f, klen, SEEK_CUR);
+        uint32_t vtype; fread(&vtype, 4, 1, f);
+        // 按 vtype 跳过 value（真实实现要解析）
+        fseek(f, 8, SEEK_CUR);   // 假设标量/字符串占位
+    }
+    printf("GGUF v%u: %llu tensors, %llu kv\n",
+           hdr.version,
+           (unsigned long long)hdr.tensor_count,
+           (unsigned long long)hdr.kv_count);
+    fclose(f);
+    return 0;
+}
+# endregion cpp-2
+
+# region csharp-3
+using System;
+using System.IO;
+using System.Text;
+
+class GgufMin {
+    public static void Main(string[] args) {
+        using var r = new BinaryReader(File.OpenRead(args[0]));
+        if (Encoding.ASCII.GetString(r.ReadBytes(4)) != "GGUF")
+            throw new InvalidDataException("not a GGUF file");
+        var version = r.ReadUInt32();
+        var tensors = r.ReadUInt64();
+        var kvCount = r.ReadUInt64();
+
+        for (ulong i = 0; i < kvCount; i++) {
+            var klen = r.ReadUInt64();               // 字符串 key
+            r.ReadBytes((int)klen);
+            var vtype = r.ReadUInt32();
+            _ = vtype;                                // value 解析从略
+        }
+        Console.WriteLine($"GGUF v{version}: {tensors} tensors, {kvCount} kv");
+    }
+}
+# endregion csharp-3
+
+# region python-4
+from gguf import GGUFReader, dequantize
+
+def verify_my_reader(reader: GGUFReader, my_dequantize):
+    """把自己的解码器和 gguf-py 对比。"""
+    for t in reader.tensors:
+        if t.tensor_type.name in ("F32", "F16"):
+            continue                     # 非量化，跳过
+        mine = my_dequantize(t.data, t.tensor_type.name)   # 自研实现
+        ref  = dequantize(t.data, t.tensor_type)           # gguf-py
+        diff = np.abs(mine - ref)
+        if diff.max() > 0:
+            print(f"[FAIL] {t.name}: max diff {diff.max()}")
+            return False
+    print("[PASS] 全部张量与 gguf-py 一致")
+    return True
+# endregion python-4

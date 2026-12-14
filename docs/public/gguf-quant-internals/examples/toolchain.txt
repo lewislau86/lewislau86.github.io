@@ -1,0 +1,233 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region bash-1
+python convert_hf_to_gguf.py <hf-dir> --outfile model-f16.gguf --outtype f16
+# endregion bash-1
+
+# region cpp-2
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <string>
+#include <vector>
+
+// 一个最小 GGUF 写入器：只支持 F16 张量
+void write_gguf_f16(const char * path,
+                    const std::vector<std::string> & names,
+                    const std::vector<std::vector<float>> & tensors) {
+    FILE * f = fopen(path, "wb");
+
+    // header：magic "GGUF" + version 3 + tensor_count + kv_count
+    uint32_t magic = 0x46554747;                     // "GGUF"
+    uint32_t vers  = 3;
+    uint64_t tc    = tensors.size();
+    uint64_t kc    = 0;
+    fwrite(&magic, 4, 1, f);
+    fwrite(&vers,  4, 1, f);
+    fwrite(&tc,    8, 1, f);
+    fwrite(&kc,    8, 1, f);
+
+    // tensor_infos：name + n_dims + dims[] + type + offset
+    // type 1 = GGML_TYPE_F16；offset 相对数据段起点
+    uint64_t offset = 0;
+    for (size_t i = 0; i < tensors.size(); i++) {
+        uint64_t nlen = names[i].size();
+        fwrite(&nlen, 8, 1, f);
+        fwrite(names[i].data(), nlen, 1, f);
+
+        uint32_t n_dims = 1;                          // 假设一维
+        uint64_t dim0   = tensors[i].size();
+        fwrite(&n_dims, 4, 1, f);
+        fwrite(&dim0,   8, 1, f);
+
+        uint32_t type = 1;                            // F16
+        fwrite(&type, 4, 1, f);
+        fwrite(&offset, 8, 1, f);
+
+        offset += tensors[i].size() * 2;              // F16 = 2 字节/权重
+    }
+    // 对齐到 32 字节后写数据（这里假设已对齐，略去 padding）
+    for (size_t i = 0; i < tensors.size(); i++)
+        for (float v : tensors[i])
+            fwrite(/* FP32→FP16 编码后 */ "  ", 2, 1, f); // 示意
+
+    fclose(f);
+}
+# endregion cpp-2
+
+# region csharp-3
+using System;
+using System.IO;
+using System.Text;
+
+static class GgufWriter {
+    public static void WriteF16(string path, string[] names, float[][] tensors) {
+        using var w = new BinaryWriter(File.Create(path), Encoding.UTF8);
+        w.Write(Encoding.ASCII.GetBytes("GGUF"));
+        w.Write((uint)3);                // version
+        w.Write((ulong)tensors.Length);  // tensor_count
+        w.Write((ulong)0);               // kv_count
+
+        ulong offset = 0;
+        for (int i = 0; i < tensors.Length; i++) {
+            byte[] nameBytes = Encoding.UTF8.GetBytes(names[i]);
+            w.Write((ulong)nameBytes.Length);
+            w.Write(nameBytes);
+
+            w.Write((uint)1);                            // n_dims
+            w.Write((ulong)tensors[i].Length);           // dims[0]
+            w.Write((uint)1);                            // type = F16
+            w.Write(offset);                             // 相对数据段偏移
+
+            offset += (ulong)tensors[i].Length * 2;
+        }
+        // 数据段：每个 float 先转成船村 16 位位模式再写（示意，见下）
+        for (int i = 0; i < tensors.Length; i++)
+            foreach (float v in tensors[i])
+                w.Write(BitConverter.HalfToUInt16Bits((Half)v)); // F16 2 字节
+    }
+}
+# endregion csharp-3
+
+# region python-4
+import struct
+
+def write_gguf_f16(path: str, names: list[str], tensors: list[list[float]]) -> None:
+    with open(path, "wb") as f:
+        # header（小端）
+        f.write(struct.pack("<I", 0x46554747))   # "GGUF"
+        f.write(struct.pack("<I", 3))            # version
+        f.write(struct.pack("<Q", len(tensors))) # tensor_count
+        f.write(struct.pack("<Q", 0))            # kv_count
+
+        # tensor_infos
+        offset = 0
+        for name, tensor in zip(names, tensors):
+            name_b = name.encode("utf-8")
+            f.write(struct.pack("<Q", len(name_b)))
+            f.write(name_b)
+            f.write(struct.pack("<I", 1))          # n_dims
+            f.write(struct.pack("<Q", len(tensor))) # dims[0]
+            f.write(struct.pack("<I", 1))          # type = F16
+            f.write(struct.pack("<Q", offset))     # 相对数据段偏移
+            offset += len(tensor) * 2
+
+        # 数据段：FP32 → FP16 位模式（'<e' 是小端半精度）
+        for _, tensor in zip(names, tensors):
+            f.write(struct.pack(f"<{len(tensor)}e", *tensor))
+# endregion python-4
+
+# region bash-5
+./llama-quantize model-f16.gguf model-q4_k_m.gguf Q4_K_M
+# endregion bash-5
+
+# region bash-6
+./llama-imatrix -m model-f16.gguf -f calibration.txt -ngl 99 --chunks 512 -c 2048 -o imatrix.dat
+# endregion bash-6
+
+# region bash-7
+./llama-quantize model-f16.gguf model-iq2_xxs.gguf IQ2_XXS --imatrix imatrix.dat
+# endregion bash-7
+
+# region python-8
+from collections import Counter
+from gguf import GGUFReader, GGMLQuantizationType
+
+reader = GGUFReader("model-q4_k_m.gguf")
+
+# 逐张量统计类型
+dist: Counter[GGMLQuantizationType] = Counter(t.tensor_type for t in reader.tensors)
+
+# 打印分布 + 体积占比
+total_bytes = sum(t.n_bytes for t in reader.tensors)
+print(f"{'类型':<20} {'张量数':>6} {'字节':>12} {'占比':>8}")
+for qtype, count in dist.most_common():
+    nbytes   = sum(t.n_bytes for t in reader.tensors if t.tensor_type == qtype)
+    print(f"{qtype.name:<20} {count:>6} {nbytes:>12} {nbytes/total_bytes:>7.1%}")
+
+# 快速断言：Q4_K_M 主体应是 Q4_K
+assert dist[GGMLQuantizationType.Q4_K] > 0, "未发现预期的 Q4_K 张量"
+# endregion python-8
+
+# region cpp-9
+#include "gguf.h"      // llama.cpp 的 GGUF 读取头文件
+#include <cstdio>
+#include <unordered_map>
+
+void check_type_distribution(const char * path) {
+    // llama.cpp 内部流程（示意）：gguf_init → 逐张量读 type
+    struct gguf_init_params params = { /* .no_alloc=true 等 */ };
+    struct gguf_context * ctx = gguf_init_from_file(path, params);
+
+    int n = gguf_get_n_tensors(ctx);
+    std::unordered_map<int, int> dist;                 // type id → 张量数
+    for (int i = 0; i < n; i++) {
+        int id = gguf_find_tensor(ctx, gguf_get_tensor_name(ctx, i));
+        // 实际是 gguf_get tensor type；这里示意统计逻辑
+        dist[id]++;
+    }
+    for (auto & [id, count] : dist)
+        printf("type_id=%d  count=%d\n", id, count);
+
+    gguf_free(ctx);
+}
+# endregion cpp-9
+
+# region csharp-10
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+
+static class TypeCheck {
+    static long ReadStr(BinaryReader r, out byte[] data) {
+        long len  = r.ReadInt64();       // 字符串长度（u64）
+        data = r.ReadBytes((int)len);    // 字符串本身
+        return len;
+    }
+
+    public static void Main(string[] args) {
+        using var r = new BinaryReader(File.OpenRead(args[0]));
+        r.ReadBytes(4);        // magic "GGUF"
+        r.ReadInt32();         // version
+        long tensorCount = r.ReadInt64();
+        long kvCount     = r.ReadInt64();
+
+        // 跳过全部 KV（只读 key + 类型 + 按类型跳过 value）
+        static int ValueSize(int t) => t switch {
+            4 or 5 or 6 or 7 => 1,    // UINT8/INT8/UINT16/INT16 示意
+            8 or 9 or 10     => 2,    // （演示）实际按完整类型表
+            _                => 4,
+        };
+        for (long i = 0; i < kvCount; i++) {
+            ReadStr(r, out _);
+            int vtype = r.ReadInt32();
+            // 简化：仅处理标量/定长；字符串与数组需递归跳过
+            r.BaseStream.Seek(ValueSize(vtype), SeekOrigin.Current);
+        }
+
+        // tensor_infos：统计 type 字段
+        var dist = new Dictionary<int, int>();
+        for (long i = 0; i < tensorCount; i++) {
+            ReadStr(r, out _);          // 张量名
+            int nDims = r.ReadInt32();
+            for (int d = 0; d < nDims; d++) r.ReadInt64(); // dims[]
+            int type = r.ReadInt32();
+            r.ReadInt64();              // offset
+            dist[type] = dist.GetValueOrDefault(type) + 1;
+        }
+        foreach (var (t, c) in dist) Console.WriteLine($"type={t} count={c}");
+    }
+}
+# endregion csharp-10
+
+# region bash-11
+# 计算量化模型的 PPL，并指定"基线模型"用于 KL 散度对比
+./llama-perplexity -m model-q4_k_m.gguf -f test.txt --kl-divergence-base model-f16.gguf
+# endregion bash-11
+
+# region bash-12
+./llama-cli -m model-q4_k_m.gguf -p "Hello" -n 64 -ngl 99
+# endregion bash-12

@@ -1,6 +1,7 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import Layout from './Layout.vue'
+import GgufMap from './components/GgufMap.vue'
 import TinyLLMMap from './components/TinyLLMMap.vue'
 import ThinkingActingMap from './components/ThinkingActingMap.vue'
 import RepresentationLearningMap from './components/RepresentationLearningMap.vue'
@@ -27,6 +28,7 @@ export default {
   Layout,
   enhanceApp({ app }) {
     // 课程地图组件在 Markdown 中直接使用：<TinyLLMMap active="normalization" />
+    app.component('GgufMap', GgufMap)
     app.component('TinyLLMMap', TinyLLMMap)
     app.component('ThinkingActingMap', ThinkingActingMap)
     app.component('RepresentationLearningMap', RepresentationLearningMap)

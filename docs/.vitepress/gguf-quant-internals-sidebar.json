@@ -1,0 +1,159 @@
+[
+  {
+    "text": "GGUF 量化内幕",
+    "items": [
+      {
+        "text": "全书总览",
+        "link": "/gguf-quant-internals/"
+      }
+    ]
+  },
+  {
+    "text": "第一部分 · 数值与容器",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 1 章 · 为什么需要 GGUF 量化",
+        "link": "/gguf-quant-internals/why-quantize"
+      },
+      {
+        "text": "第 2 章 · 数值基础与量化误差",
+        "link": "/gguf-quant-internals/numbers-and-error"
+      },
+      {
+        "text": "第 3 章 · GGUF 容器与张量类型",
+        "link": "/gguf-quant-internals/container"
+      }
+    ]
+  },
+  {
+    "text": "第二部分 · 简单块量化",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 4 章 · Q4_0：块量化的起点",
+        "link": "/gguf-quant-internals/q4-0"
+      },
+      {
+        "text": "第 5 章 · Q8_0 与简单块家族",
+        "link": "/gguf-quant-internals/simple-blocks"
+      }
+    ]
+  },
+  {
+    "text": "第三部分 · K 系列超级块",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 6 章 · K-quants 总览：超级块与两级尺度",
+        "link": "/gguf-quant-internals/k-quants"
+      },
+      {
+        "text": "第 7 章 · Q4_K：最常用的 K-quant",
+        "link": "/gguf-quant-internals/q4-k"
+      },
+      {
+        "text": "第 8 章 · Q5_K：4-bit 主体加高位平面",
+        "link": "/gguf-quant-internals/q5-k"
+      },
+      {
+        "text": "第 9 章 · Q6_K：6-bit 子块与输出层",
+        "link": "/gguf-quant-internals/q6-k"
+      },
+      {
+        "text": "第 10 章 · Q2_K 与 Q3_K：极端压缩的边界",
+        "link": "/gguf-quant-internals/low-bit-k"
+      }
+    ]
+  },
+  {
+    "text": "第四部分 · 码本与混合精度",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 11 章 · IQ 系列：重要性矩阵与码本量化",
+        "link": "/gguf-quant-internals/iq-codebooks"
+      },
+      {
+        "text": "第 12 章 · UD_IQ：Unsloth Dynamic 的模型级混合",
+        "link": "/gguf-quant-internals/unsloth-dynamic"
+      },
+      {
+        "text": "第 13 章 · 三值量化：STQ1_0 与 PTQ1_0",
+        "link": "/gguf-quant-internals/ternary"
+      },
+      {
+        "text": "第 14 章 · _S/_M/_L 与逐张量混合精度",
+        "link": "/gguf-quant-internals/mixed-precision"
+      }
+    ]
+  },
+  {
+    "text": "第五部分 · 工具链与验证",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 15 章 · 量化工具链与工作流",
+        "link": "/gguf-quant-internals/toolchain"
+      },
+      {
+        "text": "第 16 章 · llama.cpp 量化代码架构",
+        "link": "/gguf-quant-internals/llama-cpp"
+      },
+      {
+        "text": "第 17 章 · 反量化与矩阵乘性能",
+        "link": "/gguf-quant-internals/performance"
+      },
+      {
+        "text": "第 18 章 · 正确性验证与质量评估",
+        "link": "/gguf-quant-internals/validation"
+      },
+      {
+        "text": "第 19 章 · 跨引擎与格式互操作",
+        "link": "/gguf-quant-internals/interoperability"
+      },
+      {
+        "text": "第 20 章 · 未来与标准化",
+        "link": "/gguf-quant-internals/standardization"
+      }
+    ]
+  },
+  {
+    "text": "附录 · 实现与速查",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "附录 A · 公式速查",
+        "link": "/gguf-quant-internals/formulas"
+      },
+      {
+        "text": "附录 B · 字节布局图集",
+        "link": "/gguf-quant-internals/byte-layouts"
+      },
+      {
+        "text": "附录 C · 最小 Python 参考实现",
+        "link": "/gguf-quant-internals/reference"
+      },
+      {
+        "text": "附录 D · gguf-py API 速查",
+        "link": "/gguf-quant-internals/gguf-py"
+      },
+      {
+        "text": "附录 E · llama.cpp 关键函数索引",
+        "link": "/gguf-quant-internals/function-index"
+      },
+      {
+        "text": "附录 F · 实验脚本与命令",
+        "link": "/gguf-quant-internals/experiments"
+      },
+      {
+        "text": "附录 G · 术语表",
+        "link": "/gguf-quant-internals/glossary"
+      },
+      {
+        "text": "附录 H · 参考文献与版本说明",
+        "link": "/gguf-quant-internals/references"
+      }
+    ]
+  }
+]

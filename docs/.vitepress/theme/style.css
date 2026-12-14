@@ -71,3 +71,29 @@
 .anim-card figcaption { font-size: 0.8rem; color: var(--vp-c-text-3); margin-top: 0.6rem; line-height: 1.6; text-align: left; }
 .anim-caption { font-size: 0.9rem; color: var(--vp-c-text-2); margin: 0.6rem 0 0.5rem; min-height: 3.2em; line-height: 1.65; }
 .anim-caption b { color: var(--vp-c-text-1); }
+
+/* GGUF 原书的字符图、公式和位宽表需要在窄屏上独立滚动。 */
+.gguf-book .vp-doc :is(h1, h2, h3) { line-height: 1.5; text-wrap: balance; }
+.gguf-book .vp-doc :is(p, li, h1, h2, h3, h4) { overflow-wrap: anywhere; }
+.gguf-book .vp-doc :is(td, th) { padding: 7px 10px; line-height: 1.75; vertical-align: top; }
+.gguf-book .vp-doc th { white-space: nowrap; }
+.gguf-book .vp-doc td { min-width: 4em; }
+.gguf-book .vp-doc td:last-child { min-width: 11em; }
+.gguf-book .vp-doc table { font-size: .84rem; scrollbar-width: thin; }
+.gguf-book .vp-doc tr:has(> :nth-child(6)) td:first-child { white-space: nowrap; }
+.gguf-book .vp-doc div.language-text pre code {
+  font-family: Consolas, "Sarasa Mono SC", "Microsoft YaHei", monospace;
+  line-height: 1.45;
+  font-size: .82rem;
+  font-variant-ligatures: none;
+}
+.gguf-book .vp-doc mjx-container[jax="SVG"] {
+  min-width: 0 !important;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+.gguf-book .vp-doc mjx-container:not([display="true"]) { display: inline-block; vertical-align: middle; }
+.gguf-book .vp-doc mjx-container > svg { flex-shrink: 0; }
+.gguf-book .vp-doc details summary { cursor: pointer; color: var(--vp-c-brand-1); }

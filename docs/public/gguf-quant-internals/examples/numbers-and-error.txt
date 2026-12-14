@@ -1,0 +1,88 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region cpp-1
+#include <cmath>
+#include <vector>
+#include <cstdio>
+
+// 对称量化：q = round(x/s)，夹取到 [-127,127]（8-bit 码）
+void quantize_symmetric(const std::vector<float> & x, float s,
+                        std::vector<int> & q, std::vector<float> & xhat) {
+    const int n = (int)x.size();
+    q.resize(n); xhat.resize(n);
+    for (int i = 0; i < n; ++i) {
+        float v = std::round(x[i] / s);
+        if (v >  127) v =  127;   // clamp
+        if (v < -127) v = -127;
+        q[i] = (int)v;
+        xhat[i] = s * q[i];       // 反量化
+    }
+}
+
+float mse(const std::vector<float> & a, const std::vector<float> & b) {
+    float sum = 0;
+    for (size_t i = 0; i < a.size(); ++i) {
+        float e = a[i] - b[i];
+        sum += e * e;
+    }
+    return sum / (float)a.size();
+}
+
+int main() {
+    std::vector<float> x = { 0.001f, -0.002f, 0.005f, 0.0005f, 10.0f };
+    std::vector<int> q; std::vector<float> xhat;
+    quantize_symmetric(x, 1.0f, q, xhat);   // 尺度选 1.0：被离群值 10 主导
+    printf("MSE = %.4f\n", mse(x, xhat));
+    return 0;
+}
+# endregion cpp-1
+
+# region csharp-2
+using System;
+
+static class QuantDemo {
+    static void QuantizeSymmetric(float[] x, float s, out int[] q, out float[] xhat) {
+        q = new int[x.Length];
+        xhat = new float[x.Length];
+        for (int i = 0; i < x.Length; i++) {
+            float v = MathF.Round(x[i] / s);
+            v = Math.Clamp(v, -127f, 127f);
+            q[i] = (int)v;
+            xhat[i] = s * q[i];
+        }
+    }
+
+    static float Mse(float[] a, float[] b) {
+        float sum = 0;
+        for (int i = 0; i < a.Length; i++) {
+            float e = a[i] - b[i];
+            sum += e * e;
+        }
+        return sum / a.Length;
+    }
+
+    static void Main() {
+        float[] x = { 0.001f, -0.002f, 0.005f, 0.0005f, 10.0f };
+        QuantizeSymmetric(x, 1.0f, out _, out var xhat);
+        Console.WriteLine($"MSE = {Mse(x, xhat):F4}");
+    }
+}
+# endregion csharp-2
+
+# region python-3
+import numpy as np
+
+def quantize_symmetric(x: np.ndarray, s: float) -> tuple[np.ndarray, np.ndarray]:
+    q = np.clip(np.round(x / s), -127, 127)   # round + clamp
+    xhat = s * q                               # 反量化
+    return q.astype(np.int32), xhat
+
+def mse(a: np.ndarray, b: np.ndarray) -> float:
+    return float(np.mean((a - b) ** 2))
+
+x = np.array([0.001, -0.002, 0.005, 0.0005, 10.0])
+_, xhat = quantize_symmetric(x, 1.0)
+print(f"MSE = {mse(x, xhat):.4f}")
+# endregion python-3

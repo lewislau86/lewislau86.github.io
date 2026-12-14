@@ -1,0 +1,115 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region bash-1
+git clone https://github.com/ggml-org/llama.cpp
+cd llama.cpp && cmake -B build -DGGML_CUDA=ON && cmake --build build --config Release -j 8
+# 或者 CPU 版
+# cmake -B build && cmake --build build --config Release -j 8
+
+pip install gguf                 # gguf-py 0.19.x，第 3 章/附录 D
+# endregion bash-1
+
+# region bash-2
+#!/usr/bin/env bash
+# 环境
+set -euo pipefail
+LLAMA=~/llama.cpp
+BIN=$LLAMA/build/bin
+MODEL=hf-model          # Hugging Face 模型目录
+CAL=./data/wiki_sample.txt   # 校准文本（imatrix 用）
+TEST_TXT=./data/wikitext-2-test.txt  # 测试文本（PPL/KL 用）
+
+# ① 转换：HF → F16 GGUF（只做容器转换与张量命名映射，不量化）
+python3 $LLAMA/convert_hf_to_gguf.py $MODEL \
+    --outfile ./model-f16.gguf --outtype f16
+
+# ② 生成 imatrix（IQ 系列量化必需；Q4_K_M 等 K-quants 推荐）
+#    --chunks 校准文本块数，越大越准但越慢；-c 上下文长度；-ngl 层数 offload 到 GPU
+$BIN/llama-imatrix -m ./model-f16.gguf -f $CAL \
+    -ngl 99 --chunks 512 -c 2048 -o ./imatrix.dat
+
+# ③ 量化：F16 GGUF 里的每个张量按策略分派到不同 ggml 类型
+$BIN/llama-quantize ./model-f16.gguf ./model-q4_k_m.gguf Q4_K_M \
+    --imatrix ./imatrix.dat
+
+# ④ 类型分布检查（用 gguf-py，见 F.4 的 Python 脚本）
+python3 check_types.py ./model-q4_k_m.gguf
+
+# ⑤ PPL 与 KL 校验
+$BIN/llama-perplexity -m ./model-q4_k_m.gguf -f $TEST_TXT \
+    --kl-divergence-base ./model-f16.gguf 2>&1 | tee ppl-log.txt
+
+# ⑥ 部署冒烟：目标后端起一次短生成
+$BIN/llama-cli -m ./model-q4_k_m.gguf -p "Hello" -n 64 -ngl 99
+# endregion bash-2
+
+# region python-3
+#!/usr/bin/env python3
+"""check_types.py —— 打印一个 GGUF 的张量类型分布。"""
+import sys
+from collections import Counter
+from gguf import GGUFReader
+
+def main(path: str) -> None:
+    reader = GGUFReader(path)
+
+    arch = reader.get_field("general.architecture")
+    ftype = reader.get_field("general.file_type")
+    print(f"architecture = {arch.contents() if arch else '?'}")
+    print(f"file_type    = {ftype.contents() if ftype else '?'}")
+
+    counts: Counter[str] = Counter()
+    by_name = {}
+    for t in reader.tensors:
+        counts[t.tensor_type.name] += 1
+        by_name[t.name] = t.tensor_type.name
+
+    print("\n类型分布（数量 / 占比）:")
+    total = sum(counts.values())
+    for qtype, n in counts.most_common():
+        print(f"  {qtype:<16} {n:6d}  ({n/total:.1%})")
+
+    # 抽样打印前几个"混合布局"的对应关系
+    print("\n元组示例（前 6 个命名张量 → 类型）:")
+    for i, (name, ty) in enumerate(by_name.items()):
+        if i >= 6:
+            break
+        print(f"  {name:<45} {ty}")
+
+if __name__ == "__main__":
+    if len(sys.argv) != 2:
+        print("用法: python check_types.py model.gguf")
+        sys.exit(1)
+    main(sys.argv[1])
+# endregion python-3
+
+# region bash-4
+# 通用吞吐
+$BIN/llama-bench -m ./model-q4_k_m.gguf -n 32 -t 4
+
+# 首 token 延迟 + 冷启动（第 17 章强调的两个指标）
+/usr/bin/time -v $BIN/llama-cli -m ./model-q4_k_m.gguf -p "Hello" -n 1 -ngl 99 2>&1 | grep -E "elapsed|main time|Total"
+
+# P95 延迟：多次短生成，统计耗时分布
+for i in $(seq 1 10); do
+    $BIN/llama-bench -m ./model-q4_k_m.gguf -n 8 -r 1 2>&1 | grep "pp512" >> bench.log
+done
+python3 - <<'PY'
+import numpy as np
+ns = [float(l.split()[-1]) for l in open('bench.log')]
+print(f"mean={np.mean(ns):.2f} p95={np.percentile(ns, 95):.2f} std={np.std(ns):.2f}")
+PY
+# endregion bash-4
+
+# region bash-5
+# 1. 确认构建支持该 type id（否则报 unsupported type）
+$BIN/llama-quantize --help | grep -i "stq1\|ptq1" || echo "当前构建不支持三值格式"
+
+# 2. PTQ1_0 需要先做 Hadamard 折叠：
+#    —— 磁盘权重以折叠形式存储，推理时必须有激活侧变换
+#    —— 若 fork 提供折叠脚本，在量化前对 F16 GGUF 执行
+# 3. 量化后：目标后端冒烟测试（Metal / CUDA 内核可能未覆盖）
+$BIN/llama-cli -m ./model-ptq1_0.gguf -p "Hello" -n 8 -ngl 99
+# endregion bash-5

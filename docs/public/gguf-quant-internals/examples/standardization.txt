@@ -1,0 +1,80 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region cpp-1
+#include <cstring>
+#include <cstdio>
+
+// 每个格式：名字、块字节数、每块元素数、范式
+struct fmt_info { const char *name; int bytes; int elems; const char *paradigm; };
+
+// bpw = bytes * 8 / elems（本书的统一口径）
+static const fmt_info formats[] = {
+    {"Q4_0",   18, 32,   "一阶 尺度"},
+    {"Q4_K",  144, 256,  "二阶 超级块"},
+    {"Q6_K",  210, 256,  "二阶 超级块"},
+    {"IQ1_S",  50, 256,  "三阶 码本"},
+    {"STQ1_0", 42, 256,  "三阶 三值"},   // fork/PR，未合入主线
+    {"PTQ1_0", 28, 128,  "三阶 三值"},   // fork/PR，未合入主线
+};
+
+void lookup(const char *name) {
+    for (const auto &f : formats) {
+        if (std::strcmp(f.name, name) == 0) {
+            printf("%s: bpw = %.4f，%s\n", f.name, f.bytes * 8.0 / f.elems, f.paradigm);
+            return;
+        }
+    }
+    printf("未知格式 %s，请先查 llama.cpp 源码确认\n", name);
+}
+# endregion cpp-1
+
+# region csharp-2
+using System;
+
+// bpw = 字节 * 8 / 元素数
+record FormatInfo(string Name, int Bytes, int Elems, string Paradigm);
+
+class Formats {
+    static readonly FormatInfo[] Table = {
+        new("Q4_0",   18, 32,   "一阶 尺度"),
+        new("Q4_K",  144, 256,  "二阶 超级块"),
+        new("Q6_K",  210, 256,  "二阶 超级块"),
+        new("IQ1_S",  50, 256,  "三阶 码本"),
+        new("STQ1_0", 42, 256,  "三阶 三值"),   // fork/PR，未合入主线
+        new("PTQ1_0", 28, 128,  "三阶 三值"),   // fork/PR，未合入主线
+    };
+
+    static void Lookup(string name) {
+        foreach (var f in Table) {
+            if (f.Name == name) {
+                Console.WriteLine($"{f.Name}: bpw = {(double)f.Bytes * 8 / f.Elems:F4}，{f.Paradigm}");
+                return;
+            }
+        }
+        Console.WriteLine($"未知格式 {name}，请先查 llama.cpp 源码确认");
+    }
+}
+# endregion csharp-2
+
+# region python-3
+# bpw = 字节 * 8 / 元素数
+FORMATS = {
+    # 名字: (块字节数, 每块元素数, 范式)
+    "Q4_0":   (18,  32,   "一阶 尺度"),
+    "Q4_K":   (144, 256,  "二阶 超级块"),
+    "Q6_K":   (210, 256,  "二阶 超级块"),
+    "IQ1_S":  (50,  256,  "三阶 码本"),
+    "STQ1_0": (42,  256,  "三阶 三值"),   # fork/PR，未合入主线
+    "PTQ1_0": (28,  128,  "三阶 三值"),   # fork/PR，未合入主线
+}
+
+def lookup(name: str) -> None:
+    info = FORMATS.get(name)
+    if info is not None:
+        bytes_, elems, paradigm = info
+        print(f"{name}: bpw = {bytes_ * 8 / elems:.4f}，{paradigm}")
+    else:
+        print(f"未知格式 {name}，请先查 llama.cpp 源码确认")
+# endregion python-3

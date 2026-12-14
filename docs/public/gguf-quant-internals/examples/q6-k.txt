@@ -1,0 +1,103 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region c-1
+typedef struct {
+    uint8_t   ql[QK_K/2];      // 低 4 位平面，128 字节
+    uint8_t   qh[QK_K/4];      // 高 2 位平面，64 字节
+    int8_t    scales[QK_K/16]; // 16 个子块的 8-bit 有符号尺度
+    ggml_half d;               // 超级块尺度，2 字节
+} block_q6_K;
+static_assert(sizeof(block_q6_K) == sizeof(ggml_half) + QK_K/16 + 3*QK_K/4,
+              "wrong q6_K block size/padding");
+# endregion c-1
+
+# region c-2
+for (int n = 0; n < QK_K; n += 128) {          // 两个 128 值半块
+    for (int l = 0; l < 32; ++l) {
+        int is = l/16;                          // 子块对索引：0 或 1
+        const int8_t q1 = (int8_t)((ql[l+ 0] & 0xF)   | (((qh[l] >> 0) & 3) << 4)) - 32;
+        const int8_t q2 = (int8_t)((ql[l+32] & 0xF)   | (((qh[l] >> 2) & 3) << 4)) - 32;
+        const int8_t q3 = (int8_t)((ql[l+ 0] >> 4)    | (((qh[l] >> 4) & 3) << 4)) - 32;
+        const int8_t q4 = (int8_t)((ql[l+32] >> 4)    | (((qh[l] >> 6) & 3) << 4)) - 32;
+        y[l +  0] = d * sc[is + 0] * q1;
+        y[l + 32] = d * sc[is + 2] * q2;
+        y[l + 64] = d * sc[is + 4] * q3;
+        y[l + 96] = d * sc[is + 6] * q4;
+    }
+    y += 128; ql += 64; qh += 32; sc += 8;
+}
+# endregion c-2
+
+# region cpp-3
+// 解码一个 128 值半块（8 个 16 值子块）
+// ql: 64 字节低 4 位，qh: 32 字节高 2 位，sc: 8 个 int8 尺度
+static void unpack_q6_k_half(const uint8_t * ql, const uint8_t * qh,
+                             const int8_t * sc, float d, float * y) {
+    for (int l = 0; l < 32; ++l) {
+        const int is = l/16;
+        const int8_t q1 = (int8_t)((ql[l+ 0] & 0x0F) | (((qh[l] >> 0) & 3) << 4)) - 32;
+        const int8_t q2 = (int8_t)((ql[l+32] & 0x0F) | (((qh[l] >> 2) & 3) << 4)) - 32;
+        const int8_t q3 = (int8_t)((ql[l+ 0] >> 4)   | (((qh[l] >> 4) & 3) << 4)) - 32;
+        const int8_t q4 = (int8_t)((ql[l+32] >> 4)   | (((qh[l] >> 6) & 3) << 4)) - 32;
+        y[l +  0] = d * sc[is + 0] * q1;
+        y[l + 32] = d * sc[is + 2] * q2;
+        y[l + 64] = d * sc[is + 4] * q3;
+        y[l + 96] = d * sc[is + 6] * q4;
+    }
+}
+# endregion cpp-3
+
+# region csharp-4
+static void UnpackQ6KHalf(ReadOnlySpan<byte> ql, ReadOnlySpan<byte> qh,
+    ReadOnlySpan<sbyte> sc, float d, Span<float> y)
+{
+    for (int l = 0; l < 32; l++)
+    {
+        int is = l / 16;
+        sbyte q1 = (sbyte)(((ql[l]       & 0x0F) | (((qh[l] >> 0) & 3) << 4)) - 32);
+        sbyte q2 = (sbyte)(((ql[l + 32]  & 0x0F) | (((qh[l] >> 2) & 3) << 4)) - 32);
+        sbyte q3 = (sbyte)(((ql[l]  >> 4)        | (((qh[l] >> 4) & 3) << 4)) - 32);
+        sbyte q4 = (sbyte)(((ql[l + 32] >> 4)    | (((qh[l] >> 6) & 3) << 4)) - 32);
+        y[l]       = d * sc[is + 0] * q1;
+        y[l + 32]  = d * sc[is + 2] * q2;
+        y[l + 64]  = d * sc[is + 4] * q3;
+        y[l + 96]  = d * sc[is + 6] * q4;
+    }
+}
+# endregion csharp-4
+
+# region python-5
+def unpack_q6_k_half(ql: bytes, qh: bytes, scales: list[int], d: float) -> list[float]:
+    """解码一个 128 值半块（8 个 16 值子块）。
+
+    ql: 64 字节低 4 位平面；qh: 32 字节高 2 位平面；
+    scales: 8 个 int8 子块尺度；d: 超级块尺度。
+    """
+    y = [0.0] * 128
+    for l in range(32):
+        is_ = l // 16
+        q1 = ((ql[l]     & 0x0F) | ((qh[l] >> 0 & 3) << 4)) - 32
+        q2 = ((ql[l + 32] & 0x0F) | ((qh[l] >> 2 & 3) << 4)) - 32
+        q3 = ((ql[l]     >> 4)   | ((qh[l] >> 4 & 3) << 4)) - 32
+        q4 = ((ql[l + 32] >> 4)  | ((qh[l] >> 6 & 3) << 4)) - 32
+        y[l]      = d * scales[is_ + 0] * q1
+        y[l + 32] = d * scales[is_ + 2] * q2
+        y[l + 64] = d * scales[is_ + 4] * q3
+        y[l + 96] = d * scales[is_ + 6] * q4
+    return y
+# endregion python-5
+
+# region python-6
+scales = [1] * 8
+d = 1.0
+ql = bytes([0x00] * 64)
+qh = bytes([0xE4] * 32)
+y = unpack_q6_k_half(ql, qh, scales, d)
+assert y[0]    == 1 * 1 * (-32)
+assert y[32]   == 1 * 1 * (-16)
+assert y[64]   == 1 * 1 * (  0)
+assert y[96]   == 1 * 1 * ( 16)
+print("手工验证通过：", y[0], y[32], y[64], y[96])
+# endregion python-6

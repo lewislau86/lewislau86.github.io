@@ -1,0 +1,287 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region cpp-1
+#define QK4_0 32
+
+typedef struct {
+    ggml_half d;            // 尺度（FP16 位模式），2 字节
+    uint8_t   qs[QK4_0 / 2]; // 16 字节，承载 32 个 4-bit 码
+} block_q4_0;
+
+static_assert(sizeof(block_q4_0) == 2 + QK4_0 / 2, "wrong q4_0 block size");
+# endregion cpp-1
+
+# region csharp-2
+using System.Runtime.InteropServices;
+
+public static class Q4_0
+{
+    public const int QK4_0 = 32;
+
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    public unsafe struct BlockQ4_0
+    {
+        public ushort d;                  // FP16 位模式，2 字节
+        public fixed byte qs[QK4_0 / 2];  // 16 字节
+    }
+
+    // sizeof(BlockQ4_0) == 18
+}
+# endregion csharp-2
+
+# region python-3
+from dataclasses import dataclass
+
+QK4_0 = 32
+
+@dataclass
+class BlockQ4_0:
+    d: bytes      # 2 字节 FP16 位模式
+    qs: bytes     # 16 字节打包码
+
+    def __post_init__(self):
+        assert len(self.d) == 2
+        assert len(self.qs) == 16
+# endregion python-3
+
+# region cpp-4
+int lo = qs[j] & 0x0F;
+int hi = (qs[j] >> 4) & 0x0F;
+# endregion cpp-4
+
+# region csharp-5
+int lo = block.qs[j] & 0x0F;
+int hi = (block.qs[j] >> 4) & 0x0F;
+# endregion csharp-5
+
+# region python-6
+lo = qs[j] & 0x0F
+hi = (qs[j] >> 4) & 0x0F
+# endregion python-6
+
+# region cpp-7
+#include <cmath>
+
+void dequantize_row_q4_0(const block_q4_0 * x, float * y, int k) {
+    const int nb = k / QK4_0;
+    for (int i = 0; i < nb; i++) {
+        const float d = GGML_FP16_TO_FP32(x[i].d);
+        const uint8_t * qs = x[i].qs;
+
+        for (int j = 0; j < QK4_0 / 2; j++) {
+            const int lo = qs[j] & 0x0F;
+            const int hi = (qs[j] >> 4) & 0x0F;
+            y[i * QK4_0 + j]           = d * (lo - 8);
+            y[i * QK4_0 + j + QK4_0/2] = d * (hi - 8);
+        }
+    }
+}
+# endregion cpp-7
+
+# region csharp-8
+using System;
+
+public static class Q4_0
+{
+    public const int QK4_0 = 32;
+
+    public static void DequantizeRow(BlockQ4_0[] blocks, float[] y, int k)
+    {
+        int nb = k / QK4_0;
+        for (int i = 0; i < nb; i++)
+        {
+            float d = (float)BitConverter.UInt16BitsToHalf(blocks[i].d);
+            unsafe
+            {
+                for (int j = 0; j < QK4_0 / 2; j++)
+                {
+                    int lo = blocks[i].qs[j] & 0x0F;
+                    int hi = (blocks[i].qs[j] >> 4) & 0x0F;
+                    y[i * QK4_0 + j]             = d * (lo - 8);
+                    y[i * QK4_0 + j + QK4_0 / 2] = d * (hi - 8);
+                }
+            }
+        }
+    }
+}
+# endregion csharp-8
+
+# region python-9
+import struct
+
+QK4_0 = 32
+
+def dequantize_row_q4_0(data: bytes, k: int) -> list[float]:
+    assert k % QK4_0 == 0
+    nb = k // QK4_0
+    y = [0.0] * k
+
+    for i in range(nb):
+        base = i * 18
+        d = struct.unpack_from('<e', data, base)[0]  # 小端 FP16
+        qs = data[base + 2 : base + 18]
+
+        for j in range(16):
+            lo = qs[j] & 0x0F
+            hi = (qs[j] >> 4) & 0x0F
+            y[i * QK4_0 + j]      = d * (lo - 8)
+            y[i * QK4_0 + j + 16] = d * (hi - 8)
+
+    return y
+# endregion python-9
+
+# region cpp-10
+#include <cassert>
+#include <cmath>
+#include <algorithm>
+
+void quantize_row_q4_0_ref(const float * x, block_q4_0 * y, int k) {
+    assert(k % QK4_0 == 0);
+    const int nb = k / QK4_0;
+
+    for (int i = 0; i < nb; i++) {
+        float amax = 0.0f;
+        float max  = 0.0f;
+
+        for (int j = 0; j < QK4_0; j++) {
+            const float v = x[i * QK4_0 + j];
+            if (amax < std::fabs(v)) {
+                amax = std::fabs(v);
+                max  = v;               // 保留符号
+            }
+        }
+
+        const float d  = max / -8.0f;
+        const float id = d ? 1.0f / d : 0.0f;
+
+        y[i].d = GGML_FP32_TO_FP16(d);
+
+        for (int j = 0; j < QK4_0 / 2; j++) {
+            const float x0 = x[i * QK4_0 + j]             * id;
+            const float x1 = x[i * QK4_0 + j + QK4_0 / 2] * id;
+
+            const uint8_t xi0 = std::min(15, (int)(x0 + 8.5f));
+            const uint8_t xi1 = std::min(15, (int)(x1 + 8.5f));
+
+            y[i].qs[j] = xi0 | (xi1 << 4);
+        }
+    }
+}
+# endregion cpp-10
+
+# region csharp-11
+using System;
+
+public static class Q4_0
+{
+    public const int QK4_0 = 32;
+
+    public static BlockQ4_0[] QuantizeRow(float[] x)
+    {
+        int k = x.Length;
+        if (k % QK4_0 != 0) throw new ArgumentException("k must be multiple of 32");
+        int nb = k / QK4_0;
+        var result = new BlockQ4_0[nb];
+
+        for (int i = 0; i < nb; i++)
+        {
+            float amax = 0.0f;
+            float max  = 0.0f;
+
+            for (int j = 0; j < QK4_0; j++)
+            {
+                float v = x[i * QK4_0 + j];
+                if (amax < Math.Abs(v))
+                {
+                    amax = Math.Abs(v);
+                    max  = v;
+                }
+            }
+
+            float d  = max / -8.0f;
+            float id = d != 0 ? 1.0f / d : 0.0f;
+
+            var block = new BlockQ4_0
+            {
+                d = BitConverter.HalfToUInt16Bits((Half)d)
+            };
+
+            unsafe
+            {
+                for (int j = 0; j < QK4_0 / 2; j++)
+                {
+                    float x0 = x[i * QK4_0 + j]             * id;
+                    float x1 = x[i * QK4_0 + j + QK4_0 / 2] * id;
+
+                    int xi0 = Math.Min(15, (int)(x0 + 8.5f));
+                    int xi1 = Math.Min(15, (int)(x1 + 8.5f));
+
+                    block.qs[j] = (byte)(xi0 | (xi1 << 4));
+                }
+            }
+
+            result[i] = block;
+        }
+        return result;
+    }
+}
+# endregion csharp-11
+
+# region python-12
+import struct
+
+QK4_0 = 32
+
+def quantize_row_q4_0(x: list[float]) -> bytes:
+    assert len(x) % QK4_0 == 0
+    nb = len(x) // QK4_0
+    out = bytearray()
+
+    for i in range(nb):
+        amax = 0.0
+        max_v = 0.0
+        for j in range(QK4_0):
+            v = x[i * QK4_0 + j]
+            if amax < abs(v):
+                amax = abs(v)
+                max_v = v
+
+        d   = max_v / -8.0
+        id_ = 1.0 / d if d != 0 else 0.0
+
+        out += struct.pack('<e', d)          # 2 字节尺度
+        qs = bytearray(16)
+        for j in range(16):
+            x0 = x[i * QK4_0 + j]      * id_
+            x1 = x[i * QK4_0 + j + 16] * id_
+
+            xi0 = min(15, int(x0 + 8.5))
+            xi1 = min(15, int(x1 + 8.5))
+
+            qs[j] = xi0 | (xi1 << 4)
+
+        out += qs
+
+    return bytes(out)
+# endregion python-12
+
+# region python-13
+def quantize_block_demo(values):
+    amax = max(abs(v) for v in values)
+    max_v = next(v for v in values if abs(v) == amax)
+    d = max_v / -8.0
+    id_ = 1.0 / d if d else 0.0
+
+    codes = [min(15, int(v * id_ + 8.5)) for v in values]
+    recon = [d * (q - 8) for q in codes]
+    return d, codes, recon
+
+values = [0.01 * (i - 15) / 15 for i in range(31)] + [10.0]
+d, codes, recon = quantize_block_demo(values)
+
+print("尺度 d =", d)
+print("小值区域的码：", codes[:8], "...")
+print("小值区域重建：", recon[:8], "...")
+# endregion python-13

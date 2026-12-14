@@ -1,0 +1,124 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region python-1
+from collections import defaultdict, Counter
+from gguf import GGUFReader, GGMLQuantizationType
+
+reader = GGUFReader("model-q4_k_m.gguf")
+
+# 按张量名的"角色前缀"分组统计类型
+from gguf.tensor_mapping import get_tensor_name_map  # 若可用
+# 更通用的做法：按名字特征分组
+groups = defaultdict(Counter)
+for t in reader.tensors:
+    name = t.name
+    if name.startswith("output."):
+        key = "output (输出层)"
+    elif "norm" in name:
+        key = "norm (归一化)"
+    elif name.startswith("token_embd"):
+        key = "token_embd (词嵌入)"
+    elif "attn" in name:
+        key = "attention (QKV/output 投影)"
+    elif "ffn" in name:
+        key = "ffn (gate/up/down)"
+    else:
+        key = "other"
+    groups[key][t.tensor_type.name] += 1
+
+for g, c in groups.items():
+    print(f"{g:24s} " + ", ".join(f"{qt}:{n}" for qt, n in c.most_common()))
+# endregion python-1
+
+# region cpp-2
+#include <cstdio>
+#include <cstdint>
+#include <vector>
+#include <string>
+
+// 主线 ggml_type 编号 → 类型名（截取常用子集）
+const char * type_name(int t) {
+    switch (t) {
+        case 0:  return "F32";
+        case 1:  return "F16";
+        case 12: return "Q4_K";
+        case 13: return "Q5_K";
+        case 14: return "Q6_K";
+        case 29: return "IQ1_M";
+        default: return "other";
+    }
+}
+
+// 读取每个张量的 type 字段（假设已用 mmap 或 fread 得到 bytes）
+void count_types(const uint8_t * bytes, size_t offset, size_t n_tensors) {
+    std::vector<int> counts(64, 0);
+    size_t off = offset;
+    for (size_t i = 0; i < n_tensors; ++i) {
+        // 跳过 name: u64 len + bytes
+        uint64_t len;
+        memcpy(&len, bytes + off, 8); off += 8 + len;
+        // 跳过 n_dims: u32
+        uint32_t nd;
+        memcpy(&nd, bytes + off, 4); off += 4;
+        // 跳过 dims: nd * u64
+        off += nd * 8;
+        // 读 type: u32
+        uint32_t type;
+        memcpy(&type, bytes + off, 4); off += 4;
+        // 跳过 offset: u64
+        off += 8;
+        counts[type]++;
+    }
+    for (int t = 0; t < 64; ++t)
+        if (counts[t]) printf("%-8s %d\n", type_name(t), counts[t]);
+}
+# endregion cpp-2
+
+# region csharp-3
+using System;
+using System.IO;
+using System.Text;
+
+public enum GgmlType { F32 = 0, F16 = 1, Q4_K = 12, Q5_K = 13, Q6_K = 14, IQ1_M = 29 }
+
+class TypeCounter {
+    static void SkipField(BinaryReader r) {
+        ulong len = r.ReadUInt64();
+        r.ReadBytes((int)len);      // key
+        var vtype = (int)r.ReadUInt32(); // 值类型在此处简化跳过：
+        // 这里不再展开所有 GGUFValueType 的分支，仅示意跳过标量/字符串
+        ulong vlen = r.ReadUInt64();
+        r.ReadBytes((int)vlen);
+        _ = vtype; // 完整实现见 gguf-py 的 _get_field_parts
+    }
+
+    static void ReadUInt64s(this BinaryReader r, uint n) {
+        for (uint i = 0; i < n; i++) r.ReadUInt64();
+    }
+
+    public static void Main(string[] args) {
+        var data = File.ReadAllBytes(args[0]);
+        using var r = new BinaryReader(new MemoryStream(data));
+        r.ReadBytes(4);                       // magic "GGUF"
+        r.ReadUInt32();                       // version
+        ulong tensors = r.ReadUInt64();       // tensor_count
+        ulong kvCount = r.ReadUInt64();       // kv_count
+
+        // 跳过 KV 数组（每个：u64 长度 + 字节 + u32 类型 + 值）
+        for (ulong i = 0; i < kvCount; i++) SkipField(r);
+
+        var counts = new int[64];
+        for (ulong i = 0; i < tensors; i++) {
+            ulong len = r.ReadUInt64(); r.ReadBytes((int)len);   // name
+            uint nd = r.ReadUInt32(); r.ReadUInt64s(nd);        // dims
+            int type = r.ReadInt32();                            // type
+            r.ReadUInt64();                                     // offset
+            counts[type]++;
+        }
+        foreach (var t in Enum.GetValues<GgmlType>())
+            if (counts[(int)t] > 0) Console.WriteLine($"{t}: {counts[(int)t]}");
+    }
+}
+# endregion csharp-3

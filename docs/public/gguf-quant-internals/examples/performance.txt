@@ -1,0 +1,49 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region python-1
+def theoretical_tok_s(bandwidth_gb_per_s: float, n_params_b: float, bpw: float) -> float:
+    """roofline 理论 tok/s：带宽 ÷ 每 token 读取字节数。
+    bandwidth_gb_per_s: 端侧实测内存带宽，单位 GB/s
+    n_params_b: 参数量，单位 B（十亿）
+    bpw: 每权重平均比特数
+    """
+    bytes_per_token = n_params_b * 1e9 * (bpw / 8.0)
+    return bandwidth_gb_per_s * 1e9 / bytes_per_token
+
+# 例：一台手机内存带宽约 25 GB/s
+print(theoretical_tok_s(bandwidth_gb_per_s=25, n_params_b=3, bpw=4.5))   # ≈ 14.8 tok/s
+print(theoretical_tok_s(bandwidth_gb_per_s=25, n_params_b=3, bpw=16.0))  # ≈ 4.2 tok/s
+# endregion python-1
+
+# region cpp-2
+#include <cstdio>
+#include <cstdint>
+
+double theoretical_tok_s(double bandwidth_gb_per_s, double n_params_b, double bpw) {
+    const double bytes_per_token = n_params_b * 1e9 * (bpw / 8.0);
+    return bandwidth_gb_per_s * 1e9 / bytes_per_token;
+}
+
+int main() {
+    std::printf("Q4_K (4.5 bpw): %.1f tok/s\n", theoretical_tok_s(25, 3, 4.5));  // ≈ 14.8
+    std::printf("FP16 (16 bpw):  %.1f tok/s\n", theoretical_tok_s(25, 3, 16.0)); // ≈ 4.2
+    return 0;
+}
+# endregion cpp-2
+
+# region csharp-3
+using System;
+
+static class Roofline {
+    static double TheoreticalTokS(double bandwidthGbPerS, double nParamsB, double bpw) {
+        double bytesPerToken = nParamsB * 1e9 * (bpw / 8.0);
+        return bandwidthGbPerS * 1e9 / bytesPerToken;
+    }
+    static void Main() {
+        Console.WriteLine($"Q4_K (4.5 bpw): {TheoreticalTokS(25, 3, 4.5):F1} tok/s");  // ≈ 14.8
+        Console.WriteLine($"FP16 (16 bpw):  {TheoreticalTokS(25, 3, 16.0):F1} tok/s"); // ≈ 4.2
+    }
+}
+# endregion csharp-3

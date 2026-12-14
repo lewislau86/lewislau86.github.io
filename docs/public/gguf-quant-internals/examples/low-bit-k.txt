@@ -1,0 +1,320 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region cpp-1
+#define QK_K 256
+
+typedef struct {
+    uint8_t scales[QK_K/16]; // 16 字节：每个子组的尺度系数 + 最小值系数
+    uint8_t qs[QK_K/4];      // 64 字节：256 个 2-bit 码，4 个/字节
+    ggml_half d;             // 超级块尺度（FP16），2 字节
+    ggml_half dmin;          // 超级块最小值尺度（FP16），2 字节
+} block_q2_K;
+# endregion cpp-1
+
+# region cpp-2
+dl = d * (scales[is] & 0x0F);   // 子组尺度
+ml = dmin * (scales[is] >> 4);  // 子组最小值
+y  = dl * ((q >> shift) & 3) - ml;
+# endregion cpp-2
+
+# region cpp-3
+void dequantize_row_q2_K(const block_q2_K * x, float * y, int64_t k) {
+    assert(k % QK_K == 0);
+    const int nb = k / QK_K;
+
+    for (int i = 0; i < nb; i++) {
+        const float d    = GGML_FP16_TO_FP32(x[i].d);
+        const float dmin = GGML_FP16_TO_FP32(x[i].dmin);
+        const uint8_t * q = x[i].qs;
+
+        int is = 0;
+        // 一个超级块 = 两轮，每轮 128 个值
+        for (int n = 0; n < QK_K; n += 128) {
+            int shift = 0;                      // 2-bit 码在字节里的位偏移
+            for (int j = 0; j < 4; ++j) {       // 每轮 4 次 × 2 子组 = 8 子组
+                uint8_t sc = x[i].scales[is++];
+                float dl = d * (sc & 0x0F);
+                float ml = dmin * (sc >> 4);
+                for (int l = 0; l < 16; ++l)
+                    *y++ = dl * ((int8_t)((q[l]      >> shift) & 3)) - ml;
+
+                sc = x[i].scales[is++];
+                dl = d * (sc & 0x0F);
+                ml = dmin * (sc >> 4);
+                for (int l = 0; l < 16; ++l)
+                    *y++ = dl * ((int8_t)((q[l + 16] >> shift) & 3)) - ml;
+
+                shift += 2;                     // 换到下一位
+            }
+            q += 32;
+        }
+    }
+}
+# endregion cpp-3
+
+# region csharp-4
+public static class Q2_K
+{
+    public const int QK_K = 256;
+
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    public unsafe struct BlockQ2_K
+    {
+        public fixed byte scales[QK_K / 16]; // 16
+        public fixed byte qs[QK_K / 4];      // 64
+        public ushort d;                     // FP16 位模式
+        public ushort dmin;                  // FP16 位模式
+    }
+
+    public static void DequantizeRow(BlockQ2_K[] x, float[] y, int k)
+    {
+        int nb = k / QK_K;
+        int yi = 0;
+        for (int i = 0; i < nb; i++)
+        {
+            float d    = (float)BitConverter.UInt16BitsToHalf(x[i].d);
+            float dmin = (float)BitConverter.UInt16BitsToHalf(x[i].dmin);
+            unsafe
+            {
+                int is = 0;
+                for (int n = 0; n < QK_K; n += 128)
+                {
+                    int shift = 0;
+                    for (int j = 0; j < 4; j++)
+                    {
+                        byte sc0 = x[i].scales[is++];
+                        float dl = d * (sc0 & 0x0F);
+                        float ml = dmin * (sc0 >> 4);
+                        for (int l = 0; l < 16; l++)
+                            y[yi++] = dl * ((x[i].qs[l] >> shift) & 3) - ml;
+
+                        byte sc1 = x[i].scales[is++];
+                        dl = d * (sc1 & 0x0F);
+                        ml = dmin * (sc1 >> 4);
+                        for (int l = 0; l < 16; l++)
+                            y[yi++] = dl * ((x[i].qs[l + 16] >> shift) & 3) - ml;
+
+                        shift += 2;
+                    }
+                }
+            }
+        }
+    }
+}
+# endregion csharp-4
+
+# region python-5
+import struct
+
+QK_K = 256
+
+def dequantize_row_q2_K(data: bytes) -> list[float]:
+    """data 是一个超级块的 84 字节。"""
+    assert len(data) == 84
+    d    = struct.unpack_from('<e', data, 80)[0]  # d 在偏移 80
+    dmin = struct.unpack_from('<e', data, 82)[0]  # dmin 在偏移 82
+    scales = data[0:16]
+    qs     = data[16:80]
+
+    y = []
+    idx = 0
+    for n in range(0, QK_K, 128):        # 两轮，各 128 值 / 32 字节
+        shift = 0
+        for j in range(4):               # 4 次 × 2 子组 = 8 子组
+            sc = scales[idx];  idx += 1
+            dl = d * (sc & 0x0F); ml = dmin * (sc >> 4)
+            for l in range(16):          # 字节 0..15
+                y.append(dl * ((qs[l] >> shift) & 3) - ml)
+
+            sc = scales[idx];  idx += 1
+            dl = d * (sc & 0x0F); ml = dmin * (sc >> 4)
+            for l in range(16):          # 字节 16..31
+                y.append(dl * ((qs[l + 16] >> shift) & 3) - ml)
+
+            shift += 2
+        qs = qs[32:]                     # 每一轮消耗 32 个 qs 字节
+    return y
+# endregion python-5
+
+# region cpp-6
+for (int j = 0; j < QK_K; j += 128) {
+    for (int l = 0; l < 32; ++l) {
+        qs[j/4 + l] = L[j + l]
+                    | (L[j + l + 32] << 2)
+                    | (L[j + l + 64] << 4)
+                    | (L[j + l + 96] << 6);
+    }
+}
+# endregion cpp-6
+
+# region cpp-7
+typedef struct {
+    uint8_t hmask[QK_K/8];  // 32 字节：3-bit 码的高位平面
+    uint8_t qs[QK_K/4];     // 64 字节：3-bit 码的低 2 位平面
+    uint8_t scales[12];     // 12 字节：16 个 6-bit 尺度的打包（见下）
+    ggml_half d;            // 超级块尺度（FP16），2 字节
+} block_q3_K;
+# endregion cpp-7
+
+# region cpp-8
+void dequantize_row_q3_K(const block_q3_K * x, float * y, int64_t k) {
+    assert(k % QK_K == 0);
+    const int nb = k / QK_K;
+
+    for (int i = 0; i < nb; i++) {
+        const float d_all = GGML_FP16_TO_FP32(x[i].d);
+        const uint8_t * q  = x[i].qs;
+        const uint8_t * hm = x[i].hmask;
+        uint8_t m = 1;   // hmask 当前位掩码（1, 2, 4, 8, ... 128）
+
+        // 把 12 字节的 scales 解成 16 个有符号 int8 尺度（见 10.2.2）
+        int8_t s16[16];
+        unpack_scales(x[i].scales, s16);
+
+        int is = 0;
+        for (int n = 0; n < QK_K; n += 128) {
+            int shift = 0;
+            for (int j = 0; j < 4; ++j) {
+                float dl = d_all * (s16[is++] - 32);
+                for (int l = 0; l < 16; ++l) {
+                    int lo = (q[l]      >> shift) & 3;
+                    int exact = lo - ((hm[l] & m) ? 0 : 4);
+                    *y++ = dl * exact;
+                }
+                dl = d_all * (s16[is++] - 32);
+                for (int l = 0; l < 16; ++l) {
+                    int lo = (q[l + 16] >> shift) & 3;
+                    int exact = lo - ((hm[l + 16] & m) ? 0 : 4);
+                    *y++ = dl * exact;
+                }
+                shift += 2;
+                m <<= 1;   // 下一个 2-bit 位置 → 下一个 hmask 位
+            }
+            q += 32;
+        }
+    }
+}
+# endregion cpp-8
+
+# region csharp-9
+public static partial class Q3_K
+{
+    public const int QK_K = 256;
+    public const int QK3_K = 256;
+
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    public unsafe struct BlockQ3_K
+    {
+        public fixed byte hmask[QK_K / 8];
+        public fixed byte qs[QK_K / 4];
+        public fixed byte scales[12];
+        public ushort d;
+    }
+
+    // 把 12 字节解成 16 个 int8 尺度（低 4 位 + 高 2 位拼 6-bit，再减 32）
+    public static int[] DecodeScales(byte[] s12)
+    {
+        var s16 = new int[16];
+        for (int i = 0; i < 4; i++)
+        {
+            s16[0 + i] = ((s12[i] & 0x0F) | ((s12[8 + i] & 0x03) << 4)) - 32;
+            s16[4 + i] = ((s12[4 + i] & 0x0F) | ((s12[8 + i] >> 2 & 0x03) << 4)) - 32;
+            s16[8 + i] = ((s12[i] >> 4)      | ((s12[8 + i] >> 4 & 0x03) << 4)) - 32;
+            s16[12+ i] = ((s12[4+i] >> 4)    | ((s12[8 + i] >> 6 & 0x03) << 4)) - 32;
+        }
+        return s16;
+    }
+
+    public static void DequantizeRow(BlockQ3_K[] x, float[] y, int k)
+    {
+        int nb = k / QK_K;
+        int yi = 0;
+        for (int i = 0; i < nb; i++)
+        {
+            float d  = (float)BitConverter.UInt16BitsToHalf(x[i].d);
+            var s16  = DecodeScales(ReadScales(x[i]));
+            int mbit = 1, is = 0;
+            byte[] q = ReadQs(x[i]);
+            byte[] hm = ReadHmask(x[i]);
+            for (int n = 0; n < QK_K; n += 128)
+            {
+                int shift = 0;
+                for (int j = 0; j < 4; j++)
+                {
+                    float dl = d * s16[is++];
+                    for (int l = 0; l < 16; l++)
+                    {
+                        int lo = (q[l] >> shift) & 3;
+                        int hi = (hm[l] & mbit) != 0 ? 0 : 4;
+                        y[yi++] = dl * (lo - hi);
+                    }
+                    dl = d * s16[is++];
+                    for (int l = 0; l < 16; l++)
+                    {
+                        int lo = (q[l + 16] >> shift) & 3;
+                        int hi = (hm[l + 16] & mbit) != 0 ? 0 : 4;
+                        y[yi++] = dl * (lo - hi);
+                    }
+                    shift += 2;
+                    mbit <<= 1;
+                }
+            }
+        }
+    }
+
+    // 辅助：把 unsafe fixed 字节数组读成普通 byte[]（略）
+    private static byte[] ReadHmask(BlockQ3_K b) { var r = new byte[32]; unsafe { for (int i = 0; i < 32; i++) r[i] = b.hmask[i]; } return r; }
+    private static byte[] ReadQs(BlockQ3_K b) { var r = new byte[64]; unsafe { for (int i = 0; i < 64; i++) r[i] = b.qs[i]; } return r; }
+    private static byte[] ReadScales(BlockQ3_K b) { var r = new byte[12]; unsafe { for (int i = 0; i < 12; i++) r[i] = b.scales[i]; } return r; }
+}
+# endregion csharp-9
+
+# region python-10
+import struct
+
+QK_K = 256
+
+def decode_q3k_scales(s12: bytes) -> list[int]:
+    """12 字节 → 16 个 int8 尺度（低 4 位 + 高 2 位拼 6-bit，再减 32）。"""
+    out = []
+    for i in range(4):
+        out.append(((s12[i] & 0x0F) | ((s12[8 + i] & 0x03) << 4)) - 32)
+    for i in range(4):
+        out.append(((s12[4 + i] & 0x0F) | ((s12[8 + i] >> 2 & 0x03) << 4)) - 32)
+    for i in range(4):
+        out.append(((s12[i] >> 4)      | ((s12[8 + i] >> 4 & 0x03) << 4)) - 32)
+    for i in range(4):
+        out.append(((s12[4 + i] >> 4)  | ((s12[8 + i] >> 6 & 0x03) << 4)) - 32)
+    return out
+
+def dequantize_row_q3_K(data: bytes) -> list[float]:
+    assert len(data) == 110
+    d     = struct.unpack_from('<e', data, 108)[0]      # d 在最后
+    s16   = decode_q3k_scales(data[96:108])
+    qs    = data[32:96]
+    hmask = data[0:32]
+
+    y, is = [], 0
+    mbit = 1                                  # hmask 位掩码：1,2,4,...128（跨 n 循环累计）
+    for _n in range(0, QK_K, 128):            # 两个 128 值块
+        shift = 0
+        for j in range(4):                    # 每块 4 次 × 2 子组 = 8 子组
+            dl = d * s16[is]; is += 1
+            for l in range(16):
+                lo = (qs[l] >> shift) & 3
+                hi = (hmask[l] & mbit) != 0
+                y.append(dl * (lo - (0 if hi else 4)))
+
+            dl = d * s16[is]; is += 1
+            for l in range(16):
+                lo = (qs[l + 16] >> shift) & 3
+                hi = (hmask[l + 16] & mbit) != 0
+                y.append(dl * (lo - (0 if hi else 4)))
+
+            shift += 2
+            mbit <<= 1                        # 下一个 2-bit 位置 → 下一个 hmask 位
+        qs = qs[32:]                          # 每块消耗 32 字节 qs
+    return y
+# endregion python-10

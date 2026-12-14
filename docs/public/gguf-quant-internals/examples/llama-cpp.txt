@@ -1,0 +1,232 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region c-1
+// ggml/include/ggml.h（节选）
+typedef enum ggml_type {
+    GGML_TYPE_F32     = 0,
+    GGML_TYPE_F16     = 1,
+    GGML_TYPE_Q4_0    = 2,
+    GGML_TYPE_Q4_1    = 3,
+    // GGML_TYPE_Q4_2 = 4, support has been removed
+    // GGML_TYPE_Q4_3 = 5, support has been removed
+    GGML_TYPE_Q5_0    = 6,
+    GGML_TYPE_Q5_1    = 7,
+    GGML_TYPE_Q8_0    = 8,
+    GGML_TYPE_Q8_1    = 9,
+    GGML_TYPE_Q2_K    = 10,
+    GGML_TYPE_Q3_K    = 11,
+    GGML_TYPE_Q4_K    = 12,
+    GGML_TYPE_Q5_K    = 13,
+    GGML_TYPE_Q6_K    = 14,
+    GGML_TYPE_Q8_K    = 15,
+    // ... IQ 系列、I8/I16/I32/I64、F64、BF16 ...
+    GGML_TYPE_COUNT   = 43,
+} ggml_type;
+# endregion c-1
+
+# region c-2
+static const struct ggml_type_traits type_traits[GGML_TYPE_COUNT] = { ... };
+# endregion c-2
+
+# region c-3
+// ggml/src/ggml-common.h（节选）
+typedef struct {
+    GGML_EXTENSION union {
+        struct {
+            ggml_half d;    // 超级块尺度
+            ggml_half dmin; // 超级块最小值尺度
+        } GGML_COMMON_AGGR_S;
+        ggml_half2 dm;
+    } GGML_COMMON_AGGR_U;
+    uint8_t scales[K_SCALE_SIZE]; // 12 字节：8 个子块的 6-bit 尺度与最小值（交错）
+    uint8_t qs[QK_K/2];           // 128 字节：4-bit 码
+} block_q4_K;
+static_assert(sizeof(block_q4_K) == 2*sizeof(ggml_half) + K_SCALE_SIZE + QK_K/2, "wrong q4_K block size/padding");
+# endregion c-3
+
+# region c-4
+// ggml/src/ggml.c（节选）
+static const struct ggml_type_traits type_traits[GGML_TYPE_COUNT] = {
+    [GGML_TYPE_Q4_0] = {
+        .type_name      = "q4_0",
+        .blck_size      = QK4_0,              // 每块 32 个元素
+        .type_size      = sizeof(block_q4_0), // 每块 18 字节
+        .is_quantized   = true,
+        .to_float       = (ggml_to_float_t) dequantize_row_q4_0,
+        .from_float_ref = (ggml_from_float_t) quantize_row_q4_0_ref,
+    },
+    [GGML_TYPE_F32] = {
+        .type_name      = "f32",
+        .blck_size      = 1,
+        .type_size      = sizeof(float),
+        .is_quantized   = false,
+    },
+    // ...
+};
+# endregion c-4
+
+# region c-5
+void dequantize_row_q4_K(const block_q4_K * x, float * y, int64_t k) {
+    assert(k % QK_K == 0);
+    const int64_t nb = k / QK_K;
+
+    for (int64_t i = 0; i < nb; i++) {
+        const uint8_t * q = x[i].qs;
+        const float d   = GGML_FP16_TO_FP32(x[i].d);
+        const float min = GGML_FP16_TO_FP32(x[i].dmin);
+
+        int is = 0;
+        uint8_t sc, m;
+        for (int j = 0; j < QK_K; j += 64) {
+            get_scale_min_k4(is + 0, x[i].scales, &sc, &m);
+            const float d1 = d * sc; const float m1 = min * m;
+            get_scale_min_k4(is + 1, x[i].scales, &sc, &m);
+            const float d2 = d * sc; const float m2 = min * m;
+            for (int l = 0; l < 32; ++l) *y++ = d1 * (q[l] & 0xF) - m1;
+            for (int l = 0; l < 32; ++l) *y++ = d2 * (q[l]  >> 4) - m2;
+            q += 32; is += 2;
+        }
+    }
+}
+# endregion c-5
+
+# region c-6
+void quantize_row_q4_K_ref(const float * x, block_q4_K * y, int64_t k) {
+    assert(k % QK_K == 0);
+    const int64_t nb = k / QK_K;
+    // ... 逐块估计子块尺度/最小值、量化 4-bit 码 ...
+}
+# endregion c-6
+
+# region cpp-7
+#include <cassert>
+#include <cstdint>
+#include <cmath>
+
+// 假设的 MINI1：8 值/块，d(fp16) + qs(8 bit)
+typedef struct {
+    ggml_half d;   // 2 字节
+    uint8_t   qs;  // 1 字节，8 个 1-bit 码
+} block_mini1;
+static_assert(sizeof(block_mini1) == 3, "wrong mini1 block size/padding");
+
+void dequantize_row_mini1(const block_mini1 * x, float * y, int64_t k) {
+    assert(k % 8 == 0);
+    const int64_t nb = k / 8;
+    for (int64_t i = 0; i < nb; i++) {
+        const float d = GGML_FP16_TO_FP32(x[i].d);
+        for (int b = 0; b < 8; b++) {
+            const int q = (x[i].qs >> b) & 1;   // 取第 b 位
+            y[i*8 + b] = d * (2*q - 1);          // {0,1} → {-1,+1}
+        }
+    }
+}
+
+void quantize_row_mini1_ref(const float * x, block_mini1 * y, int64_t k) {
+    assert(k % 8 == 0);
+    const int64_t nb = k / 8;
+    for (int64_t i = 0; i < nb; i++) {
+        float amax = 0.0f;
+        for (int b = 0; b < 8; b++) {
+            amax = std::max(amax, std::fabs(x[i*8 + b]));
+        }
+        y[i].d  = GGML_FP32_TO_FP16(amax);
+        y[i].qs = 0;
+        for (int b = 0; b < 8; b++) {
+            if (x[i*8 + b] > 0) y[i].qs |= (1u << b);  // 正→1，非正→0
+        }
+    }
+}
+# endregion cpp-7
+
+# region csharp-8
+using System;
+using System.Runtime.InteropServices;
+
+public static class Mini1
+{
+    public const int QK_MINI1 = 8;
+
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    public unsafe struct BlockMini1
+    {
+        public ushort d;      // FP16 位模式
+        public byte   qs;     // 8 个 1-bit 码
+    } // sizeof == 3
+
+    public static void DequantizeRow(BlockMini1[] x, float[] y, int k)
+    {
+        for (int i = 0; i < k / QK_MINI1; i++)
+        {
+            float d = (float)BitConverter.UInt16BitsToHalf(x[i].d);
+            for (int b = 0; b < QK_MINI1; b++)
+            {
+                int q = (x[i].qs >> b) & 1;
+                y[i * QK_MINI1 + b] = d * (2 * q - 1);
+            }
+        }
+    }
+
+    public static void QuantizeRow(float[] x, BlockMini1[] y)
+    {
+        for (int i = 0; i < x.Length / QK_MINI1; i++)
+        {
+            float amax = 0f;
+            for (int b = 0; b < QK_MINI1; b++)
+                amax = Math.Max(amax, Math.Abs(x[i * QK_MINI1 + b]));
+
+            y[i].d = BitConverter.HalfToUInt16Bits((Half)amax);
+            y[i].qs = 0;
+            for (int b = 0; b < QK_MINI1; b++)
+                if (x[i * QK_MINI1 + b] > 0) y[i].qs |= (byte)(1 << b);
+        }
+    }
+}
+# endregion csharp-8
+
+# region python-9
+import struct
+
+QK_MINI1 = 8
+
+def dequantize_row_mini1(data: bytes, k: int) -> list[float]:
+    assert k % QK_MINI1 == 0
+    nb = k // QK_MINI1
+    y = [0.0] * k
+    for i in range(nb):
+        base = i * 3
+        d = struct.unpack_from('<e', data, base)[0]   # FP16 尺度
+        qs = data[base + 2]                            # 1 字节码
+        for b in range(QK_MINI1):
+            q = (qs >> b) & 1
+            y[i * QK_MINI1 + b] = d * (2 * q - 1)
+    return y
+
+def quantize_row_mini1(x: list[float]) -> bytes:
+    assert len(x) % QK_MINI1 == 0
+    nb = len(x) // QK_MINI1
+    out = bytearray()
+    for i in range(nb):
+        amax = max(abs(v) for v in x[i*QK_MINI1:(i+1)*QK_MINI1])
+        out += struct.pack('<e', amax)
+        qs = 0
+        for b in range(QK_MINI1):
+            if x[i*QK_MINI1 + b] > 0:
+                qs |= (1 << b)
+        out.append(qs)
+    return bytes(out)
+# endregion python-9
+
+# region python-10
+import struct
+from gguf import dequantize, GGMLQuantizationType
+
+# 手工构造一个 MINI1 块：d = 2.5, qs = 0b10101010
+raw = struct.pack('<eB', 2.5, 0b10101010)
+
+# 假设 gguf 已经实现了 MINI1，反量化它
+out = dequantize(raw, GGMLQuantizationType.MINI1)
+print(out)   # 期待 [2.5, -2.5, 2.5, -2.5, ...]（正负交替）
+# endregion python-10

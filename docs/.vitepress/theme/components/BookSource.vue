@@ -8,6 +8,7 @@ const book = computed(() => {
   if (route.path.startsWith('/understanding-deep-learning/book/')) return 'udl'
   if (route.path.startsWith('/moe-handbook-zh/')) return 'moe'
   if (route.path.startsWith('/strata-inference/')) return 'strata'
+  if (route.path.startsWith('/gguf-quant-internals/')) return 'gguf'
   return null
 })
 </script>
@@ -35,5 +36,12 @@ const book = computed(() => {
     <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-SA 4.0</a>
     转载并以同一许可共享，交互图的教学代码为 MIT。本站换成了本站排版、自测题改为折叠答案，正文文字未改动；
     <a href="/strata-inference/NOTICE.txt" target="_blank">改动说明</a>。
+  </aside>
+  <aside v-else-if="book === 'gguf'" class="book-source reader-ignore">
+    本书改编自 Datawhale 的
+    <a href="https://github.com/datawhalechina/gguf-quant-internals" target="_blank" rel="noopener">《GGUF 量化内幕》</a>（项目负责人张子辰）。
+    本站调整了版式与导航，补充导读和自测，校订部分算例与附录代码。原作与本站改编版均按
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+    共享，仅供非商业使用。
   </aside>
 </template>

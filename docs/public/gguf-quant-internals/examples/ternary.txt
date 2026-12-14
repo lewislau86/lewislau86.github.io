@@ -1,0 +1,165 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region cpp-1
+#define QK_STQ 256
+
+typedef struct {
+    uint8_t   qs[QK_STQ / 8];   // 32 字节：模式码本索引
+    uint8_t   sign[QK_STQ / 32]; // 8 字节：符号位
+    ggml_half d;                 // 2 字节：fp16 尺度
+} block_stq1_0;
+
+static_assert(sizeof(block_stq1_0) == 32 + 8 + 2, "wrong stq1_0 block size");
+# endregion cpp-1
+
+# region csharp-2
+using System.Runtime.InteropServices;
+
+public static class STQ1_0
+{
+    public const int QK_STQ = 256;
+
+    [StructLayout(LayoutKind.Sequential, Pack = 1)]
+    public unsafe struct BlockSTQ1_0
+    {
+        public fixed byte qs[QK_STQ / 8];    // 32 字节
+        public fixed byte sign[QK_STQ / 32]; // 8 字节
+        public ushort d;                     // fp16 位模式，2 字节
+    }
+
+    // sizeof(BlockSTQ1_0) == 42
+}
+# endregion csharp-2
+
+# region python-3
+from dataclasses import dataclass
+
+QK_STQ = 256
+
+@dataclass
+class BlockSTQ1_0:
+    d: bytes     # 2 字节 fp16 位模式
+    qs: bytes    # 32 字节模式索引
+    sign: bytes  # 8 字节符号位
+
+    def __post_init__(self):
+        assert len(self.d) == 2
+        assert len(self.qs) == 32
+        assert len(self.sign) == 8
+# endregion python-3
+
+# region python-4
+def decode_trits(byte: int, n: int = 5) -> list[int]:
+    """把一个字节的 base-3 值解成 n 个 trit（0/1/2）。"""
+    trits = []
+    v = byte
+    for _ in range(n):
+        trits.append(v % 3)
+        v //= 3
+    return trits
+# endregion python-4
+
+# region cpp-5
+#include <cstdint>
+#include <vector>
+
+// 把 5 个 trit（0/1/2）打包成一个字节（0..242）
+uint8_t pack_trits(const int trits[5]) {
+    uint8_t v = 0;
+    for (int i = 4; i >= 0; --i) {   // 高位在前：v = t0 + 3*t1 + 9*t2 + 27*t3 + 81*t4
+        v = (uint8_t)(v * 3 + trits[i]);
+    }
+    return v;
+}
+
+// 把一个字节解成 5 个 trit
+void unpack_trits(uint8_t byte, int out[5]) {
+    for (int i = 0; i < 5; ++i) {
+        out[i] = byte % 3;
+        byte   = (uint8_t)(byte / 3);
+    }
+}
+
+// 反量化一组 128 个权重：y[i] = d * trit_to_sign
+std::vector<float> dequantize_ptq1_0(const float d, const uint8_t * bytes, int n_trits) {
+    std::vector<float> y(n_trits);
+    int trits[5];
+    for (int i = 0; i < n_trits; i += 5) {
+        unpack_trits(bytes[i / 5], trits);
+        for (int j = 0; j < 5 && i + j < n_trits; ++j) {
+            y[i + j] = d * (float)(trits[j] - 1); // trit 0→-1, 1→0, 2→+1
+        }
+    }
+    return y;
+}
+# endregion cpp-5
+
+# region csharp-6
+using System;
+
+public static class PTQ1_0
+{
+    // 打包：5 个 trit → 一个字节
+    public static byte PackTrits(ReadOnlySpan<int> trits)
+    {
+        byte v = 0;
+        for (int i = 4; i >= 0; --i)
+            v = (byte)(v * 3 + trits[i]);
+        return v;
+    }
+
+    // 解包：一个字节 → 5 个 trit
+    public static void UnpackTrits(byte value, Span<int> outTrits)
+    {
+        for (int i = 0; i < 5; ++i)
+        {
+            outTrits[i] = value % 3;
+            value       = (byte)(value / 3);
+        }
+    }
+
+    // 反量化：y[i] = d * (trit - 1)
+    public static float[] Dequantize(float d, ReadOnlySpan<byte> bytes, int nTrits)
+    {
+        var y = new float[nTrits];
+        var trits = new int[5];
+        for (int i = 0; i < nTrits; i += 5)
+        {
+            UnpackTrits(bytes[i / 5], trits);
+            for (int j = 0; j < 5 && i + j < nTrits; ++j)
+                y[i + j] = d * (trits[j] - 1);
+        }
+        return y;
+    }
+}
+# endregion csharp-6
+
+# region python-7
+def pack_trits(trits: list[int]) -> int:
+    """把 5 个 trit（0/1/2）打包成一个字节（0..242）。"""
+    assert all(0 <= t <= 2 for t in trits)
+    v = 0
+    for t in reversed(trits):   # 高位在前
+        v = v * 3 + t
+    assert v < 256
+    return v
+
+def unpack_trits(byte: int, n: int = 5) -> list[int]:
+    """把一个字节的 base-3 值解成 n 个 trit。"""
+    trits = []
+    for _ in range(n):
+        trits.append(byte % 3)
+        byte //= 3
+    return trits
+
+def dequantize_ptq1_0(d: float, packed: bytes, n_trits: int) -> list[float]:
+    """反量化 128 个权重：y[i] = d * (trit - 1)，trit∈{0,1,2} → {-1,0,+1}"""
+    out = []
+    for i in range(0, n_trits, 5):
+        trits = unpack_trits(packed[i // 5])
+        for t in trits[:n_trits - i]:
+            out.append(d * (t - 1))
+    return out
+# endregion python-7

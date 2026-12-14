@@ -10,7 +10,7 @@ title: 文档首页
 
 ## 深度学习 · 从基础到进阶
 
-建议顺序：理解深度学习的基本概念 → 动手搭建语言模型 → 学习表征与评估 → 深入 MoE 训练专题 → 看推理引擎怎样把模型跑起来。
+建议顺序：理解深度学习的基本概念 → 动手搭建语言模型 → 学习表征与评估 → 深入 MoE 训练专题 → 理解 GGUF 量化 → 看推理引擎怎样把模型跑起来。
 
 ### [理解深度学习 · 中文译本](./understanding-deep-learning/index.md)
 
@@ -35,6 +35,12 @@ Simon J. D. Prince 的深度学习教材，涵盖神经网络基础、模型训�
 Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按路由器、负载均衡、专家配置、训练稳定性和系统性能逐项讲解，并保留原有的交互图表。原作者为 Nouamane Tazi、Leandro von Werra、Thomas Wolf；中文译者为 [leonyuhe](https://github.com/leonyuhe/moe-handbook-zh)。译本按 CC BY 4.0 许可转载，详见[原文](https://huggingface.co/spaces/huggingface/moe-blogpost)与[译文仓库](https://github.com/leonyuhe/moe-handbook-zh)。
 
 [阅读终极 MoE 训练手册 →](./moe-handbook-zh/index.md)
+
+### [GGUF 量化内幕](./gguf-quant-internals/index.md)
+
+为什么同样标着 4 位的模型，大小和速度却不一样？从 Q4_0 的一个字节读起，逐步拆解 K 系列、IQ 码本和三值格式，再用工具链检查模型质量与推理性能。本站收录 Datawhale 的 20 章正文和 8 篇附录，附字节布局图与可下载的 Python 参考实现。
+
+[查看全书目录 →](./gguf-quant-internals/index.md) · [开始第 1 章 →](./gguf-quant-internals/why-quantize.md)
 
 ### [从 Strata 学推理系统](./strata-inference/index.md)
 

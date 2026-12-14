@@ -1,0 +1,130 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region python-1
+from gguf import GGUFReader
+
+reader = GGUFReader("model-q4_k_m.gguf")
+
+# 元数据字段（ReaderField 或 None）
+arch = reader.get_field("general.architecture")
+print(arch.contents())               # 'llama'（字符串）
+
+# 三个最常用的属性
+reader.fields        # OrderedDict[str, ReaderField]，元数据
+reader.tensors       # list[ReaderTensor]，张量列表
+reader.tensor_count  # 张量个数（也可 len(reader.tensors)）
+
+# 遍历张量
+for t in reader.tensors:
+    print(t.name, t.tensor_type.name, t.shape, t.n_elements, t.n_bytes)
+# endregion python-1
+
+# region python-2
+t.name          # 张量名，如 'blk.0.attn_q.weight'
+t.tensor_type   # GGMLQuantizationType 成员
+t.shape         # np.ndarray（uint32），维度（注意：ggml 维度顺序是反的）
+t.n_elements    # 元素总数
+t.n_bytes       # 占用的字节数
+t.data_offset   # 相对数据段起点的偏移
+t.data          # np.ndarray（uint8 视图，指向文件映射区域）
+t.field         # 对应的 ReaderField
+# endregion python-2
+
+# region python-3
+from collections import Counter
+reader = GGUFReader("model.gguf")
+type_counter: Counter[str] = Counter(t.tensor_type.name for t in reader.tensors)
+for name, cnt in type_counter.most_common():
+    print(f"{name:12s} {cnt:6d}")
+# endregion python-3
+
+# region python-4
+import numpy as np
+from gguf import GGUFReader, dequantize
+
+reader = GGUFReader("model.gguf")
+t = reader.tensors[0]
+
+f32 = dequantize(t.data, t.tensor_type)   # np.float32, 形状与你预期的张量维度一致
+# endregion python-4
+
+# region python-5
+from gguf import GGMLQuantizationType
+# 常见类型名速查
+QG = GGMLQuantizationType
+for name in ("F32", "Q4_0", "Q4_K", "Q6_K", "IQ1_S", "TQ1_0"):
+    print(name, int(getattr(QG, name)))
+# F32 0  Q4_0 2  Q4_K 12  Q6_K 14  IQ1_S 19  TQ1_0 34
+# endregion python-5
+
+# region python-6
+import numpy as np
+from gguf import GGUFWriter, GGMLQuantizationType
+
+w = GGUFWriter("example.gguf", "llama")      # path + 架构名
+
+# KV 元数据（登记，不落盘）
+w.add_name("example-model")
+w.add_quantization_version(2)
+w.add_architecture()
+w.add_string("my.custom.key", "value")
+w.add_uint32("my.num", 7)
+w.add_array("my.tags", ["a", "b"])
+
+# 张量（登记元信息 + 提供数据）
+w.add_tensor(name="some.weight", tensor_type=GGMLQuantizationType.F32,
+             data=np.ones((4, 4), dtype=np.float32))
+
+# 三步落盘
+w.write_header_to_file()
+w.write_kv_data_to_file()
+w.write_tensors_to_file()
+# endregion python-6
+
+# region python-7
+w.add_custom_alignment(64)
+# endregion python-7
+
+# region python-8
+reader = GGUFReader("m.gguf")
+print(reader.get_field("general.arch").contents())
+print([t.name for t in reader.tensors[:5]])
+# endregion python-8
+
+# region python-9
+from collections import Counter
+reader = GGUFReader("m.gguf")
+c = Counter(t.tensor_type.name for t in reader.tensors)
+total = sum(t.n_bytes for t in reader.tensors)
+for name, cnt in c.most_common():
+    print(f"{name:12s} {cnt:6d}  {cnt*100//sum(c.values()):3d}%")
+print("数据段总字节:", total)
+# endregion python-9
+
+# region python-10
+import torch
+from gguf import GGUFReader, dequantize
+reader = GGUFReader("m.gguf")
+t = next(x for x in reader.tensors if x.tensor_type.name == "Q4_K")
+f32 = dequantize(t.data, t.tensor_type)
+tensor = torch.from_numpy(f32.copy())        # .copy() 避免共享映射内存
+# endregion python-10
+
+# region python-11
+reader = GGUFReader("m.gguf", mode="r+")
+f = reader.get_field("general.file_type")      # 定长标量，可安全改
+# f.parts[-1][0] = 7  # 更新值 → 原地写回
+# endregion python-11
+
+# region bash-12
+# 增删/修改元数据（复制式，安全）
+python -m gguf.scripts.gguf_new_metadata in.gguf --put general.name "new name" -o out.gguf
+# 改单个简单 KV
+python -m gguf.scripts.gguf_set_metadata in.gguf   # 交互式改简单值
+# 打印元数据
+python -m gguf.scripts.gguf_dump in.gguf
+# 端序转换（跨端序机器时）
+python -m gguf.scripts.gguf_convert_endian in.gguf out.gguf
+# endregion bash-12

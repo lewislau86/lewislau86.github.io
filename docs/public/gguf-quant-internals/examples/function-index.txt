@@ -1,0 +1,30 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region c-1
+// ggml/src/ggml-quants.c
+void quantize_row_q4_0_ref(const float * x, block_q4_0 * y, int64_t k);
+void dequantize_row_q4_0(const block_q4_0 * x, float * y, int64_t k);
+
+// ggml/src/ggml-cpu/quants.c（x 作为量化块的 vy 直乘）
+void ggml_vec_dot_q4_0_q8_0(int n, float * s, size_t bs, const void * vx, size_t bx,
+                            const void * vy, size_t by, int nrc);
+void ggml_vec_dot_q4_0_q8_0_generic(int n, float * s, size_t bs, const void * vx, size_t bx,
+                                    const void * vy, size_t by, int nrc);
+# endregion c-1
+
+# region c-2
+void dequantize_row_q4_K(const block_q4_K * x, float * y, int64_t k);
+# endregion c-2
+
+# region c-3
+void quantize_row_q4_K_ref(const float * x, block_q4_K * y, int64_t k);          // 参考实现
+static void quantize_row_q4_K_impl(const float * x, block_q4_K * y, int64_t n_per_row,
+                                   const float * quant_weights);                 // imatrix 加权实现
+# endregion c-3
+
+# region c-4
+void ggml_vec_dot_q4_K_q8_K(int n, float * s, size_t bs, const void * vx, size_t bx,
+                            const void * vy, size_t by, int nrc);
+# endregion c-4

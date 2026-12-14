@@ -1,0 +1,50 @@
+《GGUF 量化内幕》· Datawhale / 张子辰 · https://github.com/datawhalechina/gguf-quant-internals @ fb0e2be4a37717f1683d08cc1861db821761daad
+CC BY-NC-SA 4.0 · https://creativecommons.org/licenses/by-nc-sa/4.0/
+本站按语言和节次收录的示意片段，独立运行条件请参阅正文。
+
+# region cpp-1
+#include <cstdio>
+
+// 带宽单位：字节/秒；参数量：个；bpw：每权重比特数
+double theoretical_tok_per_s(double bandwidth_bps, long long n_params, double bpw) {
+    const double bytes_per_weight = bpw / 8.0;
+    const double bytes_per_token  = n_params * bytes_per_weight;
+    return bandwidth_bps / bytes_per_token;
+}
+
+int main() {
+    const long long n_params = 3e9;             // 3B 模型
+    printf("Q4_K_M (4.5 bpw): %.1f tok/s\n", theoretical_tok_per_s(20e9, n_params, 4.5));
+    printf("FP16    (16 bpw): %.1f tok/s\n", theoretical_tok_per_s(20e9, n_params, 16));
+    return 0;
+}
+# endregion cpp-1
+
+# region csharp-2
+using System;
+
+static class TokRate {
+    static double TheoreticalTokPerS(double bandwidthBps, long nParams, double bpw) {
+        double bytesPerWeight = bpw / 8.0;
+        double bytesPerToken  = nParams * bytesPerWeight;
+        return bandwidthBps / bytesPerToken;
+    }
+
+    static void Main() {
+        const long nParams = 3_000_000_000L;          // 3B
+        Console.WriteLine($"Q4_K_M (4.5 bpw): {TheoreticalTokPerS(20e9, nParams, 4.5):F1} tok/s");
+        Console.WriteLine($"FP16    (16 bpw): {TheoreticalTokPerS(20e9, nParams, 16):F1} tok/s");
+    }
+}
+# endregion csharp-2
+
+# region python-3
+def theoretical_tok_per_s(bandwidth_bps: float, n_params: int, bpw: float) -> float:
+    bytes_per_weight = bpw / 8.0
+    bytes_per_token = n_params * bytes_per_weight
+    return bandwidth_bps / bytes_per_token
+
+n_params = 3_000_000_000  # 3B
+print(f"Q4_K_M (4.5 bpw): {theoretical_tok_per_s(20e9, n_params, 4.5):.1f} tok/s")
+print(f"FP16    (16 bpw): {theoretical_tok_per_s(20e9, n_params, 16):.1f} tok/s")
+# endregion python-3
