@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 7.1 章：Agent 记忆——笔记、做梦与记忆层级
 
-[全书总览](./index.md) · [下一章：7.2 Claude Code、Codex 与 ChatGPT 的记忆](./claude-code-memory.md)
+[全书总览](./index.md) · 上一章：[6.3 工具使用、规划与上下文管理](./tools-planning-context.md) · [下一章：7.2 Claude Code、Codex 与 ChatGPT 的记忆](./claude-code-memory.md)
 
 ::: tip 本章学习目标
 读完后，你能画出 Agent 记忆的四层结构，说清每一层由谁写、何时写、出错会怎样；能用原文的实验数据解释“记得多不等于记得好”“规定写法反而有害”“wiki 何时值得建”；还能区分这篇文章证明了什么、只展示了什么。

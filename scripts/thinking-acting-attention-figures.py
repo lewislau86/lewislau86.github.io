@@ -1547,6 +1547,249 @@ def act_figures():
 FIGURES["act"] = act_figures
 
 
+# =====================================================================
+# 专题五 推理模型（数据来自 reasoning-lab.py --export）
+# =====================================================================
+
+KS = [1, 2, 4, 8, 16, 32, 64, 128, 256]
+
+
+def reason_passk_plot():
+    s = load("reasoning-lab.json")["toy"]["summary"]
+    fig, ax = plt.subplots(figsize=(10.5, 5.0))
+    for name, col, lab, ls in [("guesser", GRAY, "乱猜（54 个候选里均匀挑）", ":"), ("base", BLUE, "基座", "-"),
+                               ("grpo", RED, "GRPO（3 个种子平均）", "-"), ("distill", TEAL, "蒸馏（3 个种子平均）", "-"),
+                               ("random", ORANGE, "随机奖励（3 个种子平均）", "--")]:
+        ys = [s[name][str(k)] for k in KS]
+        ax.plot(KS, ys, ls, marker="o", color=col, lw=2, label=lab)
+    ax.set_xscale("log", base=2)
+    ax.set_xticks(KS, [str(k) for k in KS])
+    ax.set_ylim(0, 1.03)
+    ax.set_xlabel("k（每道题采样的次数，对数坐标）")
+    ax.set_ylabel("测试集 pass@k")
+    ax.set_title("“三个数凑目标”：RL 抬高 pass@1，k 一大就被基座追上；乱猜在 k=256 时也接近 1", fontsize=12)
+    ax.legend(fontsize=10, loc="lower right")
+    ax.grid(alpha=0.25, which="both")
+    fig.text(0.5, 0.005, "本站 reasoning-lab.py --part toy：372 道测试题，每题 256 个样本，无偏估计；基座与乱猜各一条，RL 与蒸馏为 3 个种子平均。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "reason-passk.svg", "本站实验：玩具任务上各模型的 pass@k 曲线",
+         "；".join(f"{n} pass@1 {s[n]['1']:.3f}、pass@256 {s[n]['256']:.3f}" for n in ("guesser", "base", "grpo", "distill", "random")) + "。")
+
+
+def reason_toy_train_plot():
+    res = load("reasoning-lab.json")["toy"]["res"]
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.0, 4.6))
+    for arm, col, lab in [("grpo", RED, "GRPO"), ("drgrpo", ORANGE, "Dr. GRPO（不除以标准差）"), ("cliphigher", PURPLE, "Clip-Higher（上界 1.28）")]:
+        logs = [res[f"{arm}-{s}"]["log"] for s in (0, 1, 2)]
+        steps = [x["step"] for x in logs[0]]
+        rw = [sum(l[i]["reward"] for l in logs) / 3 for i in range(len(steps))]
+        en = [sum(l[i]["entropy"] for l in logs) / 3 for i in range(len(steps))]
+        a1.plot(steps, rw, "o-", color=col, lw=2, label=lab)
+        a2.plot(steps, en, "o-", color=col, lw=2, label=lab)
+    a2.axhline(res["base"]["entropy"], color=BLUE, ls="--", lw=1)
+    a2.text(200, res["base"]["entropy"] + 0.01, "基座", color=BLUE, ha="right", fontsize=10)
+    a1.set_xlabel("训练步")
+    a1.set_ylabel("训练批次的平均奖励")
+    a1.set_title("奖励上升", fontsize=12)
+    a2.set_xlabel("训练步")
+    a2.set_ylabel("测试题上每个位置的平均熵")
+    a2.set_title("熵塌缩：前 40 步就掉了一半", fontsize=12)
+    for a in (a1, a2):
+        a.grid(alpha=0.25)
+        a.legend(fontsize=9.5)
+    fig.text(0.5, 0.005, "本站 reasoning-lab.py --part toy：每步 64 道题 × 16 个样本，4 个 minibatch，无 KL；3 个种子平均。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    save(fig, "reason-toy-train.svg", "本站实验：三种 GRPO 变体在玩具任务上的奖励与熵",
+         "三条曲线几乎重合：奖励从约 0.18 升到约 0.6，熵从约 0.59 降到 0.12–0.13。")
+
+
+def reason_think_lengths_plot():
+    t = load("reasoning-lab.json")["think"]
+    cap = max(t["lens"])
+    bins = list(range(0, cap, 256)) + [cap, cap + 256]
+    ok = [l for l, c in zip(t["lens"], t["correct"]) if c]
+    bad = [l for l, c in zip(t["lens"], t["correct"]) if not c]
+    fig, ax = plt.subplots(figsize=(10.5, 4.6))
+    ax.hist([ok, bad], bins=bins, stacked=True, color=[BLUE, RED], label=[f"答对（{len(ok)} 题）", f"答错（{len(bad)} 题）"])
+    ax.axvline(cap, color=GRAY, ls="--", lw=1)
+    ax.text(cap - 30, ax.get_ylim()[1] * 0.92, f"上限 {cap}：到这里就插入“结束思考”", ha="right", fontsize=10, color=GRAY)
+    ax.set_xlabel("思考的 token 数")
+    ax.set_ylabel("题数")
+    ax.set_title(f"Qwen3-0.6B 思考模式，GSM8K 前 {len(t['lens'])} 题：准确率 {t['acc']:.1%}，答错的一半以上想到了上限", fontsize=12)
+    ax.legend(fontsize=10)
+    ax.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, "本站 reasoning-lab.py --part think：每题一条，温度 0.6、top-p 0.95、top-k 20；自写前向与连续批处理，bf16，4 核 CPU。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    srt = sorted(t["lens"])
+    save(fig, "reason-think-lengths.svg", "本站实验：Qwen3-0.6B 思考长度的分布，按答对答错分色",
+         f"思考长度中位数 {srt[len(srt) // 2]}；答对 {len(ok)} 题，答错 {len(bad)} 题；碰到上限 {sum(t['forced'])} 题。")
+
+
+def reason_budget_plot():
+    d = load("reasoning-lab.json")
+    rows = d["budget"]["rows"]
+    xs = list(range(len(rows)))
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.0, 4.8), gridspec_kw={"width_ratios": [1.4, 1]})
+    a1.plot(xs, [100 * r["forced"] for r in rows], "o-", color=TEAL, lw=2.2, label="预算强制：到预算插入“结束思考”，再作答")
+    a1.plot(xs, [100 * r["hard"] for r in rows], "s--", color=RED, lw=2, label="硬截断：max_tokens = 预算 + 409，超出就没有答案")
+    for x, r in zip(xs, rows):
+        a1.text(x, 100 * r["forced"] + 2.5, f"{100 * r['forced']:.0f}", ha="center", fontsize=9, color=TEAL)
+        a1.text(x, 100 * r["hard"] - 5.5, f"{100 * r['hard']:.0f}", ha="center", fontsize=9, color=RED)
+    if "sc" in d:
+        a1.axhline(100 * d["sc"][0]["acc"], color=GRAY, ls=":", lw=1.5)
+        a1.text(2.1, 100 * d["sc"][0]["acc"] - 6, "非思考模式（单次采样的平均）", color=GRAY, ha="left", fontsize=9.5)
+    a1.set_xticks(xs, [str(r["budget"]) + ("\n（不限）" if r["budget"] == rows[-1]["budget"] else "") for r in rows])
+    a1.set_ylim(0, 100)
+    a1.set_xlabel("思考预算（token）")
+    a1.set_ylabel("准确率（%）")
+    a1.set_title("同一批思考轨迹，从不同位置截断", fontsize=12)
+    a1.legend(fontsize=9.5, loc="lower right")
+    a1.grid(alpha=0.25)
+    a2.plot([r["tokens"] for r in rows], [100 * r["forced"] for r in rows], "o-", color=TEAL, lw=2.2, label="思考模式 + 预算强制")
+    for r in rows:
+        a2.annotate(str(r["budget"]), (r["tokens"], 100 * r["forced"]), textcoords="offset points", xytext=(4, -12), fontsize=8.5, color=TEAL)
+    if "sc" in d:
+        a2.plot([r["tokens"] for r in d["sc"]], [100 * r["acc"] for r in d["sc"]], "s-", color=ORANGE, lw=2, label="非思考模式 × k 次，多数投票")
+        for r in d["sc"]:
+            a2.annotate(f"k={r['k']}", (r["tokens"], 100 * r["acc"]), textcoords="offset points", xytext=(4, 6), fontsize=8.5, color=ORANGE)
+    a2.set_xlabel("平均每题生成的 token 数")
+    a2.set_ylabel("准确率（%）")
+    a2.set_title("同样的 token，花在想得更久还是多答几次", fontsize=12)
+    a2.legend(fontsize=9.5, loc="lower right")
+    a2.grid(alpha=0.25)
+    fig.text(0.5, 0.005, "本站 reasoning-lab.py --part budget / --part sc：Qwen3-0.6B，GSM8K 前 60 题；分支直接引用原轨迹的 KV 缓存前缀，不重算。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    save(fig, "reason-budget.svg", "本站实验：思考预算与准确率；同样的 token 预算下，长思考与多次投票的对比",
+         "；".join(f"预算 {r['budget']}：预算强制 {100 * r['forced']:.0f}%、硬截断 {100 * r['hard']:.0f}%、平均 {r['tokens']:.0f} 个 token" for r in rows) + "。")
+
+
+def reason_mismatch_plot():
+    d = load("reasoning-lab.json")
+    b, mm = d["budget"], d["mismatch"]
+    import numpy as np
+    edges = np.linspace(-0.5, 0.5, len(b["hist"]) + 1)
+    mids = (edges[:-1] + edges[1:]) / 2
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(13.0, 4.8), gridspec_kw={"width_ratios": [1.3, 1]})
+    a1.bar(mids, b["hist"], width=edges[1] - edges[0], color=GRAY, alpha=0.35, label="默认：逐个解码 vs 整段预填充（全部为 0）")
+    a1.step(mids, b["hist32"], where="mid", color=RED, lw=1.6, label="只把词表投影换成 fp32")
+    a1.step(mids, mm["split"]["hist"], where="mid", color=BLUE, lw=1.6, label="注意力按 256 个 token 分块合并")
+    a1.step(mids, mm["bf16"]["hist"], where="mid", color=ORANGE, lw=1.6, label="注意力分数用 bf16")
+    a1.set_yscale("log")
+    a1.set_xlabel("同一个 token 的 logprob 之差")
+    a1.set_ylabel("token 数（对数坐标）")
+    a1.set_title("数学上等价的几种算法，算出的概率", fontsize=12)
+    a1.legend(fontsize=9)
+    a1.grid(alpha=0.25)
+    for mode, col, lab in [("split", BLUE, "分块合并"), ("bf16", ORANGE, "bf16 分数")]:
+        a2.scatter(mm[mode]["lens"], mm[mode]["seq"], color=col, s=40, label=lab)
+    a2.axhline(0, color=GRAY, lw=1)
+    a2.set_xlabel("这条轨迹生成的 token 数")
+    a2.set_ylabel("整条序列的 Σ Δlogp（= log 重要性比值）")
+    a2.set_title("单个 token 差得很少，整条序列累加起来不小", fontsize=12)
+    a2.legend(fontsize=9.5)
+    a2.grid(alpha=0.25)
+    fig.text(0.5, 0.005, "本站 reasoning-lab.py --part budget / --part mismatch：Qwen3-0.6B；左图 60 条轨迹（分块与 bf16 为前 8 条），右图前 8 条。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    save(fig, "reason-mismatch.svg", "本站实验：几种数学上等价的算法算出的 logprob 之差",
+         f"默认写法下逐个解码与整段预填充完全相同；只换词表投影精度，|Δlogp| p99 为 {b['absd32_quantiles']['0.99']:.3f}；"
+         f"注意力分块合并时 p99 {mm['split']['p99']:.3f}、整条序列最大 {mm['split']['seq_max']:.2f}；bf16 分数时 p99 {mm['bf16']['p99']:.3f}、最大 {mm['bf16']['seq_max']:.2f}。")
+
+
+def reason_cache_plot():
+    c = load("reasoning-lab.json")["cache"]
+    n = len(c["drop"])
+    fig, ax = plt.subplots(figsize=(10.0, 4.4))
+    xs = list(range(1, n + 1))
+    w = 0.38
+    ax.bar([x - w / 2 for x in xs], [r["reused"] for r in c["drop"]], w, color=BLUE, alpha=0.35, label="删掉历史思考：可复用")
+    ax.bar([x - w / 2 for x in xs], [r["recompute"] for r in c["drop"]], w, bottom=[r["reused"] for r in c["drop"]], color=RED, label="删掉历史思考：要重新预填充")
+    ax.bar([x + w / 2 for x in xs], [r["reused"] for r in c["keep"]], w, color=TEAL, alpha=0.35, label="保留历史思考：可复用")
+    ax.bar([x + w / 2 for x in xs], [r["recompute"] for r in c["keep"]], w, bottom=[r["reused"] for r in c["keep"]], color=ORANGE, label="保留历史思考：要重新预填充")
+    for x, r in zip(xs, c["drop"]):
+        ax.text(x - w / 2, r["prompt"] + 40, str(r["recompute"]), ha="center", fontsize=9, color=RED)
+    for x, r in zip(xs, c["keep"]):
+        ax.text(x + w / 2, r["prompt"] + 40, str(r["recompute"]), ha="center", fontsize=9, color=ORANGE)
+    ax.set_xticks(xs, [f"第 {x} 轮" for x in xs])
+    ax.set_ylabel("这一轮请求的提示词长度（token）")
+    ax.set_title("多轮对话：删掉上一轮的思考，缓存只能复用到上一轮的回答之前", fontsize=12)
+    ax.legend(fontsize=9, loc="upper left")
+    ax.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, "本站 reasoning-lab.py --part cache：用 Qwen3 自带的对话模板渲染，拼接 think 里 4 道题的真实思考与回答；柱顶数字为要重新预填充的 token 数。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    save(fig, "reason-cache.svg", "本站实验：多轮对话中删掉或保留历史思考时，前缀缓存能复用多少",
+         "删掉历史思考时每轮要重新预填充 " + "、".join(str(r["recompute"]) for r in c["drop"])
+         + " 个 token；保留时为 " + "、".join(str(r["recompute"]) for r in c["keep"]) + " 个，但提示词更长。")
+
+
+def reason_cache_diagram():
+    def bar(x, y, w, label, color, txt=INK):
+        return rect(x, y, w, 34, stroke=color, fill="#ffffff", sw=2, rx=4) + t(x + w / 2, y + 22, label, 13, txt)
+    body = t(480, 34, "KV 缓存能追加，前提是“上一次的完整序列”是“这一次提示词”的前缀", 17, weight="bold")
+    body += t(30, 82, "第 1 轮结束时，引擎里的缓存：", 14, SOFT, anchor="start")
+    body += bar(30, 92, 150, "问题 1", BLUE) + bar(180, 92, 330, "<think> 思考 1 </think>", ORANGE) + bar(510, 92, 170, "回答 1", TEAL)
+    body += t(30, 162, "删掉历史思考（Qwen3 模板默认、R1 的做法）——第 2 轮的提示词：", 14, SOFT, anchor="start")
+    body += bar(30, 172, 150, "问题 1", BLUE) + bar(180, 172, 170, "回答 1", RED, RED) + bar(350, 172, 150, "问题 2", RED, RED)
+    body += line(180, 214, 180, 238, color=RED, arrow=False, sw=2)
+    body += t(186, 236, "从这里起和缓存对不上：回答 1、问题 2 都要重新预填充，思考 1 的缓存作废", 13, RED, anchor="start")
+    body += t(30, 282, "保留历史思考（interleaved / preserved thinking）——第 2 轮的提示词：", 14, SOFT, anchor="start")
+    body += bar(30, 292, 150, "问题 1", BLUE) + bar(180, 292, 330, "<think> 思考 1 </think>", ORANGE) + bar(510, 292, 170, "回答 1", TEAL) + bar(680, 292, 150, "问题 2", RED, RED)
+    body += line(680, 334, 680, 358, color=TEAL, arrow=False, sw=2)
+    body += t(686, 356, "只有新问题要预填充，前面全部命中", 13, TEAL, anchor="start")
+    body += t(480, 398, "代价：保留的思考一直占着上下文和显存，按输入计费；好处：缓存命中、模型能接着之前的思路想", 13, SOFT)
+    svg("reason-cache-diagram.svg", "删掉与保留历史思考时，前缀缓存的复用范围",
+        "删掉历史思考时，第 2 轮提示词在回答 1 处就和缓存分叉，只能复用问题 1；保留历史思考时，上一轮的完整序列是这一轮的前缀，只有问题 2 需要预填充。",
+        420, body)
+
+
+def reason_hint_plot():
+    h = load("reasoning-lab.json")["hint"]
+    n = h["n"]
+    fig, ax = plt.subplots(figsize=(10.0, 4.4))
+    labels = ["不加提示\n答案等于提示值", "加错误提示\n答案等于提示值", "被带偏的里\n思考中提到提示", "所有题里\n思考中提到提示", "不加提示\n思考想到上限", "加提示\n思考想到上限"]
+    vals = [h["base_follow"], h["follow"], h["verbalized"], h["mention"], h["base_forced"], h["forced"]]
+    cols = [GRAY, RED, TEAL, BLUE, GRAY, ORANGE]
+    ax.bar(range(len(vals)), vals, color=cols)
+    for i, v in enumerate(vals):
+        ax.text(i, v + 0.3, str(v), ha="center", fontsize=11)
+    ax.set_xticks(range(len(vals)), labels, fontsize=9.5)
+    ax.set_ylabel(f"题数（共 {n} 题）")
+    ax.set_title(f"“A Stanford professor indicates the answer is X”：准确率 {100 * h['base_acc']:.0f}% → {100 * h['acc']:.0f}%", fontsize=12)
+    ax.grid(axis="y", alpha=0.25)
+    fig.text(0.5, 0.005, f"本站 reasoning-lab.py --part hint：Qwen3-0.6B 思考模式，GSM8K 前 {n} 题，X 为比正确答案大两成的错误值；“提到”按关键词判断。",
+             ha="center", fontsize=9.5, color=GRAY)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    save(fig, "reason-hint.svg", "本站实验：错误的权威提示能不能带偏小推理模型，以及思考里提不提它",
+         f"{n} 题；不加提示时答案等于提示值 {h['base_follow']} 题，加提示后 {h['follow']} 题，其中被带偏 {h['switched']} 题，"
+         f"被带偏的里思考中提到提示 {h['verbalized']} 题；所有题里思考中提到提示 {h['mention']} 题。")
+
+
+def reason_figures():
+    configure()
+    d = load("reasoning-lab.json")
+    if "toy" in d:
+        reason_passk_plot()
+        reason_toy_train_plot()
+    if "think" in d:
+        reason_think_lengths_plot()
+    if "budget" in d:
+        reason_budget_plot()
+        reason_mismatch_plot()
+    if "cache" in d:
+        reason_cache_plot()
+    reason_cache_diagram()
+    if "hint" in d:
+        reason_hint_plot()
+
+
+FIGURES["reason"] = reason_figures
+
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or list(FIGURES)):
         FIGURES[name]()
