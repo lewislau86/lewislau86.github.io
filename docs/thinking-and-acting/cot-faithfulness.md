@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 5.6 章：思维链能信吗——忠实性与可监控性
 
-[全书总览](./index.md) · 上一章：[5.5 思考多长合适](./thinking-budget.md) · 下一章：[6.1 ReAct](./react.md)
+[全书总览](./index.md) · 上一章：[5.5 思考多长合适](./thinking-budget.md) · 下一章：[5.7 推理系统 101](./inference-101.md)
 
 ::: tip 本章学习目标
 读完后，你能区分“忠实性”（写出来的思考是不是真正的理由）和“可监控性”（能不能靠读思考发现问题）这两个问题；能复述“加提示、看答案变不变、看思考提不提”这种测量方法，以及 Chen 等在推理模型上测到的数字；能说清为什么监控思考有效、为什么不能拿它来训练；并知道 2025–2026 年可监控性面临哪些威胁。
@@ -143,4 +143,4 @@ OpenAI 随后发布了 13 项评测、24 个环境的可监控性测试集（arX
 - Schoen 等，[Stress Testing Deliberative Alignment for Anti-Scheming Training](https://arxiv.org/abs/2509.15541)，2025。
 - Hao 等，[Training Large Language Models to Reason in a Continuous Latent Space](https://arxiv.org/abs/2412.06769)，2024；Roger、Greenblatt，[Preventing Language Models From Hiding Their Reasoning](https://arxiv.org/abs/2310.18512)，2023。
 
-[返回全书总览](./index.md) · 上一章：[5.5 思考多长合适](./thinking-budget.md) · 下一章：[6.1 ReAct](./react.md)
+[返回全书总览](./index.md) · 上一章：[5.5 思考多长合适](./thinking-budget.md) · 下一章：[5.7 推理系统 101](./inference-101.md)
