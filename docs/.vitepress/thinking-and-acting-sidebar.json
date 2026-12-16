@@ -193,23 +193,27 @@
         "link": "/thinking-and-acting/cot-faithfulness"
       },
       {
-        "text": "5.7 · 推理系统 101：一个请求经过的十几项技术",
+        "text": "5.7 · 幻觉与校准：模型为什么不说“不知道”",
+        "link": "/thinking-and-acting/hallucination-calibration"
+      },
+      {
+        "text": "5.8 · 推理系统 101：一个请求经过的十几项技术",
         "link": "/thinking-and-acting/inference-101"
       },
       {
-        "text": "5.8 · 权重与激活量化：从 LLM.int8 到 NVFP4",
+        "text": "5.9 · 权重与激活量化：从 LLM.int8 到 NVFP4",
         "link": "/thinking-and-acting/weight-quantization"
       },
       {
-        "text": "5.9 · 投机解码：从拒绝采样到块扩散草稿",
+        "text": "5.10 · 投机解码：从拒绝采样到块扩散草稿",
         "link": "/thinking-and-acting/speculative-decoding"
       },
       {
-        "text": "5.10 · 连续批处理与调度：从 Orca 到尾延迟",
+        "text": "5.11 · 连续批处理与调度：从 Orca 到尾延迟",
         "link": "/thinking-and-acting/batching-scheduling"
       },
       {
-        "text": "5.11 · PD 分离之后：宽专家并行、注意力与前馈层分离和确定性推理",
+        "text": "5.12 · PD 分离之后：宽专家并行、注意力与前馈层分离和确定性推理",
         "link": "/thinking-and-acting/disaggregation-parallelism"
       }
     ]

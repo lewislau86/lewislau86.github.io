@@ -1,24 +1,24 @@
 ---
-title: "第 5.10 章：连续批处理与调度——从 Orca 到尾延迟"
+title: "第 5.11 章：连续批处理与调度——从 Orca 到尾延迟"
 description: "推理调度的单位一路变大：请求（2022 年以前）、迭代（Orca，GPT-3 175B 上吞吐 36.9 倍）、token 预算（Sarathi-Serve 的分块预填充，容量 2.6–5.6 倍；vLLM V1 统一成“每个请求这一步算几个 token”）、Agent 程序（Autellix、Continuum）、集群（Llumnix、按前缀路由）。目标指标从吞吐变成 goodput，2026 年下半年再变成尾部 goodput。输出长度预测在“预测”和“不信预测”之间摆动。2024–2025 年落地最普遍的收益来自去掉 CPU 开销和决定 KV 留不留，而不只是更聪明的排序；强化学习的 rollout 遇到同样的长尾，用同样的办法解决。"
 pageClass: tinyllm-course
 ---
 
-# 第 5.10 章：连续批处理与调度——从 Orca 到尾延迟
+# 第 5.11 章：连续批处理与调度——从 Orca 到尾延迟
 
-[全书总览](./index.md) · 上一章：[5.9 投机解码](./speculative-decoding.md) · 下一章：[5.11 PD 分离之后](./disaggregation-parallelism.md)
+[全书总览](./index.md) · 上一章：[5.10 投机解码](./speculative-decoding.md) · 下一章：[5.12 PD 分离之后](./disaggregation-parallelism.md)
 
 ::: tip 本章学习目标
 读完后，你能说清迭代级调度（连续批处理）解决了什么、又带来了什么新问题；能解释分块预填充怎样在首 token 时间和每 token 时间之间取舍；能说出 goodput 的定义，以及调度目标为什么从吞吐转向 goodput 和尾延迟；知道公平调度、长度预测、集群路由、Agent 和 RL rollout 各自要解决的问题；并能说清为什么 2024–2025 年调度器落地最普遍的提速来自去掉 CPU 开销。
 
-**前置：** [第 5.7 章](./inference-101.md) §1–2。连续批处理、padding 与掩码、分块预填充、批大小与延迟的交换，TinyLLM [第 32 章](/tinyllm/batching)都手写过；指标 TTFT、TPOT、goodput 见 TinyLLM [第 28 章](/tinyllm/inference-efficiency) §7–9。本章不重复。
+**前置：** [第 5.8 章](./inference-101.md) §1–2。连续批处理、padding 与掩码、分块预填充、批大小与延迟的交换，TinyLLM [第 32 章](/tinyllm/batching)都手写过；指标 TTFT、TPOT、goodput 见 TinyLLM [第 28 章](/tinyllm/inference-efficiency) §7–9。本章不重复。
 
 **实践方式：** 对照 [Orca](https://www.usenix.org/conference/osdi22/presentation/yu)、[Sarathi-Serve](https://arxiv.org/abs/2403.02310)、[vLLM V1 博客](https://blog.vllm.ai/2025/01/27/v1-alpha-release.html)、[Continuum](https://arxiv.org/abs/2511.02230) 阅读。本章没有实验；分块预填充对解码的冲击在[第 1.11 章](./kv-serving.md) §4 的模拟器里算过，单机调度器的设计见《从 Strata 学推理系统》[第 25 章](/strata-inference/chapters/25-scheduler)。
 :::
 
-<ThinkingActingMap :active="4" label="本章：5.10 连续批处理与调度" />
+<ThinkingActingMap :active="4" label="本章：5.11 连续批处理与调度" />
 
-[第 5.7 章](./inference-101.md)说，解码要凑大批才能用上算力。可是请求到达的时间不同、提示词长短不同、要生成的长度也不同，而且事先不知道。调度器每一步都要回答：这一步算哪些请求、每个请求算几个 token、显存不够时让谁让路、请求发给哪台机器。这一章按时间读这条线：调度的单位怎样一步步变大，目标指标怎样一步步变严。
+[第 5.8 章](./inference-101.md)说，解码要凑大批才能用上算力。可是请求到达的时间不同、提示词长短不同、要生成的长度也不同，而且事先不知道。调度器每一步都要回答：这一步算哪些请求、每个请求算几个 token、显存不够时让谁让路、请求发给哪台机器。这一章按时间读这条线：调度的单位怎样一步步变大，目标指标怎样一步步变严。
 
 ## 0. 三分钟补齐：调度在优化什么
 
@@ -61,7 +61,7 @@ vLLM 的消融（§7.3）：块很小时，换出要做大量小的 PCIe 传输�
 
 ### 论证
 
-预填充受算力限制，解码受带宽限制（[第 5.7 章](./inference-101.md) §2）。Sarathi（2023）的观察是：一个解码 token“搭”在预填充的批上几乎不花钱，最多比单独组一个解码批便宜一个数量级。于是把预填充切成等长的小块，每一步放一块预填充、剩下的位置塞满解码。
+预填充受算力限制，解码受带宽限制（[第 5.8 章](./inference-101.md) §2）。Sarathi（2023）的观察是：一个解码 token“搭”在预填充的批上几乎不花钱，最多比单独组一个解码批便宜一个数量级。于是把预填充切成等长的小块，每一步放一块预填充、剩下的位置塞满解码。
 
 Sarathi-Serve（OSDI 2024）把它变成一个面向延迟要求的调度器：
 
@@ -214,4 +214,4 @@ Agent 的一个任务包含几十次模型调用，中间穿插工具调用。�
 - Kimi Team，[Kimi k1.5](https://arxiv.org/abs/2501.12599)，2025；[APRIL](https://arxiv.org/abs/2509.18521)，2025。
 - [VelServe](https://arxiv.org/abs/2611.18392)，2026；[Cascade](https://arxiv.org/abs/2608.06557)，2026。
 
-[返回全书总览](./index.md) · 上一章：[5.9 投机解码](./speculative-decoding.md) · 下一章：[5.11 PD 分离之后](./disaggregation-parallelism.md)
+[返回全书总览](./index.md) · 上一章：[5.10 投机解码](./speculative-decoding.md) · 下一章：[5.12 PD 分离之后](./disaggregation-parallelism.md)

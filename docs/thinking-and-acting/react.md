@@ -6,7 +6,7 @@ pageClass: tinyllm-course
 
 # 第 6.1 章：ReAct——推理、行动与环境反馈
 
-[全书总览](./index.md) · 上一章：[5.11 PD 分离之后](./disaggregation-parallelism.md) · 下一章：[6.2 Reflexion](./reflexion.md)
+[全书总览](./index.md) · 上一章：[5.12 PD 分离之后](./disaggregation-parallelism.md) · 下一章：[6.2 Reflexion](./reflexion.md)
 
 ::: tip 本章学习目标
 读完后，你能写出 ReAct 的“想法 → 行动 → 观察”循环，说清想法和行动的区别；能读懂论文表 1、表 2 的结论：它主要解决了什么（幻觉）、带来了什么（打转、被搜索结果带偏）；并能说出这个循环在 2023–2026 年怎样变成函数调用、MCP、“在工具调用之间思考”和环境里的强化学习。
@@ -146,4 +146,4 @@ ReAct 让模型交替写想法、行动和观察：想法只改上下文，行�
 - MiniMax，[Why is interleaved thinking important for M2](https://www.minimax.io/news/why-is-interleaved-thinking-important-for-m2)，2025；DeepSeek-AI，[DeepSeek-V3.2](https://arxiv.org/abs/2512.02556)，2025，§3.2。
 - METR，[Q4 2026 capability update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)，2026。
 
-[返回全书总览](./index.md) · 上一章：[5.11 PD 分离之后](./disaggregation-parallelism.md) · 下一章：[6.2 Reflexion](./reflexion.md)
+[返回全书总览](./index.md) · 上一章：[5.12 PD 分离之后](./disaggregation-parallelism.md) · 下一章：[6.2 Reflexion](./reflexion.md)

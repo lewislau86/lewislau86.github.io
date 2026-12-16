@@ -1,24 +1,24 @@
 ---
-title: "第 5.7 章：推理系统 101——一个请求经过的十几项技术"
+title: "第 5.8 章：推理系统 101——一个请求经过的十几项技术"
 description: "专题五后半部分的导读。先算一笔账：8B 模型在 H100 上解码一个 token，读权重要约 4.8 ms、算只要约 0.016 ms，批里要凑约 300 个请求才能把算力用满，而 KV 缓存的读取不能在请求之间分摊。然后按“这项技术解决哪一段的什么问题”逐项介绍 KV 缓存、FlashAttention、分页注意力、前缀缓存、连续批处理与分块预填充、量化、KV 压缩、投机解码、预填充与解码分离、并行与 MoE 推理、内核与 CUDA Graph、确定性推理，并给出站内对应章节。"
 pageClass: tinyllm-course
 ---
 
-# 第 5.7 章：推理系统 101——一个请求经过的十几项技术
+# 第 5.8 章：推理系统 101——一个请求经过的十几项技术
 
-[全书总览](./index.md) · 上一章：[5.6 思维链能信吗](./cot-faithfulness.md) · 下一章：[5.8 权重与激活量化](./weight-quantization.md)
+[全书总览](./index.md) · 上一章：[5.7 幻觉与校准](./hallucination-calibration.md) · 下一章：[5.9 权重与激活量化](./weight-quantization.md)
 
 ::: tip 本章学习目标
 读完后，你能说清一个请求在推理系统里分成预填充和解码两段、各自卡在算力还是带宽上；能用一台 H100 上的估算说明“为什么要凑批”“为什么 KV 缓存才是长上下文的主要成本”；能说出十几项常见推理技术各自解决哪一段的什么问题；并知道每一项在本站哪一章有机制讲解、哪一章有论文研读。
 
 **前置：** 无。想先看机制的读者可以从 TinyLLM [第 27 章](/tinyllm/generation)、[第 28 章](/tinyllm/inference-efficiency)开始。
 
-**实践方式：** 本章是导读，只做纸面估算，没有实验。专题五的前半部分（5.0–5.6）讲推理**模型**怎样把算力花在生成上；从本章开始的后半部分讲推理**系统**怎样把生成做得又快又便宜。
+**实践方式：** 本章是导读，只做纸面估算，没有实验。专题五的前半部分（5.0–5.7）讲推理**模型**怎样把算力花在生成上；从本章开始的后半部分讲推理**系统**怎样把生成做得又快又便宜。
 :::
 
-<ThinkingActingMap :active="4" label="本章：5.7 推理系统 101" />
+<ThinkingActingMap :active="4" label="本章：5.8 推理系统 101" />
 
-“推理”在中文里有两个意思。专题五的前七章说的是 reasoning：模型在回答前先想一会儿。这一章开始说的是 inference：把训练好的模型跑起来、对外提供服务。两者关系很紧：推理模型每道题要生成几千个 token（[第 5.0 章](./reasoning-overview.md)），把生成变便宜的那些技术，决定了“多想一会儿”付不付得起。
+“推理”在中文里有两个意思。专题五的前八章说的是 reasoning：模型在回答前先想一会儿。这一章开始说的是 inference：把训练好的模型跑起来、对外提供服务。两者关系很紧：推理模型每道题要生成几千个 token（[第 5.0 章](./reasoning-overview.md)），把生成变便宜的那些技术，决定了“多想一会儿”付不付得起。
 
 推理系统的技术名词很多，但它们大多在回答同一个问题：**生成是串行的，每一步都要把整个模型和全部历史读一遍，怎样让这一遍读得更少、读一次干更多的活。**这一章先用一笔账把问题说清，再逐项介绍，最后给出后面四章的阅读路线。
 
@@ -29,7 +29,7 @@ pageClass: tinyllm-course
 - **预填充（prefill）**：把提示词里的所有 token 一次性送进模型，算出每一层的 K、V，存成 KV 缓存，并得到第一个输出 token。几千个 token 一起算，是一个大的矩阵乘法。
 - **解码（decode）**：每次只送进上一步生成的那一个 token，读出全部 KV 缓存做注意力，生成下一个 token。一个回答有多少个 token，就要走多少步。
 
-对应两个用户能感受到的指标：**首 token 时间**（TTFT，主要由预填充决定）和**每 token 时间**（TPOT，由解码的每一步决定）。系统的目标通常写成 **goodput**：在这两个延迟都达标的前提下，每张卡每秒能服务多少请求（TinyLLM 第 28 章 §8；DistServe 给出的定义见[第 5.10 章](./batching-scheduling.md)）。
+对应两个用户能感受到的指标：**首 token 时间**（TTFT，主要由预填充决定）和**每 token 时间**（TPOT，由解码的每一步决定）。系统的目标通常写成 **goodput**：在这两个延迟都达标的前提下，每张卡每秒能服务多少请求（TinyLLM 第 28 章 §8；DistServe 给出的定义见[第 5.11 章](./batching-scheduling.md)）。
 
 ## 2. 一笔账：解码为什么慢
 
@@ -90,7 +90,7 @@ pageClass: tinyllm-course
 **问题：**按请求组批时，一批里先结束的请求要等最慢的那个，新请求也要等整批结束。**想法：**每走一步（一次前向）就重新组批，结束的立刻离开、新来的立刻加入，这叫迭代级调度或连续批处理（Orca，2022）。随之而来的问题是长提示词的预填充会把同一批里正在解码的请求卡住，于是把预填充切成小块、和解码拼在同一步里（分块预填充，Sarathi-Serve）。再往上是调度策略：谁先跑、显存不够时抢占谁、请求发给哪台机器。
 
 - 机制：TinyLLM [第 32 章](/tinyllm/batching)、[第 28 章](/tinyllm/inference-efficiency) §9；《从 Strata 学推理系统》[第 25 章](/strata-inference/chapters/25-scheduler)
-- 论文：**[第 5.10 章](./batching-scheduling.md)**（本专题新增）
+- 论文：**[第 5.11 章](./batching-scheduling.md)**（本专题新增）
 
 ### 3.6 量化
 
@@ -98,7 +98,7 @@ pageClass: tinyllm-course
 
 - 机制：TinyLLM [第 30 章](/tinyllm/quantization)；《从 Strata 学推理系统》[第 4 章](/strata-inference/chapters/04-quantization)
 - 格式与实现：《[GGUF 量化内幕](/gguf-quant-internals/)》（llama.cpp 的块量化、K-quants、IQ 码本与三值量化）
-- 论文：**[第 5.8 章](./weight-quantization.md)**（本专题新增）；KV 缓存的量化见[第 1.10 章](./kv-compression.md) §1
+- 论文：**[第 5.9 章](./weight-quantization.md)**（本专题新增）；KV 缓存的量化见[第 1.10 章](./kv-compression.md) §1
 
 ### 3.7 KV 缓存压缩
 
@@ -112,14 +112,14 @@ pageClass: tinyllm-course
 **问题：**解码一步只产出一个 token，但这一步读权重的时间足够验证好几个 token。**想法：**先用一个便宜的“草稿”猜几个 token，再让大模型一次前向全部验证，按拒绝采样决定接受到哪一个。数学上输出分布和原模型完全相同。四年来的进展几乎都在“草稿看到什么”：独立的小模型、额外的预测头（Medusa）、目标模型的隐藏状态（EAGLE 1–3）、模型自带的多 token 预测头（MTP）、一次前向猜一整块的扩散草稿（DFlash）。争议在于批大了以后收益还剩多少。
 
 - 机制：TinyLLM [第 31 章](/tinyllm/speculative-decoding)；《从 Strata 学推理系统》[第 18](/strata-inference/chapters/18-speculative-decoding)、[19 章](/strata-inference/chapters/19-draft-length)
-- 论文：**[第 5.9 章](./speculative-decoding.md)**（本专题新增）；MTP 作为训练目标见[第 2.4 章](./io-and-objectives.md)
+- 论文：**[第 5.10 章](./speculative-decoding.md)**（本专题新增）；MTP 作为训练目标见[第 2.4 章](./io-and-objectives.md)
 
 ### 3.9 预填充与解码分离（PD 分离）
 
 **问题：**预填充受算力限制，解码受带宽限制，放在同一批里会互相拖累，也没法各自选最合适的并行方式和批大小。**想法：**两段放到不同的机器上，预填充完把 KV 通过高速网络传给解码机器。2023–2024 年的 Splitwise、DistServe、Mooncake 提出，2025 年成为生产框架的默认做法。
 
 - 机制：TinyLLM [第 34 章](/tinyllm/inference-optimization)
-- 论文：[第 1.11 章](./kv-serving.md) §4–5；之后的进展（宽专家并行、注意力与前馈层分离）：**[第 5.11 章](./disaggregation-parallelism.md)**（本专题新增）
+- 论文：[第 1.11 章](./kv-serving.md) §4–5；之后的进展（宽专家并行、注意力与前馈层分离）：**[第 5.12 章](./disaggregation-parallelism.md)**（本专题新增）
 - 工程实例：《从 Strata 学推理系统》专栏 [DeepInfer](/strata-inference/deepinfer/overview)
 
 ### 3.10 并行与 MoE 推理
@@ -127,20 +127,20 @@ pageClass: tinyllm-course
 **问题：**模型一张卡放不下，或者一张卡算不够快。**想法：**张量并行把每个矩阵切到几张卡上（每层都要通信）；流水线并行按层切；MoE 模型用专家并行，每张卡放一部分专家，token 通过全互联通信（all-to-all）被送到对应的卡上。2025 年 DeepSeek 公开的方案把解码的专家并行铺到上百张卡，之后又出现了把注意力和前馈层放到不同机器上的 AFD。
 
 - 机制：[第 1.0 章](./attention-math.md) §5–6（张量并行与 all-to-all）；MoE 结构：[第 2.3 章](./moe-architecture.md)；单机上的专家缓存：《从 Strata 学推理系统》[第 10](/strata-inference/chapters/10-moe)、[12 章](/strata-inference/chapters/12-expert-cache)
-- 论文：**[第 5.11 章](./disaggregation-parallelism.md)**；工程实例：Strata 专栏[宽专家并行](/strata-inference/deepinfer/wide-ep)
+- 论文：**[第 5.12 章](./disaggregation-parallelism.md)**；工程实例：Strata 专栏[宽专家并行](/strata-inference/deepinfer/wide-ep)
 
 ### 3.11 内核、算子融合与 CUDA Graph
 
 **问题：**解码一步的每个算子都很小，启动内核和 Python 调度的开销会占掉相当一部分时间；把中间结果写回显存再读出来也浪费带宽。**想法：**把相邻的小算子融合成一个内核；把一整步的内核序列录成 CUDA Graph 一次启动；调度器提前一步准备下一批的数据，让 CPU 和 GPU 重叠。2025 年 vLLM V1 和 SGLang 的提速有相当一部分来自这里，而不是新的算法。
 
 - 机制：TinyLLM [第 29 章](/tinyllm/attention-kernels) §7；《从 Strata 学推理系统》[第 15 章](/strata-inference/chapters/15-gpu-kernels)
-- 论文：[第 5.10 章](./batching-scheduling.md) §5（调度器的 CPU 开销）
+- 论文：[第 5.11 章](./batching-scheduling.md) §5（调度器的 CPU 开销）
 
 ### 3.12 确定性推理
 
 **问题：**温度为 0，同一个提示跑 1000 次也会得到不同的结果；强化学习里，推理引擎和训练框架算出的概率对不上。**想法：**根源是内核的归约顺序随批大小变化（缺少批不变性）。让矩阵乘、归一化、注意力的归约顺序与批无关，结果就逐位可复现，代价是一部分速度。2026 年它已经是推理引擎的一个开关，研究的重点变成了“在最快的内核上做到一致”。
 
-- 论文：[第 5.3 章](./rlvr-algorithms.md) §5–6（训推不一致）；之后的进展：**[第 5.11 章](./disaggregation-parallelism.md)** §5
+- 论文：[第 5.3 章](./rlvr-algorithms.md) §5–6（训推不一致）；之后的进展：**[第 5.12 章](./disaggregation-parallelism.md)** §5
 - 工程实例：Strata 专栏[批次不变与确定性采样](/strata-inference/deepinfer/determinism)
 
 还有两类本专题不展开：结构化输出与工具调用的解析（《从 Strata 学推理系统》[第 23 章](/strata-inference/chapters/23-token-to-api)），以及在一台电脑上跑大模型时的 CPU 与 GPU 协作（同书[第 13](/strata-inference/chapters/13-cpu-gpu)、[14 章](/strata-inference/chapters/14-pinned-memory-dma)）。
@@ -150,20 +150,20 @@ pageClass: tinyllm-course
 单独看每一项都不难，难在它们叠在一起时互相影响。以 DeepSeek 2026 年开源的推理框架 DeepInfer（服务 V4.1 Flash）和它的部署问答为例，一个请求大致这样走：
 
 1. **查缓存。** KV 缓存存在专用的 SSD 存储集群（3FS）上，保留几天；命中的前缀直接读回来，不用重算（前缀缓存加多级缓存）。
-2. **预填充。** 在普通的 8 卡机器上跑，专家并行只开 2 到 8 路，显存放得下就行。注意力是稀疏的（[第 1.8 章](./sparse-attention.md)），专家权重是 4 位浮点（[第 5.8 章](./weight-quantization.md)）。
+2. **预填充。** 在普通的 8 卡机器上跑，专家并行只开 2 到 8 路，显存放得下就行。注意力是稀疏的（[第 1.8 章](./sparse-attention.md)），专家权重是 4 位浮点（[第 5.9 章](./weight-quantization.md)）。
 3. **传 KV、解码。** KV 传给解码节点；解码在 64 到 128 卡的超节点里用宽专家并行，把很多请求的 token 汇到同一个专家上凑出大批；草稿模块一次猜 5 个 token，按置信度决定验证几个（投机解码加调度）。
 4. **多模态请求**还要先过一个单独的视觉编码阶段，所以它实际上是“编码、预填充、解码”三段分离。
 
-开源代码带了这些做法要用的大部分引擎功能，但 KV 缓存系统、三段分离的衔接和数据并行的负载均衡都没有开源。把这张图和第 2 节的表对照：每一步都在减少某一段的读写，或者让某一段的批更大。具体的数字和取舍见 Strata 专栏[三段分离与 72 小时 KV 缓存](/strata-inference/deepinfer/pd-kv)、[DSpark 投机解码与零开销调度](/strata-inference/deepinfer/spec-sched)和[第 5.11 章](./disaggregation-parallelism.md)。
+开源代码带了这些做法要用的大部分引擎功能，但 KV 缓存系统、三段分离的衔接和数据并行的负载均衡都没有开源。把这张图和第 2 节的表对照：每一步都在减少某一段的读写，或者让某一段的批更大。具体的数字和取舍见 Strata 专栏[三段分离与 72 小时 KV 缓存](/strata-inference/deepinfer/pd-kv)、[DSpark 投机解码与零开销调度](/strata-inference/deepinfer/spec-sched)和[第 5.12 章](./disaggregation-parallelism.md)。
 
 ## 5. 后面四章读什么
 
 站内已经有成熟内容的方向（KV 缓存、FlashAttention、分页、前缀缓存、KV 压缩、PD 分离的第一代论文）不再重复。后面四章补的是此前没有论文研读、或者 2025–2026 年变化很大的方向：
 
-- **[5.8 权重与激活量化](./weight-quantization.md)**：从 LLM.int8 到 NVFP4。离群值问题的三代解法；为什么旋转在 MXFP4 上有用、在 NVFP4 配就近舍入时反而有害；从“训练完再量化”到“按部署格式训练”。
-- **[5.9 投机解码](./speculative-decoding.md)**：从拒绝采样到块扩散草稿。草稿的四代演变；MLSys 2026 那篇“性能还是幻觉”量出来的批大小效应；2026 年的进展为什么集中在调度上。
-- **[5.10 连续批处理与调度](./batching-scheduling.md)**：从 Orca 到尾延迟。调度的单位从请求、迭代、token 预算一路长到 Agent 程序和集群；指标从吞吐变成 goodput 再变成尾部 goodput。
-- **[5.11 PD 分离之后](./disaggregation-parallelism.md)**：宽专家并行、注意力与前馈层分离（AFD）和确定性推理。拆分的单位越来越小，每拆一次都要付通信、均衡和数值一致性的账。
+- **[5.9 权重与激活量化](./weight-quantization.md)**：从 LLM.int8 到 NVFP4。离群值问题的三代解法；为什么旋转在 MXFP4 上有用、在 NVFP4 配就近舍入时反而有害；从“训练完再量化”到“按部署格式训练”。
+- **[5.10 投机解码](./speculative-decoding.md)**：从拒绝采样到块扩散草稿。草稿的四代演变；MLSys 2026 那篇“性能还是幻觉”量出来的批大小效应；2026 年的进展为什么集中在调度上。
+- **[5.11 连续批处理与调度](./batching-scheduling.md)**：从 Orca 到尾延迟。调度的单位从请求、迭代、token 预算一路长到 Agent 程序和集群；指标从吞吐变成 goodput 再变成尾部 goodput。
+- **[5.12 PD 分离之后](./disaggregation-parallelism.md)**：宽专家并行、注意力与前馈层分离（AFD）和确定性推理。拆分的单位越来越小，每拆一次都要付通信、均衡和数值一致性的账。
 
 ::: warning 常见误区
 - **“GPU 越快，解码就越快。”** 小批量的解码几乎只受显存带宽限制，算力再高也用不上；要么凑批，要么少读。
@@ -197,7 +197,7 @@ pageClass: tinyllm-course
 
    <details><summary>参考答案</summary>
 
-   两者都在利用解码时闲置的算力：大批量用它同时算更多请求，投机解码用它一次验证多个猜测的 token。批已经很大、算力接近用满时，再加验证的 token 就要真的花时间，投机解码的收益随之缩小，甚至变成负的。第 5.9 章会看到这方面的实测。
+   两者都在利用解码时闲置的算力：大批量用它同时算更多请求，投机解码用它一次验证多个猜测的 token。批已经很大、算力接近用满时，再加验证的 token 就要真的花时间，投机解码的收益随之缩小，甚至变成负的。第 5.10 章会看到这方面的实测。
 
    </details>
 
@@ -210,4 +210,4 @@ pageClass: tinyllm-course
 - DeepSeek，[DeepInfer](https://github.com/deepseek-ai/DeepInfer)，2026（部署问答见 `doc/inference_deployment_qa.md`）。
 - He 等，[Defeating Nondeterminism in LLM Inference](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)，Thinking Machines，2025。
 
-[返回全书总览](./index.md) · 上一章：[5.6 思维链能信吗](./cot-faithfulness.md) · 下一章：[5.8 权重与激活量化](./weight-quantization.md)
+[返回全书总览](./index.md) · 上一章：[5.7 幻觉与校准](./hallucination-calibration.md) · 下一章：[5.9 权重与激活量化](./weight-quantization.md)

@@ -1,24 +1,24 @@
 ---
-title: "第 5.9 章：投机解码——从拒绝采样到块扩散草稿"
+title: "第 5.10 章：投机解码——从拒绝采样到块扩散草稿"
 description: "投机解码的理论在 2022 年就定型了：草稿猜、大模型一次验证、按拒绝采样接受，输出分布不变，期望每轮产出 (1−α^{γ+1})/(1−α) 个 token。之后四年的进展都在提高接受率 α，也就是草稿看到什么：独立小模型、Medusa 的额外头、EAGLE 1–3 的隐藏状态、DeepSeek-V3 的 MTP（第二个 token 接受率 85%–90%）、2026 年一次前向猜一整块的扩散草稿（DFlash 在 Qwen3-8B 上平均约 4.9 倍、最高 6.1 倍）。MLSys 2026 的“性能还是幻觉”在 vLLM 里实测：批从 1 到 128，EAGLE 的加速从 1.73 倍降到 1.21 倍，宽的草稿树到批 64 时低于 1 倍，验证占 42%–95% 的时间。2026 年的前沿因此转到调度：每个请求、每一步验证多少个。"
 pageClass: tinyllm-course
 ---
 
-# 第 5.9 章：投机解码——从拒绝采样到块扩散草稿
+# 第 5.10 章：投机解码——从拒绝采样到块扩散草稿
 
-[全书总览](./index.md) · 上一章：[5.8 权重与激活量化](./weight-quantization.md) · 下一章：[5.10 连续批处理与调度](./batching-scheduling.md)
+[全书总览](./index.md) · 上一章：[5.9 权重与激活量化](./weight-quantization.md) · 下一章：[5.11 连续批处理与调度](./batching-scheduling.md)
 
 ::: tip 本章学习目标
 读完后，你能写出投机解码每轮期望产出的 token 数，并解释它为什么不改变输出分布；能说出草稿的几代演变（独立小模型、额外的预测头、目标模型的隐藏状态、MTP、块扩散）各自改变了什么；能用 MLSys 2026 的实测说明批大小怎样吃掉投机解码的收益、什么情况下它仍然有效；知道 2026 年的研究为什么集中在“验证多少个”的调度上；并能准确地使用“无损”这个词。
 
-**前置：** [第 5.7 章](./inference-101.md) §2（解码为什么有闲置的算力）。投机解码的完整机制（可回滚的 KV 缓存、贪心与采样两种验证、起草多长）见 TinyLLM [第 31 章](/tinyllm/speculative-decoding)，本章不重复。
+**前置：** [第 5.8 章](./inference-101.md) §2（解码为什么有闲置的算力）。投机解码的完整机制（可回滚的 KV 缓存、贪心与采样两种验证、起草多长）见 TinyLLM [第 31 章](/tinyllm/speculative-decoding)，本章不重复。
 
 **实践方式：** 对照 [Leviathan 等](https://arxiv.org/abs/2211.17192)、[EAGLE-3](https://arxiv.org/abs/2503.01840)、[Speculative Decoding: Performance or Illusion?](https://arxiv.org/abs/2601.11580)、[DFlash](https://arxiv.org/abs/2602.06036) 阅读。本章没有实验；单机上的实现和“草稿该猜几个”的期望值推导见《从 Strata 学推理系统》[第 18](/strata-inference/chapters/18-speculative-decoding)、[19 章](/strata-inference/chapters/19-draft-length)。
 :::
 
-<ThinkingActingMap :active="4" label="本章：5.9 投机解码" />
+<ThinkingActingMap :active="4" label="本章：5.10 投机解码" />
 
-[第 5.7 章](./inference-101.md)算过：批大小为 1 时，解码一步的算力只用了约 0.3%。这一步读权重的时间足够验证好几个 token，只要有人先把它们猜出来。投机解码就是这个想法。这一章先读 2022 年的两篇原始论文，再沿着“草稿看到什么”读四代改进，然后读 2026 年那场关于批大小的争论，最后看争论之后研究往哪里走了。
+[第 5.8 章](./inference-101.md)算过：批大小为 1 时，解码一步的算力只用了约 0.3%。这一步读权重的时间足够验证好几个 token，只要有人先把它们猜出来。投机解码就是这个想法。这一章先读 2022 年的两篇原始论文，再沿着“草稿看到什么”读四代改进，然后读 2026 年那场关于批大小的争论，最后看争论之后研究往哪里走了。
 
 ## 0. 三分钟补齐：一个公式
 
@@ -143,7 +143,7 @@ EAGLE-3 的草稿仍然一个一个地猜，$\gamma$ 个 token 要 $\gamma$ 次�
 
 数学上，拒绝采样保证输出分布和原模型完全相同。实际系统里要多两层说明：
 
-- **分布相同，不等于逐字相同。** Chen 等的原话是“在硬件数值精度内”保持分布。MLSys 2026 的论文也说，vLLM 里开不开投机解码，生成的文字“并不总是相同”，原因是推理本身的不确定性（内核并行、浮点误差）。具体地说，验证 $k+1$ 个 token 和解码 1 个 token 走的内核形状不同，批的组成也不同，浮点结果会有细微差别（根源见[第 5.3 章](./rlvr-algorithms.md) §5 和[第 5.11 章](./disaggregation-parallelism.md) §5 的批不变性）。
+- **分布相同，不等于逐字相同。** Chen 等的原话是“在硬件数值精度内”保持分布。MLSys 2026 的论文也说，vLLM 里开不开投机解码，生成的文字“并不总是相同”，原因是推理本身的不确定性（内核并行、浮点误差）。具体地说，验证 $k+1$ 个 token 和解码 1 个 token 走的内核形状不同，批的组成也不同，浮点结果会有细微差别（根源见[第 5.3 章](./rlvr-algorithms.md) §5 和[第 5.12 章](./disaggregation-parallelism.md) §5 的批不变性）。
 - **有些流行的变体本来就不是无损的。** Medusa-2 改了主干；Medusa 的典型接受、各种“放宽验证”的方法都改变了输出分布，换来更高的接受率。
 
 ## 8. 用 2026 年的眼光核对
@@ -160,7 +160,7 @@ EAGLE-3 的草稿仍然一个一个地猜，$\gamma$ 个 token 要 $\gamma$ 次�
 
 ## 9. 和这本书的关系
 
-本书[第 1.1 章](./transformer.md)说，训练是并行的，生成是串行的。投机解码是在生成这一侧“借”一点并行：先串行地便宜地猜，再并行地昂贵地验。它能借多少，取决于解码这一步还剩多少闲置的算力，这又取决于批有多大、上下文有多长。所以投机解码不是一个孤立的技巧，而是和批处理、调度（[第 5.10 章](./batching-scheduling.md)）抢同一份资源。对推理模型（[第 5.0 章](./reasoning-overview.md)）来说，几千个 token 的思考让单个请求的延迟格外重要，这正是投机解码最有用的场景。
+本书[第 1.1 章](./transformer.md)说，训练是并行的，生成是串行的。投机解码是在生成这一侧“借”一点并行：先串行地便宜地猜，再并行地昂贵地验。它能借多少，取决于解码这一步还剩多少闲置的算力，这又取决于批有多大、上下文有多长。所以投机解码不是一个孤立的技巧，而是和批处理、调度（[第 5.11 章](./batching-scheduling.md)）抢同一份资源。对推理模型（[第 5.0 章](./reasoning-overview.md)）来说，几千个 token 的思考让单个请求的延迟格外重要，这正是投机解码最有用的场景。
 
 ::: warning 常见误区
 - **“投机解码能稳定加速 3–6 倍。”** 那是批为 1 的研究原型；生产引擎里批大以后一般是 1.2–2 倍，宽的草稿树甚至会变慢。
@@ -211,4 +211,4 @@ EAGLE-3 的草稿仍然一个一个地猜，$\gamma$ 个 token 要 $\gamma$ 次�
 - Song 等，[ForeSpark](https://arxiv.org/abs/2611.13442)，2026；[CurveK](https://arxiv.org/abs/2612.05252)，2026；Li 等，[AdaServe](https://arxiv.org/abs/2501.12162)，2025；Kumar、Dao、May，[Speculative Speculative Decoding](https://arxiv.org/abs/2603.03251)，ICLR 2026；Ma 等，[Only Accepted Tokens Count: An Energy Accounting of Speculative Decoding Under Latency Targets](https://arxiv.org/abs/2610.40287)，2026。
 - Xia 等，[Unlocking Efficiency in LLM Inference: A Comprehensive Survey of Speculative Decoding](https://arxiv.org/abs/2401.07851)（Spec-Bench），ACL 2024 Findings。
 
-[返回全书总览](./index.md) · 上一章：[5.8 权重与激活量化](./weight-quantization.md) · 下一章：[5.10 连续批处理与调度](./batching-scheduling.md)
+[返回全书总览](./index.md) · 上一章：[5.9 权重与激活量化](./weight-quantization.md) · 下一章：[5.11 连续批处理与调度](./batching-scheduling.md)

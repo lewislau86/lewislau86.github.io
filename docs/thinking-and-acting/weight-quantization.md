@@ -1,24 +1,24 @@
 ---
-title: "第 5.8 章：权重与激活量化——从 LLM.int8 到 NVFP4"
+title: "第 5.9 章：权重与激活量化——从 LLM.int8 到 NVFP4"
 description: "2022–2026 年的量化论文都在对付同一个东西：少数数值特别大的离群值。LLM.int8 把它们单独拿出来，SmoothQuant 和 AWQ 用等价缩放把难度挪走，GPTQ 用二阶信息补偿误差，QuaRot 和 SpinQuant 用旋转把离群值抹平；到 2025–2026 年，每 16 或 32 个数共用一个缩放因子的 4 位浮点格式（MXFP4、NVFP4）让问题在格式层面基本解决，旋转在 NVFP4 配就近舍入时反而有害。头部模型从“训练完再量化”转向按部署格式做 QAT 甚至直接用 FP4 预训练；评测也从只看平均准确率转向恢复率、KL 和答案翻转。"
 pageClass: tinyllm-course
 ---
 
-# 第 5.8 章：权重与激活量化——从 LLM.int8 到 NVFP4
+# 第 5.9 章：权重与激活量化——从 LLM.int8 到 NVFP4
 
-[全书总览](./index.md) · 上一章：[5.7 推理系统 101](./inference-101.md) · 下一章：[5.9 投机解码](./speculative-decoding.md)
+[全书总览](./index.md) · 上一章：[5.8 推理系统 101](./inference-101.md) · 下一章：[5.10 投机解码](./speculative-decoding.md)
 
 ::: tip 本章学习目标
 读完后，你能说出大模型量化为什么难在离群值；能分清 2022–2024 年的四类解法（隔离、等价缩放、二阶误差补偿、旋转）各押了什么前提；能解释 FP8、MXFP4、NVFP4 这些格式的块大小和缩放因子有什么不同，以及为什么“块足够小”改变了前面那些方法的价值；能说清 2025–2026 年“按部署格式训练”的做法；并知道评价一个量化模型时只看平均准确率为什么不够。
 
-**前置：** [第 5.7 章](./inference-101.md) §2（解码为什么受带宽限制）。缩放因子、零点、按张量和按通道这些基本概念见 TinyLLM [第 30 章](/tinyllm/quantization)，本章不重复。
+**前置：** [第 5.8 章](./inference-101.md) §2（解码为什么受带宽限制）。缩放因子、零点、按张量和按通道这些基本概念见 TinyLLM [第 30 章](/tinyllm/quantization)，本章不重复。
 
 **实践方式：** 对照 [LLM.int8](https://arxiv.org/abs/2208.07339)、[GPTQ](https://arxiv.org/abs/2210.17323)、[AWQ](https://arxiv.org/abs/2306.00978)、[QuaRot](https://arxiv.org/abs/2404.00456)、[MR-GPTQ](https://arxiv.org/abs/2509.23202) 阅读。本章没有实验；llama.cpp 的块量化格式和手写实现见《[GGUF 量化内幕](/gguf-quant-internals/)》，KV 缓存的量化见[第 1.10 章](./kv-compression.md)。
 :::
 
-<ThinkingActingMap :active="4" label="本章：5.8 权重与激活量化" />
+<ThinkingActingMap :active="4" label="本章：5.9 权重与激活量化" />
 
-[第 5.7 章](./inference-101.md)算过：小批量解码时，一步的时间几乎全花在读权重上。把权重从 16 位压到 4 位，读的字节少了四分之三，速度和显存都直接受益。难的是不掉精度。这一章按时间读五组论文，它们的分歧几乎都围绕一件事：**少数特别大的数怎么办**。
+[第 5.8 章](./inference-101.md)算过：小批量解码时，一步的时间几乎全花在读权重上。把权重从 16 位压到 4 位，读的字节少了四分之三，速度和显存都直接受益。难的是不掉精度。这一章按时间读五组论文，它们的分歧几乎都围绕一件事：**少数特别大的数怎么办**。
 
 先分清三种量化，它们的收益不同：
 
@@ -225,4 +225,4 @@ NVIDIA 的 NVFP4 预训练论文（arXiv 2509.25149）给出了配方：随机 H
 - Kurtic 等，[Give Me BF16 or Give Me Death](https://arxiv.org/abs/2411.02355)，ACL 2025；Dutta 等，[Accuracy is Not All You Need](https://arxiv.org/abs/2407.09141)，NeurIPS 2024。
 - Ma 等，[BitNet b1.58](https://arxiv.org/abs/2402.17764)，2024。
 
-[返回全书总览](./index.md) · 上一章：[5.7 推理系统 101](./inference-101.md) · 下一章：[5.9 投机解码](./speculative-decoding.md)
+[返回全书总览](./index.md) · 上一章：[5.8 推理系统 101](./inference-101.md) · 下一章：[5.10 投机解码](./speculative-decoding.md)

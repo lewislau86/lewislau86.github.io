@@ -64,7 +64,7 @@ Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按�
 
 ### [思考与行动之间 · Agent 与大模型论文研读](./thinking-and-acting/index.md)
 
-按专题研读大模型和 Agent 的经典论文与近期研究：注意力机制、模型架构、激活函数、Scaling Law 与规模化、推理模型与推理系统，以及 Agent 的行动、记忆、自我改进与评测。已成文的有：专题一注意力机制的全部十四章（从先导数学、重读 Transformer 到 FlashAttention、KV 缓存、线性与稀疏注意力）；专题二模型架构的六章；专题三激活函数的四章，只看 SwiGLU 之后的问题：正尾与离群值、激活稀疏、新形态与门控的去处，在 Qwen2.5-0.5B 上量激活尖峰、试截断与 FP8，并在唐诗小模型上对照 12 种激活；专题四的规模定律导读、GPT-2、Kaplan 与 Chinchilla；专题五推理模型与推理系统的十二章，后半部分从“推理系统 101”出发，补量化、投机解码、调度与 PD 分离之后的论文和 2026 年进展；专题七 Agent 记忆的四章。其余章节正在规划。
+按专题研读大模型和 Agent 的经典论文与近期研究：注意力机制、模型架构、激活函数、Scaling Law 与规模化、推理模型与推理系统，以及 Agent 的行动、记忆、自我改进与评测。已成文的有：专题一注意力机制的全部十四章（从先导数学、重读 Transformer 到 FlashAttention、KV 缓存、线性与稀疏注意力）；专题二模型架构的六章；专题三激活函数的四章，只看 SwiGLU 之后的问题：正尾与离群值、激活稀疏、新形态与门控的去处，在 Qwen2.5-0.5B 上量激活尖峰、试截断与 FP8，并在唐诗小模型上对照 12 种激活；专题四的规模定律导读、GPT-2、Kaplan 与 Chinchilla；专题五推理模型与推理系统的十三章（含幻觉与校准），后半部分从“推理系统 101”出发，补量化、投机解码、调度与 PD 分离之后的论文和 2026 年进展；专题七 Agent 记忆的四章。其余章节正在规划。
 
 [进入论文研读 →](./thinking-and-acting/index.md) · [阅读 1.1：重读 Transformer →](./thinking-and-acting/transformer.md) · [阅读 3.0：激活函数导读 →](./thinking-and-acting/activation-overview.md) · [阅读 4.0：Scaling Law 导读 →](./thinking-and-acting/scaling-law-overview.md) · [阅读 Agent 记忆专题 →](./thinking-and-acting/agent-memory.md)
 

@@ -1,12 +1,12 @@
 ---
-title: "第 5.11 章：PD 分离之后——宽专家并行、注意力与前馈层分离和确定性推理"
+title: "第 5.12 章：PD 分离之后——宽专家并行、注意力与前馈层分离和确定性推理"
 description: "预填充与解码分离是第一刀。2025 年 DeepSeek 公开的方案把解码的专家并行铺到 144–320 张卡上，配冗余专家和双微批重叠，每台 H800 节点每秒输出约 1.48 万个 token；两个月后 SGLang 在 96 张 H100 上复现。机架级互连（GB200 NVL72、CloudMatrix384）让专家并行留在一个超节点里，DeepSeek 2026 年的 DeepInfer 预填充只用 2–8 路、解码用 64–128 路。第二刀是把注意力和前馈层拆到不同的机器上（MegaScale-Infer、Step-3），但 2026 年的 FastAFD 在 NVL72 上只比调好的宽专家并行快 1.17 倍，另两项研究找不到稳健的优势。第三笔账是数值一致性：批不变的内核从 2025 年慢 34%–61%，到 2026 年在 DeepSeek-V4-Flash 的快速内核上保持 91% 的吞吐、做到训练和推理逐位一致。"
 pageClass: tinyllm-course
 ---
 
-# 第 5.11 章：PD 分离之后——宽专家并行、注意力与前馈层分离和确定性推理
+# 第 5.12 章：PD 分离之后——宽专家并行、注意力与前馈层分离和确定性推理
 
-[全书总览](./index.md) · 上一章：[5.10 连续批处理与调度](./batching-scheduling.md) · 下一章：[6.1 ReAct](./react.md)
+[全书总览](./index.md) · 上一章：[5.11 连续批处理与调度](./batching-scheduling.md) · 下一章：[6.1 ReAct](./react.md)
 
 ::: tip 本章学习目标
 读完后，你能说清 MoE 模型的解码为什么要把专家并行铺得很宽、预填充为什么反而要窄；能复述 DeepSeek 2025 年公开的推理系统的部署方式和关键数字，以及它在开源框架和新硬件上的演变；能解释“注意力与前馈层分离”（AFD）押的前提，以及 2026 年的研究为什么说“看情况”；能说清拆分和动态组批为什么让输出依赖别的用户、批不变性怎样从一个研究问题变成推理引擎的开关；并能用“自由与代价”概括这一章。
@@ -16,7 +16,7 @@ pageClass: tinyllm-course
 **实践方式：** 对照 [DeepSeek-V3 技术报告](https://arxiv.org/abs/2412.19437) §3.4、[DeepSeek 推理系统概览](https://github.com/deepseek-ai/open-infra-index/blob/main/202502OpenSourceWeek/day_6_one_more_thing_deepseekV3R1_inference_system_overview.md)、[MegaScale-Infer](https://arxiv.org/abs/2504.02263)、[FastAFD](https://arxiv.org/abs/2611.07149) 阅读。本章没有实验；DeepInfer 的代码级细节见《从 Strata 学推理系统》专栏的[宽专家并行](/strata-inference/deepinfer/wide-ep)、[三段分离与 72 小时 KV 缓存](/strata-inference/deepinfer/pd-kv)和[批次不变与确定性采样](/strata-inference/deepinfer/determinism)。
 :::
 
-<ThinkingActingMap :active="4" label="本章：5.11 PD 分离之后" />
+<ThinkingActingMap :active="4" label="本章：5.12 PD 分离之后" />
 
 [第 1.11 章](./kv-serving.md)读了第一刀：Splitwise（ISCA 2024）把预填充和解码放到不同的机器上，吞吐 1.4 倍同时成本低 20%；DistServe（OSDI 2024）按 goodput 分别搜索两边的并行方式，多服务 7.4 倍的请求；Mooncake（FAST 2025）把集群的内存和 SSD 组成 KV 缓存池，“用更多的存储换更少的计算”。这一章接着往下读：拆开以后，每一段可以单独选并行方式，MoE 模型的解码于是走向了很宽的专家并行；再往下，有人把同一层里的注意力和前馈层也拆开；而每拆一次，都多付一份通信、均衡和数值一致性的账。
 
@@ -81,13 +81,13 @@ DeepSeek 自己 2026 年开源的 DeepInfer（服务 V4.1 Flash）体现了这�
 - 另一项分析（arXiv 2602.09721）把屋顶线模型扩展到通信，发现在普通集群上有一个“死区”：加更多的前馈实例也提高不了利用率，因为机器之间的带宽封顶了；AFD 只在超节点级的带宽、专家较粗、稀疏度较低时才划算。
 - 正面的结果也有：OpWeave（CMU 等，2026 年 9 月）把 AFD 推广到“算子级的分离”，用解析的成本模型选拆法，服务成本最多降低 1.78 倍（同构）和 1.89 倍（异构）。
 
-这场争论的结论和[第 5.9 章](./speculative-decoding.md)的投机解码很像：机制没错，收益取决于瓶颈在哪、比较的基线调得多好。拆之前先算“批的收益”和“拆的代价”，部署之后保留重新调整各池大小的能力。
+这场争论的结论和[第 5.10 章](./speculative-decoding.md)的投机解码很像：机制没错，收益取决于瓶颈在哪、比较的基线调得多好。拆之前先算“批的收益”和“拆的代价”，部署之后保留重新调整各池大小的能力。
 
 ## 4. 两条较小的线
 
 **编码也拆出去。** 多模态模型的视觉编码器和语言模型的需求又不一样。EPD 分离（华为，ICML 2025）把编码、预填充、解码放到三组资源上，峰值显存最多低 15 倍、首 token 时间最多减少 71%。DeepInfer 的生产部署就是“编码、预填充、解码”三段分离，视觉编码器单独用便宜的卡。
 
-**框架和传输库。** 拆分需要一层编排和一层传输。NVIDIA Dynamo（2025 年 3 月）负责 PD 分离、KV 感知路由、在预填充池和解码池之间调配 GPU，传输用 NIXL；llm-d（Red Hat 牵头，2025 年 5 月）基于 Kubernetes 和 vLLM；KV 的传输和存储有 Mooncake 传输引擎和 LMCache。其中几项在[第 1.11 章](./kv-serving.md) §4–5 和[第 5.10 章](./batching-scheduling.md) §6 已经提到。
+**框架和传输库。** 拆分需要一层编排和一层传输。NVIDIA Dynamo（2025 年 3 月）负责 PD 分离、KV 感知路由、在预填充池和解码池之间调配 GPU，传输用 NIXL；llm-d（Red Hat 牵头，2025 年 5 月）基于 Kubernetes 和 vLLM；KV 的传输和存储有 Mooncake 传输引擎和 LMCache。其中几项在[第 1.11 章](./kv-serving.md) §4–5 和[第 5.11 章](./batching-scheduling.md) §6 已经提到。
 
 ## 5. 第三笔账：数值一致性
 
@@ -178,4 +178,4 @@ DeepInfer 的功能列表里已经有“批不变推理”和“确定性采样�
 - He 等，[Defeating Nondeterminism in LLM Inference](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)，2025；LMSYS，[Towards Deterministic Inference in SGLang](https://www.lmsys.org/blog/2025-09-22-sglang-deterministic/)，2025；vLLM，[No More Train-Inference Mismatch](https://vllm.ai/blog/2025-11-10-bitwise-consistent-train-inference)，2025；[Finish RL Training Faster: Bitwise-Consistent, High-Performance, Agent-Driven](https://vllm.ai/blog/2026-10-14-train-inference-consistency)，2026。
 - [Unimatch](https://arxiv.org/abs/2611.37869)，2026；[SamePath](https://arxiv.org/abs/2612.11575)，2026；[LLM-42](https://arxiv.org/abs/2601.17768)，2026。
 
-[返回全书总览](./index.md) · 上一章：[5.10 连续批处理与调度](./batching-scheduling.md) · 下一章：[6.1 ReAct](./react.md)
+[返回全书总览](./index.md) · 上一章：[5.11 连续批处理与调度](./batching-scheduling.md) · 下一章：[6.1 ReAct](./react.md)
