@@ -10,7 +10,7 @@ description: 从 Transformer 到自我进化 Agent 的论文研读。
 本书按专题阅读论文：前半部分是大语言模型的注意力机制、模型架构、激活函数、规模化与推理，后半部分是 Agent 的行动、记忆、自我改进与评测。每个专题关注论文要解决的问题、方法、实验和结论边界。
 
 ::: tip 当前进度
-本书按专题组织，章节号写成“专题.序号”，以后在某个专题里加章，不影响其他专题的编号。已成文：专题一的全部十四章（1.0 先导与 1.1–1.13）；专题二「模型架构」的六章（2.0–2.5）；专题三「激活函数」的四章（3.0–3.3）；专题四的全部七章（4.0–4.6）；专题五「推理模型与推理系统」的十三章（5.0–5.12）；专题六「Agent 行动与反馈」的三章（6.1–6.3）；以及专题七 Agent 记忆的四章（7.1–7.4）。其余章节仍在规划中，范围可能调整。
+本书按专题组织，章节号写成“专题.序号”，以后在某个专题里加章，不影响其他专题的编号。已成文：专题一的全部十四章（1.0 先导与 1.1–1.13）；专题二「模型架构」的六章（2.0–2.5）；专题三「激活函数」的四章（3.0–3.3）；专题四的全部七章（4.0–4.6）；专题五「推理模型与推理系统」的十三章（5.0–5.12）；专题六「Agent 行动与反馈」的三章（6.1–6.3）；专题七 Agent 记忆的四章（7.1–7.4）；以及专题八「自我改进：模型与 Agent」的十一章（8.0–8.10）。其余章节仍在规划中，范围可能调整。
 :::
 
 ## 阅读路线
@@ -108,11 +108,21 @@ description: 从 Transformer 到自我进化 Agent 的论文研读。
 - [7.3 · MindMem：角色从记得到用上](./mindmem.md)（已成文）：精读 Livo 团队的陪伴角色记忆论文：40 维心理状态与来源链接、“知道”与“用上”两种分数，以及“超过标准答案注入”实际比较了什么
 - [7.4 · Hy-Memory：记忆演化与写入学习](./hy-memory.md)（已成文）：研读腾讯混元两代工作：双向修订链与后台归纳，工作和代码记忆，以及专用写入模型的归因奖励、跨框架评估与尚缺的消融；附 Agent 接入脚本、可下载 notebook、小型评估和 CMB 基准解读
 
-## 专题八 · Agent 自我改进
+## 专题八 · 自我改进：模型与 Agent
 
-- 8.1 · RISE：通过训练学习迭代改进（规划中）
-- 8.2 · Dream-RSI：历史回放与探索策略（规划中）
-- 8.3 · Agent Harness 的递归改进（规划中）
+自我改进的循环都是同一个结构：产生候选、裁判打分、留下好的、用来更新自己。本专题按“被改的对象”读两半：模型一侧改权重和训练本身（8.1–8.4），Agent 一侧权重不动、改程序、上下文和运行框架（8.5–8.8）；最后两章横向看 AI 做 AI 研究走到了哪里，以及怎样测量自我改进的速度、各家怎样设安全阈值（8.9–8.10）。贯穿全专题的线索是裁判：裁判有多强，改进就能走多远；裁判有漏洞，系统就沿着漏洞走。两个小实验只用标准库：8.3 在“三个数凑目标”上比较四种裁判，8.10 是软件智能爆炸的玩具模型。
+
+- [8.0 · 自我改进导读：改什么、谁当裁判、走到了哪里](./self-improvement-overview.md)（已成文）：四类被改的对象、验证层级、有界与开放式的自我改进；2026 年实验室的数字与论文的冷静证据；本专题的阅读路线
+- [8.1 · 用自己的输出训练自己：从筛选到自我奖励，再到把改错训进权重](./self-generated-data.md)（已成文）：ReST-EM、SPIN、Self-Rewarding 与 Meta-Rewarding、宪法式 AI；RISE 与 SCoRe；Kimi K2 的自我评判与 DeepSeekMath-V2 的生成–验证循环
+- [8.2 · 零数据自博弈：自己出题、自己解，什么时候会崩](./zero-data-self-play.md)（已成文）：出题者、解题者、裁判；Absolute Zero、R-Zero、SPIRAL、自博弈 SWE-RL；多数投票塌缩成固定答案、先涨后跌、出题与迁移脱节
+- [8.3 · 天花板：生成与验证的差距、模型崩溃与几轮饱和](./self-improvement-ceiling.md)（已成文）：Mind the Gap、Shumailov 与 Gerstgrasser、2026 年的元分析与审计；玩具任务上的真裁判、随机噪声、有漏洞的裁判与自洽；一份审读清单
+- [8.4 · 模型改进自己的训练：自编辑、算法与架构发现、AI 做后训练](./models-improve-training.md)（已成文）：SEAL、DiscoPOP、RLDiscover、ASI-Arch 与它的争议、LM2LM 的研究世界模型、PostTrainBench 与 Frontis-MA1
+- [8.5 · 改写自己的程序：从 STOP 到 Darwin Gödel Machine 与 Hyperagents](./self-modifying-agents.md)（已成文）：Gödel 机器、STOP、SICA、ADAS、DGM 的档案库与作弊、HGM 的元生产力、Hyperagents；2026 年的反证
+- [8.6 · 进化式搜索与 Dream-RSI：大模型当变异算子，历史当模拟器](./evolutionary-search.md)（已成文）：FunSearch、AlphaEvolve 与陶哲轩等的数学探索、开源后继者、Dream-RSI 用历史回放改进探索策略、评估的陷阱
+- [8.7 · 在上下文里进化：提示词、经验手册与技能库](./in-context-evolution.md)（已成文）：Promptbreeder、MIPRO、GEPA、ACE；Voyager、Agent Workflow Memory、ReasoningBank；Agent Skills
+- [8.8 · Harness 的递归改进：不动权重，改运行框架](./harness-self-improvement.md)（已成文）：AutoHarness、Meta-Harness、Self-Harness、Live-SWE-agent；过拟合与正则化、改进者是否一代代变好；篡改与投毒
+- [8.9 · AI 做 AI 研究：自动写论文、做实验与实验室内部的加速](./ai-research-agents.md)（已成文）：AI Scientist、Co-Scientist、Kosmos；成果停在哪个层级、诚信问题；OpenAI 与 Anthropic 的内部数字
+- [8.10 · 测得出来吗、停得下来吗：智能爆炸的条件、速度的测量与安全阈值](./takeoff-measurement.md)（已成文）：Good、起飞速度之争、Eth 与 Davidson 的参数 r 与玩具模型；RE-Bench、时间跨度、随机对照与进展速度；三家实验室的安全阈值
 
 ## 专题九 · 评测与开放问题
 

@@ -16,7 +16,7 @@ const parts = [
   { name: '推理模型与推理系统', written: ['5.0 导读', '5.1 测试时计算', '5.2 DeepSeek-R1', '5.3 GRPO 之后', '5.4 RL 教会了什么', '5.5 思考预算与 KV', '5.6 思维链可信吗', '5.7 幻觉与校准', '5.8 推理系统 101', '5.9 权重与激活量化', '5.10 投机解码', '5.11 批处理与调度', '5.12 PD 分离之后'] },
   { name: 'Agent 行动与反馈', written: ['6.1 ReAct', '6.2 Reflexion', '6.3 工具、规划与上下文'] },
   { name: 'Agent 记忆', written: ['7.1 Agent 记忆', '7.2 Claude Code 记忆', '7.3 MindMem', '7.4 Hy-Memory'] },
-  { name: 'Agent 自我改进', written: [] as string[] },
+  { name: '自我改进：模型与 Agent', written: ['8.0 导读', '8.1 自生成数据', '8.2 零数据自博弈', '8.3 天花板', '8.4 改进训练', '8.5 改写程序', '8.6 进化搜索', '8.7 上下文进化', '8.8 Harness', '8.9 AI 做研究', '8.10 测量与阈值'] },
   { name: '评测与开放问题', written: [] as string[] },
 ]
 

@@ -259,17 +259,51 @@
     ]
   },
   {
-    "text": "专题八 · Agent 自我改进",
-    "collapsed": true,
+    "text": "专题八 · 自我改进：模型与 Agent",
     "items": [
       {
-        "text": "8.1 · RISE：通过训练学习迭代改进（规划中）"
+        "text": "8.0 · 自我改进导读：改什么、谁当裁判、走到了哪里",
+        "link": "/thinking-and-acting/self-improvement-overview"
       },
       {
-        "text": "8.2 · Dream-RSI：历史回放与探索策略（规划中）"
+        "text": "8.1 · 用自己的输出训练自己：从筛选到自我奖励，再到把改错训进权重",
+        "link": "/thinking-and-acting/self-generated-data"
       },
       {
-        "text": "8.3 · Agent Harness 的递归改进（规划中）"
+        "text": "8.2 · 零数据自博弈：自己出题、自己解，什么时候会崩",
+        "link": "/thinking-and-acting/zero-data-self-play"
+      },
+      {
+        "text": "8.3 · 天花板：生成与验证的差距、模型崩溃与几轮饱和",
+        "link": "/thinking-and-acting/self-improvement-ceiling"
+      },
+      {
+        "text": "8.4 · 模型改进自己的训练：自编辑、算法与架构发现、AI 做后训练",
+        "link": "/thinking-and-acting/models-improve-training"
+      },
+      {
+        "text": "8.5 · 改写自己的程序：从 STOP 到 Darwin Gödel Machine 与 Hyperagents",
+        "link": "/thinking-and-acting/self-modifying-agents"
+      },
+      {
+        "text": "8.6 · 进化式搜索与 Dream-RSI：大模型当变异算子，历史当模拟器",
+        "link": "/thinking-and-acting/evolutionary-search"
+      },
+      {
+        "text": "8.7 · 在上下文里进化：提示词、经验手册与技能库",
+        "link": "/thinking-and-acting/in-context-evolution"
+      },
+      {
+        "text": "8.8 · Harness 的递归改进：不动权重，改运行框架",
+        "link": "/thinking-and-acting/harness-self-improvement"
+      },
+      {
+        "text": "8.9 · AI 做 AI 研究：自动写论文、做实验与实验室内部的加速",
+        "link": "/thinking-and-acting/ai-research-agents"
+      },
+      {
+        "text": "8.10 · 测得出来吗、停得下来吗：智能爆炸的条件、速度的测量与安全阈值",
+        "link": "/thinking-and-acting/takeoff-measurement"
       }
     ]
   },

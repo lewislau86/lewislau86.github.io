@@ -546,4 +546,4 @@ DCPM 的增量更集中在隐式偏好推断，符合其架构预测；写入模
 
 下一步可以返回[第 7.1 章](./agent-memory.md)，沿“原始证据 → 写入与修订 → 召回 → 使用”重新检查本专题四章的分工。
 
-[返回全书总览](./index.md) · [上一章：7.3 MindMem，角色从记得到用上](./mindmem.md) · [回看 5.1：Agent 记忆](./agent-memory.md) · 下一专题：Agent 自我改进（规划中）
+[返回全书总览](./index.md) · [上一章：7.3 MindMem，角色从记得到用上](./mindmem.md) · [回看 5.1：Agent 记忆](./agent-memory.md) · 下一专题：[8.0 自我改进导读](./self-improvement-overview.md)
