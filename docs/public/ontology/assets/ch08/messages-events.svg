@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="305" viewBox="0 0 900 305" role="img" aria-labelledby="messages-events-title messages-events-desc">
+<title id="messages-events-title">四次投递，三次事件</title>
+<desc id="messages-events-desc">消息 M1 和 M2 对应同一个借出事件 E17，M3 对应归还 E18，M4 对应借出 E19。</desc>
+<rect width="900" height="305" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="150" y="28" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">投递及送达时间</text>
+<text x="692" y="28" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">业务事件及发生时间</text>
+<rect x="18" y="45" width="258" height="50" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="147.0" y="77.82" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">M1    10:00</text>
+<path d="M280 70 L447 70 L480 86 L509 86" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="497,93 509,86 497,79" fill="#116152"/>
+<rect x="309.5" y="54" width="115" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="367" y="77" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">报告</text>
+<rect x="18" y="109" width="258" height="50" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="147.0" y="141.82" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">M2    10:01</text>
+<path d="M280 134 L447 134 L480 118 L509 118" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="497,125 509,118 497,111" fill="#116152"/>
+<rect x="309.5" y="118" width="115" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="367" y="141" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">重发同一</text>
+<rect x="18" y="173" width="258" height="50" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="147.0" y="205.82" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">M3    10:47</text>
+<path d="M280 198 L447 198 L480 198 L509 198" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="497,205 509,198 497,191" fill="#116152"/>
+<rect x="309.5" y="182" width="115" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="367" y="205" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">报告</text>
+<rect x="18" y="237" width="258" height="50" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="147.0" y="269.82" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">M4    11:16</text>
+<path d="M280 262 L447 262 L480 262 L509 262" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="497,269 509,262 497,255" fill="#116152"/>
+<rect x="309.5" y="246" width="115" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="367" y="269" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">报告</text>
+<rect x="514" y="59.0" width="372" height="86" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="700.0" y="109.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">E17    10:00   借出 J4</text>
+<rect x="514" y="172.0" width="372" height="52" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="700.0" y="205.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">E18    10:45   收回 J4</text>
+<rect x="514" y="236.0" width="372" height="52" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="700.0" y="269.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">E19    11:15   借出 J5</text>
+</g>
+</svg>

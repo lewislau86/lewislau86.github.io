@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 448" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>共享分差先收齐两条贡献，再传给两个参数</title>
+<rect x="0" y="0" width="660" height="448" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">沿两条支路回传到同一个分差</text>
+<rect x="198" y="58" width="264" height="48" rx="7" fill="#e2e8f0"/>
+<text x="330" y="90" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">均值的起始梯度为 1</text>
+<line x1="330" y1="106" x2="168" y2="154" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<rect x="40" y="154" width="256" height="55" rx="7" fill="#b45309"/>
+<text x="168" y="189" fill="white" font-size="21" font-weight="600" text-anchor="middle">甲 贡献 -0.134471</text>
+<line x1="168" y1="209" x2="330" y2="262" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="330" y1="316" x2="168" y2="370" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<rect x="40" y="370" width="256" height="54" rx="7" fill="#ccfbf1"/>
+<text x="168" y="405" fill="#0f766e" font-size="20" font-weight="600" text-anchor="middle">权重梯度 0.462117</text>
+<line x1="330" y1="106" x2="492" y2="154" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<rect x="364" y="154" width="256" height="55" rx="7" fill="#2563eb"/>
+<text x="492" y="189" fill="white" font-size="21" font-weight="600" text-anchor="middle">乙 贡献 +0.365529</text>
+<line x1="492" y1="209" x2="330" y2="262" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="330" y1="316" x2="492" y2="370" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<rect x="364" y="370" width="256" height="54" rx="7" fill="#ccfbf1"/>
+<text x="492" y="405" fill="#0f766e" font-size="20" font-weight="600" text-anchor="middle">偏置梯度 0.231059</text>
+<rect x="189" y="262" width="282" height="54" rx="7" fill="#0f766e"/>
+<text x="330" y="297" fill="white" font-size="21" font-weight="600" text-anchor="middle">分差梯度 0.231059</text>
+<text x="330" y="245" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">相加</text>
+<text x="172" y="343" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">× 2</text>
+<text x="488" y="343" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">× 1</text>
+</svg>

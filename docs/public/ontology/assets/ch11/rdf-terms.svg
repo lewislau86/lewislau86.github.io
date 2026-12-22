@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="168" viewBox="0 0 900 168" role="img" aria-labelledby="rdf-terms-title rdf-terms-desc">
+<title id="rdf-terms-title">从同一册出发，能接着往哪儿走？</title>
+<desc id="rdf-terms-desc">馆藏册 c17 位于 南阅览室的标识。馆藏册 c17 馆内编号 文字“017”</desc>
+<rect width="900" height="168" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="14" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">馆藏册 c17</text>
+<rect x="630" y="14" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">南阅览室的标识</text>
+<path d="M275 43 L625 43" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,50 625,43 613,36" fill="#116152"/>
+<rect x="419.0" y="27" width="62" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">位于</text>
+<rect x="12" y="95" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">馆藏册 c17</text>
+<rect x="630" y="95" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">文字“017”</text>
+<path d="M275 124 L625 124" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,131 625,124 613,117" fill="#844515"/>
+<rect x="398.0" y="108" width="104" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">馆内编号</text>
+</g>
+</svg>

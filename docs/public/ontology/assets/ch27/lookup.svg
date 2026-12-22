@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="340" viewBox="0 0 900 340" role="img" aria-labelledby="lookup-title lookup-desc">
+<title id="lookup-title">同一次查单的四种可能</title>
+<desc id="lookup-desc">命中匹配单才核对关联条件。查全无单可以准备建单申请，超时和范围不足都须补查。</desc>
+<defs><marker id="lookup-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#436b61"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="17" y="130" width="175" height="76" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="104.5" y="159.55" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">查项目 P</text>
+<text x="104.5" y="192.55" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">缺陷 D4</text>
+<path d="M192,168 H225 M225,42 V294" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M225,42 L269,42" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lookup-arrow)"/>
+<rect x="270" y="12" width="200" height="60" rx="8" fill="#e2f0ea" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="370" y="50.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">有匹配单 T8</text>
+<path d="M470,50 L641,50" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lookup-arrow)"/>
+<text x="555.5" y="38" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">已有目标</text>
+<rect x="642" y="12" width="240" height="60" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="762" y="50.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">核对关联权限</text>
+<path d="M225,126 L269,126" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lookup-arrow)"/>
+<rect x="270" y="96" width="200" height="60" rx="8" fill="#e2f0ea" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="370" y="134.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">查全，零行</text>
+<path d="M470,134 L641,134" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lookup-arrow)"/>
+<text x="555.5" y="122" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">确认无单</text>
+<rect x="642" y="96" width="240" height="60" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="762" y="134.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">准备建单申请</text>
+<path d="M225,210 L269,210" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lookup-arrow)"/>
+<rect x="270" y="180" width="200" height="60" rx="8" fill="#fcf1db" stroke="#d8b98c" stroke-width="1.5"/>
+<text x="370" y="218.05" text-anchor="middle" font-size="23" font-weight="600" fill="#83511c">超时，未返回</text>
+<path d="M470,218 L641,218" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lookup-arrow)"/>
+<text x="555.5" y="206" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">结果未知</text>
+<rect x="642" y="180" width="240" height="60" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="762" y="218.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">核对请求状态</text>
+<path d="M225,294 L269,294" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lookup-arrow)"/>
+<rect x="270" y="264" width="200" height="60" rx="8" fill="#fcf1db" stroke="#d8b98c" stroke-width="1.5"/>
+<text x="370" y="302.05" text-anchor="middle" font-size="23" font-weight="600" fill="#83511c">只查一组，零行</text>
+<path d="M470,302 L641,302" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#lookup-arrow)"/>
+<text x="555.5" y="290" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">范围不足</text>
+<rect x="642" y="264" width="240" height="60" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="762" y="302.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">交有权者补查</text>
+</g>
+</svg>

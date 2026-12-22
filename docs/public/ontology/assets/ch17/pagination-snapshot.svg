@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="276" viewBox="0 0 900 276" role="img" aria-labelledby="pagination-snapshot-title pagination-snapshot-desc"><title id="pagination-snapshot-title">本例只有继续读取 S1，才能交齐首次快照中的四项</title><desc id="pagination-snapshot-desc">第一页为 10、20。第二次读取 S2 时偏移取 20、40，末项游标只取 40；要补齐 S1 则需要 30、40。</desc><rect width="900" height="276" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="23" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">第一页交付 10、20 后，第二页从哪里续读？</text>
+<rect x="22" y="118" width="190" height="47" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="117" y="149" text-anchor="middle" font-size="20" font-weight="700" fill="#176658">已读 S1 的第一页</text>
+<path d="M212,141 L239,141" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239,81 L239,201" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239,81 L267,81" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="81" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="89" text-anchor="start" font-size="22" font-weight="400" fill="#203733">在 S2 从偏移 2 继续</text>
+<path d="M560,81 L595,81" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,75 L600,81 L591,87" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="59" width="261" height="45" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="746" y="89" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">第二页 20、40</text>
+<path d="M239,141 L267,141" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="141" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="149" text-anchor="start" font-size="22" font-weight="400" fill="#203733">在 S2 续读键大于 20</text>
+<path d="M560,141 L595,141" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,135 L600,141 L591,147" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="119" width="261" height="45" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="746" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">第二页仅 40</text>
+<path d="M239,201 L267,201" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="201" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="209" text-anchor="start" font-size="22" font-weight="400" fill="#203733">继续使用首次快照 S1</text>
+<path d="M560,201 L595,201" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,195 L600,201 L591,207" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="179" width="261" height="45" rx="4" fill="#edf1f3" stroke="none" stroke-width="1.7"/>
+<text x="746" y="209" text-anchor="middle" font-size="22" font-weight="700" fill="#465b67">第二页 30、40</text>
+<text x="23" y="257" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">S1 为 10、20、30、40。两页之间增加 15、删除 30，一并形成 S2。</text>
+</g></svg>

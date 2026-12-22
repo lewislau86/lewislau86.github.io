@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 404" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>沿五个单位方向各走一步后的损失</title>
+<rect x="0" y="0" width="660" height="404" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">走同样长的一步，损失落在哪里？</text>
+<text x="306.82805004373483" y="82" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">起点 0.3133</text>
+<line x1="306.82805004373483" y1="95" x2="306.82805004373483" y2="338" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="76" y="125" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">只动偏置</text>
+<line x1="154" y1="118" x2="493" y2="118" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="306.82805004373483" y1="118" x2="244.60478027703394" y2="118" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+<circle cx="244.60478027703394" cy="118" r="6" fill="#0f766e"/>
+<text x="573" y="125" fill="#0f766e" font-size="20" font-weight="600" text-anchor="middle">0.287335</text>
+<text x="76" y="175" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">只动权重</text>
+<line x1="154" y1="168" x2="493" y2="168" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="306.82805004373483" y1="168" x2="186.8779216112747" y2="168" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+<circle cx="186.8779216112747" cy="168" r="6" fill="#0f766e"/>
+<text x="573" y="175" fill="#0f766e" font-size="20" font-weight="600" text-anchor="middle">0.263282</text>
+<text x="76" y="225" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">沿等高线</text>
+<line x1="154" y1="218" x2="493" y2="218" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="306.82805004373483" y1="218" x2="306.82805004373483" y2="218" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+<circle cx="306.82805004373483" cy="218" r="6" fill="#2563eb"/>
+<text x="573" y="225" fill="#2563eb" font-size="20" font-weight="600" text-anchor="middle">0.313262</text>
+<text x="76" y="275" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">最陡上升</text>
+<line x1="154" y1="268" x2="493" y2="268" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="306.82805004373483" y1="268" x2="463.34997673791077" y2="268" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+<circle cx="463.34997673791077" cy="268" r="6" fill="#b45309"/>
+<text x="573" y="275" fill="#b45309" font-size="20" font-weight="600" text-anchor="middle">0.378479</text>
+<text x="76" y="325" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">最陡下降</text>
+<line x1="154" y1="318" x2="493" y2="318" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="306.82805004373483" y1="318" x2="173.88185043029998" y2="318" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+<circle cx="173.88185043029998" cy="318" r="6" fill="#0f766e"/>
+<text x="573" y="325" fill="#0f766e" font-size="20" font-weight="600" text-anchor="middle">0.257867</text>
+<text x="330" y="375" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">向左损失降低 · 向右损失升高</text>
+</svg>

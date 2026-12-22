@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="365" viewBox="0 0 900 365" role="img" aria-labelledby="evidence-title evidence-desc">
+<title id="evidence-title">沿哪条路能查到甲的安装</title>
+<desc id="evidence-desc">F17 的 R2 指认 D4。T8 跟踪 D4，V8 列明 D4 已随新包发布。F17 的报障环境是 A1，当前核对单 N1 仍指向旧包 I1。</desc>
+<defs><marker id="evidence-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#436b61"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="14" y="141" width="142" height="70" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="85" y="184.05" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">反馈 F17</text>
+<path d="M85 141 V71 H262" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#evidence-arrow)"/>
+<text x="166" y="57" text-anchor="middle" font-size="21" font-weight="500" fill="#233d39">R2 指认</text>
+<rect x="263" y="38" width="149" height="68" rx="8" fill="#e2f0ea" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="337.5" y="80.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">P / D4</text>
+<path d="M634,76 L413,76" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#evidence-arrow)"/>
+<text x="523.5" y="62" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">跟踪</text>
+<rect x="635" y="38" width="231" height="68" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="750.5" y="80.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">工单 T8</text>
+<path d="M635 177 H337 V107" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#evidence-arrow)"/>
+<text x="489" y="161" text-anchor="middle" font-size="21" font-weight="500" fill="#233d39">列入修复清单</text>
+<rect x="635" y="142" width="231" height="68" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="750.5" y="184.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">发布 V8　构建 56</text>
+<path d="M85 211 V279 H262" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#evidence-arrow)"/>
+<text x="166" y="266" text-anchor="middle" font-size="21" font-weight="500" fill="#233d39">报障环境</text>
+<rect x="263" y="246" width="149" height="68" rx="8" fill="#e2f0ea" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="337.5" y="288.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">甲的 A1</text>
+<path d="M412,284 L634,284" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#evidence-arrow)"/>
+<text x="523" y="270" text-anchor="middle" font-size="20" font-weight="500" fill="#355a54">N1 核实当前安装</text>
+<rect x="635" y="246" width="231" height="68" rx="8" fill="#fcf1db" stroke="#d8b98c" stroke-width="1.5"/>
+<text x="750.5" y="288.05" text-anchor="middle" font-size="23" font-weight="600" fill="#83511c">安装 I1　构建 55</text>
+<text x="19" y="350" text-anchor="start" font-size="22" font-weight="600" fill="#233d39">要答“装好了”，还得核对环境和构建。</text>
+</g>
+</svg>

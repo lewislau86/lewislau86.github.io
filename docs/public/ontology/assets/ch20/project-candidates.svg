@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="267" viewBox="0 0 900 267" role="img" aria-labelledby="project-candidates-title project-candidates-desc"><title id="project-candidates-title">关联已有工单前逐项比对项目与缺陷</title><desc id="project-candidates-desc">目标项目 P、缺陷 D4，预放的 T6 属 Q/D4，T7 属 P/D3，只有 T8 同时属于 P/D4。</desc><rect width="900" height="267" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">existing 场景，要为 P／D4 关联哪张工单？</text>
+<text x="329.167" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">项目是 P</text>
+<text x="547.5" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">缺陷是 D4</text>
+<text x="765.833" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">两个条件同真</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="22" font-weight="700" fill="#203733">T6 · Q／D4</text>
+<rect x="223" y="93" width="212.333" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">否</text>
+<rect x="441.333" y="93" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">是</text>
+<rect x="659.667" y="93" width="212.333" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">否</text>
+<text x="25" y="165" text-anchor="start" font-size="22" font-weight="700" fill="#203733">T7 · P／D3</text>
+<rect x="223" y="140" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">是</text>
+<rect x="441.333" y="140" width="212.333" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">否</text>
+<rect x="659.667" y="140" width="212.333" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">否</text>
+<text x="25" y="212" text-anchor="start" font-size="22" font-weight="700" fill="#203733">T8 · P／D4</text>
+<rect x="223" y="187" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">是</text>
+<rect x="441.333" y="187" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">是</text>
+<rect x="659.667" y="187" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">是</text>
+<text x="25" y="252" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">这次保存的是与已有工单 T8 的关联。</text>
+</g></svg>

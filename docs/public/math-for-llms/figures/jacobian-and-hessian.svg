@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 325" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>概率的雅可比矩阵与损失的海森矩阵</title>
+<rect x="0" y="0" width="660" height="325" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">输入相同，输出不同</text>
+<text x="170" y="86" fill="#1e293b" font-size="21" font-weight="600" text-anchor="middle">J · 概率的变化</text>
+<text x="170" y="295" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">每一列的和为零</text>
+<text x="46" y="175" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">甲</text>
+<text x="126" y="127" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">w</text>
+<rect x="71" y="141" width="110" height="54" rx="7" fill="#2563eb"/>
+<text x="126" y="175" fill="white" font-size="19" font-weight="600" text-anchor="middle">0.39322</text>
+<rect x="187" y="141" width="110" height="54" rx="7" fill="#2563eb"/>
+<text x="242" y="175" fill="white" font-size="19" font-weight="600" text-anchor="middle">0.19661</text>
+<text x="46" y="237" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">乙</text>
+<text x="242" y="127" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">b</text>
+<rect x="71" y="203" width="110" height="54" rx="7" fill="#b45309"/>
+<text x="126" y="237" fill="white" font-size="19" font-weight="600" text-anchor="middle">-0.39322</text>
+<rect x="187" y="203" width="110" height="54" rx="7" fill="#b45309"/>
+<text x="242" y="237" fill="white" font-size="19" font-weight="600" text-anchor="middle">-0.19661</text>
+<text x="490" y="86" fill="#1e293b" font-size="21" font-weight="600" text-anchor="middle">H · 梯度的变化</text>
+<text x="490" y="295" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">两个混合偏导相等</text>
+<text x="366" y="175" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">∂w</text>
+<text x="446" y="127" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">w</text>
+<rect x="391" y="141" width="110" height="54" rx="7" fill="#475569"/>
+<text x="446" y="175" fill="white" font-size="19" font-weight="600" text-anchor="middle">0.78645</text>
+<rect x="507" y="141" width="110" height="54" rx="7" fill="#0f766e"/>
+<text x="562" y="175" fill="white" font-size="19" font-weight="600" text-anchor="middle">0.39322</text>
+<text x="366" y="237" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">∂b</text>
+<text x="562" y="127" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">b</text>
+<rect x="391" y="203" width="110" height="54" rx="7" fill="#0f766e"/>
+<text x="446" y="237" fill="white" font-size="19" font-weight="600" text-anchor="middle">0.39322</text>
+<rect x="507" y="203" width="110" height="54" rx="7" fill="#475569"/>
+<text x="562" y="237" fill="white" font-size="19" font-weight="600" text-anchor="middle">0.19661</text>
+</svg>

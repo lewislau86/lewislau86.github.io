@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="267" viewBox="0 0 900 267" role="img" aria-labelledby="focus-then-count-title focus-then-count-desc"><title id="focus-then-count-title">三轮使用同一个 EndShape</title><desc id="focus-then-count-desc">第一轮提供三月四日、十日两个截止日，关闭预推理。第二轮保留两日、开启 RDFS。第三轮保留三月四日，仍开启 RDFS。图中只列输入。</desc><rect width="900" height="267" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">每次只改一项，三次运行各用哪份输入？</text>
+<text x="383.75" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">v 提供的截止日</text>
+<text x="711.25" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">预推理开关</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="22" font-weight="700" fill="#203733">第一轮</text>
+<rect x="223" y="93" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="118" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">3 月 4 日、10 日</text>
+<rect x="550.5" y="93" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="118" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">关闭</text>
+<text x="25" y="165" text-anchor="start" font-size="22" font-weight="700" fill="#203733">第二轮</text>
+<rect x="223" y="140" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="165" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">3 月 4 日、10 日</text>
+<rect x="550.5" y="140" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">开启 RDFS</text>
+<text x="25" y="212" text-anchor="start" font-size="22" font-weight="700" fill="#203733">第三轮</text>
+<rect x="223" y="187" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">3 月 4 日</text>
+<rect x="550.5" y="187" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="212" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">开启 RDFS</text>
+<text x="25" y="252" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">用纸分两列预测焦点名单与违规数，运行后再核对表 14-2。</text>
+</g></svg>

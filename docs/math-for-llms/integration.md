@@ -28,6 +28,10 @@ L(w)=\ln(1+e^{1-2w}),\qquad
 r(w)=\frac{2}{1+e^{2w-1}}.
 $$
 
+::: info 动手核对
+本节代码和输出来自本站的[中文实验](./notebooks/integration.md)。点击「打开实验室」再选「运行全部」，或<a href="/math-for-llms/code/integration.py" download>下载完整脚本</a>后运行 `python integration.py`。也可[在 GitHub 查看源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/math-for-llms/code/integration.py)。
+:::
+
 <<< @/public/math-for-llms/code/integration.py#rate
 
 ```text

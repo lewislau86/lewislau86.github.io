@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="251" viewBox="0 0 900 251" role="img" aria-labelledby="zero-coverage-title zero-coverage-desc">
+<title id="zero-coverage-title">三种交接说明下的零份</title>
+<desc id="zero-coverage-desc">三人都查了乙和丙。只有第一人有本次来源完整的确认，另外两人分别只能报告首批和两行的结果。</desc>
+<rect width="900" height="251" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#435b55">查过的合同</text>
+<text x="239" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#435b55">交接时知道什么</text>
+<text x="551" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#435b55">可以报告的结果</text>
+<line x1="14" y1="49" x2="886" y2="49" stroke="#99B4AA" stroke-width="1.5"/>
+<text x="24" y="95" text-anchor="start" font-size="21" font-weight="400" fill="#193c38">第一人查乙、丙</text>
+<text x="239" y="95" text-anchor="start" font-size="21" font-weight="400" fill="#193c38">本部门这次只交这两份，已齐</text>
+<rect x="532" y="61" width="354" height="51" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="551" y="95" text-anchor="start" font-size="22" font-weight="700" fill="#116152">本部门这次没有候选合同</text>
+<text x="24" y="157" text-anchor="start" font-size="21" font-weight="400" fill="#193c38">第二人查乙、丙</text>
+<text x="239" y="157" text-anchor="start" font-size="21" font-weight="400" fill="#193c38">本部门仅送来了第一批</text>
+<rect x="532" y="123" width="354" height="51" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="551" y="157" text-anchor="start" font-size="22" font-weight="700" fill="#844515">第一批没有候选合同</text>
+<text x="24" y="219" text-anchor="start" font-size="21" font-weight="400" fill="#193c38">第三人查乙、丙</text>
+<text x="239" y="219" text-anchor="start" font-size="21" font-weight="400" fill="#193c38">部门、时间和来源都不明</text>
+<rect x="532" y="185" width="354" height="51" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="551" y="219" text-anchor="start" font-size="22" font-weight="700" fill="#435b55">这两行试算均未入选</text>
+</g>
+</svg>

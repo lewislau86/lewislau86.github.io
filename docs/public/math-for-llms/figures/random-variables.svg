@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 414" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>计数的概率质量和累计分布</title>
+<rect x="0" y="0" width="660" height="414" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">甲的个数  ·  从单格概率到累计概率</text>
+<text x="146" y="84" fill="#2563eb" font-size="20" font-weight="600" text-anchor="middle">计数与概率质量</text>
+<text x="461" y="84" fill="#0f766e" font-size="20" font-weight="600" text-anchor="middle">累计分布 F(x)</text>
+<rect x="30" y="114" width="232" height="55" rx="7" fill="#dbeafe"/>
+<text x="77" y="149" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0 次</text>
+<text x="181" y="149" fill="#2563eb" font-size="22" font-weight="650" text-anchor="middle">7/25</text>
+<rect x="30" y="183" width="232" height="55" rx="7" fill="#dbeafe"/>
+<text x="77" y="218" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">1 次</text>
+<text x="181" y="218" fill="#2563eb" font-size="22" font-weight="650" text-anchor="middle">6/25</text>
+<rect x="30" y="252" width="232" height="55" rx="7" fill="#dbeafe"/>
+<text x="77" y="287" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">2 次</text>
+<text x="181" y="287" fill="#2563eb" font-size="22" font-weight="650" text-anchor="middle">12/25</text>
+<line x1="315.8" y1="310.0" x2="629.0" y2="310.0" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<line x1="315.8" y1="310.0" x2="359" y2="310.0" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<line x1="359" y1="310.0" x2="359" y2="260.15999999999997" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="359" y1="260.15999999999997" x2="467" y2="260.15999999999997" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="359" cy="310.0" r="5" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+<circle cx="359" cy="260.15999999999997" r="6" fill="#0f766e"/>
+<text x="395" y="246.15999999999997" fill="#0f766e" font-size="19" font-weight="600" text-anchor="middle">7/25</text>
+<text x="359" y="340" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0</text>
+<line x1="467" y1="260.15999999999997" x2="467" y2="217.44" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="467" y1="217.44" x2="575" y2="217.44" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="467" cy="260.15999999999997" r="5" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+<circle cx="467" cy="217.44" r="6" fill="#0f766e"/>
+<text x="503" y="203.44" fill="#0f766e" font-size="19" font-weight="600" text-anchor="middle">13/25</text>
+<text x="467" y="340" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">1</text>
+<line x1="575" y1="217.44" x2="575" y2="132.0" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="575" y1="132.0" x2="629.0" y2="132.0" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="575" cy="217.44" r="5" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>
+<circle cx="575" cy="132.0" r="6" fill="#0f766e"/>
+<text x="611" y="118.0" fill="#0f766e" font-size="19" font-weight="600" text-anchor="middle">1</text>
+<text x="575" y="340" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">2</text>
+<text x="330" y="386" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">甲乙与乙甲都计一次，落在同一个台阶上</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="273" viewBox="0 0 900 273" role="img" aria-labelledby="revision-boundary-title revision-boundary-desc">
+<title id="revision-boundary-title">两版规程在三月一日相接</title>
+<desc id="revision-boundary-desc">旧版 r1。新版 r2图只截取相邻三日。交接处上方的空圈排除当天，下方实点计入当天。</desc>
+<rect width="900" height="273" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="252" y="33" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">2 月 28 日</text>
+<text x="520" y="33" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">3 月 1 日</text>
+<text x="765" y="33" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">3 月 2 日</text>
+<text x="16" y="90" text-anchor="start" font-size="21" font-weight="700" fill="#193c38">旧版 r1</text>
+<path d="M210 83 L864 83" stroke="#B2C6BF" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<rect x="216" y="59" width="304" height="48" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="368.0" y="90" text-anchor="middle" font-size="21" font-weight="700" fill="#844515">2 月 28 日仍适用</text>
+<circle cx="520" cy="83" r="6" fill="white" stroke="#844515" stroke-width="2"/>
+<text x="16" y="160" text-anchor="start" font-size="21" font-weight="700" fill="#193c38">新版 r2</text>
+<path d="M210 153 L864 153" stroke="#B2C6BF" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<rect x="520" y="129" width="328" height="48" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="684.0" y="160" text-anchor="middle" font-size="21" font-weight="700" fill="#116152">3 月 1 日开始适用</text>
+<circle cx="520" cy="153" r="6" fill="#116152" stroke="#116152" stroke-width="2"/>
+<text x="450" y="254" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">图只截取相邻三日。交接处上方的空圈排除当天，下方实点计入当天。</text>
+</g>
+</svg>

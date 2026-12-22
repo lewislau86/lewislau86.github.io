@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="314" viewBox="0 0 900 314" role="img" aria-labelledby="title-count-title title-count-desc"><title id="title-count-title">检查同一版讲义是否至少有一个标题</title><desc id="title-count-desc">同一焦点分别有一个正确标题、零个标题、一个错写的标题或两个不同标题，只有零个低于下限一。</desc><rect width="900" height="314" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">每次都检查同一版《统计学讲义》</text>
+<text x="383.75" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">标题有几个不同的值</text>
+<text x="711.25" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">是否满足“至少一个”</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="22" font-weight="700" fill="#203733">原来的讲义</text>
+<rect x="223" y="93" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="118" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">1</text>
+<rect x="550.5" y="93" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">满足</text>
+<text x="25" y="165" text-anchor="start" font-size="22" font-weight="700" fill="#203733">只删标题</text>
+<rect x="223" y="140" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="165" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">0</text>
+<rect x="550.5" y="140" width="321.5" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">缺少标题</text>
+<text x="25" y="212" text-anchor="start" font-size="22" font-weight="700" fill="#203733">把“计”写成“记”</text>
+<rect x="223" y="187" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="212" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">1</text>
+<rect x="550.5" y="187" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">满足</text>
+<text x="25" y="259" text-anchor="start" font-size="22" font-weight="700" fill="#203733">另加英文标题</text>
+<rect x="223" y="234" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="259" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">2</text>
+<rect x="550.5" y="234" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="259" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">满足</text>
+<text x="25" y="299" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">后三行都从第一行的讲义图开始，每次只改一处。</text>
+</g></svg>

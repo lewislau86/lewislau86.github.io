@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="239" viewBox="0 0 900 239" role="img" aria-labelledby="meeting-responsibility-title meeting-responsibility-desc"><title id="meeting-responsibility-title">参会、发言、承办与创建待办各有不同的凭据</title><desc id="meeting-responsibility-desc">签到表证明两人到场，纪要记录周提出建议，签认单支持林接受 D4，授权及创建回执支持任务 T9 已建。</desc><rect width="900" height="239" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="23" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">从两人到场到待办 T9，何时可以写上承办人？</text>
+<rect x="22" y="86" width="165" height="58" rx="7" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="104.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#176658">两人到场</text>
+<text x="104.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">签到表</text>
+<path d="M191,114 L242,114" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M238.0,108 L247.0,114 L238.0,120" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="219.5" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#465b67">查发言</text>
+<rect x="252" y="86" width="165" height="58" rx="7" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="334.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#176658">周提出建议</text>
+<text x="334.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">纪要</text>
+<path d="M421,114 L472,114" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M468.0,108 L477.0,114 L468.0,120" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="449.5" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#465b67">查签认</text>
+<rect x="482" y="86" width="165" height="58" rx="7" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="564.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#176658">林接受 D4</text>
+<text x="564.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">签认单</text>
+<path d="M651,114 L702,114" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M698.0,108 L707.0,114 L698.0,120" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="679.5" y="74" text-anchor="middle" font-size="20" font-weight="700" fill="#465b67">查写入</text>
+<rect x="712" y="86" width="165" height="58" rx="7" fill="#faefdf" stroke="#92501d" stroke-width="1.7"/>
+<text x="794.5" y="123" text-anchor="middle" font-size="24" font-weight="700" fill="#92501d">T9 已创建</text>
+<text x="794.5" y="175" text-anchor="middle" font-size="20" font-weight="400" fill="#435b54">授权及创建回执</text>
+<path d="M22,194 L877,194" stroke="#a7bbb0" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="225" text-anchor="start" font-size="21" font-weight="400" fill="#435b54">若回执仅称“已受理”，仍须查询创建结果。T9 是否办结另看办理记录。</text>
+</g></svg>

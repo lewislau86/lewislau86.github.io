@@ -27,7 +27,7 @@ $$
 p_T(g)=\frac{e^{g/T}}{e^{g/T}+1}=\frac{1}{1+e^{-g/T}}.
 $$
 
-这就是两个候选时的 softmax。我们想知道，当 $T$ 从正数一侧越来越接近零时，概率能靠近哪个数？如果两人同分，答案会改变吗？
+这就是两个候选时的 softmax。我们想知道，当 $T$ 从正数一侧越来越接近零时，概率能靠近哪个数？如果两个词元同分，答案会改变吗？
 
 ## 1. 先挖掉一个点 {#limit}
 
@@ -92,6 +92,10 @@ $$
 
 先沿横轴找到 $g=1$，竖着比较三条线，温度越低，甲的概率越高。再把手指移到 $g=0$，三条线穿过同一个点。图中每条有限正温度曲线都连续，逐点取低温极限后，得到的函数却在零点跳跃。
 
+::: info 动手核对
+本节代码和输出来自本站的[中文实验](./notebooks/limits-and-continuity.md)。点击「打开实验室」再选「运行全部」，或<a href="/math-for-llms/code/limits-and-continuity.py" download>下载完整脚本</a>后运行 `python limits-and-continuity.py`。也可[在 GitHub 查看源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/math-for-llms/code/limits-and-continuity.py)。
+:::
+
 <<< @/public/math-for-llms/code/limits-and-continuity.py#temp
 
 ```text
@@ -153,7 +157,7 @@ h=1e-17 直接 0.000000 稳定 1.000000
 
 </details>
 
-<details><summary>2 · 怎样保证两倍的输入变化引起的输出变化小于 0.01？</summary>
+<details><summary>2 · 线性函数的斜率为 2 时，如何让输出变化小于 0.01？</summary>
 
 对 $f(x)=2x+b$，取 $|x-a|<0.005$，便有 $|f(x)-f(a)|=2|x-a|<0.01$。
 

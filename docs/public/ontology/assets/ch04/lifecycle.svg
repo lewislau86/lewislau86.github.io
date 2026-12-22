@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img" aria-labelledby="lifecycle-title lifecycle-desc">
+<title id="lifecycle-title">一轮工作怎样接到下一轮</title>
+<desc id="lifecycle-desc">先约定问题，再实现和发布。使用反馈中，规则变更回到需求，条码合并回到实现。</desc>
+<rect width="900" height="238" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="9" width="156" height="83" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="90" y="44" text-anchor="middle" font-size="25" font-weight="700" fill="#116152">需求</text>
+<text x="90" y="75" text-anchor="middle" font-size="21" font-weight="400" fill="#193c38">问题和反例</text>
+<path d="M168 61 L250 61" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="238,68 250,61 238,54" fill="#116152"/>
+<text x="210" y="46" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">指导</text>
+<rect x="252" y="9" width="156" height="83" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="330" y="44" text-anchor="middle" font-size="25" font-weight="700" fill="#116152">实现</text>
+<text x="330" y="75" text-anchor="middle" font-size="21" font-weight="400" fill="#193c38">模型和查询</text>
+<path d="M408 61 L490 61" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="478,68 490,61 478,54" fill="#116152"/>
+<text x="450" y="46" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">验收后</text>
+<rect x="492" y="9" width="156" height="83" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="570" y="44" text-anchor="middle" font-size="25" font-weight="700" fill="#116152">发布</text>
+<text x="570" y="75" text-anchor="middle" font-size="21" font-weight="400" fill="#193c38">版本和说明</text>
+<path d="M648 61 L730 61" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="718,68 730,61 718,54" fill="#116152"/>
+<text x="690" y="46" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">交付后</text>
+<rect x="732" y="9" width="156" height="83" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="810" y="44" text-anchor="middle" font-size="25" font-weight="700" fill="#844515">维护</text>
+<text x="810" y="75" text-anchor="middle" font-size="21" font-weight="400" fill="#193c38">使用反馈</text>
+<path d="M780 92 L780 144 L325 144 L325 93" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="332,105 325,93 318,105" fill="#116152"/>
+<rect x="387.0" y="128" width="334" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="554" y="151" text-anchor="middle" font-size="21" font-weight="700" fill="#116152">同名两册被合并，查册号映射</text>
+<path d="M853 92 L853 208 L92 208 L92 93" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="99,105 92,93 85,105" fill="#844515"/>
+<rect x="302.0" y="192" width="350" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="477" y="215" text-anchor="middle" font-size="21" font-weight="700" fill="#844515">新增家属代取，先请馆方定规则</text>
+</g>
+</svg>

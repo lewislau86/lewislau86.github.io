@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="229" viewBox="0 0 900 229" role="img" aria-labelledby="candidate-overlap-title candidate-overlap-desc">
+<title id="candidate-overlap-title">候选对的交集与并集</title>
+<desc id="candidate-overlap-desc">只按名称找到，两种办法都找到，只按条码找到。A1 与 B5，A1 与 B1，A2 与 B2。A3 与 B3，共一对，A3 与 B4</desc>
+<rect width="900" height="229" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="153.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">只按名称找到</text>
+<text x="450.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">两种办法都找到</text>
+<text x="746.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">只按条码找到</text>
+<rect x="14" y="49" width="279" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="153.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">A1 与 B5</text>
+<rect x="301" y="49" width="298" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">A1 与 B1</text>
+<rect x="607" y="49" width="279" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="746.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">A2 与 B2</text>
+<rect x="14" y="115" width="279" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="153.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">A3 与 B3</text>
+<rect x="301" y="115" width="298" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">共一对</text>
+<rect x="607" y="115" width="279" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="746.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">A3 与 B4</text>
+<text x="450" y="213" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">中间一对只送审一次。左右各有两对，合起来五对。</text>
+</g>
+</svg>

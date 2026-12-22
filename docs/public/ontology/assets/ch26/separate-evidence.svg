@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="295" viewBox="0 0 900 295" role="img" aria-labelledby="separate-evidence-title separate-evidence-desc">
+<title id="separate-evidence-title">每个判断都要单独找到来源</title>
+<desc id="separate-evidence-desc">想查清的事，资料目录，项目会议。写过什么，切换计划，发言原文。做过什么，实施核查记录，任务创建回执。谁确认了什么，文件适用决定，会议决定确认记录</desc>
+<rect width="900" height="295" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="137.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">想查清的事</text>
+<text x="407.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">资料目录</text>
+<text x="720.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">项目会议</text>
+<rect x="14" y="49" width="247" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="137.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">写过什么</text>
+<rect x="269" y="49" width="277" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="407.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">切换计划</text>
+<rect x="554" y="49" width="332" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="720.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">发言原文</text>
+<rect x="14" y="115" width="247" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="137.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">做过什么</text>
+<rect x="269" y="115" width="277" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="407.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">实施核查记录</text>
+<rect x="554" y="115" width="332" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="720.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">任务创建回执</text>
+<rect x="14" y="181" width="247" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="137.5" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">谁确认了什么</text>
+<rect x="269" y="181" width="277" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="407.5" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">文件适用决定</text>
+<rect x="554" y="181" width="332" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="720.0" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">会议决定确认记录</text>
+<text x="450" y="279" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">同一行可以共用一个问法。两边需要的凭据要分别确定。</text>
+</g>
+</svg>

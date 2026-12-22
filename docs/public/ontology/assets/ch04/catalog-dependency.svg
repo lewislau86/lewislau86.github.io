@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="230" viewBox="0 0 900 230" role="img" aria-labelledby="catalog-dependency-title catalog-dependency-desc">
+<title id="catalog-dependency-title">哪一条关系扩大了名单</title>
+<desc id="catalog-dependency-desc">指导书和手册都是技术资料。指导书直接归入学习资源，手册需要虚线所示的额外前提。</desc>
+<rect width="900" height="230" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="12" width="206" height="55" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="115.0" y="47.32" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">实验指导书</text>
+<rect x="12" y="129" width="206" height="55" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="115.0" y="164.32" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">设备维修手册</text>
+<rect x="355" y="129" width="175" height="55" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="442.5" y="164.32" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">技术资料</text>
+<rect x="701" y="12" width="183" height="55" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="792.5" y="47.32" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">学习资源</text>
+<path d="M218 39 L699 39" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="687,46 699,39 687,32" fill="#116152"/>
+<rect x="412.0" y="23" width="82" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="453" y="46" text-anchor="middle" font-size="21" font-weight="700" fill="#116152">都是</text>
+<path d="M114 67 L114 93 L436 93 L436 127" stroke="#435b55" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="429,115 436,127 443,115" fill="#435b55"/>
+<rect x="240.0" y="77" width="72" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="276" y="100" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">都是</text>
+<path d="M218 157 L353 157" stroke="#435b55" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="341,164 353,157 341,150" fill="#435b55"/>
+<rect x="247.0" y="141" width="70" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="282" y="164" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">都是</text>
+<path d="M530 157 L792 157 L792 69" stroke="#844515" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="9 6" fill="none"/>
+<polygon points="799,81 792,69 785,81" fill="#844515"/>
+<rect x="612.5" y="141" width="77" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="651" y="164" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">都是</text>
+<text x="450" y="219" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">上面一条实线来自校内。另两条实线来自校外。虚线是拟加的规定。</text>
+</g>
+</svg>

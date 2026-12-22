@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="229" viewBox="0 0 900 229" role="img" aria-labelledby="two-time-lookup-title two-time-lookup-desc">
+<title id="two-time-lookup-title">同一适用关系的两次登记</title>
+<desc id="two-time-lookup-desc">记录版本，什么时候查到这一行，这一行写的适用期。H1，3 月 1 日起，6 日前，3 月 1 日起，未记止日。H2，3 月 6 日起，3 月 1 日起，3 日前</desc>
+<rect width="900" height="229" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="87.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">记录版本</text>
+<text x="342.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">什么时候查到这一行</text>
+<text x="704.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">这一行写的适用期</text>
+<rect x="14" y="49" width="147" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="87.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">H1</text>
+<rect x="169" y="49" width="346" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="342.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">3 月 1 日起，6 日前</text>
+<rect x="523" y="49" width="363" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="704.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">3 月 1 日起，未记止日</text>
+<rect x="14" y="115" width="147" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="87.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">H2</text>
+<rect x="169" y="115" width="346" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="342.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">3 月 6 日起</text>
+<rect x="523" y="115" width="363" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="704.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">3 月 1 日起，3 日前</text>
+<text x="450" y="213" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">先在中栏选记录版本，再带着要问的业务日期读右栏。</text>
+</g>
+</svg>

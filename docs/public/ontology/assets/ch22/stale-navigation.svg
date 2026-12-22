@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-labelledby="stale-navigation-title stale-navigation-desc"><title id="stale-navigation-title">同一份四分钟前的 P1 副本能提供带版本的导航，单独核实现状需要更新的事实</title><desc id="stale-navigation-desc">09:04 P1 的 E 已四分钟，可供带时间标记的导航。09:06 已六分钟超过五分钟门槛。二者均不足以核实现状。</desc><rect width="900" height="220" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">只拿 09:00 发布的 P1，读取契约会怎样分开？</text>
+<text x="383.75" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">09:04（4 分钟）</text>
+<text x="711.25" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">09:06（6 分钟）</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="22" font-weight="700" fill="#203733">带时刻的导航</text>
+<rect x="223" y="93" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">可展示 P1 的 E</text>
+<rect x="550.5" y="93" width="321.5" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">已超过 5 分钟</text>
+<text x="25" y="165" text-anchor="start" font-size="22" font-weight="700" fill="#203733">核实当前状态</text>
+<rect x="223" y="140" width="321.5" height="36" rx="4" fill="#edf1f3" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#465b67">仍待核实</text>
+<rect x="550.5" y="140" width="321.5" height="36" rx="4" fill="#edf1f3" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#465b67">仍待核实</text>
+<text x="25" y="205" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">按题设披露许可有效。若许可本身无法核实，还须单独处理能否披露。</text>
+</g></svg>

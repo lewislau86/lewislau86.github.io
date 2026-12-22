@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, watch } from 'vue'
+import { nextTick, onMounted, watch } from 'vue'
 import { useData, withBase } from 'vitepress'
 const props = defineProps<{ active?: number }>()
 const { hash } = useData()
@@ -10,7 +10,13 @@ function revealChapter() {
   if (chapter) chapter.open = true
 }
 
-onMounted(revealChapter)
+onMounted(async () => {
+  revealChapter()
+  // VitePress 复用侧栏并自动打开当前章，跨页后收起其余章。
+  await nextTick()
+  const inactive = '#VPSidebarNav .level-0.collapsible:not(.collapsed, .has-active) > .item'
+  document.querySelectorAll<HTMLElement>(inactive).forEach(item => item.click())
+})
 watch(hash, revealChapter, { flush: 'post' })
 
 const parts = [

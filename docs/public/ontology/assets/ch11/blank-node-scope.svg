@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="294" viewBox="0 0 900 294" role="img" aria-labelledby="blank-node-scope-title blank-node-scope-desc">
+<title id="blank-node-scope-title">空白节点和批次、馆藏的配对</title>
+<desc id="blank-node-scope-desc">左侧甲只连 c17，乙只连 c52。右侧一个点同时连两个批次与两册。</desc>
+<rect width="900" height="294" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="216" y="29" text-anchor="middle" font-size="24" font-weight="700" fill="#116152">分别解析两张卡</text>
+<rect x="8" y="46" width="117" height="48" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="66.5" y="77.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">甲点</text>
+<rect x="302" y="46" width="132" height="48" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="368.0" y="77.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">批次甲</text>
+<path d="M130 70 L298 70" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="286,77 298,70 286,63" fill="#116152"/>
+<rect x="177.5" y="54" width="75" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="215" y="77" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">来源</text>
+<rect x="8" y="108" width="117" height="48" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="66.5" y="139.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">甲点</text>
+<rect x="302" y="108" width="132" height="48" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="368.0" y="139.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">c17</text>
+<path d="M130 132 L298 132" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="286,139 298,132 286,125" fill="#116152"/>
+<rect x="177.5" y="116" width="75" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="215" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">馆藏</text>
+<rect x="8" y="170" width="117" height="48" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="66.5" y="201.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">乙点</text>
+<rect x="302" y="170" width="132" height="48" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="368.0" y="201.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">批次乙</text>
+<path d="M130 194 L298 194" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="286,201 298,194 286,187" fill="#116152"/>
+<rect x="177.5" y="178" width="75" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="215" y="201" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">来源</text>
+<rect x="8" y="232" width="117" height="48" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="66.5" y="263.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">乙点</text>
+<rect x="302" y="232" width="132" height="48" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="368.0" y="263.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">c52</text>
+<path d="M130 256 L298 256" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="286,263 298,256 286,249" fill="#116152"/>
+<rect x="177.5" y="240" width="75" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="215" y="263" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">馆藏</text>
+<text x="674" y="29" text-anchor="middle" font-size="24" font-weight="700" fill="#844515">误用同一个局部标签</text>
+<rect x="466" y="46" width="117" height="48" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="524.5" y="77.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">共用点</text>
+<rect x="760" y="46" width="132" height="48" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="826.0" y="77.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">批次甲</text>
+<path d="M588 70 L756 70" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="744,77 756,70 744,63" fill="#844515"/>
+<rect x="635.5" y="54" width="75" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="673" y="77" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">来源</text>
+<rect x="466" y="108" width="117" height="48" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="524.5" y="139.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">共用点</text>
+<rect x="760" y="108" width="132" height="48" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="826.0" y="139.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">c17</text>
+<path d="M588 132 L756 132" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="744,139 756,132 744,125" fill="#844515"/>
+<rect x="635.5" y="116" width="75" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="673" y="139" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">馆藏</text>
+<rect x="466" y="170" width="117" height="48" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="524.5" y="201.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">共用点</text>
+<rect x="760" y="170" width="132" height="48" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="826.0" y="201.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">批次乙</text>
+<path d="M588 194 L756 194" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="744,201 756,194 744,187" fill="#844515"/>
+<rect x="635.5" y="178" width="75" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="673" y="201" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">来源</text>
+<rect x="466" y="232" width="117" height="48" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="524.5" y="263.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">共用点</text>
+<rect x="760" y="232" width="132" height="48" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="826.0" y="263.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">c52</text>
+<path d="M588 256 L756 256" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="744,263 756,256 744,249" fill="#844515"/>
+<rect x="635.5" y="240" width="75" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="673" y="263" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">馆藏</text>
+</g>
+</svg>

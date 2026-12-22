@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="304" viewBox="0 0 900 304" role="img" aria-labelledby="journal-title journal-desc">
+<title id="journal-title">退回第一版后怎样检查甲的两次安装</title>
+<desc id="journal-desc">回退规定，不撤销业务记录。十点半须按旧证据还原。十点五十分的当前记录还在，须看到 I4 和 N4。</desc>
+<defs><marker id="journal-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#436b61"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="18" y="16" width="864" height="55" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="450" y="51.55" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">先核对两处入口都已退回第一版</text>
+<rect x="18" y="100" width="186" height="70" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="111" y="143.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">重看 10:30</text>
+<rect x="301" y="100" width="188" height="70" rx="8" fill="#e2f0ea" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="395" y="143.4" text-anchor="middle" font-size="24" font-weight="600" fill="#203733">I1 和 N1</text>
+<rect x="585" y="100" width="297" height="70" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="733.5" y="143.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">甲仍在用旧版</text>
+<path d="M209,135 L292,135" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#journal-arrow)"/>
+<text x="250.5" y="123" text-anchor="middle" font-size="19" font-weight="500" fill="#355a54">核对</text>
+<path d="M494,135 L576,135" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#journal-arrow)"/>
+<text x="535" y="123" text-anchor="middle" font-size="19" font-weight="500" fill="#355a54">能答</text>
+<rect x="18" y="199" width="186" height="70" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="111" y="242.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">再查 10:50</text>
+<rect x="301" y="199" width="188" height="70" rx="8" fill="#e2f0ea" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="395" y="242.4" text-anchor="middle" font-size="24" font-weight="600" fill="#203733">I4 和 N4</text>
+<rect x="585" y="199" width="297" height="70" rx="8" fill="#fcf1db" stroke="#d8b98c" stroke-width="1.5"/>
+<text x="733.5" y="242.05" text-anchor="middle" font-size="23" font-weight="600" fill="#83511c">甲已安装，待复测</text>
+<path d="M209,234 L292,234" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#journal-arrow)"/>
+<text x="250.5" y="222" text-anchor="middle" font-size="19" font-weight="500" fill="#355a54">核对</text>
+<path d="M494,234 L576,234" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#journal-arrow)"/>
+<text x="535" y="222" text-anchor="middle" font-size="19" font-weight="500" fill="#355a54">能答</text>
+</g>
+</svg>

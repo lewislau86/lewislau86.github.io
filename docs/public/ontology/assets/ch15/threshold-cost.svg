@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-labelledby="threshold-cost-title threshold-cost-desc"><title id="threshold-cost-title">按相同的误收与漏报计价，额外分钟最少的筛选线与 F1 最大的筛选线不同</title><desc id="threshold-cost-desc">筛选线 0.80、0.70、0.60、0.20 的估算成本依次为七、六、五、八分钟，0.60 最省，0.20 的 F1 最高。</desc><rect width="900" height="300" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">误收 4 分钟、漏一份 1 分钟，哪条筛选线成本低？</text>
+<text x="24" y="86" text-anchor="start" font-size="22" font-weight="700" fill="#203733">筛选线 0.80</text>
+<path d="M279,76 L700,76" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,76 L646.5,76" stroke="#176658" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="85" text-anchor="start" font-size="22" font-weight="700" fill="#203733">7 分钟</text>
+<text x="24" y="135" text-anchor="start" font-size="22" font-weight="700" fill="#203733">筛选线 0.70</text>
+<path d="M279,125 L700,125" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,125 L594,125" stroke="#92501d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="134" text-anchor="start" font-size="22" font-weight="700" fill="#203733">6 分钟</text>
+<text x="24" y="184" text-anchor="start" font-size="22" font-weight="700" fill="#203733">筛选线 0.60</text>
+<path d="M279,174 L700,174" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,174 L541.5,174" stroke="#465b67" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="183" text-anchor="start" font-size="22" font-weight="700" fill="#203733">5 分钟</text>
+<text x="24" y="233" text-anchor="start" font-size="22" font-weight="700" fill="#203733">筛选线 0.20</text>
+<path d="M279,223 L700,223" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,223 L699,223" stroke="#176658" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="232" text-anchor="start" font-size="22" font-weight="700" fill="#203733">8 分钟</text>
+<text x="24" y="288" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">六份教学资料中，0.60 的 F1 为 3/4，0.20 为 4/5。</text>
+</g></svg>

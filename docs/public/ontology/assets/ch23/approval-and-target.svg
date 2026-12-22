@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="320" viewBox="0 0 850 320" role="img" aria-labelledby="t d">
+  <title id="t">从 CRM 反馈到禅道回执</title>
+  <desc id="d">CRM 提供 F17、D4 和 E2 的版本，统一身份与飞书提供 U17、项目权限及审批 A17。适配器核实当前资格，用请求键 K17 关联发向项目 34 的建单请求。目标端的成功答复给出 Bug 901。审计台账核对原请求和目标回执后回填 F17，断线时登记待查。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L9 5L0 10Z" fill="#335e51"/></marker>
+  </defs>
+  <g font-family="PingFang SC, Noto Sans CJK SC, sans-serif" fill="#203e35" text-anchor="middle">
+    <g fill="#edf4ed" stroke="#819b8f" stroke-width="1.4">
+      <rect x="10" y="16" width="202" height="91" rx="6"/><rect x="10" y="152" width="202" height="92" rx="6"/>
+      <rect x="300" y="78" width="235" height="112" rx="6"/><rect x="635" y="16" width="205" height="91" rx="6"/>
+      <rect x="238" y="268" width="270" height="45" rx="6"/><rect x="635" y="178" width="205" height="90" rx="6"/>
+    </g>
+    <g font-size="19" font-weight="bold">
+      <text x="111" y="44">CRM 与证据库</text><text x="111" y="180">统一身份与飞书审批</text>
+      <text x="417" y="107">适配服务 · 请求 K17</text><text x="738" y="45">禅道 · 项目 34</text>
+      <text x="738" y="206">审计与对账台账</text>
+    </g>
+    <g font-size="16">
+      <text x="111" y="69">反馈 F17/r2 → 缺陷 D4</text><text x="111" y="92">复现证据 E2/v1</text>
+      <text x="111" y="206">申请人 U17、项目 P</text><text x="111" y="229">审批 A17 与批准范围</text>
+      <text x="417" y="135">绑定对象、版本与项目映射</text><text x="417" y="161">以写账号复核当前建单权</text>
+      <text x="738" y="71">目标系统处理创建请求</text><text x="738" y="94">成功答复示例：Bug 901</text>
+      <text x="738" y="232">关联 A17、K17 与回执</text><text x="738" y="255">无回执则登记结果待查</text>
+    </g>
+    <g stroke="#335e51" stroke-width="2.2" fill="none" marker-end="url(#arrow)">
+      <path d="M213 64H257V110H297"/><path d="M213 201H257V161H297"/>
+      <path d="M536 110H591V65H632"/><path d="M738 108V174"/>
+      <path d="M536 161H589V222H631"/><path d="M703 269V291H512"/>
+    </g>
+    <g font-size="14">
+      <text x="252" y="52">读取</text><text x="251" y="220">核权</text>
+      <text x="577" y="53">写入</text><text x="782" y="147">目标回执</text>
+      <text x="581" y="249">原请求</text><text x="606" y="284">确认同一笔写入</text><text x="373" y="297" font-size="17" font-weight="bold">CRM · 回填 F17 的 Bug 号</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 412" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>分组预测降低组间误差</title>
+<rect x="0" y="0" width="660" height="412" rx="7" fill="#f8fafc"/>
+<text x="330" y="37" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">看到首位，可以消除多少预测误差？</text>
+<rect x="48" y="68" width="141.0" height="54" rx="7" fill="#0f766e"/>
+<text x="118.5" y="102" fill="white" font-size="20" font-weight="600" text-anchor="middle">组内 0.18</text>
+<rect x="189.0" y="68" width="423.0000000000001" height="54" rx="7" fill="#2563eb"/>
+<text x="400.50000000000006" y="102" fill="white" font-size="20" font-weight="600" text-anchor="middle">组间 0.54</text>
+<text x="330" y="166" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">向条件均值移动的比例与均方误差</text>
+<text x="60" y="210" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0%</text>
+<rect x="113" y="190" width="398.0" height="24" rx="7" fill="#2563eb"/>
+<rect x="113" y="190" width="99.5" height="24" rx="7" fill="#0f766e"/>
+<text x="579" y="210" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0.72000</text>
+<text x="60" y="252.0" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">25%</text>
+<rect x="113" y="232.0" width="267.40624999999994" height="24" rx="7" fill="#2563eb"/>
+<rect x="113" y="232.0" width="99.5" height="24" rx="7" fill="#0f766e"/>
+<text x="579" y="252.0" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0.48375</text>
+<text x="60" y="294.0" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">50%</text>
+<rect x="113" y="274.0" width="174.125" height="24" rx="7" fill="#2563eb"/>
+<rect x="113" y="274.0" width="99.5" height="24" rx="7" fill="#0f766e"/>
+<text x="579" y="294.0" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0.31500</text>
+<text x="60" y="336.0" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">75%</text>
+<rect x="113" y="316.0" width="118.15624999999999" height="24" rx="7" fill="#2563eb"/>
+<rect x="113" y="316.0" width="99.5" height="24" rx="7" fill="#0f766e"/>
+<text x="579" y="336.0" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0.21375</text>
+<text x="60" y="378" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">100%</text>
+<rect x="113" y="358" width="99.5" height="24" rx="7" fill="#2563eb"/>
+<rect x="113" y="358" width="99.5" height="24" rx="7" fill="#0f766e"/>
+<text x="579" y="378" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0.18000</text>
+</svg>

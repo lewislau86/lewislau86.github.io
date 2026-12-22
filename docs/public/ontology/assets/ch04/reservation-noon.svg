@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" role="img" aria-labelledby="reservation-noon-title reservation-noon-desc">
+<title id="reservation-noon-title">保留期的两端和正午的两种流通记录</title>
+<desc id="reservation-noon-desc">从九点起到十二点前保留给小林。十二点两种情况要分别核对，只有拿到新状态才能确认在架可借。</desc>
+<rect width="900" height="260" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="83" y="31" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">08:59</text>
+<text x="83" y="99" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">还没开始</text>
+<text x="271" y="31" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">09:00</text>
+<text x="271" y="99" text-anchor="middle" font-size="20" font-weight="400" fill="#116152">已经生效</text>
+<text x="628" y="31" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">11:59</text>
+<text x="628" y="99" text-anchor="middle" font-size="20" font-weight="400" fill="#116152">仍然有效</text>
+<text x="815" y="31" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">12:00</text>
+<text x="815" y="99" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">保留结束</text>
+<path d="M24 59 L880 59" stroke="#435b55" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="868,66 880,59 868,52" fill="#435b55"/>
+<rect x="271" y="54" width="544" height="10" rx="4" fill="#116152" stroke="none" stroke-width="1.6"/>
+<circle cx="271" cy="59" r="9" stroke="#116152" stroke-width="3.4" fill="#116152"/>
+<circle cx="815" cy="59" r="9" stroke="#116152" stroke-width="3.4" fill="white"/>
+<circle cx="83" cy="59" r="5" fill="#193c38"/>
+<circle cx="628" cy="59" r="5" fill="#193c38"/>
+<line x1="14" y1="121" x2="886" y2="121" stroke="#99B4AA" stroke-width="1.5"/>
+<text x="20" y="165" text-anchor="start" font-size="22" font-weight="700" fill="#435b55">12:00</text>
+<text x="141" y="165" text-anchor="start" font-size="23" font-weight="400" fill="#193c38">只有上午的预约保留记录</text>
+<path d="M428 157 L663 157" stroke="#435b55" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="651,164 663,157 651,150" fill="#435b55"/>
+<rect x="461.0" y="141" width="164" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="543" y="164" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">对 C14 的判断</text>
+<rect x="672" y="133" width="211" height="48" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="777.5" y="164.48" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">两人均待核</text>
+<text x="20" y="228" text-anchor="start" font-size="22" font-weight="700" fill="#435b55">12:00</text>
+<text x="141" y="228" text-anchor="start" font-size="23" font-weight="400" fill="#193c38">另有正午的在架可借登记</text>
+<path d="M428 220 L663 220" stroke="#435b55" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="651,227 663,220 651,213" fill="#435b55"/>
+<rect x="461.0" y="204" width="164" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="543" y="227" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">对 C14 的判断</text>
+<rect x="672" y="196" width="211" height="48" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="777.5" y="227.48" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">两人均可借</text>
+</g>
+</svg>

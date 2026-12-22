@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 443" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>第一步领先，八步后还领先吗？</title>
+<rect x="0" y="0" width="660" height="443" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">第一步领先，八步后还领先吗？</text>
+<line x1="82.0" y1="344.0" x2="615.0" y2="344.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="350.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-0.8</text>
+<line x1="82.0" y1="296.4" x2="615.0" y2="296.4" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="302.4" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-0.4</text>
+<line x1="82.0" y1="248.8" x2="615.0" y2="248.8" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="254.8" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<line x1="82.0" y1="201.2" x2="615.0" y2="201.2" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="207.2" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.4</text>
+<line x1="82.0" y1="153.6" x2="615.0" y2="153.6" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="159.6" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.8</text>
+<line x1="82.0" y1="106.0" x2="615.0" y2="106.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="112.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1.2</text>
+<text x="82.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<text x="148.62" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1</text>
+<text x="215.25" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">2</text>
+<text x="281.88" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">3</text>
+<text x="348.5" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">4</text>
+<text x="415.12" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">5</text>
+<text x="481.75" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">6</text>
+<text x="548.38" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">7</text>
+<text x="615.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">8</text>
+<line x1="88" y1="70" x2="124" y2="70" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="210" y="76" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">步长 1/9</text>
+<line x1="82.0" y1="152.06" x2="148.62" y2="225.15" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="148.62" y1="225.15" x2="215.25" y2="237.33" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="215.25" y1="237.33" x2="281.88" y2="249.5" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="281.88" y1="249.5" x2="348.5" y2="261.67" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="348.5" y1="261.67" x2="415.12" y2="273.85" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="415.12" y1="273.85" x2="481.75" y2="286.02" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="481.75" y1="286.02" x2="548.38" y2="298.2" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="548.38" y1="298.2" x2="615.0" y2="310.37" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="82.0" cy="152.06" r="6" fill="#2563eb"/>
+<circle cx="148.62" cy="225.15" r="6" fill="#2563eb"/>
+<circle cx="215.25" cy="237.33" r="6" fill="#2563eb"/>
+<circle cx="281.88" cy="249.5" r="6" fill="#2563eb"/>
+<circle cx="348.5" cy="261.67" r="6" fill="#2563eb"/>
+<circle cx="415.12" cy="273.85" r="6" fill="#2563eb"/>
+<circle cx="481.75" cy="286.02" r="6" fill="#2563eb"/>
+<circle cx="548.38" cy="298.2" r="6" fill="#2563eb"/>
+<circle cx="615.0" cy="310.37" r="6" fill="#2563eb"/>
+<line x1="374" y1="70" x2="410" y2="70" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<text x="496" y="76" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">步长 0.2</text>
+<line x1="82.0" y1="152.06" x2="148.62" y2="175.13" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="148.62" y1="175.13" x2="215.25" y2="198.19" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="215.25" y1="198.19" x2="281.88" y2="221.26" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="281.88" y1="221.26" x2="348.5" y2="244.32" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="348.5" y1="244.32" x2="415.12" y2="267.39" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="415.12" y1="267.39" x2="481.75" y2="290.45" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="481.75" y1="290.45" x2="548.38" y2="313.52" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="548.38" y1="313.52" x2="615.0" y2="336.58" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<circle cx="82.0" cy="152.06" r="6" fill="#b45309"/>
+<circle cx="148.62" cy="175.13" r="6" fill="#b45309"/>
+<circle cx="215.25" cy="198.19" r="6" fill="#b45309"/>
+<circle cx="281.88" cy="221.26" r="6" fill="#b45309"/>
+<circle cx="348.5" cy="244.32" r="6" fill="#b45309"/>
+<circle cx="415.12" cy="267.39" r="6" fill="#b45309"/>
+<circle cx="481.75" cy="290.45" r="6" fill="#b45309"/>
+<circle cx="548.38" cy="313.52" r="6" fill="#b45309"/>
+<circle cx="615.0" cy="336.58" r="6" fill="#b45309"/>
+<text x="330" y="418" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">横轴为更新次数 · 纵轴为损失的常用对数</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 375" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>缩短步长对局部近似的影响</title>
+<rect x="0" y="0" width="660" height="375" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="700" text-anchor="middle">用起点的费舍尔信息近似 KL</text>
+<text x="70" y="79" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">概率步长</text>
+<text x="321" y="79" fill="#1d4ed8" font-size="19" font-weight="500" text-anchor="middle">二次近似的相对误差</text>
+<text x="70" y="118" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0.20</text>
+<rect x="132" y="100" width="380" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="132" y="100" width="380.0" height="22" rx="7" fill="#2563eb"/>
+<text x="583" y="118" fill="#1d4ed8" font-size="19" font-weight="600" text-anchor="middle">20.37%</text>
+<text x="70" y="163" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0.10</text>
+<rect x="132" y="145" width="380" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="132" y="145" width="144.49428001615286" height="22" rx="7" fill="#2563eb"/>
+<text x="583" y="163" fill="#1d4ed8" font-size="19" font-weight="600" text-anchor="middle">7.75%</text>
+<text x="70" y="208" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0.05</text>
+<rect x="132" y="190" width="380" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="132" y="190" width="61.851085348176014" height="22" rx="7" fill="#2563eb"/>
+<text x="583" y="208" fill="#1d4ed8" font-size="19" font-weight="600" text-anchor="middle">3.32%</text>
+<text x="70" y="253" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0.02</text>
+<rect x="132" y="235" width="380" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="132" y="235" width="22.319582512358792" height="22" rx="7" fill="#2563eb"/>
+<text x="583" y="253" fill="#1d4ed8" font-size="19" font-weight="600" text-anchor="middle">1.20%</text>
+<text x="70" y="298" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0.01</text>
+<rect x="132" y="280" width="380" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="132" y="280" width="10.761014864133386" height="22" rx="7" fill="#2563eb"/>
+<text x="583" y="298" fill="#1d4ed8" font-size="19" font-weight="600" text-anchor="middle">0.58%</text>
+<text x="330" y="349" fill="#0f766e" font-size="20" font-weight="500" text-anchor="middle">起点 p = 0.60　单次信息 4.1667</text>
+</svg>

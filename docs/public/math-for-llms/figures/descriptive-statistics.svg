@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 445" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>首词元延迟的经验累积分布</title>
+<rect x="0" y="0" width="660" height="445" rx="7" fill="#f8fafc"/>
+<text x="330" y="35" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">十次请求里，有多少在阈值前返回？</text>
+<line x1="88.0" y1="350" x2="625.6" y2="350" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<text x="49" y="355" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0%</text>
+<line x1="88.0" y1="287.5" x2="625.6" y2="287.5" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<text x="49" y="292.5" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">25%</text>
+<line x1="88.0" y1="225.0" x2="625.6" y2="225.0" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<text x="49" y="230.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">50%</text>
+<line x1="88.0" y1="162.5" x2="625.6" y2="162.5" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<text x="49" y="167.5" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">75%</text>
+<line x1="88.0" y1="125.0" x2="625.6" y2="125.0" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<text x="49" y="130.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">90%</text>
+<line x1="88.0" y1="100" x2="625.6" y2="100" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<text x="49" y="105" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">100%</text>
+<line x1="88.0" y1="350" x2="94.4" y2="350" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="94.4" y1="350" x2="94.4" y2="325.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="94.4" y1="325.0" x2="100.8" y2="325.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="100.8" y1="325.0" x2="100.8" y2="300.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="100.8" y1="300.0" x2="107.2" y2="300.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="107.2" y1="300.0" x2="107.2" y2="275.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="107.2" y1="275.0" x2="113.6" y2="275.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="113.6" y1="275.0" x2="113.6" y2="250.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="113.6" y1="250.0" x2="120.0" y2="250.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="120.0" y1="250.0" x2="120.0" y2="225.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="120.0" y1="225.0" x2="126.4" y2="225.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="126.4" y1="225.0" x2="126.4" y2="200.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="126.4" y1="200.0" x2="132.8" y2="200.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="132.8" y1="200.0" x2="132.8" y2="175.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="132.8" y1="175.0" x2="139.2" y2="175.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="139.2" y1="175.0" x2="139.2" y2="150.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="139.2" y1="150.0" x2="145.6" y2="150.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="145.6" y1="150.0" x2="145.6" y2="125.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="145.6" y1="125.0" x2="600.0" y2="125.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="600.0" y1="125.0" x2="600.0" y2="100.0" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="600.0" y1="100.0" x2="625.6" y2="100" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="88.0" y1="112.5" x2="600.0" y2="112.5" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="600.0" cy="112.5" r="6" fill="#b45309"/>
+<text x="380" y="84" fill="#b45309" font-size="20" font-weight="600" text-anchor="middle">95% · 第十条才达到</text>
+<text x="88.0" y="380" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">40</text>
+<text x="145.6" y="380" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">49</text>
+<text x="280.0" y="380" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">70</text>
+<text x="408.0" y="380" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">90</text>
+<text x="600.0" y="380" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">120</text>
+<text x="330" y="419" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">横轴为毫秒 · 阶梯高度为累计比例</text>
+</svg>

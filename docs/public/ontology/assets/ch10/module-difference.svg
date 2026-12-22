@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="163" viewBox="0 0 900 163" role="img" aria-labelledby="module-difference-title module-difference-desc">
+<title id="module-difference-title">分类陈述的双向差项</title>
+<desc id="module-difference-desc">只有旧版，两版共有，只有新版。r　所有设备都是资产，p、q，s　所有设备都是备件</desc>
+<rect width="900" height="163" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="170.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">只有旧版</text>
+<text x="450.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">两版共有</text>
+<text x="730.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">只有新版</text>
+<rect x="14" y="49" width="312" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="170.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">r　所有设备都是资产</text>
+<rect x="334" y="49" width="232" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">p、q</text>
+<rect x="574" y="49" width="312" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="730.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">s　所有设备都是备件</text>
+<text x="450" y="147" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">比较原句。在任一版里，EQ-17 都还可以归为设备。</text>
+</g>
+</svg>

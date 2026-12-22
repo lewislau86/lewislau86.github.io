@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="163" viewBox="0 0 900 163" role="img" aria-labelledby="threshold-affected-title threshold-affected-desc">
+<title id="threshold-affected-title">七天改成十天的提醒名单</title>
+<desc id="threshold-affected-desc">只在旧名单，两份名单都有，只在新名单。P2　八天，P3　十天，没有</desc>
+<rect width="900" height="163" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="155.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">只在旧名单</text>
+<text x="450.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">两份名单都有</text>
+<text x="745.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">只在新名单</text>
+<rect x="14" y="49" width="282" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="155.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">P2　八天</text>
+<rect x="304" y="49" width="292" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">P3　十天</text>
+<rect x="604" y="49" width="282" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="745.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">没有</text>
+<text x="450" y="147" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">两版都不在提醒名单的单据还有 P1 和 P4。</text>
+</g>
+</svg>

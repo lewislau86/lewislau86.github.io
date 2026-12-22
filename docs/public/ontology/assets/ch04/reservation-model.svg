@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="262" viewBox="0 0 900 262" role="img" aria-labelledby="reservation-model-title reservation-model-desc">
+<title id="reservation-model-title">一笔预约的三项关系</title>
+<desc id="reservation-model-desc">预约单指定馆藏册，为读者保留，由经办人办理。H77 指定 C14，为小林 R01 保留，由小沈 R03 经办。</desc>
+<rect width="900" height="262" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="210" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#435b55">本例的预约单要区分什么</text>
+<text x="673" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#435b55">把 H77 的记录填进去</text>
+<line x1="14" y1="49" x2="886" y2="49" stroke="#99B4AA" stroke-width="1.5"/>
+<rect x="6" y="117" width="102" height="54" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="57.0" y="151.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">预约单</text>
+<path d="M108 144 L135 144 L135 84 L295 84" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="283,91 295,84 283,77" fill="#116152"/>
+<rect x="159.0" y="68" width="108" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="213" y="91" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">指定</text>
+<rect x="298" y="61" width="137" height="46" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="366.5" y="91.14" text-anchor="middle" font-size="21" font-weight="700" fill="#193c38">馆藏册</text>
+<path d="M108 144 L135 144 L135 144 L295 144" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="283,151 295,144 283,137" fill="#116152"/>
+<rect x="159.0" y="128" width="108" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="213" y="151" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">预约人是</text>
+<rect x="298" y="121" width="137" height="46" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="366.5" y="151.14" text-anchor="middle" font-size="21" font-weight="700" fill="#193c38">读者</text>
+<path d="M108 144 L135 144 L135 204 L295 204" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="283,211 295,204 283,197" fill="#844515"/>
+<rect x="159.0" y="188" width="108" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="213" y="211" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">经办人是</text>
+<rect x="298" y="181" width="137" height="46" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="366.5" y="211.14" text-anchor="middle" font-size="21" font-weight="700" fill="#844515">读者</text>
+<rect x="456" y="117" width="102" height="54" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="507.0" y="151.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">H77</text>
+<path d="M558 144 L585 144 L585 84 L745 84" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="733,91 745,84 733,77" fill="#116152"/>
+<rect x="609.0" y="68" width="108" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="663" y="91" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">指定</text>
+<rect x="748" y="61" width="137" height="46" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="816.5" y="91.14" text-anchor="middle" font-size="21" font-weight="700" fill="#193c38">C14</text>
+<path d="M558 144 L585 144 L585 144 L745 144" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="733,151 745,144 733,137" fill="#116152"/>
+<rect x="609.0" y="128" width="108" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="663" y="151" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">预约人是</text>
+<rect x="748" y="121" width="137" height="46" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="816.5" y="151.14" text-anchor="middle" font-size="21" font-weight="700" fill="#193c38">小林 R01</text>
+<path d="M558 144 L585 144 L585 204 L745 204" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="733,211 745,204 733,197" fill="#844515"/>
+<rect x="609.0" y="188" width="108" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="663" y="211" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">经办人是</text>
+<rect x="748" y="181" width="137" height="46" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="816.5" y="211.14" text-anchor="middle" font-size="21" font-weight="700" fill="#844515">小沈 R03</text>
+<text x="450" y="254" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">H77 的保留时段为 4 月 10 日 09:00 至 12:00，含起点，不含终点。</text>
+</g>
+</svg>

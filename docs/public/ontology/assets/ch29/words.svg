@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="355" viewBox="0 0 900 355" role="img" aria-labelledby="words-title words-desc">
+<title id="words-title">查到同一项操作，仍要分别查原因</title>
+<desc id="words-desc">甲乙的 E2 和 E3 都指明勾选了含附表。两项技术判断分别来自 R2 和 R3。</desc>
+<defs><marker id="words-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#436b61"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="15" y="55" width="144" height="68" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="87" y="97.05" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">甲　F17</text>
+<path d="M159,97 L301,97" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#words-arrow)"/>
+<text x="230" y="84" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">附有</text>
+<rect x="302" y="56" width="105" height="66" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="354.5" y="97.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">E2</text>
+<path d="M407,97 L617,97" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#words-arrow)"/>
+<text x="512" y="83" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">材料记有</text>
+<rect x="618" y="56" width="259" height="66" rx="8" fill="#e2f0ea" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="747.5" y="97.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">表格导出，含附表</text>
+<rect x="15" y="235" width="144" height="68" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="87" y="277.05" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">乙　F18</text>
+<path d="M159,277 L301,277" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#words-arrow)"/>
+<text x="230" y="264" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">附有</text>
+<rect x="302" y="236" width="105" height="66" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="354.5" y="277.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">E3</text>
+<path d="M407,277 L617,277" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#words-arrow)"/>
+<text x="512" y="263" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">材料记有</text>
+<rect x="618" y="236" width="259" height="66" rx="8" fill="#e2f0ea" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="747.5" y="277.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">表格导出，含附表</text>
+<path d="M88 122 V179 H355" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#words-arrow)"/>
+<path d="M88 235 V202 H355" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#words-arrow)"/>
+<rect x="356" y="148" width="221" height="80" rx="8" fill="#fcf1db" stroke="#d8b98c" stroke-width="1.5"/>
+<text x="466.5" y="196.05" text-anchor="middle" font-size="23" font-weight="600" fill="#83511c">分别查 R2、R3</text>
+<path d="M577,197 L737,197" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#words-arrow)"/>
+<text x="657" y="181" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">结论指认</text>
+<rect x="738" y="149" width="139" height="80" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="807.5" y="197.05" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">P 的 D4</text>
+<text x="450" y="339" text-anchor="middle" font-size="21" font-weight="500" fill="#233d39">两种材料的用处不同，来电相似时也要各查一份技术结论。</text>
+</g>
+</svg>

@@ -27,6 +27,10 @@ $$
 
 第一步可以先只看方向。权重增加，分差增大，甲的概率上升，损失下降。至于幅度，我们可以先用两次前向计算测出来，再想办法只在起点计算。
 
+::: info 动手核对
+本节代码和输出来自本站的[中文实验](./notebooks/derivatives.md)。点击「打开实验室」再选「运行全部」，或<a href="/math-for-llms/code/derivatives.py" download>下载完整脚本</a>后运行 `python derivatives.py`。也可[在 GitHub 查看源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/math-for-llms/code/derivatives.py)。
+:::
+
 <<< @/public/math-for-llms/code/derivatives.py#forward
 
 ```text
@@ -112,7 +116,7 @@ $$
 步长 0.05 实际变化 -0.025926 一阶 -0.026894 二阶 -0.025911
 ```
 
-为什么平均变化率落在这段路上某个位置的瞬时变化率之间？若函数在 $[a,b]$ 上连续、在内部可导，从曲线上减去连接两端的直线，新函数两端都是零。它若不恒为零，就在内部某点取得正的最大值或负的最小值，该处导数为零。把直线加回去，就得到中值定理（mean value theorem）
+为什么这段路上一定有一点的瞬时变化率等于全程平均变化率？若函数在 $[a,b]$ 上连续、在内部可导，从曲线上减去连接两端的直线，新函数两端都是零。它若不恒为零，就在内部某点取得正的最大值或负的最小值，该处导数为零。把直线加回去，就得到中值定理（mean value theorem）
 
 $$
 f(b)-f(a)=f'(c)(b-a),\qquad a<c<b.

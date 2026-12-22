@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="262" viewBox="0 0 640 262" role="img" aria-labelledby="asset-inference-comparison-title asset-inference-comparison-desc">
+  <title id="asset-inference-comparison-title">同一台泵在两份模型中的分类结果</title>
+  <desc id="asset-inference-comparison-desc">两组都登记主泵 EQ-17 是设备，五道原题均答对，只有保留“所有设备都是资产”这条公理的一组可以推出主泵是资产。</desc>
+  <rect width="640" height="262" fill="white"/>
+  <g stroke="#51756f" stroke-width="1.8">
+    <rect x="12" y="10" width="616" height="48" rx="6" fill="#f2f7f5"/>
+    <rect x="12" y="80" width="297" height="170" rx="7" fill="#edf5f2"/>
+    <rect x="331" y="80" width="297" height="170" rx="7" fill="white"/>
+    <path d="M320 58 V68 H160 V79 M320 68 H480 V79" fill="none"/>
+    <path d="M30 133 H291 M349 133 H610" fill="none" stroke="#9cb1ad"/>
+  </g>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Hiragino Sans GB, sans-serif" text-anchor="middle" fill="#1d292d">
+    <text x="320" y="42" font-size="22">两组都记录了「主泵 EQ-17 是设备」</text>
+    <g font-size="21" font-weight="bold">
+      <text x="160" y="115">保留「所有设备都是资产」</text>
+      <text x="480" y="115">只移除这条公理</text>
+    </g>
+    <g font-size="20">
+      <text x="160" y="165">原有五题　5 / 5</text>
+      <text x="480" y="165">原有五题　5 / 5</text>
+      <text x="160" y="201">主泵是资产</text>
+      <text x="480" y="201">主泵是资产</text>
+    </g>
+    <g font-size="22" font-weight="bold">
+      <text x="160" y="231" fill="#17685f">可以推出</text>
+      <text x="480" y="231">无法推出</text>
+    </g>
+  </g>
+</svg>

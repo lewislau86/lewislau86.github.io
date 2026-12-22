@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 414" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>甲出现的次数与概率</title>
+<rect x="0" y="0" width="660" height="414" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">独立重采样 4 次  ·  每次甲的概率为 0.6</text>
+<line x1="39" y1="300" x2="621" y2="300" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<rect x="63" y="286.176" width="74" height="13.824000000000003" rx="7" fill="#2563eb"/>
+<text x="100" y="270.176" fill="#2563eb" font-size="21" font-weight="600" text-anchor="middle">0.0256</text>
+<text x="100" y="335" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0 次</text>
+<rect x="178" y="217.05599999999998" width="74" height="82.94400000000002" rx="7" fill="#2563eb"/>
+<text x="215" y="201.05599999999998" fill="#2563eb" font-size="21" font-weight="600" text-anchor="middle">0.1536</text>
+<text x="215" y="335" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">1 次</text>
+<rect x="293" y="113.37599999999995" width="74" height="186.62400000000005" rx="7" fill="#0f766e"/>
+<text x="330" y="97.37599999999995" fill="#0f766e" font-size="21" font-weight="600" text-anchor="middle">0.3456</text>
+<text x="330" y="335" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">2 次</text>
+<rect x="408" y="113.37600000000003" width="74" height="186.62399999999997" rx="7" fill="#0f766e"/>
+<text x="445" y="97.37600000000003" fill="#0f766e" font-size="21" font-weight="600" text-anchor="middle">0.3456</text>
+<text x="445" y="335" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">3 次</text>
+<rect x="523" y="230.01600000000002" width="74" height="69.984" rx="7" fill="#2563eb"/>
+<text x="560" y="214.01600000000002" fill="#2563eb" font-size="21" font-weight="600" text-anchor="middle">0.1296</text>
+<text x="560" y="335" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">4 次</text>
+<text x="330" y="386" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">柱高表示出现对应次数的所有顺序的概率之和</text>
+</svg>

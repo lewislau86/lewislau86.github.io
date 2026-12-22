@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="229" viewBox="0 0 900 229" role="img" aria-labelledby="reviewed-results-title reviewed-results-desc">
+<title id="reviewed-results-title">一万次请求的两次判读</title>
+<desc id="reviewed-results-desc">不良请求，良好率，距 50 次上限。初查　35 ＋ 10 ＝ 45，99.55%，还余 5 次。复核　45 ＋ 8 ＝ 53，99.47%，已超 3 次</desc>
+<rect width="900" height="229" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="192.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">不良请求</text>
+<text x="481.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">良好率</text>
+<text x="739.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">距 50 次上限</text>
+<rect x="14" y="49" width="357" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="192.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">初查　35 ＋ 10 ＝ 45</text>
+<rect x="379" y="49" width="205" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="481.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">99.55%</text>
+<rect x="592" y="49" width="294" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="739.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">还余 5 次</text>
+<rect x="14" y="115" width="357" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="192.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">复核　45 ＋ 8 ＝ 53</text>
+<rect x="379" y="115" width="205" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="481.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">99.47%</text>
+<rect x="592" y="115" width="294" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="739.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">已超 3 次</text>
+<text x="450" y="213" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">8 次空页原来记作良好。复核改了分类，分母仍为 10,000 次。</text>
+</g>
+</svg>

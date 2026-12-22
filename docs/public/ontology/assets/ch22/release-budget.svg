@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="393" viewBox="0 0 900 393" role="img" aria-labelledby="release-budget-title release-budget-desc"><title id="release-budget-title">顺序步骤的完成时刻累计到第 16 秒</title><desc id="release-budget-desc">固定批次四秒，映射装入六秒，校验两秒，索引三秒，切换一秒。依次在第四、第十、第十二、第十五、第十六秒完成。</desc><rect width="900" height="393" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="33" text-anchor="start" font-size="26" font-weight="700" fill="#203733">600 行按每秒 100 行装入，哪一步消耗了发布时间？</text>
+<text x="22" y="76" text-anchor="start" font-size="20" font-weight="700" fill="#435b54">距 10:00:00（秒）</text>
+<text x="228" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">0</text>
+<text x="353.2" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">4</text>
+<text x="541" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">10</text>
+<text x="603.6" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">12</text>
+<text x="697.5" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">15</text>
+<text x="728.8" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">16</text>
+<text x="854" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">20</text>
+<text x="24" y="121" text-anchor="start" font-size="22" font-weight="700" fill="#203733">获取批次</text>
+<path d="M228,114 L854,114" stroke="#d7e2da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M228,114 L353.2,114" stroke="#176658" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="228" cy="114" r="6" fill="#176658" stroke="none" stroke-width="2"/>
+<circle cx="353.2" cy="114" r="7" fill="#176658" stroke="#176658" stroke-width="2.6"/>
+<text x="24" y="174" text-anchor="start" font-size="22" font-weight="700" fill="#203733">映射装入</text>
+<path d="M228,167 L854,167" stroke="#d7e2da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M353.2,167 L541,167" stroke="#92501d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="353.2" cy="167" r="6" fill="#92501d" stroke="none" stroke-width="2"/>
+<circle cx="541" cy="167" r="7" fill="#92501d" stroke="#92501d" stroke-width="2.6"/>
+<text x="24" y="227" text-anchor="start" font-size="22" font-weight="700" fill="#203733">校验</text>
+<path d="M228,220 L854,220" stroke="#d7e2da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M541,220 L603.6,220" stroke="#465b67" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="541" cy="220" r="6" fill="#465b67" stroke="none" stroke-width="2"/>
+<circle cx="603.6" cy="220" r="7" fill="#465b67" stroke="#465b67" stroke-width="2.6"/>
+<text x="24" y="280" text-anchor="start" font-size="22" font-weight="700" fill="#203733">索引准备</text>
+<path d="M228,273 L854,273" stroke="#d7e2da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M603.6,273 L697.5,273" stroke="#176658" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="603.6" cy="273" r="6" fill="#176658" stroke="none" stroke-width="2"/>
+<circle cx="697.5" cy="273" r="7" fill="#176658" stroke="#176658" stroke-width="2.6"/>
+<text x="24" y="333" text-anchor="start" font-size="22" font-weight="700" fill="#203733">切换清单</text>
+<path d="M228,326 L854,326" stroke="#d7e2da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M697.5,326 L728.8,326" stroke="#92501d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="697.5" cy="326" r="6" fill="#92501d" stroke="none" stroke-width="2"/>
+<circle cx="728.8" cy="326" r="7" fill="#92501d" stroke="#92501d" stroke-width="2.6"/>
+<path d="M854,83 L854,345" stroke="#465b67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 5"/>
+<text x="24" y="378" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">横轴对齐同一时钟。吞吐降到每秒 50 行，装入需 12 秒，最早第 22 秒才能完整发布。</text>
+</g></svg>

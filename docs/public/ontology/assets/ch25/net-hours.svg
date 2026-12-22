@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="251" viewBox="0 0 900 251" role="img" aria-labelledby="net-hours-title net-hours-desc"><title id="net-hours-title">用量减少与疑难件增多通过不同的成本路径，把净释放工时都降到 12 人时</title><desc id="net-hours-desc">基准每月净释放 32 人时，只减用量和只增疑难时均为 12 人时，对应回收期由三个月延至八个月。</desc><rect width="900" height="251" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">每月节省减去维护，还剩几个人时？</text>
+<text x="24" y="86" text-anchor="start" font-size="22" font-weight="700" fill="#203733">基准：50 减 18</text>
+<path d="M279,76 L700,76" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,76 L699,76" stroke="#176658" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="85" text-anchor="start" font-size="22" font-weight="700" fill="#203733">32 人时</text>
+<text x="24" y="135" text-anchor="start" font-size="22" font-weight="700" fill="#203733">只减用量：25 减 13</text>
+<path d="M279,125 L700,125" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,125 L436.5,125" stroke="#92501d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="134" text-anchor="start" font-size="22" font-weight="700" fill="#203733">12 人时</text>
+<text x="24" y="184" text-anchor="start" font-size="22" font-weight="700" fill="#203733">只增疑难：50 减 38</text>
+<path d="M279,174 L700,174" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,174 L436.5,174" stroke="#465b67" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="183" text-anchor="start" font-size="22" font-weight="700" fill="#203733">12 人时</text>
+<text x="24" y="239" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">建设投入 96 人时。按这组三项教学输入计算，回收期分别为 3、8、8 个月。</text>
+</g></svg>

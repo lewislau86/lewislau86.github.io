@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="216" viewBox="0 0 900 216" role="img" aria-labelledby="two-ledgers-title two-ledgers-desc">
+<title id="two-ledgers-title">两处台账先后收到同一次更正</title>
+<desc id="two-ledgers-desc">总部 切换到 H2 3 月 6 日 09:00。分馆 切换到 H2 3 月 7 日 12:00</desc>
+<rect width="900" height="216" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="14" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">总部</text>
+<rect x="630" y="14" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="49.8" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">3 月 6 日 09:00</text>
+<path d="M275 43 L625 43" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,50 625,43 613,36" fill="#116152"/>
+<rect x="377.0" y="27" width="146" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">切换到 H2</text>
+<rect x="12" y="95" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">分馆</text>
+<rect x="630" y="95" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="130.8" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">3 月 7 日 12:00</text>
+<path d="M275 124 L625 124" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,131 625,124 613,117" fill="#844515"/>
+<rect x="377.0" y="108" width="146" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">切换到 H2</text>
+<text x="450" y="196" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">两次切换之间，两处拿到的适用期不同。</text>
+</g>
+</svg>

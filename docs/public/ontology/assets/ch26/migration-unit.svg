@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="276" viewBox="0 0 900 276" role="img" aria-labelledby="migration-unit-title migration-unit-desc"><title id="migration-unit-title">同一行 C 只改单位或有效起日，就会在入选、确认排除和待核之间变化</title><desc id="migration-unit-desc">六月十日，C 为二千字节时入选，二 KiB 折为 2048 字节超过上限，若缺有效起日则当前性待核。</desc><rect width="900" height="276" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="23" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">6 月 10 日查询 M/7，门槛为不超过 2000 B</text>
+<rect x="22" y="118" width="190" height="47" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="117" y="149" text-anchor="middle" font-size="23" font-weight="700" fill="#176658">文化馆版本 C</text>
+<path d="M212,141 L239,141" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239,81 L239,201" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239,81 L267,81" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="81" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="89" text-anchor="start" font-size="20" font-weight="400" fill="#203733">基线 2 kB，起日 6 月 10 日</text>
+<path d="M560,81 L595,81" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,75 L600,81 L591,87" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="59" width="261" height="45" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="746" y="89" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">2000 B，入选</text>
+<path d="M239,141 L267,141" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="141" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="149" text-anchor="start" font-size="22" font-weight="400" fill="#203733">只把单位改为 KiB</text>
+<path d="M560,141 L595,141" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,135 L600,141 L591,147" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="119" width="261" height="45" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="746" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">2048 B，超过门槛</text>
+<path d="M239,201 L267,201" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="201" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="209" text-anchor="start" font-size="22" font-weight="400" fill="#203733">恢复 2 kB，只删有效起日</text>
+<path d="M560,201 L595,201" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,195 L600,201 L591,207" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="179" width="261" height="45" rx="4" fill="#edf1f3" stroke="none" stroke-width="1.7"/>
+<text x="746" y="209" text-anchor="middle" font-size="22" font-weight="700" fill="#465b67">当前性待核</text>
+<text x="23" y="257" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">本例 1 kB＝1000 B，1 KiB＝1024 B。发布日没有提供有效起日的证据。</text>
+</g></svg>

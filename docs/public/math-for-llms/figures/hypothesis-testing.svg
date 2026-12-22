@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 435" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>旧规则下计数的右尾与检验门槛</title>
+<rect x="0" y="0" width="660" height="435" rx="7" fill="#f8fafc"/>
+<text x="330" y="35" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">拒绝域从哪一个计数开始？</text>
+<text x="191" y="80" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">恰好 16 次 · 3.50%</text>
+<text x="467" y="80" fill="#b91c1c" font-size="19" font-weight="600" text-anchor="middle">至少 17 次 · 1.60%</text>
+<line x1="83" y1="338" x2="627" y2="338" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<text x="45" y="344" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0%</text>
+<line x1="83" y1="274.5" x2="627" y2="274.5" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<text x="45" y="280.5" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">5%</text>
+<line x1="83" y1="211.0" x2="627" y2="211.0" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<text x="45" y="217.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">10%</text>
+<line x1="83" y1="147.5" x2="627" y2="147.5" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<text x="45" y="153.5" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">15%</text>
+<rect x="88" y="331.83497460010506" width="26" height="6.1650253998949704" rx="7" fill="#2563eb"/>
+<text x="101" y="367" fill="#2563eb" font-size="17" font-weight="500" text-anchor="middle">6</text>
+<rect x="124" y="319.5049238003151" width="26" height="18.49507619968491" rx="7" fill="#2563eb"/>
+<text x="137" y="367" fill="#2563eb" font-size="17" font-weight="500" text-anchor="middle">7</text>
+<rect x="160" y="292.9182517632681" width="26" height="45.08174823673195" rx="7" fill="#2563eb"/>
+<text x="173" y="367" fill="#2563eb" font-size="17" font-weight="500" text-anchor="middle">8</text>
+<rect x="196" y="247.8365035265361" width="26" height="90.16349647346391" rx="7" fill="#2563eb"/>
+<text x="209" y="367" fill="#2563eb" font-size="17" font-weight="500" text-anchor="middle">9</text>
+<rect x="232" y="189.23023081878455" width="26" height="148.76976918121545" rx="7" fill="#2563eb"/>
+<text x="245" y="367" fill="#2563eb" font-size="17" font-weight="500" text-anchor="middle">10</text>
+<rect x="268" y="135.13213293470622" width="26" height="202.86786706529378" rx="7" fill="#2563eb"/>
+<text x="281" y="367" fill="#2563eb" font-size="17" font-weight="500" text-anchor="middle">11</text>
+<rect x="304" y="109.77364955154451" width="26" height="228.2263504484555" rx="7" fill="#2563eb"/>
+<text x="317" y="367" fill="#2563eb" font-size="17" font-weight="500" text-anchor="middle">12</text>
+<rect x="340" y="127.32952266296425" width="26" height="210.67047733703575" rx="7" fill="#2563eb"/>
+<text x="353" y="367" fill="#2563eb" font-size="17" font-weight="500" text-anchor="middle">13</text>
+<rect x="376" y="179.99714199722317" width="26" height="158.00285800277683" rx="7" fill="#2563eb"/>
+<text x="389" y="367" fill="#2563eb" font-size="17" font-weight="500" text-anchor="middle">14</text>
+<rect x="412" y="243.1982851983339" width="26" height="94.80171480166608" rx="7" fill="#2563eb"/>
+<text x="425" y="367" fill="#2563eb" font-size="17" font-weight="500" text-anchor="middle">15</text>
+<rect x="448" y="293.561696186719" width="26" height="44.438303813280974" rx="7" fill="#b45309"/>
+<text x="461" y="367" fill="#b45309" font-size="17" font-weight="500" text-anchor="middle">16</text>
+<rect x="484" y="322.3158927717832" width="26" height="15.684107228216812" rx="7" fill="#b91c1c"/>
+<text x="497" y="367" fill="#b91c1c" font-size="17" font-weight="500" text-anchor="middle">17</text>
+<rect x="520" y="334.0789731929458" width="26" height="3.921026807054203" rx="7" fill="#b91c1c"/>
+<text x="533" y="367" fill="#b91c1c" font-size="17" font-weight="500" text-anchor="middle">18</text>
+<rect x="556" y="337.38089050414936" width="26" height="0.6191094958506635" rx="7" fill="#b91c1c"/>
+<text x="569" y="367" fill="#b91c1c" font-size="17" font-weight="500" text-anchor="middle">19</text>
+<rect x="592" y="337.9535667878112" width="26" height="0.04643321218879976" rx="7" fill="#b91c1c"/>
+<text x="605" y="367" fill="#b91c1c" font-size="17" font-weight="500" text-anchor="middle">20</text>
+<text x="330" y="409" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">甲的次数 · 仅展示 6 至 20 次，概率未经重算</text>
+</svg>

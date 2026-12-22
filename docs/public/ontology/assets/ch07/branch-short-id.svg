@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="229" viewBox="0 0 900 229" role="img" aria-labelledby="branch-short-id-title branch-short-id-desc">
+<title id="branch-short-id-title">同一短号的两次分配</title>
+<desc id="branch-short-id-desc">分馆和短号，3 月 31 日，4 月 15 日，5 月 2 日。河西 342，C17，未分配，C58。河东 085，未分配，C17，C17</desc>
+<rect width="900" height="229" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="123.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">分馆和短号</text>
+<text x="345.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">3 月 31 日</text>
+<text x="563.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">4 月 15 日</text>
+<text x="781.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">5 月 2 日</text>
+<rect x="14" y="49" width="218" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="123.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">河西 342</text>
+<rect x="240" y="49" width="210" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="345.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">C17</text>
+<rect x="458" y="49" width="210" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="563.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">未分配</text>
+<rect x="676" y="49" width="210" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="781.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">C58</text>
+<rect x="14" y="115" width="218" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="123.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">河东 085</text>
+<rect x="240" y="115" width="210" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="345.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">未分配</text>
+<rect x="458" y="115" width="210" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="563.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">C17</text>
+<rect x="676" y="115" width="210" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="781.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">C17</text>
+<text x="450" y="213" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">竖着找同一天的去向，横着看一个短号有没有换过书。</text>
+</g>
+</svg>

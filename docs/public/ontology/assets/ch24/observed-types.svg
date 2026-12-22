@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="295" viewBox="0 0 900 295" role="img" aria-labelledby="observed-types-title observed-types-desc">
+<title id="observed-types-title">CMP-17 的两项推导结果</title>
+<desc id="observed-types-desc">本次模型改动，能推出设备吗，能推出资产吗。保留原模型，能，能。只放宽正向值域，能，能。再放宽逆属性定义域，未推出，能</desc>
+<rect width="900" height="295" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="196.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">本次模型改动</text>
+<text x="508.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">能推出设备吗</text>
+<text x="762.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">能推出资产吗</text>
+<rect x="14" y="49" width="364" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="196.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">保留原模型</text>
+<rect x="386" y="49" width="244" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="508.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">能</text>
+<rect x="638" y="49" width="248" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="762.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">能</text>
+<rect x="14" y="115" width="364" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="196.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">只放宽正向值域</text>
+<rect x="386" y="115" width="244" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="508.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">能</text>
+<rect x="638" y="115" width="248" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="762.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">能</text>
+<rect x="14" y="181" width="364" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="196.0" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">再放宽逆属性定义域</text>
+<rect x="386" y="181" width="244" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="508.0" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">未推出</text>
+<rect x="638" y="181" width="248" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="762.0" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">能</text>
+<text x="450" y="279" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">每行从同一份原始数据计算。不把上一行新推出的类型带入下一行。</text>
+</g>
+</svg>

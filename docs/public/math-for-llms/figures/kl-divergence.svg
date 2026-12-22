@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 365" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>交换采样和计分分布</title>
+<rect x="0" y="0" width="660" height="365" rx="7" fill="#f8fafc"/>
+<text x="330" y="34" fill="#1e293b" font-size="22" font-weight="700" text-anchor="middle">真实分布不动，只改变模型给甲的概率</text>
+<text x="65" y="77" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">模型给甲</text>
+<text x="237" y="77" fill="#1d4ed8" font-size="19" font-weight="500" text-anchor="middle">正向 KL / bit</text>
+<text x="505" y="77" fill="#0f766e" font-size="19" font-weight="500" text-anchor="middle">反向 KL / bit</text>
+<text x="65" y="113" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">50%</text>
+<rect x="124" y="99" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<rect x="124" y="99" width="2.440150065807837" height="16" rx="7" fill="#2563eb"/>
+<text x="314" y="113" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.0290</text>
+<rect x="390" y="99" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<rect x="390" y="99" width="2.4735349402498725" height="16" rx="7" fill="#0d9488"/>
+<text x="580" y="113" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.0294</text>
+<text x="65" y="157" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">60%</text>
+<rect x="124" y="143" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<rect x="124" y="143" width="0.0" height="16" rx="7" fill="#2563eb"/>
+<text x="314" y="157" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.0000</text>
+<rect x="390" y="143" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<rect x="390" y="143" width="0.0" height="16" rx="7" fill="#0d9488"/>
+<text x="580" y="157" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.0000</text>
+<text x="65" y="201" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">80%</text>
+<rect x="124" y="187" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<rect x="124" y="187" width="12.682110036346282" height="16" rx="7" fill="#2563eb"/>
+<text x="314" y="201" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.1510</text>
+<rect x="390" y="187" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<rect x="390" y="187" width="11.09051995153831" height="16" rx="7" fill="#0d9488"/>
+<text x="580" y="201" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.1320</text>
+<text x="65" y="245" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">95%</text>
+<rect x="124" y="231" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<rect x="124" y="231" width="67.38656335878953" height="16" rx="7" fill="#2563eb"/>
+<text x="314" y="245" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.8022</text>
+<rect x="390" y="231" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<rect x="390" y="231" width="40.30460801524985" height="16" rx="7" fill="#0d9488"/>
+<text x="580" y="245" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.4798</text>
+<text x="65" y="289" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">99%</text>
+<rect x="124" y="275" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<rect x="124" y="275" width="142.40449635487235" height="16" rx="7" fill="#2563eb"/>
+<text x="314" y="289" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">1.6953</text>
+<rect x="390" y="275" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<rect x="390" y="275" width="55.60985499531055" height="16" rx="7" fill="#0d9488"/>
+<text x="580" y="289" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.6620</text>
+<text x="65" y="333" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">100%</text>
+<rect x="124" y="319" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<text x="197" y="334" fill="#b45309" font-size="26" font-weight="700" text-anchor="middle">∞</text>
+<rect x="390" y="319" width="147" height="16" rx="7" fill="#e2e8f0"/>
+<rect x="390" y="319" width="61.905109909961325" height="16" rx="7" fill="#0d9488"/>
+<text x="580" y="333" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.7370</text>
+</svg>

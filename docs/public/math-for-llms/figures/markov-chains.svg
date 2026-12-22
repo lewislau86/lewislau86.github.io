@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 451" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>从两个起点看第 t 步为甲的概率</title>
+<rect x="0" y="0" width="660" height="451" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">从两个起点看第 t 步为甲的概率</text>
+<line x1="79" y1="353.0" x2="612" y2="353.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="359.0" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<line x1="79" y1="306.6" x2="612" y2="306.6" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="312.6" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.2</text>
+<line x1="79" y1="260.2" x2="612" y2="260.2" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="266.2" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.4</text>
+<line x1="79" y1="213.8" x2="612" y2="213.8" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="219.8" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.6</text>
+<line x1="79" y1="167.39999999999998" x2="612" y2="167.39999999999998" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="173.39999999999998" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.8</text>
+<line x1="79" y1="121.0" x2="612" y2="121.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="127.0" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">1</text>
+<line x1="79.0" y1="213.8" x2="612.0" y2="213.8" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="523" y="83" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">平稳值 0.6</text>
+<circle cx="85" cy="76" r="6" fill="#2563eb"/>
+<text x="150" y="83" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">甲出发</text>
+<line x1="79.0" y1="121.0" x2="155.14285714285714" y2="167.39999999999998" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="155.14285714285714" y1="167.39999999999998" x2="231.28571428571428" y2="190.60000000000002" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="231.28571428571428" y1="190.60000000000002" x2="307.42857142857144" y2="202.2" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="307.42857142857144" y1="202.2" x2="383.57142857142856" y2="208.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="383.57142857142856" y1="208.0" x2="459.7142857142857" y2="210.89999999999998" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="459.7142857142857" y1="210.89999999999998" x2="535.8571428571429" y2="212.35000000000002" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="535.8571428571429" y1="212.35000000000002" x2="612.0" y2="213.075" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="79.0" cy="121.0" r="6" fill="#2563eb"/>
+<circle cx="155.14285714285714" cy="167.39999999999998" r="6" fill="#2563eb"/>
+<circle cx="231.28571428571428" cy="190.60000000000002" r="6" fill="#2563eb"/>
+<circle cx="307.42857142857144" cy="202.2" r="6" fill="#2563eb"/>
+<circle cx="383.57142857142856" cy="208.0" r="6" fill="#2563eb"/>
+<circle cx="459.7142857142857" cy="210.89999999999998" r="6" fill="#2563eb"/>
+<circle cx="535.8571428571429" cy="212.35000000000002" r="6" fill="#2563eb"/>
+<circle cx="612.0" cy="213.075" r="6" fill="#2563eb"/>
+<circle cx="268" cy="76" r="6" fill="#0f766e"/>
+<text x="333" y="83" fill="#0f766e" font-size="19" font-weight="600" text-anchor="middle">乙出发</text>
+<line x1="79.0" y1="353.0" x2="155.14285714285714" y2="283.4" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="155.14285714285714" y1="283.4" x2="231.28571428571428" y2="248.6" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="231.28571428571428" y1="248.6" x2="307.42857142857144" y2="231.2" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="307.42857142857144" y1="231.2" x2="383.57142857142856" y2="222.5" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="383.57142857142856" y1="222.5" x2="459.7142857142857" y2="218.14999999999998" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="459.7142857142857" y1="218.14999999999998" x2="535.8571428571429" y2="215.97500000000002" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="535.8571428571429" y1="215.97500000000002" x2="612.0" y2="214.8875" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<circle cx="79.0" cy="353.0" r="6" fill="#0f766e"/>
+<circle cx="155.14285714285714" cy="283.4" r="6" fill="#0f766e"/>
+<circle cx="231.28571428571428" cy="248.6" r="6" fill="#0f766e"/>
+<circle cx="307.42857142857144" cy="231.2" r="6" fill="#0f766e"/>
+<circle cx="383.57142857142856" cy="222.5" r="6" fill="#0f766e"/>
+<circle cx="459.7142857142857" cy="218.14999999999998" r="6" fill="#0f766e"/>
+<circle cx="535.8571428571429" cy="215.97500000000002" r="6" fill="#0f766e"/>
+<circle cx="612.0" cy="214.8875" r="6" fill="#0f766e"/>
+<text x="79.0" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0</text>
+<text x="155.14285714285714" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">1</text>
+<text x="231.28571428571428" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">2</text>
+<text x="307.42857142857144" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">3</text>
+<text x="383.57142857142856" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">4</text>
+<text x="459.7142857142857" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">5</text>
+<text x="535.8571428571429" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">6</text>
+<text x="612.0" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">7</text>
+<text x="330" y="427" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">步数</text>
+</svg>

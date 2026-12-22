@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="224" viewBox="0 0 900 224" role="img" aria-labelledby="receipt-days-title receipt-days-desc">
+<title id="receipt-days-title">哪一天算收到</title>
+<desc id="receipt-days-desc">同一批货周一签收，周二仍在查验，周三签署合格。两套办法让收货日相差两天。</desc>
+<rect width="900" height="224" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="155" y="30" text-anchor="middle" font-size="24" font-weight="700" fill="#193c38">周一</text>
+<text x="155" y="68" text-anchor="middle" font-size="22" font-weight="400" fill="#435b55">仓库签收</text>
+<text x="450" y="30" text-anchor="middle" font-size="24" font-weight="700" fill="#193c38">周二</text>
+<text x="450" y="68" text-anchor="middle" font-size="22" font-weight="400" fill="#435b55">仍在检验</text>
+<text x="745" y="30" text-anchor="middle" font-size="24" font-weight="700" fill="#193c38">周三</text>
+<text x="745" y="68" text-anchor="middle" font-size="22" font-weight="400" fill="#435b55">签署合格</text>
+<path d="M26 97 L879 97" stroke="#435b55" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="867,104 879,97 867,90" fill="#435b55"/>
+<circle cx="155" cy="97" r="8" fill="#116152"/>
+<circle cx="450" cy="97" r="8" fill="#435b55"/>
+<circle cx="745" cy="97" r="8" fill="#844515"/>
+<path d="M155 109 L155 145" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="148,133 155,145 162,133" fill="#116152"/>
+<rect x="34" y="149" width="242" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="155.0" y="186.5" text-anchor="middle" font-size="25" font-weight="700" fill="#116152">甲仓记一批</text>
+<path d="M745 109 L745 145" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="738,133 745,145 752,133" fill="#844515"/>
+<rect x="624" y="149" width="242" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="745.0" y="186.5" text-anchor="middle" font-size="25" font-weight="700" fill="#844515">乙仓记一批</text>
+<path d="M276 177 L624 177" stroke="#435b55" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="9 6" fill="none"/>
+<rect x="363.0" y="161" width="174" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450" y="184" text-anchor="middle" font-size="22" font-weight="700" fill="#435b55">相隔两天</text>
+</g>
+</svg>

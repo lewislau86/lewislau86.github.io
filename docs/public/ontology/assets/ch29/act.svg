@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="319" viewBox="0 0 900 319" role="img" aria-labelledby="act-title act-desc">
+<title id="act-title">审批过后再查一次</title>
+<desc id="act-desc">批准不能代替当下权限。若提交后响应丢失，按原请求键查账，对上目标单和回执。</desc>
+<defs><marker id="act-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#436b61"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<rect x="12" y="35" width="134" height="73" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="79" y="79.55" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">建单提案</text>
+<path d="M146,82 L240,82" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+<text x="193" y="66" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">送审</text>
+<rect x="241" y="35" width="132" height="73" rx="8" fill="#e2f0ea" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="307" y="79.55" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">批准</text>
+<path d="M373,82 L524,82" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+<text x="448.5" y="66" text-anchor="middle" font-size="20" font-weight="500" fill="#355a54">执行前再查</text>
+<rect x="525" y="35" width="142" height="73" rx="8" fill="#e2f0ea" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="596" y="79.55" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">权限与版本</text>
+<path d="M667,82 L759,82" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+<text x="713" y="66" text-anchor="middle" font-size="21" font-weight="500" fill="#355a54">相符</text>
+<rect x="760" y="35" width="130" height="73" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="825" y="79.55" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">提交</text>
+<path d="M596,108 L596,221" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+<text x="566" y="145" text-anchor="end" font-size="21" font-weight="500" fill="#233d39">已撤权</text>
+<rect x="520" y="222" width="152" height="71" rx="8" fill="#fcf1db" stroke="#d8b98c" stroke-width="1.5"/>
+<text x="596" y="265.55" text-anchor="middle" font-size="23" font-weight="600" fill="#83511c">拒绝执行</text>
+<path d="M825 108 V181 H611 C609 166 583 166 581 181 H104 V221" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+<text x="324" y="163" text-anchor="middle" font-size="21" font-weight="500" fill="#233d39">响应丢失，结果未知</text>
+<rect x="13" y="222" width="183" height="71" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="104.5" y="265.55" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">按 K17 查账</text>
+<path d="M196,267 L331,267" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#act-arrow)"/>
+<text x="263.5" y="251" text-anchor="middle" font-size="20" font-weight="500" fill="#355a54">核对回执</text>
+<rect x="332" y="222" width="131" height="71" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="397.5" y="265.55" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">找到 T9</text>
+</g>
+</svg>

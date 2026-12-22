@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="267" viewBox="0 0 900 267" role="img" aria-labelledby="support-withdraw-title support-withdraw-desc"><title id="support-withdraw-title">撤回 A 后须重算三项，但各项的剩余支持不同</title><desc id="support-withdraw-desc">D1 原有 A 加 B 或 C 两组依据，C 仍有效；D2 唯一依据 A 撤回；D3 仍可经 D1 得到支持。</desc><rect width="900" height="267" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">撤回 A 后，哪些输出还能找到一组完整依据？</text>
+<text x="383.75" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">原先的支持组</text>
+<text x="711.25" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">撤回后仍有</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="19" font-weight="700" fill="#203733">D1 · 工单归属区域</text>
+<rect x="223" y="93" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="118" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">A 与 B，或 C</text>
+<rect x="550.5" y="93" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">C</text>
+<text x="25" y="165" text-anchor="start" font-size="19" font-weight="700" fill="#203733">D2 · 设备关联工单</text>
+<rect x="223" y="140" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="165" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">A</text>
+<rect x="550.5" y="140" width="321.5" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">无</text>
+<text x="25" y="212" text-anchor="start" font-size="19" font-weight="700" fill="#203733">D3 · 区域关联工单</text>
+<rect x="223" y="187" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="212" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">D1</text>
+<rect x="550.5" y="187" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">由 D1 支持</text>
+<text x="25" y="252" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">待重算名单含 D1、D2、D3。只有 D2 失去了全部支持。</text>
+</g></svg>

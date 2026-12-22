@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="236" viewBox="0 0 640 236" role="img" aria-labelledby="model-decision-title model-decision-desc">
+  <title id="model-decision-title">按用途选择建模方式</title>
+  <desc id="model-decision-desc">共用名单可用查询或视图，对齐叫法可用术语表与映射，说明字段可用数据字典或接口说明，长期共用概念与关系可评估建立共享的领域本体。</desc>
+  <rect width="640" height="236" fill="white"/>
+  <g stroke="#a9bdb8" stroke-width="1">
+    <path d="M14 39 H626 M14 87 H626 M14 135 H626 M14 183 H626 M14 231 H626"/>
+  </g>
+  <g fill="none" stroke="#47706a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M318 63 h32 m-8 -6 8 6 -8 6"/>
+    <path d="M318 111 h32 m-8 -6 8 6 -8 6"/>
+    <path d="M318 159 h32 m-8 -6 8 6 -8 6"/>
+    <path d="M318 207 h32 m-8 -6 8 6 -8 6"/>
+  </g>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Hiragino Sans GB, sans-serif" font-size="19" fill="#1d292d">
+    <g font-weight="bold" fill="#315953">
+      <text x="24" y="27">要解决的问题</text>
+      <text x="370" y="27">可以采用的做法</text>
+    </g>
+    <text x="24" y="70">多个入口按同一口径查名单</text>
+    <text x="370" y="70">共用查询或视图</text>
+    <text x="24" y="118">对齐各系统对同一事物的叫法</text>
+    <text x="370" y="118">维护术语表与映射</text>
+    <text x="24" y="166">说明字段、取值、单位和空白</text>
+    <text x="370" y="166">维护数据字典或接口说明</text>
+    <text x="24" y="214">长期共用概念和关系的定义</text>
+    <text x="370" y="214">评估是否共建领域本体</text>
+  </g>
+</svg>

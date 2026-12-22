@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="265" viewBox="0 0 900 265" role="img" aria-labelledby="change-hours-title change-hours-desc"><title id="change-hours-title">三处应用按同等规模调整时的累计工时</title><desc id="change-hours-desc">分散维护从零起每次十二人时，共享维护从四十二人时起每次五人时，两线在第六次、七十二人时相交。</desc><rect width="900" height="265" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="24" y="28" text-anchor="start" font-size="23" font-weight="700" fill="#203733">累计工时（人时）</text>
+<path d="M76,214 L605,214" stroke="#d5e1d9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="66" y="219" text-anchor="end" font-size="17" font-weight="400" fill="#435b54">0</text>
+<path d="M76,167.6 L605,167.6" stroke="#d5e1d9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="66" y="172.6" text-anchor="end" font-size="17" font-weight="400" fill="#435b54">24</text>
+<path d="M76,121.2 L605,121.2" stroke="#d5e1d9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="66" y="126.2" text-anchor="end" font-size="17" font-weight="400" fill="#435b54">48</text>
+<path d="M76,74.8 L605,74.8" stroke="#d5e1d9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="66" y="79.8" text-anchor="end" font-size="17" font-weight="400" fill="#435b54">72</text>
+<path d="M76,40 L76,214" stroke="#465b67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M76,214 L605,214" stroke="#465b67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M76,214 L76,218" stroke="#465b67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="76" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#203733">0</text>
+<path d="M151.571,214 L151.571,218" stroke="#465b67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="151.571" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#203733">1</text>
+<path d="M227.143,214 L227.143,218" stroke="#465b67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="227.143" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#203733">2</text>
+<path d="M302.714,214 L302.714,218" stroke="#465b67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="302.714" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#203733">3</text>
+<path d="M378.286,214 L378.286,218" stroke="#465b67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="378.286" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#203733">4</text>
+<path d="M453.857,214 L453.857,218" stroke="#465b67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="453.857" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#203733">5</text>
+<path d="M529.429,214 L529.429,218" stroke="#465b67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="529.429" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#203733">6</text>
+<path d="M605,214 L605,218" stroke="#465b67" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="605" y="237" text-anchor="middle" font-size="18" font-weight="400" fill="#203733">7</text>
+<path d="M76,214 L605,51.6" stroke="#176658" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="76" cy="214" r="3.4" fill="#176658" stroke="none" stroke-width="2"/>
+<circle cx="151.571" cy="190.8" r="3.4" fill="#176658" stroke="none" stroke-width="2"/>
+<circle cx="227.143" cy="167.6" r="3.4" fill="#176658" stroke="none" stroke-width="2"/>
+<circle cx="302.714" cy="144.4" r="3.4" fill="#176658" stroke="none" stroke-width="2"/>
+<circle cx="378.286" cy="121.2" r="3.4" fill="#176658" stroke="none" stroke-width="2"/>
+<circle cx="453.857" cy="98" r="3.4" fill="#176658" stroke="none" stroke-width="2"/>
+<circle cx="529.429" cy="74.8" r="3.4" fill="#176658" stroke="none" stroke-width="2"/>
+<circle cx="605" cy="51.6" r="3.4" fill="#176658" stroke="none" stroke-width="2"/>
+<path d="M76,132.8 L605,65.1333" stroke="#92501d" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="9 5"/>
+<circle cx="76" cy="132.8" r="3.4" fill="#92501d" stroke="none" stroke-width="2"/>
+<circle cx="151.571" cy="123.133" r="3.4" fill="#92501d" stroke="none" stroke-width="2"/>
+<circle cx="227.143" cy="113.467" r="3.4" fill="#92501d" stroke="none" stroke-width="2"/>
+<circle cx="302.714" cy="103.8" r="3.4" fill="#92501d" stroke="none" stroke-width="2"/>
+<circle cx="378.286" cy="94.1333" r="3.4" fill="#92501d" stroke="none" stroke-width="2"/>
+<circle cx="453.857" cy="84.4667" r="3.4" fill="#92501d" stroke="none" stroke-width="2"/>
+<circle cx="529.429" cy="74.8" r="3.4" fill="#92501d" stroke="none" stroke-width="2"/>
+<circle cx="605" cy="65.1333" r="3.4" fill="#92501d" stroke="none" stroke-width="2"/>
+<circle cx="529.429" cy="74.8" r="7" fill="#ffffff" stroke="#203733" stroke-width="2"/>
+<text x="609" y="257" text-anchor="end" font-size="20" font-weight="400" fill="#435b54">调整次数</text>
+<path d="M639,58 L680,58" stroke="#176658" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="694" y="66" text-anchor="start" font-size="23" font-weight="700" fill="#176658">分散  12n</text>
+<path d="M639,100 L680,100" stroke="#92501d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="8 4"/>
+<text x="694" y="108" text-anchor="start" font-size="23" font-weight="700" fill="#92501d">共享  42＋5n</text>
+<text x="639" y="169" text-anchor="start" font-size="24" font-weight="700" fill="#203733">第 6 次抵平</text>
+<text x="639" y="205" text-anchor="start" font-size="21" font-weight="400" fill="#435b54">均为 72 人时</text>
+</g></svg>

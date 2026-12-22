@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="188" viewBox="0 0 900 188" role="img" aria-labelledby="witness-title witness-desc">
+<title id="witness-title">两项存在条件能否共用一个作业</title>
+<desc id="witness-desc">左边单据的两条边均连清洗。右边分别连清洗和检验。</desc>
+<rect width="900" height="188" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="216" y="27" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">两条关系指向同一项作业</text>
+<rect x="6" y="50" width="115" height="120" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="63.5" y="117.82" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">单据</text>
+<path d="M126 78 L292 78" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="280,85 292,78 280,71" fill="#116152"/>
+<rect x="155.0" y="62" width="104" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="207" y="85" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">描述</text>
+<path d="M126 144 L292 144" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="280,151 292,144 280,137" fill="#116152"/>
+<rect x="155.0" y="128" width="104" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="207" y="151" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">作为输入</text>
+<rect x="298" y="50" width="136" height="120" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="366.0" y="117.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">清洗作业</text>
+<text x="676" y="27" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">两条关系指向不同的作业</text>
+<rect x="466" y="50" width="115" height="120" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="523.5" y="117.82" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">单据</text>
+<path d="M586 78 L752 78" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="740,85 752,78 740,71" fill="#844515"/>
+<rect x="615.0" y="62" width="104" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="667" y="85" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">描述</text>
+<path d="M586 144 L752 144" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="740,151 752,144 740,137" fill="#844515"/>
+<rect x="615.0" y="128" width="104" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="667" y="151" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">作为输入</text>
+<rect x="758" y="50" width="136" height="54" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="826.0" y="84.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">清洗作业</text>
+<rect x="758" y="116" width="136" height="54" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="826.0" y="150.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">检验作业</text>
+</g>
+</svg>

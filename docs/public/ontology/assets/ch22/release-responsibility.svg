@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="459" viewBox="0 0 900 459" role="img" aria-labelledby="release-responsibility-title release-responsibility-desc">
+<title id="release-responsibility-title">一次更正留下的不同记录</title>
+<desc id="release-responsibility-desc">源系统 留下 两版原行。审核台 记录 批准和撤回时刻。发布服务 列明 本次所用版本。查询入口 保存 实际给出的答复。执行端 出具 办理回执</desc>
+<rect width="900" height="459" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="14" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">源系统</text>
+<rect x="630" y="14" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">两版原行</text>
+<path d="M275 43 L625 43" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,50 625,43 613,36" fill="#116152"/>
+<rect x="419.0" y="27" width="62" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">留下</text>
+<rect x="12" y="95" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">审核台</text>
+<rect x="630" y="95" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">批准和撤回时刻</text>
+<path d="M275 124 L625 124" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,131 625,124 613,117" fill="#844515"/>
+<rect x="419.0" y="108" width="62" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">记录</text>
+<rect x="12" y="176" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="212.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">发布服务</text>
+<rect x="630" y="176" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="212.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">本次所用版本</text>
+<path d="M275 205 L625 205" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,212 625,205 613,198" fill="#116152"/>
+<rect x="419.0" y="189" width="62" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="212" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">列明</text>
+<rect x="12" y="257" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="293.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">查询入口</text>
+<rect x="630" y="257" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="293.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">实际给出的答复</text>
+<path d="M275 286 L625 286" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,293 625,286 613,279" fill="#844515"/>
+<rect x="419.0" y="270" width="62" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="293" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">保存</text>
+<rect x="12" y="338" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="374.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">执行端</text>
+<rect x="630" y="338" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="374.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">办理回执</text>
+<path d="M275 367 L625 367" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,374 625,367 613,360" fill="#116152"/>
+<rect x="419.0" y="351" width="62" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="374" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">出具</text>
+<text x="450" y="439" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">重算当时应当怎样答，另查原行、审核与发布记录。</text>
+</g>
+</svg>

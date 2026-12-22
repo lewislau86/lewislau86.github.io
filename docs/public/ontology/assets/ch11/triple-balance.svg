@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="349" viewBox="0 0 900 349" role="img" aria-labelledby="triple-balance-title triple-balance-desc"><title id="triple-balance-title">以主语分组核账时，三个修订版贡献的陈述数最多</title><desc id="triple-balance-desc">原图五组分别有九、十二、二十五、十二、六条，共六十四条三元组。</desc><rect width="900" height="349" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">原图 64 条三元组都落在哪些主语上？</text>
+<text x="24" y="86" text-anchor="start" font-size="22" font-weight="700" fill="#203733">项目、人员、规程</text>
+<path d="M279,76 L700,76" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,76 L430.2,76" stroke="#176658" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="85" text-anchor="start" font-size="22" font-weight="700" fill="#203733">9 条</text>
+<text x="24" y="135" text-anchor="start" font-size="22" font-weight="700" fill="#203733">设备与部件</text>
+<path d="M279,125 L700,125" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,125 L480.6,125" stroke="#92501d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="134" text-anchor="start" font-size="22" font-weight="700" fill="#203733">12 条</text>
+<text x="24" y="184" text-anchor="start" font-size="22" font-weight="700" fill="#203733">三个规程版本</text>
+<path d="M279,174 L700,174" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,174 L699,174" stroke="#465b67" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="183" text-anchor="start" font-size="22" font-weight="700" fill="#203733">25 条</text>
+<text x="24" y="233" text-anchor="start" font-size="22" font-weight="700" fill="#203733">两张工单</text>
+<path d="M279,223 L700,223" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,223 L480.6,223" stroke="#176658" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="232" text-anchor="start" font-size="22" font-weight="700" fill="#203733">12 条</text>
+<text x="24" y="282" text-anchor="start" font-size="22" font-weight="700" fill="#203733">一次更换事件</text>
+<path d="M279,272 L700,272" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,272 L379.8,272" stroke="#92501d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="281" text-anchor="start" font-size="22" font-weight="700" fill="#203733">6 条</text>
+<text x="24" y="337" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">每条按自己的主语归入一组。只把一条边的终点改错，分组计数仍可能完全相同。</text>
+</g></svg>

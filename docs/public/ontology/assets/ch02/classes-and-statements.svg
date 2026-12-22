@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="262" viewBox="0 0 820 262" role="img" aria-labelledby="statements-title statements-desc">
+  <title id="statements-title">讲义的两条登记和一条分类公理</title>
+  <desc id="statements-desc">从这份讲义沿实线读到教材，再读到学习资源。虚线直接从讲义指向学习资源，表示推导出的实例关系。另一条实线从讲义指向标题文字。</desc>
+  <defs>
+    <marker id="statement-tip" markerWidth="12" markerHeight="12" refX="11" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#476c62"/>
+    </marker>
+    <marker id="inference-tip" markerWidth="12" markerHeight="12" refX="11" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L12 6 L0 12 Z" fill="#924814"/>
+    </marker>
+  </defs>
+  <rect width="820" height="262" fill="white"/>
+  <g stroke="#447269" stroke-width="2">
+    <rect x="22" y="30" width="174" height="76" rx="10" fill="#fff"/>
+    <rect x="353" y="30" width="128" height="76" rx="10" fill="#e6f1ec"/>
+    <rect x="638" y="30" width="164" height="76" rx="10" fill="#e6f1ec"/>
+    <rect x="8" y="192" width="202" height="62" rx="8" fill="#f7f9f8" stroke="#94aca4"/>
+  </g>
+  <g stroke="#476c62" stroke-width="2.8" fill="none" marker-end="url(#statement-tip)">
+    <path d="M196 68 H350"/>
+    <path d="M481 68 H635"/>
+    <path d="M46 106 V189"/>
+  </g>
+  <path d="M174 106 V139 Q174 151 186 151 H708 Q720 151 720 139 V109" fill="none" stroke="#924814" stroke-width="3" stroke-dasharray="9 5" marker-end="url(#inference-tip)"/>
+  <g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#193b34">
+    <g font-weight="700" font-size="26">
+      <text x="109" y="77">这份讲义</text>
+      <text x="417" y="77">教材</text>
+      <text x="720" y="77">学习资源</text>
+    </g>
+    <g font-size="21" fill="#263e38">
+      <text x="274" y="50">是…的实例</text>
+      <text x="559" y="50">是…的子类</text>
+      <text x="104" y="155">标题是</text>
+      <text x="109" y="231" font-size="24">“统计学讲义”</text>
+    </g>
+    <text x="447" y="191" fill="#854317" font-size="23" font-weight="700">是…的实例</text>
+    <text x="447" y="230" fill="#854317" font-size="21">由上面两步推出</text>
+  </g>
+</svg>

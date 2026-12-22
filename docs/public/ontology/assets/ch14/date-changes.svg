@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="229" viewBox="0 0 900 229" role="img" aria-labelledby="date-changes-title date-changes-desc">
+<title id="date-changes-title">同一天查同一版，删掉不同的截止日</title>
+<desc id="date-changes-desc">原有截止日（3 月），删去哪一天，匹配行数，数量违规数。10 日、20 日，20 日，2 行变 1 行，1 条变 0 条。4 日、10 日，4 日，1 行仍是 1 行，1 条变 0 条</desc>
+<rect width="900" height="229" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="142.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">原有截止日（3 月）</text>
+<text x="356.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">删去哪一天</text>
+<text x="555.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">匹配行数</text>
+<text x="780.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">数量违规数</text>
+<rect x="14" y="49" width="256" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="142.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">10 日、20 日</text>
+<rect x="278" y="49" width="157" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="356.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">20 日</text>
+<rect x="443" y="49" width="224" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="555.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">2 行变 1 行</text>
+<rect x="675" y="49" width="211" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="780.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">1 条变 0 条</text>
+<rect x="14" y="115" width="256" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="142.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">4 日、10 日</text>
+<rect x="278" y="115" width="157" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="356.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">4 日</text>
+<rect x="443" y="115" width="224" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="555.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">1 行仍是 1 行</text>
+<rect x="675" y="115" width="211" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="780.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">1 条变 0 条</text>
+<text x="450" y="213" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">观察日为 3 月 5 日。每次都从该行的原始记录开始。</text>
+</g>
+</svg>

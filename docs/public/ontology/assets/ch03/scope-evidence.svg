@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-labelledby="scope-evidence-title scope-evidence-desc">
+<title id="scope-evidence-title">从设备登记到复核单</title>
+<desc id="scope-evidence-desc">实例查询核对项目设备，模型问题核对主泵的类型和设备与资产的分类公理，行动请求另查部件更换记录、规则与授权以及建单结果。</desc>
+<rect width="900" height="268" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="21" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#435b55">要做的事</text>
+<text x="204" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#435b55">拿主泵来问</text>
+<text x="569" y="34" text-anchor="start" font-size="22" font-weight="700" fill="#435b55">核对时要找什么</text>
+<line x1="14" y1="49" x2="886" y2="49" stroke="#99B4AA" stroke-width="1.5"/>
+<rect x="14" y="62" width="165" height="55" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="96" y="98" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">实例查询</text>
+<text x="204" y="98" text-anchor="start" font-size="22" font-weight="400" fill="#193c38">主泵在本项目的设备名单里吗？</text>
+<text x="569" y="98" text-anchor="start" font-size="20" font-weight="400" fill="#193c38">项目与设备的对应记录</text>
+<rect x="14" y="131" width="165" height="55" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="96" y="167" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">模型问题</text>
+<text x="204" y="167" text-anchor="start" font-size="22" font-weight="400" fill="#193c38">能推出主泵是资产吗？</text>
+<text x="569" y="167" text-anchor="start" font-size="20" font-weight="400" fill="#193c38">设备登记和分类公理</text>
+<rect x="14" y="200" width="165" height="55" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="96" y="236" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">行动请求</text>
+<text x="204" y="236" text-anchor="start" font-size="22" font-weight="400" fill="#193c38">主泵换了部件，请建复核单。</text>
+<text x="569" y="236" text-anchor="start" font-size="20" font-weight="400" fill="#193c38">更换记录、规则、授权和建单结果</text>
+</g>
+</svg>

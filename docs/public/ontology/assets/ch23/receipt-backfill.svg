@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="229" viewBox="0 0 900 229" role="img" aria-labelledby="receipt-backfill-title receipt-backfill-desc">
+<title id="receipt-backfill-title">两次独立的回填练习</title>
+<desc id="receipt-backfill-desc">副本及本地记录，能取得的外部凭据，填入 F17。丙　K17 发往项目 34，只有一条同标题记录，　　　　。戊　K17 发往项目 34，本次调用成功，id 为 901，　　　　</desc>
+<rect width="900" height="229" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="165.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">副本及本地记录</text>
+<text x="510.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">能取得的外部凭据</text>
+<text x="795.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">填入 F17</text>
+<rect x="14" y="49" width="302" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="165.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">丙　K17 发往项目 34</text>
+<rect x="324" y="49" width="372" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="510.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">只有一条同标题记录</text>
+<rect x="704" y="49" width="182" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="795.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">　　　　</text>
+<rect x="14" y="115" width="302" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="165.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">戊　K17 发往项目 34</text>
+<rect x="324" y="115" width="372" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="510.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">本次调用成功，id 为 901</text>
+<rect x="704" y="115" width="182" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="795.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">　　　　</text>
+<text x="450" y="213" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">项目号在发出的请求里，请求键在本地。右栏请按各自的证据填写。</text>
+</g>
+</svg>

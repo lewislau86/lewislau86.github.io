@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 451" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>逐步揭开「甲乙甲甲乙甲」</title>
+<rect x="0" y="0" width="660" height="451" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">逐步揭开「甲乙甲甲乙甲」</text>
+<line x1="79" y1="353.0" x2="612" y2="353.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="359.0" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<line x1="79" y1="306.6" x2="612" y2="306.6" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="312.6" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">1</text>
+<line x1="79" y1="260.2" x2="612" y2="260.2" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="266.2" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">2</text>
+<line x1="79" y1="213.8" x2="612" y2="213.8" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="219.8" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">3</text>
+<line x1="79" y1="167.4" x2="612" y2="167.4" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="173.4" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">4</text>
+<line x1="79" y1="121.0" x2="612" y2="121.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="45" y="127.0" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">5</text>
+<circle cx="85" cy="76" r="6" fill="#2563eb"/>
+<text x="150" y="83" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">已见甲数</text>
+<line x1="79.0" y1="353.0" x2="167.83333333333331" y2="306.6" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="167.83333333333331" y1="306.6" x2="256.66666666666663" y2="306.6" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="256.66666666666663" y1="306.6" x2="345.5" y2="260.2" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="345.5" y1="260.2" x2="434.3333333333333" y2="213.8" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="434.3333333333333" y1="213.8" x2="523.1666666666667" y2="213.8" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="523.1666666666667" y1="213.8" x2="612.0" y2="167.4" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="79.0" cy="353.0" r="6" fill="#2563eb"/>
+<circle cx="167.83333333333331" cy="306.6" r="6" fill="#2563eb"/>
+<circle cx="256.66666666666663" cy="306.6" r="6" fill="#2563eb"/>
+<circle cx="345.5" cy="260.2" r="6" fill="#2563eb"/>
+<circle cx="434.3333333333333" cy="213.8" r="6" fill="#2563eb"/>
+<circle cx="523.1666666666667" cy="213.8" r="6" fill="#2563eb"/>
+<circle cx="612.0" cy="167.4" r="6" fill="#2563eb"/>
+<circle cx="268" cy="76" r="6" fill="#0f766e"/>
+<text x="333" y="83" fill="#0f766e" font-size="19" font-weight="600" text-anchor="middle">终点预测</text>
+<line x1="79.0" y1="185.95999999999998" x2="167.83333333333331" y2="167.4" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="167.83333333333331" y1="167.4" x2="256.66666666666663" y2="195.24" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="256.66666666666663" y1="195.24" x2="345.5" y2="176.68" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="345.5" y1="176.68" x2="434.3333333333333" y2="158.11999999999998" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="434.3333333333333" y1="158.11999999999998" x2="523.1666666666667" y2="185.95999999999998" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="523.1666666666667" y1="185.95999999999998" x2="612.0" y2="167.4" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<circle cx="79.0" cy="185.95999999999998" r="6" fill="#0f766e"/>
+<circle cx="167.83333333333331" cy="167.4" r="6" fill="#0f766e"/>
+<circle cx="256.66666666666663" cy="195.24" r="6" fill="#0f766e"/>
+<circle cx="345.5" cy="176.68" r="6" fill="#0f766e"/>
+<circle cx="434.3333333333333" cy="158.11999999999998" r="6" fill="#0f766e"/>
+<circle cx="523.1666666666667" cy="185.95999999999998" r="6" fill="#0f766e"/>
+<circle cx="612.0" cy="167.4" r="6" fill="#0f766e"/>
+<text x="79.0" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0</text>
+<text x="167.83333333333331" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">1</text>
+<text x="256.66666666666663" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">2</text>
+<text x="345.5" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">3</text>
+<text x="434.3333333333333" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">4</text>
+<text x="523.1666666666667" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">5</text>
+<text x="612.0" y="389" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">6</text>
+<text x="330" y="427" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">步数</text>
+</svg>

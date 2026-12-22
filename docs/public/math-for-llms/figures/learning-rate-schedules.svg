@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 443" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>从线性预热到余弦衰减</title>
+<rect x="0" y="0" width="660" height="443" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">从线性预热到余弦衰减</text>
+<line x1="82.0" y1="344.0" x2="615.0" y2="344.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="350.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<line x1="82.0" y1="284.5" x2="615.0" y2="284.5" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="290.5" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.05</text>
+<line x1="82.0" y1="225.0" x2="615.0" y2="225.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="231.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.1</text>
+<line x1="82.0" y1="165.5" x2="615.0" y2="165.5" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="171.5" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.15</text>
+<line x1="82.0" y1="106.0" x2="615.0" y2="106.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="112.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.2</text>
+<text x="82.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1</text>
+<text x="130.45" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">2</text>
+<text x="178.91" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">3</text>
+<text x="227.36" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">4</text>
+<text x="275.82" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">5</text>
+<text x="324.27" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">6</text>
+<text x="372.73" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">7</text>
+<text x="421.18" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">8</text>
+<text x="469.64" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">9</text>
+<text x="518.09" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">10</text>
+<text x="566.55" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">11</text>
+<text x="615.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">12</text>
+<line x1="233" y1="70" x2="269" y2="70" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="355" y="76" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">学习率</text>
+<line x1="82.0" y1="264.67" x2="130.45" y2="185.33" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="130.45" y1="185.33" x2="178.91" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="178.91" y1="106.0" x2="227.36" y2="112.46" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="227.36" y1="112.46" x2="275.82" y2="131.06" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="275.82" y1="131.06" x2="324.27" y2="159.55" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="324.27" y1="159.55" x2="372.73" y2="194.5" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="372.73" y1="194.5" x2="421.18" y2="231.7" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="421.18" y1="231.7" x2="469.64" y2="266.65" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="469.64" y1="266.65" x2="518.09" y2="295.14" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="518.09" y1="295.14" x2="566.55" y2="313.74" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="566.55" y1="313.74" x2="615.0" y2="320.2" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="82.0" cy="264.67" r="6" fill="#2563eb"/>
+<circle cx="130.45" cy="185.33" r="6" fill="#2563eb"/>
+<circle cx="178.91" cy="106.0" r="6" fill="#2563eb"/>
+<circle cx="227.36" cy="112.46" r="6" fill="#2563eb"/>
+<circle cx="275.82" cy="131.06" r="6" fill="#2563eb"/>
+<circle cx="324.27" cy="159.55" r="6" fill="#2563eb"/>
+<circle cx="372.73" cy="194.5" r="6" fill="#2563eb"/>
+<circle cx="421.18" cy="231.7" r="6" fill="#2563eb"/>
+<circle cx="469.64" cy="266.65" r="6" fill="#2563eb"/>
+<circle cx="518.09" cy="295.14" r="6" fill="#2563eb"/>
+<circle cx="566.55" cy="313.74" r="6" fill="#2563eb"/>
+<circle cx="615.0" cy="320.2" r="6" fill="#2563eb"/>
+<text x="330" y="418" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">横轴为实际更新编号 · 纵轴为本次使用的学习率</text>
+</svg>

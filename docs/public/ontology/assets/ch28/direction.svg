@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="346" viewBox="0 0 900 346" role="img" aria-labelledby="direction-title direction-desc">
+<title id="direction-title">两句同义，一句待核</title>
+<desc id="direction-desc">按两端类型和关系名判断。工单跟踪缺陷，与缺陷被工单跟踪同义。缺陷作跟踪关系的主语时，需要复核。</desc>
+<defs><marker id="direction-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#436b61"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="25" y="30" text-anchor="start" font-size="23" font-weight="700" fill="#233d39">来源写法</text>
+<text x="693" y="30" text-anchor="start" font-size="23" font-weight="700" fill="#233d39">接入决定</text>
+<path d="M25 49 H875" fill="none" stroke="#a8c4b9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="70" width="153" height="60" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="100.5" y="108.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">工单 T8</text>
+<path d="M177,110 L404,110" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#direction-arrow)"/>
+<text x="290.5" y="97" text-anchor="middle" font-size="22" font-weight="500" fill="#355a54">跟踪</text>
+<rect x="405" y="70" width="153" height="60" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="481.5" y="108.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">缺陷 D4</text>
+<path d="M610 77 v46" fill="none" stroke="#b7d0c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="655" y="70" width="222" height="60" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="766" y="108.05" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">保留方向</text>
+<rect x="24" y="164" width="153" height="60" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="100.5" y="202.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">缺陷 D4</text>
+<path d="M177,204 L404,204" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#direction-arrow)"/>
+<text x="290.5" y="191" text-anchor="middle" font-size="22" font-weight="500" fill="#355a54">被工单跟踪</text>
+<rect x="405" y="164" width="153" height="60" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="481.5" y="202.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">工单 T8</text>
+<path d="M610 171 v46" fill="none" stroke="#b7d0c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="655" y="164" width="222" height="60" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="766" y="202.05" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">交换两端</text>
+<rect x="24" y="258" width="153" height="60" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="100.5" y="296.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">缺陷 D4</text>
+<path d="M177,298 L404,298" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#direction-arrow)"/>
+<text x="290.5" y="285" text-anchor="middle" font-size="22" font-weight="500" fill="#355a54">跟踪</text>
+<rect x="405" y="258" width="153" height="60" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="481.5" y="296.05" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">工单 T8</text>
+<path d="M610 265 v46" fill="none" stroke="#b7d0c6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="655" y="258" width="222" height="60" rx="8" fill="#fcf1db" stroke="#d8b98c" stroke-width="1.5"/>
+<text x="766" y="296.05" text-anchor="middle" font-size="23" font-weight="600" fill="#83511c">暂停，核实类型</text>
+</g>
+</svg>

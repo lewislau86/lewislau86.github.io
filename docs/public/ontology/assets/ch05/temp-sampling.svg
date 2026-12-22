@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="252" viewBox="0 0 900 252" role="img" aria-labelledby="temp-sampling-title temp-sampling-desc">
+<title id="temp-sampling-title">两张表里各有一个 9.0</title>
+<desc id="temp-sampling-desc">温标和单位相同。一张表采海水，一张表采机舱空气。甲表另有一个填充值。</desc>
+<rect width="900" height="252" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="10" y="6" width="428" height="185" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="35" y="43" text-anchor="start" font-size="23" font-weight="700" fill="#116152">甲表</text>
+<text x="410" y="43" text-anchor="end" font-size="21" font-weight="400" fill="#193c38">TEMP    ·    ITS-90    ·    摄氏度</text>
+<rect x="23" y="61" width="402" height="48" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="35" y="93" text-anchor="start" font-size="21" font-weight="400" fill="#435b55">采样对象</text>
+<text x="290" y="94" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">海水</text>
+<text x="35" y="157" text-anchor="start" font-size="21" font-weight="400" fill="#435b55">原始记录</text>
+<rect x="165" y="123" width="119" height="50" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="224.5" y="156.16" text-anchor="middle" font-size="24" font-weight="700" fill="#193c38">9.0</text>
+<rect x="297" y="123" width="119" height="50" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="356.5" y="156.16" text-anchor="middle" font-size="24" font-weight="700" fill="#193c38">99999</text>
+<rect x="461" y="6" width="428" height="185" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="486" y="43" text-anchor="start" font-size="23" font-weight="700" fill="#844515">乙表</text>
+<text x="861" y="43" text-anchor="end" font-size="21" font-weight="400" fill="#193c38">TEMP    ·    ITS-90    ·    摄氏度</text>
+<rect x="474" y="61" width="402" height="48" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="486" y="93" text-anchor="start" font-size="21" font-weight="400" fill="#435b55">采样对象</text>
+<text x="741" y="94" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">机舱空气</text>
+<text x="486" y="157" text-anchor="start" font-size="21" font-weight="400" fill="#435b55">原始记录</text>
+<rect x="616" y="123" width="119" height="50" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="675.5" y="156.16" text-anchor="middle" font-size="24" font-weight="700" fill="#193c38">9.0</text>
+<text x="450" y="232" text-anchor="middle" font-size="22" font-weight="400" fill="#435b55">甲表的变量说明写明，99999 是缺少读数时所填的数。</text>
+</g>
+</svg>

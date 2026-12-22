@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="229" viewBox="0 0 900 229" role="img" aria-labelledby="history-pairs-title history-pairs-desc">
+<title id="history-pairs-title">同一张工单的两种可能历史</title>
+<desc id="history-pairs-desc">历史，前段，含周三，后段，含周五，只看人名。一，甲，乙，甲、乙。二，乙，甲，甲、乙</desc>
+<rect width="900" height="229" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="79.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">历史</text>
+<text x="268.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">前段，含周三</text>
+<text x="508.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">后段，含周五</text>
+<text x="759.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">只看人名</text>
+<rect x="14" y="49" width="130" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="79.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">一</text>
+<rect x="152" y="49" width="232" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="268.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">甲</text>
+<rect x="392" y="49" width="232" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="508.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">乙</text>
+<rect x="632" y="49" width="254" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">甲、乙</text>
+<rect x="14" y="115" width="130" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="79.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">二</text>
+<rect x="152" y="115" width="232" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="268.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">乙</text>
+<rect x="392" y="115" width="232" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="508.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">甲</text>
+<rect x="632" y="115" width="254" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">甲、乙</text>
+<text x="450" y="213" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">前段和后段的分界都在周四零时。</text>
+</g>
+</svg>

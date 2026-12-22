@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 344" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>跳过填充后的平均交叉熵</title>
+<rect x="0" y="0" width="660" height="344" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="700" text-anchor="middle">每个有效目标记一次损失</text>
+<text x="65" y="116" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">序列 1</text>
+<rect x="123" y="62" width="162" height="94" rx="7" fill="#dbeafe"/>
+<text x="204" y="98" fill="#1d4ed8" font-size="21" font-weight="700" text-anchor="middle">甲</text>
+<text x="204" y="134" fill="#1d4ed8" font-size="20" font-weight="500" text-anchor="middle">0.2231</text>
+<rect x="299" y="62" width="162" height="94" rx="7" fill="#dbeafe"/>
+<text x="380" y="98" fill="#1d4ed8" font-size="21" font-weight="700" text-anchor="middle">甲</text>
+<text x="380" y="134" fill="#1d4ed8" font-size="20" font-weight="500" text-anchor="middle">0.2231</text>
+<rect x="475" y="62" width="162" height="94" rx="7" fill="#ccfbf1"/>
+<text x="556" y="98" fill="#0f766e" font-size="21" font-weight="700" text-anchor="middle">乙</text>
+<text x="556" y="134" fill="#0f766e" font-size="20" font-weight="500" text-anchor="middle">1.6094</text>
+<text x="65" y="225" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">序列 2</text>
+<rect x="123" y="171" width="162" height="94" rx="7" fill="#ccfbf1"/>
+<text x="204" y="207" fill="#0f766e" font-size="21" font-weight="700" text-anchor="middle">乙</text>
+<text x="204" y="243" fill="#0f766e" font-size="20" font-weight="500" text-anchor="middle">1.6094</text>
+<rect x="299" y="171" width="162" height="94" rx="7" fill="#e2e8f0"/>
+<text x="380" y="207" fill="#475569" font-size="21" font-weight="700" text-anchor="middle">填充</text>
+<text x="380" y="243" fill="#475569" font-size="20" font-weight="500" text-anchor="middle">跳过</text>
+<rect x="475" y="171" width="162" height="94" rx="7" fill="#e2e8f0"/>
+<text x="556" y="207" fill="#475569" font-size="21" font-weight="700" text-anchor="middle">填充</text>
+<text x="556" y="243" fill="#475569" font-size="20" font-weight="500" text-anchor="middle">跳过</text>
+<text x="330" y="312" fill="#1e293b" font-size="20" font-weight="600" text-anchor="middle">总损失 3.6652 ÷ 4 个目标 = 0.9163 nat</text>
+</svg>

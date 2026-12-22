@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="251" viewBox="0 0 900 251" role="img" aria-labelledby="withdrawal-delay-title withdrawal-delay-desc"><title id="withdrawal-delay-title">从同一撤回时刻起算，旧内容在三个入口先后消失</title><desc id="withdrawal-delay-desc">从十四时起，图入口两分钟、索引七分钟、前端缓存十分钟后停止返回旧内容。</desc><rect width="900" height="251" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">哪一个入口最后停止返回旧内容？</text>
+<text x="24" y="86" text-anchor="start" font-size="22" font-weight="700" fill="#203733">图入口</text>
+<path d="M279,76 L700,76" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,76 L363,76" stroke="#176658" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="85" text-anchor="start" font-size="22" font-weight="700" fill="#203733">2 分钟</text>
+<text x="24" y="135" text-anchor="start" font-size="22" font-weight="700" fill="#203733">索引入口</text>
+<path d="M279,125 L700,125" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,125 L573,125" stroke="#92501d" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="134" text-anchor="start" font-size="22" font-weight="700" fill="#203733">7 分钟</text>
+<text x="24" y="184" text-anchor="start" font-size="22" font-weight="700" fill="#203733">前端缓存入口</text>
+<path d="M279,174 L700,174" stroke="#e6eee9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M279,174 L699,174" stroke="#465b67" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="735" y="183" text-anchor="start" font-size="22" font-weight="700" fill="#203733">10 分钟</text>
+<text x="24" y="239" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">三段都从 14:00 起算。前端 14:06 取旧索引生成了可用到 14:10 的答案。</text>
+</g></svg>

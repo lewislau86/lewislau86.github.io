@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="229" viewBox="0 0 900 229" role="img" aria-labelledby="two-histories-title two-histories-desc">
+<title id="two-histories-title">借出的早晚会改变晚八点的答案</title>
+<desc id="two-histories-desc">借出时刻，周一 17:00，周一 20:00，周二 09:00。周一 18:00，在库，外借，外借。周二 08:00，在库，在库，外借</desc>
+<rect width="900" height="229" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="121.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">借出时刻</text>
+<text x="341.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">周一 17:00</text>
+<text x="560.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">周一 20:00</text>
+<text x="780.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">周二 09:00</text>
+<rect x="14" y="49" width="214" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="121.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">周一 18:00</text>
+<rect x="236" y="49" width="210" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="341.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">在库</text>
+<rect x="454" y="49" width="212" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="560.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">外借</text>
+<rect x="674" y="49" width="212" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="780.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">外借</text>
+<rect x="14" y="115" width="214" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="121.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">周二 08:00</text>
+<rect x="236" y="115" width="210" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="341.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">在库</text>
+<rect x="454" y="115" width="212" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="560.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">在库</text>
+<rect x="674" y="115" width="212" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="780.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">外借</text>
+<text x="450" y="213" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">两次盘点都在两端。中间那一格是按各自的事件推算的。</text>
+</g>
+</svg>

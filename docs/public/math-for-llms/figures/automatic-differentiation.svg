@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 382" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>前向传播方向导数，反向累加梯度</title>
+<rect x="0" y="0" width="660" height="382" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">同一段计算，两种求导顺序</text>
+<text x="330" y="88" fill="#2563eb" font-size="21" font-weight="600" text-anchor="middle">前向 · 送入一个方向</text>
+<rect x="26" y="110" width="180" height="88" rx="7" fill="#2563eb"/>
+<text x="116" y="143" fill="white" font-size="19" font-weight="500" text-anchor="middle">输入方向</text>
+<text x="116" y="178" fill="white" font-size="20" font-weight="600" text-anchor="middle">(1, 0)</text>
+<rect x="240" y="110" width="180" height="88" rx="7" fill="#2563eb"/>
+<text x="330" y="143" fill="white" font-size="19" font-weight="500" text-anchor="middle">分差变化率</text>
+<text x="330" y="178" fill="white" font-size="20" font-weight="600" text-anchor="middle">2</text>
+<text x="223" y="162" fill="#2563eb" font-size="25" font-weight="600" text-anchor="middle">→</text>
+<rect x="454" y="110" width="180" height="88" rx="7" fill="#2563eb"/>
+<text x="544" y="143" fill="white" font-size="19" font-weight="500" text-anchor="middle">损失变化率</text>
+<text x="544" y="178" fill="white" font-size="20" font-weight="600" text-anchor="middle">0.462117</text>
+<text x="437" y="162" fill="#2563eb" font-size="25" font-weight="600" text-anchor="middle">→</text>
+<text x="330" y="244" fill="#0f766e" font-size="21" font-weight="600" text-anchor="middle">反向 · 收集全部偏导</text>
+<rect x="26" y="266" width="180" height="88" rx="7" fill="#0f766e"/>
+<text x="116" y="299" fill="white" font-size="19" font-weight="500" text-anchor="middle">权重与偏置</text>
+<text x="116" y="334" fill="white" font-size="20" font-weight="600" text-anchor="middle">0.4621, 0.2311</text>
+<rect x="240" y="266" width="180" height="88" rx="7" fill="#0f766e"/>
+<text x="330" y="299" fill="white" font-size="19" font-weight="500" text-anchor="middle">分差梯度</text>
+<text x="330" y="334" fill="white" font-size="20" font-weight="600" text-anchor="middle">0.231059</text>
+<text x="223" y="318" fill="#0f766e" font-size="25" font-weight="600" text-anchor="middle">←</text>
+<rect x="454" y="266" width="180" height="88" rx="7" fill="#0f766e"/>
+<text x="544" y="299" fill="white" font-size="19" font-weight="500" text-anchor="middle">损失种子</text>
+<text x="544" y="334" fill="white" font-size="20" font-weight="600" text-anchor="middle">1</text>
+<text x="437" y="318" fill="#0f766e" font-size="25" font-weight="600" text-anchor="middle">←</text>
+</svg>

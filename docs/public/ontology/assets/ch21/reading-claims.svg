@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="295" viewBox="0 0 900 295" role="img" aria-labelledby="reading-claims-title reading-claims-desc">
+<title id="reading-claims-title">同一条读数能用来做什么</title>
+<desc id="reading-claims-desc">使用者想知道，还需核对，可交给下一人。读数是多少，测点、时间和单位，带来源的记录。为什么升高，两种预测和独立测量，仍相容的解释。检查任务建好了吗，任务范围、授权和回执，已建任务的编号</desc>
+<rect width="900" height="295" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="143.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">使用者想知道</text>
+<text x="445.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">还需核对</text>
+<text x="752.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">可交给下一人</text>
+<rect x="14" y="49" width="259" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="143.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">读数是多少</text>
+<rect x="281" y="49" width="329" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="445.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">测点、时间和单位</text>
+<rect x="618" y="49" width="268" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="752.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">带来源的记录</text>
+<rect x="14" y="115" width="259" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="143.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">为什么升高</text>
+<rect x="281" y="115" width="329" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="445.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">两种预测和独立测量</text>
+<rect x="618" y="115" width="268" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="752.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">仍相容的解释</text>
+<rect x="14" y="181" width="259" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="143.5" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">检查任务建好了吗</text>
+<rect x="281" y="181" width="329" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="445.5" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">任务范围、授权和回执</text>
+<rect x="618" y="181" width="268" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="752.0" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">已建任务的编号</text>
+<text x="450" y="279" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">一个解释被排除，不能据此推定检查任务已经建好。</text>
+</g>
+</svg>

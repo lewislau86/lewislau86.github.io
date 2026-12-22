@@ -104,6 +104,116 @@ pageClass: math-book
 | radius of convergence | 收敛半径 | 距展开中心小于该半径时幂级数绝对收敛，端点另判 |
 | Taylor polynomial / remainder | 泰勒多项式 / 余项 | $n$ 阶保留到 $n$ 次项，余项是函数值减去多项式值 |
 
+## 第 5 章的多元微积分
+
+第 5 章默认把梯度写成列向量。对 $F:\mathbb R^n\to\mathbb R^m$，雅可比矩阵有 $m$ 行、$n$ 列。符号上方的点表示沿给定输入方向的变化率，横线表示标量目标对该变量的梯度。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| partial derivative / gradient | 偏导数 $\partial_i f$ / 梯度 $\nabla f$ | 固定其他坐标求导，再按输入顺序排成一列 |
+| directional derivative | 方向导数 $D_v f$ | 可微时等于 $\nabla f^\top v$，比较单位距离的变化时取单位向量 |
+| Jacobian / Hessian | 雅可比矩阵 $J_F$ / 海森矩阵 $H_f$ | 分别对向量输出和标量函数的梯度求导 |
+| JVP / VJP | 雅可比向量积 / 向量雅可比积 | 输入方向向前传 $Jv$，输出权重向后传 $J^\top u$ |
+| Hessian-vector product | 海森向量积（HVP） | $H_f v$ 是梯度沿 $v$ 的变化率 |
+| backpropagation | 反向传播 | 沿每条边乘局部导数，在共享节点累加 |
+| stationary point / saddle point | 驻点 / 鞍点 | 梯度为零只说明驻点，鞍点附近既有更高值又有更低值 |
+| Lagrange multiplier | 拉格朗日乘子 | 等式乘子不限符号，不等式乘子配合约束方向确定符号 |
+| complementary slackness | 互补松弛 | 不等式有严格余量时，对应乘子为零 |
+| automatic differentiation / dual number | 自动微分 / 双数 | 按基础运算组合导数，双数把函数值和一个切向量放在一起 |
+
+## 第 6 章的概率论
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| sample space / event | 样本空间 $\Omega$ / 事件 | 完整结果的集合 / 其中可赋予概率的子集 |
+| conditional probability | 条件概率 $P(A\mid B)$ | 已知 $B$ 后重新计算 $A$ 的概率 |
+| prior / likelihood / posterior | 先验 / 似然 / 后验 | 更新前的分布、给定参数时观测数据的可能性、更新后的分布 |
+| PMF / PDF / CDF | 概率质量函数 / 概率密度函数 / 累计分布函数 | 分别读单点质量、单位区间长度上的密度和不超过阈值的概率 |
+| joint / marginal | 联合分布 / 边缘分布 | 保留多个变量的组合 / 消去其他变量 |
+| expectation / moment | 期望 / 矩 | 按概率加权，原点矩和中心矩的参照点不同 |
+| covariance | 协方差 | 两个变量偏离各自均值的乘积的期望 |
+| concentration inequality | 集中不等式 | 在指定假设下给偏差超过阈值的概率定上界 |
+| filtration / martingale | 滤过 / 鞅 | 逐步积累的信息 / 下一步条件期望等于当前值的可积适应过程 |
+| stopping time | 停时 | 只靠截至目前的信息就能判断是否已经停止 |
+| transition matrix | 转移矩阵 $P$ | 本章用行分布右乘，每行和为 1 |
+| stationary distribution | 平稳分布 $\pi$ | 满足 $\pi P=\pi$ 的概率分布 |
+| total variation distance | 总变差距离 | 有限状态下为两分布各项绝对差之和的一半 |
+
+## 第 7 章的统计学
+
+在重采样实验中，$p$ 表示重置前缀后首位为甲的概率，$K$ 表示随机计数，$k$ 表示已经观测到的次数。检验中的 p 值和参数 $p$ 分开书写。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| empirical CDF / quantile | 经验累积分布函数 / 分位数 | 先数不超过阈值的比例，反过来查阈值时注明插值规则 |
+| interquartile range / MAD | 四分位距 / 绝对中位差 | 描述样本中央一半的跨度，或到中位数的典型距离 |
+| estimator / estimate | 估计量 / 估计值 | 前者是抽样规则下的随机变量，后者是本次代入的数值 |
+| bias / mean squared error | 偏差 / 均方误差（MSE） | 估计量的均方误差等于方差加偏差平方 |
+| likelihood / score | 似然 / 得分函数 | 固定数据比较参数，对数似然的参数导数称为得分 |
+| confidence interval / credible interval | 置信区间 / 可信区间 | 前者查重复抽样覆盖率，后者查后验概率质量 |
+| rejection region / power | 拒绝域 / 功效 | 先确定拒绝规则，再计算给定备择下的拒绝概率 |
+| prior / posterior / evidence | 先验 / 后验 / 证据 | 用似然更新先验，按先验平均似然得到证据 |
+| posterior predictive | 后验预测 | 对给定参数的未来分布按参数后验取平均 |
+| ACF / PACF | 自相关函数 / 偏自相关函数 | 后者先去除中间滞后项的线性解释 |
+| rolling origin | 滚动预测起点 | 每次只用预测时已经可见的数据拟合 |
+| ordinary least squares | 普通最小二乘（OLS） | 以残差平方和最小为目标，本章残差取观测减拟合 |
+| leverage / Cook's distance | 杠杆值 / Cook 距离 | 前者看输入位置，后者看删去一点对整组拟合值的影响 |
+
+## 第 8 章的优化方法
+
+本章用 $k$ 记录已完成的更新次数。学习率写作 $\eta$，曲率上界写作 $L$。正则化系数与约束乘子都常写作 $\lambda$，需要结合目标函数判断它是预先选择的量，还是求解时得到的量。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| strong convexity / smoothness | 强凸性 / 光滑性 | 前者给出相对切平面的二次下界，后者给出二次上界 |
+| gradient descent / line search | 梯度下降 / 线搜索 | 先定方向，再沿该方向选步长 |
+| Newton decrement | 牛顿减量 $\delta$ | 正定二次模型中，完整牛顿步的预测下降为 $\delta^2/2$ |
+| Hessian-vector product | 海森矩阵向量积（HVP） | 计算 $Hv$，可以避免显式构造整个矩阵 |
+| complementary slackness | 互补松弛 | 最优性条件中，不等式乘子与对应约束的松弛量乘积为零 |
+| excess risk | 超额风险 | 当前风险减去同一目标下可达到的最小风险 |
+| loss landscape / saddle point | 损失景观 / 鞍点 | 在鞍点的任意邻域内都能找到更高与更低的函数值 |
+| bias correction | 偏差修正 | Adam 中补偿从零初始化产生的权重和不足 |
+| soft thresholding | 软阈值 | 将绝对值减去阈值，最低降到零，再恢复原符号 |
+| decoupled weight decay | 解耦权重衰减 | 将参数衰减与自适应梯度缩放分开处理 |
+| hyperparameter / search space | 超参数 / 搜索空间 | 用验证成绩比较训练配置，保留独立测试集 |
+| warmup / cosine decay | 预热 / 余弦衰减 | 按约定的训练进度先提高学习率，再沿半个余弦周期降低 |
+
+## 第 9 章的信息论
+
+第 9.1–9.3 节讨论编码时主要用 $\log_2$，第 9.4–9.5 节训练损失与求导用 $\ln$。一比特等于 $\ln 2$ 奈特。比较数值时，同时核对对数底、抽样来源和平均时的分母。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| self-information / entropy | 自信息 / 熵 $H(X)$ | 前者给一次结果计分，后者按该分布平均 |
+| conditional entropy | 条件熵 $H(Y\mid X)$ | 按上文出现概率加权各行的熵 |
+| entropy rate | 熵率 | 长序列的联合熵除以长度后取极限 |
+| KL divergence | KL 散度 $D(P\Vert Q)$ | 从 $P$ 抽样，用 $Q$ 预测时的平均额外代价 |
+| pointwise mutual information | 逐点互信息（PMI） | 单次共现概率与独立基准之比的对数 |
+| mutual information | 互信息 $I(X;Y)$ | 知道一个变量后，另一个变量的熵平均减少多少 |
+| cross-entropy | 交叉熵 $H(P,Q)$ | 按目标分布平均模型的负对数概率 |
+| perplexity | 困惑度（PPL） | 有效目标概率几何平均的倒数 |
+| score function | 得分函数 $s_\theta$ | 对数似然对参数的梯度，注意与对输入求导区分 |
+| Fisher information | 费舍尔信息 $F$ | 当前模型下得分外积的期望，刻画局部 KL 的曲率 |
+| natural gradient | 自然梯度 | 根据分布的局部变化尺度调整参数方向 |
+
+## 第 10 章的数值方法
+
+看误差前先问参照是什么。[浮点运算](./floating-point-arithmetic.md#bits)比较精确值和存储值，[线性方程组](./numerical-linear-algebra.md#error)区分输入和解的偏差，[自适应积分](./numerical-integration.md#adaptive)还要区分算法的误差估计与事后测得的真实误差。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| unit roundoff | 单位舍入误差 $u$ | 二进制舍入到最近值时，取 1 与其后继数间距的一半 |
+| compensated summation | 补偿求和 | 把本次加法中丢失的低位信息带到下一次 |
+| condition number | 条件数 $\kappa$ | 衡量输入的相对扰动能把输出的相对变化放大多少 |
+| forward / backward error | 前向误差 / 后向误差 | 前者看解偏了多少，后者问最少改动多少输入才能使这个解精确成立 |
+| QR factorization | QR 分解 | 用列正交归一的 $Q$ 和上三角的 $R$ 解满列秩最小二乘问题 |
+| finite difference | 有限差分 | 用邻近点的函数值估算导数，间距过小会放大舍入误差 |
+| Wolfe conditions | 沃尔夫条件 | 线搜索时同时检查函数值下降幅度和沿搜索方向的斜率 |
+| barycentric formula | 重心插值公式 | 预先计算节点权重，在多个位置求同一插值多项式的值 |
+| natural cubic spline | 自然三次样条 | 分段使用三次多项式，内部接点处一、二阶导数连续，两端二阶导数为零 |
+| extrapolation | 外推 | 利用不同步长下的结果，消去误差展开中的首项 |
+| quadrature | 数值求积 | 用有限组节点和权重近似定积分 |
+
 ## 数值表示
 
 | 英文 | 译名 | 容易混淆的地方 |

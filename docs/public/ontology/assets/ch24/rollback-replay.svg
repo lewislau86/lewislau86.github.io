@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="314" viewBox="0 0 900 314" role="img" aria-labelledby="rollback-replay-title rollback-replay-desc"><title id="rollback-replay-title">核对 09:11 的回退名单须同时看到被撤回的 B 和新获准的 C、D</title><desc id="rollback-replay-desc">只回旧副本多 B 少 C、D；只补两笔批准仍多 B；顺序重放能得到 A、C、D；若 D 不可转换则 A、C 恢复而 D 待核。</desc><rect width="900" height="314" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">09:11 回退时，对照正确名单 A、C、D</text>
+<text x="383.75" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">旧读端可确认</text>
+<text x="711.25" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">差别</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="22" font-weight="700" fill="#203733">仅 09:00 副本</text>
+<rect x="223" y="93" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="118" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">A、B</text>
+<rect x="550.5" y="93" width="321.5" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">多 B，少 C、D</text>
+<text x="25" y="165" text-anchor="start" font-size="22" font-weight="700" fill="#203733">仅补两笔批准</text>
+<rect x="223" y="140" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="165" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">A、B、C、D</text>
+<rect x="550.5" y="140" width="321.5" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">多 B</text>
+<text x="25" y="212" text-anchor="start" font-size="22" font-weight="700" fill="#203733">按序重放全部变更</text>
+<rect x="223" y="187" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">A、C、D</text>
+<rect x="550.5" y="187" width="321.5" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">相符</text>
+<text x="25" y="259" text-anchor="start" font-size="22" font-weight="700" fill="#203733">D 无法按旧规转换</text>
+<rect x="223" y="234" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="259" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">A、C</text>
+<rect x="550.5" y="234" width="321.5" height="36" rx="4" fill="#edf1f3" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="259" text-anchor="middle" font-size="21" font-weight="700" fill="#465b67">D 另列待核</text>
+<text x="25" y="299" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">前提不同的末行保留了 D 的待核状态。</text>
+</g></svg>

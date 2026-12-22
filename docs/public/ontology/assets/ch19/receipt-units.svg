@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="361" viewBox="0 0 900 361" role="img" aria-labelledby="receipt-units-title receipt-units-desc"><title id="receipt-units-title">同一账本可以按不同凭据计数</title><desc id="receipt-units-desc">左列列出业务意图、新任务、新通知、送达确认和已确认人工完成。中列给出各自的计数凭据，右列五格留给读者填写。</desc><rect width="900" height="361" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">同一账本截至 10:00，各能确认多少？</text>
+<text x="383.75" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">计数依据</text>
+<text x="711.25" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">自己填写数量</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="22" font-weight="700" fill="#203733">业务意图</text>
+<rect x="223" y="93" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="118" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">不同业务请求键</text>
+<rect x="550.5" y="93" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="118" text-anchor="middle" font-size="21" font-weight="400" fill="#203733"> </text>
+<text x="25" y="165" text-anchor="start" font-size="22" font-weight="700" fill="#203733">新任务</text>
+<rect x="223" y="140" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="165" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">新建的目标任务号</text>
+<rect x="550.5" y="140" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="165" text-anchor="middle" font-size="21" font-weight="400" fill="#203733"> </text>
+<text x="25" y="212" text-anchor="start" font-size="22" font-weight="700" fill="#203733">新通知</text>
+<rect x="223" y="187" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="212" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">新登记的消息标识</text>
+<rect x="550.5" y="187" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="212" text-anchor="middle" font-size="21" font-weight="400" fill="#203733"> </text>
+<text x="25" y="259" text-anchor="start" font-size="22" font-weight="700" fill="#203733">送达确认</text>
+<rect x="223" y="234" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="259" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">可回连消息的送达凭据</text>
+<rect x="550.5" y="234" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="259" text-anchor="middle" font-size="21" font-weight="400" fill="#203733"> </text>
+<text x="25" y="306" text-anchor="start" font-size="22" font-weight="700" fill="#203733">已确认人工完成</text>
+<rect x="223" y="281" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="383.75" y="306" text-anchor="middle" font-size="21" font-weight="400" fill="#203733">人工处理决定</text>
+<rect x="550.5" y="281" width="321.5" height="36" rx="4" fill="#f5f7f4" stroke="none" stroke-width="1.7"/>
+<text x="711.25" y="306" text-anchor="middle" font-size="21" font-weight="400" fill="#203733"> </text>
+<text x="25" y="346" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">先圈出每类凭据。遇到重复读取同一项的记录，应该怎样计数？</text>
+</g></svg>

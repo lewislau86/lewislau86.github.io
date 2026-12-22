@@ -488,6 +488,568 @@ def series_error(d):
     return svg('低阶近似的误差可能先增大，随后迅速缩小', 457, parts)
 
 
+def gradient_steps(d):
+    base = d['base']
+    x = lambda value: 155 + 2400*(value-.25)
+    parts = [label(330, 38, '走同样长的一步，损失落在哪里？', 23, weight=650),
+             label(x(base), 82, f'起点 {base:.4f}', 19),
+             segment((x(base), 95), (x(base), 338), dashed=True)]
+    for i, (name, _, _, slope, value) in enumerate(d['directions']):
+        y = 118 + i*50
+        color = '#0f766e' if slope < 0 else '#b45309' if slope > 0 else '#2563eb'
+        parts += [label(76, y+7, name), segment((154, y), (493, y), '#e2e8f0'),
+                  segment((x(base), y), (x(value), y), color, 5), point((x(value), y), color),
+                  label(573, y+7, f'{value:.6f}', 20, color, 600)]
+    parts.append(label(330, 375, '向左损失降低 · 向右损失升高', 19))
+    return svg('沿五个单位方向各走一步后的损失', 404, parts)
+
+
+def derivative_tables(d):
+    parts = [label(330, 38, '输入相同，输出不同', 23, weight=650)]
+    for offset, key, title, names, note in [
+            (0, 'J', 'J · 概率的变化', ['甲', '乙'], '每一列的和为零'),
+            (320, 'H', 'H · 梯度的变化', ['∂w', '∂b'], '两个混合偏导相等')]:
+        parts += [label(offset+170, 86, title, 21, weight=600),
+                  label(offset+170, 295, note, 19)]
+        for i, row in enumerate(d[key]):
+            y = 141+62*i
+            parts += [label(offset+46, y+34, names[i]), label(offset+126+116*i, 127, ['w', 'b'][i])]
+            for j, value in enumerate(row):
+                color = ('#2563eb' if i == 0 else '#b45309') if key == 'J' else (
+                    '#0f766e' if i != j else '#475569')
+                x = offset + 71 + 116*j
+                parts += [rect(x, y, 110, 54, color), label(x+55, y+34, f'{value:.5f}', 19, 'white', 600)]
+    return svg('概率的雅可比矩阵与损失的海森矩阵', 325, parts)
+
+
+def backward_branches(d):
+    parts = [label(330, 36, '沿两条支路回传到同一个分差', 23, weight=650),
+             rect(198, 58, 264, 48, '#e2e8f0'), label(330, 90, '均值的起始梯度为 1', 20)]
+    for i, (name, branch, color, param, grad) in enumerate([
+            ('甲', d['from_a'], '#b45309', '权重', d['dw']),
+            ('乙', d['from_b'], '#2563eb', '偏置', d['db'])]):
+        x = 168 + i*324
+        parts += [segment((330, 106), (x, 154), color, 3),
+                  rect(x-128, 154, 256, 55, color),
+                  label(x, 189, f'{name} 贡献 {branch:+.6f}', 21, 'white', 600),
+                  segment((x, 209), (330, 262), color, 3),
+                  segment((330, 316), (x, 370), '#0f766e', 3),
+                  rect(x-128, 370, 256, 54, '#ccfbf1'),
+                  label(x, 405, f'{param}梯度 {grad:.6f}', 20, '#0f766e', 600)]
+    parts += [rect(189, 262, 282, 54, '#0f766e'),
+              label(330, 297, f"分差梯度 {d['dg']:.6f}", 21, 'white', 600),
+              label(330, 245, '相加', 17), label(172, 343, '× 2'), label(488, 343, '× 1')]
+    return svg('共享分差先收齐两条贡献，再传给两个参数', 448, parts)
+
+
+def value_bound(d):
+    xy = lambda c, value: (300+206*c, 330-420*(value-.65))
+    c, _, _, slope, value = d['cases'][-2]
+    parts = [label(330, 37, '分差下界如何影响最小代价？', 23, weight=650),
+             label(298, 86, f'下界 {c:g} 处的斜率为 {slope:.6f}', 20, '#b45309', 600)]
+    for v in [.7, .8, .9, 1, 1.1, 1.2]:
+        parts += [segment(xy(-1, v), xy(1.5, v), '#e2e8f0'), label(53, xy(0, v)[1]+6, f'{v:.1f}', 17)]
+    parts += [curve(xy, d['optimum'], -1, 1.5),
+              segment(xy(c, value), xy(c, .65), dashed=True),
+              segment(xy(.5, value-.5*slope), xy(1.5, value+.5*slope), '#b45309', 3)]
+    for bound, _, _, _, v in d['cases']:
+        parts += [point(xy(bound, v), '#b45309' if bound == c else '#2563eb'),
+                  label(xy(bound, v)[0], 359, f'{bound:g}')]
+    parts.append(label(330, 401, '横轴为分差下界 · 纵轴为最小目标值', 19))
+    return svg('下界为正时，最小目标值随下界增加', 430, parts)
+
+
+def ad_modes(d):
+    parts = [label(330, 38, '同一段计算，两种求导顺序', 23, weight=650)]
+    for i, (name, color, arrow, values) in enumerate([
+            ('前向 · 送入一个方向', '#2563eb', '→',
+             [('输入方向', str(d['seeds'][0])), ('分差变化率', str(2*d['seeds'][0][0]+d['seeds'][0][1])), ('损失变化率', f"{d['forward'][0]:.6f}")]),
+            ('反向 · 收集全部偏导', '#0f766e', '←',
+             [('权重与偏置', f"{d['w'].grad:.4f}, {d['b'].grad:.4f}"),
+              ('分差梯度', f"{d['b'].grad:.6f}"), ('损失种子', f"{d['result'].grad:g}")])]):
+        y = 110 + 156*i
+        parts.append(label(330, y-22, name, 21, color, 600))
+        for j, (key, val) in enumerate(values):
+            x = 116 + 214*j
+            parts += [rect(x-90, y, 180, 88, color), label(x, y+33, key, 19, 'white'),
+                      label(x, y+68, val, 20, 'white', 600)]
+            if j:
+                parts.append(label(x-107, y+52, arrow, 25, color, 600))
+    return svg('前向传播方向导数，反向累加梯度', 382, parts)
+
+
+def count_steps(d):
+    parts = [label(330, 38, '甲的个数  ·  从单格概率到累计概率', 23, weight=650),
+             label(146, 84, '计数与概率质量', 20, '#2563eb', 600),
+             label(461, 84, '累计分布 F(x)', 20, '#0f766e', 600)]
+    for k, mass in enumerate(d['mass']):
+        y = 114 + 69*k
+        parts += [rect(30, y, 232, 55, '#dbeafe'), label(77, y+35, f'{k} 次'),
+                  label(181, y+35, str(mass), 22, '#2563eb', 650)]
+    xy = lambda x, y: (359+108*x, 310-178*float(y))
+    parts += [segment(xy(-0.4, 0), xy(2.5, 0)), segment(xy(-0.4, 0), xy(0, 0), '#0f766e', 4)]
+    for k in range(3):
+        val = d['cdf'](k)
+        x, y = xy(k, val)
+        parts += [segment(xy(k, d['cdf'](k-1)), (x, y), dashed=True),
+                  segment((x, y), xy(min(k+1, 2.5), val), '#0f766e', 4),
+                  f'<circle cx="{x}" cy="{xy(k, d["cdf"](k-1))[1]}" r="5" fill="#f8fafc" stroke="#0f766e" stroke-width="2"/>',
+                  point((x, y), '#0f766e'), label(x+36, y-14, str(val), 19, '#0f766e', 600),
+                  label(x, 340, str(k))]
+    parts.append(label(330, 386, '甲乙与乙甲都计一次，落在同一个台阶上', 20))
+    return svg('计数的概率质量和累计分布', 414, parts)
+
+
+def binomial_bars(d):
+    parts = [label(330, 38, f"独立重采样 {d['n']} 次  ·  每次甲的概率为 {d['p']}", 23, weight=650),
+             segment((39, 300), (621, 300))]
+    for k, p in enumerate(d['counts']):
+        x, h = 100+115*k, p*540
+        color = '#0f766e' if abs(p-max(d['counts'])) < 1e-12 else '#2563eb'
+        parts += [rect(x-37, 300-h, 74, h, color), label(x, 284-h, f'{p:.4f}', 21, color, 600),
+                  label(x, 335, f'{k} 次')]
+    parts.append(label(330, 386, '柱高表示出现对应次数的所有顺序的概率之和', 19))
+    return svg('甲出现的次数与概率', 414, parts)
+
+
+def joint_tables(d):
+    parts = [label(330, 38, '行看首位，列看末位  ·  相同边缘下的两张表', 22, weight=650)]
+    for left, name, matrix, color in [(18, '独立重采样', d['table'](d['first'][0]**2), '#2563eb'),
+                                      (343, '保留上一位', d['joint'], '#0f766e')]:
+        parts.append(label(left+150, 85, name, 22, color, 650))
+        for i, row in enumerate(matrix):
+            y = 140+70*i
+            parts += [label(left+22, y+38, d['names'][i]), label(left+88+i*84, 125, d['names'][i]),
+                      label(left+257, y+38, f'{sum(row):.2f}', 18, '#64748b'),
+                      label(left+88+i*84, 311, f'{sum(r[i] for r in matrix):.2f}', 18, '#64748b')]
+            for j, v in enumerate(row):
+                x = left+49+84*j
+                parts += [rect(x, y, 78, 62, color if i == j else '#e2e8f0'),
+                          label(x+39, y+39, f'{v:.2f}', 21, 'white' if i == j else '#334155', 600)]
+        parts.append(label(left+150, 365, f'重复率  {matrix[0][0]+matrix[1][1]:.0%}', 22, color, 650))
+    return svg('对角格相加得到重复率', 397, parts)
+
+
+def variance_split(d):
+    parts = [label(330, 37, '看到首位，可以消除多少预测误差？', 23, weight=650)]
+    start = 48
+    for key, name, color in [('within', '组内', '#0f766e'), ('between', '组间', '#2563eb')]:
+        width = 564*d[key]/d['var']
+        parts += [rect(start, 68, width, 54, color),
+                  label(start+width/2, 102, f"{name} {d[key]:.2f}", 20, 'white', 600)]
+        start += width
+    parts.append(label(330, 166, '向条件均值移动的比例与均方误差', 19))
+    for t, risk in d['risks']:
+        y = 190+42*t*4
+        total = 398*risk/d['var']
+        floor = 398*d['within']/d['var']
+        parts += [label(60, y+20, f'{t:.0%}'), rect(113, y, total, 24, '#2563eb'),
+                  rect(113, y, floor, 24, '#0f766e'), label(579, y+20, f'{risk:.5f}', 19)]
+    return svg('分组预测降低组间误差', 412, parts)
+
+
+def probability_bounds(d):
+    from math import log10
+    xy = lambda n, y: (87+2.89*(n-20), 114-43*log10(y))
+    parts = [label(330, 36, '甲的比例至少为 75%  ·  概率按十倍刻度排列', 22, weight=650)]
+    for i in range(7):
+        y = xy(20, 10**-i)[1]
+        parts += [segment((87, y), (607, y), '#cbd5e1', 1),
+                  label(43, y+6, f'1e-{i}' if i else '1', 17)]
+    for i, (name, color) in enumerate([('精确右尾', '#0f766e'), ('霍夫丁界', '#2563eb'),
+                                       ('切尔诺夫界', '#b45309')], 1):
+        x = 150+179*(i-1)
+        parts += [point((x-65, 76), color), label(x, 83, name, 19, color)]
+        pts = [xy(r[0], r[i]) for r in d['rows']]
+        parts += [segment(a, b, color, 2, i == 2) for a, b in zip(pts, pts[1:])]
+        parts += [f'<circle cx="{x}" cy="{y}" r="3.8" fill="{color}"/>' for x, y in pts]
+    for n, *_ in d['rows']:
+        parts.append(label(xy(n, 1)[0], 405, str(n), 18))
+    parts.append(label(330, 443, '独立抽样次数  ·  连线只引导阅读', 19))
+    return svg('二项右尾与两种指数界', 468, parts)
+
+
+def probability_paths(title, rows, names, ymax, reference=None):
+    xy = lambda x, y: (79+533*x/rows[-1][0], 353-232*y/ymax)
+    parts = [label(330, 36, title, 23, weight=650)]
+    for j in range(6):
+        value = ymax*j/5
+        y = xy(0, value)[1]
+        parts += [segment((79, y), (612, y), '#cbd5e1', 1), label(45, y+6, f'{value:g}', 18)]
+    if reference is not None:
+        parts += [segment(xy(0, reference), xy(rows[-1][0], reference), '#b45309', 3, True),
+                  label(523, 83, f'平稳值 {reference:g}', 19, '#b45309', 600)]
+    for i, (name, color) in enumerate(zip(names, ['#2563eb', '#0f766e']), 1):
+        x = 150+183*(i-1)
+        parts += [point((x-65, 76), color), label(x, 83, name, 19, color, 600)]
+        pts = [xy(r[0], r[i]) for r in rows]
+        parts += [segment(a, b, color, 3, i == 1) for a, b in zip(pts, pts[1:])]
+        parts += [point(pos, color) for pos in pts]
+    parts += [label(xy(r[0], 0)[0], 389, str(r[0])) for r in rows]
+    parts.append(label(330, 427, '步数', 19))
+    return svg(title, 451, parts)
+
+
+def prefix_forecast(d):
+    return probability_paths(f"逐步揭开「{d['path']}」", d['trace'], ['已见甲数', '终点预测'], 5)
+
+
+def mixing_paths(d):
+    return probability_paths('从两个起点看第 t 步为甲的概率', d['rows'],
+                             ['甲出发', '乙出发'], 1, float(d['pi'][0]))
+
+
+def empirical_latency(d):
+    xy = lambda t, prob: (88+(t-40)*6.4, 350-250*prob)
+    parts = [label(330, 35, '十次请求里，有多少在阈值前返回？', 23, weight=650)]
+    for v in [0, .25, .5, .75, .9, 1]:
+        parts += [segment(xy(40, v), xy(124, v), '#e2e8f0'),
+                  label(49, xy(40, v)[1]+5, f'{v:.0%}', 17)]
+    prev = xy(40, 0)
+    for t in d['ordered']:
+        pos = xy(t, d['ecdf'](t))
+        joint = (pos[0], prev[1])
+        parts += [segment(prev, joint, '#2563eb', 4), segment(joint, pos, '#2563eb', 4)]
+        prev = pos
+    parts += [segment(prev, xy(124, 1), '#2563eb', 4),
+              segment(xy(40, .95), xy(120, .95), '#b45309', 2, True),
+              point(xy(d['quantile'](.95), .95), '#b45309'),
+              label(380, 84, '95% · 第十条才达到', 20, '#b45309', 600)]
+    for t in [40, 49, 70, 90, 120]:
+        parts.append(label(xy(t, 0)[0], 380, t, 17))
+    parts.append(label(330, 419, '横轴为毫秒 · 阶梯高度为累计比例', 19))
+    return svg('首词元延迟的经验累积分布', 445, parts)
+
+
+def smoothing_risk(d):
+    y = lambda mse: 328-17400*mse
+    parts = [label(330, 35, '固定二十次，哪种估计误差更小？', 23, weight=650),
+             label(219, 76, '蓝 · 样本比例', 19, '#2563eb', 600),
+             label(443, 76, '橙 · 加一平滑', 19, '#b45309', 600)]
+    for v in [0, .004, .008, .012]:
+        parts += [segment((88, y(v)), (624, y(v)), '#e2e8f0'),
+                  label(46, y(v)+6, f'{v:.3f}', 17)]
+    for i, (p, raw, smooth) in enumerate(d['risks']):
+        x = 126+91*i
+        parts += [segment((x, y(raw)), (x, y(smooth)), '#94a3b8', 3),
+                  point((x, y(raw)), '#2563eb'), point((x, y(smooth)), '#b45309'),
+                  label(x, 360, f'{p:g}', 18)]
+    parts.append(label(330, 399, '横轴为假设真值 · 纵轴为均方误差', 19))
+    return svg('不同真值下两种估计量的均方误差', 425, parts)
+
+
+def test_rejection(d):
+    n, p = d['n'], d['p0']
+    parts = [label(330, 35, '拒绝域从哪一个计数开始？', 23, weight=650),
+             label(191, 80, f"恰好 {d['observed']} 次 · {d['mass'](n, d['observed'], p):.2%}", 19, '#b45309', 600),
+             label(467, 80, f"至少 {d['cut']} 次 · {d['size']:.2%}", 19, '#b91c1c', 600)]
+    for prob in [0, .05, .10, .15]:
+        y = 338-1270*prob
+        parts += [segment((83, y), (627, y), '#e2e8f0'), label(45, y+6, f'{prob:.0%}', 17)]
+    for j in range(6, n+1):
+        x, height = 101+36*(j-6), 1270*d['mass'](n,j,p)
+        color = '#b91c1c' if j >= d['cut'] else '#b45309' if j == d['observed'] else '#2563eb'
+        parts += [rect(x-13, 338-height, 26, height, color), label(x, 367, j, 17, color)]
+    parts.append(label(330, 409, '甲的次数 · 仅展示 6 至 20 次，概率未经重算', 18))
+    return svg('旧规则下计数的右尾与检验门槛', 435, parts)
+
+
+def beta_area(d):
+    from math import comb
+    a, b = d['a'], d['b']
+    xy = lambda t, y: (67+552*t, 340-45*y)
+    density = lambda t: (a+b-1)*comb(a+b-2, a-1)*t**(a-1)*(1-t)**(b-1)
+    parts = [label(330, 36, f'十六次甲，四次乙 · Beta({a}, {b})', 23, weight=650)]
+    for y in [0, 1, 2, 3, 4, 5]:
+        parts += [segment(xy(0, y), xy(1, y), '#e2e8f0'), label(39, xy(0, y)[1]+6, y, 17)]
+    for lo, hi, color in [(0, .6, '#ffedd5'), (.6, 1, '#99f6e4')]:
+        pts = [xy(lo, 0)]
+        for i in range(101):
+            t = lo + (hi-lo)*i/100
+            pts.append(xy(t, density(t)))
+        pts.append(xy(hi, 0))
+        coords = ' '.join(f'{x:.2f},{y:.2f}' for x, y in pts)
+        parts.append(f'<polygon points="{coords}" fill="{color}"/>')
+    parts += [curve(xy, density, 0, 1, '#0f766e'),
+              segment(xy(.6, 0), xy(.6, 5.5), '#b45309', 2, True),
+              label(213, 171, '阈值 0.6 右侧的面积', 20),
+              label(213, 211, f"{1-d['cdf'](.6):.2%}", 28, '#0f766e', 650)]
+    for i in range(6):
+        parts.append(label(xy(i/5, 0)[0], 370, f'{i/5:g}', 18))
+    parts.append(label(330, 410, '横轴为甲的概率 · 纵轴为后验密度', 19))
+    return svg('均匀先验下甲概率的后验密度与尾部面积', 438, parts)
+
+
+def ordered_windows(d):
+    xy = lambda i, v: (87+35*i, 339-25*(v-40))
+    parts = [label(330, 35, '同样的十六个数，两种排列', 23, weight=650)]
+    for v in [40, 42, 44, 46, 48, 50]:
+        parts += [segment(xy(0, v), xy(15, v), '#e2e8f0'), label(47, xy(0, v)[1]+6, v, 17)]
+    for values, color, name, x in [(sorted(d['series']), '#b45309', '按数值排序', 457),
+                                    (d['series'], '#2563eb', '原始时间顺序', 210)]:
+        parts.append(label(x, 73, name, 19, color, 600))
+        for i, v in enumerate(values):
+            if i:
+                parts.append(segment(xy(i-1, values[i-1]), xy(i, v), color, 3))
+            parts.append(point(xy(i, v), color))
+    for i in range(len(d['series'])):
+        parts.append(label(xy(i, 40)[0], 369, i+1, 17))
+    parts.append(label(330, 409, '横轴为排列位置 · 纵轴为每分钟的中位延迟（毫秒）', 18))
+    return svg('时间顺序与按数值排序的延迟对比', 437, parts)
+
+
+def latency_fit(d):
+    xy = lambda u, v: (78+58*(u-1), 359-2.55*(v-20))
+    parts = [label(330, 35, '加入最后一条，直线转了多少？', 23, weight=650)]
+    for v in [20, 40, 60, 80, 100, 120]:
+        parts += [segment(xy(1, v), xy(10, v), '#e2e8f0'), label(43, xy(1, v)[1]+6, v, 17)]
+    for x, name, a, b, color in [(185, '前九条', d['a9'], d['b9'], '#0f766e'),
+                                  (452, '全部', d['a'], d['b'], '#2563eb')]:
+        parts += [label(x, 75, f'{name} · 斜率 {b:.3f}', 19, color, 600),
+                  segment(xy(1, a+b), xy(10, a+b*10), color, 3)]
+    parts.append(segment(xy(10, d['a9']+10*d['b9']), xy(10, d['y'][-1]), '#b45309', 2, True))
+    for u, v in zip(d['x'], d['y']):
+        parts += [point(xy(u, v), '#b45309' if u == d['x'][-1] else '#334155'),
+                  label(xy(u, 20)[0], 391, u, 18)]
+    parts += [label(447, 153, f"留一残差 {d['diagnostics'][-1][1]:.2f} ms", 20, '#b45309', 600),
+              label(330, 434, '横轴每单位为 100 个词元 · 纵轴为延迟（毫秒）', 18)]
+    return svg('单个慢请求对拟合直线的影响', 460, parts)
+
+
+def optimization_chart(title, axis, ticks, levels, series):
+    """Each series supplies its own numeric abscissas, including irregular samples."""
+    left, right, top, bottom = 82, 615, 106, 344
+    x0, x1 = ticks[0][0], ticks[-1][0]
+    y0, y1 = levels[0], levels[-1]
+
+    def xy(x, y):
+        return (round(left + (right-left)*(x-x0)/(x1-x0), 2),
+                round(bottom - (bottom-top)*(y-y0)/(y1-y0), 2))
+
+    parts = [label(330, 36, title, 23, weight=650)]
+    for value in levels:
+        parts += [segment(xy(x0, value), xy(x1, value), '#dbe3ed'),
+                  label(41, xy(x0, value)[1]+6, f'{value:g}', 17)]
+    for x, name in ticks:
+        parts.append(label(xy(x, y0)[0], bottom+32, name, 17))
+    for i, (name, pairs, style) in enumerate(series):
+        color = ['#2563eb', '#b45309'][i]
+        key = 330 if len(series) == 1 else 185+286*i
+        parts += [segment((key-97, 70), (key-61, 70), color, 3, style == 'dash'),
+                  label(key+25, 76, name, 19, color, 600)]
+        coords = [xy(x, y) for x, y in pairs]
+        if style != 'dots':
+            for a, b in zip(coords, coords[1:]):
+                parts.append(segment(a, b, color, 3, style == 'dash'))
+        if style in ('dots', 'steps'):
+            parts.extend(point(pos, color) for pos in coords)
+    parts.append(label(330, 418, axis, 18))
+    return svg(title, 443, parts)
+
+
+def chord_gap(d):
+    return optimization_chart('中点处，弦比函数高多少？', '横轴为插值比例 · 纵轴为损失',
+        [(t, f'{t:g}') for t, _, _ in d['rows'][::2]], [0, 1.625, 3.25, 4.875, 6.5],
+        [('函数值', [(i/80, d['section'](i/80)) for i in range(81)], 'line'),
+         ('两端的弦', [(t, c) for t, _, c in d['rows']], 'dash')])
+
+
+def descent_paths(d):
+    from math import log10
+    # A logarithmic ordinate keeps the crossing at small losses visible.
+    return optimization_chart('第一步领先，八步后还领先吗？', '横轴为更新次数 · 纵轴为损失的常用对数',
+        list(enumerate(range(9))), [-0.8, -0.4, 0, 0.4, 0.8, 1.2],
+        [(name, [(k, log10(d['loss'](*z))) for k, z in enumerate(path)], 'steps')
+         for name, path in zip(['步长 1/9', '步长 0.2'], d['tracks'])])
+
+
+def damped_steps(d):
+    return optimization_chart('减小阻尼时，两个方向各走多远？', '横轴按阻尼从大到小排列 · 纵轴为位移',
+        [(i, f'{row[0]:g}') for i, row in enumerate(d['rows'])], [0, 0.5, 1, 1.5, 2],
+        [(name, [(k, row[j]) for k, row in enumerate(d['rows'])], 'steps')
+         for j, name in enumerate(['横向步', '纵向步'], 1)])
+
+
+def feasible_path(d):
+    return optimization_chart('把一份预算分给两个通道', '横轴为第一项权重 · 从右向左看投影后的损失',
+        [(i/5, f'{i/5:g}') for i in range(6)], [1.8, 2.6, 3.4, 4.2, 5],
+        [('线段上的损失', [(i/100, d['loss'](i/100, 1-i/100)) for i in range(101)], 'line'),
+         ('投影后的点', [(x, d['loss'](x, y)) for x, y in d['path']], 'dots')])
+
+
+def noise_limit(d):
+    eta = d['rate']
+    limit = eta/(2*(2-eta))
+    return optimization_chart('平均超额风险为何不再趋向零？', '横轴为更新次数 · 每一点对全部抽样路径取平均',
+        list(enumerate(range(9))), [0, 0.5, 1, 1.5, 2],
+        [('平均超额风险', [(k, val) for k, _, val in d['rows']], 'steps'),
+         ('极限 1/6', [(0, limit), (d['rows'][-1][0], limit)], 'dash')])
+
+
+def saddle_cuts(d):
+    return optimization_chart('同一个驻点，两条相反的截面', '横轴为截面参数 t · 纵轴为损失',
+        [(t, f'{t:g}') for t, _, _ in d['rows'][::2]], [0, 2, 4, 6, 8, 10],
+        [(name, [(row[0], row[j]) for row in d['rows']], 'steps')
+         for j, name in enumerate(['同向 (t, t)', '反向 (t, −t)'], 1)])
+
+
+def gradient_memory(d):
+    return optimization_chart('一次梯度尖峰会被记住多久？', '横轴为更新次数 · 纵轴为乘在梯度前的系数',
+        [(k, k) for k, _, _ in d['scales']], [0, 0.03, 0.06, 0.09, 0.12, 0.15],
+        [(name, [(row[0], row[j]) for row in d['scales']], 'steps')
+         for j, name in enumerate(['AdaGrad', 'RMSProp'], 1)])
+
+
+def penalty_paths(d):
+    return optimization_chart('第一项权重何时归零？', '横轴为惩罚系数 · 纵轴为横向参数的最优值',
+        [(i, i) for i in range(10)], [0, 0.5, 1, 1.5, 2],
+        [('L2 收缩', [(i/10, d['ridge'](i/10)[0]) for i in range(91)], 'line'),
+         ('L1 软阈值', [(lam, b[0]) for lam, _, b in d['rows']], 'steps')])
+
+
+def grid_scores(d):
+    return optimization_chart('训练和验证会选中同一个系数吗？', '横轴为依次试验的惩罚系数 · 纵轴为平均损失',
+        [(i, f'{lam:g}') for i, lam in enumerate(d['grid'])], [0, 0.5, 1, 1.5, 2],
+        [(name, [(k, row[j]) for k, row in enumerate(d['rows'])], 'steps')
+         for j, name in enumerate(['训练损失', '验证损失'], 2)])
+
+
+def warm_cosine(d):
+    return optimization_chart('从线性预热到余弦衰减', '横轴为实际更新编号 · 纵轴为本次使用的学习率',
+        [(k, k) for k in range(1, len(d['rates'])+1)], [0, 0.05, 0.1, 0.15, 0.2],
+        [('学习率', list(enumerate(d['rates'], 1)), 'steps')])
+
+
+def entropy_rate(d):
+    h, rate = d['h'], d['rate']
+    y = lambda v: 275 - 186 * (v-rate) / (h-rate)
+    parts = [label(330, 36, '序列变长，首位的额外开销逐渐摊薄', 23, weight=700),
+             segment((36, 275), (624, 275), '#0f766e', 3, True),
+             label(330, 358, f'熵率 {rate:.4f} bit / 词元', 20, '#0f766e', 600)]
+    for j, n in enumerate(d['lengths']):
+        v = rate + (h-rate)/n
+        x = 70+104*j
+        parts.extend([segment((x, 275), (x, y(v)), '#93c5fd', 5),
+                      point((x, y(v)), '#2563eb'), label(x, y(v)-15, f'{v:.4f}', 18, '#1d4ed8'),
+                      label(x, 310, f'{n} 位', 18)])
+    return svg('每位平均熵与熵率', 384, parts)
+
+
+def kl_directions(d):
+    parts = [label(330, 34, '真实分布不动，只改变模型给甲的概率', 22, weight=700),
+             label(65, 77, '模型给甲', 18), label(237, 77, '正向 KL / bit', 19, '#1d4ed8'),
+             label(505, 77, '反向 KL / bit', 19, '#0f766e')]
+    for j, (q, f, r) in enumerate(d['sweep']):
+        y = 107+44*j
+        parts.append(label(65, y+6, f'{q:.0%}'))
+        for x, v, color in [(124, f, '#2563eb'), (390, r, '#0d9488')]:
+            parts.append(rect(x, y-8, 147, 16, '#e2e8f0'))
+            if v == float('inf'):
+                parts.append(label(x+73, y+7, '∞', 26, '#b45309', 700))
+            else:
+                parts.extend([rect(x, y-8, v*84, 16, color), label(x+190, y+6, f'{v:.4f}', 18)])
+    return svg('交换采样和计分分布', 365, parts)
+
+
+def pmi_cells(d):
+    parts = [label(330, 34, '实际共现与独立基准', 23, weight=700)]
+    for j, (a, b, v) in enumerate(d['scores']):
+        x, y = 172+316*(j%2), 56+133*(j//2)
+        bg, fg = ('#dbeafe', '#1d4ed8') if v > 0 else ('#ffedd5', '#9a3412')
+        parts.extend([rect(x-150, y, 300, 119, bg),
+                      label(x, y+31, '甲乙'[j//2]+'甲乙'[j%2], 21, fg, 700),
+                      label(x, y+64, f'实际 {a:.0%}　独立 {b:.0%}', 19),
+                      label(x, y+98, f'贡献 {a*v:+.4f} bit', 20, fg, 600)])
+    parts.append(label(330, 350, f"四格合计　{d['gain']:.6f} bit", 21, '#0f766e', 700))
+    return svg('逐点互信息的加权贡献', 373, parts)
+
+
+def token_mask(d):
+    parts = [label(330, 36, '每个有效目标记一次损失', 23, weight=700)]
+    for i, row in enumerate(d['batch']):
+        y = 62+109*i
+        parts.append(label(65, y+54, f'序列 {i+1}', 18))
+        for j, token in enumerate(row):
+            v = d['slots'][i*len(row)+j]
+            x = 204+176*j
+            bg, fg = {'甲': ('#dbeafe', '#1d4ed8'), '乙': ('#ccfbf1', '#0f766e'),
+                      None: ('#e2e8f0', '#475569')}[token]
+            parts.extend([rect(x-81, y, 162, 94, bg), label(x, y+36, token or '填充', 21, fg, 700),
+                          label(x, y+72, f'{v:.4f}' if token else '跳过', 20, fg)])
+    parts.append(label(330, 312, f"总损失 {d['running']:.4f} ÷ {d['valid']} 个目标 = {d['mean']:.4f} nat", 20, weight=600))
+    return svg('跳过填充后的平均交叉熵', 344, parts)
+
+
+def fisher_error(d):
+    parts = [label(330, 36, '用起点的费舍尔信息近似 KL', 23, weight=700),
+             label(70, 79, '概率步长', 18), label(321, 79, '二次近似的相对误差', 19, '#1d4ed8')]
+    scale = 380/max(row[-1] for row in d['records'])
+    for j, (step, _, _, error) in enumerate(d['records']):
+        y = 111+45*j
+        parts.extend([label(70, y+7, f'{step:.2f}'), rect(132, y-11, 380, 22, '#e2e8f0'),
+                      rect(132, y-11, error*scale, 22, '#2563eb'),
+                      label(583, y+7, f'{error:.2%}', 19, '#1d4ed8', 600)])
+    parts.append(label(330, 349, f"起点 p = {d['p']:.2f}　单次信息 {d['info']:.4f}", 20, '#0f766e'))
+    return svg('缩短步长对局部近似的影响', 375, parts)
+
+
+def rounded_sums(d):
+    unit = d['delta']
+    return optimization_chart('加了十六次，哪些增量被保留下来？', '横轴为加法次数 · 纵轴为累计增量除以单次增量',
+        [(k, k) for k in range(0, 17, 2)], [0, 4, 8, 12, 16],
+        [(name, [(0, 0)]+[(row[0], (row[j]-1)/unit) for row in d['rows']], 'steps')
+         for j, name in enumerate(['逐次舍入', '补偿累加'], 1)])
+
+
+def sensitivity(d):
+    from math import log2
+    return optimization_chart('残差不变，解的误差为何成倍增加？', '横轴为行差指数 k · 纵轴为误差的二进制对数',
+        [(k, k) for k, *_ in d['rows']], [-20, -16, -12, -8, -4, 0, 4],
+        [(name, [(row[0], log2(row[j])) for row in d['rows']], 'steps')
+         for j, name in enumerate(['原方程残差', '解的误差'], 2)])
+
+
+def difference_sweep(d):
+    from math import log10
+    return optimization_chart('差分间距越小，导数越准吗？', '横轴 k 每增加 1，间距缩小十倍 · 纵轴为误差的常用对数',
+        [(k, k) for k, *_ in d['rows'][::2]], [-10, -8, -6, -4, -2, 0, 2],
+        [(name, [(row[0], log10(row[j])) for row in d['rows']], 'steps')
+         for j, name in enumerate(['前向差分', '中心差分'], 1)])
+
+
+def runge_curves(d):
+    def xy(t, y):
+        return round(352+266*t, 2), round(298-98*y, 2)
+
+    parts = [label(330, 36, '同样十一处采样，端点附近发生了什么？', 23, weight=650)]
+    for y in (-0.5, 0, 0.5, 1, 1.5, 2):
+        parts += [segment(xy(-1, y), xy(1, y), '#cbd5e1'), label(46, xy(0, y)[1]+6, f'{y:g}', 17)]
+    for t in (-1, -0.5, 0, 0.5, 1):
+        parts.append(label(xy(t, 0)[0], 377, t, 18))
+    for i, (kind, color) in enumerate([('等距', '#2563eb'), ('切比雪夫', '#b45309'), ('真值', '#0f766e')]):
+        x = 135+200*i
+        parts += [segment((x-70, 70), (x-37, 70), color, 3, i == 2),
+                  label(x+23, 76, kind, 19, color, 600)]
+        model = d['f']
+        if i < 2:
+            xs = d['nodes'](10, kind)
+            model = d['interpolant'](xs, list(map(d['f'], xs)))
+        coords = ' '.join(f'{a},{b}' for a, b in (xy(t, model(t)) for t in d['grid'][::5]))
+        dash = ' stroke-dasharray="6 4"' if i == 2 else ''
+        parts.append(f'<polyline points="{coords}" fill="none" stroke="{color}" stroke-width="3"{dash}/>')
+    parts.extend(point(xy(t, d['f'](t)), '#2563eb') for t in d['nodes'](10, '等距'))
+    parts.append(label(330, 416, '横轴为查询位置 · 蓝点是等距表中的真实读数', 18))
+    return svg('等距与切比雪夫节点的十次插值', 443, parts)
+
+
+def quadrature_errors(d):
+    from math import log10
+    return optimization_chart('同一张网格，两种面积估计', '横轴为小区间数，每次翻倍 · 纵轴为绝对误差的常用对数',
+        [(i, row[0]) for i, row in enumerate(d['rows'])], [-14, -12, -10, -8, -6, -4, -2, 0],
+        [(name, [(i, log10(row[j])) for i, row in enumerate(d['rows'])], 'steps')
+         for j, name in enumerate(['梯形公式', '辛普森公式'], 1)])
+
+
 def main(check):
     for slug, title, draw in [('number-systems', '数系与数值表示', layout),
                               ('sets-and-logic', '集合与逻辑', mask_grid),
@@ -513,6 +1075,44 @@ def main(check):
                               ('derivatives', '导数与微分', loss_tangent),
                               ('integration', '积分', integral_bounds),
                               ('series-and-sequences', '级数与数列', series_error),
+                              ('partial-derivatives', '偏导数与梯度', gradient_steps),
+                              ('jacobian-and-hessian', '雅可比矩阵与海森矩阵', derivative_tables),
+                              ('backpropagation', '链式法则与反向传播', backward_branches),
+                              ('optimality-conditions', '最优性条件', value_bound),
+                              ('automatic-differentiation', '自动微分', ad_modes),
+                              ('random-variables', '随机变量入门', count_steps),
+                              ('common-distributions', '常见分布', binomial_bars),
+                              ('joint-distributions', '联合分布', joint_tables),
+                              ('expectation-and-moments', '期望与矩', variance_split),
+                              ('concentration-inequalities', '集中不等式', probability_bounds),
+                              ('stochastic-processes', '随机过程', prefix_forecast),
+                              ('markov-chains', '马尔可夫链', mixing_paths),
+                              ('descriptive-statistics', '描述统计', empirical_latency),
+                              ('estimation-theory', '估计理论', smoothing_risk),
+                              ('hypothesis-testing', '假设检验', test_rejection),
+                              ('bayesian-inference', '贝叶斯推断', beta_area),
+                              ('time-series', '时间序列', ordered_windows),
+                              ('regression-analysis', '回归分析', latency_fit),
+                              ('convex-optimization', '凸优化', chord_gap),
+                              ('gradient-descent', '梯度下降', descent_paths),
+                              ('second-order-methods', '二阶方法', damped_steps),
+                              ('constrained-optimization', '约束优化', feasible_path),
+                              ('stochastic-optimization', '随机优化', noise_limit),
+                              ('optimization-landscape', '优化景观', saddle_cuts),
+                              ('adaptive-learning-rates', '自适应学习率', gradient_memory),
+                              ('regularization', '正则化方法', penalty_paths),
+                              ('hyperparameter-optimization', '超参数优化', grid_scores),
+                              ('learning-rate-schedules', '学习率调度', warm_cosine),
+                              ('entropy', '熵', entropy_rate),
+                              ('kl-divergence', 'KL 散度', kl_directions),
+                              ('mutual-information', '互信息', pmi_cells),
+                              ('cross-entropy', '交叉熵', token_mask),
+                              ('fisher-information', '费舍尔信息', fisher_error),
+                              ('floating-point-arithmetic', '浮点运算', rounded_sums),
+                              ('numerical-linear-algebra', '数值线性代数', sensitivity),
+                              ('numerical-optimization', '数值优化', difference_sweep),
+                              ('interpolation-and-approximation', '插值与逼近', runge_curves),
+                              ('numerical-integration', '数值积分', quadrature_errors),
                               ('attention', '注意力机制的数学原理', heatmap)]:
         nb, env = notebook(slug, title)
         if check:

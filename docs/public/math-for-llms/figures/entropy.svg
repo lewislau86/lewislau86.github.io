@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 384" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>每位平均熵与熵率</title>
+<rect x="0" y="0" width="660" height="384" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="700" text-anchor="middle">序列变长，首位的额外开销逐渐摊薄</text>
+<line x1="36" y1="275" x2="624" y2="275" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="330" y="358" fill="#0f766e" font-size="20" font-weight="600" text-anchor="middle">熵率 0.7857 bit / 词元</text>
+<line x1="70" y1="275" x2="70" y2="89.0" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+<circle cx="70" cy="89.0" r="6" fill="#2563eb"/>
+<text x="70" y="74.0" fill="#1d4ed8" font-size="18" font-weight="500" text-anchor="middle">0.9710</text>
+<text x="70" y="310" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">1 位</text>
+<line x1="174" y1="275" x2="174" y2="182.0" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+<circle cx="174" cy="182.0" r="6" fill="#2563eb"/>
+<text x="174" y="167.0" fill="#1d4ed8" font-size="18" font-weight="500" text-anchor="middle">0.8783</text>
+<text x="174" y="310" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">2 位</text>
+<line x1="278" y1="275" x2="278" y2="228.5" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+<circle cx="278" cy="228.5" r="6" fill="#2563eb"/>
+<text x="278" y="213.5" fill="#1d4ed8" font-size="18" font-weight="500" text-anchor="middle">0.8320</text>
+<text x="278" y="310" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">4 位</text>
+<line x1="382" y1="275" x2="382" y2="251.74999999999994" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+<circle cx="382" cy="251.74999999999994" r="6" fill="#2563eb"/>
+<text x="382" y="236.74999999999994" fill="#1d4ed8" font-size="18" font-weight="500" text-anchor="middle">0.8088</text>
+<text x="382" y="310" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">8 位</text>
+<line x1="486" y1="275" x2="486" y2="263.375" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+<circle cx="486" cy="263.375" r="6" fill="#2563eb"/>
+<text x="486" y="248.375" fill="#1d4ed8" font-size="18" font-weight="500" text-anchor="middle">0.7973</text>
+<text x="486" y="310" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">16 位</text>
+<line x1="590" y1="275" x2="590" y2="272.09374999999994" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+<circle cx="590" cy="272.09374999999994" r="6" fill="#2563eb"/>
+<text x="590" y="257.09374999999994" fill="#1d4ed8" font-size="18" font-weight="500" text-anchor="middle">0.7886</text>
+<text x="590" y="310" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">64 位</text>
+</svg>

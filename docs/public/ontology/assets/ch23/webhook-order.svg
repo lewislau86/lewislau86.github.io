@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="229" viewBox="0 0 900 229" role="img" aria-labelledby="webhook-order-title webhook-order-desc">
+<title id="webhook-order-title">平台记录和外部执行怎样排序</title>
+<desc id="webhook-order-desc">本例选的方式，先发生的事，此后可能怎样。作为副作用，平台已改对象，外部调用还未完成。作为写回，外部建单成功，平台改对象仍可能失败</desc>
+<rect width="900" height="229" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="117.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">本例选的方式</text>
+<text x="367.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">先发生的事</text>
+<text x="700.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">此后可能怎样</text>
+<rect x="14" y="49" width="207" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="117.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">作为副作用</text>
+<rect x="229" y="49" width="277" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="367.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">平台已改对象</text>
+<rect x="514" y="49" width="372" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="700.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">外部调用还未完成</text>
+<rect x="14" y="115" width="207" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="117.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">作为写回</text>
+<rect x="229" y="115" width="277" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="367.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">外部建单成功</text>
+<rect x="514" y="115" width="372" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="700.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">平台改对象仍可能失败</text>
+<text x="450" y="213" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">两行分别演练。只看一边的结果，都不能替另一边填表。</text>
+</g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="237" viewBox="0 0 900 237" role="img" aria-labelledby="alternate-links-title alternate-links-desc">
+<title id="alternate-links-title">撤掉一条线以后</title>
+<desc id="alternate-links-desc">a17 通过有效映射 g 与 b88 同指，误加的 h 仍能连到 b17。下方 f 已撤回，不参与本次查找。</desc>
+<rect width="900" height="237" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="20" y="35" width="180" height="62" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="110.0" y="73.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">a17</text>
+<rect x="360" y="35" width="180" height="62" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="73.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">b88</text>
+<rect x="700" y="35" width="180" height="62" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="790.0" y="73.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">b17</text>
+<path d="M207 66 L353 66" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<rect x="234.5" y="50" width="91" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="280" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">g 同指</text>
+<path d="M547 66 L693 66" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<rect x="574.5" y="50" width="91" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="620" y="73" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">h 误连</text>
+<path d="M110 102 L110 151 L790 151 L790 102" stroke="#435b55" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="9 6" fill="none"/>
+<rect x="342.5" y="135" width="215" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450" y="158" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">f 直接误连已撤回</text>
+<text x="450" y="218" text-anchor="middle" font-size="21" font-weight="400" fill="#435b55">实线仍在使用。两段连起来，a17 还能走到 b17。</text>
+</g>
+</svg>

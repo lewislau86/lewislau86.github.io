@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="163" viewBox="0 0 900 163" role="img" aria-labelledby="same-count-members-title same-count-members-desc">
+<title id="same-count-members-title">两种映射，乙馆的修复名单不同</title>
+<desc id="same-count-members-desc">仅正确名单，两份都有，仅错误名单。b88，b52，b17</desc>
+<rect width="900" height="163" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="157.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">仅正确名单</text>
+<text x="450.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">两份都有</text>
+<text x="742.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">仅错误名单</text>
+<rect x="14" y="49" width="287" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="157.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">b88</text>
+<rect x="309" y="49" width="282" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">b52</text>
+<rect x="599" y="49" width="287" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="742.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">b17</text>
+<text x="450" y="147" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">两份名单都有两项。查错时，漏查 b88 和多查 b17 同时发生。</text>
+</g>
+</svg>

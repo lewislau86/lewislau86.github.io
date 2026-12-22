@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="216" viewBox="0 0 900 216" role="img" aria-labelledby="same-project-title-title same-project-title-desc"><title id="same-project-title-title">两个项目的显示名相同，目标系统要用核实后的源项目键选产品、项目与构建</title><desc id="same-project-title-desc">同名运维一期，源项目 P 映射为产品 12、项目 34、构建 55；源项目 Q 映射为 19、78、81。</desc><rect width="900" height="216" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="23" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">显示名都是“运维一期”，应写进哪个目标项目？</text>
+<rect x="22" y="88" width="190" height="47" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="117" y="119" text-anchor="middle" font-size="23" font-weight="700" fill="#176658">同名项目</text>
+<path d="M212,111 L239,111" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239,81 L239,141" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239,81 L267,81" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="81" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="89" text-anchor="start" font-size="22" font-weight="400" fill="#203733">源键 P 与 F17 对应</text>
+<path d="M560,81 L595,81" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,75 L600,81 L591,87" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="59" width="261" height="45" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="746" y="89" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">12／34／55</text>
+<path d="M239,141 L267,141" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="141" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="149" text-anchor="start" font-size="22" font-weight="400" fill="#203733">源键 Q</text>
+<path d="M560,141 L595,141" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,135 L600,141 L591,147" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="119" width="261" height="45" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="746" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">19／78／81</text>
+<text x="23" y="197" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">右栏按产品号／项目号／构建号依次读取。教学示例中获批源项目 P 对应目标项目 34。</text>
+</g></svg>

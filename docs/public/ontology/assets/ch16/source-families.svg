@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="274" viewBox="0 0 900 274" role="img" aria-labelledby="source-families-title source-families-desc"><title id="source-families-title">三条获准转录沿形成记录追溯到两个独立采集来源</title><desc id="source-families-desc">QA 由 A 回到 O，QB 由 B、A 也回到 O，QP 单独回到现场记录 P。</desc><rect width="900" height="274" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="33" text-anchor="start" font-size="26" font-weight="700" fill="#203733">追到最初的现场采集，哪些证据共用同一源头？</text>
+<text x="115" y="75" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">获准支持记录</text>
+<text x="782" y="75" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">独立采集来源</text>
+<path d="M220 106.0 C390 106.0 500 131.5 680 131.5" stroke="#176658" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="680" cy="131.5" r="3.7" fill="#176658" stroke="none" stroke-width="2"/>
+<rect x="282.475" y="99.9848" width="127.05" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<text x="346" y="118.985" text-anchor="middle" font-size="18" font-weight="700" fill="#176658">A 从 O 导入</text>
+<path d="M220 157.0 C390 157.0 500 131.5 680 131.5" stroke="#176658" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="680" cy="131.5" r="3.7" fill="#176658" stroke="none" stroke-width="2"/>
+<rect x="491.58" y="126.261" width="96.84" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<text x="540" y="145.261" text-anchor="middle" font-size="18" font-weight="700" fill="#176658">B 照录 A</text>
+<path d="M220 208.0 C390 208.0 500 182.5 680 182.5" stroke="#92501d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="680" cy="182.5" r="3.7" fill="#92501d" stroke="none" stroke-width="2"/>
+<rect x="282" y="188.015" width="128" height="25" rx="0" fill="#ffffff" stroke="none" stroke-width="1.7"/>
+<text x="346" y="207.015" text-anchor="middle" font-size="18" font-weight="700" fill="#92501d">独立现场读数</text>
+<rect x="22" y="88" width="197" height="37" rx="3" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="120" y="114" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">QA · 引自 A</text>
+<rect x="22" y="139" width="197" height="37" rx="3" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="120" y="165" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">QB · 引自 B</text>
+<rect x="22" y="190" width="197" height="37" rx="3" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="120" y="216" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">QP · 引自 P</text>
+<rect x="681" y="113.5" width="197" height="37" rx="3" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="779" y="139.5" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">O · 安装员甲</text>
+<rect x="681" y="164.5" width="197" height="37" rx="3" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="779" y="190.5" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">P · 质检员乙</text>
+<text x="24" y="261" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">三个直接引文、两个来源族，支持的是同一句铭牌序列号主张。</text>
+</g></svg>

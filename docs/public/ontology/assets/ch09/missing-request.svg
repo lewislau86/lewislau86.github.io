@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="251" viewBox="0 0 900 251" role="img" aria-labelledby="missing-request-title missing-request-desc">
+<title id="missing-request-title">分别假设有和无</title>
+<desc id="missing-request-desc">超期天数，假设有待处理申请，假设没有待处理申请。6，无需提醒，无需提醒。13，提醒，提醒。14，人工复核，提醒</desc>
+<rect width="900" height="251" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="114.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">超期天数</text>
+<text x="385.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">假设有待处理申请</text>
+<text x="721.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">假设没有待处理申请</text>
+<rect x="14" y="49" width="200" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="114.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">6</text>
+<rect x="222" y="49" width="326" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="385.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">无需提醒</text>
+<rect x="556" y="49" width="330" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="721.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">无需提醒</text>
+<rect x="14" y="115" width="200" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="114.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">13</text>
+<rect x="222" y="115" width="326" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="385.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">提醒</text>
+<rect x="556" y="115" width="330" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="721.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">提醒</text>
+<rect x="14" y="181" width="200" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="114.0" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">14</text>
+<rect x="222" y="181" width="326" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="385.0" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">人工复核</text>
+<rect x="556" y="181" width="330" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="721.0" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">提醒</text>
+</g>
+</svg>

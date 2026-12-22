@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="233" viewBox="0 0 900 233" role="img" aria-labelledby="approval-gap-title approval-gap-desc">
+<title id="approval-gap-title">r2 对乙的两次许可</title>
+<desc id="approval-gap-desc">三月一日至六日之前和三月十二日至二十一日之前有效。</desc>
+<rect width="900" height="233" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="208" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">1 日</text>
+<text x="368" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">6 日</text>
+<text x="432" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">8 日</text>
+<text x="560" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">12 日</text>
+<text x="848" y="32" text-anchor="middle" font-size="20" font-weight="700" fill="#435b55">21 日</text>
+<text x="16" y="88" text-anchor="start" font-size="22" font-weight="700" fill="#193c38">安排 A1</text>
+<path d="M194 81 L865 81" stroke="#9CB9B4" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<rect x="208" y="57" width="160" height="48" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="288.0" y="88.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">第一张</text>
+<circle cx="208" cy="81" r="6" fill="#116152" stroke="#116152" stroke-width="2"/>
+<circle cx="368" cy="81" r="6" fill="white" stroke="#116152" stroke-width="2"/>
+<text x="16" y="154" text-anchor="start" font-size="22" font-weight="700" fill="#193c38">安排 A2</text>
+<path d="M194 147 L865 147" stroke="#9CB9B4" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<rect x="560" y="123" width="288" height="48" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="704.0" y="154.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">第二张</text>
+<circle cx="560" cy="147" r="6" fill="#844515" stroke="#844515" stroke-width="2"/>
+<circle cx="848" cy="147" r="6" fill="white" stroke="#844515" stroke-width="2"/>
+<text x="450" y="214" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">三月。实点计入当天，空圈不计。八日落在哪两张单之间？</text>
+</g>
+</svg>

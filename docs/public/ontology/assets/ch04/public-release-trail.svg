@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="273" viewBox="0 0 900 273" role="img" aria-labelledby="public-release-trail-title public-release-trail-desc">
+<title id="public-release-trail-title">从问题单到 5.2.0 版中的公共交通公里数</title>
+<desc id="public-release-trail-desc">问题单 788 记录难题，2025 年 9 月 25 日工作组选择合同条款。5.2.0 版从合同条款指向数量对象。</desc>
+<rect width="900" height="273" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="9" width="225" height="89" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="124" y="45" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">问题单 788</text>
+<text x="124" y="79" text-anchor="middle" font-size="20" font-weight="400" fill="#193c38">字段该放在哪里？</text>
+<path d="M237 65 L336 65" stroke="#435b55" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="324,72 336,65 324,58" fill="#435b55"/>
+<text x="287" y="48" text-anchor="middle" font-size="19" font-weight="400" fill="#435b55">提交讨论</text>
+<rect x="337" y="9" width="225" height="89" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="449" y="45" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">9 月 25 日纪要</text>
+<text x="449" y="79" text-anchor="middle" font-size="20" font-weight="400" fill="#193c38">决定放在合同条款上</text>
+<path d="M562 65 L661 65" stroke="#435b55" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="649,72 661,65 649,58" fill="#435b55"/>
+<text x="612" y="48" text-anchor="middle" font-size="19" font-weight="400" fill="#435b55">收入版本</text>
+<rect x="663" y="9" width="225" height="89" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="775" y="45" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">5.2.0 版</text>
+<text x="775" y="79" text-anchor="middle" font-size="20" font-weight="400" fill="#193c38">列为新增对象属性</text>
+<text x="450" y="137" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">字段 OPP-080-Tender 在本体中对应的关系</text>
+<rect x="12" y="161" width="215" height="55" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="119.5" y="196.32" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">合同条款</text>
+<path d="M227 189 L665 189" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="653,196 665,189 653,182" fill="#116152"/>
+<rect x="302.5" y="173" width="281" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="443" y="196" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">规定公共交通里程</text>
+<rect x="667" y="161" width="221" height="55" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="777.5" y="196.32" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">数量对象</text>
+<text x="450" y="257" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">每项合同条款沿这条关系最多指向一个数量对象，也可以没有。</text>
+</g>
+</svg>

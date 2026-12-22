@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="276" viewBox="0 0 900 276" role="img" aria-labelledby="iri-or-string-title iri-or-string-desc"><title id="iri-or-string-title">一个带前缀的名字经声明展开为 IRI，加上引号则保留为字符串</title><desc id="iri-or-string-desc">同一命名空间里的 lib:readingRoom 和 hall:readingRoom 展开后是同一个 IRI；带引号的 lib:readingRoom 保留为字面量。</desc><rect width="900" height="276" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="23" y="34" text-anchor="start" font-size="26" font-weight="700" fill="#203733">看到 readingRoom，先看引号，再查前缀绑定</text>
+<rect x="22" y="118" width="190" height="47" rx="4" fill="#eaf3ed" stroke="#176658" stroke-width="1.7"/>
+<text x="117" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">Turtle 中的宾语</text>
+<path d="M212,141 L239,141" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239,81 L239,201" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M239,81 L267,81" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="81" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="89" text-anchor="start" font-size="22" font-weight="400" fill="#203733">lib:readingRoom</text>
+<path d="M560,81 L595,81" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,75 L600,81 L591,87" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="59" width="261" height="45" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="746" y="89" text-anchor="middle" font-size="22" font-weight="700" fill="#176658">按 lib 声明展开 IRI</text>
+<path d="M239,141 L267,141" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="141" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="149" text-anchor="start" font-size="19" font-weight="400" fill="#203733">hall:readingRoom，绑定相同</text>
+<path d="M560,141 L595,141" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,135 L600,141 L591,147" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="119" width="261" height="45" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="746" y="149" text-anchor="middle" font-size="22" font-weight="700" fill="#92501d">与上一行是同一 IRI</text>
+<path d="M239,201 L267,201" stroke="#176658" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="268" cy="201" r="4" fill="#176658" stroke="none" stroke-width="2"/>
+<text x="282" y="209" text-anchor="start" font-size="22" font-weight="400" fill="#203733">&quot;lib:readingRoom&quot;</text>
+<path d="M560,201 L595,201" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M591,195 L600,201 L591,207" stroke="#465b67" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<rect x="616" y="179" width="261" height="45" rx="4" fill="#edf1f3" stroke="none" stroke-width="1.7"/>
+<text x="746" y="209" text-anchor="middle" font-size="21" font-weight="700" fill="#465b67">保留冒号等字符的字符串</text>
+<text x="23" y="257" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">若两份文件的同名前缀绑定不同地址，也要按各自的完整 IRI 判断。</text>
+</g></svg>

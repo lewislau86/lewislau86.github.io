@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="295" viewBox="0 0 900 295" role="img" aria-labelledby="check-coverage-title check-coverage-desc">
+<title id="check-coverage-title">查询、旧形状和旧报表分别交出什么</title>
+<desc id="check-coverage-desc">只删 r2 的旧类型，原先，删除后。按日期选版，r2，r2。旧形状的目标，r1、r2，r1。报表中的批准版数，2，1</desc>
+<rect width="900" height="295" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="193.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">只删 r2 的旧类型</text>
+<text x="503.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">原先</text>
+<text x="759.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">删除后</text>
+<rect x="14" y="49" width="359" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="193.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">按日期选版</text>
+<rect x="381" y="49" width="244" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="503.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">r2</text>
+<rect x="633" y="49" width="253" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="759.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">r2</text>
+<rect x="14" y="115" width="359" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="193.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">旧形状的目标</text>
+<rect x="381" y="115" width="244" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="503.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">r1、r2</text>
+<rect x="633" y="115" width="253" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="759.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">r1</text>
+<rect x="14" y="181" width="359" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="193.5" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">报表中的批准版数</text>
+<rect x="381" y="181" width="244" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="503.0" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">2</text>
+<rect x="633" y="181" width="253" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="759.5" y="216.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">1</text>
+<text x="450" y="279" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">r2 的批准状态和生效日期都保留。看板读取旧类报表。</text>
+</g>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="267" viewBox="0 0 900 267" role="img" aria-labelledby="requirement-coverage-title requirement-coverage-desc"><title id="requirement-coverage-title">逐道数运行次数和逐项查要求覆盖会得到不同的分母</title><desc id="requirement-coverage-desc">R1 有两题通过，R2 的一题已运行未通过，R3 的题尚未运行。三项要求中覆有设计三项、运行两项、通过一项。</desc><rect width="900" height="267" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="32" text-anchor="start" font-size="26" font-weight="700" fill="#203733">从每项要求横读，证据在哪一步停下？</text>
+<text x="329.167" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">已设计</text>
+<text x="547.5" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">已运行</text>
+<text x="765.833" y="72" text-anchor="middle" font-size="21" font-weight="700" fill="#435b54">已有通过</text>
+<path d="M22,83 L878,83" stroke="#a7bbb0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text x="25" y="118" text-anchor="start" font-size="22" font-weight="700" fill="#203733">R1 · Q1、Q2</text>
+<rect x="223" y="93" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">两题</text>
+<rect x="441.333" y="93" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">两题</text>
+<rect x="659.667" y="93" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="118" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">两题</text>
+<text x="25" y="165" text-anchor="start" font-size="22" font-weight="700" fill="#203733">R2 · Q3</text>
+<rect x="223" y="140" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">有题</text>
+<rect x="441.333" y="140" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">已运行</text>
+<rect x="659.667" y="140" width="212.333" height="36" rx="4" fill="#faefdf" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="165" text-anchor="middle" font-size="21" font-weight="700" fill="#92501d">未通过</text>
+<text x="25" y="212" text-anchor="start" font-size="22" font-weight="700" fill="#203733">R3 · Q4</text>
+<rect x="223" y="187" width="212.333" height="36" rx="4" fill="#eaf3ed" stroke="none" stroke-width="1.7"/>
+<text x="329.167" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#176658">有题</text>
+<rect x="441.333" y="187" width="212.333" height="36" rx="4" fill="#edf1f3" stroke="none" stroke-width="1.7"/>
+<text x="547.5" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#465b67">尚未运行</text>
+<rect x="659.667" y="187" width="212.333" height="36" rx="4" fill="#edf1f3" stroke="none" stroke-width="1.7"/>
+<text x="765.833" y="212" text-anchor="middle" font-size="21" font-weight="700" fill="#465b67">待运行</text>
+<text x="25" y="252" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">从列顶向下数要求。三列覆盖分别为 3/3、2/3、1/3。</text>
+</g></svg>

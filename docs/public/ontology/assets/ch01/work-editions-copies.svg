@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="336" viewBox="0 0 768 336" role="img" aria-labelledby="work-editions-copies-title work-editions-copies-desc">
+  <title id="work-editions-copies-title">《观星入门》的一部作品、两个版本和三册藏书</title>
+  <desc id="work-editions-copies-desc">《观星入门》有普通本和大字本两个出版版本，普通本有馆藏册 101 和 102，大字本有馆藏册 201。</desc>
+  <defs>
+    <marker id="relation-end" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#54756c"/>
+    </marker>
+  </defs>
+  <rect width="768" height="336" fill="#fff"/>
+  <g stroke="#ccdad4" stroke-width="1">
+    <path d="M12 104 H140 M12 224 H140"/>
+  </g>
+  <g fill="none" stroke="#54756c" stroke-width="2.3" stroke-linejoin="round">
+    <path d="M448 72 V112 M304 192 V232"/>
+    <g marker-end="url(#relation-end)">
+      <path d="M448 112 H312 Q304 112 304 120 V134"/>
+      <path d="M448 112 H584 Q592 112 592 120 V134"/>
+      <path d="M304 232 H216 Q208 232 208 240 V258"/>
+      <path d="M304 232 H392 Q400 232 400 240 V258"/>
+      <path d="M592 192 V258"/>
+    </g>
+  </g>
+  <g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif" font-weight="500" text-anchor="middle">
+    <g fill="#fff">
+      <rect x="456" y="78" width="108" height="28"/>
+      <rect x="312" y="198" width="88" height="28"/>
+      <rect x="600" y="198" width="88" height="28"/>
+    </g>
+    <g fill="#315f55" font-size="19">
+      <text x="510" y="99">有出版版本</text>
+      <text x="356" y="219">有馆藏册</text>
+      <text x="644" y="219">有馆藏册</text>
+    </g>
+    <g fill="#263f39" font-size="22" font-weight="600">
+      <text x="76" y="46">作品</text>
+      <text x="76" y="153">版本</text>
+      <text x="76" y="284">馆藏册</text>
+    </g>
+    <g fill="#54736c" font-size="17">
+      <text x="76" y="73">一部</text>
+      <text x="76" y="179">两版</text>
+      <text x="76" y="310">三册</text>
+    </g>
+    <rect x="328" y="12" width="240" height="60" rx="6" fill="#185b50"/>
+    <text x="448" y="51" font-size="24" font-weight="600" fill="white">《观星入门》</text>
+    <g fill="#edf5f1" stroke="#658c80" stroke-width="1.8">
+      <rect x="224" y="136" width="160" height="56" rx="6"/>
+      <rect x="512" y="136" width="160" height="56" rx="6"/>
+    </g>
+    <g font-size="22" fill="#164c43" font-weight="600">
+      <text x="304" y="172">普通本</text>
+      <text x="592" y="172">大字本</text>
+    </g>
+    <g stroke="#91aaa2" stroke-width="1.6" fill="#fff">
+      <rect x="128" y="260" width="160" height="60" rx="6"/>
+      <rect x="320" y="260" width="160" height="60" rx="6"/>
+      <rect x="512" y="260" width="160" height="60" rx="6"/>
+    </g>
+    <g font-size="22" fill="#20312f">
+      <text x="208" y="298">条码 101</text>
+      <text x="400" y="298">条码 102</text>
+      <text x="592" y="298">条码 201</text>
+    </g>
+  </g>
+</svg>

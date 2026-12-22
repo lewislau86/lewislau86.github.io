@@ -14,7 +14,7 @@
   },
   {
     "text": "第 1 章 · 数学基础",
-    "collapsed": false,
+    "collapsed": true,
     "items": [
       {
         "text": "1.1　数系与数值表示",
@@ -44,7 +44,7 @@
   },
   {
     "text": "第 2 章 · 线性代数基础",
-    "collapsed": false,
+    "collapsed": true,
     "items": [
       {
         "text": "2.1　向量与空间",
@@ -74,7 +74,7 @@
   },
   {
     "text": "第 3 章 · 高等线性代数",
-    "collapsed": false,
+    "collapsed": true,
     "items": [
       {
         "text": "3.1　特征值与特征向量",
@@ -115,16 +115,20 @@
     "collapsed": true,
     "items": [
       {
-        "text": "4.1　极限与连续性（待译）"
+        "text": "4.1　极限与连续性",
+        "link": "/math-for-llms/limits-and-continuity"
       },
       {
-        "text": "4.2　导数与微分（待译）"
+        "text": "4.2　导数与微分",
+        "link": "/math-for-llms/derivatives"
       },
       {
-        "text": "4.3　积分（待译）"
+        "text": "4.3　积分",
+        "link": "/math-for-llms/integration"
       },
       {
-        "text": "4.4　级数与数列（待译）"
+        "text": "4.4　级数与数列",
+        "link": "/math-for-llms/series-and-sequences"
       }
     ]
   },
@@ -133,19 +137,24 @@
     "collapsed": true,
     "items": [
       {
-        "text": "5.1　偏导数与梯度（待译）"
+        "text": "5.1　偏导数与梯度",
+        "link": "/math-for-llms/partial-derivatives"
       },
       {
-        "text": "5.2　雅可比矩阵与海森矩阵（待译）"
+        "text": "5.2　雅可比矩阵与海森矩阵",
+        "link": "/math-for-llms/jacobian-and-hessian"
       },
       {
-        "text": "5.3　链式法则与反向传播（待译）"
+        "text": "5.3　链式法则与反向传播",
+        "link": "/math-for-llms/backpropagation"
       },
       {
-        "text": "5.4　最优性条件（待译）"
+        "text": "5.4　最优性条件",
+        "link": "/math-for-llms/optimality-conditions"
       },
       {
-        "text": "5.5　自动微分（待译）"
+        "text": "5.5　自动微分",
+        "link": "/math-for-llms/automatic-differentiation"
       }
     ]
   },
@@ -154,25 +163,32 @@
     "collapsed": true,
     "items": [
       {
-        "text": "6.1　随机变量入门（待译）"
+        "text": "6.1　随机变量入门",
+        "link": "/math-for-llms/random-variables"
       },
       {
-        "text": "6.2　常见分布（待译）"
+        "text": "6.2　常见分布",
+        "link": "/math-for-llms/common-distributions"
       },
       {
-        "text": "6.3　联合分布（待译）"
+        "text": "6.3　联合分布",
+        "link": "/math-for-llms/joint-distributions"
       },
       {
-        "text": "6.4　期望与矩（待译）"
+        "text": "6.4　期望与矩",
+        "link": "/math-for-llms/expectation-and-moments"
       },
       {
-        "text": "6.5　集中不等式（待译）"
+        "text": "6.5　集中不等式",
+        "link": "/math-for-llms/concentration-inequalities"
       },
       {
-        "text": "6.6　随机过程（待译）"
+        "text": "6.6　随机过程",
+        "link": "/math-for-llms/stochastic-processes"
       },
       {
-        "text": "6.7　马尔可夫链（待译）"
+        "text": "6.7　马尔可夫链",
+        "link": "/math-for-llms/markov-chains"
       }
     ]
   },
@@ -181,22 +197,28 @@
     "collapsed": true,
     "items": [
       {
-        "text": "7.1　描述统计（待译）"
+        "text": "7.1　描述统计",
+        "link": "/math-for-llms/descriptive-statistics"
       },
       {
-        "text": "7.2　估计理论（待译）"
+        "text": "7.2　估计理论",
+        "link": "/math-for-llms/estimation-theory"
       },
       {
-        "text": "7.3　假设检验（待译）"
+        "text": "7.3　假设检验",
+        "link": "/math-for-llms/hypothesis-testing"
       },
       {
-        "text": "7.4　贝叶斯推断（待译）"
+        "text": "7.4　贝叶斯推断",
+        "link": "/math-for-llms/bayesian-inference"
       },
       {
-        "text": "7.5　时间序列（待译）"
+        "text": "7.5　时间序列",
+        "link": "/math-for-llms/time-series"
       },
       {
-        "text": "7.6　回归分析（待译）"
+        "text": "7.6　回归分析",
+        "link": "/math-for-llms/regression-analysis"
       }
     ]
   },
@@ -205,34 +227,44 @@
     "collapsed": true,
     "items": [
       {
-        "text": "8.1　凸优化（待译）"
+        "text": "8.1　凸优化",
+        "link": "/math-for-llms/convex-optimization"
       },
       {
-        "text": "8.2　梯度下降（待译）"
+        "text": "8.2　梯度下降",
+        "link": "/math-for-llms/gradient-descent"
       },
       {
-        "text": "8.3　二阶方法（待译）"
+        "text": "8.3　二阶方法",
+        "link": "/math-for-llms/second-order-methods"
       },
       {
-        "text": "8.4　约束优化（待译）"
+        "text": "8.4　约束优化",
+        "link": "/math-for-llms/constrained-optimization"
       },
       {
-        "text": "8.5　随机优化（待译）"
+        "text": "8.5　随机优化",
+        "link": "/math-for-llms/stochastic-optimization"
       },
       {
-        "text": "8.6　优化景观（待译）"
+        "text": "8.6　优化景观",
+        "link": "/math-for-llms/optimization-landscape"
       },
       {
-        "text": "8.7　自适应学习率（待译）"
+        "text": "8.7　自适应学习率",
+        "link": "/math-for-llms/adaptive-learning-rates"
       },
       {
-        "text": "8.8　正则化方法（待译）"
+        "text": "8.8　正则化方法",
+        "link": "/math-for-llms/regularization"
       },
       {
-        "text": "8.9　超参数优化（待译）"
+        "text": "8.9　超参数优化",
+        "link": "/math-for-llms/hyperparameter-optimization"
       },
       {
-        "text": "8.10　学习率调度（待译）"
+        "text": "8.10　学习率调度",
+        "link": "/math-for-llms/learning-rate-schedules"
       }
     ]
   },
@@ -241,19 +273,24 @@
     "collapsed": true,
     "items": [
       {
-        "text": "9.1　熵（待译）"
+        "text": "9.1　熵",
+        "link": "/math-for-llms/entropy"
       },
       {
-        "text": "9.2　KL 散度（待译）"
+        "text": "9.2　KL 散度",
+        "link": "/math-for-llms/kl-divergence"
       },
       {
-        "text": "9.3　互信息（待译）"
+        "text": "9.3　互信息",
+        "link": "/math-for-llms/mutual-information"
       },
       {
-        "text": "9.4　交叉熵（待译）"
+        "text": "9.4　交叉熵",
+        "link": "/math-for-llms/cross-entropy"
       },
       {
-        "text": "9.5　费舍尔信息（待译）"
+        "text": "9.5　费舍尔信息",
+        "link": "/math-for-llms/fisher-information"
       }
     ]
   },
@@ -262,19 +299,24 @@
     "collapsed": true,
     "items": [
       {
-        "text": "10.1　浮点运算（待译）"
+        "text": "10.1　浮点运算",
+        "link": "/math-for-llms/floating-point-arithmetic"
       },
       {
-        "text": "10.2　数值线性代数（待译）"
+        "text": "10.2　数值线性代数",
+        "link": "/math-for-llms/numerical-linear-algebra"
       },
       {
-        "text": "10.3　数值优化（待译）"
+        "text": "10.3　数值优化",
+        "link": "/math-for-llms/numerical-optimization"
       },
       {
-        "text": "10.4　插值与逼近（待译）"
+        "text": "10.4　插值与逼近",
+        "link": "/math-for-llms/interpolation-and-approximation"
       },
       {
-        "text": "10.5　数值积分（待译）"
+        "text": "10.5　数值积分",
+        "link": "/math-for-llms/numerical-integration"
       }
     ]
   },
@@ -367,7 +409,7 @@
   },
   {
     "text": "第 15 章 · 大语言模型中的数学",
-    "collapsed": false,
+    "collapsed": true,
     "items": [
       {
         "text": "15.1　分词原理（待译）"

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 443" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>同一张网格，两种面积估计</title>
+<rect x="0" y="0" width="660" height="443" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">同一张网格，两种面积估计</text>
+<line x1="82.0" y1="344.0" x2="615.0" y2="344.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="350.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-14</text>
+<line x1="82.0" y1="310.0" x2="615.0" y2="310.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="316.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-12</text>
+<line x1="82.0" y1="276.0" x2="615.0" y2="276.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="282.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-10</text>
+<line x1="82.0" y1="242.0" x2="615.0" y2="242.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="248.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-8</text>
+<line x1="82.0" y1="208.0" x2="615.0" y2="208.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="214.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-6</text>
+<line x1="82.0" y1="174.0" x2="615.0" y2="174.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="180.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-4</text>
+<line x1="82.0" y1="140.0" x2="615.0" y2="140.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="146.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-2</text>
+<line x1="82.0" y1="106.0" x2="615.0" y2="106.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="112.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<text x="82.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">2</text>
+<text x="141.22" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">4</text>
+<text x="200.44" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">8</text>
+<text x="259.67" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">16</text>
+<text x="318.89" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">32</text>
+<text x="378.11" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">64</text>
+<text x="437.33" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">128</text>
+<text x="496.56" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">256</text>
+<text x="555.78" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">512</text>
+<text x="615.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1024</text>
+<line x1="88" y1="70" x2="124" y2="70" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="210" y="76" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">梯形公式</text>
+<line x1="82.0" y1="111.28" x2="141.22" y2="122.45" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="141.22" y1="122.45" x2="200.44" y2="142.09" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="200.44" y1="142.09" x2="259.67" y2="171.62" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="259.67" y1="171.62" x2="318.89" y2="179.4" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="318.89" y1="179.4" x2="378.11" y2="189.63" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="378.11" y1="189.63" x2="437.33" y2="199.87" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="437.33" y1="199.87" x2="496.56" y2="210.1" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="496.56" y1="210.1" x2="555.78" y2="220.34" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="555.78" y1="220.34" x2="615.0" y2="230.57" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="82.0" cy="111.28" r="6" fill="#2563eb"/>
+<circle cx="141.22" cy="122.45" r="6" fill="#2563eb"/>
+<circle cx="200.44" cy="142.09" r="6" fill="#2563eb"/>
+<circle cx="259.67" cy="171.62" r="6" fill="#2563eb"/>
+<circle cx="318.89" cy="179.4" r="6" fill="#2563eb"/>
+<circle cx="378.11" cy="189.63" r="6" fill="#2563eb"/>
+<circle cx="437.33" cy="199.87" r="6" fill="#2563eb"/>
+<circle cx="496.56" cy="210.1" r="6" fill="#2563eb"/>
+<circle cx="555.78" cy="220.34" r="6" fill="#2563eb"/>
+<circle cx="615.0" cy="230.57" r="6" fill="#2563eb"/>
+<line x1="374" y1="70" x2="410" y2="70" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<text x="496" y="76" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">辛普森公式</text>
+<line x1="82.0" y1="107.56" x2="141.22" y2="135.15" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="141.22" y1="135.15" x2="200.44" y2="132.98" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="200.44" y1="132.98" x2="259.67" y2="149.68" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="259.67" y1="149.68" x2="318.89" y2="186.59" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="318.89" y1="186.59" x2="378.11" y2="242.7" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="378.11" y1="242.7" x2="437.33" y2="263.81" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="437.33" y1="263.81" x2="496.56" y2="284.27" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="496.56" y1="284.27" x2="555.78" y2="304.74" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="555.78" y1="304.74" x2="615.0" y2="325.22" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<circle cx="82.0" cy="107.56" r="6" fill="#b45309"/>
+<circle cx="141.22" cy="135.15" r="6" fill="#b45309"/>
+<circle cx="200.44" cy="132.98" r="6" fill="#b45309"/>
+<circle cx="259.67" cy="149.68" r="6" fill="#b45309"/>
+<circle cx="318.89" cy="186.59" r="6" fill="#b45309"/>
+<circle cx="378.11" cy="242.7" r="6" fill="#b45309"/>
+<circle cx="437.33" cy="263.81" r="6" fill="#b45309"/>
+<circle cx="496.56" cy="284.27" r="6" fill="#b45309"/>
+<circle cx="555.78" cy="304.74" r="6" fill="#b45309"/>
+<circle cx="615.0" cy="325.22" r="6" fill="#b45309"/>
+<text x="330" y="418" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">横轴为小区间数，每次翻倍 · 纵轴为绝对误差的常用对数</text>
+</svg>

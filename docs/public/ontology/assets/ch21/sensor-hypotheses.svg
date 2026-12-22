@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="234" viewBox="0 0 900 234" role="img" aria-labelledby="sensor-hypotheses-title sensor-hypotheses-desc"><title id="sensor-hypotheses-title">单独读 S1 两个解释都相容，查看同测点、同时刻的独立 S2 才能分开它们</title><desc id="sensor-hypotheses-desc">08:00 的 S1 都可读十二摄氏度，S2 在升温解释下预期 11.8 至 12.2，在偏移解释下预期 7.8 至 8.2。实际 8.1 只落在后者。</desc><rect width="900" height="234" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="33" text-anchor="start" font-size="26" font-weight="700" fill="#203733">把独立参考仪 S2 的实测值放回两段预测区间</text>
+<text x="22" y="76" text-anchor="start" font-size="20" font-weight="700" fill="#435b54">S2（摄氏度）</text>
+<text x="228" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">7.8</text>
+<text x="284.966" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">8.2</text>
+<text x="541" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">10.0</text>
+<text x="797.034" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">11.8</text>
+<text x="854" y="76" text-anchor="middle" font-size="19" font-weight="400" fill="#435b54">12.2</text>
+<text x="24" y="121" text-anchor="start" font-size="22" font-weight="700" fill="#203733">H偏 · S1 偏高</text>
+<path d="M228,114 L854,114" stroke="#d7e2da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M228,114 L284.966,114" stroke="#176658" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="228" cy="114" r="6" fill="#176658" stroke="none" stroke-width="2"/>
+<circle cx="284.966" cy="114" r="7" fill="#176658" stroke="#176658" stroke-width="2.6"/>
+<text x="24" y="174" text-anchor="start" font-size="22" font-weight="700" fill="#203733">H升 · 温度上升</text>
+<path d="M228,167 L854,167" stroke="#d7e2da" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M797.034,167 L854,167" stroke="#92501d" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="797.034" cy="167" r="6" fill="#92501d" stroke="none" stroke-width="2"/>
+<circle cx="854" cy="167" r="7" fill="#92501d" stroke="#92501d" stroke-width="2.6"/>
+<path d="M270.681,83 L270.681,186" stroke="#465b67" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-dasharray="5 5"/>
+<text x="24" y="219" text-anchor="start" font-size="20" font-weight="400" fill="#435b54">虚线是 S2 实测 8.1 °C。结论仅在给定两种解释、指定误差与独立校准前提下成立。</text>
+</g></svg>

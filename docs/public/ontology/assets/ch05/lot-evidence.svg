@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="305" viewBox="0 0 900 305" role="img" aria-labelledby="lot-evidence-title lot-evidence-desc">
+<title id="lot-evidence-title">查完的货中，验收结论有何不同</title>
+<desc id="lot-evidence-desc">四批均已签收。B01 还要查外观。B02、B03 和 B04 已有两项结果，签署证据不同。</desc>
+<rect width="900" height="305" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="8" y="124" width="169" height="59" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="92.5" y="161.32" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">已签收 4 批</text>
+<path d="M177 154 L207 154 L207 42 L303 42" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="291,49 303,42 291,35" fill="#844515"/>
+<path d="M177 154 L207 154 L207 194 L303 194" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="291,201 303,194 291,187" fill="#116152"/>
+<rect x="215.5" y="26" width="69" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="250" y="49" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">待检</text>
+<rect x="214.0" y="178" width="72" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="250" y="201" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">查完</text>
+<rect x="305" y="15" width="213" height="56" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="411.5" y="51.16" text-anchor="middle" font-size="24" font-weight="700" fill="#844515">B01</text>
+<rect x="305" y="150" width="213" height="88" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="411.5" y="201.48" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">B02、B03、B04</text>
+<path d="M518 42 L639 42" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="627,49 639,42 627,35" fill="#844515"/>
+<rect x="539.0" y="26" width="74" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="576" y="49" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">还缺</text>
+<rect x="640" y="15" width="247" height="56" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="763.5" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">外观检查</text>
+<path d="M518 194 L540 194 L540 119 L639 119" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="627,126 639,119 627,112" fill="#116152"/>
+<rect x="550.5" y="103" width="67" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="584" y="126" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">B02</text>
+<rect x="640" y="92" width="247" height="54" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="763.5" y="126.48" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">林工签合格</text>
+<path d="M518 194 L639 194" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="627,201 639,194 627,187" fill="#844515"/>
+<rect x="550.5" y="178" width="67" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="584" y="201" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">B03</text>
+<rect x="640" y="167" width="247" height="54" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="763.5" y="201.48" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">林工签不合格</text>
+<path d="M518 194 L540 194 L540 269 L639 269" stroke="#193c38" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="627,276 639,269 627,262" fill="#193c38"/>
+<rect x="550.5" y="253" width="67" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="584" y="276" text-anchor="middle" font-size="20" font-weight="700" fill="#193c38">B04</text>
+<rect x="640" y="242" width="247" height="54" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="763.5" y="276.48" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">签署登记未取得</text>
+</g>
+</svg>

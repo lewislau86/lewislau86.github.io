@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="298" viewBox="0 0 900 298" role="img" aria-labelledby="time-title time-desc">
+<title id="time-title">同一段时间的两种读法</title>
+<desc id="time-desc">钟表经过三十分钟。仅计算实际操作，客服五分钟、交付四分钟、研发三分钟，其余十八分钟在等待。</desc>
+<defs><marker id="time-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#436b61"/></marker></defs>
+<g font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif">
+<text x="20" y="33" text-anchor="start" font-size="25" font-weight="700" fill="#233d39">一封来信从分派到备好草稿</text>
+<text x="879" y="33" text-anchor="end" font-size="24" font-weight="700" fill="#165b55">历时 30 分钟</text>
+<text x="36" y="75" text-anchor="middle" font-size="20" font-weight="500" fill="#233d39">09:00</text>
+<path d="M30,81 V87" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="114" y="75" text-anchor="middle" font-size="20" font-weight="500" fill="#233d39">09:03</text>
+<path d="M114,81 V87" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="618" y="75" text-anchor="middle" font-size="20" font-weight="500" fill="#233d39">09:21</text>
+<path d="M618,81 V87" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="730" y="75" text-anchor="middle" font-size="20" font-weight="500" fill="#233d39">09:25</text>
+<path d="M730,81 V87" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="814" y="152" text-anchor="middle" font-size="20" font-weight="500" fill="#233d39">09:28</text>
+<path d="M814,130 V138" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="861" y="75" text-anchor="middle" font-size="20" font-weight="500" fill="#233d39">09:30</text>
+<path d="M870,81 V87" fill="none" stroke="#436b61" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="88" width="84" height="41" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="72" y="115.85" text-anchor="middle" font-size="21" font-weight="600" fill="#203733">客服</text>
+<rect x="114" y="88" width="504" height="41" rx="8" fill="#fcf1db" stroke="#d8b98c" stroke-width="1.5"/>
+<text x="366" y="115.85" text-anchor="middle" font-size="21" font-weight="600" fill="#83511c">等交付答复　18 分钟</text>
+<rect x="618" y="88" width="112" height="41" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="674" y="115.85" text-anchor="middle" font-size="21" font-weight="600" fill="#203733">交付</text>
+<rect x="730" y="88" width="84" height="41" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="772" y="115.85" text-anchor="middle" font-size="21" font-weight="600" fill="#203733">研发</text>
+<rect x="814" y="88" width="56" height="41" rx="8" fill="#ffffff" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="842" y="115.85" text-anchor="middle" font-size="21" font-weight="600" fill="#203733">客服</text>
+<path d="M20 169 H880" fill="none" stroke="#b8cbc5" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="203" text-anchor="start" font-size="25" font-weight="700" fill="#233d39">把三个人的操作时间相加</text>
+<text x="879" y="203" text-anchor="end" font-size="24" font-weight="700" fill="#165b55">占用 12 人分</text>
+<rect x="30" y="223" width="350" height="57" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="205" y="259.55" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">客服　3 ＋ 2</text>
+<rect x="380" y="223" width="280" height="57" rx="8" fill="#e2f0ea" stroke="#a1c2b3" stroke-width="1.5"/>
+<text x="520" y="259.55" text-anchor="middle" font-size="23" font-weight="600" fill="#203733">交付　4</text>
+<rect x="660" y="223" width="210" height="57" rx="8" fill="#165b55" stroke="#165b55" stroke-width="1.5"/>
+<text x="765" y="259.55" text-anchor="middle" font-size="23" font-weight="600" fill="#ffffff">研发　3</text>
+</g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="245" viewBox="0 0 900 245" role="img" aria-labelledby="constant-answers-title constant-answers-desc">
+<title id="constant-answers-title">每次交同一个答案，在哪次能答对</title>
+<desc id="constant-answers-desc">查询日期、设备、状态分别变化。预期依次是第二版、第一版、空、空。只报第二版答对一次，只交空名单答对两次。</desc>
+<rect width="900" height="245" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="271" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">原题</text>
+<text x="443" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">改查 2 月 28 日</text>
+<text x="615" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">改查备用泵</text>
+<text x="787" y="34" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">r2 改为草稿</text>
+<line x1="14" y1="48" x2="886" y2="48" stroke="#99B4AA" stroke-width="1.5"/>
+<text x="21" y="93" text-anchor="start" font-size="23" font-weight="700" fill="#193c38">预期答案</text>
+<rect x="190" y="59" width="162" height="50" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="271" y="93" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">r2</text>
+<rect x="362" y="59" width="162" height="50" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="443" y="93" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">r1</text>
+<rect x="534" y="59" width="162" height="50" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="615" y="93" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">空</text>
+<rect x="706" y="59" width="162" height="50" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="787" y="93" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">空</text>
+<text x="21" y="154" text-anchor="start" font-size="23" font-weight="700" fill="#193c38">总答 r2</text>
+<rect x="190" y="120" width="162" height="50" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="271" y="154" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">对</text>
+<rect x="362" y="120" width="162" height="50" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="443" y="154" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">错</text>
+<rect x="534" y="120" width="162" height="50" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="615" y="154" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">错</text>
+<rect x="706" y="120" width="162" height="50" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="787" y="154" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">错</text>
+<text x="21" y="215" text-anchor="start" font-size="23" font-weight="700" fill="#193c38">总交空名单</text>
+<rect x="190" y="181" width="162" height="50" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="271" y="215" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">错</text>
+<rect x="362" y="181" width="162" height="50" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="443" y="215" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">错</text>
+<rect x="534" y="181" width="162" height="50" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="615" y="215" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">对</text>
+<rect x="706" y="181" width="162" height="50" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="787" y="215" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">对</text>
+</g>
+</svg>

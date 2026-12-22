@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="229" viewBox="0 0 900 229" role="img" aria-labelledby="two-dates-grid-title two-dates-grid-desc">
+<title id="two-dates-grid-title">同问三月五日，换个记录日再查</title>
+<desc id="two-dates-grid-desc">记录日及版本，业务日 3 月 2 日，业务日 3 月 5 日。3 月 5 日　H1，r2，r2。3 月 6 日　H2，r2，超出区间</desc>
+<rect width="900" height="229" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="161.0" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">记录日及版本</text>
+<text x="456.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">业务日 3 月 2 日</text>
+<text x="745.5" y="31" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">业务日 3 月 5 日</text>
+<rect x="14" y="49" width="294" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="161.0" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">3 月 5 日　H1</text>
+<rect x="316" y="49" width="281" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="456.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">r2</text>
+<rect x="605" y="49" width="281" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="745.5" y="84.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">r2</text>
+<rect x="14" y="115" width="294" height="57" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="161.0" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">3 月 6 日　H2</text>
+<rect x="316" y="115" width="281" height="57" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="456.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">r2</text>
+<rect x="605" y="115" width="281" height="57" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="745.5" y="150.98" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">超出区间</text>
+<text x="450" y="213" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">横着读，换业务日。竖着读，换所用的记录。</text>
+</g>
+</svg>

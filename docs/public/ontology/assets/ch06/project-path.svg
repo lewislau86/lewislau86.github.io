@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="216" viewBox="0 0 900 216" role="img" aria-labelledby="project-path-title project-path-desc">
+<title id="project-path-title">经过哪一台设备</title>
+<desc id="project-path-desc">CMP-17 安装于 EQ-17 归入项目 PRJ-01。另一台设备 编号为 EQ-18 归入项目 PRJ-01</desc>
+<rect width="900" height="216" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="8" y="14" width="180" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="98.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">CMP-17</text>
+<rect x="359" y="14" width="182" height="58" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">EQ-17</text>
+<path d="M193 43 L354 43" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="342,50 354,43 342,36" fill="#116152"/>
+<rect x="232.0" y="27" width="83" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="273.5" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">安装于</text>
+<rect x="712" y="14" width="180" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="802.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">PRJ-01</text>
+<path d="M546 43 L707 43" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="695,50 707,43 695,36" fill="#116152"/>
+<rect x="574.5" y="27" width="104" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="626.5" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">归入项目</text>
+<rect x="8" y="95" width="180" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="98.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">另一台设备</text>
+<rect x="359" y="95" width="182" height="58" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">EQ-18</text>
+<path d="M193 124 L354 124" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="342,131 354,124 342,117" fill="#844515"/>
+<rect x="232.0" y="108" width="83" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="273.5" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">编号为</text>
+<rect x="712" y="95" width="180" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="802.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">PRJ-01</text>
+<path d="M546 124 L707 124" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="695,131 707,124 695,117" fill="#844515"/>
+<rect x="574.5" y="108" width="104" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="626.5" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">归入项目</text>
+<text x="450" y="196" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">盖住第一行的“归入项目”。第二行能接上前一段吗？</text>
+</g>
+</svg>

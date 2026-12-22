@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="233" viewBox="0 0 900 233" role="img" aria-labelledby="video-worlds-title video-worlds-desc"><title id="video-worlds-title">同一条录像登记与两种分类情形相容</title><desc id="video-worlds-desc">录像 V 在两个学习资源框内各出现一次，左边落在教材子集内，右边落在子集外。</desc><rect width="900" height="233" fill="white"/><g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="22" y="30" text-anchor="start" font-size="24" font-weight="700" fill="#203733">情形一　教师已选用 V</text>
+<rect x="22" y="45" width="412" height="172" rx="28" fill="#f1f6f1" stroke="#176658" stroke-width="1.7"/>
+<text x="44" y="78" text-anchor="start" font-size="23" font-weight="700" fill="#176658">学习资源</text>
+<rect x="49" y="96" width="195" height="95" rx="35" fill="#d9e9db" stroke="#176658" stroke-width="1.7"/>
+<text x="70" y="131" text-anchor="start" font-size="22" font-weight="700" fill="#176658">教材</text>
+<circle cx="131" cy="157" r="7" fill="#92501d" stroke="none" stroke-width="2"/>
+<text x="144" y="166" text-anchor="start" font-size="23" font-weight="700" fill="#203733">录像 V</text>
+<text x="465" y="30" text-anchor="start" font-size="24" font-weight="700" fill="#203733">情形二　教师未选用 V</text>
+<rect x="465" y="45" width="412" height="172" rx="28" fill="#f1f6f1" stroke="#176658" stroke-width="1.7"/>
+<text x="487" y="78" text-anchor="start" font-size="23" font-weight="700" fill="#176658">学习资源</text>
+<rect x="492" y="96" width="195" height="95" rx="35" fill="#d9e9db" stroke="#176658" stroke-width="1.7"/>
+<text x="513" y="131" text-anchor="start" font-size="22" font-weight="700" fill="#176658">教材</text>
+<circle cx="757" cy="157" r="7" fill="#92501d" stroke="none" stroke-width="2"/>
+<text x="770" y="166" text-anchor="start" font-size="23" font-weight="700" fill="#203733">录像 V</text>
+</g></svg>

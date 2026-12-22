@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="251" viewBox="0 0 640 251" role="img" aria-labelledby="title desc">
+  <title id="title">一次数据交换可以从三个层面核对</title>
+  <desc id="desc">可访问性检查能否取得约定范围的记录。表示方式检查双方能否按同一格式解析字段。业务含义检查对象、口径与条件能否对应。前一项通过不足以保证后一项通过。</desc>
+  <rect width="640" height="251" fill="#fff"/>
+  <g fill="#f2f7f5" stroke="#54766e" stroke-width="1.6">
+    <rect x="8" y="7" width="624" height="70" rx="6"/>
+    <rect x="8" y="90" width="624" height="70" rx="6" fill="#fff"/>
+    <rect x="8" y="173" width="624" height="70" rx="6"/>
+  </g>
+  <g stroke="#a4b5b0" stroke-width="1.5">
+    <path d="M157 19v45m0 38v45m0 38v45"/>
+  </g>
+  <g font-family="Noto Sans CJK SC, PingFang SC, Hiragino Sans GB, sans-serif">
+    <g font-size="22" font-weight="bold" fill="#235b52" text-anchor="middle">
+      <text x="82" y="50">可访问性</text><text x="82" y="133">表示方式</text><text x="82" y="216">业务含义</text>
+    </g>
+    <g fill="#192f31" font-size="21">
+      <text x="178" y="38">接收方能取得哪些记录？</text>
+      <text x="178" y="121">字段能按约定的格式解析吗？</text>
+      <text x="178" y="204">同一条记录在双方指什么？</text>
+    </g>
+    <g fill="#344f4b" font-size="17">
+      <text x="178" y="63">核对接口、权限和交付范围</text>
+      <text x="178" y="146">核对编码、类型和日期格式</text>
+      <text x="178" y="229">核对身份、粒度和业务条件</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="241" viewBox="0 0 900 241" role="img" aria-labelledby="proxy-identity-title proxy-identity-desc">
+<title id="proxy-identity-title">哪个字段用来填写预约人</title>
+<desc id="proxy-identity-desc">2.0 从经办人栏取值，得到 R03。2.1 改从预约人栏取值，得到 R01。其他条件保持不变。</desc>
+<rect width="900" height="241" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="140" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#435b55">H77 上的两个格子</text>
+<text x="433" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#435b55">程序怎样取值</text>
+<text x="746" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#435b55">模型中的预约人</text>
+<line x1="14" y1="47" x2="886" y2="47" stroke="#99B4AA" stroke-width="1.5"/>
+<rect x="13" y="63" width="251" height="58" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="138.5" y="99.82" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">经办人　小沈 R03</text>
+<path d="M264 92 L612 92" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="600,99 612,92 600,85" fill="#844515"/>
+<rect x="341.5" y="76" width="183" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="433" y="99" text-anchor="middle" font-size="22" font-weight="700" fill="#844515">2.0 读取这栏</text>
+<rect x="614" y="63" width="269" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="748.5" y="99.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">小沈 R03</text>
+<rect x="13" y="137" width="251" height="58" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="138.5" y="173.82" text-anchor="middle" font-size="23" font-weight="700" fill="#193c38">预约人　小林 R01</text>
+<path d="M264 166 L612 166" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="600,173 612,166 600,159" fill="#116152"/>
+<rect x="341.5" y="150" width="183" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="433" y="173" text-anchor="middle" font-size="22" font-weight="700" fill="#116152">2.1 读取这栏</text>
+<rect x="614" y="137" width="269" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="748.5" y="173.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">小林 R01</text>
+<text x="450" y="229" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">两次都查 10:00 的 C14，来借书的人都是小林（R01）。</text>
+</g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="216" viewBox="0 0 900 216" role="img" aria-labelledby="window-dates-title window-dates-desc">
+<title id="window-dates-title">四月的两种算法</title>
+<desc id="window-dates-desc">从四月十日开始。今天到七天后含两端，列到十七日。含今天共七日，列到十六日。十八日都不列。</desc>
+<rect width="900" height="216" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="20" y="36" text-anchor="start" font-size="23" font-weight="700" fill="#435b55">四月</text>
+<text x="249" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">10 日</text>
+<text x="323" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">11 日</text>
+<text x="397" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">12 日</text>
+<text x="471" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">13 日</text>
+<text x="545" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">14 日</text>
+<text x="619" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">15 日</text>
+<text x="693" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">16 日</text>
+<text x="767" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">17 日</text>
+<text x="841" y="36" text-anchor="middle" font-size="21" font-weight="700" fill="#435b55">18 日</text>
+<line x1="14" y1="51" x2="886" y2="51" stroke="#99B4AA" stroke-width="1.5"/>
+<text x="20" y="99" text-anchor="start" font-size="23" font-weight="700" fill="#193c38">今天至七天后</text>
+<rect x="216" y="67" width="66" height="48" rx="4" fill="#E6F2EB" stroke="#116152" stroke-width="1.6"/>
+<text x="249" y="99" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">列入</text>
+<rect x="290" y="67" width="66" height="48" rx="4" fill="#E6F2EB" stroke="#116152" stroke-width="1.6"/>
+<text x="323" y="99" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">列入</text>
+<rect x="364" y="67" width="66" height="48" rx="4" fill="#E6F2EB" stroke="#116152" stroke-width="1.6"/>
+<text x="397" y="99" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">列入</text>
+<rect x="438" y="67" width="66" height="48" rx="4" fill="#E6F2EB" stroke="#116152" stroke-width="1.6"/>
+<text x="471" y="99" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">列入</text>
+<rect x="512" y="67" width="66" height="48" rx="4" fill="#E6F2EB" stroke="#116152" stroke-width="1.6"/>
+<text x="545" y="99" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">列入</text>
+<rect x="586" y="67" width="66" height="48" rx="4" fill="#E6F2EB" stroke="#116152" stroke-width="1.6"/>
+<text x="619" y="99" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">列入</text>
+<rect x="660" y="67" width="66" height="48" rx="4" fill="#E6F2EB" stroke="#116152" stroke-width="1.6"/>
+<text x="693" y="99" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">列入</text>
+<rect x="734" y="67" width="66" height="48" rx="4" fill="#E6F2EB" stroke="#116152" stroke-width="1.6"/>
+<text x="767" y="99" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">列入</text>
+<rect x="808" y="67" width="66" height="48" rx="4" fill="#FFFFFF" stroke="#a9bcb6" stroke-width="1.6"/>
+<text x="841" y="99" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">不列</text>
+<text x="20" y="162" text-anchor="start" font-size="23" font-weight="700" fill="#193c38">含今天共七天</text>
+<rect x="216" y="130" width="66" height="48" rx="4" fill="#FAEFDF" stroke="#844515" stroke-width="1.6"/>
+<text x="249" y="162" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">列入</text>
+<rect x="290" y="130" width="66" height="48" rx="4" fill="#FAEFDF" stroke="#844515" stroke-width="1.6"/>
+<text x="323" y="162" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">列入</text>
+<rect x="364" y="130" width="66" height="48" rx="4" fill="#FAEFDF" stroke="#844515" stroke-width="1.6"/>
+<text x="397" y="162" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">列入</text>
+<rect x="438" y="130" width="66" height="48" rx="4" fill="#FAEFDF" stroke="#844515" stroke-width="1.6"/>
+<text x="471" y="162" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">列入</text>
+<rect x="512" y="130" width="66" height="48" rx="4" fill="#FAEFDF" stroke="#844515" stroke-width="1.6"/>
+<text x="545" y="162" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">列入</text>
+<rect x="586" y="130" width="66" height="48" rx="4" fill="#FAEFDF" stroke="#844515" stroke-width="1.6"/>
+<text x="619" y="162" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">列入</text>
+<rect x="660" y="130" width="66" height="48" rx="4" fill="#FAEFDF" stroke="#844515" stroke-width="1.6"/>
+<text x="693" y="162" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">列入</text>
+<rect x="734" y="130" width="66" height="48" rx="4" fill="#FFFFFF" stroke="#a9bcb6" stroke-width="1.6"/>
+<text x="767" y="162" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">不列</text>
+<rect x="808" y="130" width="66" height="48" rx="4" fill="#FFFFFF" stroke="#a9bcb6" stroke-width="1.6"/>
+<text x="841" y="162" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">不列</text>
+<text x="20" y="207" text-anchor="start" font-size="20" font-weight="400" fill="#435b55">假定合同仍在履行。每一列代表一个可能的通知截止日。</text>
+</g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 373" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>逐点互信息的加权贡献</title>
+<rect x="0" y="0" width="660" height="373" rx="7" fill="#f8fafc"/>
+<text x="330" y="34" fill="#1e293b" font-size="23" font-weight="700" text-anchor="middle">实际共现与独立基准</text>
+<rect x="22" y="56" width="300" height="119" rx="7" fill="#dbeafe"/>
+<text x="172" y="87" fill="#1d4ed8" font-size="21" font-weight="700" text-anchor="middle">甲甲</text>
+<text x="172" y="120" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">实际 48%　独立 36%</text>
+<text x="172" y="154" fill="#1d4ed8" font-size="20" font-weight="600" text-anchor="middle">贡献 +0.1992 bit</text>
+<rect x="338" y="56" width="300" height="119" rx="7" fill="#ffedd5"/>
+<text x="488" y="87" fill="#9a3412" font-size="21" font-weight="700" text-anchor="middle">甲乙</text>
+<text x="488" y="120" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">实际 12%　独立 24%</text>
+<text x="488" y="154" fill="#9a3412" font-size="20" font-weight="600" text-anchor="middle">贡献 -0.1200 bit</text>
+<rect x="22" y="189" width="300" height="119" rx="7" fill="#ffedd5"/>
+<text x="172" y="220" fill="#9a3412" font-size="21" font-weight="700" text-anchor="middle">乙甲</text>
+<text x="172" y="253" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">实际 12%　独立 24%</text>
+<text x="172" y="287" fill="#9a3412" font-size="20" font-weight="600" text-anchor="middle">贡献 -0.1200 bit</text>
+<rect x="338" y="189" width="300" height="119" rx="7" fill="#dbeafe"/>
+<text x="488" y="220" fill="#1d4ed8" font-size="21" font-weight="700" text-anchor="middle">乙乙</text>
+<text x="488" y="253" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">实际 28%　独立 16%</text>
+<text x="488" y="287" fill="#1d4ed8" font-size="20" font-weight="600" text-anchor="middle">贡献 +0.2261 bit</text>
+<text x="330" y="350" fill="#0f766e" font-size="21" font-weight="700" text-anchor="middle">四格合计　0.185277 bit</text>
+</svg>

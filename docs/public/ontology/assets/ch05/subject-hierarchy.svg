@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="218" viewBox="0 0 900 218" role="img" aria-labelledby="subject-hierarchy-title subject-hierarchy-desc">
+<title id="subject-hierarchy-title">直接上位和相关联系</title>
+<desc id="subject-hierarchy-desc">手持扫码器的直接上位是扫码设备，扫码设备的直接上位是仓储器材。收货规程与仓储器材相关。</desc>
+<rect width="900" height="218" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="6" y="15" width="202" height="63" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="107.0" y="54.32" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">H  手持扫码器</text>
+<path d="M208 47 L347 47" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="335,54 347,47 335,40" fill="#116152"/>
+<rect x="219.5" y="31" width="107" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="273" y="54" text-anchor="middle" font-size="21" font-weight="700" fill="#116152">上位是</text>
+<rect x="349" y="15" width="202" height="63" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="54.32" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">S  扫码设备</text>
+<path d="M551 47 L690 47" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="678,54 690,47 678,40" fill="#116152"/>
+<rect x="562.5" y="31" width="107" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="616" y="54" text-anchor="middle" font-size="21" font-weight="700" fill="#116152">上位是</text>
+<rect x="692" y="15" width="202" height="63" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="793.0" y="54.32" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">W  仓储器材</text>
+<rect x="692" y="144" width="202" height="61" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="793.0" y="182.32" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">R  收货规程</text>
+<path d="M792 78 L792 144" stroke="#844515" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="9 6" fill="none"/>
+<text x="817" y="119" text-anchor="start" font-size="20" font-weight="700" fill="#844515">相关</text>
+<text x="13" y="132" text-anchor="start" font-size="22" font-weight="700" fill="#193c38">实线　上位联系（broader）</text>
+<text x="13" y="185" text-anchor="start" font-size="22" font-weight="400" fill="#435b55">虚线　相关联系（related），本次检索不沿它展开</text>
+</g>
+</svg>

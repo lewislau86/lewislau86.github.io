@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 468" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>二项右尾与两种指数界</title>
+<rect x="0" y="0" width="660" height="468" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="22" font-weight="650" text-anchor="middle">甲的比例至少为 75%  ·  概率按十倍刻度排列</text>
+<line x1="87" y1="114.0" x2="607" y2="114.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="43" y="120.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1</text>
+<line x1="87" y1="157.0" x2="607" y2="157.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="43" y="163.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1e-1</text>
+<line x1="87" y1="200.0" x2="607" y2="200.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="43" y="206.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1e-2</text>
+<line x1="87" y1="243.0" x2="607" y2="243.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="43" y="249.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1e-3</text>
+<line x1="87" y1="286.0" x2="607" y2="286.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="43" y="292.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1e-4</text>
+<line x1="87" y1="329.0" x2="607" y2="329.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="43" y="335.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1e-5</text>
+<line x1="87" y1="372.0" x2="607" y2="372.0" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="43" y="378.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1e-6</text>
+<circle cx="85" cy="76" r="6" fill="#0f766e"/>
+<text x="150" y="83" fill="#0f766e" font-size="19" font-weight="500" text-anchor="middle">精确右尾</text>
+<line x1="87.0" y1="152.74359824563194" x2="144.8" y2="176.48674289788596" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>
+<line x1="144.8" y1="176.48674289788596" x2="260.4" y2="219.2808392872567" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>
+<line x1="260.4" y1="219.2808392872567" x2="318.20000000000005" y2="239.76717058266698" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>
+<line x1="318.20000000000005" y1="239.76717058266698" x2="607.2" y2="338.8568449054943" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>
+<circle cx="87.0" cy="152.74359824563194" r="3.8" fill="#0f766e"/>
+<circle cx="144.8" cy="176.48674289788596" r="3.8" fill="#0f766e"/>
+<circle cx="260.4" cy="219.2808392872567" r="3.8" fill="#0f766e"/>
+<circle cx="318.20000000000005" cy="239.76717058266698" r="3.8" fill="#0f766e"/>
+<circle cx="607.2" cy="338.8568449054943" r="3.8" fill="#0f766e"/>
+<circle cx="264" cy="76" r="6" fill="#2563eb"/>
+<text x="329" y="83" fill="#2563eb" font-size="19" font-weight="500" text-anchor="middle">霍夫丁界</text>
+<line x1="87.0" y1="130.80719644965586" x2="144.8" y2="147.6143928993117" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="144.8" y1="147.6143928993117" x2="260.4" y2="181.2287857986234" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="260.4" y1="181.2287857986234" x2="318.20000000000005" y2="198.03598224827925" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="318.20000000000005" y1="198.03598224827925" x2="607.2" y2="282.0719644965585" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="87.0" cy="130.80719644965586" r="3.8" fill="#2563eb"/>
+<circle cx="144.8" cy="147.6143928993117" r="3.8" fill="#2563eb"/>
+<circle cx="260.4" cy="181.2287857986234" r="3.8" fill="#2563eb"/>
+<circle cx="318.20000000000005" cy="198.03598224827925" r="3.8" fill="#2563eb"/>
+<circle cx="607.2" cy="282.0719644965585" r="3.8" fill="#2563eb"/>
+<circle cx="443" cy="76" r="6" fill="#b45309"/>
+<text x="508" y="83" fill="#b45309" font-size="19" font-weight="500" text-anchor="middle">切尔诺夫界</text>
+<line x1="87.0" y1="132.62116211917257" x2="144.8" y2="151.24232423834513" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+<line x1="144.8" y1="151.24232423834513" x2="260.4" y2="188.48464847669027" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+<line x1="260.4" y1="188.48464847669027" x2="318.20000000000005" y2="207.1058105958628" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+<line x1="318.20000000000005" y1="207.1058105958628" x2="607.2" y2="300.2116211917256" stroke="#b45309" stroke-width="2" stroke-linecap="round"/>
+<circle cx="87.0" cy="132.62116211917257" r="3.8" fill="#b45309"/>
+<circle cx="144.8" cy="151.24232423834513" r="3.8" fill="#b45309"/>
+<circle cx="260.4" cy="188.48464847669027" r="3.8" fill="#b45309"/>
+<circle cx="318.20000000000005" cy="207.1058105958628" r="3.8" fill="#b45309"/>
+<circle cx="607.2" cy="300.2116211917256" r="3.8" fill="#b45309"/>
+<text x="87.0" y="405" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">20</text>
+<text x="144.8" y="405" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">40</text>
+<text x="260.4" y="405" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">80</text>
+<text x="318.20000000000005" y="405" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">100</text>
+<text x="607.2" y="405" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">200</text>
+<text x="330" y="443" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">独立抽样次数  ·  连线只引导阅读</text>
+</svg>

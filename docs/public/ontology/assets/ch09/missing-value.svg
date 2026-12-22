@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="168" viewBox="0 0 900 168" role="img" aria-labelledby="missing-value-title missing-value-desc">
+<title id="missing-value-title">生效工单 W 的两种判断</title>
+<desc id="missing-value-desc">W 已生效 依据存在要求 至少一人负责。W 未写负责人 只数提交的值 零个值，退补</desc>
+<rect width="900" height="168" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="12" y="14" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">W 已生效</text>
+<rect x="630" y="14" width="258" height="58" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="50.82" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">至少一人负责</text>
+<path d="M275 43 L625 43" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,50 625,43 613,36" fill="#116152"/>
+<rect x="377.0" y="27" width="146" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="50" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">依据存在要求</text>
+<rect x="12" y="95" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="141.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">W 未写负责人</text>
+<rect x="630" y="95" width="258" height="58" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="759.0" y="131.82" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">零个值，退补</text>
+<path d="M275 124 L625 124" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="613,131 625,124 613,117" fill="#844515"/>
+<rect x="377.0" y="108" width="146" height="32" rx="4" fill="white" stroke="none" stroke-width="1.6"/>
+<text x="450.0" y="131" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">只数提交的值</text>
+</g>
+</svg>

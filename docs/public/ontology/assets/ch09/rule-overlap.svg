@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="231" viewBox="0 0 900 231" role="img" aria-labelledby="rule-overlap-title rule-overlap-desc">
+<title id="rule-overlap-title">有待处理申请时，两条各管哪些天</title>
+<desc id="rule-overlap-desc">甲从七天起提醒，乙从十四天起复核，十四天两条同时适用。</desc>
+<rect width="900" height="231" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<text x="90" y="33" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">超期天数</text>
+<text x="292" y="33" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">0 至 6</text>
+<text x="505" y="33" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">7 至 13</text>
+<text x="745" y="33" text-anchor="middle" font-size="22" font-weight="700" fill="#193c38">14 及以上</text>
+<text x="90" y="96" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">甲条</text>
+<rect x="190" y="58" width="684" height="55" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<rect x="400" y="58" width="474" height="55" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<text x="637.0" y="93.32" text-anchor="middle" font-size="23" font-weight="700" fill="#116152">建议提醒</text>
+<text x="90" y="167" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">乙条</text>
+<rect x="190" y="129" width="684" height="55" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<rect x="618" y="129" width="256" height="55" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="746.0" y="164.32" text-anchor="middle" font-size="23" font-weight="700" fill="#844515">人工复核</text>
+<text x="450" y="219" text-anchor="middle" font-size="20" font-weight="400" fill="#435b55">假定尚未归还，有待处理申请，未获准延期。</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="266" viewBox="0 0 900 266" role="img" aria-labelledby="history-range-title history-range-desc">
+<title id="history-range-title">夹在两种可能之间的一张旧表</title>
+<desc id="history-range-desc">甲仓三批签收后都还没查完，或者乙仓三批已经验收合格。两种可能都有相同的导出结果。</desc>
+<rect width="900" height="266" fill="#fff"/>
+<g font-family="Hiragino Sans GB, Heiti SC, Noto Sans CJK SC, sans-serif">
+<rect x="10" y="22" width="255" height="223" rx="4" fill="#E6F2EB" stroke="none" stroke-width="1.6"/>
+<rect x="635" y="22" width="255" height="223" rx="4" fill="#FAEFDF" stroke="none" stroke-width="1.6"/>
+<text x="138" y="67" text-anchor="middle" font-size="24" font-weight="700" fill="#116152">假如都来自甲仓</text>
+<text x="138" y="126" text-anchor="middle" font-size="22" font-weight="400" fill="#193c38">已签收，均待检</text>
+<text x="138" y="201" text-anchor="middle" font-size="24" font-weight="700" fill="#116152">验收合格 0 批</text>
+<text x="762" y="67" text-anchor="middle" font-size="24" font-weight="700" fill="#844515">假如都来自乙仓</text>
+<text x="762" y="126" text-anchor="middle" font-size="22" font-weight="400" fill="#193c38">均已验收合格</text>
+<text x="762" y="201" text-anchor="middle" font-size="24" font-weight="700" fill="#844515">验收合格 3 批</text>
+<rect x="348" y="7" width="204" height="252" rx="4" fill="#F2F5F3" stroke="none" stroke-width="1.6"/>
+<text x="450" y="48" text-anchor="middle" font-size="24" font-weight="700" fill="#193c38">旧表</text>
+<line x1="366" y1="70" x2="534" y2="70" stroke="#B2C9C0" stroke-width="1.5"/>
+<text x="380" y="108" text-anchor="start" font-size="23" font-weight="700" fill="#193c38">X</text>
+<text x="444" y="108" text-anchor="start" font-size="22" font-weight="400" fill="#193c38">已收货</text>
+<line x1="366" y1="131" x2="534" y2="131" stroke="#B2C9C0" stroke-width="1.5"/>
+<text x="380" y="169" text-anchor="start" font-size="23" font-weight="700" fill="#193c38">Y</text>
+<text x="444" y="169" text-anchor="start" font-size="22" font-weight="400" fill="#193c38">已收货</text>
+<line x1="366" y1="192" x2="534" y2="192" stroke="#B2C9C0" stroke-width="1.5"/>
+<text x="380" y="230" text-anchor="start" font-size="23" font-weight="700" fill="#193c38">Z</text>
+<text x="444" y="230" text-anchor="start" font-size="22" font-weight="400" fill="#193c38">已收货</text>
+<path d="M265 134 L346 134" stroke="#116152" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="334,141 346,134 334,127" fill="#116152"/>
+<text x="305.5" y="115" text-anchor="middle" font-size="20" font-weight="700" fill="#116152">导出</text>
+<path d="M635 134 L554 134" stroke="#844515" stroke-width="2.6" stroke-linejoin="round"  fill="none"/>
+<polygon points="566,127 554,134 566,141" fill="#844515"/>
+<text x="594.5" y="115" text-anchor="middle" font-size="20" font-weight="700" fill="#844515">导出</text>
+</g>
+</svg>
