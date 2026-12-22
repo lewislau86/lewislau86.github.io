@@ -325,22 +325,28 @@
     "collapsed": true,
     "items": [
       {
-        "text": "11.1　图的基本概念（待译）"
+        "text": "11.1　图的基本概念",
+        "link": "/math-for-llms/graph-basics"
       },
       {
-        "text": "11.2　图的表示（待译）"
+        "text": "11.2　图的表示",
+        "link": "/math-for-llms/graph-representations"
       },
       {
-        "text": "11.3　图算法（待译）"
+        "text": "11.3　图算法",
+        "link": "/math-for-llms/graph-algorithms"
       },
       {
-        "text": "11.4　谱图理论（待译）"
+        "text": "11.4　谱图理论",
+        "link": "/math-for-llms/spectral-graph-theory"
       },
       {
-        "text": "11.5　图神经网络（待译）"
+        "text": "11.5　图神经网络",
+        "link": "/math-for-llms/graph-neural-networks"
       },
       {
-        "text": "11.6　随机图（待译）"
+        "text": "11.6　随机图",
+        "link": "/math-for-llms/random-graphs"
       }
     ]
   },

@@ -73,6 +73,12 @@ LESSONS = {
     '10.3': ('numerical-optimization', 'c948eb8845d112c0c5dc55080cc2523dd47c32b4b9162d283d90e316ae6867a9'),
     '10.4': ('interpolation-and-approximation', '73b54916f49c08dc224f71fa671cf7cf40a4fe062463b5118ad743c5cd7e4f35'),
     '10.5': ('numerical-integration', '47d9be984449dd07dda676ef2b4366136970ea8b36de7cdfc16192f8ad00127d'),
+    '11.1': ('graph-basics', '77df920070f335f78c85282abdedbcd6be037d9950b0ae08e1b85847320b8561'),
+    '11.2': ('graph-representations', 'e58fd8953c8d4f26a89181e2254e87aeca73246607098d8c5cb1f13c20af3f9e'),
+    '11.3': ('graph-algorithms', '43e1ac9e9faa4646da89c279830ff25616c9dd6e91be5158c6f3c4942b5fa6ea'),
+    '11.4': ('spectral-graph-theory', 'b29f0c758c2e41c9d073d9b5753a19dac75e68cfa25f8e5114a093a2e040e3ce'),
+    '11.5': ('graph-neural-networks', '2bb4eef9a95ffa363f69604a101d4e5dfe2045e6d06c4be9b4cd206cb42d79d3'),
+    '11.6': ('random-graphs', '60dc5898ac3d637baeb55398d7cc93bbe56c163568ad81f6eb4d997a1ba82c72'),
     '15.3': ('attention', 'c557ceb0d7490228c17a76192dad2e13edf2ce08174c7059355525f605938734'),
 }
 PARTS = {

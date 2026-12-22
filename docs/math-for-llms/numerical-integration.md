@@ -7,7 +7,7 @@ outline: 2
 
 # 10.5 · 数值积分
 
-[全书目录](./index.md) · [上一节](./interpolation-and-approximation.md) · [术语表](./glossary.md) · [下一篇译编](./attention.md)
+[全书目录](./index.md) · [上一节](./interpolation-and-approximation.md) · [术语表](./glossary.md) · [下一节](./graph-basics.md)
 
 ::: tip 本章学习目标
 能按同一批节点比较求积规则，解释外推与自适应细分的误差估计，并按函数求值次数公平比较两种蒙特卡洛估计。
@@ -237,4 +237,4 @@ $$
 - RiazML：[英文讲义](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/10-Numerical-Methods/05-Numerical-Integration/notes.md) · [原版理论 Notebook](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/10-Numerical-Methods/05-Numerical-Integration/theory.ipynb) · [原版练习 Notebook](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/10-Numerical-Methods/05-Numerical-Integration/exercises.ipynb)。
 - [NIST 数学函数数字图书馆 · 数值求积](https://dlmf.nist.gov/3.5) · [6.5 集中不等式](./concentration-inequalities.md)。
 
-下一章：[第 11 章 · 图论](./index.md#chapter-11)。也可以接着读 [15.3 注意力机制的数学原理](./attention.md)，从加权和回到模型里的概率归一化。
+下一节读 [11.1 图的基本概念](./graph-basics.md)，把六篇文档的链接画成一张图，找出连接两个主题的关键边。

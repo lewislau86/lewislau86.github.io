@@ -53,6 +53,15 @@ for section in toc.split('\n## ')[1:]:
     intro += '\n'
 (docs/'.vitepress/ontology-sidebar.json').write_text(json.dumps(groups,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 
+# Each pair identifies the data block and the block after which the lab appears.
+labs = {
+    'rdf': [('copy', 1, 1), ('batches', 6, 7)],
+    'owl': [('domain', 0, 0)],
+    'sparql': [('inventory', 0, 1), ('receipts', 3, 4)],
+    'validation': [('dates', 1, 1)],
+}
+examples = {}
+
 def render(path, slug, raw, nav):
     def link(m):
         target, _, anchor = m[1].partition('#')
@@ -87,6 +96,17 @@ def render(path, slug, raw, nav):
     body = re.sub(r'^(!\[.*?\]\(.*?\))\\\n(图 .*)',r'\1\n\n*\2*',body,flags=re.M)
     if slug=='experiments':
         nav += f'\n\n::: tip 随书资料\n[下载 {pack}](/ontology/{pack})，解压后按下文核对版本。\n:::'
+    if slug in labs:
+        blocks = list(re.finditer(r'^```(turtle|trig|sparql)\n(.*?)^```', body, re.M | re.S))
+        for key, source, end in reversed(labs[slug]):
+            fmt, data = blocks[source].groups()
+            assert fmt in ('turtle', 'trig')
+            examples[key] = dict(format=fmt, data=data.strip())
+            if source != end:
+                assert blocks[end][1] == 'sparql'
+                examples[key]['query'] = blocks[end][2].strip()
+            pos = blocks[end].end()
+            body = body[:pos] + f'\n\n<RdfLab example="{key}" />' + body[pos:]
     title = heading[2:].replace('　',' · ')
     (out/(slug+'.md')).write_text(f"""---
 title: {json.dumps(title,ensure_ascii=False)}
@@ -111,3 +131,6 @@ for i,path in enumerate(paths):
     render(path,slugs[i],(book/path).read_text(encoding='utf8'),' · '.join(links))
 render('目录.md','contents',toc.replace(toc.splitlines()[0],'# 本体工程 · 详细目录'),'[全书总览](./index.md)')
 (out/'index.md').write_text(f'---\ntitle: 本体工程\npageClass: ontology-book\neditLink: false\n---\n\n<!-- 由 scripts/import-ontology.py 生成，来源 {rev} -->\n\n'+intro.rstrip()+'\n',encoding='utf8')
+
+(docs/'.vitepress/theme/components/ontology-examples.json').write_text(
+    json.dumps(examples, ensure_ascii=False, indent=2, sort_keys=True)+'\n', encoding='utf8')

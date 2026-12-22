@@ -180,6 +180,22 @@ outline: 2
 
 </details>
 
+<details class="math-chapter">
+<summary>第 11 章导读：六篇文档之间，哪条链接最重要？</summary>
+
+六篇文章分属两个主题，七条链接里只有一条跨组。沿着这张图，先看删边后谁还能找到谁，再把边装进数组、计算路线成本。最后追踪一个关键词怎样传到三跳之外，并用所有六点七边图检查分组有多罕见。
+
+| 想弄清的问题 | 从这里开始 |
+| --- | --- |
+| 拿走一条链接，哪一次会让文库断成两半？ | [11.1 图的基本概念](./graph-basics.md#bridge) |
+| 为什么七条链接需要十四个列下标？ | [11.2 图的表示](./graph-representations.md#csr) |
+| 走三步比走四步更贵，哪一次报价才能作准？ | [11.3 图算法](./graph-algorithms.md#dijkstra) |
+| 不看主题名，怎样用特征向量找出两个主题？ | [11.4 谱图理论](./spectral-graph-theory.md#fiedler) |
+| A 的信号传到 F，为什么只剩四十八分之一？ | [11.5 图神经网络](./graph-neural-networks.md#depth) |
+| 看完图再挑分组，为什么概率相差十倍？ | [11.6 随机图](./random-graphs.md#selection) |
+
+</details>
+
 ## 怎样读这本书
 
 **按基础读。** 先学第 1–3 章的数学记号和线性代数，再用第 4–5 章的微积分读懂反向传播。第 6–9 章回答三个问题：怎样描述不确定性、如何从样本估计参数、用什么目标更新参数。
@@ -190,7 +206,7 @@ outline: 2
 
 <!-- contents:start -->
 
-原书共 25 章、145 节。当前可读 63 篇中文译编，目录中没有链接的条目均为待译。
+原书共 25 章、145 节。当前可读 69 篇中文译编，目录中没有链接的条目均为待译。
 
 <MathMap />
 
@@ -329,14 +345,14 @@ outline: 2
 </details>
 
 <details class="math-chapter" id="chapter-11">
-<summary>第 11 章 · 图论 <small>6 节待译</small></summary>
+<summary>第 11 章 · 图论 <small>6/6 节可读</small></summary>
 
-- 11.1　图的基本概念
-- 11.2　图的表示
-- 11.3　图算法
-- 11.4　谱图理论
-- 11.5　图神经网络
-- 11.6　随机图
+- [11.1　图的基本概念](./graph-basics.md) · 中文译编 · [graph-basics.ipynb](./notebooks/graph-basics.md)
+- [11.2　图的表示](./graph-representations.md) · 中文译编 · [graph-representations.ipynb](./notebooks/graph-representations.md)
+- [11.3　图算法](./graph-algorithms.md) · 中文译编 · [graph-algorithms.ipynb](./notebooks/graph-algorithms.md)
+- [11.4　谱图理论](./spectral-graph-theory.md) · 中文译编 · [spectral-graph-theory.ipynb](./notebooks/spectral-graph-theory.md)
+- [11.5　图神经网络](./graph-neural-networks.md) · 中文译编 · [graph-neural-networks.ipynb](./notebooks/graph-neural-networks.md)
+- [11.6　随机图](./random-graphs.md) · 中文译编 · [random-graphs.ipynb](./notebooks/random-graphs.md)
 
 </details>
 

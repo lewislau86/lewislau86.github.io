@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 371" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>Fiedler 向量的六个坐标</title>
+<rect x="0" y="0" width="660" height="371" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="700" text-anchor="middle">桥的两端更靠近分界线</text>
+<line x1="27" y1="179" x2="633" y2="179" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<rect x="57" y="82.80603774693971" width="46" height="96.19396225306029" rx="7" fill="#1d4ed8"/>
+<text x="80" y="72.80603774693971" fill="#1d4ed8" font-size="18" font-weight="600" text-anchor="middle">+0.465</text>
+<text x="80" y="205" fill="#1d4ed8" font-size="20" font-weight="700" text-anchor="middle">A</text>
+<rect x="157" y="82.80603774693971" width="46" height="96.19396225306029" rx="7" fill="#1d4ed8"/>
+<text x="180" y="72.80603774693971" fill="#1d4ed8" font-size="18" font-weight="600" text-anchor="middle">+0.465</text>
+<text x="180" y="205" fill="#1d4ed8" font-size="20" font-weight="700" text-anchor="middle">B</text>
+<rect x="257" y="124.98200992156754" width="46" height="54.01799007843246" rx="7" fill="#1d4ed8"/>
+<text x="280" y="114.98200992156754" fill="#1d4ed8" font-size="18" font-weight="600" text-anchor="middle">+0.261</text>
+<text x="280" y="205" fill="#1d4ed8" font-size="20" font-weight="700" text-anchor="middle">C</text>
+<rect x="357" y="179" width="46" height="54.01799007843246" rx="7" fill="#0f766e"/>
+<text x="380" y="258.0179900784325" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">-0.261</text>
+<text x="380" y="166" fill="#0f766e" font-size="20" font-weight="700" text-anchor="middle">D</text>
+<rect x="457" y="179" width="46" height="96.1939622530603" rx="7" fill="#0f766e"/>
+<text x="480" y="300.1939622530603" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">-0.465</text>
+<text x="480" y="166" fill="#0f766e" font-size="20" font-weight="700" text-anchor="middle">E</text>
+<rect x="557" y="179" width="46" height="96.1939622530603" rx="7" fill="#0f766e"/>
+<text x="580" y="300.1939622530603" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">-0.465</text>
+<text x="580" y="166" fill="#0f766e" font-size="20" font-weight="700" text-anchor="middle">F</text>
+<text x="330" y="344" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">第二特征值 0.438447　正负两侧各 3 篇</text>
+</svg>

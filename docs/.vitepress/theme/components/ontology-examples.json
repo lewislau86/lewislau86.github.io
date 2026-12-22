@@ -1,0 +1,29 @@
+{
+  "batches": {
+    "data": "@prefix lib: <https://example.org/library/> .\nlib:batchA { lib:c17 lib:locatedIn lib:readingRoom . }\nlib:batchB { lib:c17 lib:locatedIn lib:readingRoom . }",
+    "format": "trig",
+    "query": "PREFIX lib: <https://example.org/library/>\nSELECT ?batch WHERE {\n  GRAPH ?batch { lib:c17 lib:locatedIn lib:readingRoom }\n}"
+  },
+  "copy": {
+    "data": "@prefix lib: <https://example.org/library/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\nlib:c17 a lib:Copy ;\n    lib:locatedIn lib:readingRoom ;\n    lib:localNumber \"017\" ;\n    lib:title \"使用指南\"@zh ;\n    lib:receivedOn \"2026-03-01\"^^xsd:date .",
+    "format": "turtle"
+  },
+  "dates": {
+    "data": "@prefix ex: <https://example.org/editions/> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\nex:v ex:end \"2026-03-04\"^^xsd:date, \"2026-03-10\"^^xsd:date .\nex:end rdfs:domain ex:Revision .",
+    "format": "turtle"
+  },
+  "domain": {
+    "data": "@prefix ex: <https://example.org/work/> .\n@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\nex:targets rdfs:domain ex:WorkOrder ;\n           rdfs:range ex:Equipment ;\n           owl:inverseOf ex:hasOrder .\nex:w4 ex:targets ex:e17 .",
+    "format": "turtle"
+  },
+  "inventory": {
+    "data": "@prefix ex: <https://example.org/inventory/> .\nex:a17 ex:project ex:p ; ex:id \"17\" .\nex:b17 ex:project ex:p ; ex:id \"17\" ; ex:note \"借入\" .\nex:a18 ex:project ex:p ; ex:id \"18\" .",
+    "format": "turtle",
+    "query": "PREFIX ex: <https://example.org/inventory/>\nSELECT ?item ?id WHERE {\n  ?item ex:project ex:p .\n  ?item ex:id ?id .\n}\nORDER BY ?id ?item"
+  },
+  "receipts": {
+    "data": "@prefix w: <https://example.org/receipt/> .\nw:L1 w:warehouse w:A ; w:boxes 10 ; w:photo w:P1, w:P2 .\nw:L2 w:warehouse w:B ; w:boxes 10 ; w:photo w:P3 .",
+    "format": "turtle",
+    "query": "PREFIX w: <https://example.org/receipt/>\nSELECT (SUM(?boxes) AS ?total) WHERE {\n  ?line w:boxes ?boxes .\n  FILTER EXISTS { ?line w:photo ?photo }\n}"
+  }
+}

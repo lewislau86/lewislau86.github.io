@@ -1050,6 +1050,106 @@ def quadrature_errors(d):
          for j, name in enumerate(['梯形公式', '辛普森公式'], 1)])
 
 
+def document_graph(d):
+    weighted = 'weights' in d
+    title = '路线上的数字是阅读成本' if weighted else '七条链接中，哪一条不能绕行？'
+    coords = dict(zip(d['nodes'], [(86, 90), (86, 246), (241, 168),
+                                   (419, 168), (574, 90), (574, 246)]))
+    parts = [label(330, 36, title, 23, weight=700)]
+    for e in d['edges']:
+        u, v = e
+        a, b = coords[u], coords[v]
+        color = '#0f766e' if weighted and e in d['best'] else '#94a3b8'
+        if not weighted and e in d['bridges']:
+            color = '#c2410c'
+        parts.append(segment(a, b, color, 6))
+        if weighted:
+            x, y = (a[0]+b[0])/2, (a[1]+b[1])/2
+            parts.extend([rect(x-16, y-16, 32, 32, '#f8fafc'),
+                          label(x, y+7, str(d['weights'][e]), 21, '#0f172a', 700)])
+        elif e in d['bridges']:
+            parts.append(label(330, 143, '桥', 20, color, 700))
+    for i, (name, (x, y)) in enumerate(coords.items()):
+        fill = '#1d4ed8' if i < 3 else '#0f766e'
+        parts.extend([f'<circle cx="{x}" cy="{y}" r="25" fill="{fill}"/>',
+                      label(x, y+8, name, 23, '#ffffff', 700)])
+    caption = (f"绿色路线　{' → '.join(d['best'])}　成本 {d['dist']['F']}" if weighted else
+               f"桥　{'、'.join(d['bridges'])}　　　　割点　{'、'.join(d['cuts'])}")
+    parts.append(label(330, 319, caption, 20, weight=600))
+    return svg(title, 350, parts)
+
+
+def csr_diagram(d):
+    parts = [label(330, 35, '从接收矩阵的一行找到连续的列下标', 22, weight=700)]
+    i = d['nodes'].index('C')
+    a, b = d['ptr'][i:i+2]
+    for j, name in enumerate(d['nodes']):
+        parts.append(label(92+46*j, 74, name, 17))
+        parts.append(label(40, 106+34*j, name, 18, '#1d4ed8' if j == i else '#334155'))
+        for k, value in enumerate(d['A'][j]):
+            x, y = 92+46*k, 100+34*j
+            fill = '#1d4ed8' if j == i and value else '#bfdbfe' if value else '#e2e8f0'
+            parts.extend([rect(x-21, y-15, 42, 30, fill),
+                          label(x, y+6, str(value), 17, '#ffffff' if j == i and value else '#334155')])
+    parts.extend([label(491, 115, '接收者 C', 21, '#1d4ed8', 700),
+                  label(491, 158, f'读取区间 [{a}, {b})', 20),
+                  label(491, 198, '发送者　'+'、'.join(d['nodes'][j] for j in d['col'][a:b]), 19),
+                  label(491, 240, ' + '.join(str(d['x'][j]) for j in d['col'][a:b])+f" = {d['dense'][i]}", 21, '#0f766e', 700)])
+    for j, col in enumerate(d['col']):
+        x = 57+42*j
+        parts.extend([label(x, 323, str(j), 16, '#475569'),
+                      rect(x-19, 333, 38, 38, '#1d4ed8' if a <= j < b else '#e2e8f0'),
+                      label(x, 359, str(col), 19, '#ffffff' if a <= j < b else '#334155')])
+    parts.append(label(330, 405, '上排为数组位置，下排为发送者下标', 18))
+    return svg('CSR 行指针与列下标', 430, parts)
+
+
+def fiedler_split(d):
+    parts = [label(330, 36, '桥的两端更靠近分界线', 23, weight=700),
+             segment((27, 179), (633, 179), '#64748b', 2, True)]
+    for i, (name, v) in enumerate(zip(d['nodes'], d['modes'][1])):
+        x = 80+i*100
+        y = 179-207*v
+        color = '#1d4ed8' if v > 0 else '#0f766e'
+        parts.extend([rect(x-23, min(y, 179), 46, abs(y-179), color),
+                      label(x, y-10 if v > 0 else y+25, f'{v:+.3f}', 18, color, 600),
+                      label(x, 205 if v > 0 else 166, name, 20, color, 700)])
+    parts.append(label(330, 344, f"第二特征值 {d['low']:.6f}　正负两侧各 {len(d['group'])} 篇", 20))
+    return svg('Fiedler 向量的六个坐标', 371, parts)
+
+
+def graph_messages(d):
+    parts = [label(330, 36, 'A 的信号何时到达 F？', 23, weight=700)]
+    for i, name in enumerate(d['nodes']):
+        parts.append(label(130+90*i, 79, name, 20))
+    for k, row in enumerate(d['history'][:4]):
+        y = 116+56*k
+        parts.append(label(47, y+6, f'层 {k}', 18))
+        for i, v in enumerate(row):
+            x = 130+90*i
+            bg = '#1d4ed8' if v > 0.26 else '#93c5fd' if v > 0.08 else '#dbeafe' if v else '#e2e8f0'
+            parts.extend([rect(x-42, y-24, 84, 48, bg),
+                          label(x, y+7, f'{v:.3f}' if v else '0', 18, '#ffffff' if v > 0.26 else '#1e293b')])
+    parts.append(label(330, 350, f"第三层 F 首次收到信号　{d['history'][3][5]:.6f}", 20, '#1d4ed8', 600))
+    return svg('四层节点状态', 379, parts)
+
+
+def group_selection(d):
+    parts = [label(330, 35, f"相同的 {d['total']} 张图，换两种分组规则", 22, weight=700),
+             label(82, 81, '至少几条', 18), label(266, 81, '事先指定', 19, '#1d4ed8', 700),
+             label(505, 81, '事后择优', 19, '#0f766e', 700)]
+    for j, k in enumerate(range(1, len(d['inside'])+1)):
+        y = 115+42*j
+        parts.append(label(82, y+6, str(k)))
+        for x, hist, color in [(157, d['fixed'], '#1d4ed8'), (397, d['chosen'], '#0f766e')]:
+            count = d['tail'](hist, k)
+            parts.extend([rect(x, y-8, 127, 16, '#e2e8f0'),
+                          rect(x, y-8, 127*count/d['total'], 16, color),
+                          label(x+170, y+6, str(count), 18, color, 600)])
+    parts.append(label(330, 383, '横条为满足条件的比例，数字为图的张数', 18))
+    return svg('固定分组与择优分组的对照', 411, parts)
+
+
 def main(check):
     for slug, title, draw in [('number-systems', '数系与数值表示', layout),
                               ('sets-and-logic', '集合与逻辑', mask_grid),
@@ -1113,6 +1213,12 @@ def main(check):
                               ('numerical-optimization', '数值优化', difference_sweep),
                               ('interpolation-and-approximation', '插值与逼近', runge_curves),
                               ('numerical-integration', '数值积分', quadrature_errors),
+                              ('graph-basics', '图的基本概念', document_graph),
+                              ('graph-representations', '图的表示', csr_diagram),
+                              ('graph-algorithms', '图算法', document_graph),
+                              ('spectral-graph-theory', '谱图理论', fiedler_split),
+                              ('graph-neural-networks', '图神经网络', graph_messages),
+                              ('random-graphs', '随机图', group_selection),
                               ('attention', '注意力机制的数学原理', heatmap)]:
         nb, env = notebook(slug, title)
         if check:

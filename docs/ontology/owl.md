@@ -39,6 +39,8 @@ ex:targets rdfs:domain ex:WorkOrder ;
 ex:w4 ex:targets ex:e17 .
 ```
 
+<RdfLab example="domain" />
+
 最后一行说工单 w4 的目标是 e17。这两个名字只是标识。暂时用纸遮住它们，从 `targets` 的两端向上对照定义。
 
 **定义域**作用于使用这个谓词的主语，因而 w4 是工单。

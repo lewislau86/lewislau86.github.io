@@ -64,6 +64,12 @@ import numerical_linear_algebra from '../../../../scripts/data/math-numerical-li
 import numerical_optimization from '../../../../scripts/data/math-numerical-optimization.json'
 import interpolation_and_approximation from '../../../../scripts/data/math-interpolation-and-approximation.json'
 import numerical_integration from '../../../../scripts/data/math-numerical-integration.json'
+import graph_basics from '../../../../scripts/data/math-graph-basics.json'
+import graph_representations from '../../../../scripts/data/math-graph-representations.json'
+import graph_algorithms from '../../../../scripts/data/math-graph-algorithms.json'
+import spectral_graph_theory from '../../../../scripts/data/math-spectral-graph-theory.json'
+import graph_neural_networks from '../../../../scripts/data/math-graph-neural-networks.json'
+import random_graphs from '../../../../scripts/data/math-random-graphs.json'
 
 const experiments = {
   'sets-and-logic': mask,
@@ -126,7 +132,13 @@ const experiments = {
   'numerical-linear-algebra': numerical_linear_algebra,
   'numerical-optimization': numerical_optimization,
   'interpolation-and-approximation': interpolation_and_approximation,
-  'numerical-integration': numerical_integration
+  'numerical-integration': numerical_integration,
+  'graph-basics': graph_basics,
+  'graph-representations': graph_representations,
+  'graph-algorithms': graph_algorithms,
+  'spectral-graph-theory': spectral_graph_theory,
+  'graph-neural-networks': graph_neural_networks,
+  'random-graphs': random_graphs
 }
 const props = defineProps<{ lesson: keyof typeof experiments; title: string }>()
 const frames = computed(() => experiments[props.lesson])

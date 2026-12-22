@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 379" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>四层节点状态</title>
+<rect x="0" y="0" width="660" height="379" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="700" text-anchor="middle">A 的信号何时到达 F？</text>
+<text x="130" y="79" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">A</text>
+<text x="220" y="79" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">B</text>
+<text x="310" y="79" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">C</text>
+<text x="400" y="79" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">D</text>
+<text x="490" y="79" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">E</text>
+<text x="580" y="79" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">F</text>
+<text x="47" y="122" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">层 0</text>
+<rect x="88" y="92" width="84" height="48" rx="7" fill="#1d4ed8"/>
+<text x="130" y="123" fill="#ffffff" font-size="18" font-weight="500" text-anchor="middle">1.000</text>
+<rect x="178" y="92" width="84" height="48" rx="7" fill="#e2e8f0"/>
+<text x="220" y="123" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<rect x="268" y="92" width="84" height="48" rx="7" fill="#e2e8f0"/>
+<text x="310" y="123" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<rect x="358" y="92" width="84" height="48" rx="7" fill="#e2e8f0"/>
+<text x="400" y="123" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<rect x="448" y="92" width="84" height="48" rx="7" fill="#e2e8f0"/>
+<text x="490" y="123" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<rect x="538" y="92" width="84" height="48" rx="7" fill="#e2e8f0"/>
+<text x="580" y="123" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<text x="47" y="178" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">层 1</text>
+<rect x="88" y="148" width="84" height="48" rx="7" fill="#1d4ed8"/>
+<text x="130" y="179" fill="#ffffff" font-size="18" font-weight="500" text-anchor="middle">0.333</text>
+<rect x="178" y="148" width="84" height="48" rx="7" fill="#1d4ed8"/>
+<text x="220" y="179" fill="#ffffff" font-size="18" font-weight="500" text-anchor="middle">0.333</text>
+<rect x="268" y="148" width="84" height="48" rx="7" fill="#1d4ed8"/>
+<text x="310" y="179" fill="#ffffff" font-size="18" font-weight="500" text-anchor="middle">0.289</text>
+<rect x="358" y="148" width="84" height="48" rx="7" fill="#e2e8f0"/>
+<text x="400" y="179" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<rect x="448" y="148" width="84" height="48" rx="7" fill="#e2e8f0"/>
+<text x="490" y="179" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<rect x="538" y="148" width="84" height="48" rx="7" fill="#e2e8f0"/>
+<text x="580" y="179" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<text x="47" y="234" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">层 2</text>
+<rect x="88" y="204" width="84" height="48" rx="7" fill="#1d4ed8"/>
+<text x="130" y="235" fill="#ffffff" font-size="18" font-weight="500" text-anchor="middle">0.306</text>
+<rect x="178" y="204" width="84" height="48" rx="7" fill="#1d4ed8"/>
+<text x="220" y="235" fill="#ffffff" font-size="18" font-weight="500" text-anchor="middle">0.306</text>
+<rect x="268" y="204" width="84" height="48" rx="7" fill="#1d4ed8"/>
+<text x="310" y="235" fill="#ffffff" font-size="18" font-weight="500" text-anchor="middle">0.265</text>
+<rect x="358" y="204" width="84" height="48" rx="7" fill="#dbeafe"/>
+<text x="400" y="235" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.072</text>
+<rect x="448" y="204" width="84" height="48" rx="7" fill="#e2e8f0"/>
+<text x="490" y="235" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<rect x="538" y="204" width="84" height="48" rx="7" fill="#e2e8f0"/>
+<text x="580" y="235" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0</text>
+<text x="47" y="290" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">层 3</text>
+<rect x="88" y="260" width="84" height="48" rx="7" fill="#1d4ed8"/>
+<text x="130" y="291" fill="#ffffff" font-size="18" font-weight="500" text-anchor="middle">0.280</text>
+<rect x="178" y="260" width="84" height="48" rx="7" fill="#1d4ed8"/>
+<text x="220" y="291" fill="#ffffff" font-size="18" font-weight="500" text-anchor="middle">0.280</text>
+<rect x="268" y="260" width="84" height="48" rx="7" fill="#1d4ed8"/>
+<text x="310" y="291" fill="#ffffff" font-size="18" font-weight="500" text-anchor="middle">0.261</text>
+<rect x="358" y="260" width="84" height="48" rx="7" fill="#93c5fd"/>
+<text x="400" y="291" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.084</text>
+<rect x="448" y="260" width="84" height="48" rx="7" fill="#dbeafe"/>
+<text x="490" y="291" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.021</text>
+<rect x="538" y="260" width="84" height="48" rx="7" fill="#dbeafe"/>
+<text x="580" y="291" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">0.021</text>
+<text x="330" y="350" fill="#1d4ed8" font-size="20" font-weight="600" text-anchor="middle">第三层 F 首次收到信号　0.020833</text>
+</svg>

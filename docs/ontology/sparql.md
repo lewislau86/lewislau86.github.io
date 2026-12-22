@@ -43,6 +43,8 @@ SELECT ?item ?id WHERE {
 ORDER BY ?id ?item
 ```
 
+<RdfLab example="inventory" />
+
 读 `WHERE` 里的第一行，先把项目 p 中的记录写在左边。第二行以同一个 `?item` 起头，只能在同一条记录上找编号。`SELECT` 指定最后交出的两列，`ORDER BY` 让示例先按编号、再按记录标识排。
 
 ### 13.1.1　第一次亲自运行，分别检查数据、查询和结果列 {#1311第一次亲自运行分别检查数据查询和结果列}
@@ -154,6 +156,8 @@ SELECT (SUM(?boxes) AS ?total) WHERE {
   FILTER EXISTS { ?line w:photo ?photo }
 }
 ```
+
+<RdfLab example="receipts" />
 
 只撤掉 L2 的照片，向自己提两个独立的问题。两张收货单仍有 20 箱。要求提供照片的这条查询却只会计入 L1，结果 10 箱。若把 L1 的照片从两张减成一张，两种统计都不变。仍假设 L2 没有照片。如果 L1 同时记有 10 和 12 两个箱数，WHERE 阶段将为 L1 留下两份绑定。SUM 把这两份绑定相加，查询最终只返回一行，总数为 22。要选择经确认的箱数或退回查单，得看来源上的更正依据。仅加 EXISTS 只解决了照片的多值问题。
 

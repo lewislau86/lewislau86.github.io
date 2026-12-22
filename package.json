@@ -23,6 +23,7 @@
     "@jupyter-kit/editor-codemirror": "3.0.2",
     "@jupyter-kit/vue": "3.0.2",
     "@waline/client": "^3.16.1",
+    "oxigraph": "0.5.14",
     "pyodide": "314.0.8"
   }
 }

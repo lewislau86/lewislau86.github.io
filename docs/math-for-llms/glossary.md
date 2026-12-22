@@ -214,6 +214,26 @@ pageClass: math-book
 | extrapolation | 外推 | 利用不同步长下的结果，消去误差展开中的首项 |
 | quadrature | 数值求积 | 用有限组节点和权重近似定积分 |
 
+## 第 11 章的图论
+
+本章用 $n$ 表示顶点数，$m$ 表示边数。涉及消息传递时，邻接矩阵的行对应接收者，列对应发送者。无向边只统计一次，双向传递消息时要记录两个方向。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| vertex / edge | 顶点 / 边 | 文档是顶点，文档之间的关系是边 |
+| neighborhood / degree | 邻域 $N(v)$ / 度 $d_v$ | 简单无向图里，度就是邻居个数 |
+| bridge / articulation point | 桥 / 割点 | 分别检查删边或删点后分量数是否增加 |
+| adjacency / incidence matrix | 邻接矩阵 $A$ / 关联矩阵 $B$ | 前者记录点与点，后者记录点与边 |
+| compressed sparse row | 压缩稀疏行（CSR） | 用两个相邻的行指针切出一行的记录 |
+| relaxation | 松弛 | 沿边检查能否降低终点的当前距离报价 |
+| minimum spanning tree | 最小生成树 | 以最低总边权连接全部顶点 |
+| graph Laplacian | 图拉普拉斯矩阵 $L=D-A$ | 用二次型求每条边两端的差异平方和 |
+| Fiedler vector | 菲德勒向量 | 拉普拉斯第二小特征值对应的向量 |
+| message passing | 消息传递 | 沿边发出消息，再按接收顶点合并 |
+| permutation equivariance | 置换等变性 | 重新编号后，节点输出按同一规则重排 |
+| oversmoothing / over-squashing | 过平滑 / 过度挤压 | 区分节点表示趋同与大量远端信息难以通过有限维消息传递 |
+| stochastic block model | 随机块模型（SBM） | 用两个顶点所属的组决定它们连边的概率 |
+
 ## 数值表示
 
 | 英文 | 译名 | 容易混淆的地方 |
