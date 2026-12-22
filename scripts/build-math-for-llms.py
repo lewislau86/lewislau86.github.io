@@ -411,6 +411,83 @@ def elimination(d):
     return svg('增广矩阵在两次反射后的数值', 337, parts)
 
 
+def curve(xy, f, lo, hi, color='#2563eb'):
+    coords = []
+    for i in range(121):
+        x = lo + (hi-lo)*i/120
+        u, v = xy(x, f(x))
+        coords.append(f'{u:.2f},{v:.2f}')
+    return f'<polyline points="{" ".join(coords)}" fill="none" stroke="{color}" stroke-width="4"/>'
+
+
+def temperature_curves(d):
+    xy = lambda g, p: (265+101*g, 304-218*p)
+    parts = [label(330, 38, '同样的分差，低温让选择更陡', 23, weight=650),
+             segment(xy(-2, 0), xy(2, 0)), segment(xy(0, 0), xy(0, 1)),
+             segment(xy(-2, .5), xy(2, .5), dashed=True)]
+    for p in (0, .5, 1):
+        parts.append(label(32, xy(0, p)[1]+7, f'{p:g}'))
+    for g in (-2, -1, 0, 1, 2):
+        parts.append(label(xy(g, 0)[0], 333, str(g)))
+    for t, color in zip((.25, 1, 10), ('#0f766e', '#2563eb', '#b45309')):
+        f = lambda g: d['probability'](g, t)
+        parts += [curve(xy, f, -2, 2, color), label(554, xy(2, f(2))[1]+6, f'T = {t:g}', 21, color)]
+    parts += [point(xy(0, .5), '#1e293b'), label(330, 381, '横轴为甲减乙的分差，纵轴为甲的概率', 20)]
+    return svg('三条概率曲线经过同一个平局点', 410, parts)
+
+
+def loss_tangent(d):
+    x, f, h = d['w'], d['loss'], d['steps'][0]
+    xy = lambda v, y: (60+386*(v-.5), 323-348*y)
+    parts = [label(330, 39, '在同一个权重处比较切线与割线', 23, weight=650),
+             segment(xy(.5, 0), xy(1.5, 0)), segment(xy(.5, 0), xy(.5, .75)),
+             curve(xy, f, .5, 1.5), label(526, 98, '损失曲线', 20, '#2563eb')]
+    for j, (m, color, name) in enumerate([(d['slope'], '#0f766e', '切线'),
+                                         (d['differences'](f, x, h)[0], '#b45309', '右侧割线')]):
+        parts += [segment(xy(.5, f(x)-h*m), xy(1.5, f(x)+h*m), color, 3, j == 1),
+                  label(537, 155+j*94, name, 21, color), label(537, 186+j*94, f'{m:.6f}', 20, color)]
+    for v in (.5, 1, 1.5):
+        parts += [point(xy(v, f(v)), '#1e293b'), label(xy(v, 0)[0], 352, str(v))]
+    parts.append(label(330, 397, '横轴为权重，纵轴为损失，右侧标出两条直线的斜率', 19))
+    return svg('右侧割线比切线平缓', 425, parts)
+
+
+def integral_bounds(d):
+    f, a, b, n = d['rate'], d['a'], d['b'], 4
+    left, right = d['rectangles'](f, n)
+    parts = [label(330, 38, '用四个矩形估计损失的降幅', 23, weight=650)]
+    for j, (name, area, fill) in enumerate([('左端和', left, '#fed7aa'), ('右端和', right, '#99f6e4')]):
+        start = 44+326*j
+        xy = lambda w, y: (start+246*(w-a)/(b-a), 298-174*y)
+        parts.append(label(start+123, 88, f'{name}  {area:.6f}', 21))
+        for i in range(n):
+            x, y = xy(a+i*(b-a)/n, f(a+(i+j)*(b-a)/n))
+            parts.append(f'<rect x="{x}" y="{y:.2f}" width="{246/n}" height="{298-y:.2f}" fill="{fill}" stroke="white"/>')
+        parts += [segment(xy(a, 0), xy(b, 0)), segment(xy(a, 0), xy(a, 1)), curve(xy, f, a, b),
+                  label(start, 330, str(a)), label(start+246, 330, str(b))]
+    parts.append(label(330, 375, f'蓝线为下降速率，曲线下的面积约为 {d["exact"]:.6f}', 20))
+    return svg('递减函数的左端矩形高估面积，右端矩形低估面积', 402, parts)
+
+
+def series_error(d):
+    from math import log10
+    parts = [label(330, 38, '近似甲的概率，误差落在界内了吗？', 23, weight=650),
+             label(198, 82, '蓝点 · 绝对误差', 20, '#2563eb'), label(454, 82, '橙点 · 余项给出的界', 20, '#b45309')]
+    for k in range(0, 7, 2):
+        y = 117+39*k
+        parts += [label(62, y+7, f'1e−{k}' if k else '1'), segment((114, y), (618, y), '#cbd5e1')]
+    for i in range(len(d['frames'])):
+        x = 126+60*i
+        r = d['polynomial'](-d['gap'], i)
+        error = abs(1/(1+r)-d['truth'])
+        bound = d['gap']**(i+1) / d['factorial'](i+1)
+        top, bottom = [117-39*log10(v) for v in (bound, error)]
+        parts += [segment((x, top), (x, bottom)), point((x, top), '#b45309'),
+                  point((x, bottom), '#2563eb'), label(x, 385, str(i))]
+    parts.append(label(330, 430, '横轴为最高次数，纵轴每向下一格缩小一百倍', 20))
+    return svg('低阶近似的误差可能先增大，随后迅速缩小', 457, parts)
+
+
 def main(check):
     for slug, title, draw in [('number-systems', '数系与数值表示', layout),
                               ('sets-and-logic', '集合与逻辑', mask_grid),
@@ -432,6 +509,10 @@ def main(check):
                               ('matrix-norms', '矩阵范数', directional_gain),
                               ('positive-definite', '正定矩阵', definiteness),
                               ('matrix-decompositions', '矩阵分解', elimination),
+                              ('limits-and-continuity', '极限与连续性', temperature_curves),
+                              ('derivatives', '导数与微分', loss_tangent),
+                              ('integration', '积分', integral_bounds),
+                              ('series-and-sequences', '级数与数列', series_error),
                               ('attention', '注意力机制的数学原理', heatmap)]:
         nb, env = notebook(slug, title)
         if check:

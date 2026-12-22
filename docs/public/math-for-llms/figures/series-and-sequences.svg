@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 457" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>低阶近似的误差可能先增大，随后迅速缩小</title>
+<rect x="0" y="0" width="660" height="457" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">近似甲的概率，误差落在界内了吗？</text>
+<text x="198" y="82" fill="#2563eb" font-size="20" font-weight="500" text-anchor="middle">蓝点 · 绝对误差</text>
+<text x="454" y="82" fill="#b45309" font-size="20" font-weight="500" text-anchor="middle">橙点 · 余项给出的界</text>
+<text x="62" y="124" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">1</text>
+<line x1="114" y1="117" x2="618" y2="117" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+<text x="62" y="202" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">1e−2</text>
+<line x1="114" y1="195" x2="618" y2="195" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+<text x="62" y="280" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">1e−4</text>
+<line x1="114" y1="273" x2="618" y2="273" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+<text x="62" y="358" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">1e−6</text>
+<line x1="114" y1="351" x2="618" y2="351" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+<line x1="126" y1="117.0" x2="126" y2="141.81483820033247" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="126" cy="117.0" r="6" fill="#b45309"/>
+<circle cx="126" cy="141.81483820033247" r="6" fill="#2563eb"/>
+<text x="126" y="385" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0</text>
+<line x1="186" y1="128.74016983089527" x2="186" y2="139.24334986318055" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="186" cy="128.74016983089527" r="6" fill="#b45309"/>
+<circle cx="186" cy="139.24334986318055" r="6" fill="#2563eb"/>
+<text x="186" y="385" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">1</text>
+<line x1="246" y1="147.3478987649621" x2="246" y2="163.45557849596557" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="246" cy="147.3478987649621" r="6" fill="#b45309"/>
+<circle cx="246" cy="163.45557849596557" r="6" fill="#2563eb"/>
+<text x="246" y="385" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">2</text>
+<line x1="306" y1="170.82823842675265" x2="306" y2="184.18090994629924" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="306" cy="170.82823842675265" r="6" fill="#b45309"/>
+<circle cx="306" cy="184.18090994629924" r="6" fill="#2563eb"/>
+<text x="306" y="385" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">3</text>
+<line x1="366" y1="198.08806859585735" x2="366" y2="211.4516212227402" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="366" cy="198.08806859585735" r="6" fill="#b45309"/>
+<circle cx="366" cy="211.4516212227402" r="6" fill="#2563eb"/>
+<text x="366" y="385" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">4</text>
+<line x1="426" y1="228.43596736081946" x2="426" y2="241.32928426368144" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="426" cy="228.43596736081946" r="6" fill="#b45309"/>
+<circle cx="426" cy="241.32928426368144" r="6" fill="#2563eb"/>
+<text x="426" y="385" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">5</text>
+<line x1="486" y1="261.3947909213755" x2="486" y2="274.0279123920398" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="486" cy="261.3947909213755" r="6" fill="#b45309"/>
+<circle cx="486" cy="274.0279123920398" r="6" fill="#2563eb"/>
+<text x="486" y="385" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">6</text>
+<line x1="546" y1="296.61530041406127" x2="546" y2="309.0288447584812" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="546" cy="296.61530041406127" r="6" fill="#b45309"/>
+<circle cx="546" cy="309.0288447584812" r="6" fill="#2563eb"/>
+<text x="546" y="385" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">7</text>
+<line x1="606" y1="333.830758282195" x2="606" y2="346.0699407288626" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="606" cy="333.830758282195" r="6" fill="#b45309"/>
+<circle cx="606" cy="346.0699407288626" r="6" fill="#2563eb"/>
+<text x="606" y="385" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">8</text>
+<text x="330" y="430" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">横轴为最高次数，纵轴每向下一格缩小一百倍</text>
+</svg>

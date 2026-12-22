@@ -31,6 +31,10 @@ LESSONS = {
     '3.6': ('matrix-norms', 'd4669cd5771689dbbd4c179b2a86761e64514575b9ac39280418f6884468bcd9'),
     '3.7': ('positive-definite', '2dcc4781dbb924143399fbe6e1690f1a2359780eee860f249cd03f85ee98af47'),
     '3.8': ('matrix-decompositions', '46aa0fddedfb98b56802bd6737433f4c1174f568a3c0f9355d947426b49fdb60'),
+    '4.1': ('limits-and-continuity', '1f9340d48af16138501c15ac6bbc86061600f32df5767d653df863ed6925d131'),
+    '4.2': ('derivatives', '0df47a49d127f567ee74d10ae4782343f4e581a2f07ded9c99c12e811fc592aa'),
+    '4.3': ('integration', '44c9298e10c10b58e66c37ed1fb9a6d4bd58e2675c9ef6eb57631236bbea38f1'),
+    '4.4': ('series-and-sequences', '4e13d613daa42527401ca9d5d6ac66208d4b52bf926d4f204c7c936bb39163dd'),
     '15.3': ('attention', 'c557ceb0d7490228c17a76192dad2e13edf2ce08174c7059355525f605938734'),
 }
 PARTS = {

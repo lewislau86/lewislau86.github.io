@@ -22,6 +22,10 @@ import orthogonality from '../../../../scripts/data/math-orthogonality.json'
 import matrix_norms from '../../../../scripts/data/math-matrix-norms.json'
 import positive_definite from '../../../../scripts/data/math-positive-definite.json'
 import matrix_decompositions from '../../../../scripts/data/math-matrix-decompositions.json'
+import limits_and_continuity from '../../../../scripts/data/math-limits-and-continuity.json'
+import derivatives from '../../../../scripts/data/math-derivatives.json'
+import integration from '../../../../scripts/data/math-integration.json'
+import series_and_sequences from '../../../../scripts/data/math-series-and-sequences.json'
 
 const experiments = {
   'sets-and-logic': mask,
@@ -42,7 +46,11 @@ const experiments = {
   'orthogonality': orthogonality,
   'matrix-norms': matrix_norms,
   'positive-definite': positive_definite,
-  'matrix-decompositions': matrix_decompositions
+  'matrix-decompositions': matrix_decompositions,
+  'limits-and-continuity': limits_and_continuity,
+  'derivatives': derivatives,
+  'integration': integration,
+  'series-and-sequences': series_and_sequences
 }
 const props = defineProps<{ lesson: keyof typeof experiments; title: string }>()
 const frames = computed(() => experiments[props.lesson])
