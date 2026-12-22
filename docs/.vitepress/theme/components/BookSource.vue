@@ -5,6 +5,7 @@ import { useRoute } from 'vitepress'
 
 const route = useRoute()
 const book = computed(() => {
+  if (route.path.startsWith('/math-for-llms/')) return 'math'
   if (route.path.startsWith('/understanding-deep-learning/book/')) return 'udl'
   if (route.path.startsWith('/moe-handbook-zh/')) return 'moe'
   if (route.path.startsWith('/strata-inference/')) return 'strata'
@@ -14,7 +15,13 @@ const book = computed(() => {
 </script>
 
 <template>
-  <aside v-if="book === 'udl'" class="book-source reader-ignore">
+  <aside v-if="book === 'math'" class="book-source reader-ignore">
+    译编自 RiazML 的
+    <a href="https://github.com/RiazML/math-for-llms/tree/1fd3d13a099df97532bcfcb356535c1cc57afdba" target="_blank" rel="noopener">Math for LLMs</a>
+    （Copyright © 2025 RiazML，<a href="/math-for-llms/LICENSE.txt">MIT 许可证全文</a>）。
+    本站合并重复段落，补充中文推导、配图与可运行实验。非官方中文译编。
+  </aside>
+  <aside v-else-if="book === 'udl'" class="book-source reader-ignore">
     本书为 Simon J. D. Prince《Understanding Deep Learning》（MIT Press）的中文译本，译文来自
     <a href="https://github.com/happydog-intj/understanding-deep-learning-zh" target="_blank" rel="noopener">happydog-intj 翻译项目</a>，
     按 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>

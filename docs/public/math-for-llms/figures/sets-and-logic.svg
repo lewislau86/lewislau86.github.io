@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 446" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>两个文档的可见位置</title>
+<rect x="0" y="0" width="660" height="446" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">行是查询，列是键 · 只读同文档的前缀</text>
+<text x="201" y="85" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">1 我</text>
+<text x="83" y="133" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">甲 · 1 我</text>
+<rect x="162" y="105" width="78" height="40" rx="7" fill="#2563eb"/>
+<text x="201" y="133" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<rect x="246" y="105" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="285" y="133" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="330" y="105" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="369" y="133" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="414" y="105" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="453" y="133" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="498" y="105" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="537" y="133" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="582" y="105" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="621" y="133" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<text x="285" y="85" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">2 爱</text>
+<text x="83" y="179" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">甲 · 2 爱</text>
+<rect x="162" y="151" width="78" height="40" rx="7" fill="#2563eb"/>
+<text x="201" y="179" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<rect x="246" y="151" width="78" height="40" rx="7" fill="#2563eb"/>
+<text x="285" y="179" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<rect x="330" y="151" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="369" y="179" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="414" y="151" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="453" y="179" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="498" y="151" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="537" y="179" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="582" y="151" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="621" y="179" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<text x="369" y="85" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">3 猫</text>
+<text x="83" y="225" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">甲 · 3 猫</text>
+<rect x="162" y="197" width="78" height="40" rx="7" fill="#2563eb"/>
+<text x="201" y="225" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<rect x="246" y="197" width="78" height="40" rx="7" fill="#2563eb"/>
+<text x="285" y="225" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<rect x="330" y="197" width="78" height="40" rx="7" fill="#2563eb"/>
+<text x="369" y="225" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<rect x="414" y="197" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="453" y="225" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="498" y="197" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="537" y="225" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="582" y="197" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="621" y="225" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<text x="453" y="85" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">4 我</text>
+<text x="83" y="271" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">乙 · 4 我</text>
+<rect x="162" y="243" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="201" y="271" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="246" y="243" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="285" y="271" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="330" y="243" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="369" y="271" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="414" y="243" width="78" height="40" rx="7" fill="#0f766e"/>
+<text x="453" y="271" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<rect x="498" y="243" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="537" y="271" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="582" y="243" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="621" y="271" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<text x="537" y="85" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">5 爱</text>
+<text x="83" y="317" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">乙 · 5 爱</text>
+<rect x="162" y="289" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="201" y="317" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="246" y="289" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="285" y="317" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="330" y="289" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="369" y="317" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="414" y="289" width="78" height="40" rx="7" fill="#0f766e"/>
+<text x="453" y="317" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<rect x="498" y="289" width="78" height="40" rx="7" fill="#0f766e"/>
+<text x="537" y="317" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<rect x="582" y="289" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="621" y="317" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<text x="621" y="85" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">6 狗</text>
+<text x="83" y="363" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">乙 · 6 狗</text>
+<rect x="162" y="335" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="201" y="363" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="246" y="335" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="285" y="363" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="330" y="335" width="78" height="40" rx="7" fill="#e2e8f0"/>
+<text x="369" y="363" fill="#64748b" font-size="21" font-weight="500" text-anchor="middle">–</text>
+<rect x="414" y="335" width="78" height="40" rx="7" fill="#0f766e"/>
+<text x="453" y="363" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<rect x="498" y="335" width="78" height="40" rx="7" fill="#0f766e"/>
+<text x="537" y="363" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<rect x="582" y="335" width="78" height="40" rx="7" fill="#0f766e"/>
+<text x="621" y="363" fill="white" font-size="21" font-weight="500" text-anchor="middle">读</text>
+<text x="330" y="417" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">有色格共 12 个 · 两个三角形之间没有通路</text>
+</svg>

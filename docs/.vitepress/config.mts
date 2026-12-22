@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import mathSidebar from './math-for-llms-sidebar.json'
 import tinyllmSidebar from './tinyllm-sidebar.json'
 import miniRedisSidebar from './mini-redis-sidebar.json'
 import miniRedisSourceSidebar from './mini-redis-source-sidebar.json'
@@ -26,6 +27,11 @@ export default defineConfig({
     logo: '/favicon.svg',
     nav: [
       { text: '文档', link: '/' },
+      {
+        text: '数学基础',
+        activeMatch: '^/math-for-llms/',
+        items: [{ text: '大模型的数学底座', link: '/math-for-llms/' }]
+      },
       {
         text: '深度学习',
         activeMatch: '^/(tinyllm|moe-handbook-zh|understanding-deep-learning|representation-learning|gguf-quant-internals|strata-inference)/',
@@ -60,6 +66,7 @@ export default defineConfig({
       { text: '关于', link: '/about' }
     ],
     sidebar: {
+      '/math-for-llms/': mathSidebar,
       '/representation-learning/': representationLearningSidebar,
       '/understanding-deep-learning/': understandingDeepLearningSidebar,
       '/moe-handbook-zh/': moeHandbookSidebar,
@@ -80,6 +87,11 @@ export default defineConfig({
           { text: '我的笔记', link: '/notes' },
           { text: '关于', link: '/about' }
         ]
+      },
+      {
+        text: '数学基础',
+        collapsed: false,
+        items: [{ text: '大模型的数学底座', link: '/math-for-llms/' }]
       },
       {
         text: '深度学习 · 从基础到进阶',

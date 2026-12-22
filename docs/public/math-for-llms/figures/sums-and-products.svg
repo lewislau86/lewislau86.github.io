@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 346" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>前缀概率与累计信息量</title>
+<rect x="0" y="0" width="660" height="346" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">同一段前缀 · 上面做乘法，下面做加法</text>
+<text x="70" y="96" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">步数</text>
+<text x="70" y="173" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">概率</text>
+<text x="70" y="250" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">比特</text>
+<text x="163" y="96" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">0</text>
+<rect x="116" y="136" width="94" height="57" rx="7" fill="#2563eb"/>
+<text x="163" y="173" fill="white" font-size="22" font-weight="600" text-anchor="middle">1</text>
+<rect x="116" y="213" width="94" height="57" rx="7" fill="#0f766e"/>
+<text x="163" y="250" fill="white" font-size="22" font-weight="600" text-anchor="middle">0</text>
+<text x="269" y="96" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">1</text>
+<rect x="222" y="136" width="94" height="57" rx="7" fill="#2563eb"/>
+<text x="269" y="173" fill="white" font-size="22" font-weight="600" text-anchor="middle">1/2</text>
+<rect x="222" y="213" width="94" height="57" rx="7" fill="#0f766e"/>
+<text x="269" y="250" fill="white" font-size="22" font-weight="600" text-anchor="middle">1</text>
+<text x="375" y="96" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">2</text>
+<rect x="328" y="136" width="94" height="57" rx="7" fill="#2563eb"/>
+<text x="375" y="173" fill="white" font-size="22" font-weight="600" text-anchor="middle">1/8</text>
+<rect x="328" y="213" width="94" height="57" rx="7" fill="#0f766e"/>
+<text x="375" y="250" fill="white" font-size="22" font-weight="600" text-anchor="middle">3</text>
+<text x="481" y="96" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">3</text>
+<rect x="434" y="136" width="94" height="57" rx="7" fill="#2563eb"/>
+<text x="481" y="173" fill="white" font-size="22" font-weight="600" text-anchor="middle">1/16</text>
+<rect x="434" y="213" width="94" height="57" rx="7" fill="#0f766e"/>
+<text x="481" y="250" fill="white" font-size="22" font-weight="600" text-anchor="middle">4</text>
+<text x="587" y="96" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">4</text>
+<rect x="540" y="136" width="94" height="57" rx="7" fill="#2563eb"/>
+<text x="587" y="173" fill="white" font-size="22" font-weight="600" text-anchor="middle">1/128</text>
+<rect x="540" y="213" width="94" height="57" rx="7" fill="#0f766e"/>
+<text x="587" y="250" fill="white" font-size="22" font-weight="600" text-anchor="middle">7</text>
+<text x="330" y="317" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">逐列对照：累计比特 = −log₂（前缀概率）</text>
+</svg>

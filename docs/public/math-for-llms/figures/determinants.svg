@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 410" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>行列式从负到正，中间共线</title>
+<rect x="0" y="0" width="660" height="410" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">固定第一条边，第二条边穿过它</text>
+<polygon points="48,264 113,199 178,199 113,264" fill="#b45309" fill-opacity=".13" stroke="#b45309" stroke-width="2"/>
+<line x1="48" y1="264" x2="113" y2="199" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+<line x1="48" y1="264" x2="113" y2="264" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="113" cy="199" r="6" fill="#2563eb"/>
+<circle cx="113" cy="264" r="6" fill="#b45309"/>
+<text x="113" y="302" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">t = 0</text>
+<text x="113" y="337" fill="#b45309" font-size="22" font-weight="650" text-anchor="middle">det = -1</text>
+<polygon points="266,264 331,199 396,134 331,199" fill="#64748b" fill-opacity=".13" stroke="#64748b" stroke-width="2"/>
+<line x1="266" y1="264" x2="331" y2="199" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+<line x1="266" y1="264" x2="331" y2="199" stroke="#64748b" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="331" cy="199" r="6" fill="#2563eb"/>
+<circle cx="331" cy="199" r="6" fill="#64748b"/>
+<text x="331" y="302" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">t = 1</text>
+<text x="331" y="337" fill="#64748b" font-size="22" font-weight="650" text-anchor="middle">det = 0</text>
+<polygon points="484,264 549,199 614,69 549,134" fill="#0f766e" fill-opacity=".13" stroke="#0f766e" stroke-width="2"/>
+<line x1="484" y1="264" x2="549" y2="199" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+<line x1="484" y1="264" x2="549" y2="134" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="549" cy="199" r="6" fill="#2563eb"/>
+<circle cx="549" cy="134" r="6" fill="#0f766e"/>
+<text x="549" y="302" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">t = 2</text>
+<text x="549" y="337" fill="#0f766e" font-size="22" font-weight="650" text-anchor="middle">det = 1</text>
+<text x="330" y="382" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">蓝色实线为第一列，虚线为第二列</text>
+</svg>

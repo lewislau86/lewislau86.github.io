@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 355" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>三列中有两列线性无关</title>
+<rect x="0" y="0" width="660" height="355" rx="7" fill="#f8fafc"/>
+<text x="330" y="40" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">第三列能用前两列相加得到</text>
+<text x="118" y="88" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">主元列</text>
+<rect x="55" y="107" width="126" height="50" rx="7" fill="#dbeafe"/>
+<text x="118" y="141" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">1</text>
+<rect x="55" y="168" width="126" height="50" rx="7" fill="#dbeafe"/>
+<text x="118" y="202" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">0</text>
+<rect x="55" y="229" width="126" height="50" rx="7" fill="#dbeafe"/>
+<text x="118" y="263" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">1</text>
+<text x="330" y="88" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">主元列</text>
+<rect x="267" y="107" width="126" height="50" rx="7" fill="#ccfbf1"/>
+<text x="330" y="141" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">0</text>
+<rect x="267" y="168" width="126" height="50" rx="7" fill="#ccfbf1"/>
+<text x="330" y="202" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">1</text>
+<rect x="267" y="229" width="126" height="50" rx="7" fill="#ccfbf1"/>
+<text x="330" y="263" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">1</text>
+<text x="542" y="88" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">依赖列</text>
+<rect x="479" y="107" width="126" height="50" rx="7" fill="#ffedd5"/>
+<text x="542" y="141" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">1</text>
+<rect x="479" y="168" width="126" height="50" rx="7" fill="#ffedd5"/>
+<text x="542" y="202" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">1</text>
+<rect x="479" y="229" width="126" height="50" rx="7" fill="#ffedd5"/>
+<text x="542" y="263" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">2</text>
+<text x="224" y="206" fill="#1e293b" font-size="30" font-weight="500" text-anchor="middle">+</text>
+<text x="436" y="206" fill="#1e293b" font-size="30" font-weight="500" text-anchor="middle">=</text>
+<text x="330" y="322" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">列数 3 · 秩 2 · 自由变量 1</text>
+</svg>

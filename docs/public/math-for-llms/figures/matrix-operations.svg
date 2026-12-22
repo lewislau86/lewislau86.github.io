@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 348" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>矩阵乘向量的两种读法</title>
+<rect x="0" y="0" width="660" height="348" rx="7" fill="#f8fafc"/>
+<text x="330" y="37" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">同一组输出，沿两列分别累加</text>
+<text x="104" y="84" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">3 × 第 1 列</text>
+<rect x="38" y="102" width="132" height="49" rx="7" fill="#dbeafe"/>
+<text x="104" y="135" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">3 × 1</text>
+<rect x="38" y="164" width="132" height="49" rx="7" fill="#dbeafe"/>
+<text x="104" y="197" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">3 × 0</text>
+<rect x="38" y="226" width="132" height="49" rx="7" fill="#dbeafe"/>
+<text x="104" y="259" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">3 × 1</text>
+<text x="322" y="84" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">1 × 第 2 列</text>
+<rect x="256" y="102" width="132" height="49" rx="7" fill="#ccfbf1"/>
+<text x="322" y="135" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">1 × 0</text>
+<rect x="256" y="164" width="132" height="49" rx="7" fill="#ccfbf1"/>
+<text x="322" y="197" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">1 × 1</text>
+<rect x="256" y="226" width="132" height="49" rx="7" fill="#ccfbf1"/>
+<text x="322" y="259" fill="#1e293b" font-size="23" font-weight="500" text-anchor="middle">1 × 1</text>
+<text x="544" y="84" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">输出</text>
+<text x="212" y="135" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">+</text>
+<text x="434" y="135" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">=</text>
+<rect x="478" y="102" width="132" height="49" rx="7" fill="#0f766e"/>
+<text x="544" y="135" fill="white" font-size="23" font-weight="500" text-anchor="middle">3</text>
+<text x="212" y="197" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">+</text>
+<text x="434" y="197" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">=</text>
+<rect x="478" y="164" width="132" height="49" rx="7" fill="#0f766e"/>
+<text x="544" y="197" fill="white" font-size="23" font-weight="500" text-anchor="middle">1</text>
+<text x="212" y="259" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">+</text>
+<text x="434" y="259" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">=</text>
+<rect x="478" y="226" width="132" height="49" rx="7" fill="#0f766e"/>
+<text x="544" y="259" fill="white" font-size="23" font-weight="500" text-anchor="middle">4</text>
+<text x="330" y="319" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">横读一行是点积，竖读一列是一个输入的贡献</text>
+</svg>

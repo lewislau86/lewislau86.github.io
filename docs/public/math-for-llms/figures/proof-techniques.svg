@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 415" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>在线加权平均的状态变化</title>
+<rect x="0" y="0" width="660" height="415" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">每次读入一项，旧分子和旧分母一起换算</text>
+<text x="91" y="88" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">输入 (分数, 值)</text>
+<text x="233" y="88" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">最大值</text>
+<text x="375" y="88" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">分母</text>
+<text x="545" y="88" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">分子</text>
+<text x="91" y="139" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">(1, 2)</text>
+<rect x="175" y="106" width="116" height="48" rx="7" fill="#e2e8f0"/>
+<text x="233" y="139" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">1</text>
+<rect x="303" y="106" width="321" height="48" rx="7" fill="#ccfbf1"/>
+<text x="375" y="139" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">1</text>
+<text x="545" y="139" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">2</text>
+<text x="91" y="200" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">(3, 6)</text>
+<rect x="175" y="167" width="116" height="48" rx="7" fill="#ffedd5"/>
+<text x="233" y="200" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">3</text>
+<rect x="303" y="167" width="321" height="48" rx="7" fill="#ccfbf1"/>
+<text x="375" y="200" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">1.25</text>
+<text x="545" y="200" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">6.5</text>
+<text x="91" y="261" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">(2, 0)</text>
+<rect x="175" y="228" width="116" height="48" rx="7" fill="#e2e8f0"/>
+<text x="233" y="261" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">3</text>
+<rect x="303" y="228" width="321" height="48" rx="7" fill="#ccfbf1"/>
+<text x="375" y="261" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">1.75</text>
+<text x="545" y="261" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">6.5</text>
+<text x="91" y="322" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">(5, 10)</text>
+<rect x="175" y="289" width="116" height="48" rx="7" fill="#ffedd5"/>
+<text x="233" y="322" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">5</text>
+<rect x="303" y="289" width="321" height="48" rx="7" fill="#ccfbf1"/>
+<text x="375" y="322" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">1.4375</text>
+<text x="545" y="322" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">11.625</text>
+<text x="330" y="385" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">橙色表示最大值上升 · 每行的输出为分子除以分母</text>
+</svg>

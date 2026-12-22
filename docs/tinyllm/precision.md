@@ -20,6 +20,8 @@ pageClass: tinyllm-course
 
 ## 问题：1001 去哪儿了？
 
+想先弄清二进制刻度怎样决定舍入，可以对照[《大模型的数学底座》1.1 · 数系与数值表示](/math-for-llms/number-systems)。
+
 ::: info 本章代码从哪里来
 本章所有代码都在一个文件里：<a href="/tinyllm/code/precision.py" download>precision.py</a>（[在 GitHub 上查看](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/tinyllm/code/precision.py)）。下面的代码块都是从这个文件里直接截取的片段，所以单独复制一段可能缺少 `import` 或前面定义的变量；想自己运行，请下载完整文件，`python precision.py` 从头跑到尾即可。notebook 版本也由同一个文件生成，可以[在线查看](/tinyllm/notebooks/precision)，或[在 Colab 中直接运行](https://colab.research.google.com/github/lewislau86/lewislau86.github.io/blob/master/docs/public/tinyllm/notebooks/precision.ipynb)。
 :::

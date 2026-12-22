@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 420" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>投影和垂直残差</title>
+<rect x="0" y="0" width="660" height="420" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">离输入最近的点在哪里？</text>
+<line x1="152" y1="373" x2="152" y2="73" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="152" y1="373" x2="452" y2="373" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="252" y1="373" x2="252" y2="73" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="152" y1="273" x2="452" y2="273" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="352" y1="373" x2="352" y2="73" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="152" y1="173" x2="452" y2="173" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="452" y1="373" x2="452" y2="73" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="152" y1="73" x2="452" y2="73" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+<line x1="152" y1="373" x2="452" y2="73" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<line x1="152" y1="373" x2="452" y2="273" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="352.0" y1="173.0" x2="452" y2="273" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="342.0" y1="183.0" x2="352.0" y2="193.0" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<line x1="352.0" y1="193.0" x2="362.0" y2="183.0" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="352.0" cy="173.0" r="6" fill="#0f766e"/>
+<circle cx="452" cy="273" r="6" fill="#2563eb"/>
+<text x="130" y="396" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">原点</text>
+<text x="255" y="133" fill="#0f766e" font-size="21" font-weight="500" text-anchor="middle">投影 (2, 2)</text>
+<text x="530" y="301" fill="#2563eb" font-size="21" font-weight="500" text-anchor="middle">输入 (3, 1)</text>
+<text x="530" y="217" fill="#b45309" font-size="20" font-weight="500" text-anchor="middle">残差 (1, -1)</text>
+<text x="530" y="91" fill="#0f766e" font-size="19" font-weight="500" text-anchor="middle">直线 y = x</text>
+</svg>

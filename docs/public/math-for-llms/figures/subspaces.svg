@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 365" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>不同输入映射到同一输出</title>
+<rect x="0" y="0" width="660" height="365" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">沿零空间移动，输出留在同一点</text>
+<line x1="222" y1="98" x2="432" y2="177" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<rect x="38" y="73" width="184" height="50" rx="7" fill="#dbeafe"/>
+<text x="130" y="106" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">(4, 2, 0)</text>
+<line x1="222" y1="177" x2="432" y2="177" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<rect x="38" y="152" width="184" height="50" rx="7" fill="#dbeafe"/>
+<text x="130" y="185" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">(3, 1, 1)</text>
+<line x1="222" y1="256" x2="432" y2="177" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<rect x="38" y="231" width="184" height="50" rx="7" fill="#ccfbf1"/>
+<text x="130" y="264" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">(2, 0, 2)</text>
+<rect x="432" y="151" width="189" height="52" rx="7" fill="#0f766e"/>
+<text x="526" y="186" fill="white" font-size="23" font-weight="500" text-anchor="middle">(4, 2, 6)</text>
+<text x="330" y="331" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">每次加上同一个零空间向量 · 浅绿色标出最短解</text>
+</svg>

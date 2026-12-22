@@ -1,0 +1,141 @@
+"""生成中文目录与侧栏；可选用固定版本的上游目录核查文件清单，不下载、不覆盖译稿。"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+DOCS = Path(__file__).resolve().parents[1] / 'docs'
+BOOK = DOCS / 'math-for-llms'
+REV = '1fd3d13a099df97532bcfcb356535c1cc57afdba'
+ORIGINAL = f'https://github.com/RiazML/math-for-llms/blob/{REV}'
+# 上游按目录编号排序。若增删、改名或重排，须先核对译名再更新清单指纹。
+PATH_HASH = '328daf650b80323df96290f32773d31a5bd41e0414f1f9847695a0ace9faa17c'
+LESSONS = {
+    '1.1': ('number-systems', '14de2abdd04a6408774281c1727e0628f2630e97f038cea165108dab9da98dd7'),
+    '1.2': ('sets-and-logic', '2375d49ad91b12415a983b90903ae7031e746e6731ec26f3660758d98d146002'),
+    '1.3': ('functions-and-mappings', '1e9e1809b10067b3d3b5bb004d70b8c093c0916cc5765a034a0e5df0ea6ff30b'),
+    '1.4': ('sums-and-products', 'b22bb9dae19cf68193434e04728bf64b03483b2d017a191e6b3f241813809d71'),
+    '1.5': ('index-notation', '7bee3c833c718f923c0c2ab2e019fcc58bcac474be987149ab833ed21c475e72'),
+    '1.6': ('proof-techniques', '7b6a11a508273f169911225b91d9c15f41000608cf75fa8a97ef67d57147216f'),
+    '2.1': ('vectors', '4a07fd1069fa72a2e9a776e93a2eb7547ff5333b0c3e1665e350884bf2d22848'),
+    '2.2': ('matrix-operations', '0b653c33fc8abdd13b5042678788ee59f58aa93e883320b9a464548ccbdf458d'),
+    '2.3': ('linear-systems', 'c44c197aab9907ef6da5c16162971e44dda1a3f6dc4340c1eda8246fe58a3f85'),
+    '2.4': ('determinants', 'a611a3d7f3043f8ee56cbc7ca3bfe25d3572008197b372a884e0da2754ca7ba0'),
+    '2.5': ('matrix-rank', 'a9c9e14d124e47df904f0c789f5cbe1c977aa508b4b564f37424681c019f4315'),
+    '2.6': ('subspaces', '6dfe7853b54adbb209340f160e23ab0e9db825770ffc739032716f93b992314e'),
+    '15.3': ('attention', 'c557ceb0d7490228c17a76192dad2e13edf2ce08174c7059355525f605938734'),
+}
+PARTS = {
+    1: '数学语言与基础', 2: '线性代数与矩阵分析', 4: '微积分与多元微积分',
+    6: '概率论与统计学', 8: '优化理论与信息论', 10: '数值计算与数学工具',
+    13: '机器学习与深度学习', 15: '大模型原理与工程', 20: '进阶理论与前沿研究',
+}
+# 每行一个上游专题，首项是专题名，其余是 notes.md 对应的中文节名。
+TOPICS = """数学基础|数系与数值表示|集合与逻辑|函数与映射|求和与连乘记号|爱因斯坦求和约定与指标记号|证明方法
+线性代数基础|向量与空间|矩阵运算|线性方程组|行列式|矩阵的秩|向量空间与子空间
+高等线性代数|特征值与特征向量|奇异值分解|主成分分析|线性变换|正交与标准正交|矩阵范数|正定矩阵|矩阵分解
+微积分基础|极限与连续性|导数与微分|积分|级数与数列
+多元微积分|偏导数与梯度|雅可比矩阵与海森矩阵|链式法则与反向传播|最优性条件|自动微分
+概率论|随机变量入门|常见分布|联合分布|期望与矩|集中不等式|随机过程|马尔可夫链
+统计学|描述统计|估计理论|假设检验|贝叶斯推断|时间序列|回归分析
+优化方法|凸优化|梯度下降|二阶方法|约束优化|随机优化|优化景观|自适应学习率|正则化方法|超参数优化|学习率调度
+信息论|熵|KL 散度|互信息|交叉熵|费舍尔信息
+数值方法|浮点运算|数值线性代数|数值优化|插值与逼近|数值积分
+图论|图的基本概念|图的表示|图算法|谱图理论|图神经网络|随机图
+泛函分析|赋范空间|希尔伯特空间|核方法
+机器学习中的数学|损失函数|激活函数|归一化方法|采样方法
+模型背后的数学|线性模型|神经网络|概率模型|RNN 与 LSTM|Transformer 架构|强化学习|生成模型|卷积与卷积神经网络
+大语言模型中的数学|分词原理|嵌入空间|注意力机制的数学原理|位置编码|语言模型的概率基础|大规模训练|微调原理|规模定律|高效注意力与推理|混合专家与路由|量化与蒸馏|检索与 RAG|推理服务与系统权衡
+大模型训练数据流水线|数据格式标准|生成 JSONL|质量检查|数据集组装|污染与去重审计|文档与治理|数据混合比例优化
+评估与可靠性|能力基准|校准与不确定性|鲁棒性与分布偏移|误差分析与消融实验|在线实验与 A/B 测试
+对齐与安全|指令微调与监督微调|偏好优化、RLHF 与 DPO|红队测试与安全评估|策略与防护机制|人工参与与监控
+生产环境的机器学习与 MLOps|数据版本与血缘|实验追踪与可复现性|特征库与数据契约|模型服务与推理优化|监控、漂移与再训练|大模型评估、可观测性与防护
+傅里叶分析与信号处理|傅里叶级数|傅里叶变换|离散傅里叶变换与 FFT|卷积定理|小波
+统计学习理论|PAC 学习|VC 维|偏差与方差的权衡|泛化界|拉德马赫复杂度
+因果推断|结构因果模型|干预演算|反事实|因果发现
+博弈论|纳什均衡|极小极大定理|多智能体系统|对抗博弈论
+测度论|σ 代数|勒贝格积分|概率测度空间|拉东–尼科迪姆定理
+微分几何|流形|黎曼几何|测地线|流形上的优化""".splitlines()
+
+
+def verify(root, ids):
+    paths = sorted(p.relative_to(root).as_posix() for p in root.glob('[0-9]*/*/notes.md'))
+    if hashlib.sha256('\n'.join(paths).encode()).hexdigest() != PATH_HASH:
+        raise SystemExit('原书目录有变，请核对各节顺序与译名')
+    for key, path in zip(ids, paths, strict=True):
+        actual = '.'.join(str(int(s[:2])) for s in path.split('/')[:2])
+        if actual != key:
+            raise SystemExit(f'{key} 和上游的 {path} 顺序不一致')
+        for file in ('theory.ipynb', 'exercises.ipynb'):
+            if not (root / path).with_name(file).is_file():
+                raise SystemExit(f'{path} 缺少 {file}')
+        if key in LESSONS:
+            slug, digest = LESSONS[key]
+            data = (root / path).read_bytes().replace(b'\r\n', b'\n')
+            if hashlib.sha256(data).hexdigest() != digest:
+                raise SystemExit(f'{key} 原稿已变化，请重新校对')
+            if f'{ORIGINAL}/{path}' not in (BOOK / f'{slug}.md').read_text('utf8'):
+                raise SystemExit(f'{key} 译稿来源链接不一致')
+    if (root / 'LICENSE').read_text('utf8') != (DOCS / 'public/math-for-llms/LICENSE.txt').read_text('utf8'):
+        raise SystemExit('上游许可有变化，请复核')
+
+
+def generate():
+    home = '/math-for-llms/'
+    sidebar = [{'text': '大模型的数学底座', 'items': [
+        {'text': '全书目录与学习路线', 'link': home},
+        {'text': '术语、符号与译例', 'link': home + 'glossary'},
+    ]}]
+    ids = []
+    lines = []
+    for i, row in enumerate(TOPICS, 1):
+        if i in PARTS:
+            part = list(PARTS).index(i) + 1
+            lines.extend([f'## 第{"一二三四五六七八九"[part - 1]}部分 · {PARTS[i]} {{#part-{part}}}', ''])
+        title, *sections = row.split('|')
+        heading = f'第 {i} 章 · {title}'
+        lines.extend([f'### {heading} {{#chapter-{i}}}', ''])
+        items = []
+        for j, name in enumerate(sections, 1):
+            key = f'{i}.{j}'
+            ids.append(key)
+            text = f'{key}　{name}'
+            if key in LESSONS:
+                slug, _ = LESSONS[key]
+                if not (BOOK / f'{slug}.md').is_file():
+                    raise SystemExit(f'缺少译稿 {slug}')
+                items.append({'text': text, 'link': home + slug})
+                lines.append(f'- [{text}](./{slug}.md) · 中文译编 · [{slug}.ipynb](./notebooks/{slug}.md)')
+            else:
+                items.append({'text': text + '（待译）'})
+                lines.append(f'- {text}')
+        lines.append('')
+        sidebar.append({'text': heading, 'collapsed': not any('link' in x for x in items), 'items': items})
+    if len(ids) != 145 or not set(LESSONS).issubset(ids):
+        raise SystemExit('请核对全书小节数和译稿编号')
+    intro = f'原书共 {len(TOPICS)} 章、{len(ids)} 节。当前可读 {len(LESSONS)} 篇中文译编，目录中没有链接的条目均为待译。'
+    index = BOOK / 'index.md'
+    start, end = '<!-- contents:start -->', '<!-- contents:end -->'
+    before, rest = index.read_text('utf8').split(start)
+    _, after = rest.split(end)
+    return ids, {
+        index: before + start + '\n\n' + intro + '\n\n<MathMap />\n\n' + '\n'.join(lines) + '\n' + end + after,
+        DOCS / '.vitepress/math-for-llms-sidebar.json': json.dumps(sidebar, ensure_ascii=False, indent=2) + '\n',
+    }
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', type=Path, help=f'上游 {REV} 解压目录')
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    ids, files = generate()
+    if args.source:
+        verify(args.source, ids)
+    for path, content in files.items():
+        if args.check:
+            if path.read_text('utf8') != content:
+                raise SystemExit(f'{path} 已过期')
+        else:
+            path.write_text(content, encoding='utf8', newline='\n')
+    print(f'{len(TOPICS)} 章，{len(ids)} 节，中文译编 {len(LESSONS)} 篇')

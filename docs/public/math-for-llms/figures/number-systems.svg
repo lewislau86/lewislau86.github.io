@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 258" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>FP32 的符号、指数字段和小数字段</title>
+<rect x="0" y="0" width="660" height="258" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">FP32  ·  -13.625  →  0xc15a0000</text>
+<text x="60.0" y="78" fill="#b45309" font-size="18" font-weight="600" text-anchor="middle">符号 1</text>
+<rect x="22" y="94" width="76" height="52" rx="7" fill="#b45309"/>
+<text x="60.0" y="127" fill="white" font-size="20" font-weight="600" text-anchor="middle">1</text>
+<text x="60.0" y="181" fill="#b45309" font-size="18" font-weight="500" text-anchor="middle">负号</text>
+<text x="192.0" y="78" fill="#2563eb" font-size="18" font-weight="600" text-anchor="middle">指数 8</text>
+<rect x="106" y="94" width="172" height="52" rx="7" fill="#2563eb"/>
+<text x="192.0" y="127" fill="white" font-size="20" font-weight="600" text-anchor="middle">10000010</text>
+<text x="192.0" y="181" fill="#2563eb" font-size="18" font-weight="500" text-anchor="middle">130 − 127 = 3</text>
+<text x="462.0" y="78" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">小数字段 23</text>
+<rect x="286" y="94" width="352" height="52" rx="7" fill="#0f766e"/>
+<text x="462.0" y="127" fill="white" font-size="20" font-weight="600" text-anchor="middle">10110100000000000000000</text>
+<text x="462.0" y="181" fill="#0f766e" font-size="18" font-weight="500" text-anchor="middle">补回前导 1 → 1.101101₂</text>
+<text x="330" y="230" fill="#1e293b" font-size="22" font-weight="600" text-anchor="middle">−1.101101₂ × 2³  =  −1101.101₂  =  −13.625</text>
+</svg>

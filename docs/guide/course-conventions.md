@@ -27,6 +27,10 @@
 
 上游更新后重新运行导入脚本，用 `git diff` 检查改动，再本地构建一次。
 
+**《大模型的数学底座》是本站中文译编。** 译稿直接维护在 `docs/math-for-llms/`，原书版本、目录顺序和译稿对应关系在 `scripts/sync-math-for-llms.py`。译名与校订规则见[术语、符号与译例](/math-for-llms/glossary)。新增译稿后运行 `python scripts/sync-math-for-llms.py --source <原书解压目录>`，核对原稿指纹、许可、Notebook 路径，生成总览目录和侧栏。未译小节不建页面。上游版本变化时复核译稿，不能用原文覆盖；同步修改首页和 BookSource 的版本链接。
+
+中文实验以 `docs/public/math-for-llms/code/*.py` 为源码，`# %% 标题` 开始一个单元，紧随其后的 `# 导读：` 行作为实验说明。运行 `python scripts/build-math-for-llms.py` 执行实验并生成带输出的 Notebook、站内只读预览、SVG 和 `scripts/data/math-*.json`。讲义和目录链接到 `/math-for-llms/notebooks/<主题名>`，由预览页提供 .ipynb 下载。两个脚本都支持 `--check`，不提供 `--source` 时只核对站内产物。浏览器按需加载学习路线和实验播放器；新增章节分批构建，监测 Node 峰值内存。
+
 ## 2. 文件名与 URL
 
 - **文件名用主题，不用编号。** 例如 `tinyllm/normalization.md`，而不是 `chapter4_normalization.md`。章节号只出现在标题和侧栏里，调整顺序时 URL 不变。

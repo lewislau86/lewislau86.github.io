@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 338" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>点积消去特征轴</title>
+<rect x="0" y="0" width="660" height="338" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">固定一行查询和一行键，沿特征轴相乘</text>
+<text x="96" y="100" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">查询 2</text>
+<rect x="190" y="66" width="123" height="50" rx="7" fill="#dbeafe"/>
+<text x="251" y="100" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">2</text>
+<rect x="337" y="66" width="123" height="50" rx="7" fill="#dbeafe"/>
+<text x="398" y="100" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">-1</text>
+<rect x="484" y="66" width="123" height="50" rx="7" fill="#dbeafe"/>
+<text x="545" y="100" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">3</text>
+<text x="96" y="167" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">键 3</text>
+<rect x="190" y="133" width="123" height="50" rx="7" fill="#ccfbf1"/>
+<text x="251" y="167" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">3</text>
+<rect x="337" y="133" width="123" height="50" rx="7" fill="#ccfbf1"/>
+<text x="398" y="167" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">2</text>
+<rect x="484" y="133" width="123" height="50" rx="7" fill="#ccfbf1"/>
+<text x="545" y="167" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">1</text>
+<text x="96" y="234" fill="#1e293b" font-size="22" font-weight="500" text-anchor="middle">逐项乘积</text>
+<rect x="190" y="200" width="123" height="50" rx="7" fill="#ffedd5"/>
+<text x="251" y="234" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">6</text>
+<rect x="337" y="200" width="123" height="50" rx="7" fill="#ffedd5"/>
+<text x="398" y="234" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">-2</text>
+<rect x="484" y="200" width="123" height="50" rx="7" fill="#ffedd5"/>
+<text x="545" y="234" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">3</text>
+<text x="330" y="308" fill="#0f766e" font-size="22" font-weight="650" text-anchor="middle">沿列求和 → 分数表第 2 行第 3 列 = 7</text>
+</svg>

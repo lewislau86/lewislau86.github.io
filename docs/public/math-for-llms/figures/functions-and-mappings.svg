@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>嵌入表中的碰撞</title>
+<rect x="0" y="0" width="660" height="340" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">从词元到向量 · 沿连线反向找原像</text>
+<rect x="75" y="57" width="128" height="54" rx="7" fill="#dbeafe"/>
+<text x="139" y="92" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">猫</text>
+<path d="M203 84 L395 110" stroke="#2563eb" stroke-width="3"/>
+<rect x="75" y="135" width="128" height="54" rx="7" fill="#dbeafe"/>
+<text x="139" y="170" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">狗</text>
+<path d="M203 162 L395 110" stroke="#2563eb" stroke-width="3"/>
+<rect x="75" y="213" width="128" height="54" rx="7" fill="#dbeafe"/>
+<text x="139" y="248" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">鱼</text>
+<path d="M203 240 L395 220" stroke="#2563eb" stroke-width="3"/>
+<rect x="395" y="83" width="180" height="54" rx="7" fill="#0f766e"/>
+<text x="485" y="118" fill="white" font-size="23" font-weight="500" text-anchor="middle">(1, 0)</text>
+<rect x="395" y="193" width="180" height="54" rx="7" fill="#0f766e"/>
+<text x="485" y="228" fill="white" font-size="23" font-weight="500" text-anchor="middle">(0, 1)</text>
+<text x="330" y="314" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">输入有 3 个，实际到达的向量有 2 个</text>
+</svg>

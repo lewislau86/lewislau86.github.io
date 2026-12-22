@@ -1,6 +1,23 @@
 @import '../../public/reading-theme.css';
 @import './representation-learning.css';
 
+/* 增加数学基础后，中等宽度先收紧导航，平板沿用主站的折叠菜单。 */
+@media (min-width: 768px) and (max-width: 959px) {
+  .VPNav .VPNavBarMenu, .VPNav .VPNavBarExtra { display: none; }
+  .VPNav .VPNavBarHamburger { display: flex; }
+  .VPNav .VPNavScreen { display: block; }
+}
+@media (min-width: 960px) and (max-width: 1320px) {
+  .VPNav .VPNavBarSearch { padding-left: 12px; }
+  .VPNavBarMenu .VPNavBarMenuLink,
+  .VPNavBarMenu .VPNavBarMenuGroup > .button { padding-inline: 7px; }
+}
+@media (min-width: 960px) and (max-width: 1159px) {
+  .VPNav .DocSearch-Button :is(.DocSearch-Button-Keys, .DocSearch-Button-Placeholder) { display: none; }
+  .VPNavBarMenu .VPNavBarMenuLink,
+  .VPNavBarMenu .VPNavBarMenuGroup > .button { padding-inline: 4px; }
+}
+
 .visit-counter {
   display: flex;
   justify-content: center;
@@ -87,13 +104,25 @@
   font-size: .82rem;
   font-variant-ligatures: none;
 }
-.gguf-book .vp-doc mjx-container[jax="SVG"] {
+:is(.gguf-book, .math-book) .vp-doc mjx-container[jax="SVG"] {
   min-width: 0 !important;
   max-width: 100%;
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
 }
-.gguf-book .vp-doc mjx-container:not([display="true"]) { display: inline-block; vertical-align: middle; }
-.gguf-book .vp-doc mjx-container > svg { flex-shrink: 0; }
-.gguf-book .vp-doc details summary { cursor: pointer; color: var(--vp-c-brand-1); }
+:is(.gguf-book, .math-book) .vp-doc mjx-container:not([display="true"]) { display: inline-block; vertical-align: middle; }
+:is(.gguf-book, .math-book) .vp-doc mjx-container > svg { flex-shrink: 0; }
+:is(.gguf-book, .math-book) .vp-doc details summary { cursor: pointer; color: var(--vp-c-brand-1); }
+
+/* 数学讲义只让长公式自身滚动，避免行内公式撑开正文和窄屏表格。 */
+.math-book .vp-doc :is(h1, h2, h3, p, li, summary) { overflow-wrap: anywhere; }
+.math-book .vp-doc h1 { line-height: 1.45; text-wrap: balance; }
+.math-book .vp-doc :is(td, th) { padding: 7px 10px; line-height: 1.7; vertical-align: top; }
+.math-book .vp-doc :is(th, td:first-child) { white-space: nowrap; }
+.math-book .vp-doc td:last-child { min-width: 8rem; }
+@media (max-width: 560px) {
+  .math-book .vp-doc table { font-size: .83rem; }
+  .math-book .vp-doc :is(td, th) { padding: 6px 8px; }
+  .math-book .vp-doc mjx-container[display="true"] { font-size: .9em; }
+}
