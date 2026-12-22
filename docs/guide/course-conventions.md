@@ -31,6 +31,12 @@
 
 中文实验以 `docs/public/math-for-llms/code/*.py` 为源码，`# %% 标题` 开始一个单元，紧随其后的 `# 导读：` 行作为实验说明。运行 `python scripts/build-math-for-llms.py` 执行实验并生成带输出的 Notebook、站内只读预览、SVG 和 `scripts/data/math-*.json`。讲义和目录链接到 `/math-for-llms/notebooks/<主题名>`，由预览页提供 .ipynb 下载。两个脚本都支持 `--check`，不提供 `--source` 时只核对站内产物。浏览器按需加载学习路线和实验播放器；新增章节分批构建，监测 Node 峰值内存。
 
+### 全站 Notebook 实验室
+
+每个 `docs/<课程>/notebooks/<主题>.md` 预览页对应同名的 `docs/public/<课程>/notebooks/<主题>.ipynb`。站点布局自动显示「打开实验室」，保留原有静态预览和下载入口。点击后才读取 Notebook、加载 Jupyter Kit 和 CodeMirror。代码修改在当前页生效，关闭前可下载副本。含 Plotly 输出的实验室沿用预览页的静态快照。
+
+《大模型的数学底座》当前实验只依赖标准库，支持用 Pyodide 在浏览器中执行。首次运行才加载本站托管的 Python 资源，单格共享当前环境，运行全部或停止会重置环境。单格超时为 90 秒。其他课程可在线编辑，运行时请按各自环境要求使用 Colab 或本地 Python。增补可运行范围时，同步核对 `theme/notebook/` 中的入口提示和执行条件，在浏览器里逐格重跑并对照保存的结果。
+
 ## 2. 文件名与 URL
 
 - **文件名用主题，不用编号。** 例如 `tinyllm/normalization.md`，而不是 `chapter4_normalization.md`。章节号只出现在标题和侧栏里，调整顺序时 URL 不变。

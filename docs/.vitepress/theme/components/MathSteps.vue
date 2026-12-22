@@ -14,6 +14,14 @@ import systems from '../../../../scripts/data/math-linear-systems.json'
 import areas from '../../../../scripts/data/math-determinants.json'
 import ranks from '../../../../scripts/data/math-matrix-rank.json'
 import spaces from '../../../../scripts/data/math-subspaces.json'
+import eigenvalues from '../../../../scripts/data/math-eigenvalues.json'
+import svd from '../../../../scripts/data/math-svd.json'
+import pca from '../../../../scripts/data/math-pca.json'
+import linear_transformations from '../../../../scripts/data/math-linear-transformations.json'
+import orthogonality from '../../../../scripts/data/math-orthogonality.json'
+import matrix_norms from '../../../../scripts/data/math-matrix-norms.json'
+import positive_definite from '../../../../scripts/data/math-positive-definite.json'
+import matrix_decompositions from '../../../../scripts/data/math-matrix-decompositions.json'
 
 const experiments = {
   'sets-and-logic': mask,
@@ -26,7 +34,15 @@ const experiments = {
   'linear-systems': systems,
   'determinants': areas,
   'matrix-rank': ranks,
-  'subspaces': spaces
+  'subspaces': spaces,
+  'eigenvalues': eigenvalues,
+  'svd': svd,
+  'pca': pca,
+  'linear-transformations': linear_transformations,
+  'orthogonality': orthogonality,
+  'matrix-norms': matrix_norms,
+  'positive-definite': positive_definite,
+  'matrix-decompositions': matrix_decompositions
 }
 const props = defineProps<{ lesson: keyof typeof experiments; title: string }>()
 const frames = computed(() => experiments[props.lesson])

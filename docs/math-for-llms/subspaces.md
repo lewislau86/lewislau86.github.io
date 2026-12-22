@@ -7,7 +7,7 @@ outline: 2
 
 # 2.6 · 向量空间与子空间
 
-[全书目录](./index.md) · [上一节](./matrix-rank.md) · [术语表](./glossary.md) · [下一篇译编](./attention.md)
+[全书目录](./index.md) · [上一节](./matrix-rank.md) · [术语表](./glossary.md) · [下一节](./eigenvalues.md)
 
 ::: tip 本章学习目标
 能检验一个集合是否为子空间；能区分矩阵的四个基本子空间；能把不可达的输出和不可见的输入分别投影掉。
@@ -252,4 +252,4 @@ $$
 - RiazML：[英文讲义](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/02-Linear-Algebra-Basics/06-Vector-Spaces-Subspaces/notes.md) · [原版理论 Notebook](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/02-Linear-Algebra-Basics/06-Vector-Spaces-Subspaces/theory.ipynb) · [原版练习 Notebook](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/02-Linear-Algebra-Basics/06-Vector-Spaces-Subspaces/exercises.ipynb)。
 - 回看：[最近点与最小二乘](./linear-systems.md#fit) · [秩与自由方向](./matrix-rank.md) · [残差连接](./functions-and-mappings.md#residual)。
 
-第 2 章到这里结束。[第 3 章目录](./index.md#chapter-3)从特征值和特征向量开始。也可以先把矩阵与投影的知识用到 [15.3 注意力机制的数学原理 →](./attention.md)。
+第 2 章到这里结束。接着读 [3.1 特征值与特征向量](./eigenvalues.md)，看看同一个线性层会把哪些方向放大。也可以先把矩阵与投影的知识用到 [15.3 注意力机制的数学原理 →](./attention.md)。

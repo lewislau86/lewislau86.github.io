@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 387" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>第二列的正交分解</title>
+<rect x="0" y="0" width="660" height="387" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">沿第一列扣掉投影，留下垂直分量</text>
+<line x1="76" y1="302" x2="319.2447327281723" y2="302" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+<line x1="76" y1="302" x2="197.62236636408616" y2="91.34388212064664" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+<line x1="76" y1="302" x2="197.62236636408616" y2="302" stroke="#b45309" stroke-width="5" stroke-linecap="round"/>
+<line x1="197.62236636408616" y1="302" x2="197.62236636408616" y2="91.34388212064664" stroke="#0f766e" stroke-width="5" stroke-linecap="round"/>
+<line x1="215.62236636408616" y1="302" x2="215.62236636408616" y2="284" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<line x1="197.62236636408616" y1="284" x2="215.62236636408616" y2="284" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<text x="107" y="180" fill="#1e293b" font-size="24" font-weight="500" text-anchor="middle">b</text>
+<text x="338" y="309" fill="#2563eb" font-size="24" font-weight="500" text-anchor="middle">a</text>
+<text x="488" y="119" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">原长度  1.4142</text>
+<text x="488" y="178" fill="#b45309" font-size="21" font-weight="500" text-anchor="middle">投影长度  0.7071</text>
+<text x="488" y="237" fill="#0f766e" font-size="21" font-weight="500" text-anchor="middle">剩余长度  1.2247</text>
+<text x="330" y="360" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">图中横纵方向分别沿第一、第二根单位正交轴</text>
+</svg>

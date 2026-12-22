@@ -23,6 +23,14 @@ LESSONS = {
     '2.4': ('determinants', 'a611a3d7f3043f8ee56cbc7ca3bfe25d3572008197b372a884e0da2754ca7ba0'),
     '2.5': ('matrix-rank', 'a9c9e14d124e47df904f0c789f5cbe1c977aa508b4b564f37424681c019f4315'),
     '2.6': ('subspaces', '6dfe7853b54adbb209340f160e23ab0e9db825770ffc739032716f93b992314e'),
+    '3.1': ('eigenvalues', 'f1558c9cf59db46fd0294a3060a328a830094c1dcc0e6957e6c115e1edf7a297'),
+    '3.2': ('svd', 'b104cd90a6b2b2e833defc2f7ef2d16afd12fb02617edd6c23e6f6d17e41da3a'),
+    '3.3': ('pca', '54b6bfa9f7cdf260990e708115d7d0d100bf7a0b73656fe2b953669f51bb1976'),
+    '3.4': ('linear-transformations', '1111d18134ad4497daaf1d33928bdeeda5c921b19fabf3f37e569ef49507232f'),
+    '3.5': ('orthogonality', '766a121a33e0f5cf0417aa21ee218458678f903d798695ed93791ddf6c767a99'),
+    '3.6': ('matrix-norms', 'd4669cd5771689dbbd4c179b2a86761e64514575b9ac39280418f6884468bcd9'),
+    '3.7': ('positive-definite', '2dcc4781dbb924143399fbe6e1690f1a2359780eee860f249cd03f85ee98af47'),
+    '3.8': ('matrix-decompositions', '46aa0fddedfb98b56802bd6737433f4c1174f568a3c0f9355d947426b49fdb60'),
     '15.3': ('attention', 'c557ceb0d7490228c17a76192dad2e13edf2ce08174c7059355525f605938734'),
 }
 PARTS = {

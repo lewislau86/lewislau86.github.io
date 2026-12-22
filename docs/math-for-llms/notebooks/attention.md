@@ -12,7 +12,7 @@ pageClass: math-book
 ::: tip 这是 Notebook 的只读预览
 [返回讲义](/math-for-llms/attention) · <a href="/math-for-llms/notebooks/attention.ipynb" download>下载 .ipynb</a> · <a href="/math-for-llms/code/attention.py" download>下载 .py</a>
 
-下方展示每个代码单元和保存的输出。要修改参数，请下载 .ipynb，用 Jupyter 打开或上传到 [Colab](https://colab.research.google.com/)。
+下方展示每个代码单元和保存的输出。点击页面上方的「打开实验室」可在浏览器中修改和运行代码，也可下载 .ipynb 用 Jupyter 打开或上传到 [Colab](https://colab.research.google.com/)。
 :::
 
 ::: v-pre

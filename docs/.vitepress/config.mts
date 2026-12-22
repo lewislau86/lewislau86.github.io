@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { servePython, copyPython } from './notebook-runtime'
 import mathSidebar from './math-for-llms-sidebar.json'
 import tinyllmSidebar from './tinyllm-sidebar.json'
 import miniRedisSidebar from './mini-redis-sidebar.json'
@@ -20,6 +21,13 @@ export default defineConfig({
   base: '/',
   srcExclude: ['public/**'],
   buildConcurrency: 12,
+  vite: {
+    plugins: [servePython],
+    optimizeDeps: {
+      include: ['@waline/client', '@jupyter-kit/vue', '@jupyter-kit/editor-codemirror', '@codemirror/lang-python', '@codemirror/view'],
+    },
+  },
+  buildEnd: ({ outDir }) => copyPython(outDir),
   markdown: { math: true, languageAlias: { compile_fail: 'rust' } },
   sitemap: { hostname: 'https://lewislau86.github.io' },
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 391" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>中心化后的主轴和正交投影</title>
+<rect x="0" y="0" width="660" height="391" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">把六个点投到一条穿过均值的直线上</text>
+<line x1="82" y1="191" x2="362" y2="191" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+<line x1="222" y1="61" x2="222" y2="321" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+<line x1="92" y1="321" x2="352" y2="61" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="324.0" y1="89.0" x2="324.0" y2="89.0" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="324.0" cy="89.0" r="6" fill="#0f766e"/>
+<circle cx="324.0" cy="89.0" r="6" fill="#2563eb"/>
+<line x1="120.0" y1="293.0" x2="120.0" y2="293.0" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="120.0" cy="293.0" r="6" fill="#0f766e"/>
+<circle cx="120.0" cy="293.0" r="6" fill="#2563eb"/>
+<line x1="324.0" y1="191.0" x2="273.0" y2="140.0" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="273.0" cy="140.0" r="6" fill="#0f766e"/>
+<circle cx="324.0" cy="191.0" r="6" fill="#2563eb"/>
+<line x1="120.0" y1="191.0" x2="171.0" y2="242.0" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="171.0" cy="242.0" r="6" fill="#0f766e"/>
+<circle cx="120.0" cy="191.0" r="6" fill="#2563eb"/>
+<line x1="222.0" y1="89.0" x2="273.0" y2="140.0" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="273.0" cy="140.0" r="6" fill="#0f766e"/>
+<circle cx="222.0" cy="89.0" r="6" fill="#2563eb"/>
+<line x1="222.0" y1="293.0" x2="171.0" y2="242.0" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<circle cx="171.0" cy="242.0" r="6" fill="#0f766e"/>
+<circle cx="222.0" cy="293.0" r="6" fill="#2563eb"/>
+<circle cx="222.0" cy="191.0" r="6" fill="#1e293b"/>
+<text x="493" y="105" fill="#2563eb" font-size="21" font-weight="500" text-anchor="middle">蓝点 · 原样本</text>
+<text x="493" y="155" fill="#0f766e" font-size="21" font-weight="500" text-anchor="middle">绿点 · 重建值</text>
+<text x="493" y="205" fill="#b45309" font-size="21" font-weight="500" text-anchor="middle">虚线 · 残差</text>
+<text x="493" y="255" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">黑点 · 均值</text>
+<text x="330" y="363" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">两个端点原样保留，其余四个点两两重合</text>
+</svg>

@@ -71,6 +71,18 @@ pageClass: math-book
 | dot product | 点积 | 比较查询与键 |
 | eigenvalue / eigenvector | 特征值 / 特征向量 | 描述线性变换的不变方向和缩放 |
 | singular value decomposition | 奇异值分解（SVD） | 分析低秩近似误差 |
+| Gram matrix | 格拉姆矩阵 | 列向量两两点积得到的矩阵 $A^\top A$ |
+| Rayleigh quotient | 瑞利商 | 用二次型与长度平方之比度量一个方向 |
+| principal component analysis | 主成分分析（PCA） | 在中心化样本上寻找方差最大的正交方向 |
+| loading / score | 载荷 / 得分 | 本书分别指主轴的分量和样本沿该轴的投影坐标 |
+| whitening | 白化 | 在保留的非零方差方向上将协方差化为单位阵 |
+| change of basis | 换基 | 同一向量改用另一组基表示 |
+| orthonormal | 标准正交 | 两两垂直且每个向量长度为 1 |
+| spectral / nuclear norm | 谱范数 / 核范数 | 最大奇异值 / 全部奇异值之和 |
+| positive definite / semidefinite | 正定 / 半正定 | 实对称矩阵在非零方向的二次型恒正 / 非负 |
+| Schur complement | 舒尔补 | 消去一组变量后余下的系数矩阵 |
+| pivoting | 选主元 | 通过换行或换列选择消元的基准元素 |
+| Cholesky factorization | 乔列斯基分解 | 将实对称正定矩阵写成下三角因子乘其转置 |
 | gradient | 梯度 | 给出标量函数局部上升最快的方向（欧氏度量、非零梯度） |
 | Jacobian matrix | 雅可比矩阵 | 多输出函数的一阶偏导 |
 | Hessian matrix | 海森矩阵 | 标量函数的二阶偏导 |

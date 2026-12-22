@@ -5,6 +5,7 @@ import { useData, useRoute, withBase } from 'vitepress'
 import VisitCounter from './VisitCounter.vue'
 import WalineComments from './components/WalineComments.vue'
 import ReaderBar from './reader/ReaderBar.vue'
+import NotebookLauncher from './notebook/NotebookLauncher.vue'
 import ReaderHighlighter from './reader/ReaderHighlighter.vue'
 import ChapterNote from './reader/ChapterNote.vue'
 import BookSource from './components/BookSource.vue'
@@ -13,6 +14,7 @@ import StrataBook from './strata/StrataBook.vue'
 
 const route = useRoute()
 const { frontmatter, page } = useData()
+const notebook = computed(() => /^([\w-]+)\/notebooks\/([\w-]+)\.md$/.exec(page.value.relativePath))
 const showBookHomeLink = computed(() => /^\/(representation-learning|gguf-quant-internals|math-for-llms)\//.test(route.path))
 const isMoeHandbook = computed(() => route.path.startsWith('/moe-handbook-zh/'))
 const isStrata = computed(() => route.path.startsWith('/strata-inference/'))
@@ -40,6 +42,7 @@ const showComments = computed(() =>
     <template #doc-before>
       <ClientOnly>
         <ReaderBar v-if="showReader" :key="route.path" />
+        <NotebookLauncher v-if="notebook" :key="page.relativePath" :course="notebook[1]" :slug="notebook[2]" />
       </ClientOnly>
     </template>
     <template #doc-footer-before>

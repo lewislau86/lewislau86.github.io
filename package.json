@@ -17,6 +17,12 @@
     "vite": "6.4.4"
   },
   "dependencies": {
-    "@waline/client": "^3.16.1"
+    "@codemirror/lang-python": "6.2.1",
+    "@codemirror/view": "6.44.3",
+    "@jupyter-kit/core": "3.0.2",
+    "@jupyter-kit/editor-codemirror": "3.0.2",
+    "@jupyter-kit/vue": "3.0.2",
+    "@waline/client": "^3.16.1",
+    "pyodide": "314.0.8"
   }
 }

@@ -42,6 +42,21 @@ outline: 2
 | 增加一列，为什么没有增加独立方向？ | [2.5 矩阵的秩](./matrix-rank.md#factor) |
 | 哪些输入变化对输出完全不可见？ | [2.6 向量空间与子空间](./subspaces.md#null) |
 
+## 第 3 章导读：同一个线性层，八种问法
+
+沿用上一章的仪器。它接收两个数，输出这两个数和它们的和。这次把输入转一圈，看看仪器在哪个方向最敏感。最后再用两种分解，独立复算那组三条互相矛盾的读数。
+
+| 想弄清的问题 | 从这里开始 |
+| --- | --- |
+| 矩阵乘很多次，什么方向会留下来？ | [3.1 特征值与特征向量](./eigenvalues.md#power) |
+| 保留了 75% 的能量，怎么还会漏掉整个输入方向？ | [3.2 奇异值分解](./svd.md#truncate) |
+| 只能给每个样本存一个数，选哪条轴？ | [3.3 主成分分析](./pca.md#variance) |
+| 两个矩阵长得不同，能否描述同一台仪器？ | [3.4 线性变换](./linear-transformations.md#basis) |
+| 沿两根斜轴做点积，为什么读不回坐标？ | [3.5 正交与标准正交](./orthogonality.md#qr) |
+| 输入误差最多会被放大多少倍？ | [3.6 矩阵范数](./matrix-norms.md#gain) |
+| 对角元都大于零，为什么还会出现负方向？ | [3.7 正定矩阵](./positive-definite.md#boundary) |
+| 同一组冲突读数，用 QR 和乔列斯基算出的解一样吗？ | [3.8 矩阵分解](./matrix-decompositions.md#solve) |
+
 ## 怎样读这本书
 
 **按基础读。** 先学第 1–3 章的数学记号和线性代数，再用第 4–5 章的微积分读懂反向传播。第 6–9 章回答三个问题：怎样描述不确定性、如何从样本估计参数、用什么目标更新参数。
@@ -52,7 +67,7 @@ outline: 2
 
 <!-- contents:start -->
 
-原书共 25 章、145 节。当前可读 13 篇中文译编，目录中没有链接的条目均为待译。
+原书共 25 章、145 节。当前可读 21 篇中文译编，目录中没有链接的条目均为待译。
 
 <MathMap />
 
@@ -80,14 +95,14 @@ outline: 2
 
 ### 第 3 章 · 高等线性代数 {#chapter-3}
 
-- 3.1　特征值与特征向量
-- 3.2　奇异值分解
-- 3.3　主成分分析
-- 3.4　线性变换
-- 3.5　正交与标准正交
-- 3.6　矩阵范数
-- 3.7　正定矩阵
-- 3.8　矩阵分解
+- [3.1　特征值与特征向量](./eigenvalues.md) · 中文译编 · [eigenvalues.ipynb](./notebooks/eigenvalues.md)
+- [3.2　奇异值分解](./svd.md) · 中文译编 · [svd.ipynb](./notebooks/svd.md)
+- [3.3　主成分分析](./pca.md) · 中文译编 · [pca.ipynb](./notebooks/pca.md)
+- [3.4　线性变换](./linear-transformations.md) · 中文译编 · [linear-transformations.ipynb](./notebooks/linear-transformations.md)
+- [3.5　正交与标准正交](./orthogonality.md) · 中文译编 · [orthogonality.ipynb](./notebooks/orthogonality.md)
+- [3.6　矩阵范数](./matrix-norms.md) · 中文译编 · [matrix-norms.ipynb](./notebooks/matrix-norms.md)
+- [3.7　正定矩阵](./positive-definite.md) · 中文译编 · [positive-definite.ipynb](./notebooks/positive-definite.md)
+- [3.8　矩阵分解](./matrix-decompositions.md) · 中文译编 · [matrix-decompositions.ipynb](./notebooks/matrix-decompositions.md)
 
 ## 第三部分 · 微积分与多元微积分 {#part-3}
 

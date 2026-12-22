@@ -55,7 +55,7 @@ pageClass: math-book
 ::: tip 这是 Notebook 的只读预览
 [返回讲义]({lesson}) · <a href="/math-for-llms/notebooks/{slug}.ipynb" download>下载 .ipynb</a> · <a href="/math-for-llms/code/{slug}.py" download>下载 .py</a>
 
-下方展示每个代码单元和保存的输出。要修改参数，请下载 .ipynb，用 Jupyter 打开或上传到 [Colab](https://colab.research.google.com/)。
+下方展示每个代码单元和保存的输出。点击页面上方的「打开实验室」可在浏览器中修改和运行代码，也可下载 .ipynb 用 Jupyter 打开或上传到 [Colab](https://colab.research.google.com/)。
 :::''']
     for cell in nb['cells']:
         source = cell['source']
@@ -294,6 +294,123 @@ def fibers(d):
     return svg('不同输入映射到同一输出', 365, parts)
 
 
+def eigendirections(d):
+    parts = [label(330, 35, '同一个矩阵，两条不转弯的直线', 23, weight=650)]
+    for j, (v, t) in enumerate(zip(d['axes'], d['roots'])):
+        x, y = 160 + 340*j, 166
+        def pos(k):
+            return x+33*k*v[0], y-33*k*v[1]
+        parts += [segment(pos(-3), pos(3), '#94a3b8', 2, True),
+                  segment((x-125, y), (x+125, y), '#cbd5e1'),
+                  segment((x, y-104), (x, y+104), '#cbd5e1'),
+                  segment(pos(0), pos(t), '#0f766e', 8),
+                  segment(pos(0), pos(1), '#2563eb', 4),
+                  point(pos(0), '#64748b'), point(pos(t), '#0f766e'),
+                  label(x, 302, f'{v}  →  {d["mv"](d["G"], v)}', 21),
+                  label(x, 336, f'特征值  {t:g}', 22, '#0f766e', 650)]
+    return svg('两条特征方向的伸长倍数', 359, parts)
+
+
+def singular_axes(d):
+    parts = [label(330, 38, '单位圆映成输出平面内的椭圆', 23, weight=650)]
+    for i, axes in enumerate([(1, 1), d['sigma']]):
+        x, y = 145 + 307*i, 170
+        a, b = [round(92*t, 3) for t in axes]
+        parts += [f'<ellipse cx="{x}" cy="{y}" rx="{a}" ry="{b}" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>',
+                  segment((x-a, y), (x+a, y), '#0f766e', 4),
+                  segment((x, y-b), (x, y+b), '#b45309', 4),
+                  label(x, 301, f'半轴  {axes[0]:.4g}  和  {axes[1]:.4g}', 21)]
+    parts += [label(263, 178, '→', 30), label(330, 349, '分别用右、左奇异向量作坐标轴', 20)]
+    return svg('奇异值决定输出椭圆的两条半轴', 375, parts)
+
+
+def principal_axes(d):
+    def pos(row):
+        return (222+102*(row[0]-d['mean'][0]), 191-102*(row[1]-d['mean'][1]))
+    parts = [label(330, 39, '把六个点投到一条穿过均值的直线上', 23, weight=650),
+             segment((82, 191), (362, 191), '#cbd5e1'), segment((222, 61), (222, 321), '#cbd5e1'),
+             segment((92, 321), (352, 61), '#0f766e', 3)]
+    for a, b in zip(d['samples'], d['recon']):
+        parts += [segment(pos(a), pos(b), '#b45309', 2, True), point(pos(b), '#0f766e'), point(pos(a), '#2563eb')]
+    parts += [point(pos(d['mean']), '#1e293b'), label(493, 105, '蓝点 · 原样本', 21, '#2563eb'),
+              label(493, 155, '绿点 · 重建值', 21, '#0f766e'), label(493, 205, '虚线 · 残差', 21, '#b45309'),
+              label(493, 255, '黑点 · 均值', 21), label(330, 363, '两个端点原样保留，其余四个点两两重合', 20)]
+    return svg('中心化后的主轴和正交投影', 391, parts)
+
+
+def coordinates(d):
+    parts = [label(330, 37, '两组坐标，同一组读数', 23, weight=650)]
+    for i, (v, caption) in enumerate([(d['x'], '原坐标乘 A'), (tuple(map(int, d['coords'])), '新坐标乘 AP')]):
+        y = 108 + i*132
+        parts += [rect(42, y-29, 151, 58, ['#dbeafe', '#ccfbf1'][i]), label(117, y+8, str(v), 23),
+                  segment((199, y), (408, y)), label(297, y-17, caption, 20),
+                  segment((408, y), (432, 174)), point((432, 174), '#64748b')]
+    parts += [rect(439, 144, 191, 60, '#0f766e'), label(534, 182, d['measure'](d['x']), 23, 'white'),
+              label(330, 319, 'P 把新坐标换回原坐标，再交给 A', 20)]
+    return svg('换基前后的两条计算路径', 346, parts)
+
+
+def orthogonal_split(d):
+    a, b = d['a'], d['b']
+    h = d['dot'](b, d['q1'])
+    v = d['dot'](b, d['q2'])
+    start = (76, 302)
+    foot = (76+172*h, 302)
+    tip = (foot[0], 302-172*v)
+    end = (76+172*d['dot'](a, d['q1']), 302)
+    parts = [label(330, 38, '沿第一列扣掉投影，留下垂直分量', 23, weight=650),
+             segment(start, end, '#2563eb', 5), segment(start, tip, '#64748b', 4),
+             segment(start, foot, '#b45309', 5), segment(foot, tip, '#0f766e', 5),
+             segment((foot[0]+18, 302), (foot[0]+18, 284)), segment((foot[0], 284), (foot[0]+18, 284)),
+             label(107, 180, 'b', 24), label(338, 309, 'a', 24, '#2563eb'),
+             label(488, 119, f'原长度  {d["hypot"](*b):.4f}', 21),
+             label(488, 178, f'投影长度  {h:.4f}', 21, '#b45309'),
+             label(488, 237, f'剩余长度  {v:.4f}', 21, '#0f766e'),
+             label(330, 360, '图中横纵方向分别沿第一、第二根单位正交轴', 20)]
+    return svg('第二列的正交分解', 387, parts)
+
+
+def directional_gain(d):
+    parts = [label(330, 38, '同样长的输入，输出长度随方向变化', 23, weight=650)]
+    for i, (angle, gain) in enumerate(d['gains']):
+        x, h = 66+44*i, 124*gain
+        color = '#0f766e' if abs(gain-max(d['sigma'])) < 1e-10 else '#2563eb'
+        parts.append(rect(x-14, 292-h, 28, h, color))
+        if i % 3 == 0:
+            parts += [label(x, 321, f'{angle}°'), label(x, 282-h, f'{gain:.3f}', 18, color)]
+    parts += [segment((40, 292), (620, 292)), label(330, 369, '横轴为输入方向角，柱高为输出与输入的长度比', 20)]
+    return svg('单位输入在和方向上放大最多', 397, parts)
+
+
+def definiteness(d):
+    parts = [label(330, 39, '沿两条单位特征方向读取二次型', 23, weight=650),
+             label(330, 81, '蓝色为和方向，橙色为差方向', 20)]
+    for j, frame in enumerate([d['frames'][1], d['frames'][3], d['frames'][-1]]):
+        x = 119+211*j
+        t, _, small, kind = [v for _, v in frame['cells']]
+        for dx, value, color in [(-30, 2+float(t), '#2563eb'), (30, float(small), '#b45309')]:
+            y = 256-26*value
+            parts += [segment((x+dx, 256), (x+dx, y), color, 11), point((x+dx, y), color),
+                      label(x+dx, y-14 if value >= 0 else y+28, f'{value:g}', 20, color)]
+        parts += [segment((x-79, 256), (x+79, 256)), label(x, 344, f't = {t}', 20), label(x, 378, kind, 21)]
+    return svg('最小特征值越过零的三种情形', 403, parts)
+
+
+def elimination(d):
+    parts = [label(330, 38, '正交反射逐列消去下三角元素', 23, weight=650)]
+    initial = [list(row)+[t] for row, t in zip(d['A'], d['z'])]
+    for k, rows in enumerate([initial, *d['steps']]):
+        x = 109 + 221*k
+        parts.append(label(x, 85, ['原始读数', '第一次反射', '第二次反射'][k], 21))
+        for i, row in enumerate(rows):
+            for j, val in enumerate(row):
+                cx, y = x+(j-1)*66, 101+57*i
+                bg = '#ffedd5' if j == 2 else ('#ccfbf1' if i > j and j < k else '#dbeafe')
+                parts += [rect(cx-31, y, 62, 48, bg), label(cx, y+31, f'{round(val, 2)+0.:.2f}', 17)]
+    parts.append(label(330, 307, '绿色为消去的位置，橙色为同步变换的右端', 20))
+    return svg('增广矩阵在两次反射后的数值', 337, parts)
+
+
 def main(check):
     for slug, title, draw in [('number-systems', '数系与数值表示', layout),
                               ('sets-and-logic', '集合与逻辑', mask_grid),
@@ -307,6 +424,14 @@ def main(check):
                               ('determinants', '行列式', orientation),
                               ('matrix-rank', '矩阵的秩', rank_columns),
                               ('subspaces', '向量空间与子空间', fibers),
+                              ('eigenvalues', '特征值与特征向量', eigendirections),
+                              ('svd', '奇异值分解', singular_axes),
+                              ('pca', '主成分分析', principal_axes),
+                              ('linear-transformations', '线性变换', coordinates),
+                              ('orthogonality', '正交与标准正交', orthogonal_split),
+                              ('matrix-norms', '矩阵范数', directional_gain),
+                              ('positive-definite', '正定矩阵', definiteness),
+                              ('matrix-decompositions', '矩阵分解', elimination),
                               ('attention', '注意力机制的数学原理', heatmap)]:
         nb, env = notebook(slug, title)
         if check:

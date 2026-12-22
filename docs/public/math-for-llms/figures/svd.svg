@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 375" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>奇异值决定输出椭圆的两条半轴</title>
+<rect x="0" y="0" width="660" height="375" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">单位圆映成输出平面内的椭圆</text>
+<ellipse cx="145" cy="170" rx="92" ry="92" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<line x1="53" y1="170" x2="237" y2="170" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<line x1="145" y1="78" x2="145" y2="262" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+<text x="145" y="301" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">半轴  1  和  1</text>
+<ellipse cx="452" cy="170" rx="159.349" ry="92.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<line x1="292.651" y1="170" x2="611.3489999999999" y2="170" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<line x1="452" y1="78.0" x2="452" y2="262.0" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+<text x="452" y="301" fill="#1e293b" font-size="21" font-weight="500" text-anchor="middle">半轴  1.732  和  1</text>
+<text x="263" y="178" fill="#1e293b" font-size="30" font-weight="500" text-anchor="middle">→</text>
+<text x="330" y="349" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">分别用右、左奇异向量作坐标轴</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 397" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>单位输入在和方向上放大最多</title>
+<rect x="0" y="0" width="660" height="397" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">同样长的输入，输出长度随方向变化</text>
+<rect x="52" y="168.0" width="28" height="124.0" rx="7" fill="#2563eb"/>
+<text x="66" y="321" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">-45°</text>
+<text x="66" y="158.0" fill="#2563eb" font-size="18" font-weight="500" text-anchor="middle">1.000</text>
+<rect x="96" y="159.95457830197037" width="28" height="132.04542169802963" rx="7" fill="#2563eb"/>
+<rect x="140" y="140.13163594744293" width="28" height="151.86836405255707" rx="7" fill="#2563eb"/>
+<rect x="184" y="116.63751826573619" width="28" height="175.3624817342638" rx="7" fill="#2563eb"/>
+<text x="198" y="321" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">0°</text>
+<text x="198" y="106.63751826573619" fill="#2563eb" font-size="18" font-weight="500" text-anchor="middle">1.414</text>
+<rect x="228" y="95.93878506956051" width="28" height="196.0612149304395" rx="7" fill="#2563eb"/>
+<rect x="272" y="82.07618856216067" width="28" height="209.92381143783933" rx="7" fill="#2563eb"/>
+<rect x="316" y="77.22569986145919" width="28" height="214.7743001385408" rx="7" fill="#0f766e"/>
+<text x="330" y="321" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">45°</text>
+<text x="330" y="67.22569986145919" fill="#0f766e" font-size="18" font-weight="500" text-anchor="middle">1.732</text>
+<rect x="360" y="82.07618856216064" width="28" height="209.92381143783936" rx="7" fill="#2563eb"/>
+<rect x="404" y="95.93878506956051" width="28" height="196.0612149304395" rx="7" fill="#2563eb"/>
+<rect x="448" y="116.63751826573619" width="28" height="175.3624817342638" rx="7" fill="#2563eb"/>
+<text x="462" y="321" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">90°</text>
+<text x="462" y="106.63751826573619" fill="#2563eb" font-size="18" font-weight="500" text-anchor="middle">1.414</text>
+<rect x="492" y="140.13163594744296" width="28" height="151.86836405255704" rx="7" fill="#2563eb"/>
+<rect x="536" y="159.95457830197037" width="28" height="132.04542169802963" rx="7" fill="#2563eb"/>
+<rect x="580" y="168.0" width="28" height="124.0" rx="7" fill="#2563eb"/>
+<text x="594" y="321" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">135°</text>
+<text x="594" y="158.0" fill="#2563eb" font-size="18" font-weight="500" text-anchor="middle">1.000</text>
+<line x1="40" y1="292" x2="620" y2="292" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<text x="330" y="369" fill="#1e293b" font-size="20" font-weight="500" text-anchor="middle">横轴为输入方向角，柱高为输出与输入的长度比</text>
+</svg>

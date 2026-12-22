@@ -74,31 +74,39 @@
   },
   {
     "text": "第 3 章 · 高等线性代数",
-    "collapsed": true,
+    "collapsed": false,
     "items": [
       {
-        "text": "3.1　特征值与特征向量（待译）"
+        "text": "3.1　特征值与特征向量",
+        "link": "/math-for-llms/eigenvalues"
       },
       {
-        "text": "3.2　奇异值分解（待译）"
+        "text": "3.2　奇异值分解",
+        "link": "/math-for-llms/svd"
       },
       {
-        "text": "3.3　主成分分析（待译）"
+        "text": "3.3　主成分分析",
+        "link": "/math-for-llms/pca"
       },
       {
-        "text": "3.4　线性变换（待译）"
+        "text": "3.4　线性变换",
+        "link": "/math-for-llms/linear-transformations"
       },
       {
-        "text": "3.5　正交与标准正交（待译）"
+        "text": "3.5　正交与标准正交",
+        "link": "/math-for-llms/orthogonality"
       },
       {
-        "text": "3.6　矩阵范数（待译）"
+        "text": "3.6　矩阵范数",
+        "link": "/math-for-llms/matrix-norms"
       },
       {
-        "text": "3.7　正定矩阵（待译）"
+        "text": "3.7　正定矩阵",
+        "link": "/math-for-llms/positive-definite"
       },
       {
-        "text": "3.8　矩阵分解（待译）"
+        "text": "3.8　矩阵分解",
+        "link": "/math-for-llms/matrix-decompositions"
       }
     ]
   },
