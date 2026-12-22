@@ -37,6 +37,7 @@ export const BOOKS: [string, string][] = [
   ['/representation-learning/', '表征学习'],
   ['/understanding-deep-learning/', '理解深度学习'],
   ['/moe-handbook-zh/', '终极 MoE 训练手册'],
+  ['/ontology/', '本体工程'],
   ['/gguf-quant-internals/', 'GGUF 量化内幕'],
   ['/strata-inference/', '从 Strata 学推理系统'],
   ['/nautilus-trader/', '深入理解 NautilusTrader'],

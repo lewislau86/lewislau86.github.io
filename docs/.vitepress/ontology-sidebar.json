@@ -1,0 +1,225 @@
+[
+  {
+    "text": "本体工程",
+    "items": [
+      {
+        "text": "全书总览",
+        "link": "/ontology/"
+      },
+      {
+        "text": "详细目录",
+        "link": "/ontology/contents"
+      }
+    ]
+  },
+  {
+    "text": "卷首",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "前言",
+        "link": "/ontology/preface"
+      },
+      {
+        "text": "如何使用本书",
+        "link": "/ontology/reading-guide"
+      }
+    ]
+  },
+  {
+    "text": "第一篇　理解问题",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 1 章 · 从信息孤岛到可计算语义",
+        "link": "/ontology/semantics"
+      },
+      {
+        "text": "第 2 章 · 本体的核心概念与工程价值",
+        "link": "/ontology/concepts"
+      },
+      {
+        "text": "第 3 章 · 用业务问题定义项目范围",
+        "link": "/ontology/scope"
+      },
+      {
+        "text": "第 4 章 · 本体工程的生命周期",
+        "link": "/ontology/lifecycle"
+      }
+    ]
+  },
+  {
+    "text": "第二篇　建立模型",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 5 章 · 领域分析与术语体系",
+        "link": "/ontology/terminology"
+      },
+      {
+        "text": "第 6 章 · 概念模型：类、个体与关系",
+        "link": "/ontology/conceptual-model"
+      },
+      {
+        "text": "第 7 章 · 身份、标识与实体消歧",
+        "link": "/ontology/identity"
+      },
+      {
+        "text": "第 8 章 · 事件、时间、状态与变化",
+        "link": "/ontology/time"
+      },
+      {
+        "text": "第 9 章 · 规则、约束与跨部门流程建模",
+        "link": "/ontology/rules"
+      },
+      {
+        "text": "第 10 章 · 复用、模式与模块化",
+        "link": "/ontology/reuse"
+      }
+    ]
+  },
+  {
+    "text": "第三篇　形式化与验证",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 11 章 · RDF：用三元组表达知识",
+        "link": "/ontology/rdf"
+      },
+      {
+        "text": "第 12 章 · RDFS 与 OWL：表达类、关系和语义约束",
+        "link": "/ontology/owl"
+      },
+      {
+        "text": "第 13 章 · SPARQL：查询知识与发现关系",
+        "link": "/ontology/sparql"
+      },
+      {
+        "text": "第 14 章 · 推理、校验与本体测试",
+        "link": "/ontology/validation"
+      },
+      {
+        "text": "第 15 章 · 评价模型质量",
+        "link": "/ontology/quality"
+      }
+    ]
+  },
+  {
+    "text": "第四篇　知识与智能应用",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 16 章 · 从文档与数据库构建可信知识",
+        "link": "/ontology/extraction"
+      },
+      {
+        "text": "第 17 章 · 知识图谱的存储、查询与服务化",
+        "link": "/ontology/graph-services"
+      },
+      {
+        "text": "第 18 章 · 本体与大模型 RAG 的协作",
+        "link": "/ontology/rag"
+      },
+      {
+        "text": "第 19 章 · 本体驱动的 Agent 与受控业务行动",
+        "link": "/ontology/actions"
+      },
+      {
+        "text": "第 20 章 · Agent 运行时怎样使用本体",
+        "link": "/ontology/runtime"
+      },
+      {
+        "text": "第 21 章 · 典型应用模式与反模式",
+        "link": "/ontology/patterns"
+      }
+    ]
+  },
+  {
+    "text": "第五篇　工程化与治理",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 22 章 · 企业本体系统的架构与技术选型",
+        "link": "/ontology/architecture"
+      },
+      {
+        "text": "第 23 章 · Palantir Ontology、AIP 与国内企业的适配",
+        "link": "/ontology/palantir"
+      },
+      {
+        "text": "第 24 章 · 质量、版本、变更与协同治理",
+        "link": "/ontology/governance"
+      },
+      {
+        "text": "第 25 章 · 从试点走向生产",
+        "link": "/ontology/production"
+      },
+      {
+        "text": "第 26 章 · 行业迁移与复用方法",
+        "link": "/ontology/transfer"
+      }
+    ]
+  },
+  {
+    "text": "第六篇　企业本体工程实战",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 27 章 · 如何选择值得引入本体的业务场景",
+        "link": "/ontology/use-cases"
+      },
+      {
+        "text": "第 28 章 · 跨部门协作与企业本体建模实战",
+        "link": "/ontology/collaboration"
+      },
+      {
+        "text": "第 29 章 · 让企业数据真正为 AI 所用",
+        "link": "/ontology/enterprise-data"
+      },
+      {
+        "text": "第 30 章 · POC、投资回报与持续运营",
+        "link": "/ontology/roi"
+      }
+    ]
+  },
+  {
+    "text": "附录",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "附录 A · 中英术语表",
+        "link": "/ontology/glossary"
+      },
+      {
+        "text": "附录 B · 本体建模规范",
+        "link": "/ontology/modeling"
+      },
+      {
+        "text": "附录 C · 建模与发布检查清单",
+        "link": "/ontology/checklist"
+      },
+      {
+        "text": "附录 D · 练习参考答案",
+        "link": "/ontology/answers"
+      },
+      {
+        "text": "附录 E · 实验环境与复现指南",
+        "link": "/ontology/experiments"
+      },
+      {
+        "text": "附录 F · 资料索引与延伸阅读",
+        "link": "/ontology/references"
+      }
+    ]
+  },
+  {
+    "text": "卷末",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "后言",
+        "link": "/ontology/afterword"
+      }
+    ]
+  }
+]

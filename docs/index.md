@@ -66,6 +66,14 @@ Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按�
 
 [进入课程 →](./learn-agent-rust/index.md) · [开始第 0 章 →](./learn-agent-rust/architecture-and-setup.md) · [查看学习路径 →](./learn-agent-rust/learning-path.md) · [环境准备 →](./learn-agent-rust/setup.md)
 
+## 本体工程
+
+### [从业务语义到可信智能系统](./ontology/index.md)
+
+同一份数据，两个部门为什么会数出不同的客户数？从业务口径出发，学习用 RDF 和 OWL 表达知识，用 SPARQL 核对结果，再看 RAG 如何引用证据、Agent 如何确认授权与执行结果。全书六篇 30 章，附练习答案和实验资料。
+
+[查看全书目录 →](./ontology/index.md) · [开始第 1 章 →](./ontology/semantics.md) · [下载实验资料 →](./ontology/experiments.md)
+
 ## 论文研读 · 从经典到前沿
 
 以《思考与行动之间》为论文研读主线，从 Transformer、GPT 等经典工作，逐步进入大模型推理、Agent 记忆与自我改进研究。

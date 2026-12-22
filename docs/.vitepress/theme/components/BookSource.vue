@@ -10,6 +10,7 @@ const book = computed(() => {
   if (route.path.startsWith('/moe-handbook-zh/')) return 'moe'
   if (route.path.startsWith('/strata-inference/')) return 'strata'
   if (route.path.startsWith('/gguf-quant-internals/')) return 'gguf'
+  if (route.path.startsWith('/ontology/')) return 'ontology'
   return null
 })
 </script>
@@ -43,6 +44,11 @@ const book = computed(() => {
     <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-SA 4.0</a>
     转载并以同一许可共享，交互图的教学代码为 MIT。本站换成了本站排版、自测题改为折叠答案，正文文字未改动；
     <a href="/strata-inference/NOTICE.txt" target="_blank">改动说明</a>。
+  </aside>
+  <aside v-else-if="book === 'ontology'" class="book-source reader-ignore">
+    本书由广州启明致远编写，原作见
+    <a href="https://github.com/utopian-yuan/ontology-book" target="_blank" rel="noopener">《本体工程：从业务语义到可信智能系统》</a>。
+    本站调整了目录、导航、图注和脚注，按 <a href="/ontology/license.txt" target="_blank" rel="noopener">MIT 许可</a> 转载。第三方资料遵循各自许可。
   </aside>
   <aside v-else-if="book === 'gguf'" class="book-source reader-ignore">
     本书改编自 Datawhale 的

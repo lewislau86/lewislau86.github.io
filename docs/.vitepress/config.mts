@@ -11,6 +11,7 @@ import nautilusTraderSidebar from './nautilus-trader-sidebar.json'
 import representationLearningSidebar from './representation-learning-sidebar.json'
 import understandingDeepLearningSidebar from './understanding-deep-learning-sidebar.json'
 import moeHandbookSidebar from './moe-handbook-sidebar.json'
+import ontologySidebar from './ontology-sidebar.json'
 import ggufSidebar from './gguf-quant-internals-sidebar.json'
 import strataInferenceSidebar from './strata-inference-sidebar.json'
 
@@ -28,7 +29,7 @@ export default defineConfig({
     },
   },
   buildEnd: ({ outDir }) => copyPython(outDir),
-  markdown: { math: true, languageAlias: { compile_fail: 'rust' } },
+  markdown: { math: true, languageAlias: { compile_fail: 'rust', trig: 'turtle' } },
   sitemap: { hostname: 'https://lewislau86.github.io' },
   head: [['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }]],
   themeConfig: {
@@ -59,6 +60,7 @@ export default defineConfig({
           { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' }
         ]
       },
+      { text: '本体工程', link: '/ontology/', activeMatch: '^/ontology/' },
       { text: '论文研读', link: '/thinking-and-acting/', activeMatch: '^/thinking-and-acting/' },
       {
         text: '工程实践',
@@ -78,6 +80,7 @@ export default defineConfig({
       '/representation-learning/': representationLearningSidebar,
       '/understanding-deep-learning/': understandingDeepLearningSidebar,
       '/moe-handbook-zh/': moeHandbookSidebar,
+      '/ontology/': ontologySidebar,
       '/gguf-quant-internals/': ggufSidebar,
       '/strata-inference/': strataInferenceSidebar,
       '/thinking-and-acting/': thinkingAndActingSidebar,
@@ -118,6 +121,13 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' }
+        ]
+      },
+      {
+        text: '本体工程',
+        collapsed: false,
+        items: [
+          { text: '从业务语义到可信智能系统', link: '/ontology/' }
         ]
       },
       {

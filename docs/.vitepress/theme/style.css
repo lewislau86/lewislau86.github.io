@@ -89,14 +89,28 @@
 .anim-caption { font-size: 0.9rem; color: var(--vp-c-text-2); margin: 0.6rem 0 0.5rem; min-height: 3.2em; line-height: 1.65; }
 .anim-caption b { color: var(--vp-c-text-1); }
 
+.ontology-book .vp-doc img[src*="/ontology/assets/"] {
+  margin: 1.5rem auto 0;
+  background: white;
+  border-radius: 8px;
+}
+.ontology-book .vp-doc p:has(> img) + p > em:only-child {
+  display: block;
+  text-align: center;
+  font-size: .9em;
+  color: var(--vp-c-text-2);
+  font-style: normal;
+}
+.ontology-book .vp-doc span[id^="note-"] { scroll-margin-top: 6rem; }
+
 /* GGUF 原书的字符图、公式和位宽表需要在窄屏上独立滚动。 */
-.gguf-book .vp-doc :is(h1, h2, h3) { line-height: 1.5; text-wrap: balance; }
-.gguf-book .vp-doc :is(p, li, h1, h2, h3, h4) { overflow-wrap: anywhere; }
-.gguf-book .vp-doc :is(td, th) { padding: 7px 10px; line-height: 1.75; vertical-align: top; }
-.gguf-book .vp-doc th { white-space: nowrap; }
-.gguf-book .vp-doc td { min-width: 4em; }
-.gguf-book .vp-doc td:last-child { min-width: 11em; }
-.gguf-book .vp-doc table { font-size: .84rem; scrollbar-width: thin; }
+:is(.gguf-book, .ontology-book) .vp-doc :is(h1, h2, h3) { line-height: 1.5; text-wrap: balance; }
+:is(.gguf-book, .ontology-book) .vp-doc :is(p, li, h1, h2, h3, h4) { overflow-wrap: anywhere; }
+:is(.gguf-book, .ontology-book) .vp-doc :is(td, th) { padding: 7px 10px; line-height: 1.75; vertical-align: top; }
+:is(.gguf-book, .ontology-book) .vp-doc th { white-space: nowrap; }
+:is(.gguf-book, .ontology-book) .vp-doc td { min-width: 4em; }
+:is(.gguf-book, .ontology-book) .vp-doc td:last-child { min-width: 11em; }
+:is(.gguf-book, .ontology-book) .vp-doc table { font-size: .84rem; scrollbar-width: thin; }
 .gguf-book .vp-doc tr:has(> :nth-child(6)) td:first-child { white-space: nowrap; }
 .gguf-book .vp-doc div.language-text pre code {
   font-family: Consolas, "Sarasa Mono SC", "Microsoft YaHei", monospace;
