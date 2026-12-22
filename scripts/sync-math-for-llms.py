@@ -106,7 +106,11 @@ def generate():
             lines.extend([f'## 第{"一二三四五六七八九"[part - 1]}部分 · {PARTS[i]} {{#part-{part}}}', ''])
         title, *sections = row.split('|')
         heading = f'第 {i} 章 · {title}'
-        lines.extend([f'### {heading} {{#chapter-{i}}}', ''])
+        # 原有章节锚点保留在折叠框上，带锚点访问时由 MathMap 展开。
+        count = sum(f'{i}.{j}' in LESSONS for j in range(1, len(sections)+1))
+        status = f'{count}/{len(sections)} 节可读' if count else f'{len(sections)} 节待译'
+        lines.extend([f'<details class="math-chapter" id="chapter-{i}">',
+                      f'<summary>{heading} <small>{status}</small></summary>', ''])
         items = []
         for j, name in enumerate(sections, 1):
             key = f'{i}.{j}'
@@ -121,8 +125,8 @@ def generate():
             else:
                 items.append({'text': text + '（待译）'})
                 lines.append(f'- {text}')
-        lines.append('')
-        sidebar.append({'text': heading, 'collapsed': not any('link' in x for x in items), 'items': items})
+        lines.extend(['', '</details>', ''])
+        sidebar.append({'text': heading, 'collapsed': True, 'items': items})
     if len(ids) != 145 or not set(LESSONS).issubset(ids):
         raise SystemExit('请核对全书小节数和译稿编号')
     intro = f'原书共 {len(TOPICS)} 章、{len(ids)} 节。当前可读 {len(LESSONS)} 篇中文译编，目录中没有链接的条目均为待译。'

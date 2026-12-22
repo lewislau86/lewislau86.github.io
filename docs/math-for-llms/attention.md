@@ -7,7 +7,7 @@ outline: 2
 
 # 15.3 · 注意力机制的数学原理
 
-[全书目录](./index.md) · [上一篇译编](./matrix-decompositions.md) · [术语表](./glossary.md)
+[全书目录](./index.md) · [上一篇译编](./series-and-sequences.md) · [术语表](./glossary.md)
 
 ::: tip 本章学习目标
 能手算一行注意力并检查形状；能解释缩放、掩码和温度分别改变了什么；能估算 KV 缓存，验证分块计算与整行计算的一致性。

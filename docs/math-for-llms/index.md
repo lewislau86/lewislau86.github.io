@@ -16,7 +16,10 @@ outline: 2
 - [1.1 数系与数值表示](./number-systems.md)　从一个小数的二进制展开，追到训练时消失的梯度更新。
 - [15.3 注意力机制的数学原理](./attention.md)　手算一行注意力，改动温度和掩码，再估算长上下文的显存开销。
 
-## 第 1 章导读：读懂一行注意力
+## 按问题选读
+
+<details class="math-chapter">
+<summary>第 1 章导读：读懂一行注意力</summary>
 
 第 1 章共六节，均配有图解、分步实验和带运行输出的中文 Notebook。可以按顺序读，也可以从一个具体问题切入：
 
@@ -29,7 +32,10 @@ outline: 2
 | 两个查询、四个键、三个特征，分数表多大？ | [1.5 爱因斯坦求和约定与指标记号](./index-notation.md#dot) |
 | 不保存整行分数，怎样证明结果不变？ | [1.6 证明方法](./proof-techniques.md#induction) |
 
-## 第 2 章导读：从输出找回输入
+</details>
+
+<details class="math-chapter">
+<summary>第 2 章导读：从输出找回输入</summary>
 
 一个线性层读入两个数，依次写出第一个数、第二个数和它们的和。如果日志里记的是 3、1、7，你会改哪一个？六节课沿着这个问题，从向量的长度走到最小二乘和子空间。
 
@@ -42,7 +48,10 @@ outline: 2
 | 增加一列，为什么没有增加独立方向？ | [2.5 矩阵的秩](./matrix-rank.md#factor) |
 | 哪些输入变化对输出完全不可见？ | [2.6 向量空间与子空间](./subspaces.md#null) |
 
-## 第 3 章导读：同一个线性层，八种问法
+</details>
+
+<details class="math-chapter">
+<summary>第 3 章导读：同一个线性层，八种问法</summary>
 
 沿用上一章的仪器。它接收两个数，输出这两个数和它们的和。这次把输入转一圈，看看仪器在哪个方向最敏感。最后再用两种分解，独立复算那组三条互相矛盾的读数。
 
@@ -56,6 +65,22 @@ outline: 2
 | 输入误差最多会被放大多少倍？ | [3.6 矩阵范数](./matrix-norms.md#gain) |
 | 对角元都大于零，为什么还会出现负方向？ | [3.7 正定矩阵](./positive-definite.md#boundary) |
 | 同一组冲突读数，用 QR 和乔列斯基算出的解一样吗？ | [3.8 矩阵分解](./matrix-decompositions.md#solve) |
+
+</details>
+
+<details class="math-chapter">
+<summary>第 4 章导读：一个分差，四个问题</summary>
+
+甲比乙多得 1 分。先改变温度，再把分差写成权重的函数，沿着同一条损失曲线求斜率、算降幅，最后用有限项估算甲的概率。四份中文 Notebook 都可以在浏览器中运行。
+
+| 想弄清的问题 | 从这里开始 |
+| --- | --- |
+| 温度趋近零时，并列第一怎么办？ | [4.1 极限与连续性](./limits-and-continuity.md#temperature) |
+| 手算的梯度对不对，怎样用两次前向计算检查？ | [4.2 导数与微分](./derivatives.md#check) |
+| 只知道一路上的下降速率，能找回总降幅吗？ | [4.3 积分](./integration.md#rectangles) |
+| 用多项式代替指数函数，概率会偏多少？ | [4.4 级数与数列](./series-and-sequences.md#softmax) |
+
+</details>
 
 ## 怎样读这本书
 

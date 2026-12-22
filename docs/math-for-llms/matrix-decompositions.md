@@ -7,7 +7,7 @@ outline: 2
 
 # 3.8 · 矩阵分解
 
-[全书目录](./index.md) · [上一节](./positive-definite.md) · [术语表](./glossary.md) · [下一篇译编](./attention.md)
+[全书目录](./index.md) · [上一节](./positive-definite.md) · [术语表](./glossary.md) · [下一节](./limits-and-continuity.md)
 
 ::: tip 本章学习目标
 会对方阵选主元和回代，会用两次反射解最小二乘，能按结构、秩与误差要求选择分解方法。
@@ -216,4 +216,4 @@ $$
 - RiazML：[英文讲义](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/03-Advanced-Linear-Algebra/08-Matrix-Decompositions/notes.md) · [原版理论 Notebook](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/03-Advanced-Linear-Algebra/08-Matrix-Decompositions/theory.ipynb) · [原版练习 Notebook](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/03-Advanced-Linear-Algebra/08-Matrix-Decompositions/exercises.ipynb)。
 - 回看 [2.6 最短解](./subspaces.md#null) · [3.2 伪逆](./svd.md) · [3.6 条件数](./matrix-norms.md#condition)。
 
-第 3 章到这里结束。[第 4 章目录](./index.md#chapter-4)从极限与连续性开始。也可以先用点积和矩阵乘法读 [15.3 注意力机制的数学原理 →](./attention.md)
+下一章从两个候选词元的分差出发，观察降低温度怎样改变选择。[4.1 极限与连续性 →](./limits-and-continuity.md)

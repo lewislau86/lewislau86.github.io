@@ -431,7 +431,7 @@ def temperature_curves(d):
         parts.append(label(xy(g, 0)[0], 333, str(g)))
     for t, color in zip((.25, 1, 10), ('#0f766e', '#2563eb', '#b45309')):
         f = lambda g: d['probability'](g, t)
-        parts += [curve(xy, f, -2, 2, color), label(554, xy(2, f(2))[1]+6, f'T = {t:g}', 21, color)]
+        parts += [curve(xy, f, -2, 2, color), label(554, xy(2, f(2))[1]+(15 if t == 1 else 4), f'T = {t:g}', 21, color)]
     parts += [point(xy(0, .5), '#1e293b'), label(330, 381, '横轴为甲减乙的分差，纵轴为甲的概率', 20)]
     return svg('三条概率曲线经过同一个平局点', 410, parts)
 

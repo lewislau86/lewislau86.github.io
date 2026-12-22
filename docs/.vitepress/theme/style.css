@@ -117,6 +117,21 @@
 
 /* 数学讲义只让长公式自身滚动，避免行内公式撑开正文和窄屏表格。 */
 .math-book .vp-doc :is(h1, h2, h3, p, li, summary) { overflow-wrap: anywhere; }
+.math-book .vp-doc details.math-chapter {
+  margin: .55rem 0;
+  padding: .7rem 1rem;
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  scroll-margin-top: calc(var(--vp-nav-height) + 52px);
+}
+.math-book .vp-doc .math-chapter summary { font-weight: 600; line-height: 1.7; }
+.math-book .vp-doc .math-chapter small {
+  display: inline-block;
+  color: var(--vp-c-text-2);
+  font-size: .82rem;
+  font-weight: 400;
+  margin-left: .4rem;
+}
 .math-book .vp-doc h1 { line-height: 1.45; text-wrap: balance; }
 .math-book .vp-doc :is(td, th) { padding: 7px 10px; line-height: 1.7; vertical-align: top; }
 .math-book .vp-doc :is(th, td:first-child) { white-space: nowrap; }

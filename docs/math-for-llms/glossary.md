@@ -89,6 +89,21 @@ pageClass: math-book
 | backpropagation | 反向传播 | 逆序应用链式法则 |
 | regularization | 正则化 | 约束模型复杂度，不与归一化混用 |
 
+## 第 4 章的微积分
+
+| 英文 | 译名 | 本书约定 |
+| --- | --- | --- |
+| limit / continuity | 极限 / 连续性 | 先看附近的值趋向哪里，再与该点的函数值比较 |
+| one-sided limit | 单侧极限 | $T\to0^+$ 表示温度从正数一侧趋向零 |
+| derivative / differential | 导数 / 微分 | $f'(x)$ 是斜率，$df=f'(x)\,dx$ 是线性预测的变化量 |
+| chain rule | 链式法则 | 沿每条依赖路径相乘，各条路径的贡献相加 |
+| finite difference | 有限差分 | 用有限步长的函数值估计导数，注意截断和舍入误差 |
+| Riemann sum | 黎曼和 | 抽样高度乘区间宽度后求和 |
+| antiderivative | 原函数 | 若 $F'=f$，则 $F$ 是 $f$ 的一个原函数 |
+| sequence / series | 数列 / 级数 | 分别考察项的极限和部分和的极限 |
+| radius of convergence | 收敛半径 | 距展开中心小于该半径时幂级数绝对收敛，端点另判 |
+| Taylor polynomial / remainder | 泰勒多项式 / 余项 | $n$ 阶保留到 $n$ 次项，余项是函数值减去多项式值 |
+
 ## 数值表示
 
 | 英文 | 译名 | 容易混淆的地方 |

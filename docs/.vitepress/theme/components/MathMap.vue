@@ -1,6 +1,18 @@
 <script setup lang="ts">
-import { withBase } from 'vitepress'
-defineProps<{ active?: number }>()
+import { onMounted, watch } from 'vue'
+import { useData, withBase } from 'vitepress'
+const props = defineProps<{ active?: number }>()
+const { hash } = useData()
+
+function revealChapter() {
+  if (props.active || !/^#chapter-\d+$/.test(hash.value)) return
+  const chapter = document.querySelector<HTMLDetailsElement>('details.math-chapter' + hash.value)
+  if (chapter) chapter.open = true
+}
+
+onMounted(revealChapter)
+watch(hash, revealChapter, { flush: 'post' })
+
 const parts = [
   ['1', '数学语言'], ['2–3', '线性代数'], ['4–5', '微积分'],
   ['6–7', '概率统计'], ['8–9', '优化与信息'], ['10–12', '数学工具'],
