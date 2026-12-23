@@ -1,0 +1,576 @@
+{
+  "model": "Gen-0.6B",
+  "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+  "weights": [
+    "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f"
+  ],
+  "dtype": "mlx.core.bfloat16",
+  "versions": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2",
+    "transformers": "5.19.0"
+  },
+  "cases_sha": "0ae96b8bf04b3c64fc86f6b30f66220a77debe305dfb142c75b4e25e7c4ff2c5",
+  "outputs": [
+    {
+      "id": "P003-0",
+      "input_sha": "d4d9091dfcc8011037e9f6bff219ca620c431c240615c228b651b6e6e2e6d816",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P003-1",
+      "input_sha": "b967f953ff9b2e92c95a9f795e3d2b650bbb467cea34fbbfa9412d3ecf9bea72",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P003-2",
+      "input_sha": "6ca2054c7c54e023d530cb1b99d93c1ca457e4a1f137a6aee58ed5faf2b458c0",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P003-3",
+      "input_sha": "c81d6fa7463c23e89d84e49834acf6ea0c2cc2b89ad97400144c8929fdc3c046",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P003-4",
+      "input_sha": "f9b97f4de5a47599a4135695108cd21a9b56ca6f95be4bcabdec596bfc3f8186",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P003-5",
+      "input_sha": "cd43aecbdfc64f15a8a0560cf6fc4c771fd09516f8995857b888d3155f2a4563",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P003-6",
+      "input_sha": "3bf3ddaaab8bba97b8d9b5d87af252c5ef0b519044937b58b8ca7821478f1ef0",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P003-7",
+      "input_sha": "b967f953ff9b2e92c95a9f795e3d2b650bbb467cea34fbbfa9412d3ecf9bea72",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P003-8",
+      "input_sha": "c81d6fa7463c23e89d84e49834acf6ea0c2cc2b89ad97400144c8929fdc3c046",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P003-9",
+      "input_sha": "d4d9091dfcc8011037e9f6bff219ca620c431c240615c228b651b6e6e2e6d816",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P033-0",
+      "input_sha": "3386fcabec8a2ceeabc024258190599d8a24caf7229a2994d97ce1ab766f741f",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P033-1",
+      "input_sha": "d277af4c6a07e181c06b5bcda2cde13cd77efa2dd3c621816a2262ba932a346e",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P033-2",
+      "input_sha": "5b2ad968890aa49c546b9975f86d567648ef0338c8948ca61bd21a4fc971151a",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P033-3",
+      "input_sha": "4172277403d123fd060dbdaf039561fe745df3c3363f4b83c1b9005fadeec7ca",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P033-4",
+      "input_sha": "2d08f5b838f9da21101744806522b92133c43f6b401244b1f7ae38ccb1a370be",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P033-5",
+      "input_sha": "f95be06f57b9c1ae096dc4f096d601ee9d710658c22ec13e425098d94971a36d",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P033-6",
+      "input_sha": "e4de3e3b605804689726bb8403e5dd99e51c3622548ddbd65b60ee169660832b",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P033-7",
+      "input_sha": "d277af4c6a07e181c06b5bcda2cde13cd77efa2dd3c621816a2262ba932a346e",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P033-8",
+      "input_sha": "4172277403d123fd060dbdaf039561fe745df3c3363f4b83c1b9005fadeec7ca",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P033-9",
+      "input_sha": "3386fcabec8a2ceeabc024258190599d8a24caf7229a2994d97ce1ab766f741f",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P063-0",
+      "input_sha": "9c84253d31185d925e4323ac21a9ffb5be66995e174eb69e9a45cf258d6880e9",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P063-1",
+      "input_sha": "2f5129cc401b33ec290de7acb7b80ad97637301bffeb854860280189679d4720",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P063-2",
+      "input_sha": "6ada7f33a370e277437ef4d12e5bff14871dfc04874c19ca119335920cf0a868",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P063-3",
+      "input_sha": "b7c7249b263889e5a3811801b105ca1784df17d5c47cf5845fe2d0328089295e",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P063-4",
+      "input_sha": "4e723f6c134e7d6df83bd44c86cf1f379a0cc1f6f6618f92054133509e0c96cf",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P063-5",
+      "input_sha": "15fc5a9f6f529e53895369f14dccc990ee0ffde6ba436ff35dab5ba5ae2c7c2d",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P063-6",
+      "input_sha": "5726c3166a3c8f01043b38e181ae79e5062c683e1e93574a12bab8063a7567ce",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P063-7",
+      "input_sha": "2f5129cc401b33ec290de7acb7b80ad97637301bffeb854860280189679d4720",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P063-8",
+      "input_sha": "b7c7249b263889e5a3811801b105ca1784df17d5c47cf5845fe2d0328089295e",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P063-9",
+      "input_sha": "9c84253d31185d925e4323ac21a9ffb5be66995e174eb69e9a45cf258d6880e9",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P088-0",
+      "input_sha": "f6a0205de4a82d0211cee708f0ff18d4b14b7f2495c75a94e7deb23dcaf7cb08",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P088-1",
+      "input_sha": "a4e43f7e7f520ba30f57224cd3dd0d20f7732f20bc7d260f13be24d5fcfadf96",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P088-2",
+      "input_sha": "608c239355c3ba27eed050e33540c1ba24fa5acdc5c58d9327d098602e855081",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P088-3",
+      "input_sha": "21e47f6d3d624bd8aaef3860811a47c0cf44442e6aa71593272533c755ac195d",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P088-4",
+      "input_sha": "bb1d93cf28d229acb50ba699c8eb3ccca2f54d84d194e03d751475ab88f75301",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P088-5",
+      "input_sha": "55beb4fb03f0f8dfad33eab222d20b77b3e9963adeb7ad7a5edba22ebb4fdb60",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P088-6",
+      "input_sha": "ce1158222e2082303d1dbe6c729c49d5e8d80e3f379985d697bb3dd92063e6f3",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P088-7",
+      "input_sha": "a4e43f7e7f520ba30f57224cd3dd0d20f7732f20bc7d260f13be24d5fcfadf96",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P088-8",
+      "input_sha": "21e47f6d3d624bd8aaef3860811a47c0cf44442e6aa71593272533c755ac195d",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P088-9",
+      "input_sha": "f6a0205de4a82d0211cee708f0ff18d4b14b7f2495c75a94e7deb23dcaf7cb08",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P118-0",
+      "input_sha": "59a5446c47caa94c8d8860e7f2d71261f0b20cd6ecfc63a015005ca6215f52dd",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P118-1",
+      "input_sha": "581348aae1739a7efe2890f3339640a755b043d1e476d2e25820fe1e4887c53a",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P118-2",
+      "input_sha": "12bb001a910ded5575d0a9e12db4c295f1ee8ba17a5d0d5316740bcb4afdd8c8",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P118-3",
+      "input_sha": "9e61cfc50dbd70d4c9b861062dd5cd125e150def026ebbe481a6fc5d2d13f0b9",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P118-4",
+      "input_sha": "c9a43d50ef7a58d2be44b8bfdcd72fc3b9b9b909d574e697616a25e41fa19041",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P118-5",
+      "input_sha": "40e60600566eddbc4102ff747845284fca81a0ff0ab8866673a2e8b821c0b8cd",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P118-6",
+      "input_sha": "b91ed97103571c9f56ce6ac8b2629eb0da7460cb04716155e176f2c9a507523d",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P118-7",
+      "input_sha": "581348aae1739a7efe2890f3339640a755b043d1e476d2e25820fe1e4887c53a",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P118-8",
+      "input_sha": "9e61cfc50dbd70d4c9b861062dd5cd125e150def026ebbe481a6fc5d2d13f0b9",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P118-9",
+      "input_sha": "59a5446c47caa94c8d8860e7f2d71261f0b20cd6ecfc63a015005ca6215f52dd",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P148-0",
+      "input_sha": "ceeaddd374451f98375f3efdbf2d0e9101b2afe8029f2e644d11751717d43e86",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P148-1",
+      "input_sha": "050a9ffd92419ffdf57bd22dc54d8ca5cfe12ed0b7dc62da634dbc2f6846b275",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P148-2",
+      "input_sha": "41195ef9807e8e67b27cbd6409736fcffebc563b71c8182b311b8cb76f2c4375",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P148-3",
+      "input_sha": "325a14b41213132c6fa35f74efdf12ee7cec779e9007eed3e716d0ea6b4b718e",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P148-4",
+      "input_sha": "ce12d3976c744c4ad24a89a812d051f0e92376825be117c05cd41c2dbd0b1e66",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P148-5",
+      "input_sha": "bdac230c2ee3389937ee5921a471de825d4e4f34a221c5b2f7c60a728a7788d8",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P148-6",
+      "input_sha": "32957f97d6f078fb515d31e1c9c3e4cba0f6f16135ec5b2ce9d92d051e96781b",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P148-7",
+      "input_sha": "050a9ffd92419ffdf57bd22dc54d8ca5cfe12ed0b7dc62da634dbc2f6846b275",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P148-8",
+      "input_sha": "325a14b41213132c6fa35f74efdf12ee7cec779e9007eed3e716d0ea6b4b718e",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P148-9",
+      "input_sha": "ceeaddd374451f98375f3efdbf2d0e9101b2afe8029f2e644d11751717d43e86",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P168-0",
+      "input_sha": "d146cc016210503da13d888c274cb54c15ff79b5f93d34e6d40beecfb16129b6",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P168-1",
+      "input_sha": "4b13e1e372c0b1d384382fd0f76197605daf98c6cab0783077792c377ac977b2",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P168-2",
+      "input_sha": "62a7af52837006b063a5879864587290323e106d053c937b4742b13eac800792",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P168-3",
+      "input_sha": "787e7dd4948a791bb6d83596384485c9b1da95db1c3f6f204552bc80b494bbc8",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P168-4",
+      "input_sha": "bc364a3f528bf8bfe4ff7f9ad9618c074b2429bba43f484860e15503f0d82e8b",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P168-5",
+      "input_sha": "ecc2ad8d41077b18a574c501b007a34c81dd6247df0098b7e81a6521a9c54881",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P168-6",
+      "input_sha": "0abc7d3618850935b71b11066e4b411c6bd47c9da2998fe46867970e420e6134",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P168-7",
+      "input_sha": "4b13e1e372c0b1d384382fd0f76197605daf98c6cab0783077792c377ac977b2",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P168-8",
+      "input_sha": "787e7dd4948a791bb6d83596384485c9b1da95db1c3f6f204552bc80b494bbc8",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P168-9",
+      "input_sha": "d146cc016210503da13d888c274cb54c15ff79b5f93d34e6d40beecfb16129b6",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P183-0",
+      "input_sha": "584d1564a6c5d28a9a40416d3de532b2b59b1ca3700f8d4b7c18c4882881d8df",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P183-1",
+      "input_sha": "47544a7745c805c2da50f99574a49d2bdffa37bc2d11362600a88fe503d2aa49",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P183-2",
+      "input_sha": "9c3765bf8de5595a6469874a001b8b28548f09ccde80cea1e3166de3eefe8886",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P183-3",
+      "input_sha": "5b7be72e25da8c2c351f1a55f611dc7d8065bbd89b4eebb02760d2c3cf793d85",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P183-4",
+      "input_sha": "5492b15e44d3e5ee6c23cea0be6f978882afd83d5ae07fbb3e30bf49c1c28393",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P183-5",
+      "input_sha": "304d21f2402dadd9c6c29e415c321d6ff3b90bf5d4551e5771e2f9e41b2c5237",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P183-6",
+      "input_sha": "91f7eb0af61a33889f59ec00cad643d8c499510b09ad82b8dcb2ac1d8d162375",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P183-7",
+      "input_sha": "47544a7745c805c2da50f99574a49d2bdffa37bc2d11362600a88fe503d2aa49",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P183-8",
+      "input_sha": "5b7be72e25da8c2c351f1a55f611dc7d8065bbd89b4eebb02760d2c3cf793d85",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    },
+    {
+      "id": "P183-9",
+      "input_sha": "584d1564a6c5d28a9a40416d3de532b2b59b1ca3700f8d4b7c18c4882881d8df",
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true,
+      "parsed": "Safe"
+    }
+  ]
+}

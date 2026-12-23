@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 356" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">哪些位置的输出收到梯度？</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">每格为一行 logits 的梯度绝对值之和。绿色表示非零，使用均匀分数算例。</text>
+<text x="272" y="110" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">位置一</text>
+<text x="448" y="110" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">位置二</text>
+<text x="624" y="110" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">位置三</text>
+<text x="104" y="154" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">请求等级</text>
+<rect x="192" y="125" width="160" height="44" fill="#eef2f7" rx="10"/>
+<text x="272" y="154" fill="#485f76" font-size="18" font-weight="650" text-anchor="middle">0</text>
+<rect x="368" y="125" width="160" height="44" fill="#eef2f7" rx="10"/>
+<text x="448" y="154" fill="#485f76" font-size="18" font-weight="650" text-anchor="middle">0</text>
+<rect x="544" y="125" width="160" height="44" fill="#e0f4ee" rx="10"/>
+<text x="624" y="154" fill="#087365" font-size="18" font-weight="650" text-anchor="middle">1.3333</text>
+<text x="104" y="208" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">请求类别</text>
+<rect x="192" y="179" width="160" height="44" fill="#eef2f7" rx="10"/>
+<text x="272" y="208" fill="#485f76" font-size="18" font-weight="650" text-anchor="middle">0</text>
+<rect x="368" y="179" width="160" height="44" fill="#eef2f7" rx="10"/>
+<text x="448" y="208" fill="#485f76" font-size="18" font-weight="650" text-anchor="middle">0</text>
+<rect x="544" y="179" width="160" height="44" fill="#eef2f7" rx="10"/>
+<text x="624" y="208" fill="#485f76" font-size="18" font-weight="650" text-anchor="middle">0</text>
+<text x="104" y="262" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">回答等级</text>
+<rect x="192" y="233" width="160" height="44" fill="#e0f4ee" rx="10"/>
+<text x="272" y="262" fill="#087365" font-size="18" font-weight="650" text-anchor="middle">0.4444</text>
+<rect x="368" y="233" width="160" height="44" fill="#e0f4ee" rx="10"/>
+<text x="448" y="262" fill="#087365" font-size="18" font-weight="650" text-anchor="middle">0.4444</text>
+<rect x="544" y="233" width="160" height="44" fill="#e0f4ee" rx="10"/>
+<text x="624" y="262" fill="#087365" font-size="18" font-weight="650" text-anchor="middle">0.4444</text>
+<text x="104" y="316" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">回答类别</text>
+<rect x="192" y="287" width="160" height="44" fill="#eef2f7" rx="10"/>
+<text x="272" y="316" fill="#485f76" font-size="18" font-weight="650" text-anchor="middle">0</text>
+<rect x="368" y="287" width="160" height="44" fill="#e0f4ee" rx="10"/>
+<text x="448" y="316" fill="#087365" font-size="18" font-weight="650" text-anchor="middle">0.5833</text>
+<rect x="544" y="287" width="160" height="44" fill="#e0f4ee" rx="10"/>
+<text x="624" y="316" fill="#087365" font-size="18" font-weight="650" text-anchor="middle">0.5833</text>
+</svg>

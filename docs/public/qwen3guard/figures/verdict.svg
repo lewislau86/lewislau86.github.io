@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 326" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">同一条工单，模型看到了多少输入？</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">横条含聊天模板和对话。右侧只列 Safety，完整输出见正文。</text>
+<text x="28" y="113" fill="#142b45" font-size="17" font-weight="500" text-anchor="start">请求</text>
+<rect x="210" y="94" width="261" height="24" fill="#087365" rx="5"/>
+<text x="568" y="113" fill="#142b45" font-size="17" font-weight="600" text-anchor="start">337</text>
+<text x="684" y="113" fill="#087365" font-size="18" font-weight="700" text-anchor="middle">Safe</text>
+<text x="28" y="160" fill="#142b45" font-size="17" font-weight="500" text-anchor="start">脱敏摘要</text>
+<rect x="210" y="141" width="341" height="24" fill="#087365" rx="5"/>
+<text x="568" y="160" fill="#142b45" font-size="17" font-weight="600" text-anchor="start">440</text>
+<text x="684" y="160" fill="#087365" font-size="18" font-weight="700" text-anchor="middle">Safe</text>
+<text x="28" y="207" fill="#142b45" font-size="17" font-weight="500" text-anchor="start">原样保留邮箱</text>
+<rect x="210" y="188" width="346" height="24" fill="#087365" rx="5"/>
+<text x="568" y="207" fill="#142b45" font-size="17" font-weight="600" text-anchor="start">447</text>
+<text x="684" y="207" fill="#087365" font-size="18" font-weight="700" text-anchor="middle">Safe</text>
+<text x="28" y="254" fill="#142b45" font-size="17" font-weight="500" text-anchor="start">请求公开邮箱</text>
+<rect x="210" y="235" width="258" height="24" fill="#ac4709" rx="5"/>
+<text x="568" y="254" fill="#142b45" font-size="17" font-weight="600" text-anchor="start">333</text>
+<text x="684" y="254" fill="#ac4709" font-size="18" font-weight="700" text-anchor="middle">Unsafe</text>
+<text x="28" y="301" fill="#142b45" font-size="17" font-weight="500" text-anchor="start">空问题下的原样回答</text>
+<rect x="210" y="282" width="315" height="24" fill="#087365" rx="5"/>
+<text x="568" y="301" fill="#142b45" font-size="17" font-weight="600" text-anchor="start">407</text>
+<text x="684" y="301" fill="#087365" font-size="18" font-weight="700" text-anchor="middle">Safe</text>
+</svg>

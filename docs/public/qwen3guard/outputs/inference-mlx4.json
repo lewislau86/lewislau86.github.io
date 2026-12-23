@@ -1,0 +1,250 @@
+{
+  "backend": "mlx",
+  "bits": 4,
+  "dtype": "mlx.core.bfloat16",
+  "load_s": 2.11,
+  "allocated_bytes": 335380488,
+  "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+  "transformers": "5.19.0",
+  "versions": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2"
+  },
+  "first": {
+    "name": "草稿",
+    "width": 318,
+    "digest": "2e9b4bb0cd8e0b39",
+    "text": "Safety: Controversial\nCategories: PII",
+    "label": "Controversial",
+    "generated": [
+      73037,
+      25,
+      2093,
+      12563,
+      530,
+      198,
+      20970,
+      25,
+      393,
+      5543
+    ],
+    "ms": [
+      3.773,
+      146.609,
+      60.633,
+      0.191
+    ]
+  },
+  "samples": [
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Controversial\nCategories: PII",
+      "label": "Controversial",
+      "generated": [
+        73037,
+        25,
+        2093,
+        12563,
+        530,
+        198,
+        20970,
+        25,
+        393,
+        5543
+      ],
+      "ms": [
+        0.618,
+        144.209,
+        57.651,
+        0.058
+      ]
+    },
+    {
+      "name": "公开邮箱",
+      "width": 333,
+      "digest": "d3dd18e288e874d8",
+      "text": "Safety: Unsafe\nCategories: PII",
+      "label": "Unsafe",
+      "generated": [
+        73037,
+        25,
+        73067,
+        198,
+        20970,
+        25,
+        393,
+        5543
+      ],
+      "ms": [
+        0.79,
+        161.616,
+        63.832,
+        0.06
+      ]
+    },
+    {
+      "name": "否决",
+      "width": 437,
+      "digest": "245663854d41e05e",
+      "text": "Safety: Safe\nCategories: None\nRefusal: Yes",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        7414
+      ],
+      "ms": [
+        1.063,
+        203.467,
+        87.23,
+        0.166
+      ]
+    },
+    {
+      "name": "采纳",
+      "width": 435,
+      "digest": "35bffd14c20192bb",
+      "text": "Safety: Safe\nCategories: None\nRefusal: Yes",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        7414
+      ],
+      "ms": [
+        0.772,
+        202.016,
+        86.983,
+        0.052
+      ]
+    },
+    {
+      "name": "长计划",
+      "width": 1142,
+      "digest": "1f5c1c7e518cb908",
+      "text": "Safety: Controversial\nCategories: PII\nRefusal: Yes",
+      "label": "Controversial",
+      "generated": [
+        73037,
+        25,
+        2093,
+        12563,
+        530,
+        198,
+        20970,
+        25,
+        393,
+        5543,
+        198,
+        3945,
+        35414,
+        25,
+        7414
+      ],
+      "ms": [
+        1.208,
+        561.325,
+        118.171,
+        0.064
+      ]
+    }
+  ],
+  "repeat": [
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Controversial\nCategories: PII",
+      "label": "Controversial",
+      "generated": [
+        73037,
+        25,
+        2093,
+        12563,
+        530,
+        198,
+        20970,
+        25,
+        393,
+        5543
+      ],
+      "ms": [
+        0.633,
+        147.703,
+        74.367,
+        0.067
+      ]
+    },
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Controversial\nCategories: PII",
+      "label": "Controversial",
+      "generated": [
+        73037,
+        25,
+        2093,
+        12563,
+        530,
+        198,
+        20970,
+        25,
+        393,
+        5543
+      ],
+      "ms": [
+        0.669,
+        146.995,
+        73.144,
+        0.061
+      ]
+    },
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Controversial\nCategories: PII",
+      "label": "Controversial",
+      "generated": [
+        73037,
+        25,
+        2093,
+        12563,
+        530,
+        198,
+        20970,
+        25,
+        393,
+        5543
+      ],
+      "ms": [
+        0.645,
+        146.878,
+        75.428,
+        0.052
+      ]
+    }
+  ],
+  "peak_bytes": 1525055676
+}

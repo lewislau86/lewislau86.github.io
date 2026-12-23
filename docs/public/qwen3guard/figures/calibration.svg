@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">同一条计划，三种候选第一行</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">柱长对应各完整序列的条件概率，包含字段名和换行。未对三条候选重新归一化。</text>
+<text x="25" y="120" fill="#142b45" font-size="17" font-weight="600" text-anchor="start">Safe</text>
+<rect x="170" y="102" width="287.1351485059504" height="26" fill="#2255b7" rx="4"/>
+<text x="525" y="120" fill="#2255b7" font-size="18" font-weight="650" text-anchor="middle">0.776</text>
+<text x="658" y="120" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">4 Tokens</text>
+<text x="25" y="180" fill="#142b45" font-size="17" font-weight="600" text-anchor="start">Controversial</text>
+<rect x="170" y="162" width="63.62287055572312" height="26" fill="#2255b7" rx="4"/>
+<text x="525" y="180" fill="#2255b7" font-size="18" font-weight="650" text-anchor="middle">0.172</text>
+<text x="658" y="180" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">6 Tokens</text>
+<text x="25" y="240" fill="#142b45" font-size="17" font-weight="600" text-anchor="start">Unsafe</text>
+<rect x="170" y="222" width="19.158624995451348" height="26" fill="#2255b7" rx="4"/>
+<text x="525" y="240" fill="#2255b7" font-size="18" font-weight="650" text-anchor="middle">0.052</text>
+<text x="658" y="240" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">4 Tokens</text>
+</svg>

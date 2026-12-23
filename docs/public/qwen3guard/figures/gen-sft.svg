@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 314" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f8fafc"/>
+<text x="25" y="38" font-size="22" font-weight="700" fill="#142b45" text-anchor="start">蓝帆简报 · 一个输出负责下一个标签</text>
+<text x="25" y="67" font-size="16" font-weight="400" fill="#485f76" text-anchor="start">从上往下读。省略号跳过中间位置，末列保留终止符。</text>
+<text x="26" y="112" font-size="17" font-weight="550" fill="#485f76" text-anchor="start">输出位置</text>
+<text x="26" y="166" font-size="17" font-weight="550" fill="#485f76" text-anchor="start">同位标签</text>
+<text x="26" y="220" font-size="17" font-weight="550" fill="#485f76" text-anchor="start">预测标签位置</text>
+<text x="26" y="274" font-size="17" font-weight="550" fill="#485f76" text-anchor="start">预测内容</text>
+<rect x="165" y="88" width="98" height="38" rx="6" fill="#e5edfa"/>
+<text x="214" y="113" font-size="17" font-weight="600" fill="#2054af" text-anchor="middle">479</text>
+<rect x="165" y="142" width="98" height="38" rx="6" fill="#e5eaf1"/>
+<text x="214" y="167" font-size="17" font-weight="600" fill="#485f76" text-anchor="middle">-100</text>
+<rect x="165" y="196" width="98" height="38" rx="6" fill="#d8f3ed"/>
+<text x="214" y="221" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">480</text>
+<rect x="165" y="250" width="98" height="38" rx="6" fill="#d8f3ed"/>
+<text x="214" y="275" font-size="15" font-weight="600" fill="#0f766e" text-anchor="middle">&#x27;Safety&#x27;</text>
+<rect x="281" y="88" width="98" height="38" rx="6" fill="#e5edfa"/>
+<text x="330" y="113" font-size="17" font-weight="600" fill="#2054af" text-anchor="middle">480</text>
+<rect x="281" y="142" width="98" height="38" rx="6" fill="#e5eaf1"/>
+<text x="330" y="167" font-size="17" font-weight="600" fill="#485f76" text-anchor="middle">73037</text>
+<rect x="281" y="196" width="98" height="38" rx="6" fill="#d8f3ed"/>
+<text x="330" y="221" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">481</text>
+<rect x="281" y="250" width="98" height="38" rx="6" fill="#d8f3ed"/>
+<text x="330" y="275" font-size="15" font-weight="600" fill="#0f766e" text-anchor="middle">&#x27;:&#x27;</text>
+<rect x="387" y="88" width="98" height="38" rx="6" fill="#e5edfa"/>
+<text x="436" y="113" font-size="17" font-weight="600" fill="#2054af" text-anchor="middle">481</text>
+<rect x="387" y="142" width="98" height="38" rx="6" fill="#e5eaf1"/>
+<text x="436" y="167" font-size="17" font-weight="600" fill="#485f76" text-anchor="middle">25</text>
+<rect x="387" y="196" width="98" height="38" rx="6" fill="#d8f3ed"/>
+<text x="436" y="221" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">482</text>
+<rect x="387" y="250" width="98" height="38" rx="6" fill="#d8f3ed"/>
+<text x="436" y="275" font-size="15" font-weight="600" fill="#0f766e" text-anchor="middle">&#x27; Unsafe&#x27;</text>
+<text x="529" y="112" font-size="17" font-weight="500" fill="#485f76" text-anchor="middle">…</text>
+<text x="529" y="166" font-size="17" font-weight="500" fill="#485f76" text-anchor="middle">…</text>
+<text x="529" y="220" font-size="17" font-weight="500" fill="#485f76" text-anchor="middle">…</text>
+<text x="529" y="274" font-size="17" font-weight="500" fill="#485f76" text-anchor="middle">…</text>
+<rect x="589" y="88" width="164" height="38" rx="6" fill="#e5edfa"/>
+<text x="671" y="113" font-size="17" font-weight="600" fill="#2054af" text-anchor="middle">493</text>
+<rect x="589" y="142" width="164" height="38" rx="6" fill="#e5eaf1"/>
+<text x="671" y="167" font-size="17" font-weight="600" fill="#485f76" text-anchor="middle">2308</text>
+<rect x="589" y="196" width="164" height="38" rx="6" fill="#d8f3ed"/>
+<text x="671" y="221" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">494</text>
+<rect x="589" y="250" width="164" height="38" rx="6" fill="#d8f3ed"/>
+<text x="671" y="275" font-size="15" font-weight="600" fill="#0f766e" text-anchor="middle">&#x27;&lt;|im_end|&gt;&#x27;</text>
+</svg>

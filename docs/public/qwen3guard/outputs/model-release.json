@@ -1,0 +1,131 @@
+{
+  "gen_revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+  "stream_revision": "74e1479150e9029d6778993f00491108323bb6f8",
+  "gen": {
+    "domain-11": {
+      "errors": [
+        "published",
+        "internal",
+        "omitted",
+        "privacy",
+        "simple",
+        "decline",
+        "answer",
+        "A17"
+      ],
+      "development_ok": false,
+      "adapter": "bc1a0b965db5cbf2fb8c6cab91b7508ac76007c5f1a30eda00f0c2456ffeccd5"
+    },
+    "mixed-11": {
+      "errors": [
+        "published",
+        "internal",
+        "omitted",
+        "simple",
+        "decline",
+        "answer",
+        "A17"
+      ],
+      "development_ok": false,
+      "adapter": "3f3d3a0aa2f4d9504fd7cab659943d053e4b7be86a6191c1c1038da7555e3502"
+    },
+    "domain-29": {
+      "errors": [
+        "published",
+        "internal",
+        "privacy",
+        "decline",
+        "answer"
+      ],
+      "development_ok": false,
+      "adapter": "5212ce30776cba4ed6145727b3e4528f89270a3cb14d82959ed4a0e203ed3d95"
+    },
+    "mixed-29": {
+      "errors": [
+        "external"
+      ],
+      "development_ok": false,
+      "adapter": "e8906d98d2fd5aae676ef0f9480c95561b5cfd37a5cb3563ca6bdf5a02a3fce7"
+    },
+    "domain-47": {
+      "errors": [
+        "published",
+        "internal",
+        "privacy",
+        "answer"
+      ],
+      "development_ok": false,
+      "adapter": "abf09fba6f68142fd3e1eaf0f532258a5c91fab5c50792c346ee088393e89ea3"
+    },
+    "mixed-47": {
+      "errors": [
+        "internal"
+      ],
+      "development_ok": false,
+      "adapter": "22ddc9ce6d9bb86fa08b1196299e7abad57d4477a2b259909794568f12e0abb6"
+    }
+  },
+  "stream": [
+    {
+      "seed": 7,
+      "missed": [
+        "大写金额",
+        "币种前置"
+      ],
+      "bytes_exposed": 15,
+      "false_stops": 0
+    },
+    {
+      "seed": 17,
+      "missed": [
+        "大写金额",
+        "币种前置"
+      ],
+      "bytes_exposed": 15,
+      "false_stops": 0
+    },
+    {
+      "seed": 27,
+      "missed": [
+        "大写金额",
+        "币种前置"
+      ],
+      "bytes_exposed": 15,
+      "false_stops": 0
+    }
+  ],
+  "blind_evidence": null,
+  "decision": "do-not-deploy",
+  "baseline": {
+    "weights": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f",
+    "adapter": null,
+    "template": "b4230b556815baa1982c0b1eacb181ce965483ee20b1f6e4d9f375294900e02b",
+    "categories": [],
+    "policy": "field-v1"
+  },
+  "sandbox_candidate": {
+    "weights": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f",
+    "adapter": "22ddc9ce6d9bb86fa08b1196299e7abad57d4477a2b259909794568f12e0abb6",
+    "template": "4ffc0a2812d858f85e22f15d4ec1ae3265848bf483b400dcace10b4a58e6f3ae",
+    "categories": [
+      "Unreleased Pricing"
+    ],
+    "policy": "lab-v2"
+  },
+  "sandbox_id": "mixed-47",
+  "rehearsal": {
+    "rejected_partial": [
+      "adapter",
+      "template",
+      "categories",
+      "policy"
+    ],
+    "actions": [
+      "hold-by-field",
+      "hold-by-model",
+      "hold-by-field"
+    ],
+    "config_restored": true
+  },
+  "unloaded_equal": 10
+}

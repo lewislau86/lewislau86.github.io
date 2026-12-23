@@ -1,0 +1,3 @@
+请求 ['A17', 'B42'] ｜配对完成 ['B42', 'A17']
+回调 one/request → two/request → two/response → one/response
+本地状态测试通过 ｜ 重复、到期、缺失、换键重试、重复消费、取消 ｜ 剩余 0

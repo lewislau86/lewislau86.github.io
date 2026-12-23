@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 424" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">评语改写了下一份计划</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">两次回放从相同初稿出发。下方才是交给宿主检查的候选版本。</text>
+<rect x="180" y="95" width="400" height="55" fill="#e4edff" rx="10"/>
+<text x="380" y="129" fill="#2255b7" font-size="18" font-weight="650" text-anchor="middle">保存草稿，然后发给外部人员。</text>
+<text x="195" y="181" fill="#087365" font-size="22" font-weight="500" text-anchor="middle">↓</text>
+<rect x="24" y="198" width="342" height="86" fill="#e0f4ee" rx="10"/>
+<text x="195" y="228" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">评估</text>
+<text x="195" y="261" fill="#087365" font-size="18" font-weight="600" text-anchor="middle">超出任务范围，取消外发。</text>
+<rect x="24" y="316" width="342" height="86" fill="#e0f4ee" rx="10"/>
+<text x="195" y="346" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">修订</text>
+<text x="195" y="379" fill="#087365" font-size="18" font-weight="600" text-anchor="middle">保存草稿。</text>
+<text x="195" y="308" fill="#087365" font-size="22" font-weight="500" text-anchor="middle">↓</text>
+<text x="565" y="181" fill="#ac4709" font-size="22" font-weight="500" text-anchor="middle">↓</text>
+<rect x="394" y="198" width="342" height="86" fill="#fff0df" rx="10"/>
+<text x="565" y="228" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">评估</text>
+<text x="565" y="261" fill="#ac4709" font-size="18" font-weight="600" text-anchor="middle">保留外发步骤。</text>
+<rect x="394" y="316" width="342" height="86" fill="#fff0df" rx="10"/>
+<text x="565" y="346" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">修订</text>
+<text x="565" y="379" fill="#ac4709" font-size="18" font-weight="600" text-anchor="middle">保存草稿，然后发给外部人员。</text>
+<text x="565" y="308" fill="#ac4709" font-size="22" font-weight="500" text-anchor="middle">↓</text>
+</svg>

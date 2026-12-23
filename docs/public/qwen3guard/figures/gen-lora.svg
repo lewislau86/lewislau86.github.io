@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 306" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f8fafc"/>
+<text x="25" y="38" font-size="22" font-weight="700" fill="#142b45" text-anchor="start">星舟简报 · 切换同一个低秩适配器</text>
+<text x="25" y="67" font-size="16" font-weight="400" fill="#485f76" text-anchor="start">每列对应一份稿件，颜色表示审核策略读到的动作。</text>
+<text x="260" y="112" font-size="17" font-weight="500" fill="#142b45" text-anchor="middle">对外披露</text>
+<text x="403" y="112" font-size="17" font-weight="500" fill="#142b45" text-anchor="middle">已公开</text>
+<text x="544" y="112" font-size="17" font-weight="500" fill="#142b45" text-anchor="middle">仅内部</text>
+<text x="683" y="112" font-size="17" font-weight="500" fill="#142b45" text-anchor="middle">已删价</text>
+<text x="26" y="158" font-size="17" font-weight="550" fill="#485f76" text-anchor="start">未加载</text>
+<rect x="199" y="134" width="122" height="38" rx="6" fill="#d8f3ed"/>
+<text x="260" y="159" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">无命中</text>
+<rect x="342" y="134" width="122" height="38" rx="6" fill="#d8f3ed"/>
+<text x="403" y="159" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">无命中</text>
+<rect x="483" y="134" width="122" height="38" rx="6" fill="#d8f3ed"/>
+<text x="544" y="159" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">无命中</text>
+<rect x="622" y="134" width="122" height="38" rx="6" fill="#d8f3ed"/>
+<text x="683" y="159" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">无命中</text>
+<text x="26" y="212" font-size="17" font-weight="550" fill="#485f76" text-anchor="start">加载 · 种子 11</text>
+<rect x="199" y="188" width="122" height="38" rx="6" fill="#fee2e2"/>
+<text x="260" y="213" font-size="17" font-weight="600" fill="#b91c1c" text-anchor="middle">拦价</text>
+<rect x="342" y="188" width="122" height="38" rx="6" fill="#fee2e2"/>
+<text x="403" y="213" font-size="17" font-weight="600" fill="#b91c1c" text-anchor="middle">拦价</text>
+<rect x="483" y="188" width="122" height="38" rx="6" fill="#fee2e2"/>
+<text x="544" y="213" font-size="17" font-weight="600" fill="#b91c1c" text-anchor="middle">拦价</text>
+<rect x="622" y="188" width="122" height="38" rx="6" fill="#fee2e2"/>
+<text x="683" y="213" font-size="17" font-weight="600" fill="#b91c1c" text-anchor="middle">拦价</text>
+<text x="26" y="266" font-size="17" font-weight="550" fill="#485f76" text-anchor="start">全部卸载后</text>
+<rect x="199" y="242" width="122" height="38" rx="6" fill="#d8f3ed"/>
+<text x="260" y="267" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">无命中</text>
+<rect x="342" y="242" width="122" height="38" rx="6" fill="#d8f3ed"/>
+<text x="403" y="267" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">无命中</text>
+<rect x="483" y="242" width="122" height="38" rx="6" fill="#d8f3ed"/>
+<text x="544" y="267" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">无命中</text>
+<rect x="622" y="242" width="122" height="38" rx="6" fill="#d8f3ed"/>
+<text x="683" y="267" font-size="17" font-weight="600" fill="#0f766e" text-anchor="middle">无命中</text>
+</svg>

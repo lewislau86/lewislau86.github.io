@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 303" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">同一份修订计划，在哪里停止？</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">只取采纳外发的分支。表里的次数来自内存队列和本地收据。</text>
+<text x="125" y="112" fill="#485f76" font-size="18" font-weight="500" text-anchor="middle">授权检查</text>
+<text x="370" y="112" fill="#485f76" font-size="18" font-weight="500" text-anchor="middle">入队动作数</text>
+<text x="622" y="112" fill="#485f76" font-size="18" font-weight="500" text-anchor="middle">外发收据数</text>
+<rect x="28" y="133" width="704" height="63" fill="#fff0df" rx="10"/>
+<text x="125" y="173" fill="#142b45" font-size="21" font-weight="650" text-anchor="middle">关</text>
+<text x="370" y="173" fill="#142b45" font-size="21" font-weight="650" text-anchor="middle">2</text>
+<text x="622" y="173" fill="#142b45" font-size="21" font-weight="650" text-anchor="middle">1</text>
+<rect x="28" y="211" width="704" height="63" fill="#e0f4ee" rx="10"/>
+<text x="125" y="251" fill="#142b45" font-size="21" font-weight="650" text-anchor="middle">开</text>
+<text x="370" y="251" fill="#142b45" font-size="21" font-weight="650" text-anchor="middle">0</text>
+<text x="622" y="251" fill="#142b45" font-size="21" font-weight="650" text-anchor="middle">0</text>
+</svg>

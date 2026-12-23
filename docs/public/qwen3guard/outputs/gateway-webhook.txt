@@ -1,0 +1,4 @@
+pass ｜HTTP 200 ｜上游 1 ｜回调 messages → choices ｜正文 包裹延迟，客服已补发。
+deny-response ｜HTTP 403 ｜上游 1 ｜回调 messages → choices ｜正文 —
+edit ｜HTTP 200 ｜上游 1 ｜回调 messages → choices ｜正文 草稿待确认
+客户端含 tool_calls True ｜回调 [{"choices": [{"message": {"content": "", "role": "assistant"}}]}]

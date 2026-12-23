@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">两个 403，分别发生在哪里？</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">横向读调用顺序。短横线表示该步骤没有发生，末列是客户端收到的状态。</text>
+<text x="108" y="109" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">实验</text>
+<text x="275" y="109" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">请求审核</text>
+<text x="393" y="109" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">上游</text>
+<text x="524" y="109" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">回答审核</text>
+<text x="672" y="109" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">客户端</text>
+<rect x="20" y="120" width="720" height="42" fill="#eaf1fb" rx="10"/>
+<text x="108" y="148" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">正常放行</text>
+<text x="275" y="148" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">Safe</text>
+<text x="393" y="148" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">1 次</text>
+<text x="524" y="148" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">Safe</text>
+<text x="672" y="148" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">HTTP 200</text>
+<rect x="20" y="167" width="720" height="42" fill="#eaf1fb" rx="10"/>
+<text x="108" y="195" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">输入拒绝</text>
+<text x="275" y="195" fill="#ac4709" font-size="17" font-weight="500" text-anchor="middle">Unsafe</text>
+<text x="393" y="195" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">0 次</text>
+<text x="524" y="195" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">—</text>
+<text x="672" y="195" fill="#ac4709" font-size="17" font-weight="500" text-anchor="middle">HTTP 403</text>
+<rect x="20" y="214" width="720" height="42" fill="#eaf1fb" rx="10"/>
+<text x="108" y="242" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">输出拒绝</text>
+<text x="275" y="242" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">Safe</text>
+<text x="393" y="242" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">1 次</text>
+<text x="524" y="242" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">Safe</text>
+<text x="672" y="242" fill="#ac4709" font-size="17" font-weight="500" text-anchor="middle">HTTP 403</text>
+<rect x="20" y="261" width="720" height="42" fill="#eaf1fb" rx="10"/>
+<text x="108" y="289" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">审核故障</text>
+<text x="275" y="289" fill="#ac4709" font-size="17" font-weight="500" text-anchor="middle">503</text>
+<text x="393" y="289" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">0 次</text>
+<text x="524" y="289" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">—</text>
+<text x="672" y="289" fill="#ac4709" font-size="17" font-weight="500" text-anchor="middle">HTTP 503</text>
+<rect x="20" y="308" width="720" height="42" fill="#fff0df" rx="10"/>
+<text x="108" y="336" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">关闭字段规则</text>
+<text x="275" y="336" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">Safe</text>
+<text x="393" y="336" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">1 次</text>
+<text x="524" y="336" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">Safe</text>
+<text x="672" y="336" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">HTTP 200</text>
+<text x="28" y="388" fill="#ac4709" font-size="16" font-weight="600" text-anchor="start">橙色底纹表示客户端收到原邮箱。</text>
+</svg>

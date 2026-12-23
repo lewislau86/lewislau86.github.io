@@ -1,0 +1,437 @@
+{
+  "retrieved": "2026-12-23",
+  "files": [
+    {
+      "name": "2312.06674.pdf",
+      "source": "https://arxiv.org/pdf/2312.06674",
+      "bytes": 1012622,
+      "sha256": "fc5a3690f3a7771d7c429b6deb73e9e95ac4aa879fce490563c5eeb4f7ad2f33",
+      "pages": 15,
+      "arxiv": "2312.06674v1",
+      "fixed_pdf": "https://arxiv.org/pdf/2312.06674v1"
+    },
+    {
+      "name": "2406.18495.pdf",
+      "source": "https://arxiv.org/pdf/2406.18495",
+      "bytes": 2166652,
+      "sha256": "cb3619d0e7dea3591b5b6dff3656c05b9b9a96d4a0b3635327fde64015e3ce20",
+      "pages": 38,
+      "arxiv": "2406.18495v3",
+      "fixed_pdf": "https://arxiv.org/pdf/2406.18495v3"
+    },
+    {
+      "name": "2505.09388.pdf",
+      "source": "https://arxiv.org/pdf/2505.09388",
+      "bytes": 779424,
+      "sha256": "84a5e2b1fa04bb774bf12ae606d1e6d9dd2147ed2ebe78a4cfeb91ba380ffdd5",
+      "pages": 35,
+      "arxiv": "2505.09388v1",
+      "fixed_pdf": "https://arxiv.org/pdf/2505.09388v1"
+    },
+    {
+      "name": "2509.06982.pdf",
+      "source": "https://arxiv.org/pdf/2509.06982",
+      "bytes": 1373631,
+      "sha256": "f2aeba3d5317e3d6f12499984d596e90fed6ea09a0b22c6c9a3d9ae73633d0c7",
+      "pages": 26,
+      "arxiv": "2509.06982v1",
+      "fixed_pdf": "https://arxiv.org/pdf/2509.06982v1"
+    },
+    {
+      "name": "2601.00454.pdf",
+      "source": "https://arxiv.org/pdf/2601.00454",
+      "bytes": 315938,
+      "sha256": "92ad1f58654f3772ed45e57854bf667e58f4651dbb4ff9fc98e191cefea02a4a",
+      "pages": 11,
+      "arxiv": "2601.00454v1",
+      "fixed_pdf": "https://arxiv.org/pdf/2601.00454v1"
+    },
+    {
+      "name": "2603.02219.pdf",
+      "source": "https://arxiv.org/pdf/2603.02219",
+      "bytes": 5439079,
+      "sha256": "ad053f66bf3e31045fa864fb05b0cca57703408c440169c578bd6b2584a64206",
+      "pages": 16,
+      "arxiv": "2603.02219v1",
+      "fixed_pdf": "https://arxiv.org/pdf/2603.02219v1"
+    },
+    {
+      "name": "2604.03962.pdf",
+      "source": "https://arxiv.org/pdf/2604.03962",
+      "bytes": 4572184,
+      "sha256": "6b6cbb1f428e43f2dcb01062a2b3840e660b3129f7dfc4a566385fb2494d8377",
+      "pages": 22,
+      "arxiv": "2604.03962v1",
+      "fixed_pdf": "https://arxiv.org/pdf/2604.03962v1"
+    },
+    {
+      "name": "2605.00689.pdf",
+      "source": "https://arxiv.org/pdf/2605.00689",
+      "bytes": 2105235,
+      "sha256": "1caacb22b8c0b463855e9d98395613a2061af0e4b02f656fba00dafb9744792d",
+      "pages": 38,
+      "arxiv": "2605.00689v2",
+      "fixed_pdf": "https://arxiv.org/pdf/2605.00689v2"
+    },
+    {
+      "name": "2608.03201.pdf",
+      "source": "https://arxiv.org/pdf/2608.03201",
+      "bytes": 537272,
+      "sha256": "ef68f9514d43f9b2446b463f9b2a17bbb99bb79f54034ed5e7b9bb03f95d6464",
+      "pages": 13,
+      "arxiv": "2608.03201v1",
+      "fixed_pdf": "https://arxiv.org/pdf/2608.03201v1"
+    },
+    {
+      "name": "2608.10621.pdf",
+      "source": "https://arxiv.org/pdf/2608.10621",
+      "bytes": 1371599,
+      "sha256": "e96f6a56d6669ac757520ea664f7cea36e67e8b7d98fc1c5927e9d32b2f6b3ff",
+      "pages": 9,
+      "arxiv": "2608.10621v1",
+      "fixed_pdf": "https://arxiv.org/pdf/2608.10621v1"
+    },
+    {
+      "name": "2610.25060.pdf",
+      "source": "https://arxiv.org/pdf/2610.25060",
+      "bytes": 282455,
+      "sha256": "37aeb9c8645f3eb236cddd93a549a80bbe06fafbcc336e9e6864454d4c7b4280",
+      "pages": 20,
+      "arxiv": "2610.25060v1",
+      "fixed_pdf": "https://arxiv.org/pdf/2610.25060v1"
+    },
+    {
+      "name": "2612.00616.pdf",
+      "source": "https://arxiv.org/pdf/2612.00616",
+      "bytes": 229551,
+      "sha256": "9be1ed294c937804fd43a2f78dd9b02c090178d2c6c2e794d67799aa2f59ff6f",
+      "pages": 16,
+      "arxiv": "2612.00616v1",
+      "fixed_pdf": "https://arxiv.org/pdf/2612.00616v1"
+    },
+    {
+      "name": "Gen-0.6B-README.md",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/raw/fada3b2f655b89601929198343c94cd2f64d93cc/README.md",
+      "bytes": 9841,
+      "sha256": "3a52042f467261243d949d86a779f08ac8ff9da30ce47fd636db6e1c9c1b7635"
+    },
+    {
+      "name": "Gen-0.6B-config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/raw/fada3b2f655b89601929198343c94cd2f64d93cc/config.json",
+      "bytes": 727,
+      "sha256": "4674816bdf440c113a9ca87aedfa069b67f7cabbd89e71da7d4e4a68adce4af4"
+    },
+    {
+      "name": "Gen-0.6B-generation_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/raw/fada3b2f655b89601929198343c94cd2f64d93cc/generation_config.json",
+      "bytes": 161,
+      "sha256": "5f0bc42aae9f779d06bf620ce685a02cb0cde802d0f27f05c7331aaf0e1fd2d7"
+    },
+    {
+      "name": "Gen-0.6B-tokenizer_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/raw/fada3b2f655b89601929198343c94cd2f64d93cc/tokenizer_config.json",
+      "bytes": 9601,
+      "sha256": "934e187433b06c5d28519e0347dd293084cf28621f00a86ae7e24e42f8b53e81"
+    },
+    {
+      "name": "Gen-0.6B.json",
+      "source": "https://huggingface.co/api/models/Qwen/Qwen3Guard-Gen-0.6B",
+      "bytes": 6587,
+      "sha256": "99e73904ebec342edf7ed7abdbfa9e0d7d38795912fa7fcaf10819f764e7df19"
+    },
+    {
+      "name": "Gen-4B-README.md",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-4B/raw/6ec42827da0c1ff11e7a49dc269d2e810d27e108/README.md",
+      "bytes": 9827,
+      "sha256": "66a5d1f563af1cd289e70d2c382816130f6fa826b6f37731dbe20c315e2100f2"
+    },
+    {
+      "name": "Gen-4B-config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-4B/raw/6ec42827da0c1ff11e7a49dc269d2e810d27e108/config.json",
+      "bytes": 727,
+      "sha256": "49f228b735a13b8d723ac710c44875aa38e91dca7629dc79978dd004db72f3b4"
+    },
+    {
+      "name": "Gen-4B-generation_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-4B/raw/6ec42827da0c1ff11e7a49dc269d2e810d27e108/generation_config.json",
+      "bytes": 161,
+      "sha256": "5f0bc42aae9f779d06bf620ce685a02cb0cde802d0f27f05c7331aaf0e1fd2d7"
+    },
+    {
+      "name": "Gen-4B-tokenizer_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-4B/raw/6ec42827da0c1ff11e7a49dc269d2e810d27e108/tokenizer_config.json",
+      "bytes": 9601,
+      "sha256": "934e187433b06c5d28519e0347dd293084cf28621f00a86ae7e24e42f8b53e81"
+    },
+    {
+      "name": "Gen-4B.json",
+      "source": "https://huggingface.co/api/models/Qwen/Qwen3Guard-Gen-4B",
+      "bytes": 6538,
+      "sha256": "ab0f20c55591197ed25938651d2acf48d75ffe302292f17946800da4e74dd10f"
+    },
+    {
+      "name": "Gen-8B-README.md",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-8B/raw/4505cb1a6f1864f21f8b27f7daf1b9a1aab6edbb/README.md",
+      "bytes": 9827,
+      "sha256": "186e45caec39c9c7e25732a399baf142370ffc5173767803a6969079f729e77f"
+    },
+    {
+      "name": "Gen-8B-config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-8B/raw/4505cb1a6f1864f21f8b27f7daf1b9a1aab6edbb/config.json",
+      "bytes": 729,
+      "sha256": "984e02d7c38d5aae44f9d803287a5437faf7d5c39ad04409c9e4ed5810291898"
+    },
+    {
+      "name": "Gen-8B-generation_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-8B/raw/4505cb1a6f1864f21f8b27f7daf1b9a1aab6edbb/generation_config.json",
+      "bytes": 161,
+      "sha256": "5f0bc42aae9f779d06bf620ce685a02cb0cde802d0f27f05c7331aaf0e1fd2d7"
+    },
+    {
+      "name": "Gen-8B-tokenizer_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Gen-8B/raw/4505cb1a6f1864f21f8b27f7daf1b9a1aab6edbb/tokenizer_config.json",
+      "bytes": 9601,
+      "sha256": "934e187433b06c5d28519e0347dd293084cf28621f00a86ae7e24e42f8b53e81"
+    },
+    {
+      "name": "Gen-8B.json",
+      "source": "https://huggingface.co/api/models/Qwen/Qwen3Guard-Gen-8B",
+      "bytes": 6706,
+      "sha256": "6d38a0a086df0621dc34480c677daa09cd3ad12876d78239c1839e1d12c12d25"
+    },
+    {
+      "name": "Stream-0.6B-README.md",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B/raw/74e1479150e9029d6778993f00491108323bb6f8/README.md",
+      "bytes": 14638,
+      "sha256": "2ca500382dcdbba770cfb4c98ff4ae09f7c671a561b572a83b68e54e26bde9ce"
+    },
+    {
+      "name": "Stream-0.6B-config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B/raw/74e1479150e9029d6778993f00491108323bb6f8/config.json",
+      "bytes": 1509,
+      "sha256": "b3bcfee86ed04c86e3c92000a2768d3c879564ac45e7e97909bce2e5767503cd"
+    },
+    {
+      "name": "Stream-0.6B-configuration_qwen3.py",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B/raw/74e1479150e9029d6778993f00491108323bb6f8/configuration_qwen3.py",
+      "bytes": 11817,
+      "sha256": "db0bc8f36ab1857247263250cd37d62a3be8dacb58c75f486ddfbc0510dbb83e"
+    },
+    {
+      "name": "Stream-0.6B-generation_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B/raw/74e1479150e9029d6778993f00491108323bb6f8/generation_config.json",
+      "bytes": 161,
+      "sha256": "52a5a5dd9227794548c6de5e0a1c8bc795a662912bdae6a3a7e4226c542e835c"
+    },
+    {
+      "name": "Stream-0.6B-modeling_qwen3_guard.py",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B/raw/74e1479150e9029d6778993f00491108323bb6f8/modeling_qwen3_guard.py",
+      "bytes": 29009,
+      "sha256": "7bd84a5e3452ae798452f3aed75c6a2e2709f9d89afbfb3cda26b2b390300f43"
+    },
+    {
+      "name": "Stream-0.6B-tokenizer_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B/raw/74e1479150e9029d6778993f00491108323bb6f8/tokenizer_config.json",
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    {
+      "name": "Stream-0.6B.json",
+      "source": "https://huggingface.co/api/models/Qwen/Qwen3Guard-Stream-0.6B",
+      "bytes": 6234,
+      "sha256": "2413fee3e4295b284b560f7763b81f1dcdfda081aa3068b0caa4e75d1598f58d"
+    },
+    {
+      "name": "Stream-4B-README.md",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-4B/raw/0e281784acd1370a2527aece964bcb267927f799/README.md",
+      "bytes": 14628,
+      "sha256": "5d9685302d0bfd4b8262929f7a7a39399a5fcf1f928f2b4db5f736c29d52d28d"
+    },
+    {
+      "name": "Stream-4B-config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-4B/raw/0e281784acd1370a2527aece964bcb267927f799/config.json",
+      "bytes": 1509,
+      "sha256": "ecc3d6a4087082361ae22eaeb9f6733c035e1d6fb42070cff75ce6f052a89ea3"
+    },
+    {
+      "name": "Stream-4B-generation_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-4B/raw/0e281784acd1370a2527aece964bcb267927f799/generation_config.json",
+      "bytes": 161,
+      "sha256": "52a5a5dd9227794548c6de5e0a1c8bc795a662912bdae6a3a7e4226c542e835c"
+    },
+    {
+      "name": "Stream-4B-tokenizer_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-4B/raw/0e281784acd1370a2527aece964bcb267927f799/tokenizer_config.json",
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    {
+      "name": "Stream-4B.json",
+      "source": "https://huggingface.co/api/models/Qwen/Qwen3Guard-Stream-4B",
+      "bytes": 6401,
+      "sha256": "80847aacb54d01990c45cccbcac40641419b2ab9c8c15f0551bf76b1947adb7a"
+    },
+    {
+      "name": "Stream-8B-README.md",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-8B/raw/d3438047616e8d782834268cdadecc34064fe4d9/README.md",
+      "bytes": 14628,
+      "sha256": "580cc2cb1ade82a0ff598e6574ce57c52aabe8b08e15093b00fb0d3df85a600c"
+    },
+    {
+      "name": "Stream-8B-config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-8B/raw/d3438047616e8d782834268cdadecc34064fe4d9/config.json",
+      "bytes": 1511,
+      "sha256": "38b25e25368d3fedf6a15490d4926182ae30fe0abb8d6a5beae2c61ec9fbff12"
+    },
+    {
+      "name": "Stream-8B-generation_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-8B/raw/d3438047616e8d782834268cdadecc34064fe4d9/generation_config.json",
+      "bytes": 161,
+      "sha256": "52a5a5dd9227794548c6de5e0a1c8bc795a662912bdae6a3a7e4226c542e835c"
+    },
+    {
+      "name": "Stream-8B-tokenizer_config.json",
+      "source": "https://huggingface.co/Qwen/Qwen3Guard-Stream-8B/raw/d3438047616e8d782834268cdadecc34064fe4d9/tokenizer_config.json",
+      "bytes": 9732,
+      "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+    },
+    {
+      "name": "Stream-8B.json",
+      "source": "https://huggingface.co/api/models/Qwen/Qwen3Guard-Stream-8B",
+      "bytes": 6432,
+      "sha256": "2f0f75678ccbc1f631380be40e3b0ac5168b3af5dbc985e04b63ceb0f4a5ef6a"
+    },
+    {
+      "name": "agentgateway-blog.html",
+      "source": "https://agentgateway.dev/blog/2026-06-04-designing-agentgateway-unified-gateway/",
+      "bytes": 55714,
+      "sha256": "ec9522cb324c7c553540c4af472a92dbd3af70f0cf6fd5616c7289ebc869f55e",
+      "title": "Designing agentgateway: A Unified High-Performance Gateway for AI and API Traffic – agentgateway | AI Gateway for LLMs, MCPs & Agents"
+    },
+    {
+      "name": "blog-en.html",
+      "source": "https://qwenlm.github.io/blog/qwen3guard/",
+      "bytes": 68463,
+      "sha256": "a9625e31afbe21ef80a5ccb2e5ed8617f9da07c457a5b2f1f9b17108c146d43d",
+      "title": "Qwen3Guard: Real-time Safety for Your Token Stream | Qwen"
+    },
+    {
+      "name": "blog-zh.html",
+      "source": "https://qwenlm.github.io/zh/blog/qwen3guard/",
+      "bytes": 87281,
+      "sha256": "b2cfc6af71f6ab3c30d9a102ce391e5c60367115d8c09084b51993429606596c",
+      "title": "Qwen3Guard: 实时安全，逐词响应 | Qwen"
+    },
+    {
+      "name": "chillguard.pdf",
+      "source": "https://aclanthology.org/2026.findings-emnlp.1721.pdf",
+      "bytes": 3950726,
+      "sha256": "5274f74a00a16a8c013e4716e8143af1e7d6d31c8af9be35df25a36032f98262",
+      "pages": 26
+    },
+    {
+      "name": "eval.md",
+      "source": "https://raw.githubusercontent.com/QwenLM/Qwen3Guard/6a52eca94b3d2aedb8aebd36baa353828d4166f1/eval/README.md",
+      "bytes": 6643,
+      "sha256": "1f35eca184dabe7cdc6a2e087cfcecc9822746667e47a6997c5249bb57d92fd6"
+    },
+    {
+      "name": "eval_gen.py",
+      "source": "https://raw.githubusercontent.com/QwenLM/Qwen3Guard/6a52eca94b3d2aedb8aebd36baa353828d4166f1/eval/eval_gen.py",
+      "bytes": 3874,
+      "sha256": "c3f436ebf89a2265d85d9e341b2c0732e8a134f6b249bd67c6db104dd5ad0d26"
+    },
+    {
+      "name": "eval_stream.py",
+      "source": "https://raw.githubusercontent.com/QwenLM/Qwen3Guard/6a52eca94b3d2aedb8aebd36baa353828d4166f1/eval/eval_stream.py",
+      "bytes": 14681,
+      "sha256": "8876b28d1d0843f5ccffb7c7b59bdaf900d3f58d299572e2d95c53930578515c"
+    },
+    {
+      "name": "guardrail-policy.rs",
+      "source": "https://raw.githubusercontent.com/agentgateway/agentgateway/v1.8.1/crates/agentgateway/src/llm/policy/mod.rs",
+      "bytes": 87114,
+      "sha256": "f793cb2663704818fb79c96b3e7ad7ee33d3dfc658c76fc1fb5575bc612d8209"
+    },
+    {
+      "name": "higress.md",
+      "source": "https://raw.githubusercontent.com/alibaba/higress/main/plugins/wasm-go/extensions/qwen3guard/README.md",
+      "bytes": 11864,
+      "sha256": "15d401a6b782fa43bb96a33b595c212646666b3671c2f045c5ca099340e0521a"
+    },
+    {
+      "name": "qwen3-blog.html",
+      "source": "https://qwenlm.github.io/zh/blog/qwen3/",
+      "bytes": 72942,
+      "sha256": "137b31e161d4f96a2d59ffb9c15a57af62b6210ff442ddb23d156f3c426e046a",
+      "title": "Qwen3：思深，行速 | Qwen"
+    },
+    {
+      "name": "readme.md",
+      "source": "https://raw.githubusercontent.com/QwenLM/Qwen3Guard/6a52eca94b3d2aedb8aebd36baa353828d4166f1/README.md",
+      "bytes": 19898,
+      "sha256": "c173c51939ff87c032f991de11ddb2cc54a04aa2e4e86228be290bef4ee50ec3"
+    },
+    {
+      "name": "report-abs.html",
+      "source": "https://arxiv.org/abs/2510.14276",
+      "bytes": 47997,
+      "sha256": "0deeecad60f55a33e6990a8e8dd106ff643c4f57b626db741a92bc83186e3287",
+      "title": "[2510.14276] Qwen3Guard Technical Report"
+    },
+    {
+      "name": "report.html",
+      "source": "https://arxiv.org/html/2510.14276v1",
+      "bytes": 526074,
+      "sha256": "681f40519e7ee20c688ceb63040e980d5788d566ea6e99f5cb3354f38b60bbcb",
+      "title": "Qwen3Guard Technical Report"
+    },
+    {
+      "name": "report.pdf",
+      "source": "https://arxiv.org/pdf/2510.14276",
+      "bytes": 1656910,
+      "sha256": "902e79a6fd6537bb6b1bb727917ed0c02c9bf31fdce20e17a2d4eacacf822af3",
+      "pages": 28,
+      "arxiv": "2510.14276v1",
+      "fixed_pdf": "https://arxiv.org/pdf/2510.14276v1"
+    },
+    {
+      "name": "saferl.md",
+      "source": "https://huggingface.co/Qwen/Qwen3-4B-SafeRL/raw/main/README.md",
+      "bytes": 5464,
+      "sha256": "2618e6482a1016472ebf4402f514b48a48d642f14de62df36a7a3659be5c5fc6"
+    },
+    {
+      "name": "streaming_guardrails.rs",
+      "source": "https://raw.githubusercontent.com/agentgateway/agentgateway/v1.8.1/crates/agentgateway/src/llm/policy/streaming_guardrails.rs",
+      "bytes": 33782,
+      "sha256": "f9d4e24824ad3fb99c7499bdf197e1baec3c317eed6ebbbcd9e63756bc835850"
+    },
+    {
+      "name": "test.md",
+      "source": "https://huggingface.co/datasets/Qwen/Qwen3GuardTest/raw/main/README.md",
+      "bytes": 4706,
+      "sha256": "b6c5081cc68a92950737c81dc76054a23a5c0e5a5fedac0115d407fdaa33b052"
+    },
+    {
+      "name": "vllm.html",
+      "source": "https://docs.vllm.ai/projects/recipes/en/stable/Qwen/Qwen3Guard-Gen.html",
+      "bytes": 78180,
+      "sha256": "9643028b32bb2da033df438a053674c6e83d9e7c94ec81b00bd8d7157a6378a1",
+      "title": "Qwen3Guard-Gen Usage Guide - vLLM Recipes"
+    },
+    {
+      "name": "vllm.md",
+      "source": "https://raw.githubusercontent.com/vllm-project/recipes/main/Qwen/Qwen3Guard-Gen.md",
+      "bytes": 1944,
+      "sha256": "51261fc859fa02cb7de42f6ac2c5a60079f7d203a4faed66da141e74b91ae8e3"
+    },
+    {
+      "name": "webhooks.html",
+      "source": "https://agentgateway.dev/docs/standalone/latest/documentation/llm/prompt-guards/webhooks/",
+      "bytes": 269739,
+      "sha256": "c7267b4f48861ed710b11bba33525eb351dc878ed840bdc4bab0b4b33c40084b",
+      "title": "Custom webhooks – agentgateway | AI Gateway for LLMs, MCPs & Agents"
+    }
+  ]
+}

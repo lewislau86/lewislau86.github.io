@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 291" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="792" height="291" rx="16" fill="#f5f9ff"/>
+<text x="28" y="40" fill="#163557" font-weight="700" font-size="23">在观察中止时保留未知项</text>
+<rect x="24" y="59" width="744" height="49" rx="7" fill="#18385d"/>
+<text x="66.0" text-anchor="middle" y="90" font-size="18" fill="#fff">分支</text>
+<text x="306.0" text-anchor="middle" y="90" font-size="18" fill="#fff">事件</text>
+<text x="636.0" text-anchor="middle" y="90" font-size="18" fill="#fff">可确认的状态</text>
+<rect x="24" y="114" width="744" height="49" rx="7" fill="#dfedf9"/>
+<text x="66.0" text-anchor="middle" y="145" font-size="18" fill="#143956">否决</text>
+<text x="306.0" text-anchor="middle" y="145" font-size="18" fill="#125858">提出外发 → 撤回建议 → 运行已结束</text>
+<text x="636.0" text-anchor="middle" y="145" font-size="18" fill="#125858">完整本地记录中未提交</text>
+<rect x="24" y="169" width="744" height="49" rx="7" fill="#def4ee"/>
+<text x="66.0" text-anchor="middle" y="200" font-size="18" fill="#143956">入队</text>
+<text x="306.0" text-anchor="middle" y="200" font-size="18" fill="#125858">提出外发 → 提交外发 → 观察中止</text>
+<text x="636.0" text-anchor="middle" y="200" font-size="18" fill="#125858">执行状态未知</text>
+<rect x="24" y="224" width="744" height="49" rx="7" fill="#dfedf9"/>
+<text x="66.0" text-anchor="middle" y="255" font-size="18" fill="#143956">回执</text>
+<text x="306.0" text-anchor="middle" y="255" font-size="15.2208" fill="#125858">提出外发 → 提交外发 → 本地执行回执 → 运行已结束</text>
+<text x="636.0" text-anchor="middle" y="255" font-size="18" fill="#125858">可确认本地模拟执行</text>
+</svg>

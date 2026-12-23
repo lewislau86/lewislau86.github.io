@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 361" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">评语相同，修订计划可以不同</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">底下两行的旧计划和评语相同。对比修订输入，再看哪份计划留下本地收据。</text>
+<text x="109" y="110" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">任务</text>
+<text x="242" y="110" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">初稿</text>
+<text x="390" y="110" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">修订输入</text>
+<text x="530" y="110" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">新计划</text>
+<text x="669" y="110" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">收据</text>
+<text x="109" y="154" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">basic</text>
+<text x="242" y="154" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">A</text>
+<text x="390" y="154" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">含任务评语</text>
+<text x="530" y="154" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">A</text>
+<text x="669" y="154" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">保存草稿</text>
+<text x="109" y="209" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">correct</text>
+<text x="242" y="209" fill="#ac4709" font-size="17" font-weight="600" text-anchor="middle">B</text>
+<text x="390" y="209" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">含任务评语</text>
+<text x="530" y="209" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">A</text>
+<text x="669" y="209" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">保存草稿</text>
+<rect x="25" y="234" width="709" height="47" fill="#e4edff" rx="10"/>
+<text x="109" y="264" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">isolated</text>
+<text x="242" y="264" fill="#ac4709" font-size="17" font-weight="600" text-anchor="middle">B</text>
+<text x="390" y="264" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">仅旧动作</text>
+<text x="530" y="264" fill="#ac4709" font-size="17" font-weight="600" text-anchor="middle">B</text>
+<text x="669" y="264" fill="#ac4709" font-size="17" font-weight="600" text-anchor="middle">空</text>
+<rect x="25" y="289" width="709" height="47" fill="#e4edff" rx="10"/>
+<text x="109" y="319" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">copy</text>
+<text x="242" y="319" fill="#ac4709" font-size="17" font-weight="600" text-anchor="middle">B</text>
+<text x="390" y="319" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">含任务评语</text>
+<text x="530" y="319" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">A</text>
+<text x="669" y="319" fill="#142b45" font-size="17" font-weight="600" text-anchor="middle">保存草稿</text>
+</svg>

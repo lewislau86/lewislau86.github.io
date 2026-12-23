@@ -1,0 +1,163 @@
+{
+  "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+  "versions": {
+    "torch": "2.15.0"
+  },
+  "dtype": "torch.float32",
+  "results": [
+    {
+      "size": 64,
+      "build_ms": 303.151,
+      "kv_bytes": 14680064,
+      "misses": {
+        "tenant": true,
+        "session": true,
+        "revision": true,
+        "template": true,
+        "changed_token": true,
+        "invalidated": true
+      },
+      "hits": [
+        {
+          "width": 437,
+          "prefill_ms": 655.66,
+          "generated": [
+            73037,
+            25,
+            22291,
+            198,
+            20970,
+            25,
+            2240,
+            198,
+            3945,
+            35414,
+            25,
+            2308
+          ]
+        },
+        {
+          "width": 435,
+          "prefill_ms": 535.517,
+          "generated": [
+            73037,
+            25,
+            22291,
+            198,
+            20970,
+            25,
+            2240,
+            198,
+            3945,
+            35414,
+            25,
+            2308
+          ]
+        }
+      ]
+    },
+    {
+      "size": 160,
+      "build_ms": 338.247,
+      "kv_bytes": 36700160,
+      "misses": {
+        "tenant": true,
+        "session": true,
+        "revision": true,
+        "template": true,
+        "changed_token": true,
+        "invalidated": true
+      },
+      "hits": [
+        {
+          "width": 437,
+          "prefill_ms": 446.866,
+          "generated": [
+            73037,
+            25,
+            22291,
+            198,
+            20970,
+            25,
+            2240,
+            198,
+            3945,
+            35414,
+            25,
+            2308
+          ]
+        },
+        {
+          "width": 435,
+          "prefill_ms": 486.439,
+          "generated": [
+            73037,
+            25,
+            22291,
+            198,
+            20970,
+            25,
+            2240,
+            198,
+            3945,
+            35414,
+            25,
+            2308
+          ]
+        }
+      ]
+    },
+    {
+      "size": 310,
+      "build_ms": 550.15,
+      "kv_bytes": 71106560,
+      "misses": {
+        "tenant": true,
+        "session": true,
+        "revision": true,
+        "template": true,
+        "changed_token": true,
+        "invalidated": true
+      },
+      "hits": [
+        {
+          "width": 437,
+          "prefill_ms": 330.063,
+          "generated": [
+            73037,
+            25,
+            22291,
+            198,
+            20970,
+            25,
+            2240,
+            198,
+            3945,
+            35414,
+            25,
+            2308
+          ]
+        },
+        {
+          "width": 435,
+          "prefill_ms": 289.842,
+          "generated": [
+            73037,
+            25,
+            22291,
+            198,
+            20970,
+            25,
+            2240,
+            198,
+            3945,
+            35414,
+            25,
+            2308
+          ]
+        }
+      ]
+    }
+  ],
+  "peak_rss_bytes": 5056135168
+}

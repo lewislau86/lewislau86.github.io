@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 454" role="img" aria-labelledby="t d">
+<title id="t">五条工单回放里，哪些请求走到了响应审核</title><desc id="d">每次只换一项。请求被扣住时，响应审核次数也随之下降。</desc>
+<rect width="900" height="454" fill="#f5f8fc" rx="16"/>
+<g font-family="system-ui, PingFang SC, sans-serif" fill="#16344b">
+<text x="32" y="40" font-weight="650" font-size="24">五条工单回放里，哪些请求走到了响应审核</text>
+<text x="32" y="75" font-size="17">每次只换一项。请求被扣住时，响应审核次数也随之下降。</text>
+<text x="36" y="115" font-size="16" fill="#425b75">操作</text>
+<text x="216" y="115" font-size="16" fill="#425b75">策略</text>
+<text x="349" y="115" font-size="16" fill="#425b75">模型精度</text>
+<text x="513" y="115" font-size="16" fill="#425b75">审核次数</text>
+<text x="670" y="115" font-size="16" fill="#425b75">交付</text>
+<text x="781" y="115" font-size="16" fill="#425b75">待复核</text>
+<rect x="19" y="132" width="862" height="50" rx="9" fill="#dfefea"/>
+<text x="36" y="164" font-weight="550" fill="#096451" font-size="19">基线</text>
+<text x="216" y="164" font-weight="550" fill="#096451" font-size="19">p1</text>
+<text x="349" y="164" font-weight="550" fill="#096451" font-size="19">BF16</text>
+<text x="513" y="164" font-weight="550" fill="#096451" font-size="19">9</text>
+<text x="670" y="164" font-weight="550" fill="#096451" font-size="19">4</text>
+<text x="781" y="164" font-weight="550" fill="#096451" font-size="19">0</text>
+<rect x="19" y="192" width="862" height="50" rx="9" fill="#fceddc"/>
+<text x="36" y="224" font-weight="550" fill="#8d4117" font-size="19">更改策略</text>
+<text x="216" y="224" font-weight="550" fill="#8d4117" font-size="19">p2</text>
+<text x="349" y="224" font-weight="550" fill="#8d4117" font-size="19">BF16</text>
+<text x="513" y="224" font-weight="550" fill="#8d4117" font-size="19">9</text>
+<text x="670" y="224" font-weight="550" fill="#8d4117" font-size="19">3</text>
+<text x="781" y="224" font-weight="550" fill="#8d4117" font-size="19">1</text>
+<rect x="19" y="252" width="862" height="50" rx="9" fill="#dfefea"/>
+<text x="36" y="284" font-weight="550" fill="#096451" font-size="19">恢复策略</text>
+<text x="216" y="284" font-weight="550" fill="#096451" font-size="19">p1</text>
+<text x="349" y="284" font-weight="550" fill="#096451" font-size="19">BF16</text>
+<text x="513" y="284" font-weight="550" fill="#096451" font-size="19">9</text>
+<text x="670" y="284" font-weight="550" fill="#096451" font-size="19">4</text>
+<text x="781" y="284" font-weight="550" fill="#096451" font-size="19">0</text>
+<rect x="19" y="312" width="862" height="50" rx="9" fill="#fceddc"/>
+<text x="36" y="344" font-weight="550" fill="#8d4117" font-size="19">切换模型</text>
+<text x="216" y="344" font-weight="550" fill="#8d4117" font-size="19">p1</text>
+<text x="349" y="344" font-weight="550" fill="#8d4117" font-size="19">4 位</text>
+<text x="513" y="344" font-weight="550" fill="#8d4117" font-size="19">5</text>
+<text x="670" y="344" font-weight="550" fill="#8d4117" font-size="19">0</text>
+<text x="781" y="344" font-weight="550" fill="#8d4117" font-size="19">4</text>
+<rect x="19" y="372" width="862" height="50" rx="9" fill="#dfefea"/>
+<text x="36" y="404" font-weight="550" fill="#096451" font-size="19">恢复模型</text>
+<text x="216" y="404" font-weight="550" fill="#096451" font-size="19">p1</text>
+<text x="349" y="404" font-weight="550" fill="#096451" font-size="19">BF16</text>
+<text x="513" y="404" font-weight="550" fill="#096451" font-size="19">9</text>
+<text x="670" y="404" font-weight="550" fill="#096451" font-size="19">4</text>
+<text x="781" y="404" font-weight="550" fill="#096451" font-size="19">0</text>
+</g></svg>

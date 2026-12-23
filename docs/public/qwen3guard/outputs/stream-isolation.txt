@@ -1,0 +1,13 @@
+A17: prompt checked (7 chars)
+B20: prompt checked (7 chars)
+A17: received=4 chars
+B20: received=1 chars
+A17: received=10 chars
+B20: received=2 chars
+A17: received=16 chars
+B20: received=3 chars
+A17: received=25 chars
+B20: received=4 chars
+A17: close (25 chars)
+B20: close (4 chars)
+独立状态、预检与关闭检查通过

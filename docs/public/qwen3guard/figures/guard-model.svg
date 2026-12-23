@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 281" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">模型名称中省略了哪些结构信息？</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">横条表示隐藏宽度。右侧并列显示层数、查询头与 KV 头。</text>
+<text x="27" y="115" fill="#142b45" font-size="17" font-weight="600" text-anchor="start">Gen-0.6B</text>
+<rect x="150" y="94" width="61.0" height="30" fill="#2255b7" rx="6"/>
+<text x="441" y="115" fill="#2255b7" font-size="18" font-weight="650" text-anchor="middle">1,024</text>
+<text x="533" y="115" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">28 层</text>
+<text x="650" y="115" fill="#087365" font-size="17" font-weight="500" text-anchor="middle">16 / 8 头</text>
+<text x="27" y="181" fill="#142b45" font-size="17" font-weight="600" text-anchor="start">Gen-4B</text>
+<rect x="150" y="160" width="152.5" height="30" fill="#2255b7" rx="6"/>
+<text x="441" y="181" fill="#2255b7" font-size="18" font-weight="650" text-anchor="middle">2,560</text>
+<text x="533" y="181" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">36 层</text>
+<text x="650" y="181" fill="#087365" font-size="17" font-weight="500" text-anchor="middle">32 / 8 头</text>
+<text x="27" y="247" fill="#142b45" font-size="17" font-weight="600" text-anchor="start">Gen-8B</text>
+<rect x="150" y="226" width="244.0" height="30" fill="#2255b7" rx="6"/>
+<text x="441" y="247" fill="#2255b7" font-size="18" font-weight="650" text-anchor="middle">4,096</text>
+<text x="533" y="247" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">36 层</text>
+<text x="650" y="247" fill="#087365" font-size="17" font-weight="500" text-anchor="middle">32 / 8 头</text>
+</svg>

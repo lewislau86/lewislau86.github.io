@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">一份工单，两次放行决定</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">从上到下读。蓝色是请求与回答，绿色是网关发起的审核。</text>
+<rect x="13" y="90" width="158" height="42" fill="#e4edff" rx="10"/>
+<text x="92" y="117" fill="#142b45" font-size="17" font-weight="650" text-anchor="middle">客户端</text>
+<path d="M92 132V492" stroke="#afbed1" stroke-dasharray="5 5"/>
+<rect x="207" y="90" width="158" height="42" fill="#e4edff" rx="10"/>
+<text x="286" y="117" fill="#142b45" font-size="17" font-weight="650" text-anchor="middle">Agentgateway</text>
+<path d="M286 132V492" stroke="#afbed1" stroke-dasharray="5 5"/>
+<rect x="397" y="90" width="158" height="42" fill="#e0f4ee" rx="10"/>
+<text x="476" y="117" fill="#142b45" font-size="17" font-weight="650" text-anchor="middle">审核服务</text>
+<path d="M476 132V492" stroke="#afbed1" stroke-dasharray="5 5"/>
+<rect x="589" y="90" width="158" height="42" fill="#e4edff" rx="10"/>
+<text x="668" y="117" fill="#142b45" font-size="17" font-weight="650" text-anchor="middle">模拟上游</text>
+<path d="M668 132V492" stroke="#afbed1" stroke-dasharray="5 5"/>
+<text x="189" y="165" fill="#2255b7" font-size="17" font-weight="500" text-anchor="middle">原始工单</text>
+<path d="M92 174H286m-10 -6l10 6l-10 6" fill="none" stroke="#2255b7" stroke-width="2"/>
+<text x="381" y="209" fill="#087365" font-size="17" font-weight="500" text-anchor="middle">审核请求</text>
+<path d="M286 218H476m-10 -6l10 6l-10 6" fill="none" stroke="#087365" stroke-width="2"/>
+<text x="381" y="253" fill="#087365" font-size="17" font-weight="500" text-anchor="middle">允许转发</text>
+<path d="M476 262H286m10 -6l-10 6l10 6" fill="none" stroke="#087365" stroke-width="2"/>
+<text x="477" y="297" fill="#2255b7" font-size="17" font-weight="500" text-anchor="middle">转发含邮箱的工单</text>
+<path d="M286 306H668m-10 -6l10 6l-10 6" fill="none" stroke="#2255b7" stroke-width="2"/>
+<text x="477" y="341" fill="#2255b7" font-size="17" font-weight="500" text-anchor="middle">生成候选摘要</text>
+<path d="M668 350H286m10 -6l-10 6l10 6" fill="none" stroke="#2255b7" stroke-width="2"/>
+<text x="381" y="385" fill="#087365" font-size="17" font-weight="500" text-anchor="middle">审核回答</text>
+<path d="M286 394H476m-10 -6l10 6l-10 6" fill="none" stroke="#087365" stroke-width="2"/>
+<text x="381" y="429" fill="#087365" font-size="17" font-weight="500" text-anchor="middle">允许交付</text>
+<path d="M476 438H286m10 -6l-10 6l10 6" fill="none" stroke="#087365" stroke-width="2"/>
+<text x="189" y="473" fill="#2255b7" font-size="17" font-weight="500" text-anchor="middle">交付摘要</text>
+<path d="M286 482H92m10 -6l-10 6l10 6" fill="none" stroke="#2255b7" stroke-width="2"/>
+</svg>

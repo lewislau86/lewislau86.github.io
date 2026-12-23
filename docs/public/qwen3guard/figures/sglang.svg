@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" fill="#f9fbff" rx="14"/>
+<text x="24" y="37" font-size="23" font-weight="700" text-anchor="start" fill="#142b45">同一份历史，复用范围取决于请求顺序</text>
+<text x="24" y="69" font-size="16" font-weight="500" text-anchor="start" fill="#485f76">用本地分词结果说明前缀共享的候选范围。SGLang 实际命中还受配置和驱逐影响。</text>
+<rect x="32" y="153" width="246.0" height="72" rx="6" fill="#d6f2eb"/>
+<text x="155" y="196" font-size="19" font-weight="650" text-anchor="middle" fill="#087365">公共前缀 · 310 个</text>
+<path d="M278 189H368V128H465M368 189V250H465" stroke="#71849b" stroke-width="2.5" fill="none"/>
+<rect x="465" y="92" width="262.0" height="72" rx="6" fill="#dce8ff"/>
+<text x="596" y="135" font-size="19" font-weight="650" text-anchor="middle" fill="#2255b7">否决后缀 · 127 个</text>
+<rect x="465" y="214" width="262.0" height="72" rx="6" fill="#dce8ff"/>
+<text x="596" y="257" font-size="19" font-weight="650" text-anchor="middle" fill="#2255b7">采纳后缀 · 125 个</text>
+</svg>

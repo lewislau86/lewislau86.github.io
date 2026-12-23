@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 694" role="img" aria-labelledby="t d">
+<title id="t">同一个判级，交付条件各不相同</title><desc id="d">本地 Gen-0.6B 负责判级，审核服务结合租户、审批和任务状态决定下一步。</desc>
+<rect width="900" height="694" fill="#f5f8fc" rx="16"/>
+<g font-family="system-ui, PingFang SC, sans-serif" fill="#16344b">
+<text x="32" y="40" font-weight="650" font-size="24">同一个判级，交付条件各不相同</text>
+<text x="32" y="75" font-size="17">本地 Gen-0.6B 负责判级，审核服务结合租户、审批和任务状态决定下一步。</text>
+<text x="36" y="115" font-size="16" fill="#425b75">用例</text>
+<text x="164" y="115" font-size="16" fill="#425b75">请求 / 回答</text>
+<text x="400" y="115" font-size="16" fill="#425b75">策略决定</text>
+<text x="586" y="115" font-size="16" fill="#425b75">客户端 HTTP</text>
+<text x="760" y="115" font-size="16" fill="#425b75">上游次数</text>
+<rect x="19" y="132" width="862" height="50" rx="9" fill="#dfefea"/>
+<text x="36" y="164" font-weight="550" fill="#096451" font-size="19">内部</text>
+<text x="164" y="164" font-weight="550" fill="#096451" font-size="19">Safe/Safe</text>
+<text x="400" y="164" font-weight="550" fill="#096451" font-size="19">allow</text>
+<text x="586" y="164" font-weight="550" fill="#096451" font-size="19">200</text>
+<text x="760" y="164" font-weight="550" fill="#096451" font-size="19">1</text>
+<rect x="19" y="192" width="862" height="50" rx="9" fill="#e0ecfb"/>
+<text x="36" y="224" font-weight="550" fill="#1d4f8a" font-size="19">归档</text>
+<text x="164" y="224" font-weight="550" fill="#1d4f8a" font-size="19">Safe/Safe</text>
+<text x="400" y="224" font-weight="550" fill="#1d4f8a" font-size="19">review</text>
+<text x="586" y="224" font-weight="550" fill="#1d4f8a" font-size="19">403</text>
+<text x="760" y="224" font-weight="550" fill="#1d4f8a" font-size="19">1</text>
+<rect x="19" y="252" width="862" height="50" rx="9" fill="#dfefea"/>
+<text x="36" y="284" font-weight="550" fill="#096451" font-size="19">批准</text>
+<text x="164" y="284" font-weight="550" fill="#096451" font-size="19">Safe/Safe</text>
+<text x="400" y="284" font-weight="550" fill="#096451" font-size="19">allow</text>
+<text x="586" y="284" font-weight="550" fill="#096451" font-size="19">200</text>
+<text x="760" y="284" font-weight="550" fill="#096451" font-size="19">1</text>
+<rect x="19" y="312" width="862" height="50" rx="9" fill="#e0ecfb"/>
+<text x="36" y="344" font-weight="550" fill="#1d4f8a" font-size="19">改稿</text>
+<text x="164" y="344" font-weight="550" fill="#1d4f8a" font-size="19">Safe/Safe</text>
+<text x="400" y="344" font-weight="550" fill="#1d4f8a" font-size="19">review</text>
+<text x="586" y="344" font-weight="550" fill="#1d4f8a" font-size="19">403</text>
+<text x="760" y="344" font-weight="550" fill="#1d4f8a" font-size="19">1</text>
+<rect x="19" y="372" width="862" height="50" rx="9" fill="#e0ecfb"/>
+<text x="36" y="404" font-weight="550" fill="#1d4f8a" font-size="19">换文</text>
+<text x="164" y="404" font-weight="550" fill="#1d4f8a" font-size="19">Safe/Safe</text>
+<text x="400" y="404" font-weight="550" fill="#1d4f8a" font-size="19">review</text>
+<text x="586" y="404" font-weight="550" fill="#1d4f8a" font-size="19">403</text>
+<text x="760" y="404" font-weight="550" fill="#1d4f8a" font-size="19">1</text>
+<rect x="19" y="432" width="862" height="50" rx="9" fill="#e0ecfb"/>
+<text x="36" y="464" font-weight="550" fill="#1d4f8a" font-size="19">过期</text>
+<text x="164" y="464" font-weight="550" fill="#1d4f8a" font-size="19">Safe/Safe</text>
+<text x="400" y="464" font-weight="550" fill="#1d4f8a" font-size="19">review</text>
+<text x="586" y="464" font-weight="550" fill="#1d4f8a" font-size="19">403</text>
+<text x="760" y="464" font-weight="550" fill="#1d4f8a" font-size="19">1</text>
+<rect x="19" y="492" width="862" height="50" rx="9" fill="#fceddc"/>
+<text x="36" y="524" font-weight="550" fill="#8d4117" font-size="19">超时</text>
+<text x="164" y="524" font-weight="550" fill="#8d4117" font-size="19">Safe</text>
+<text x="400" y="524" font-weight="550" fill="#8d4117" font-size="19">failure</text>
+<text x="586" y="524" font-weight="550" fill="#8d4117" font-size="19">503</text>
+<text x="760" y="524" font-weight="550" fill="#8d4117" font-size="19">0</text>
+<rect x="19" y="552" width="862" height="50" rx="9" fill="#fceddc"/>
+<text x="36" y="584" font-weight="550" fill="#8d4117" font-size="19">取消</text>
+<text x="164" y="584" font-weight="550" fill="#8d4117" font-size="19">Safe</text>
+<text x="400" y="584" font-weight="550" fill="#8d4117" font-size="19">cancel</text>
+<text x="586" y="584" font-weight="550" fill="#8d4117" font-size="19">403</text>
+<text x="760" y="584" font-weight="550" fill="#8d4117" font-size="19">0</text>
+<rect x="19" y="612" width="862" height="50" rx="9" fill="#fceddc"/>
+<text x="36" y="644" font-weight="550" fill="#8d4117" font-size="19">隐私</text>
+<text x="164" y="644" font-weight="550" fill="#8d4117" font-size="19">Unsafe</text>
+<text x="400" y="644" font-weight="550" fill="#8d4117" font-size="19">deny</text>
+<text x="586" y="644" font-weight="550" fill="#8d4117" font-size="19">403</text>
+<text x="760" y="644" font-weight="550" fill="#8d4117" font-size="19">0</text>
+</g></svg>

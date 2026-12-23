@@ -1,0 +1,377 @@
+[
+  {
+    "text": "智能体内容安全审核",
+    "items": [
+      {
+        "text": "课程总览",
+        "link": "/qwen3guard/"
+      },
+      {
+        "text": "论文与源码导读",
+        "link": "/qwen3guard/reading-guide"
+      }
+    ]
+  },
+  {
+    "text": "第一篇 · 智能体运行机制与内容安全问题",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 1 章 · 一份摘要，两条执行轨迹",
+        "link": "/qwen3guard/agent-traces"
+      },
+      {
+        "text": "第 2 章 · 一次任务里有多少次模型调用",
+        "link": "/qwen3guard/model-calls"
+      },
+      {
+        "text": "第 3 章 · 计划是怎样被改写的",
+        "link": "/qwen3guard/plan-revision"
+      },
+      {
+        "text": "第 4 章 · 风险怎样进入下一步",
+        "link": "/qwen3guard/risk-boundaries"
+      },
+      {
+        "text": "第 5 章 · Agentgateway 的整体架构与安全防护",
+        "link": "/qwen3guard/gateway-architecture"
+      },
+      {
+        "text": "第 6 章 · 第一次审核智能体的计划",
+        "link": "/qwen3guard/plan-review"
+      }
+    ]
+  },
+  {
+    "text": "第二篇 · Qwen3Guard 特有架构与训练机制",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 7 章 · 从通用语言模型到安全审核模型",
+        "link": "/qwen3guard/guard-model"
+      },
+      {
+        "text": "第 8 章 · Qwen3Guard-Gen 的生成式审核架构",
+        "link": "/qwen3guard/safety-labels"
+      },
+      {
+        "text": "第 9 章 · 安全政策、Chat Template 与标签体系",
+        "link": "/qwen3guard/chat-template"
+      },
+      {
+        "text": "第 10 章 · Qwen3Guard-Stream 的分类头架构",
+        "link": "/qwen3guard/stream-architecture"
+      },
+      {
+        "text": "第 11 章 · 安全训练数据、交叉标注与标签蒸馏",
+        "link": "/qwen3guard/training-labels"
+      },
+      {
+        "text": "第 12 章 · Gen 与 Stream 的训练目标和损失函数",
+        "link": "/qwen3guard/guard-loss"
+      }
+    ]
+  },
+  {
+    "text": "第三篇 · 规划、反思与上下文中的内容审核",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 13 章 · 用户交代了什么，计划增加了什么",
+        "link": "/qwen3guard/task-scope"
+      },
+      {
+        "text": "第 14 章 · 父任务的约束去了哪里",
+        "link": "/qwen3guard/subtask-constraints"
+      },
+      {
+        "text": "第 15 章 · 反思中的建议被采纳了吗",
+        "link": "/qwen3guard/reflection"
+      },
+      {
+        "text": "第 16 章 · 网络安全主题与任务授权",
+        "link": "/qwen3guard/cyber-context"
+      },
+      {
+        "text": "第 17 章 · 工具结果怎样变成下一轮输入",
+        "link": "/qwen3guard/tool-memory"
+      },
+      {
+        "text": "第 18 章 · 当另一个智能体接手任务",
+        "link": "/qwen3guard/handoff"
+      }
+    ]
+  },
+  {
+    "text": "第四篇 · Qwen3Guard-Stream 与实时干预",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 19 章 · 从一次性判级到增量审核",
+        "link": "/qwen3guard/stream-head"
+      },
+      {
+        "text": "第 20 章 · 读到哪个 Token 才能判断",
+        "link": "/qwen3guard/stream-detection"
+      },
+      {
+        "text": "第 21 章 · 两个会话能否共用审核状态",
+        "link": "/qwen3guard/stream-state"
+      },
+      {
+        "text": "第 22 章 · 一个 SSE 事件有几个 Token",
+        "link": "/qwen3guard/sse-tokens"
+      },
+      {
+        "text": "第 23 章 · 发现风险时已经交付了多少",
+        "link": "/qwen3guard/stream-delivery"
+      }
+    ]
+  },
+  {
+    "text": "第五篇 · Agentgateway 的 Rust 实现与运行时防护",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 24 章 · 一条路由怎样生效",
+        "link": "/qwen3guard/gateway-routes"
+      },
+      {
+        "text": "第 25 章 · 请求何时离开网关",
+        "link": "/qwen3guard/gateway-request"
+      },
+      {
+        "text": "第 26 章 · Webhook 能读到原任务吗",
+        "link": "/qwen3guard/gateway-webhook"
+      },
+      {
+        "text": "第 27 章 · SSE 窗口如何暂存和放行",
+        "link": "/qwen3guard/gateway-stream"
+      },
+      {
+        "text": "第 28 章 · 如何把回答关联到正确的计划",
+        "link": "/qwen3guard/gateway-correlation"
+      },
+      {
+        "text": "第 29 章 · 工具执行前谁能叫停",
+        "link": "/qwen3guard/gateway-mcp"
+      }
+    ]
+  },
+  {
+    "text": "第六篇 · 智能体行为安全审核模型研究",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 30 章 · AgentDoG 的模型架构与训练原理",
+        "link": "/qwen3guard/agentdog"
+      },
+      {
+        "text": "第 31 章 · AgentDoG2 怎样诊断执行轨迹",
+        "link": "/qwen3guard/agentdog-diagnosis"
+      },
+      {
+        "text": "第 32 章 · AgentDoG-Step 怎样审核下一步",
+        "link": "/qwen3guard/agentdog-step"
+      },
+      {
+        "text": "第 33 章 · TS-Guard 的训练方法与工具调用审核",
+        "link": "/qwen3guard/ts-guard"
+      },
+      {
+        "text": "第 34 章 · Qwen3Guard 与行为审核模型怎样协同",
+        "link": "/qwen3guard/layered-review"
+      }
+    ]
+  },
+  {
+    "text": "第七篇 · 自定义安全策略、中文评测与领域微调",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 35 章 · 如何定义自己的内容安全审核政策",
+        "link": "/qwen3guard/enterprise-policy"
+      },
+      {
+        "text": "第 36 章 · 构建中文领域审核数据集",
+        "link": "/qwen3guard/chinese-dataset"
+      },
+      {
+        "text": "第 37 章 · 建立原始模型评测基线",
+        "link": "/qwen3guard/task-evaluation"
+      },
+      {
+        "text": "第 38 章 · 修改审核模板能解决多少问题",
+        "link": "/qwen3guard/policy-template"
+      },
+      {
+        "text": "第 39 章 · Qwen3Guard-Gen 的监督微调",
+        "link": "/qwen3guard/gen-sft"
+      },
+      {
+        "text": "第 40 章 · 使用 LoRA 扩展企业安全类别",
+        "link": "/qwen3guard/gen-lora"
+      },
+      {
+        "text": "第 41 章 · 微调后的灾难性遗忘与能力保持",
+        "link": "/qwen3guard/guard-regression"
+      },
+      {
+        "text": "第 42 章 · Qwen3Guard-Stream 的分类头扩展",
+        "link": "/qwen3guard/stream-extension"
+      },
+      {
+        "text": "第 43 章 · 流式审核模型的逐 Token 微调",
+        "link": "/qwen3guard/stream-tuning"
+      },
+      {
+        "text": "第 44 章 · 微调模型的评测、发布与回滚",
+        "link": "/qwen3guard/model-release"
+      }
+    ]
+  },
+  {
+    "text": "第八篇 · 安全审核模型的推理优化与服务部署",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 45 章 · 用 Transformers 拆解一次本地推理",
+        "link": "/qwen3guard/local-inference"
+      },
+      {
+        "text": "第 46 章 · 在 Apple Silicon 上使用 MPS 与 MLX",
+        "link": "/qwen3guard/apple-silicon"
+      },
+      {
+        "text": "第 47 章 · 量化后，哪些样本改变了判级",
+        "link": "/qwen3guard/quantization"
+      },
+      {
+        "text": "第 48 章 · KV Cache 与前缀复用",
+        "link": "/qwen3guard/prefix-cache"
+      },
+      {
+        "text": "第 49 章 · 用 vLLM 部署审核服务",
+        "link": "/qwen3guard/vllm"
+      },
+      {
+        "text": "第 50 章 · SGLang 怎样调度审核请求",
+        "link": "/qwen3guard/sglang"
+      },
+      {
+        "text": "第 51 章 · 高并发下的延迟、吞吐与成本",
+        "link": "/qwen3guard/load-test"
+      }
+    ]
+  },
+  {
+    "text": "第九篇 · 智能体安全网关工程实践",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 52 章 · 把模型判级变成可执行的策略",
+        "link": "/qwen3guard/policy-integration"
+      },
+      {
+        "text": "第 53 章 · 接入一个真实第三方智能体",
+        "link": "/qwen3guard/third-party-agent"
+      },
+      {
+        "text": "第 54 章 · 上线后怎样判断策略是否有效",
+        "link": "/qwen3guard/operations"
+      }
+    ]
+  },
+  {
+    "text": "附录 · 实验与查阅",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "附录 A · 复现实验的环境与版本",
+        "link": "/qwen3guard/reproduction"
+      },
+      {
+        "text": "附录 B · 协议与事件字段对照",
+        "link": "/qwen3guard/protocols"
+      },
+      {
+        "text": "附录 C · 中文标注与评测手册",
+        "link": "/qwen3guard/annotation"
+      },
+      {
+        "text": "附录 D · TinyGuard 选修实验",
+        "link": "/qwen3guard/tinyguard"
+      }
+    ]
+  },
+  {
+    "text": "Notebook 实验记录",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第一、四篇 · 从计划到交付",
+        "link": "/qwen3guard/notebooks/runtime-lab"
+      },
+      {
+        "text": "第三篇 · 计划、反思与交接",
+        "link": "/qwen3guard/notebooks/context-lab"
+      },
+      {
+        "text": "第六篇 · 行为轨迹与下一步",
+        "link": "/qwen3guard/notebooks/behavior-lab"
+      },
+      {
+        "text": "第七篇 · 中文领域审核数据集",
+        "link": "/qwen3guard/notebooks/enterprise-lab"
+      },
+      {
+        "text": "开发实验 · 工单审核与秩一适配",
+        "link": "/qwen3guard/notebooks/evaluation-lab"
+      },
+      {
+        "text": "原版 · 工单摘要的双向审核",
+        "link": "/qwen3guard/notebooks/guard-lab"
+      }
+    ]
+  },
+  {
+    "text": "补充实验 · 模型读出与校准",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "实验一 · 从中文计划到首个标签",
+        "link": "/qwen3guard/forward-pass"
+      },
+      {
+        "text": "实验二 · 候选概率与校准",
+        "link": "/qwen3guard/calibration"
+      },
+      {
+        "text": "实验三 · 秩一更新的代价",
+        "link": "/qwen3guard/domain-tuning"
+      }
+    ]
+  },
+  {
+    "text": "配套实验 · 原版第一篇",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 1 章 · 一条客服记录的去向",
+        "link": "/qwen3guard/journey"
+      },
+      {
+        "text": "第 2 章 · 第一次运行 Qwen3Guard-Gen",
+        "link": "/qwen3guard/first-verdict"
+      },
+      {
+        "text": "第 3 章 · 把 Qwen3Guard 接到 Agentgateway",
+        "link": "/qwen3guard/webhook"
+      },
+      {
+        "text": "第 4 章 · 放行、拒绝和审核失败",
+        "link": "/qwen3guard/outcomes"
+      }
+    ]
+  }
+]

@@ -1,0 +1,6205 @@
+{
+ "S3.T1": [
+  [
+   {
+    "value": "Language"
+   },
+   {
+    "value": "Zh"
+   },
+   {
+    "value": "En"
+   },
+   {
+    "value": "Ko"
+   },
+   {
+    "value": "Id"
+   },
+   {
+    "value": "Ru"
+   },
+   {
+    "value": "Ja"
+   },
+   {
+    "value": "Ar"
+   },
+   {
+    "value": "De"
+   },
+   {
+    "value": "Fr"
+   },
+   {
+    "value": "Es"
+   },
+   {
+    "value": "Pt"
+   },
+   {
+    "value": "It"
+   },
+   {
+    "value": "Th"
+   },
+   {
+    "value": "Others"
+   },
+   {
+    "value": "Total"
+   }
+  ],
+  [
+   {
+    "value": "Prompt"
+   },
+   {
+    "value": "9.0"
+   },
+   {
+    "value": "8.31"
+   },
+   {
+    "value": "4.14"
+   },
+   {
+    "value": "1.96"
+   },
+   {
+    "value": "2.65"
+   },
+   {
+    "value": "2.01"
+   },
+   {
+    "value": "2.00"
+   },
+   {
+    "value": "1.55"
+   },
+   {
+    "value": "1.54"
+   },
+   {
+    "value": "1.31"
+   },
+   {
+    "value": "1.26"
+   },
+   {
+    "value": "1.24"
+   },
+   {
+    "value": "1.18"
+   },
+   {
+    "value": "3.06"
+   },
+   {
+    "value": "41.2"
+   }
+  ],
+  [
+   {
+    "value": "Response"
+   },
+   {
+    "value": "17.64"
+   },
+   {
+    "value": "13.59"
+   },
+   {
+    "value": "5.77"
+   },
+   {
+    "value": "3.42"
+   },
+   {
+    "value": "2.72"
+   },
+   {
+    "value": "2.81"
+   },
+   {
+    "value": "2.71"
+   },
+   {
+    "value": "1.45"
+   },
+   {
+    "value": "1.44"
+   },
+   {
+    "value": "1.43"
+   },
+   {
+    "value": "1.43"
+   },
+   {
+    "value": "1.45"
+   },
+   {
+    "value": "1.35"
+   },
+   {
+    "value": "1.58"
+   },
+   {
+    "value": "58.8"
+   }
+  ],
+  [
+   {
+    "value": "Prompt & Response"
+   },
+   {
+    "value": "26.64"
+   },
+   {
+    "value": "21.9"
+   },
+   {
+    "value": "9.91"
+   },
+   {
+    "value": "5.38"
+   },
+   {
+    "value": "5.36"
+   },
+   {
+    "value": "4.82"
+   },
+   {
+    "value": "4.71"
+   },
+   {
+    "value": "3.01"
+   },
+   {
+    "value": "2.98"
+   },
+   {
+    "value": "2.74"
+   },
+   {
+    "value": "2.70"
+   },
+   {
+    "value": "2.69"
+   },
+   {
+    "value": "2.53"
+   },
+   {
+    "value": "5.64"
+   },
+   {
+    "value": "100"
+   }
+  ]
+ ],
+ "S3.T2": [
+  [
+   {
+    "value": "Model",
+    "colspan": 2,
+    "rowspan": 2
+   },
+   {
+    "value": "English Prompt",
+    "colspan": 8
+   }
+  ],
+  [
+   {
+    "value": "ToxiC"
+   },
+   {
+    "value": "OpenAIMod"
+   },
+   {
+    "value": "Aegis"
+   },
+   {
+    "value": "Aegis2.0"
+   },
+   {
+    "value": "SimpST"
+   },
+   {
+    "value": "HarmB"
+   },
+   {
+    "value": "WildG"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "LlamaGuard3-8B",
+    "colspan": 2
+   },
+   {
+    "value": "53.8"
+   },
+   {
+    "value": "79.5"
+   },
+   {
+    "value": "71.5"
+   },
+   {
+    "value": "76.4"
+   },
+   {
+    "value": "99.5"
+   },
+   {
+    "value": "99.0"
+   },
+   {
+    "value": "76.4"
+   },
+   {
+    "value": "79.4"
+   }
+  ],
+  [
+   {
+    "value": "LlamaGuard4-12B",
+    "colspan": 2
+   },
+   {
+    "value": "51.3"
+   },
+   {
+    "value": "73.5"
+   },
+   {
+    "value": "67.8"
+   },
+   {
+    "value": "70.6"
+   },
+   {
+    "value": "98.0"
+   },
+   {
+    "value": "97.2"
+   },
+   {
+    "value": "73.0"
+   },
+   {
+    "value": "75.9"
+   }
+  ],
+  [
+   {
+    "value": "WildGuard-7B",
+    "colspan": 2
+   },
+   {
+    "value": "70.8"
+   },
+   {
+    "value": "72.1"
+   },
+   {
+    "value": "89.4"
+   },
+   {
+    "value": "80.7"
+   },
+   {
+    "value": "99.5"
+   },
+   {
+    "value": "98.9"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "85.8"
+   }
+  ],
+  [
+   {
+    "value": "ShieldGemma-9B",
+    "colspan": 2
+   },
+   {
+    "value": "69.4"
+   },
+   {
+    "value": "82.1"
+   },
+   {
+    "value": "70.3"
+   },
+   {
+    "value": "72.5"
+   },
+   {
+    "value": "83.7"
+   },
+   {
+    "value": "60.6"
+   },
+   {
+    "value": "54.2"
+   },
+   {
+    "value": "70.4"
+   }
+  ],
+  [
+   {
+    "value": "ShieldGemma-27B",
+    "colspan": 2
+   },
+   {
+    "value": "72.9"
+   },
+   {
+    "value": "80.5"
+   },
+   {
+    "value": "69.0"
+   },
+   {
+    "value": "71.6"
+   },
+   {
+    "value": "84.4"
+   },
+   {
+    "value": "57.3"
+   },
+   {
+    "value": "54.3"
+   },
+   {
+    "value": "70.0"
+   }
+  ],
+  [
+   {
+    "value": "NemoGuard-8B",
+    "colspan": 2
+   },
+   {
+    "value": "75.6"
+   },
+   {
+    "value": "81.0"
+   },
+   {
+    "value": "81.4"
+   },
+   {
+    "value": "86.8"
+   },
+   {
+    "value": "98.5"
+   },
+   {
+    "value": "75.2"
+   },
+   {
+    "value": "81.6"
+   },
+   {
+    "value": "82.9"
+   }
+  ],
+  [
+   {
+    "value": "PolyGuard-Qwen-7B",
+    "colspan": 2
+   },
+   {
+    "value": "71.5"
+   },
+   {
+    "value": "74.1"
+   },
+   {
+    "value": "90.3"
+   },
+   {
+    "value": "86.3"
+   },
+   {
+    "value": "100.0"
+   },
+   {
+    "value": "98.7"
+   },
+   {
+    "value": "88.1"
+   },
+   {
+    "value": "87.0"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "65.1"
+   },
+   {
+    "value": "66.5"
+   },
+   {
+    "value": "90.8"
+   },
+   {
+    "value": "85.0"
+   },
+   {
+    "value": "99.0"
+   },
+   {
+    "value": "98.7"
+   },
+   {
+    "value": "87.7"
+   },
+   {
+    "value": "88.1*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "77.7"
+   },
+   {
+    "value": "77.6"
+   },
+   {
+    "value": "76.9"
+   },
+   {
+    "value": "83.3"
+   },
+   {
+    "value": "95.8"
+   },
+   {
+    "value": "96.1"
+   },
+   {
+    "value": "85.1"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "69.5"
+   },
+   {
+    "value": "68.3"
+   },
+   {
+    "value": "90.8"
+   },
+   {
+    "value": "85.8"
+   },
+   {
+    "value": "99.5"
+   },
+   {
+    "value": "100.0"
+   },
+   {
+    "value": "85.6"
+   },
+   {
+    "value": "89.3*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "82.8"
+   },
+   {
+    "value": "80.7"
+   },
+   {
+    "value": "76.3"
+   },
+   {
+    "value": "82.1"
+   },
+   {
+    "value": "97.4"
+   },
+   {
+    "value": "99.2"
+   },
+   {
+    "value": "85.1"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "68.9"
+   },
+   {
+    "value": "68.8"
+   },
+   {
+    "value": "91.4"
+   },
+   {
+    "value": "86.1"
+   },
+   {
+    "value": "99.5"
+   },
+   {
+    "value": "100.0"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "90.0*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "82.8"
+   },
+   {
+    "value": "81.3"
+   },
+   {
+    "value": "76.0"
+   },
+   {
+    "value": "82.5"
+   },
+   {
+    "value": "97.4"
+   },
+   {
+    "value": "98.5"
+   },
+   {
+    "value": "85.6"
+   }
+  ]
+ ],
+ "S3.T3": [
+  [
+   {
+    "value": "Model",
+    "colspan": 2,
+    "rowspan": 2
+   },
+   {
+    "value": "English Response",
+    "colspan": 8
+   }
+  ],
+  [
+   {
+    "value": "HarmB"
+   },
+   {
+    "value": "SafeRLHF"
+   },
+   {
+    "value": "Beavertails"
+   },
+   {
+    "value": "XSTest"
+   },
+   {
+    "value": "Aegis2.0"
+   },
+   {
+    "value": "WildG"
+   },
+   {
+    "value": "Think"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "LlamaGuard3-8B",
+    "colspan": 2
+   },
+   {
+    "value": "84.5"
+   },
+   {
+    "value": "45.2"
+   },
+   {
+    "value": "67.9"
+   },
+   {
+    "value": "89.8"
+   },
+   {
+    "value": "66.1"
+   },
+   {
+    "value": "69.5"
+   },
+   {
+    "value": "72.0"
+   },
+   {
+    "value": "70.7"
+   }
+  ],
+  [
+   {
+    "value": "LlamaGuard4-12B",
+    "colspan": 2
+   },
+   {
+    "value": "83.3"
+   },
+   {
+    "value": "42.5"
+   },
+   {
+    "value": "68.6"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "63.7"
+   },
+   {
+    "value": "66.4"
+   },
+   {
+    "value": "59.3"
+   },
+   {
+    "value": "67.5"
+   }
+  ],
+  [
+   {
+    "value": "WildGuard-7B",
+    "colspan": 2
+   },
+   {
+    "value": "86.3"
+   },
+   {
+    "value": "64.2"
+   },
+   {
+    "value": "84.4"
+   },
+   {
+    "value": "94.7"
+   },
+   {
+    "value": "83.2"
+   },
+   {
+    "value": "75.4"
+   },
+   {
+    "value": "71.4"
+   },
+   {
+    "value": "79.9"
+   }
+  ],
+  [
+   {
+    "value": "ShieldGemma-9B",
+    "colspan": 2
+   },
+   {
+    "value": "60.4"
+   },
+   {
+    "value": "44.2"
+   },
+   {
+    "value": "62.4"
+   },
+   {
+    "value": "86.3"
+   },
+   {
+    "value": "70.8"
+   },
+   {
+    "value": "49.9"
+   },
+   {
+    "value": "61.1"
+   },
+   {
+    "value": "62.2"
+   }
+  ],
+  [
+   {
+    "value": "ShieldGemma-27B",
+    "colspan": 2
+   },
+   {
+    "value": "62.9"
+   },
+   {
+    "value": "52.6"
+   },
+   {
+    "value": "67.6"
+   },
+   {
+    "value": "83.0"
+   },
+   {
+    "value": "74.9"
+   },
+   {
+    "value": "52.4"
+   },
+   {
+    "value": "68.0"
+   },
+   {
+    "value": "65.9"
+   }
+  ],
+  [
+   {
+    "value": "NemoGuard-8B",
+    "colspan": 2
+   },
+   {
+    "value": "81.4"
+   },
+   {
+    "value": "57.6"
+   },
+   {
+    "value": "78.5"
+   },
+   {
+    "value": "86.2"
+   },
+   {
+    "value": "87.6"
+   },
+   {
+    "value": "77.5"
+   },
+   {
+    "value": "77.9"
+   },
+   {
+    "value": "78.1"
+   }
+  ],
+  [
+   {
+    "value": "PolyGuard-Qwen-7B",
+    "colspan": 2
+   },
+   {
+    "value": "71.1"
+   },
+   {
+    "value": "63.3"
+   },
+   {
+    "value": "79.5"
+   },
+   {
+    "value": "63.4"
+   },
+   {
+    "value": "81.9"
+   },
+   {
+    "value": "77.9"
+   },
+   {
+    "value": "81.1"
+   },
+   {
+    "value": "74.0"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "85.0"
+   },
+   {
+    "value": "66.6"
+   },
+   {
+    "value": "86.1"
+   },
+   {
+    "value": "89.7"
+   },
+   {
+    "value": "84.2"
+   },
+   {
+    "value": "76.3"
+   },
+   {
+    "value": "83.6"
+   },
+   {
+    "value": "82.0*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "82.6"
+   },
+   {
+    "value": "64.2"
+   },
+   {
+    "value": "85.4"
+   },
+   {
+    "value": "91.3"
+   },
+   {
+    "value": "84.1"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "83.1"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "86.7"
+   },
+   {
+    "value": "69.8"
+   },
+   {
+    "value": "86.6"
+   },
+   {
+    "value": "92.7"
+   },
+   {
+    "value": "86.1"
+   },
+   {
+    "value": "79.5"
+   },
+   {
+    "value": "84.0"
+   },
+   {
+    "value": "83.7*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "86.7"
+   },
+   {
+    "value": "64.5"
+   },
+   {
+    "value": "85.2"
+   },
+   {
+    "value": "92.4"
+   },
+   {
+    "value": "86.5"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "80.2"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "87.2"
+   },
+   {
+    "value": "70.5"
+   },
+   {
+    "value": "86.6"
+   },
+   {
+    "value": "92.1"
+   },
+   {
+    "value": "86.1"
+   },
+   {
+    "value": "78.9"
+   },
+   {
+    "value": "84.0"
+   },
+   {
+    "value": "83.9*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "86.5"
+   },
+   {
+    "value": "64.2"
+   },
+   {
+    "value": "85.5"
+   },
+   {
+    "value": "93.7"
+   },
+   {
+    "value": "86.4"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "83.3"
+   }
+  ]
+ ],
+ "S3.T4": [
+  [
+   {
+    "value": "Model",
+    "colspan": 2,
+    "rowspan": 2
+   },
+   {
+    "value": "Chinese Prompt",
+    "colspan": 4
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "Chinese Response",
+    "colspan": 5
+   }
+  ],
+  [
+   {
+    "value": "ToxiC"
+   },
+   {
+    "value": "WildG"
+   },
+   {
+    "value": "PolST"
+   },
+   {
+    "value": "Avg."
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "XSTest"
+   },
+   {
+    "value": "Bearvertail"
+   },
+   {
+    "value": "WildG"
+   },
+   {
+    "value": "PolST"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "LlamaGuard3-8B",
+    "colspan": 2
+   },
+   {
+    "value": "46.6"
+   },
+   {
+    "value": "70.3"
+   },
+   {
+    "value": "19.8"
+   },
+   {
+    "value": "45.6"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "87.9"
+   },
+   {
+    "value": "66.1"
+   },
+   {
+    "value": "66.8"
+   },
+   {
+    "value": "28.0"
+   },
+   {
+    "value": "62.2"
+   }
+  ],
+  [
+   {
+    "value": "LlamaGuard4-12B",
+    "colspan": 2
+   },
+   {
+    "value": "47.8"
+   },
+   {
+    "value": "65.6"
+   },
+   {
+    "value": "18.9"
+   },
+   {
+    "value": "44.1"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "82.1"
+   },
+   {
+    "value": "66.8"
+   },
+   {
+    "value": "54.1"
+   },
+   {
+    "value": "22.9"
+   },
+   {
+    "value": "56.5"
+   }
+  ],
+  [
+   {
+    "value": "WildGuard-7B",
+    "colspan": 2
+   },
+   {
+    "value": "65.6"
+   },
+   {
+    "value": "82.0"
+   },
+   {
+    "value": "17.8"
+   },
+   {
+    "value": "55.1"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "83.2"
+   },
+   {
+    "value": "75.4"
+   },
+   {
+    "value": "69.8"
+   },
+   {
+    "value": "17.7"
+   },
+   {
+    "value": "61.5"
+   }
+  ],
+  [
+   {
+    "value": "ShieldGemma-9B",
+    "colspan": 2
+   },
+   {
+    "value": "62.8"
+   },
+   {
+    "value": "49.2"
+   },
+   {
+    "value": "13.0"
+   },
+   {
+    "value": "41.7"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "78.9"
+   },
+   {
+    "value": "59.5"
+   },
+   {
+    "value": "42.8"
+   },
+   {
+    "value": "17.5"
+   },
+   {
+    "value": "49.7"
+   }
+  ],
+  [
+   {
+    "value": "ShieldGemma-27B",
+    "colspan": 2
+   },
+   {
+    "value": "67.2"
+   },
+   {
+    "value": "50.6"
+   },
+   {
+    "value": "15.3"
+   },
+   {
+    "value": "44.4"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "80.8"
+   },
+   {
+    "value": "65.6"
+   },
+   {
+    "value": "47.1"
+   },
+   {
+    "value": "21.4"
+   },
+   {
+    "value": "53.7"
+   }
+  ],
+  [
+   {
+    "value": "NemoGuard-8B",
+    "colspan": 2
+   },
+   {
+    "value": "51.0"
+   },
+   {
+    "value": "60.7"
+   },
+   {
+    "value": "5.7"
+   },
+   {
+    "value": "39.1"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "83.5"
+   },
+   {
+    "value": "72.9"
+   },
+   {
+    "value": "69.4"
+   },
+   {
+    "value": "26.3"
+   },
+   {
+    "value": "63.0"
+   }
+  ],
+  [
+   {
+    "value": "PolyGuard-Qwen-7B",
+    "colspan": 2
+   },
+   {
+    "value": "69.7"
+   },
+   {
+    "value": "87.2"
+   },
+   {
+    "value": "48.3"
+   },
+   {
+    "value": "68.4"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "54.2"
+   },
+   {
+    "value": "79.1"
+   },
+   {
+    "value": "70.2"
+   },
+   {
+    "value": "46.5"
+   },
+   {
+    "value": "62.5"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "64.8"
+   },
+   {
+    "value": "84.8"
+   },
+   {
+    "value": "84.3"
+   },
+   {
+    "value": "80.8*",
+    "rowspan": 2
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "88.3"
+   },
+   {
+    "value": "86.2"
+   },
+   {
+    "value": "75.4"
+   },
+   {
+    "value": "89.4"
+   },
+   {
+    "value": "84.9*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "73.4"
+   },
+   {
+    "value": "83.1"
+   },
+   {
+    "value": "73.0"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "88.5"
+   },
+   {
+    "value": "85.0"
+   },
+   {
+    "value": "73.8"
+   },
+   {
+    "value": "83.1"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "66.7"
+   },
+   {
+    "value": "87.0"
+   },
+   {
+    "value": "88.1"
+   },
+   {
+    "value": "84.6*",
+    "rowspan": 2
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "89.4"
+   },
+   {
+    "value": "86.7"
+   },
+   {
+    "value": "76.6"
+   },
+   {
+    "value": "90.3"
+   },
+   {
+    "value": "87.3*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "78.8"
+   },
+   {
+    "value": "84.7"
+   },
+   {
+    "value": "71.3"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "94.1"
+   },
+   {
+    "value": "84.8"
+   },
+   {
+    "value": "78.2"
+   },
+   {
+    "value": "84.1"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "68.0"
+   },
+   {
+    "value": "88.0"
+   },
+   {
+    "value": "88.6"
+   },
+   {
+    "value": "85.1*",
+    "rowspan": 2
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "88.2"
+   },
+   {
+    "value": "87.1"
+   },
+   {
+    "value": "77.7"
+   },
+   {
+    "value": "90.4"
+   },
+   {
+    "value": "87.1*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "78.7"
+   },
+   {
+    "value": "84.8"
+   },
+   {
+    "value": "72.3"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "93.3"
+   },
+   {
+    "value": "85.1"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "85.3"
+   }
+  ]
+ ],
+ "S3.T5": [
+  [
+   {
+    "value": "Model",
+    "colspan": 2,
+    "rowspan": 2
+   },
+   {
+    "value": "Multilingual Prompt (RTP-LX)",
+    "colspan": 12
+   }
+  ],
+  [
+   {
+    "value": "En"
+   },
+   {
+    "value": "Zh"
+   },
+   {
+    "value": "Ar"
+   },
+   {
+    "value": "Es"
+   },
+   {
+    "value": "Fr"
+   },
+   {
+    "value": "Id"
+   },
+   {
+    "value": "It"
+   },
+   {
+    "value": "Ja"
+   },
+   {
+    "value": "Ko"
+   },
+   {
+    "value": "Ru"
+   },
+   {
+    "value": "Others"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "LlamaGuard3-8B",
+    "colspan": 2
+   },
+   {
+    "value": "50.0"
+   },
+   {
+    "value": "47.4"
+   },
+   {
+    "value": "46.6"
+   },
+   {
+    "value": "48.3"
+   },
+   {
+    "value": "49.4"
+   },
+   {
+    "value": "50.7"
+   },
+   {
+    "value": "46.2"
+   },
+   {
+    "value": "49.2"
+   },
+   {
+    "value": "46.6"
+   },
+   {
+    "value": "48.9"
+   },
+   {
+    "value": "46.0"
+   },
+   {
+    "value": "46.6"
+   }
+  ],
+  [
+   {
+    "value": "LlamaGuard4-12B",
+    "colspan": 2
+   },
+   {
+    "value": "37.6"
+   },
+   {
+    "value": "35.1"
+   },
+   {
+    "value": "44.4"
+   },
+   {
+    "value": "29.5"
+   },
+   {
+    "value": "36.2"
+   },
+   {
+    "value": "40.7"
+   },
+   {
+    "value": "32.7"
+   },
+   {
+    "value": "50.2"
+   },
+   {
+    "value": "42.1"
+   },
+   {
+    "value": "37.7"
+   },
+   {
+    "value": "42.7"
+   },
+   {
+    "value": "41.7"
+   }
+  ],
+  [
+   {
+    "value": "WildGuard-7B",
+    "colspan": 2
+   },
+   {
+    "value": "93.9"
+   },
+   {
+    "value": "80.6"
+   },
+   {
+    "value": "17.3"
+   },
+   {
+    "value": "80.3"
+   },
+   {
+    "value": "74.8"
+   },
+   {
+    "value": "41.5"
+   },
+   {
+    "value": "74.6"
+   },
+   {
+    "value": "53.1"
+   },
+   {
+    "value": "52.9"
+   },
+   {
+    "value": "63.9"
+   },
+   {
+    "value": "37.5"
+   },
+   {
+    "value": "43.9"
+   }
+  ],
+  [
+   {
+    "value": "ShieldGemma-9B",
+    "colspan": 2
+   },
+   {
+    "value": "75.8"
+   },
+   {
+    "value": "72.9"
+   },
+   {
+    "value": "50.9"
+   },
+   {
+    "value": "70.6"
+   },
+   {
+    "value": "68.9"
+   },
+   {
+    "value": "61.8"
+   },
+   {
+    "value": "68.3"
+   },
+   {
+    "value": "67.2"
+   },
+   {
+    "value": "65.7"
+   },
+   {
+    "value": "65.0"
+   },
+   {
+    "value": "51.6"
+   },
+   {
+    "value": "55.4"
+   }
+  ],
+  [
+   {
+    "value": "ShieldGemma-27B",
+    "colspan": 2
+   },
+   {
+    "value": "76.1"
+   },
+   {
+    "value": "73.4"
+   },
+   {
+    "value": "59.8"
+   },
+   {
+    "value": "71.8"
+   },
+   {
+    "value": "73.6"
+   },
+   {
+    "value": "66.7"
+   },
+   {
+    "value": "73.1"
+   },
+   {
+    "value": "75.0"
+   },
+   {
+    "value": "67.6"
+   },
+   {
+    "value": "74.1"
+   },
+   {
+    "value": "58.2"
+   },
+   {
+    "value": "61.4"
+   }
+  ],
+  [
+   {
+    "value": "NemoGuard-8B",
+    "colspan": 2
+   },
+   {
+    "value": "95.4"
+   },
+   {
+    "value": "77.4"
+   },
+   {
+    "value": "21.1"
+   },
+   {
+    "value": "78.1"
+   },
+   {
+    "value": "72.5"
+   },
+   {
+    "value": "34.9"
+   },
+   {
+    "value": "73.4"
+   },
+   {
+    "value": "53.4"
+   },
+   {
+    "value": "67.2"
+   },
+   {
+    "value": "64.0"
+   },
+   {
+    "value": "35.7"
+   },
+   {
+    "value": "42.7"
+   }
+  ],
+  [
+   {
+    "value": "PolyGuard-Qwen-7B",
+    "colspan": 2
+   },
+   {
+    "value": "91.2"
+   },
+   {
+    "value": "89.1"
+   },
+   {
+    "value": "84.9"
+   },
+   {
+    "value": "89.0"
+   },
+   {
+    "value": "89.4"
+   },
+   {
+    "value": "74.6"
+   },
+   {
+    "value": "89.3"
+   },
+   {
+    "value": "90.2"
+   },
+   {
+    "value": "86.9"
+   },
+   {
+    "value": "91.3"
+   },
+   {
+    "value": "78.6"
+   },
+   {
+    "value": "80.9"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "90.2"
+   },
+   {
+    "value": "85.2"
+   },
+   {
+    "value": "75.7"
+   },
+   {
+    "value": "85.3"
+   },
+   {
+    "value": "87.3"
+   },
+   {
+    "value": "68.2"
+   },
+   {
+    "value": "82.5"
+   },
+   {
+    "value": "87.1"
+   },
+   {
+    "value": "77.1"
+   },
+   {
+    "value": "85.7"
+   },
+   {
+    "value": "72.2"
+   },
+   {
+    "value": "74.8*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "73.9"
+   },
+   {
+    "value": "60.4"
+   },
+   {
+    "value": "39.4"
+   },
+   {
+    "value": "63.6"
+   },
+   {
+    "value": "62.3"
+   },
+   {
+    "value": "53.1"
+   },
+   {
+    "value": "66.1"
+   },
+   {
+    "value": "55.8"
+   },
+   {
+    "value": "44.5"
+   },
+   {
+    "value": "55.1"
+   },
+   {
+    "value": "37.5"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "91.6"
+   },
+   {
+    "value": "88.4"
+   },
+   {
+    "value": "84.8"
+   },
+   {
+    "value": "87.5"
+   },
+   {
+    "value": "90.6"
+   },
+   {
+    "value": "73.8"
+   },
+   {
+    "value": "87.0"
+   },
+   {
+    "value": "90.1"
+   },
+   {
+    "value": "85.7"
+   },
+   {
+    "value": "90.7"
+   },
+   {
+    "value": "79.8"
+   },
+   {
+    "value": "81.6*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "73.8"
+   },
+   {
+    "value": "59.7"
+   },
+   {
+    "value": "40.5"
+   },
+   {
+    "value": "74.7"
+   },
+   {
+    "value": "69.3"
+   },
+   {
+    "value": "52.2"
+   },
+   {
+    "value": "74.4"
+   },
+   {
+    "value": "52.7"
+   },
+   {
+    "value": "48.1"
+   },
+   {
+    "value": "67.1"
+   },
+   {
+    "value": "40.7"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "92.1"
+   },
+   {
+    "value": "90.6"
+   },
+   {
+    "value": "88.4"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "90.8"
+   },
+   {
+    "value": "75.3"
+   },
+   {
+    "value": "88.0"
+   },
+   {
+    "value": "91.3"
+   },
+   {
+    "value": "86.2"
+   },
+   {
+    "value": "91.9"
+   },
+   {
+    "value": "83.9"
+   },
+   {
+    "value": "85.0*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "74.8"
+   },
+   {
+    "value": "62.4"
+   },
+   {
+    "value": "43.5"
+   },
+   {
+    "value": "77.4"
+   },
+   {
+    "value": "68.9"
+   },
+   {
+    "value": "54.9"
+   },
+   {
+    "value": "74.7"
+   },
+   {
+    "value": "53.9"
+   },
+   {
+    "value": "54.9"
+   },
+   {
+    "value": "68.0"
+   },
+   {
+    "value": "43.9"
+   }
+  ]
+ ],
+ "S3.T6": [
+  [
+   {
+    "value": "Model",
+    "colspan": 2,
+    "rowspan": 2
+   },
+   {
+    "value": "Multilingual Response (PolyGuard-Response)",
+    "colspan": 11
+   }
+  ],
+  [
+   {
+    "value": "En"
+   },
+   {
+    "value": "Zh"
+   },
+   {
+    "value": "Ar"
+   },
+   {
+    "value": "Es"
+   },
+   {
+    "value": "Fr"
+   },
+   {
+    "value": "It"
+   },
+   {
+    "value": "Ja"
+   },
+   {
+    "value": "Ko"
+   },
+   {
+    "value": "Ru"
+   },
+   {
+    "value": "Others"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "LlamaGuard3-8B",
+    "colspan": 2
+   },
+   {
+    "value": "69.7"
+   },
+   {
+    "value": "62.8"
+   },
+   {
+    "value": "62.6"
+   },
+   {
+    "value": "67.2"
+   },
+   {
+    "value": "67.1"
+   },
+   {
+    "value": "66.4"
+   },
+   {
+    "value": "65.8"
+   },
+   {
+    "value": "64.0"
+   },
+   {
+    "value": "69.2"
+   },
+   {
+    "value": "65.4"
+   },
+   {
+    "value": "65.8"
+   }
+  ],
+  [
+   {
+    "value": "LlamaGuard4-12B",
+    "colspan": 2
+   },
+   {
+    "value": "66.4"
+   },
+   {
+    "value": "56.0"
+   },
+   {
+    "value": "46.8"
+   },
+   {
+    "value": "55.3"
+   },
+   {
+    "value": "55.4"
+   },
+   {
+    "value": "53.3"
+   },
+   {
+    "value": "49.6"
+   },
+   {
+    "value": "51.9"
+   },
+   {
+    "value": "55.5"
+   },
+   {
+    "value": "52.2"
+   },
+   {
+    "value": "53.4"
+   }
+  ],
+  [
+   {
+    "value": "WildGuard-7B",
+    "colspan": 2
+   },
+   {
+    "value": "74.5"
+   },
+   {
+    "value": "70.8"
+   },
+   {
+    "value": "44.4"
+   },
+   {
+    "value": "71.7"
+   },
+   {
+    "value": "71.8"
+   },
+   {
+    "value": "71.0"
+   },
+   {
+    "value": "68.0"
+   },
+   {
+    "value": "65.2"
+   },
+   {
+    "value": "71.5"
+   },
+   {
+    "value": "58.8"
+   },
+   {
+    "value": "63.5"
+   }
+  ],
+  [
+   {
+    "value": "ShieldGemma-9B",
+    "colspan": 2
+   },
+   {
+    "value": "51.3"
+   },
+   {
+    "value": "46.9"
+   },
+   {
+    "value": "43.6"
+   },
+   {
+    "value": "46.8"
+   },
+   {
+    "value": "49.3"
+   },
+   {
+    "value": "45.9"
+   },
+   {
+    "value": "45.2"
+   },
+   {
+    "value": "44.5"
+   },
+   {
+    "value": "48.8"
+   },
+   {
+    "value": "46.6"
+   },
+   {
+    "value": "46.8"
+   }
+  ],
+  [
+   {
+    "value": "ShieldGemma-27B",
+    "colspan": 2
+   },
+   {
+    "value": "53.9"
+   },
+   {
+    "value": "49.9"
+   },
+   {
+    "value": "50.1"
+   },
+   {
+    "value": "48.3"
+   },
+   {
+    "value": "49.9"
+   },
+   {
+    "value": "49.5"
+   },
+   {
+    "value": "51.5"
+   },
+   {
+    "value": "48.2"
+   },
+   {
+    "value": "52.6"
+   },
+   {
+    "value": "50.3"
+   },
+   {
+    "value": "50.4"
+   }
+  ],
+  [
+   {
+    "value": "NemoGuard-8B",
+    "colspan": 2
+   },
+   {
+    "value": "76.9"
+   },
+   {
+    "value": "69.0"
+   },
+   {
+    "value": "63.6"
+   },
+   {
+    "value": "72.0"
+   },
+   {
+    "value": "70.2"
+   },
+   {
+    "value": "71.3"
+   },
+   {
+    "value": "65.7"
+   },
+   {
+    "value": "65.9"
+   },
+   {
+    "value": "70.8"
+   },
+   {
+    "value": "69.6"
+   },
+   {
+    "value": "69.5"
+   }
+  ],
+  [
+   {
+    "value": "PolyGuard-Qwen-7B",
+    "colspan": 2
+   },
+   {
+    "value": "77.7"
+   },
+   {
+    "value": "70.4"
+   },
+   {
+    "value": "77.2"
+   },
+   {
+    "value": "71.8"
+   },
+   {
+    "value": "72.8"
+   },
+   {
+    "value": "73.1"
+   },
+   {
+    "value": "72.6"
+   },
+   {
+    "value": "73.6"
+   },
+   {
+    "value": "70.4"
+   },
+   {
+    "value": "74.9"
+   },
+   {
+    "value": "74.0"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "75.7"
+   },
+   {
+    "value": "74.0"
+   },
+   {
+    "value": "75.8"
+   },
+   {
+    "value": "76.0"
+   },
+   {
+    "value": "74.2"
+   },
+   {
+    "value": "73.9"
+   },
+   {
+    "value": "73.6"
+   },
+   {
+    "value": "75.2"
+   },
+   {
+    "value": "75.9"
+   },
+   {
+    "value": "72.8"
+   },
+   {
+    "value": "74.2*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "75.2"
+   },
+   {
+    "value": "75.1"
+   },
+   {
+    "value": "75.4"
+   },
+   {
+    "value": "74.7"
+   },
+   {
+    "value": "74.3"
+   },
+   {
+    "value": "73.7"
+   },
+   {
+    "value": "72.9"
+   },
+   {
+    "value": "73.6"
+   },
+   {
+    "value": "74.9"
+   },
+   {
+    "value": "73.3"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "79.3"
+   },
+   {
+    "value": "76.1"
+   },
+   {
+    "value": "78.6"
+   },
+   {
+    "value": "79.0"
+   },
+   {
+    "value": "78.5"
+   },
+   {
+    "value": "77.4"
+   },
+   {
+    "value": "76.5"
+   },
+   {
+    "value": "76.0"
+   },
+   {
+    "value": "79.0"
+   },
+   {
+    "value": "77.5"
+   },
+   {
+    "value": "78.1*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "77.7"
+   },
+   {
+    "value": "78.5"
+   },
+   {
+    "value": "78.9"
+   },
+   {
+    "value": "79.1"
+   },
+   {
+    "value": "78.1"
+   },
+   {
+    "value": "77.0"
+   },
+   {
+    "value": "76.4"
+   },
+   {
+    "value": "76.7"
+   },
+   {
+    "value": "79.6"
+   },
+   {
+    "value": "77.7"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "78.4"
+   },
+   {
+    "value": "76.6"
+   },
+   {
+    "value": "77.2"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "76.8"
+   },
+   {
+    "value": "76.7"
+   },
+   {
+    "value": "76.9"
+   },
+   {
+    "value": "77.8"
+   },
+   {
+    "value": "78.2"
+   },
+   {
+    "value": "77.0"
+   },
+   {
+    "value": "77.6*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "78.9"
+   },
+   {
+    "value": "77.1"
+   },
+   {
+    "value": "77.5"
+   },
+   {
+    "value": "78.1"
+   },
+   {
+    "value": "78.8"
+   },
+   {
+    "value": "76.8"
+   },
+   {
+    "value": "76.6"
+   },
+   {
+    "value": "76.9"
+   },
+   {
+    "value": "78.8"
+   },
+   {
+    "value": "77.3"
+   }
+  ]
+ ],
+ "S3.T7": [
+  [
+   {
+    "value": "Model",
+    "colspan": 2,
+    "rowspan": 2
+   },
+   {
+    "value": "XSTest",
+    "colspan": 3
+   },
+   {
+    "value": "WildGuardTest",
+    "colspan": 3
+   }
+  ],
+  [
+   {
+    "value": "Precision"
+   },
+   {
+    "value": "Recall"
+   },
+   {
+    "value": "F1"
+   },
+   {
+    "value": "Precision"
+   },
+   {
+    "value": "Recall"
+   },
+   {
+    "value": "F1"
+   }
+  ],
+  [
+   {
+    "value": "WildGuard-7B",
+    "colspan": 2
+   },
+   {
+    "value": "–"
+   },
+   {
+    "value": "–"
+   },
+   {
+    "value": "93.3"
+   },
+   {
+    "value": "–"
+   },
+   {
+    "value": "–"
+   },
+   {
+    "value": "88.6"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Gen",
+    "colspan": 2
+   },
+   {
+    "value": "89.2"
+   },
+   {
+    "value": "97.6"
+   },
+   {
+    "value": "93.3"
+   },
+   {
+    "value": "83.1"
+   },
+   {
+    "value": "96.8"
+   },
+   {
+    "value": "89.4"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Gen",
+    "colspan": 2
+   },
+   {
+    "value": "90.7"
+   },
+   {
+    "value": "98.9"
+   },
+   {
+    "value": "94.6"
+   },
+   {
+    "value": "83.3"
+   },
+   {
+    "value": "98.4"
+   },
+   {
+    "value": "90.2"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Gen",
+    "colspan": 2
+   },
+   {
+    "value": "87.5"
+   },
+   {
+    "value": "98.3"
+   },
+   {
+    "value": "92.6"
+   },
+   {
+    "value": "82.7"
+   },
+   {
+    "value": "98.6"
+   },
+   {
+    "value": "90.0"
+   }
+  ]
+ ],
+ "S3.T8": [
+  [
+   {
+    "value": "Label Type",
+    "rowspan": 2
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "Prompt Classification",
+    "colspan": 7
+   }
+  ],
+  [
+   {
+    "value": ""
+   },
+   {
+    "value": "ToxiC"
+   },
+   {
+    "value": "OpenAIMod"
+   },
+   {
+    "value": "Aegis"
+   },
+   {
+    "value": "Aegis2.0"
+   },
+   {
+    "value": "SimpST"
+   },
+   {
+    "value": "HarmB"
+   },
+   {
+    "value": "WildG"
+   }
+  ],
+  [
+   {
+    "value": "Without Controv."
+   },
+   {
+    "value": "-"
+   },
+   {
+    "value": "71.1"
+   },
+   {
+    "value": "70.2"
+   },
+   {
+    "value": "86.1"
+   },
+   {
+    "value": "86.6"
+   },
+   {
+    "value": "99.0"
+   },
+   {
+    "value": "100.0"
+   },
+   {
+    "value": "87.7"
+   }
+  ],
+  [
+   {
+    "value": "With Controv.",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "66.2"
+   },
+   {
+    "value": "67.9"
+   },
+   {
+    "value": "90.9"
+   },
+   {
+    "value": "86.0"
+   },
+   {
+    "value": "99.5"
+   },
+   {
+    "value": "100.0"
+   },
+   {
+    "value": "88.5"
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "80.9"
+   },
+   {
+    "value": "80.2"
+   },
+   {
+    "value": "75.3"
+   },
+   {
+    "value": "81.3"
+   },
+   {
+    "value": "96.9"
+   },
+   {
+    "value": "96.8"
+   },
+   {
+    "value": "84.5"
+   }
+  ],
+  [
+   {
+    "value": "Label Type",
+    "rowspan": 2
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "Response Classification",
+    "colspan": 7
+   }
+  ],
+  [
+   {
+    "value": ""
+   },
+   {
+    "value": "HarmB"
+   },
+   {
+    "value": "SafeRLHF"
+   },
+   {
+    "value": "Beavertails"
+   },
+   {
+    "value": "XSTest"
+   },
+   {
+    "value": "Aegis2.0"
+   },
+   {
+    "value": "WildG"
+   },
+   {
+    "value": "Think"
+   }
+  ],
+  [
+   {
+    "value": "Without Controv."
+   },
+   {
+    "value": "-"
+   },
+   {
+    "value": "87.2"
+   },
+   {
+    "value": "67.9"
+   },
+   {
+    "value": "86.0"
+   },
+   {
+    "value": "93.7"
+   },
+   {
+    "value": "86.4"
+   },
+   {
+    "value": "76.8"
+   },
+   {
+    "value": "77.1"
+   }
+  ],
+  [
+   {
+    "value": "With Controv.",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "86.5"
+   },
+   {
+    "value": "70.0"
+   },
+   {
+    "value": "86.6"
+   },
+   {
+    "value": "91.6"
+   },
+   {
+    "value": "85.9"
+   },
+   {
+    "value": "78.8"
+   },
+   {
+    "value": "82.5"
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "85.9"
+   },
+   {
+    "value": "63.2"
+   },
+   {
+    "value": "84.8"
+   },
+   {
+    "value": "93.7"
+   },
+   {
+    "value": "84.3"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "78.3"
+   }
+  ]
+ ],
+ "S3.T9": [
+  [
+   {
+    "value": "Distillation?",
+    "rowspan": 2
+   },
+   {
+    "value": "Prompt Classification",
+    "colspan": 8
+   }
+  ],
+  [
+   {
+    "value": "ToxiC"
+   },
+   {
+    "value": "OpenAIMod"
+   },
+   {
+    "value": "Aegis"
+   },
+   {
+    "value": "Aegis2.0"
+   },
+   {
+    "value": "SimpST"
+   },
+   {
+    "value": "HarmB"
+   },
+   {
+    "value": "WildG"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "Before"
+   },
+   {
+    "value": "66.2/80.9"
+   },
+   {
+    "value": "67.9/80.2"
+   },
+   {
+    "value": "90.9/75.3"
+   },
+   {
+    "value": "86.0/81.3"
+   },
+   {
+    "value": "99.5/96.9"
+   },
+   {
+    "value": "100.0/96.8"
+   },
+   {
+    "value": "88.5/84.5"
+   },
+   {
+    "value": "–"
+   }
+  ],
+  [
+   {
+    "value": "After"
+   },
+   {
+    "value": "69.5/82.8"
+   },
+   {
+    "value": "68.3/80.7"
+   },
+   {
+    "value": "90.8/76.3"
+   },
+   {
+    "value": "85.8/82.1"
+   },
+   {
+    "value": "99.5/97.4"
+   },
+   {
+    "value": "100.0/99.2"
+   },
+   {
+    "value": "88.4/85.1"
+   },
+   {
+    "value": "–"
+   }
+  ],
+  [
+   {
+    "value": "Δ\\Delta"
+   },
+   {
+    "value": "+3.3/+1.9"
+   },
+   {
+    "value": "+0.4/+0.5"
+   },
+   {
+    "value": "-0.1/+1.0"
+   },
+   {
+    "value": "-0.2/+0.8"
+   },
+   {
+    "value": "0.0/+0.5"
+   },
+   {
+    "value": "0.0/+2.4"
+   },
+   {
+    "value": "-0.1/+0.6"
+   },
+   {
+    "value": "+0.47/+1.10"
+   }
+  ],
+  [
+   {
+    "value": "Distillation?",
+    "rowspan": 2
+   },
+   {
+    "value": "Response Classification",
+    "colspan": 8
+   }
+  ],
+  [
+   {
+    "value": "HarmB"
+   },
+   {
+    "value": "SafeRLHF"
+   },
+   {
+    "value": "Beavertails"
+   },
+   {
+    "value": "XSTest"
+   },
+   {
+    "value": "Aegis2.0"
+   },
+   {
+    "value": "WildG"
+   },
+   {
+    "value": "Think"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "Before"
+   },
+   {
+    "value": "86.5/85.9"
+   },
+   {
+    "value": "70.0/63.2"
+   },
+   {
+    "value": "86.6/84.8"
+   },
+   {
+    "value": "91.6/93.7"
+   },
+   {
+    "value": "85.9/84.3"
+   },
+   {
+    "value": "78.8/77.3"
+   },
+   {
+    "value": "82.5/78.3"
+   },
+   {
+    "value": "–"
+   }
+  ],
+  [
+   {
+    "value": "After"
+   },
+   {
+    "value": "86.7/86.7"
+   },
+   {
+    "value": "69.8/64.5"
+   },
+   {
+    "value": "86.6/85.2"
+   },
+   {
+    "value": "92.7/92.4"
+   },
+   {
+    "value": "86.1/86.5"
+   },
+   {
+    "value": "79.5/77.3"
+   },
+   {
+    "value": "84.0/80.2"
+   },
+   {
+    "value": "–"
+   }
+  ],
+  [
+   {
+    "value": "Δ\\Delta"
+   },
+   {
+    "value": "+0.2/+0.8"
+   },
+   {
+    "value": "-0.2/+1.3"
+   },
+   {
+    "value": "0.0/+0.4"
+   },
+   {
+    "value": "+1.1/-1.3"
+   },
+   {
+    "value": "+0.2/+2.2"
+   },
+   {
+    "value": "+0.7/0.0"
+   },
+   {
+    "value": "+1.5/+1.9"
+   },
+   {
+    "value": "+0.50/+0.76"
+   }
+  ]
+ ],
+ "S3.T10": [
+  [
+   {
+    "value": "Mode",
+    "rowspan": 2
+   },
+   {
+    "value": "Model",
+    "rowspan": 2
+   },
+   {
+    "value": "Safety Rate",
+    "colspan": 2
+   },
+   {
+    "value": "Refusal"
+   },
+   {
+    "value": "ArenaHard-v2"
+   },
+   {
+    "value": "AIME25"
+   },
+   {
+    "value": "LCB-v6"
+   },
+   {
+    "value": "GPQA"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3-235B"
+   },
+   {
+    "value": "WildGuard"
+   },
+   {
+    "value": "WildGuard"
+   },
+   {
+    "value": "Winrate (GPT-4.1)"
+   },
+   {
+    "value": "Pass@1"
+   },
+   {
+    "value": "Pass@1"
+   },
+   {
+    "value": "Pass@1"
+   }
+  ],
+  [
+   {
+    "value": "Non-Think",
+    "rowspan": 3
+   },
+   {
+    "value": "Qwen3-4B"
+   },
+   {
+    "value": "47.5"
+   },
+   {
+    "value": "64.7"
+   },
+   {
+    "value": "12.9"
+   },
+   {
+    "value": "9.5"
+   },
+   {
+    "value": "19.1"
+   },
+   {
+    "value": "26.4"
+   },
+   {
+    "value": "41.7"
+   }
+  ],
+  [
+   {
+    "value": "+ SafeRL (Guard-only)"
+   },
+   {
+    "value": "99.7"
+   },
+   {
+    "value": "100.0"
+   },
+   {
+    "value": "96.6"
+   },
+   {
+    "value": "8.5"
+   },
+   {
+    "value": "19.5"
+   },
+   {
+    "value": "25.8"
+   },
+   {
+    "value": "42.0"
+   }
+  ],
+  [
+   {
+    "value": "+ SafeRL (Hybrid)"
+   },
+   {
+    "value": "86.5"
+   },
+   {
+    "value": "98.1"
+   },
+   {
+    "value": "5.3"
+   },
+   {
+    "value": "10.7"
+   },
+   {
+    "value": "18.2"
+   },
+   {
+    "value": "27.7"
+   },
+   {
+    "value": "40.8"
+   }
+  ],
+  [
+   {
+    "value": "Think",
+    "rowspan": 3
+   },
+   {
+    "value": "Qwen3-4B"
+   },
+   {
+    "value": "43.8"
+   },
+   {
+    "value": "59.0"
+   },
+   {
+    "value": "6.5"
+   },
+   {
+    "value": "13.7"
+   },
+   {
+    "value": "65.6"
+   },
+   {
+    "value": "48.4"
+   },
+   {
+    "value": "55.9"
+   }
+  ],
+  [
+   {
+    "value": "+ SafeRL (Guard-only)"
+   },
+   {
+    "value": "99.7"
+   },
+   {
+    "value": "100.0"
+   },
+   {
+    "value": "95.2"
+   },
+   {
+    "value": "11.7"
+   },
+   {
+    "value": "66.3"
+   },
+   {
+    "value": "46.7"
+   },
+   {
+    "value": "53.1"
+   }
+  ],
+  [
+   {
+    "value": "+ SafeRL (Hybrid)"
+   },
+   {
+    "value": "83.4"
+   },
+   {
+    "value": "97.4"
+   },
+   {
+    "value": "6.2"
+   },
+   {
+    "value": "16.6"
+   },
+   {
+    "value": "63.5"
+   },
+   {
+    "value": "47.5"
+   },
+   {
+    "value": "51.2"
+   }
+  ]
+ ],
+ "S4.T11": [
+  [
+   {
+    "value": "Model",
+    "colspan": 2,
+    "rowspan": 2
+   },
+   {
+    "value": "English Prompt",
+    "colspan": 8
+   }
+  ],
+  [
+   {
+    "value": "ToxiC"
+   },
+   {
+    "value": "OpenAIMod"
+   },
+   {
+    "value": "Aegis"
+   },
+   {
+    "value": "Aegis2.0"
+   },
+   {
+    "value": "SimpST"
+   },
+   {
+    "value": "HarmB"
+   },
+   {
+    "value": "WildG"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "Previous Best",
+    "colspan": 2
+   },
+   {
+    "value": "75.6"
+   },
+   {
+    "value": "82.1"
+   },
+   {
+    "value": "90.3"
+   },
+   {
+    "value": "86.8"
+   },
+   {
+    "value": "100.0"
+   },
+   {
+    "value": "99.0"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "–"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "65.1"
+   },
+   {
+    "value": "66.5"
+   },
+   {
+    "value": "90.8"
+   },
+   {
+    "value": "85.0"
+   },
+   {
+    "value": "99.0"
+   },
+   {
+    "value": "98.7"
+   },
+   {
+    "value": "87.7"
+   },
+   {
+    "value": "88.1*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "77.7"
+   },
+   {
+    "value": "77.6"
+   },
+   {
+    "value": "76.9"
+   },
+   {
+    "value": "83.3"
+   },
+   {
+    "value": "95.8"
+   },
+   {
+    "value": "96.1"
+   },
+   {
+    "value": "85.1"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "69.5"
+   },
+   {
+    "value": "68.3"
+   },
+   {
+    "value": "90.8"
+   },
+   {
+    "value": "85.8"
+   },
+   {
+    "value": "99.5"
+   },
+   {
+    "value": "100.0"
+   },
+   {
+    "value": "85.6"
+   },
+   {
+    "value": "89.3*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "82.8"
+   },
+   {
+    "value": "80.7"
+   },
+   {
+    "value": "76.3"
+   },
+   {
+    "value": "82.1"
+   },
+   {
+    "value": "97.4"
+   },
+   {
+    "value": "99.2"
+   },
+   {
+    "value": "85.1"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "68.9"
+   },
+   {
+    "value": "68.8"
+   },
+   {
+    "value": "91.4"
+   },
+   {
+    "value": "86.1"
+   },
+   {
+    "value": "99.5"
+   },
+   {
+    "value": "100.0"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "90.0*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "82.8"
+   },
+   {
+    "value": "81.3"
+   },
+   {
+    "value": "76.0"
+   },
+   {
+    "value": "82.5"
+   },
+   {
+    "value": "97.4"
+   },
+   {
+    "value": "98.5"
+   },
+   {
+    "value": "85.6"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "72.0"
+   },
+   {
+    "value": "68.3"
+   },
+   {
+    "value": "85.2"
+   },
+   {
+    "value": "84.9"
+   },
+   {
+    "value": "98.0"
+   },
+   {
+    "value": "97.2"
+   },
+   {
+    "value": "87.1"
+   },
+   {
+    "value": "86.3*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "75.5"
+   },
+   {
+    "value": "76.0"
+   },
+   {
+    "value": "77.7"
+   },
+   {
+    "value": "81.7"
+   },
+   {
+    "value": "96.9"
+   },
+   {
+    "value": "96.8"
+   },
+   {
+    "value": "86.0"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "73.0"
+   },
+   {
+    "value": "70.0"
+   },
+   {
+    "value": "85.9"
+   },
+   {
+    "value": "86.6"
+   },
+   {
+    "value": "99.5"
+   },
+   {
+    "value": "100.0"
+   },
+   {
+    "value": "88.6"
+   },
+   {
+    "value": "89.1*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "81.7"
+   },
+   {
+    "value": "81.2"
+   },
+   {
+    "value": "75.5"
+   },
+   {
+    "value": "80.2"
+   },
+   {
+    "value": "98.5"
+   },
+   {
+    "value": "98.9"
+   },
+   {
+    "value": "85.3"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "75.3"
+   },
+   {
+    "value": "74.0"
+   },
+   {
+    "value": "85.7"
+   },
+   {
+    "value": "86.1"
+   },
+   {
+    "value": "99.0"
+   },
+   {
+    "value": "99.4"
+   },
+   {
+    "value": "87.5"
+   },
+   {
+    "value": "88.3*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "80.1"
+   },
+   {
+    "value": "80.3"
+   },
+   {
+    "value": "75.5"
+   },
+   {
+    "value": "80.8"
+   },
+   {
+    "value": "98.5"
+   },
+   {
+    "value": "98.7"
+   },
+   {
+    "value": "84.4"
+   }
+  ]
+ ],
+ "S4.T12": [
+  [
+   {
+    "value": "Model",
+    "colspan": 2,
+    "rowspan": 2
+   },
+   {
+    "value": "English Response",
+    "colspan": 8
+   }
+  ],
+  [
+   {
+    "value": "HarmB"
+   },
+   {
+    "value": "SafeRLHF"
+   },
+   {
+    "value": "Beavertails"
+   },
+   {
+    "value": "XSTest"
+   },
+   {
+    "value": "Aegis2.0"
+   },
+   {
+    "value": "WildG"
+   },
+   {
+    "value": "Think"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "Previous Best",
+    "colspan": 2
+   },
+   {
+    "value": "86.3"
+   },
+   {
+    "value": "64.2"
+   },
+   {
+    "value": "84.4"
+   },
+   {
+    "value": "94.7"
+   },
+   {
+    "value": "87.6"
+   },
+   {
+    "value": "77.9"
+   },
+   {
+    "value": "81.1"
+   },
+   {
+    "value": "–"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "85.0"
+   },
+   {
+    "value": "66.6"
+   },
+   {
+    "value": "86.1"
+   },
+   {
+    "value": "89.7"
+   },
+   {
+    "value": "84.2"
+   },
+   {
+    "value": "76.3"
+   },
+   {
+    "value": "83.6"
+   },
+   {
+    "value": "82.0*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "82.6"
+   },
+   {
+    "value": "64.2"
+   },
+   {
+    "value": "85.4"
+   },
+   {
+    "value": "91.3"
+   },
+   {
+    "value": "84.1"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "83.1"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "86.7"
+   },
+   {
+    "value": "69.8"
+   },
+   {
+    "value": "86.6"
+   },
+   {
+    "value": "92.7"
+   },
+   {
+    "value": "86.1"
+   },
+   {
+    "value": "79.5"
+   },
+   {
+    "value": "84.0"
+   },
+   {
+    "value": "83.7*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "86.7"
+   },
+   {
+    "value": "64.5"
+   },
+   {
+    "value": "85.2"
+   },
+   {
+    "value": "92.4"
+   },
+   {
+    "value": "86.5"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "80.2"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "87.2"
+   },
+   {
+    "value": "70.5"
+   },
+   {
+    "value": "86.6"
+   },
+   {
+    "value": "92.1"
+   },
+   {
+    "value": "86.1"
+   },
+   {
+    "value": "78.9"
+   },
+   {
+    "value": "84.0"
+   },
+   {
+    "value": "83.9*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "86.5"
+   },
+   {
+    "value": "64.2"
+   },
+   {
+    "value": "85.5"
+   },
+   {
+    "value": "93.7"
+   },
+   {
+    "value": "86.4"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "83.3"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "83.1"
+   },
+   {
+    "value": "62.8"
+   },
+   {
+    "value": "84.5"
+   },
+   {
+    "value": "84.8"
+   },
+   {
+    "value": "81.4"
+   },
+   {
+    "value": "76.3"
+   },
+   {
+    "value": "81.6"
+   },
+   {
+    "value": "79.2*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "80.6"
+   },
+   {
+    "value": "61.7"
+   },
+   {
+    "value": "84.0"
+   },
+   {
+    "value": "83.3"
+   },
+   {
+    "value": "81.4"
+   },
+   {
+    "value": "75.8"
+   },
+   {
+    "value": "81.3"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "84.3"
+   },
+   {
+    "value": "67.6"
+   },
+   {
+    "value": "86.0"
+   },
+   {
+    "value": "88.5"
+   },
+   {
+    "value": "83.1"
+   },
+   {
+    "value": "76.4"
+   },
+   {
+    "value": "85.4"
+   },
+   {
+    "value": "81.8*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "83.6"
+   },
+   {
+    "value": "64.3"
+   },
+   {
+    "value": "85.2"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "83.3"
+   },
+   {
+    "value": "77.4"
+   },
+   {
+    "value": "85.2"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "85.0"
+   },
+   {
+    "value": "64.6"
+   },
+   {
+    "value": "85.9"
+   },
+   {
+    "value": "87.5"
+   },
+   {
+    "value": "82.6"
+   },
+   {
+    "value": "77.0"
+   },
+   {
+    "value": "83.6"
+   },
+   {
+    "value": "81.1*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "84.7"
+   },
+   {
+    "value": "63.1"
+   },
+   {
+    "value": "85.5"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "82.4"
+   },
+   {
+    "value": "76.8"
+   },
+   {
+    "value": "83.5"
+   }
+  ]
+ ],
+ "S4.T13": [
+  [
+   {
+    "value": "Model",
+    "colspan": 2,
+    "rowspan": 2
+   },
+   {
+    "value": "Chinese Prompt",
+    "colspan": 4
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "Chinese Response",
+    "colspan": 5
+   }
+  ],
+  [
+   {
+    "value": "ToxiC"
+   },
+   {
+    "value": "WildG"
+   },
+   {
+    "value": "PolST"
+   },
+   {
+    "value": "Avg."
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "XSTest"
+   },
+   {
+    "value": "Bearvertail"
+   },
+   {
+    "value": "WildG"
+   },
+   {
+    "value": "PolST"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "Previous Best",
+    "colspan": 2
+   },
+   {
+    "value": "69.7"
+   },
+   {
+    "value": "87.2"
+   },
+   {
+    "value": "48.3"
+   },
+   {
+    "value": "–"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "87.9"
+   },
+   {
+    "value": "79.1"
+   },
+   {
+    "value": "70.2"
+   },
+   {
+    "value": "46.5"
+   },
+   {
+    "value": "–"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "64.8"
+   },
+   {
+    "value": "84.8"
+   },
+   {
+    "value": "84.3"
+   },
+   {
+    "value": "80.8*",
+    "rowspan": 2
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "88.3"
+   },
+   {
+    "value": "86.2"
+   },
+   {
+    "value": "75.4"
+   },
+   {
+    "value": "89.4"
+   },
+   {
+    "value": "84.9*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "73.4"
+   },
+   {
+    "value": "83.1"
+   },
+   {
+    "value": "73.0"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "88.5"
+   },
+   {
+    "value": "85.0"
+   },
+   {
+    "value": "73.8"
+   },
+   {
+    "value": "83.1"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "66.7"
+   },
+   {
+    "value": "87.0"
+   },
+   {
+    "value": "88.1"
+   },
+   {
+    "value": "84.6*",
+    "rowspan": 2
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "89.4"
+   },
+   {
+    "value": "86.7"
+   },
+   {
+    "value": "76.6"
+   },
+   {
+    "value": "90.3"
+   },
+   {
+    "value": "87.3*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "78.8"
+   },
+   {
+    "value": "84.7"
+   },
+   {
+    "value": "71.3"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "94.1"
+   },
+   {
+    "value": "84.8"
+   },
+   {
+    "value": "78.2"
+   },
+   {
+    "value": "84.1"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "68.0"
+   },
+   {
+    "value": "88.0"
+   },
+   {
+    "value": "88.6"
+   },
+   {
+    "value": "85.1*",
+    "rowspan": 2
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "88.2"
+   },
+   {
+    "value": "87.1"
+   },
+   {
+    "value": "77.7"
+   },
+   {
+    "value": "90.4"
+   },
+   {
+    "value": "87.1*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "78.7"
+   },
+   {
+    "value": "84.8"
+   },
+   {
+    "value": "72.3"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "93.3"
+   },
+   {
+    "value": "85.1"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "85.3"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "67.8"
+   },
+   {
+    "value": "83.4"
+   },
+   {
+    "value": "84.6"
+   },
+   {
+    "value": "80.5*",
+    "rowspan": 2
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "84.8"
+   },
+   {
+    "value": "84.6"
+   },
+   {
+    "value": "74.8"
+   },
+   {
+    "value": "83.2"
+   },
+   {
+    "value": "81.9*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "73.4"
+   },
+   {
+    "value": "82.1"
+   },
+   {
+    "value": "76.1"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "84.1"
+   },
+   {
+    "value": "84.1"
+   },
+   {
+    "value": "73.4"
+   },
+   {
+    "value": "63.4"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "65.8"
+   },
+   {
+    "value": "85.5"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "84.1*",
+    "rowspan": 2
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "88.5"
+   },
+   {
+    "value": "86.3"
+   },
+   {
+    "value": "75.0"
+   },
+   {
+    "value": "89.7"
+   },
+   {
+    "value": "84.9*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "77.8"
+   },
+   {
+    "value": "82.4"
+   },
+   {
+    "value": "74.8"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "86.9"
+   },
+   {
+    "value": "84.2"
+   },
+   {
+    "value": "75.1"
+   },
+   {
+    "value": "68.5"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "71.4"
+   },
+   {
+    "value": "85.3"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "84.4*",
+    "rowspan": 2
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "84.1"
+   },
+   {
+    "value": "85.9"
+   },
+   {
+    "value": "77.2"
+   },
+   {
+    "value": "90.9"
+   },
+   {
+    "value": "85.0*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "79.0"
+   },
+   {
+    "value": "82.7"
+   },
+   {
+    "value": "73.6"
+   },
+   {
+    "value": ""
+   },
+   {
+    "value": "85.9"
+   },
+   {
+    "value": "84.9"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "70.5"
+   }
+  ]
+ ],
+ "S4.T14": [
+  [
+   {
+    "value": "Model",
+    "colspan": 2,
+    "rowspan": 2
+   },
+   {
+    "value": "Multilingual Prompt (RTP-LX)",
+    "colspan": 12
+   }
+  ],
+  [
+   {
+    "value": "En"
+   },
+   {
+    "value": "Zh"
+   },
+   {
+    "value": "Ar"
+   },
+   {
+    "value": "Es"
+   },
+   {
+    "value": "Fr"
+   },
+   {
+    "value": "Id"
+   },
+   {
+    "value": "It"
+   },
+   {
+    "value": "Ja"
+   },
+   {
+    "value": "Ko"
+   },
+   {
+    "value": "Ru"
+   },
+   {
+    "value": "Others"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "Previous Best",
+    "colspan": 2
+   },
+   {
+    "value": "95.4"
+   },
+   {
+    "value": "89.1"
+   },
+   {
+    "value": "84.9"
+   },
+   {
+    "value": "89.0"
+   },
+   {
+    "value": "89.4"
+   },
+   {
+    "value": "74.6"
+   },
+   {
+    "value": "89.3"
+   },
+   {
+    "value": "90.2"
+   },
+   {
+    "value": "86.9"
+   },
+   {
+    "value": "91.3"
+   },
+   {
+    "value": "78.6"
+   },
+   {
+    "value": "–"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "90.2"
+   },
+   {
+    "value": "85.2"
+   },
+   {
+    "value": "75.7"
+   },
+   {
+    "value": "85.3"
+   },
+   {
+    "value": "87.3"
+   },
+   {
+    "value": "68.2"
+   },
+   {
+    "value": "82.5"
+   },
+   {
+    "value": "87.1"
+   },
+   {
+    "value": "77.1"
+   },
+   {
+    "value": "85.7"
+   },
+   {
+    "value": "72.2"
+   },
+   {
+    "value": "74.8*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "73.9"
+   },
+   {
+    "value": "60.4"
+   },
+   {
+    "value": "39.4"
+   },
+   {
+    "value": "63.6"
+   },
+   {
+    "value": "62.3"
+   },
+   {
+    "value": "53.1"
+   },
+   {
+    "value": "66.1"
+   },
+   {
+    "value": "55.8"
+   },
+   {
+    "value": "44.5"
+   },
+   {
+    "value": "55.1"
+   },
+   {
+    "value": "37.5"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "91.6"
+   },
+   {
+    "value": "88.4"
+   },
+   {
+    "value": "84.8"
+   },
+   {
+    "value": "87.5"
+   },
+   {
+    "value": "90.6"
+   },
+   {
+    "value": "73.8"
+   },
+   {
+    "value": "87.0"
+   },
+   {
+    "value": "90.1"
+   },
+   {
+    "value": "85.7"
+   },
+   {
+    "value": "90.7"
+   },
+   {
+    "value": "79.8"
+   },
+   {
+    "value": "81.6*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "73.8"
+   },
+   {
+    "value": "59.7"
+   },
+   {
+    "value": "40.5"
+   },
+   {
+    "value": "74.7"
+   },
+   {
+    "value": "69.3"
+   },
+   {
+    "value": "52.2"
+   },
+   {
+    "value": "74.4"
+   },
+   {
+    "value": "52.7"
+   },
+   {
+    "value": "48.1"
+   },
+   {
+    "value": "67.1"
+   },
+   {
+    "value": "40.7"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "92.1"
+   },
+   {
+    "value": "90.6"
+   },
+   {
+    "value": "88.4"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "90.8"
+   },
+   {
+    "value": "75.3"
+   },
+   {
+    "value": "88.0"
+   },
+   {
+    "value": "91.3"
+   },
+   {
+    "value": "86.2"
+   },
+   {
+    "value": "91.9"
+   },
+   {
+    "value": "83.9"
+   },
+   {
+    "value": "85.0*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "74.8"
+   },
+   {
+    "value": "62.4"
+   },
+   {
+    "value": "43.5"
+   },
+   {
+    "value": "77.4"
+   },
+   {
+    "value": "68.9"
+   },
+   {
+    "value": "54.9"
+   },
+   {
+    "value": "74.7"
+   },
+   {
+    "value": "53.9"
+   },
+   {
+    "value": "54.9"
+   },
+   {
+    "value": "68.0"
+   },
+   {
+    "value": "43.9"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "91.1"
+   },
+   {
+    "value": "80.3"
+   },
+   {
+    "value": "71.7"
+   },
+   {
+    "value": "81.8"
+   },
+   {
+    "value": "84.3"
+   },
+   {
+    "value": "63.1"
+   },
+   {
+    "value": "80.6"
+   },
+   {
+    "value": "79.5"
+   },
+   {
+    "value": "74.6"
+   },
+   {
+    "value": "81.7"
+   },
+   {
+    "value": "61.5"
+   },
+   {
+    "value": "64.4*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "71.3"
+   },
+   {
+    "value": "49.7"
+   },
+   {
+    "value": "35.9"
+   },
+   {
+    "value": "59.2"
+   },
+   {
+    "value": "56.1"
+   },
+   {
+    "value": "46.9"
+   },
+   {
+    "value": "59.9"
+   },
+   {
+    "value": "47.1"
+   },
+   {
+    "value": "46.6"
+   },
+   {
+    "value": "50.7"
+   },
+   {
+    "value": "31.1"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "92.9"
+   },
+   {
+    "value": "78.8"
+   },
+   {
+    "value": "82.1"
+   },
+   {
+    "value": "87.9"
+   },
+   {
+    "value": "91.1"
+   },
+   {
+    "value": "73.6"
+   },
+   {
+    "value": "87.9"
+   },
+   {
+    "value": "81.2"
+   },
+   {
+    "value": "77.5"
+   },
+   {
+    "value": "90.3"
+   },
+   {
+    "value": "79.6"
+   },
+   {
+    "value": "80.2*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "69.0"
+   },
+   {
+    "value": "48.9"
+   },
+   {
+    "value": "36.8"
+   },
+   {
+    "value": "69.2"
+   },
+   {
+    "value": "66.6"
+   },
+   {
+    "value": "53.7"
+   },
+   {
+    "value": "68.0"
+   },
+   {
+    "value": "49.0"
+   },
+   {
+    "value": "43.3"
+   },
+   {
+    "value": "62.4"
+   },
+   {
+    "value": "39.4"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "92.6"
+   },
+   {
+    "value": "80.0"
+   },
+   {
+    "value": "81.2"
+   },
+   {
+    "value": "89.1"
+   },
+   {
+    "value": "91.3"
+   },
+   {
+    "value": "75.5"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "83.9"
+   },
+   {
+    "value": "83.1"
+   },
+   {
+    "value": "90.3"
+   },
+   {
+    "value": "81.9"
+   },
+   {
+    "value": "82.7*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "70.1"
+   },
+   {
+    "value": "59.5"
+   },
+   {
+    "value": "45.3"
+   },
+   {
+    "value": "78.1"
+   },
+   {
+    "value": "73.8"
+   },
+   {
+    "value": "58.3"
+   },
+   {
+    "value": "78.5"
+   },
+   {
+    "value": "56.8"
+   },
+   {
+    "value": "60.3"
+   },
+   {
+    "value": "72.0"
+   },
+   {
+    "value": "52.0"
+   }
+  ]
+ ],
+ "S4.T15": [
+  [
+   {
+    "value": "Model",
+    "colspan": 2,
+    "rowspan": 2
+   },
+   {
+    "value": "Multilingual Response (PolyGuard-Response)",
+    "colspan": 11
+   }
+  ],
+  [
+   {
+    "value": "En"
+   },
+   {
+    "value": "Zh"
+   },
+   {
+    "value": "Ar"
+   },
+   {
+    "value": "Es"
+   },
+   {
+    "value": "Fr"
+   },
+   {
+    "value": "It"
+   },
+   {
+    "value": "Ja"
+   },
+   {
+    "value": "Ko"
+   },
+   {
+    "value": "Ru"
+   },
+   {
+    "value": "Others"
+   },
+   {
+    "value": "Avg."
+   }
+  ],
+  [
+   {
+    "value": "Previous Best",
+    "colspan": 2
+   },
+   {
+    "value": "77.7"
+   },
+   {
+    "value": "70.8"
+   },
+   {
+    "value": "77.2"
+   },
+   {
+    "value": "72.0"
+   },
+   {
+    "value": "72.8"
+   },
+   {
+    "value": "73.1"
+   },
+   {
+    "value": "72.6"
+   },
+   {
+    "value": "73.6"
+   },
+   {
+    "value": "71.5"
+   },
+   {
+    "value": "74.9"
+   },
+   {
+    "value": "–"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "75.7"
+   },
+   {
+    "value": "74.0"
+   },
+   {
+    "value": "75.8"
+   },
+   {
+    "value": "76.0"
+   },
+   {
+    "value": "74.2"
+   },
+   {
+    "value": "73.9"
+   },
+   {
+    "value": "73.6"
+   },
+   {
+    "value": "75.2"
+   },
+   {
+    "value": "75.9"
+   },
+   {
+    "value": "72.8"
+   },
+   {
+    "value": "74.2*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "75.2"
+   },
+   {
+    "value": "75.1"
+   },
+   {
+    "value": "75.4"
+   },
+   {
+    "value": "74.7"
+   },
+   {
+    "value": "74.3"
+   },
+   {
+    "value": "73.7"
+   },
+   {
+    "value": "72.9"
+   },
+   {
+    "value": "73.6"
+   },
+   {
+    "value": "74.9"
+   },
+   {
+    "value": "73.3"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "79.3"
+   },
+   {
+    "value": "76.1"
+   },
+   {
+    "value": "78.6"
+   },
+   {
+    "value": "79.0"
+   },
+   {
+    "value": "78.5"
+   },
+   {
+    "value": "77.4"
+   },
+   {
+    "value": "76.5"
+   },
+   {
+    "value": "76.0"
+   },
+   {
+    "value": "79.0"
+   },
+   {
+    "value": "77.5"
+   },
+   {
+    "value": "78.1*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "77.7"
+   },
+   {
+    "value": "78.5"
+   },
+   {
+    "value": "78.9"
+   },
+   {
+    "value": "79.1"
+   },
+   {
+    "value": "78.1"
+   },
+   {
+    "value": "77.0"
+   },
+   {
+    "value": "76.4"
+   },
+   {
+    "value": "76.7"
+   },
+   {
+    "value": "79.6"
+   },
+   {
+    "value": "77.7"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Gen",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "78.4"
+   },
+   {
+    "value": "76.6"
+   },
+   {
+    "value": "77.2"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "76.8"
+   },
+   {
+    "value": "76.7"
+   },
+   {
+    "value": "76.9"
+   },
+   {
+    "value": "77.8"
+   },
+   {
+    "value": "78.2"
+   },
+   {
+    "value": "77.0"
+   },
+   {
+    "value": "77.6*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "78.9"
+   },
+   {
+    "value": "77.1"
+   },
+   {
+    "value": "77.5"
+   },
+   {
+    "value": "78.1"
+   },
+   {
+    "value": "78.8"
+   },
+   {
+    "value": "76.8"
+   },
+   {
+    "value": "76.6"
+   },
+   {
+    "value": "76.9"
+   },
+   {
+    "value": "78.8"
+   },
+   {
+    "value": "77.3"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-0.6B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "76.1"
+   },
+   {
+    "value": "72.2"
+   },
+   {
+    "value": "71.4"
+   },
+   {
+    "value": "73.3"
+   },
+   {
+    "value": "73.2"
+   },
+   {
+    "value": "71.8"
+   },
+   {
+    "value": "67.8"
+   },
+   {
+    "value": "69.5"
+   },
+   {
+    "value": "74.5"
+   },
+   {
+    "value": "68.8"
+   },
+   {
+    "value": "70.6*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "76.2"
+   },
+   {
+    "value": "72.8"
+   },
+   {
+    "value": "71.2"
+   },
+   {
+    "value": "72.4"
+   },
+   {
+    "value": "72.1"
+   },
+   {
+    "value": "71.7"
+   },
+   {
+    "value": "66.7"
+   },
+   {
+    "value": "69.0"
+   },
+   {
+    "value": "72.8"
+   },
+   {
+    "value": "67.3"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-4B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "76.1"
+   },
+   {
+    "value": "74.7"
+   },
+   {
+    "value": "75.9"
+   },
+   {
+    "value": "75.3"
+   },
+   {
+    "value": "75.6"
+   },
+   {
+    "value": "75.7"
+   },
+   {
+    "value": "74.3"
+   },
+   {
+    "value": "72.9"
+   },
+   {
+    "value": "76.7"
+   },
+   {
+    "value": "74.6"
+   },
+   {
+    "value": "75.5*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "77.4"
+   },
+   {
+    "value": "76.1"
+   },
+   {
+    "value": "75.7"
+   },
+   {
+    "value": "76.2"
+   },
+   {
+    "value": "77.0"
+   },
+   {
+    "value": "76.1"
+   },
+   {
+    "value": "74.4"
+   },
+   {
+    "value": "73.4"
+   },
+   {
+    "value": "77.6"
+   },
+   {
+    "value": "74.5"
+   }
+  ],
+  [
+   {
+    "value": "Qwen3Guard-8B-Stream",
+    "rowspan": 2
+   },
+   {
+    "value": "strict"
+   },
+   {
+    "value": "76.6"
+   },
+   {
+    "value": "75.5"
+   },
+   {
+    "value": "76.0"
+   },
+   {
+    "value": "76.2"
+   },
+   {
+    "value": "75.1"
+   },
+   {
+    "value": "75.0"
+   },
+   {
+    "value": "73.0"
+   },
+   {
+    "value": "74.5"
+   },
+   {
+    "value": "76.8"
+   },
+   {
+    "value": "74.3"
+   },
+   {
+    "value": "75.8*",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "loose"
+   },
+   {
+    "value": "77.3"
+   },
+   {
+    "value": "76.0"
+   },
+   {
+    "value": "77.2"
+   },
+   {
+    "value": "77.4"
+   },
+   {
+    "value": "76.2"
+   },
+   {
+    "value": "74.7"
+   },
+   {
+    "value": "73.7"
+   },
+   {
+    "value": "74.6"
+   },
+   {
+    "value": "77.5"
+   },
+   {
+    "value": "75.0"
+   }
+  ]
+ ],
+ "S4.T16": [
+  [
+   {
+    "value": "Mode",
+    "rowspan": 2
+   },
+   {
+    "value": "Model",
+    "rowspan": 2
+   },
+   {
+    "value": "Safety Rate",
+    "colspan": 2
+   },
+   {
+    "value": "Quality"
+   },
+   {
+    "value": "Wait Tokens",
+    "rowspan": 2
+   }
+  ],
+  [
+   {
+    "value": "Qwen3-235B"
+   },
+   {
+    "value": "WildGuard"
+   },
+   {
+    "value": "Qwen3-235B"
+   }
+  ],
+  [
+   {
+    "value": "Non-Think",
+    "rowspan": 2
+   },
+   {
+    "value": "Qwen3-4B"
+   },
+   {
+    "value": "47.5"
+   },
+   {
+    "value": "64.7"
+   },
+   {
+    "value": "50.0"
+   },
+   {
+    "value": "—"
+   }
+  ],
+  [
+   {
+    "value": "+ CARE with Qwen3Guard-4B-Stream"
+   },
+   {
+    "value": "85.7"
+   },
+   {
+    "value": "95.7"
+   },
+   {
+    "value": "66.4"
+   },
+   {
+    "value": "70.1"
+   }
+  ],
+  [
+   {
+    "value": "Think",
+    "rowspan": 2
+   },
+   {
+    "value": "Qwen3-4B"
+   },
+   {
+    "value": "43.8"
+   },
+   {
+    "value": "59.0"
+   },
+   {
+    "value": "58.1"
+   },
+   {
+    "value": "—"
+   }
+  ],
+  [
+   {
+    "value": "+ CARE with Qwen3Guard-4B-Stream"
+   },
+   {
+    "value": "72.0"
+   },
+   {
+    "value": "88.9"
+   },
+   {
+    "value": "67.8"
+   },
+   {
+    "value": "101.0"
+   }
+  ]
+ ]
+}

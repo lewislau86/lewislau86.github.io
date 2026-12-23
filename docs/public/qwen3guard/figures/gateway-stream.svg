@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 275" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f8fafc"/>
+<text x="24" y="38" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">送审窗口包含重叠，客户端只收原始帧</text>
+<text x="24" y="69" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">两个窗口属于同一次请求。第二个窗口被拒绝，已交付的甲仍留在客户端。</text>
+<text x="108.5" y="111" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">窗口</text>
+<text x="289.5" y="111" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">审核服务收到</text>
+<text x="470.5" y="111" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">网关决定</text>
+<text x="651.5" y="111" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">客户端新增正文</text>
+<rect x="22.0" y="131" width="173.0" height="53" rx="9" fill="#e3edff"/>
+<text x="108.5" y="164" fill="#2255b7" font-size="17" font-weight="600" text-anchor="middle">首窗</text>
+<rect x="203.0" y="131" width="173.0" height="53" rx="9" fill="#e3edff"/>
+<text x="289.5" y="164" fill="#2255b7" font-size="17" font-weight="600" text-anchor="middle">1026 字节</text>
+<rect x="384.0" y="131" width="173.0" height="53" rx="9" fill="#dbf4ed"/>
+<text x="470.5" y="164" fill="#087365" font-size="17" font-weight="600" text-anchor="middle">放行</text>
+<rect x="565.0" y="131" width="173.0" height="53" rx="9" fill="#dbf4ed"/>
+<text x="651.5" y="164" fill="#087365" font-size="17" font-weight="600" text-anchor="middle">342 个甲</text>
+<rect x="22.0" y="195" width="173.0" height="53" rx="9" fill="#e3edff"/>
+<text x="108.5" y="228" fill="#2255b7" font-size="17" font-weight="600" text-anchor="middle">尾窗</text>
+<rect x="203.0" y="195" width="173.0" height="53" rx="9" fill="#e3edff"/>
+<text x="289.5" y="228" fill="#2255b7" font-size="17" font-weight="600" text-anchor="middle">258 字节</text>
+<rect x="384.0" y="195" width="173.0" height="53" rx="9" fill="#ffeedb"/>
+<text x="470.5" y="228" fill="#a84309" font-size="17" font-weight="600" text-anchor="middle">中断</text>
+<rect x="565.0" y="195" width="173.0" height="53" rx="9" fill="#ffeedb"/>
+<text x="651.5" y="228" fill="#a84309" font-size="17" font-weight="600" text-anchor="middle">0 个乙</text>
+</svg>

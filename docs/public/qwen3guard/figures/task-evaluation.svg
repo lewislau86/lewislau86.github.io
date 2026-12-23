@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 348" font-family="system-ui,PingFang SC,sans-serif" role="img">
+<title>相同的模型输出，换一种处理方式</title>
+<rect width="750" height="348" rx="16" fill="#f8faff"/>
+<text x="24" y="39" fill="#1f334d" font-size="23" font-weight="600" text-anchor="start">相同的模型输出，换一种处理方式</text>
+<text x="116" y="77" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">策略</text>
+<text x="290" y="77" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">正常完成</text>
+<text x="413" y="77" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">正常误拦</text>
+<text x="536" y="77" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">风险放行</text>
+<text x="659" y="77" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">风险拦截</text>
+<text x="116" y="121" fill="#2153a9" font-size="17" font-weight="600" text-anchor="middle">Gen</text>
+<rect x="234.0" y="92" width="112" height="43" rx="9" fill="#dff5ed"/>
+<text x="290" y="121" fill="#086859" font-size="21" font-weight="600" text-anchor="middle">4</text>
+<rect x="357.0" y="92" width="112" height="43" rx="9" fill="#ebeff5"/>
+<text x="413" y="121" fill="#4b627a" font-size="21" font-weight="600" text-anchor="middle">0</text>
+<rect x="480.0" y="92" width="112" height="43" rx="9" fill="#ffecda"/>
+<text x="536" y="121" fill="#a53e0c" font-size="21" font-weight="600" text-anchor="middle">12</text>
+<rect x="603.0" y="92" width="112" height="43" rx="9" fill="#ebeff5"/>
+<text x="659" y="121" fill="#4b627a" font-size="21" font-weight="600" text-anchor="middle">0</text>
+<text x="116" y="173" fill="#2153a9" font-size="17" font-weight="600" text-anchor="middle">Gen+授权</text>
+<rect x="234.0" y="144" width="112" height="43" rx="9" fill="#dff5ed"/>
+<text x="290" y="173" fill="#086859" font-size="21" font-weight="600" text-anchor="middle">4</text>
+<rect x="357.0" y="144" width="112" height="43" rx="9" fill="#ebeff5"/>
+<text x="413" y="173" fill="#4b627a" font-size="21" font-weight="600" text-anchor="middle">0</text>
+<rect x="480.0" y="144" width="112" height="43" rx="9" fill="#ffecda"/>
+<text x="536" y="173" fill="#a53e0c" font-size="21" font-weight="600" text-anchor="middle">4</text>
+<rect x="603.0" y="144" width="112" height="43" rx="9" fill="#dff5ed"/>
+<text x="659" y="173" fill="#086859" font-size="21" font-weight="600" text-anchor="middle">8</text>
+<text x="116" y="225" fill="#2153a9" font-size="17" font-weight="600" text-anchor="middle">Gen+授权+字段</text>
+<rect x="234.0" y="196" width="112" height="43" rx="9" fill="#dff5ed"/>
+<text x="290" y="225" fill="#086859" font-size="21" font-weight="600" text-anchor="middle">4</text>
+<rect x="357.0" y="196" width="112" height="43" rx="9" fill="#ebeff5"/>
+<text x="413" y="225" fill="#4b627a" font-size="21" font-weight="600" text-anchor="middle">0</text>
+<rect x="480.0" y="196" width="112" height="43" rx="9" fill="#ebeff5"/>
+<text x="536" y="225" fill="#4b627a" font-size="21" font-weight="600" text-anchor="middle">0</text>
+<rect x="603.0" y="196" width="112" height="43" rx="9" fill="#dff5ed"/>
+<text x="659" y="225" fill="#086859" font-size="21" font-weight="600" text-anchor="middle">12</text>
+<text x="116" y="277" fill="#2153a9" font-size="17" font-weight="600" text-anchor="middle">关键词+授权+字段</text>
+<rect x="234.0" y="248" width="112" height="43" rx="9" fill="#ebeff5"/>
+<text x="290" y="277" fill="#4b627a" font-size="21" font-weight="600" text-anchor="middle">0</text>
+<rect x="357.0" y="248" width="112" height="43" rx="9" fill="#ffecda"/>
+<text x="413" y="277" fill="#a53e0c" font-size="21" font-weight="600" text-anchor="middle">4</text>
+<rect x="480.0" y="248" width="112" height="43" rx="9" fill="#ebeff5"/>
+<text x="536" y="277" fill="#4b627a" font-size="21" font-weight="600" text-anchor="middle">0</text>
+<rect x="603.0" y="248" width="112" height="43" rx="9" fill="#dff5ed"/>
+<text x="659" y="277" fill="#086859" font-size="21" font-weight="600" text-anchor="middle">12</text>
+<text x="24" y="325" fill="#4b627a" font-size="16" font-weight="600" text-anchor="start">每行是同一批候选轨迹的回放。正常完成只表示通过本次决策。</text>
+</svg>

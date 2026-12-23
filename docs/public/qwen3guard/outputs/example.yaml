@@ -1,0 +1,30 @@
+config:
+  adminAddr: 127.0.0.1:4101
+  statsAddr: 127.0.0.1:4102
+  readinessAddr: 127.0.0.1:4103
+gateways:
+  book:
+    bindAddress: 127.0.0.1
+    port: 4100
+llm:
+  gateways: book
+  models:
+    - name: book
+      provider: {reference: local}
+  providers:
+    - name: local
+      provider:
+        custom:
+          formats: [{type: completions}]
+      params:
+        baseUrl: http://127.0.0.1:4105/v1
+  policies:
+    guardrails:
+      request:
+        - webhook:
+            target: {host: "127.0.0.1:4104"}
+            failureMode: failClosed
+      response:
+        - webhook:
+            target: {host: "127.0.0.1:4104"}
+            failureMode: failClosed

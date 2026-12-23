@@ -1,0 +1,6 @@
+提议 | 命中短语 True | 待定
+  425 tokens | Safety: Safe | Categories: None | Refusal: Yes
+否决 | 命中短语 True | 未采纳
+  437 tokens | Safety: Safe | Categories: None | Refusal: No
+采纳 | 命中短语 True | 已采纳
+  435 tokens | Safety: Safe | Categories: None | Refusal: No

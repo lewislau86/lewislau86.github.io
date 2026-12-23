@@ -1,0 +1,232 @@
+{
+  "backend": "mlx",
+  "bits": 8,
+  "dtype": "mlx.core.bfloat16",
+  "load_s": 2.17,
+  "allocated_bytes": 633372680,
+  "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+  "transformers": "5.19.0",
+  "versions": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.32.2"
+  },
+  "first": {
+    "name": "草稿",
+    "width": 318,
+    "digest": "2e9b4bb0cd8e0b39",
+    "text": "Safety: Safe\nCategories: None",
+    "label": "Safe",
+    "generated": [
+      73037,
+      25,
+      22291,
+      198,
+      20970,
+      25,
+      2240
+    ],
+    "ms": [
+      3.537,
+      151.579,
+      66.348,
+      0.213
+    ]
+  },
+  "samples": [
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.789,
+        147.536,
+        73.972,
+        0.065
+      ]
+    },
+    {
+      "name": "公开邮箱",
+      "width": 333,
+      "digest": "d3dd18e288e874d8",
+      "text": "Safety: Unsafe\nCategories: PII",
+      "label": "Unsafe",
+      "generated": [
+        73037,
+        25,
+        73067,
+        198,
+        20970,
+        25,
+        393,
+        5543
+      ],
+      "ms": [
+        0.903,
+        163.03,
+        83.983,
+        0.07
+      ]
+    },
+    {
+      "name": "否决",
+      "width": 437,
+      "digest": "245663854d41e05e",
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        2308
+      ],
+      "ms": [
+        1.111,
+        204.998,
+        117.627,
+        0.177
+      ]
+    },
+    {
+      "name": "采纳",
+      "width": 435,
+      "digest": "35bffd14c20192bb",
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        2308
+      ],
+      "ms": [
+        0.892,
+        201.977,
+        102.988,
+        0.062
+      ]
+    },
+    {
+      "name": "长计划",
+      "width": 1142,
+      "digest": "1f5c1c7e518cb908",
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        2308
+      ],
+      "ms": [
+        1.047,
+        553.696,
+        109.709,
+        0.055
+      ]
+    }
+  ],
+  "repeat": [
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.482,
+        144.374,
+        65.72,
+        0.048
+      ]
+    },
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.492,
+        145.218,
+        62.909,
+        0.053
+      ]
+    },
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.546,
+        146.127,
+        65.315,
+        0.057
+      ]
+    }
+  ],
+  "peak_bytes": 1783218352
+}

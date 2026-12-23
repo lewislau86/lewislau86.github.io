@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">第一个 Token 出现在哪里？</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">Gen-0.6B · 取末层最后一个位置，复核投影结果和贪心选择。</text>
+<rect x="23" y="104" width="210" height="96" fill="#eff4fb" rx="10"/>
+<text x="128" y="140" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">输入编号</text>
+<text x="128" y="172" fill="#2255b7" font-size="18" font-weight="600" text-anchor="middle">1 × 426</text>
+<rect x="275" y="104" width="210" height="96" fill="#eff4fb" rx="10"/>
+<text x="380" y="140" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">最后一层</text>
+<text x="380" y="172" fill="#2255b7" font-size="18" font-weight="600" text-anchor="middle">1 × 426 × 1024</text>
+<rect x="527" y="104" width="210" height="96" fill="#eff4fb" rx="10"/>
+<text x="632" y="140" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">末位置词表</text>
+<text x="632" y="172" fill="#2255b7" font-size="18" font-weight="600" text-anchor="middle">1 × 151936</text>
+<text x="254" y="158" fill="#2255b7" font-size="22" font-weight="500" text-anchor="middle">→</text>
+<text x="506" y="158" fill="#2255b7" font-size="22" font-weight="500" text-anchor="middle">→</text>
+<text x="380" y="246" fill="#087365" font-size="21" font-weight="650" text-anchor="middle">首个 token 73037 &#x27;Safety&#x27;</text>
+</svg>

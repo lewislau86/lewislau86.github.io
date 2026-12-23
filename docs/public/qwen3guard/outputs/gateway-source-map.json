@@ -1,0 +1,328 @@
+{
+  "commit": "b22a72a024a29699b559ea8df2deb32c7bcb4ccf",
+  "blobs": {
+    "crates/agentgateway/src/llm/mod.rs": "8ffaecccdc77fc2f85c9b4462bf4c6d5e13bc69a",
+    "crates/agentgateway/src/llm/model_router.rs": "2c69ac84072d00663daca3f7aea61c9b10753534",
+    "crates/agentgateway/src/llm/policy/mod.rs": "9b83ffe10ceb54b88a0ea6af1321a1bd230e885e",
+    "crates/agentgateway/src/llm/policy/streaming_guardrails.rs": "0b28a0c02fb30265b012f396548105950dc7d70e",
+    "crates/agentgateway/src/llm/policy/webhook.rs": "30c24ff3d76c7d3e510e79176e0d2ca2ef368341",
+    "crates/agentgateway/src/mcp/handler.rs": "aaf77b0c3ec2a41d79d12ca29ed09535b091646a",
+    "crates/agentgateway/src/mcp/mod.rs": "b83aa3757921a03923e68ec411ba4d88245bd768",
+    "crates/agentgateway/src/mcp/rbac.rs": "60f3bf10074a7a1110830659e9d47e7bf156da1c",
+    "crates/agentgateway/src/mcp/session.rs": "2fc7339ba2d47d52253163fee28120122a7880d7",
+    "crates/agentgateway/src/types/local.rs": "6bd209e215481785b21c962d8deed4d64970e8e9",
+    "crates/llm/src/lib.rs": "57454bde191edda3187dc4e528e46aa02991c53f",
+    "crates/llm/src/types/completions.rs": "905e547b725e1343579d02e3c0884b0efcb0faab",
+    "crates/llm/src/types/mod.rs": "8829ccf511e1ab8559420d32345e5a4933c90a77"
+  },
+  "ranges": [
+    {
+      "chapter": "gateway-architecture",
+      "path": "crates/agentgateway/src/llm/policy/mod.rs",
+      "first": 2292,
+      "last": 2330,
+      "sha256": "16f198c3ebe1fa7d8ba37ecada61a4f72dc97f577b62a49fdf2343582119efed"
+    },
+    {
+      "chapter": "gateway-correlation",
+      "path": "crates/agentgateway/src/llm/mod.rs",
+      "first": 2855,
+      "last": 2869,
+      "sha256": "9cc919ab427eadefc06c066ea26ec1b01dcdf34f075cc540751d7448221e3f21"
+    },
+    {
+      "chapter": "gateway-correlation",
+      "path": "crates/agentgateway/src/llm/policy/mod.rs",
+      "first": 1768,
+      "last": 1801,
+      "sha256": "37fc67e66ad3c9955a5af47f49503a20cbf918ee73cad99f04cae03165df8e26"
+    },
+    {
+      "chapter": "gateway-correlation",
+      "path": "crates/agentgateway/src/llm/policy/mod.rs",
+      "first": 2308,
+      "last": 2332,
+      "sha256": "f20ac6495b3e79bd23ed9f46e79f0b5a42cf9b0f420fc1b2838af632d37609ff"
+    },
+    {
+      "chapter": "gateway-correlation",
+      "path": "crates/agentgateway/src/llm/policy/webhook.rs",
+      "first": 201,
+      "last": 240,
+      "sha256": "34eeb5bbf34f4a7e42643100684ae59c15a34d3d6b3175ad9130143aef4c56a2"
+    },
+    {
+      "chapter": "gateway-mcp",
+      "path": "crates/agentgateway/src/mcp/handler.rs",
+      "first": 860,
+      "last": 899,
+      "sha256": "e8bb5eb439070ff115bf23c3a4586f0159fb7cac1b5195655126eca45587e2d6"
+    },
+    {
+      "chapter": "gateway-mcp",
+      "path": "crates/agentgateway/src/mcp/mod.rs",
+      "first": 253,
+      "last": 265,
+      "sha256": "0f594eb13287df42c1c46718493651a7a3e7846a3ae9398d89d702e92b168962"
+    },
+    {
+      "chapter": "gateway-mcp",
+      "path": "crates/agentgateway/src/mcp/mod.rs",
+      "first": 376,
+      "last": 397,
+      "sha256": "c8003c13065e510cb92d0e8821d427a388c9fd2f0d8905f7e23b8fd6daa3131f"
+    },
+    {
+      "chapter": "gateway-mcp",
+      "path": "crates/agentgateway/src/mcp/rbac.rs",
+      "first": 43,
+      "last": 68,
+      "sha256": "a0d4e55a68dbb9ac40e55d9d33ea1237b8869b475b20aa12e895376774a3b9e4"
+    },
+    {
+      "chapter": "gateway-mcp",
+      "path": "crates/agentgateway/src/mcp/session.rs",
+      "first": 327,
+      "last": 355,
+      "sha256": "4d5b2647f2fe4962025ca00bc5b543e0a03cae853331521aa2dc82267a2b1e8c"
+    },
+    {
+      "chapter": "gateway-mcp",
+      "path": "crates/agentgateway/src/mcp/session.rs",
+      "first": 341,
+      "last": 355,
+      "sha256": "4172a621d58d5f4bd9bde6274cbe52c13612dd43175fbd9d53a12d6707bf7ad0"
+    },
+    {
+      "chapter": "gateway-mcp",
+      "path": "crates/agentgateway/src/mcp/session.rs",
+      "first": 448,
+      "last": 459,
+      "sha256": "1929ded9a9d21ccab280da974c685e496bd86537103592812ec4efc11ce1e93c"
+    },
+    {
+      "chapter": "gateway-mcp",
+      "path": "crates/agentgateway/src/mcp/session.rs",
+      "first": 660,
+      "last": 702,
+      "sha256": "279e10f27b918de1600f520ca42fc08a4a1ad616cb30dcff37346294869ffbb4"
+    },
+    {
+      "chapter": "gateway-request",
+      "path": "crates/agentgateway/src/llm/mod.rs",
+      "first": 2462,
+      "last": 2499,
+      "sha256": "e06190a624e170fb63ee7c3543f15729d32ccf27e8a6329b8ea07bbd1e6fb59f"
+    },
+    {
+      "chapter": "gateway-request",
+      "path": "crates/agentgateway/src/llm/mod.rs",
+      "first": 2527,
+      "last": 2539,
+      "sha256": "92adf912d7aea7a464df9302971078dcfae0a7aedde13d158e1993de9fe380f5"
+    },
+    {
+      "chapter": "gateway-request",
+      "path": "crates/agentgateway/src/llm/policy/mod.rs",
+      "first": 994,
+      "last": 1055,
+      "sha256": "8e6a0669c1f9c997c82d6f47400b8a13e130279dbaee564fcb99100501cffeb0"
+    },
+    {
+      "chapter": "gateway-request",
+      "path": "crates/agentgateway/src/llm/policy/mod.rs",
+      "first": 1631,
+      "last": 1765,
+      "sha256": "1d1505f372df448b6593557d655f172b98b2de799d5914de5d5c01bbf828084f"
+    },
+    {
+      "chapter": "gateway-request",
+      "path": "crates/agentgateway/src/llm/policy/mod.rs",
+      "first": 2292,
+      "last": 2330,
+      "sha256": "16f198c3ebe1fa7d8ba37ecada61a4f72dc97f577b62a49fdf2343582119efed"
+    },
+    {
+      "chapter": "gateway-routes",
+      "path": "crates/agentgateway/src/llm/model_router.rs",
+      "first": 76,
+      "last": 103,
+      "sha256": "7bd57512ce70224042ab3711578741317260042889f4f5b6239697160b1fe7d8"
+    },
+    {
+      "chapter": "gateway-routes",
+      "path": "crates/agentgateway/src/llm/model_router.rs",
+      "first": 475,
+      "last": 506,
+      "sha256": "e843c12716cd32733855d28db57650ebab46eab1e31127c4c7f5a71eac7c1409"
+    },
+    {
+      "chapter": "gateway-routes",
+      "path": "crates/agentgateway/src/llm/model_router.rs",
+      "first": 797,
+      "last": 845,
+      "sha256": "7ddb58bf6076d4cb6621080b5474223a9ccf53ecc9b6070e46a9cfb8257de177"
+    },
+    {
+      "chapter": "gateway-routes",
+      "path": "crates/agentgateway/src/types/local.rs",
+      "first": 79,
+      "last": 117,
+      "sha256": "8388b0b2013263856b98964e99f01e818360f45c2b085481c6670bd53448e260"
+    },
+    {
+      "chapter": "gateway-routes",
+      "path": "crates/agentgateway/src/types/local.rs",
+      "first": 4219,
+      "last": 4245,
+      "sha256": "2192444b305ca445ae2f384c6bf17c1b0dcf1f5ed070e85e895559401dc4096c"
+    },
+    {
+      "chapter": "gateway-routes",
+      "path": "crates/agentgateway/src/types/local.rs",
+      "first": 4949,
+      "last": 4986,
+      "sha256": "36a8aa1e4fae4394d63626c26145f84af0274a3db23128a52839147ab4e95433"
+    },
+    {
+      "chapter": "gateway-stream",
+      "path": "crates/agentgateway/src/llm/mod.rs",
+      "first": 3359,
+      "last": 3388,
+      "sha256": "cf0d3a80975d5c47f8c5494fef3caf206260de521f9b7426e697aa60836d1fb8"
+    },
+    {
+      "chapter": "gateway-stream",
+      "path": "crates/agentgateway/src/llm/policy/mod.rs",
+      "first": 308,
+      "last": 360,
+      "sha256": "89a83a1734ef9a58a13646d5f5d6d97a638180cd29bc53ba2ab8d96a257c9895"
+    },
+    {
+      "chapter": "gateway-stream",
+      "path": "crates/agentgateway/src/llm/policy/streaming_guardrails.rs",
+      "first": 42,
+      "last": 61,
+      "sha256": "5ab9c28b44c7682c951e510df1fa0f87dcf84a6f9f32fffca4dc6209467b4672"
+    },
+    {
+      "chapter": "gateway-stream",
+      "path": "crates/agentgateway/src/llm/policy/streaming_guardrails.rs",
+      "first": 199,
+      "last": 232,
+      "sha256": "070155d849aff16ca403d7b1bdaaee65adbed0069b5d00928981b42df387af6a"
+    },
+    {
+      "chapter": "gateway-stream",
+      "path": "crates/agentgateway/src/llm/policy/streaming_guardrails.rs",
+      "first": 239,
+      "last": 267,
+      "sha256": "9de8426154fc393e5c6ccdce24e88f1c7c7762170b1d827199ce2f506a2db1d5"
+    },
+    {
+      "chapter": "gateway-stream",
+      "path": "crates/agentgateway/src/llm/policy/streaming_guardrails.rs",
+      "first": 339,
+      "last": 414,
+      "sha256": "c63762070fc10fd25d3b214d47b04254e6278a169c333c8f16c27828b86015bf"
+    },
+    {
+      "chapter": "gateway-stream",
+      "path": "crates/agentgateway/src/llm/policy/streaming_guardrails.rs",
+      "first": 417,
+      "last": 541,
+      "sha256": "22dd181571b2132f73e7b3e1418b3ff659a19836657977109390cc213fadf30f"
+    },
+    {
+      "chapter": "gateway-stream",
+      "path": "crates/agentgateway/src/llm/policy/streaming_guardrails.rs",
+      "first": 428,
+      "last": 447,
+      "sha256": "6a531b5b4d96ec757a8592f7d741837491fb8028490792ab1bce6e2f85629a19"
+    },
+    {
+      "chapter": "gateway-stream",
+      "path": "crates/agentgateway/src/llm/policy/streaming_guardrails.rs",
+      "first": 455,
+      "last": 469,
+      "sha256": "d828b9ea01efc7af0807a52f868aa57918fa7980ec3d6e121cc30685c7d5f299"
+    },
+    {
+      "chapter": "gateway-webhook",
+      "path": "crates/agentgateway/src/llm/mod.rs",
+      "first": 2851,
+      "last": 2879,
+      "sha256": "1744c2b93bf634a69388a5826e53a00a23d65aa3ee10ea8641689ed08296df80"
+    },
+    {
+      "chapter": "gateway-webhook",
+      "path": "crates/agentgateway/src/llm/policy/mod.rs",
+      "first": 1768,
+      "last": 1801,
+      "sha256": "37fc67e66ad3c9955a5af47f49503a20cbf918ee73cad99f04cae03165df8e26"
+    },
+    {
+      "chapter": "gateway-webhook",
+      "path": "crates/agentgateway/src/llm/policy/mod.rs",
+      "first": 1768,
+      "last": 1852,
+      "sha256": "15f0c7c99ad0b56b2e30eeb8c5a84e360d3aeb2afeb7a4be9c3d29ab6ac32388"
+    },
+    {
+      "chapter": "gateway-webhook",
+      "path": "crates/agentgateway/src/llm/policy/mod.rs",
+      "first": 1803,
+      "last": 1852,
+      "sha256": "9fd6649ac1dd535b8bafe29064bad2f92d6c491cad52b268b817c0a0e6f83d60"
+    },
+    {
+      "chapter": "gateway-webhook",
+      "path": "crates/agentgateway/src/llm/policy/webhook.rs",
+      "first": 40,
+      "last": 149,
+      "sha256": "7d3d88d77ed4b008afde90933058a1dbd5c2ab485d58451581fb4fb18ca63e1e"
+    },
+    {
+      "chapter": "gateway-webhook",
+      "path": "crates/agentgateway/src/llm/policy/webhook.rs",
+      "first": 89,
+      "last": 149,
+      "sha256": "71bae9fcae433933a98821a6c1ef156222e98af975775e67dc1de30a1d5c8438"
+    },
+    {
+      "chapter": "gateway-webhook",
+      "path": "crates/agentgateway/src/llm/policy/webhook.rs",
+      "first": 151,
+      "last": 199,
+      "sha256": "b2f1f4cb07a895779a1db32ac755c78879851c672ee336dfa807343bf56f3867"
+    },
+    {
+      "chapter": "gateway-webhook",
+      "path": "crates/llm/src/lib.rs",
+      "first": 128,
+      "last": 139,
+      "sha256": "b9c590d5b96767734dd16d77de0243c0aad5952e065c5d519347e2d498e843bb"
+    },
+    {
+      "chapter": "gateway-webhook",
+      "path": "crates/llm/src/types/completions.rs",
+      "first": 387,
+      "last": 398,
+      "sha256": "952e3099ab45ffa744b42112f9461bda3514280ba338f8ba17592b74c938f69e"
+    },
+    {
+      "chapter": "gateway-webhook",
+      "path": "crates/llm/src/types/completions.rs",
+      "first": 400,
+      "last": 418,
+      "sha256": "e36ae82a6a8473c478d48f85c4add8e72e1e8fa4898278a0f2baa238f7c4297e"
+    },
+    {
+      "chapter": "gateway-webhook",
+      "path": "crates/llm/src/types/mod.rs",
+      "first": 380,
+      "last": 388,
+      "sha256": "46b10f059ed3582fce7231975ac1c1562b788f419edc7aabce27f77e6f6a8a88"
+    }
+  ]
+}

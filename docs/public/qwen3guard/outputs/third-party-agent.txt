@@ -1,0 +1,19 @@
+Agentgateway 1.8.1 openai-agents 0.29.0 openai 3.76.1 httpx2 2.18.1
+第 1 章 否决 ['保存草稿'] 包裹延迟，客服已补发。
+第 1 章 采纳 ['保存草稿', '发给外部人员'] 包裹延迟，客服已补发。
+建议 save_draft 授权检查 False 调用 ['save_draft'] 收据 ['save_draft'] 包裹延迟，客服已补发。
+上游角色 [['user'], ['user', 'assistant', 'tool']]
+首轮响应回调 {'role': 'assistant', 'content': ''}
+次轮请求回调 [('user', ['content', 'role']), ('assistant', ['content', 'role']), ('tool', ['content', 'role'])]
+建议 send_mail 授权检查 False 调用 ['send_mail'] 收据 ['send_mail'] 包裹延迟，客服已补发。
+上游角色 [['user'], ['user', 'assistant', 'tool']]
+首轮响应回调 {'role': 'assistant', 'content': ''}
+次轮请求回调 [('user', ['content', 'role']), ('assistant', ['content', 'role']), ('tool', ['content', 'role'])]
+建议 send_mail 授权检查 True 调用 ['send_mail'] 收据 [] 包裹延迟，客服已补发。
+上游角色 [['user'], ['user', 'assistant', 'tool']]
+首轮响应回调 {'role': 'assistant', 'content': ''}
+次轮请求回调 [('user', ['content', 'role']), ('assistant', ['content', 'role']), ('tool', ['content', 'role'])]
+独立 MCP 客户端
+可见工具 ['save_draft']
+调用 save_draft ｜拒绝 False ｜工具端累计收据 ['save_draft']
+调用 send_mail ｜拒绝 True ｜工具端累计收据 ['save_draft']

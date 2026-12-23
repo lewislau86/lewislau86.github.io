@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import * as sfc from 'vue/compiler-sfc'
 import { servePython, copyPython } from './notebook-runtime'
 import mathSidebar from './math-for-llms-sidebar.json'
+import guardSidebar from './qwen3guard-sidebar.json'
 import tinyllmSidebar from './tinyllm-sidebar.json'
 import miniRedisSidebar from './mini-redis-sidebar.json'
 import miniRedisSourceSidebar from './mini-redis-source-sidebar.json'
@@ -99,9 +100,10 @@ export default defineConfig({
       },
       {
         text: 'Agent',
-        activeMatch: '^/learn-agent-rust/',
+        activeMatch: '^/(learn-agent-rust|qwen3guard)/',
         items: [
-          { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' }
+          { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' },
+          { text: '智能体内容安全审核技术研究', link: '/qwen3guard/' }
         ]
       },
       { text: '本体工程', link: '/ontology/', activeMatch: '^/ontology/' },
@@ -129,6 +131,7 @@ export default defineConfig({
       '/strata-inference/': strataInferenceSidebar,
       '/thinking-and-acting/': thinkingAndActingSidebar,
       '/nautilus-trader/': nautilusTraderSidebar,
+      '/qwen3guard/': guardSidebar,
       '/learn-agent-rust/': learnAgentRustSidebar,
       '/burn/': burnSidebar,
       '/tinyllm/': tinyllmSidebar,
@@ -164,7 +167,8 @@ export default defineConfig({
         text: 'Agent 工程实践',
         collapsed: false,
         items: [
-          { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' }
+          { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' },
+          { text: '智能体内容安全审核技术研究', link: '/qwen3guard/' }
         ]
       },
       {

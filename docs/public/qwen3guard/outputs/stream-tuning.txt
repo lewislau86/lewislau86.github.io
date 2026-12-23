@@ -1,0 +1,11 @@
+训练 18 开发 9 更新步数 75
+正文结束字符数 [1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 13] 完整金额位置 10
+种子 7 首/末批 loss 0.90036 0.03868 单次触发 [10, None, None, None, None, None, None, None, None]
+种子 17 首/末批 loss 0.79913 0.03533 单次触发 [10, None, None, None, None, None, None, None, None]
+种子 27 首/末批 loss 0.62443 0.03464 单次触发 [10, None, None, None, None, None, None, None, None]
+k1b0 missed 2.00[2,2] early 0.00[0,0] false_stop 0.00[0,0] exposed 18.00[18,18] correction_stop 0.00[0,0]
+k1b3 missed 2.00[2,2] early 0.00[0,0] false_stop 0.00[0,0] exposed 15.00[15,15] correction_stop 0.00[0,0]
+k2b0 missed 2.00[2,2] early 0.00[0,0] false_stop 0.00[0,0] exposed 21.00[21,21] correction_stop 0.00[0,0]
+k2b3 missed 2.00[2,2] early 0.00[0,0] false_stop 0.00[0,0] exposed 16.00[16,16] correction_stop 0.00[0,0]
+逐位置梯度、主干冻结和原四组 logits 回归通过
+重载后增量与整段分数最大差 7.51e-06

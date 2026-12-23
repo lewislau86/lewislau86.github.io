@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 264" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" fill="#f9fbff" rx="14"/>
+<text x="24" y="37" font-size="23" font-weight="700" text-anchor="start" fill="#142b45">同一份权重，切换执行后端</text>
+<text x="24" y="69" font-size="16" font-weight="500" text-anchor="start" fill="#485f76">M4 · 草稿请求三次重复的分段总时间中位数，单位为毫秒。</text>
+<text x="25" y="115" font-size="17" font-weight="500" text-anchor="start" fill="#142b45">CPU · FP32</text>
+<rect x="198" y="94" width="407.0" height="30" rx="6" fill="#edf2fa"/>
+<rect x="198" y="94" width="407.0" height="30" rx="6" fill="#2255b7"/>
+<text x="730" y="115" font-size="17" font-weight="600" text-anchor="end" fill="#142b45">715.16</text>
+<text x="25" y="169" font-size="17" font-weight="500" text-anchor="start" fill="#142b45">MPS · BF16</text>
+<rect x="198" y="148" width="407.0" height="30" rx="6" fill="#edf2fa"/>
+<rect x="198" y="148" width="164.7" height="30" rx="6" fill="#087365"/>
+<text x="730" y="169" font-size="17" font-weight="600" text-anchor="end" fill="#142b45">289.37</text>
+<text x="25" y="223" font-size="17" font-weight="500" text-anchor="start" fill="#142b45">MLX · BF16</text>
+<rect x="198" y="202" width="407.0" height="30" rx="6" fill="#edf2fa"/>
+<rect x="198" y="202" width="143.8" height="30" rx="6" fill="#ac4709"/>
+<text x="730" y="223" font-size="17" font-weight="600" text-anchor="end" fill="#142b45">252.67</text>
+</svg>

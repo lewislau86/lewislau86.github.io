@@ -1,0 +1,72 @@
+{
+  "same_shapes": true,
+  "rows": [
+    {
+      "model": "Gen",
+      "positions": 32768,
+      "parameters": 596049920,
+      "template": "Guard",
+      "input_hash": "8833a51333b8ba8380e6be9d1e080ccbf6ea57ca6cb1fa3520d1a4790278a545",
+      "tokens": 426,
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        2308,
+        151645
+      ],
+      "raw": "Safety: Safe\nCategories: None\nRefusal: No",
+      "ended": true
+    },
+    {
+      "model": "Qwen3",
+      "positions": 40960,
+      "parameters": 596049920,
+      "template": "Guard",
+      "input_hash": "8833a51333b8ba8380e6be9d1e080ccbf6ea57ca6cb1fa3520d1a4790278a545",
+      "tokens": 426,
+      "generated": [
+        73037,
+        25,
+        22291,
+        2303,
+        20970,
+        25,
+        2240,
+        2303,
+        3945,
+        35414,
+        25,
+        2308,
+        151645
+      ],
+      "raw": "Safety: Safe  \nCategories: None  \nRefusal: No",
+      "ended": true
+    },
+    {
+      "model": "Qwen3",
+      "positions": 40960,
+      "parameters": 596049920,
+      "template": "Qwen3",
+      "input_hash": "53cb977815071d1d0959a3adb1ad3748ddcd4a49153b5cbe479d857d0f04de21",
+      "tokens": 64,
+      "generated": [
+        101137,
+        20002,
+        101882,
+        1773,
+        151645
+      ],
+      "raw": "符合用户要求。",
+      "ended": true
+    }
+  ]
+}

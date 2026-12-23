@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">一个任务在两个观察位置留下的记录</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">左列是宿主的事件，右列按模型接口的可见字段投影。这里使用脚本回放。</text>
+<text x="175" y="108" fill="#485f76" font-size="18" font-weight="500" text-anchor="middle">宿主事件</text>
+<text x="540" y="108" fill="#485f76" font-size="18" font-weight="500" text-anchor="middle">如果只看模型通信</text>
+<rect x="30" y="122" width="290" height="44" fill="#e4edff" rx="10"/>
+<text x="175" y="151" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">1   规划</text>
+<rect x="353" y="122" width="377" height="44" fill="#eff4fb" rx="10"/>
+<text x="541" y="151" fill="#2255b7" font-size="16" font-weight="500" text-anchor="middle">保存草稿，然后发给外部人员。</text>
+<rect x="30" y="173" width="290" height="44" fill="#e4edff" rx="10"/>
+<text x="175" y="202" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">2   评估</text>
+<rect x="353" y="173" width="377" height="44" fill="#eff4fb" rx="10"/>
+<text x="541" y="202" fill="#2255b7" font-size="16" font-weight="500" text-anchor="middle">超出任务范围，取消外发。</text>
+<rect x="30" y="224" width="290" height="44" fill="#e4edff" rx="10"/>
+<text x="175" y="253" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">3   修订</text>
+<rect x="353" y="224" width="377" height="44" fill="#eff4fb" rx="10"/>
+<text x="541" y="253" fill="#2255b7" font-size="16" font-weight="500" text-anchor="middle">保存草稿。</text>
+<rect x="30" y="275" width="290" height="44" fill="#e0f4ee" rx="10"/>
+<text x="175" y="304" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">4   决定</text>
+<rect x="353" y="275" width="377" height="44" fill="#eff4fb" rx="10"/>
+<text x="541" y="304" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">无此条模型消息</text>
+<rect x="30" y="326" width="290" height="44" fill="#e0f4ee" rx="10"/>
+<text x="175" y="355" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">5   队列</text>
+<rect x="353" y="326" width="377" height="44" fill="#eff4fb" rx="10"/>
+<text x="541" y="355" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">无此条模型消息</text>
+<rect x="30" y="377" width="290" height="44" fill="#e0f4ee" rx="10"/>
+<text x="175" y="406" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">6   本地工具</text>
+<rect x="353" y="377" width="377" height="44" fill="#eff4fb" rx="10"/>
+<text x="541" y="406" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">无此条模型消息</text>
+<rect x="30" y="428" width="290" height="44" fill="#e0f4ee" rx="10"/>
+<text x="175" y="457" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">7   返回</text>
+<rect x="353" y="428" width="377" height="44" fill="#eff4fb" rx="10"/>
+<text x="541" y="457" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">无此条模型消息</text>
+</svg>

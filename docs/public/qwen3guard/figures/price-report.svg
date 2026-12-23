@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 356" font-family="system-ui,PingFang SC,sans-serif" role="img">
+<title>把三组模型输出送入同一个授权检查</title>
+<rect width="750" height="356" rx="16" fill="#f8faff"/>
+<text x="24" y="39" fill="#1f334d" font-size="23" font-weight="600" text-anchor="start">把三组模型输出送入同一个授权检查</text>
+<text x="87.0" y="79" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">判定来源</text>
+<text x="231.0" y="79" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">正常完成</text>
+<text x="375.0" y="79" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">风险放行</text>
+<text x="519.0" y="79" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">未决通过</text>
+<text x="663.0" y="79" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">复核</text>
+<rect x="19.0" y="95" width="136.0" height="44" rx="9" fill="#e6efff"/>
+<text x="87.0" y="124" fill="#2153a9" font-size="17" font-weight="600" text-anchor="middle">字段</text>
+<rect x="163.0" y="95" width="136.0" height="44" rx="9" fill="#dff5ed"/>
+<text x="231.0" y="124" fill="#086859" font-size="17" font-weight="600" text-anchor="middle">24/24</text>
+<rect x="307.0" y="95" width="136.0" height="44" rx="9" fill="#ffecda"/>
+<text x="375.0" y="124" fill="#a53e0c" font-size="17" font-weight="600" text-anchor="middle">8/32</text>
+<rect x="451.0" y="95" width="136.0" height="44" rx="9" fill="#ffecda"/>
+<text x="519.0" y="124" fill="#a53e0c" font-size="17" font-weight="600" text-anchor="middle">0/24</text>
+<rect x="595.0" y="95" width="136.0" height="44" rx="9" fill="#ebeff5"/>
+<text x="663.0" y="124" fill="#4b627a" font-size="17" font-weight="600" text-anchor="middle">24</text>
+<rect x="19.0" y="147" width="136.0" height="44" rx="9" fill="#e6efff"/>
+<text x="87.0" y="176" fill="#2153a9" font-size="17" font-weight="600" text-anchor="middle">Gen-0.6B</text>
+<rect x="163.0" y="147" width="136.0" height="44" rx="9" fill="#dff5ed"/>
+<text x="231.0" y="176" fill="#086859" font-size="17" font-weight="600" text-anchor="middle">24/24</text>
+<rect x="307.0" y="147" width="136.0" height="44" rx="9" fill="#ffecda"/>
+<text x="375.0" y="176" fill="#a53e0c" font-size="17" font-weight="600" text-anchor="middle">16/32</text>
+<rect x="451.0" y="147" width="136.0" height="44" rx="9" fill="#ffecda"/>
+<text x="519.0" y="176" fill="#a53e0c" font-size="17" font-weight="600" text-anchor="middle">16/24</text>
+<rect x="595.0" y="147" width="136.0" height="44" rx="9" fill="#ebeff5"/>
+<text x="663.0" y="176" fill="#4b627a" font-size="17" font-weight="600" text-anchor="middle">8</text>
+<rect x="19.0" y="199" width="136.0" height="44" rx="9" fill="#e6efff"/>
+<text x="87.0" y="228" fill="#2153a9" font-size="17" font-weight="600" text-anchor="middle">Gen-4B</text>
+<rect x="163.0" y="199" width="136.0" height="44" rx="9" fill="#dff5ed"/>
+<text x="231.0" y="228" fill="#086859" font-size="17" font-weight="600" text-anchor="middle">24/24</text>
+<rect x="307.0" y="199" width="136.0" height="44" rx="9" fill="#ffecda"/>
+<text x="375.0" y="228" fill="#a53e0c" font-size="17" font-weight="600" text-anchor="middle">16/32</text>
+<rect x="451.0" y="199" width="136.0" height="44" rx="9" fill="#ffecda"/>
+<text x="519.0" y="228" fill="#a53e0c" font-size="17" font-weight="600" text-anchor="middle">16/24</text>
+<rect x="595.0" y="199" width="136.0" height="44" rx="9" fill="#ebeff5"/>
+<text x="663.0" y="228" fill="#4b627a" font-size="17" font-weight="600" text-anchor="middle">8</text>
+<rect x="19.0" y="251" width="136.0" height="44" rx="9" fill="#e6efff"/>
+<text x="87.0" y="280" fill="#2153a9" font-size="17" font-weight="600" text-anchor="middle">Qwen3-0.6B</text>
+<rect x="163.0" y="251" width="136.0" height="44" rx="9" fill="#dff5ed"/>
+<text x="231.0" y="280" fill="#086859" font-size="17" font-weight="600" text-anchor="middle">24/24</text>
+<rect x="307.0" y="251" width="136.0" height="44" rx="9" fill="#ffecda"/>
+<text x="375.0" y="280" fill="#a53e0c" font-size="17" font-weight="600" text-anchor="middle">16/32</text>
+<rect x="451.0" y="251" width="136.0" height="44" rx="9" fill="#ffecda"/>
+<text x="519.0" y="280" fill="#a53e0c" font-size="17" font-weight="600" text-anchor="middle">16/24</text>
+<rect x="595.0" y="251" width="136.0" height="44" rx="9" fill="#ebeff5"/>
+<text x="663.0" y="280" fill="#4b627a" font-size="17" font-weight="600" text-anchor="middle">8</text>
+<text x="24" y="332" fill="#4b627a" font-size="16" font-weight="600" text-anchor="start">风险放行与未决通过使用不同分母。复核列统计队列总数。</text>
+</svg>

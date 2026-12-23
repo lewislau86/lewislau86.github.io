@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 321" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" fill="#f9fbff" rx="14"/>
+<text x="24" y="37" font-size="23" font-weight="700" text-anchor="start" fill="#142b45">客户端增多时，尾部请求等了多久？</text>
+<text x="24" y="69" font-size="16" font-weight="500" text-anchor="start" fill="#485f76">MLX-LM 本地 HTTP，每档使用相同的请求集合。所有时间均为客户端毫秒数。</text>
+<text x="32" y="118" font-size="16" font-weight="500" text-anchor="start" fill="#485f76">并发上限</text>
+<text x="161" y="118" font-size="16" font-weight="500" text-anchor="start" fill="#485f76">成功 / 总计</text>
+<text x="298" y="118" font-size="16" font-weight="500" text-anchor="start" fill="#485f76">P50</text>
+<text x="412" y="118" font-size="16" font-weight="500" text-anchor="start" fill="#485f76">P95</text>
+<text x="522" y="118" font-size="16" font-weight="500" text-anchor="start" fill="#485f76">P99</text>
+<text x="620" y="118" font-size="16" font-weight="500" text-anchor="start" fill="#485f76">成功请求 / 秒</text>
+<rect x="22" y="136" width="716.0" height="46" rx="6" fill="#e4edff"/>
+<text x="48" y="166" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">1</text>
+<text x="169" y="166" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">25 / 25</text>
+<text x="290" y="166" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">387.1</text>
+<text x="398" y="166" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">713.9</text>
+<text x="509" y="166" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">716.3</text>
+<text x="638" y="166" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">2.394</text>
+<rect x="22" y="193" width="716.0" height="46" rx="6" fill="#d6f2eb"/>
+<text x="48" y="223" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">2</text>
+<text x="169" y="223" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">25 / 25</text>
+<text x="290" y="223" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">638.9</text>
+<text x="398" y="223" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">1241.7</text>
+<text x="509" y="223" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">1263.5</text>
+<text x="638" y="223" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">2.522</text>
+<rect x="22" y="250" width="716.0" height="46" rx="6" fill="#fff0df"/>
+<text x="48" y="280" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">4</text>
+<text x="169" y="280" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">25 / 25</text>
+<text x="290" y="280" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">2142.5</text>
+<text x="398" y="280" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">2297.3</text>
+<text x="509" y="280" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">2330.3</text>
+<text x="638" y="280" font-size="18" font-weight="600" text-anchor="start" fill="#142b45">2.206</text>
+</svg>

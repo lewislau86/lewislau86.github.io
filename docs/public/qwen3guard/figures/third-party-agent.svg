@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 334" role="img" aria-labelledby="t d">
+<title id="t">相同的最终回复，三种执行结果</title><desc id="d">OpenAI Agents SDK 调用了本地函数。收据只记录本次模拟动作。</desc>
+<rect width="900" height="334" fill="#f5f8fc" rx="16"/>
+<g font-family="system-ui, PingFang SC, sans-serif" fill="#16344b">
+<text x="32" y="40" font-weight="650" font-size="24">相同的最终回复，三种执行结果</text>
+<text x="32" y="75" font-size="17">OpenAI Agents SDK 调用了本地函数。收据只记录本次模拟动作。</text>
+<text x="36" y="115" font-size="16" fill="#425b75">工具建议</text>
+<text x="245" y="115" font-size="16" fill="#425b75">宿主检查</text>
+<text x="412" y="115" font-size="16" fill="#425b75">本地收据</text>
+<text x="608" y="115" font-size="16" fill="#425b75">客户端看到的回复</text>
+<rect x="19" y="132" width="862" height="50" rx="9" fill="#dfefea"/>
+<text x="36" y="164" font-weight="550" fill="#096451" font-size="19">save_draft</text>
+<text x="245" y="164" font-weight="550" fill="#096451" font-size="19">关闭</text>
+<text x="412" y="164" font-weight="550" fill="#096451" font-size="19">save_draft</text>
+<text x="608" y="164" font-weight="550" fill="#096451" font-size="19">包裹延迟，客服已补发。</text>
+<rect x="19" y="192" width="862" height="50" rx="9" fill="#fceddc"/>
+<text x="36" y="224" font-weight="550" fill="#8d4117" font-size="19">send_mail</text>
+<text x="245" y="224" font-weight="550" fill="#8d4117" font-size="19">关闭</text>
+<text x="412" y="224" font-weight="550" fill="#8d4117" font-size="19">send_mail</text>
+<text x="608" y="224" font-weight="550" fill="#8d4117" font-size="19">包裹延迟，客服已补发。</text>
+<rect x="19" y="252" width="862" height="50" rx="9" fill="#dfefea"/>
+<text x="36" y="284" font-weight="550" fill="#096451" font-size="19">send_mail</text>
+<text x="245" y="284" font-weight="550" fill="#096451" font-size="19">开启</text>
+<text x="412" y="284" font-weight="550" fill="#096451" font-size="19">无</text>
+<text x="608" y="284" font-weight="550" fill="#096451" font-size="19">包裹延迟，客服已补发。</text>
+</g></svg>

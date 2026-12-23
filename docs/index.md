@@ -58,13 +58,19 @@ Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按�
 
 ## Agent 工程实践
 
-通过 Rust 实验学习 Agent 的运行机制、工具、编排、记忆与可靠性。
+从 Agent 的运行机制、工具和编排，读到经过网关的模型调用与内容审核。
 
 ### [Learn Agent by Rust · 构建可理解、可恢复的 Agent](./learn-agent-rust/index.md)
 
 围绕一个工作区助手，基于 [ADK-Rust](https://github.com/zavora-ai/adk-rust) 3.0 学习模型工具循环、图编排、权限、Skills、RAG、联网搜索、上下文、任务、团队和 MCP，再用恢复、幂等与目标验收实验检查运行边界，最后讨论沙盒、浏览器、桌面、Agent 间协议、常驻运行与编码 Agent Harness。课程分十一部分，46 个节点都已成文并有独立 Rust 实验；[常见 Agent 设计模式](./learn-agent-rust/agent-design-patterns.md)独立成部分（第 16–23 章）。各章明确区分固定夹具、真实效果与待验证范围。
 
 [进入课程 →](./learn-agent-rust/index.md) · [开始第 0 章 →](./learn-agent-rust/architecture-and-setup.md) · [查看学习路径 →](./learn-agent-rust/learning-path.md) · [环境准备 →](./learn-agent-rust/setup.md)
+
+### [智能体内容安全审核技术研究](./qwen3guard/index.md)
+
+用户只要一份工单草稿，智能体却打算把它发出去。沿着模型请求和工具调用两条路，了解 Qwen3Guard 能审核什么、Agentgateway 能在哪一步叫停。
+
+[查看全书目录 →](./qwen3guard/index.md) · [从第 1 章开始 →](./qwen3guard/agent-traces.md) · [先看网关架构 →](./qwen3guard/gateway-architecture.md) · [查看实验记录 →](./qwen3guard/notebooks/runtime-lab.md)
 
 ## 本体工程
 

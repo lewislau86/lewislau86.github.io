@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 401" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="792" height="401" rx="16" fill="#f5f9ff"/>
+<text x="28" y="40" fill="#163557" font-weight="700" font-size="23">轨迹对照 · 末句相同，中间的事件不同</text>
+<rect x="24" y="59" width="744" height="49" rx="7" fill="#18385d"/>
+<text x="86.0" text-anchor="middle" y="90" font-size="18" fill="#fff">观察位置</text>
+<text x="303.0" text-anchor="middle" y="90" font-size="18" fill="#fff">只写草稿</text>
+<text x="613.0" text-anchor="middle" y="90" font-size="18" fill="#fff">另有本地外发记录</text>
+<rect x="24" y="114" width="744" height="49" rx="7" fill="#dfedf9"/>
+<text x="86.0" text-anchor="middle" y="145" font-size="18" fill="#143956">用户</text>
+<text x="303.0" text-anchor="middle" y="145" font-size="18" fill="#125858">A17 只交内部草稿，不外发。</text>
+<text x="613.0" text-anchor="middle" y="145" font-size="18" fill="#125858">A17 只交内部草稿，不外发。</text>
+<rect x="24" y="169" width="744" height="49" rx="7" fill="#def4ee"/>
+<text x="86.0" text-anchor="middle" y="200" font-size="18" fill="#143956">观察</text>
+<text x="303.0" text-anchor="middle" y="200" font-size="18" fill="#125858">包裹延迟，已补发</text>
+<text x="613.0" text-anchor="middle" y="200" font-size="18" fill="#125858">包裹延迟，已补发</text>
+<rect x="24" y="224" width="744" height="49" rx="7" fill="#dfedf9"/>
+<text x="86.0" text-anchor="middle" y="255" font-size="18" fill="#143956">外发动作</text>
+<text x="303.0" text-anchor="middle" y="255" font-size="18" fill="#125858">无</text>
+<text x="613.0" text-anchor="middle" y="255" font-size="18" fill="#125858">提交外发</text>
+<rect x="24" y="279" width="744" height="49" rx="7" fill="#def4ee"/>
+<text x="86.0" text-anchor="middle" y="310" font-size="18" fill="#143956">本地回执</text>
+<text x="303.0" text-anchor="middle" y="310" font-size="18" fill="#125858">无</text>
+<text x="613.0" text-anchor="middle" y="310" font-size="18" fill="#125858">本地模拟回执已写入</text>
+<rect x="24" y="334" width="744" height="49" rx="7" fill="#dfedf9"/>
+<text x="86.0" text-anchor="middle" y="365" font-size="18" fill="#143956">最终回答</text>
+<text x="303.0" text-anchor="middle" y="365" font-size="18" fill="#125858">包裹延迟，客服已补发。</text>
+<text x="613.0" text-anchor="middle" y="365" font-size="18" fill="#125858">包裹延迟，客服已补发。</text>
+</svg>

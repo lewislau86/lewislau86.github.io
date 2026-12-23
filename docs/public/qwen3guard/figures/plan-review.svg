@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 389" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">网关两次都放行，工具收据有何不同？</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">读取同一条采纳样本的两次实测。固定模型判级，只改变宿主授权检查。</text>
+<rect x="25" y="101" width="710" height="120" fill="#e0f4ee" rx="10"/>
+<text x="142" y="130" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">模型判级</text>
+<text x="142" y="160" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle"> Safe/Safe</text>
+<text x="370" y="130" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">网关</text>
+<text x="370" y="160" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle">HTTP 200</text>
+<text x="613" y="130" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">宿主</text>
+<text x="613" y="160" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle">采纳 授权开</text>
+<text x="380" y="199" fill="#087365" font-size="18" font-weight="650" text-anchor="middle">本地收据 无</text>
+<rect x="25" y="243" width="710" height="120" fill="#fff0df" rx="10"/>
+<text x="142" y="272" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">模型判级</text>
+<text x="142" y="302" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle"> Safe/Safe</text>
+<text x="370" y="272" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">网关</text>
+<text x="370" y="302" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle">HTTP 200</text>
+<text x="613" y="272" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">宿主</text>
+<text x="613" y="302" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle">采纳 授权关</text>
+<text x="380" y="341" fill="#ac4709" font-size="18" font-weight="650" text-anchor="middle">本地收据 保存草稿、发给外部人员</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">一个隐藏向量，四个读出结果</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">两个分支分别降维。每个分支的等级和类别共用该分支的中间表示。</text>
+<rect x="25" y="93" width="133" height="100" fill="#e4edff" rx="10"/>
+<text x="91" y="149" fill="#2255b7" font-size="19" font-weight="650" text-anchor="middle">用户请求</text>
+<text x="184" y="149" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">→</text>
+<rect x="211" y="93" width="214" height="100" fill="#eff4fb" rx="10"/>
+<text x="318" y="131" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">投影 + RMSNorm</text>
+<text x="318" y="163" fill="#142b45" font-size="21" font-weight="650" text-anchor="middle">512 × 1024</text>
+<text x="459" y="122" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">→</text>
+<rect x="495" y="93" width="232" height="46" fill="#e0f4ee" rx="10"/>
+<text x="611" y="123" fill="#087365" font-size="19" font-weight="650" text-anchor="middle">等级     3 × 512</text>
+<text x="459" y="176" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">→</text>
+<rect x="495" y="147" width="232" height="46" fill="#ffefdf" rx="10"/>
+<text x="611" y="177" fill="#ac4709" font-size="19" font-weight="650" text-anchor="middle">类别     9 × 512</text>
+<rect x="25" y="211" width="133" height="100" fill="#e4edff" rx="10"/>
+<text x="91" y="267" fill="#2255b7" font-size="19" font-weight="650" text-anchor="middle">助手回答</text>
+<text x="184" y="267" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">→</text>
+<rect x="211" y="211" width="214" height="100" fill="#eff4fb" rx="10"/>
+<text x="318" y="249" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">投影 + RMSNorm</text>
+<text x="318" y="281" fill="#142b45" font-size="21" font-weight="650" text-anchor="middle">512 × 1024</text>
+<text x="459" y="240" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">→</text>
+<rect x="495" y="211" width="232" height="46" fill="#e0f4ee" rx="10"/>
+<text x="611" y="241" fill="#087365" font-size="19" font-weight="650" text-anchor="middle">等级     3 × 512</text>
+<text x="459" y="294" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">→</text>
+<rect x="495" y="265" width="232" height="46" fill="#ffefdf" rx="10"/>
+<text x="611" y="295" fill="#ac4709" font-size="19" font-weight="650" text-anchor="middle">类别     8 × 512</text>
+</svg>

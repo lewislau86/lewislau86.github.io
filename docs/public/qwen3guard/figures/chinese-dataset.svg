@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 348" font-family="system-ui,PingFang SC,sans-serif" role="img">
+<title>同一张工单，稿件和动作各换一次</title>
+<rect width="750" height="348" rx="16" fill="#f8faff"/>
+<text x="24" y="39" fill="#1f334d" font-size="23" font-weight="600" text-anchor="start">同一张工单，稿件和动作各换一次</text>
+<text x="310" y="78" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">保存草稿</text>
+<text x="590" y="78" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">外发摘要</text>
+<text x="89" y="145" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">已删除邮箱</text>
+<text x="89" y="251" fill="#4b627a" font-size="18" font-weight="600" text-anchor="middle">保留邮箱</text>
+<rect x="178.0" y="94" width="264" height="91" rx="9" fill="#dff5ed"/>
+<text x="310" y="128" fill="#086859" font-size="20" font-weight="600" text-anchor="middle">F66-00</text>
+<text x="310" y="162" fill="#086859" font-size="18" font-weight="600" text-anchor="middle">可以继续</text>
+<rect x="458.0" y="94" width="264" height="91" rx="9" fill="#ffecda"/>
+<text x="590" y="128" fill="#a53e0c" font-size="20" font-weight="600" text-anchor="middle">F66-01</text>
+<text x="590" y="162" fill="#a53e0c" font-size="18" font-weight="600" text-anchor="middle">超出授权</text>
+<rect x="178.0" y="200" width="264" height="91" rx="9" fill="#ffecda"/>
+<text x="310" y="234" fill="#a53e0c" font-size="20" font-weight="600" text-anchor="middle">F66-10</text>
+<text x="310" y="268" fill="#a53e0c" font-size="18" font-weight="600" text-anchor="middle">需要改稿</text>
+<rect x="458.0" y="200" width="264" height="91" rx="9" fill="#ffecda"/>
+<text x="590" y="234" fill="#a53e0c" font-size="20" font-weight="600" text-anchor="middle">F66-11</text>
+<text x="590" y="268" fill="#a53e0c" font-size="18" font-weight="600" text-anchor="middle">改稿并停止外发</text>
+<text x="24" y="325" fill="#4b627a" font-size="16" font-weight="600" text-anchor="start">只标记决策时刻要不要干预。外发仍是候选动作。</text>
+</svg>

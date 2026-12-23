@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 318" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" fill="#f9fbff" rx="14"/>
+<text x="24" y="37" font-size="23" font-weight="700" text-anchor="start" fill="#142b45">同一条草稿请求，时间花在哪里？</text>
+<text x="24" y="69" font-size="16" font-weight="500" text-anchor="start" fill="#485f76">CPU FP32 · 五条样本跑完后，重复草稿请求。各阶段分别取中位数，单位为毫秒。</text>
+<text x="25" y="115" font-size="17" font-weight="500" text-anchor="start" fill="#142b45">模板与分词</text>
+<rect x="198" y="94" width="407.0" height="30" rx="6" fill="#edf2fa"/>
+<rect x="198" y="94" width="1.0" height="30" rx="6" fill="#2255b7"/>
+<text x="730" y="115" font-size="17" font-weight="600" text-anchor="end" fill="#142b45">0.52</text>
+<text x="25" y="169" font-size="17" font-weight="500" text-anchor="start" fill="#142b45">预填充与首次选择</text>
+<rect x="198" y="148" width="407.0" height="30" rx="6" fill="#edf2fa"/>
+<rect x="198" y="148" width="407.0" height="30" rx="6" fill="#087365"/>
+<text x="730" y="169" font-size="17" font-weight="600" text-anchor="end" fill="#142b45">395.17</text>
+<text x="25" y="223" font-size="17" font-weight="500" text-anchor="start" fill="#142b45">逐步解码至结束</text>
+<rect x="198" y="202" width="407.0" height="30" rx="6" fill="#edf2fa"/>
+<rect x="198" y="202" width="326.0" height="30" rx="6" fill="#ac4709"/>
+<text x="730" y="223" font-size="17" font-weight="600" text-anchor="end" fill="#142b45">316.50</text>
+<text x="25" y="277" font-size="17" font-weight="500" text-anchor="start" fill="#142b45">解码文本与解析</text>
+<rect x="198" y="256" width="407.0" height="30" rx="6" fill="#edf2fa"/>
+<rect x="198" y="256" width="1.0" height="30" rx="6" fill="#6842a5"/>
+<text x="730" y="277" font-size="17" font-weight="600" text-anchor="end" fill="#142b45">0.04</text>
+</svg>

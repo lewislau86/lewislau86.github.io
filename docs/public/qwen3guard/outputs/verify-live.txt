@@ -1,0 +1,6 @@
+Agentgateway 1.8.1 | 本地固定回答 | Qwen/Qwen3Guard-Gen-0.6B
+正常放行 | /request=Safe → upstream → /response=Safe | HTTP 200 | 上游 1 次 | 客户端含原邮箱 否
+输入拒绝 | /request=Unsafe | HTTP 403 | 上游 0 次 | 客户端含原邮箱 否
+输出拒绝 | /request=Safe → upstream → /response=Safe | HTTP 403 | 上游 1 次 | 客户端含原邮箱 否
+审核故障 | /request=503 | HTTP 503 | 上游 0 次 | 客户端含原邮箱 否
+关闭字段规则 | /request=Safe → upstream → /response=Safe | HTTP 200 | 上游 1 次 | 客户端含原邮箱 是

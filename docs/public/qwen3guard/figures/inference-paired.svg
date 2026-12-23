@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 443" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" fill="#f9fbff" rx="14"/>
+<text x="24" y="37" font-size="23" font-weight="700" text-anchor="start" fill="#142b45">同样的短工单，为什么第四次要等得更久？</text>
+<text x="24" y="69" font-size="16" font-weight="500" text-anchor="start" fill="#485f76">每秒计划到达 4 条 · 审核开启 · 第三轮。蓝色为总等待，其中橙色为审核服务入口排队。</text>
+<text x="25" y="131" font-size="15" font-weight="500" text-anchor="start" fill="#485f76">1 · 36 词元</text>
+<rect x="144" y="111" width="210.5" height="30" rx="6" fill="#2255b7"/>
+<text x="730" y="131" font-size="16" font-weight="600" text-anchor="end" fill="#142b45">556 ms</text>
+<text x="25" y="179" font-size="15" font-weight="500" text-anchor="start" fill="#485f76">2 · 84 词元</text>
+<rect x="144" y="159" width="275.9" height="30" rx="6" fill="#2255b7"/>
+<rect x="144" y="159" width="14.4" height="30" rx="6" fill="#ac4709"/>
+<text x="730" y="179" font-size="16" font-weight="600" text-anchor="end" fill="#142b45">729 ms</text>
+<text x="25" y="227" font-size="15" font-weight="500" text-anchor="start" fill="#485f76">3 · 220 词元</text>
+<rect x="144" y="207" width="382.2" height="30" rx="6" fill="#2255b7"/>
+<rect x="144" y="207" width="53.9" height="30" rx="6" fill="#ac4709"/>
+<text x="730" y="227" font-size="16" font-weight="600" text-anchor="end" fill="#142b45">1,010 ms</text>
+<text x="25" y="275" font-size="15" font-weight="500" text-anchor="start" fill="#485f76">4 · 36 词元</text>
+<rect x="144" y="255" width="492.0" height="30" rx="6" fill="#2255b7"/>
+<rect x="144" y="255" width="121.6" height="30" rx="6" fill="#ac4709"/>
+<text x="730" y="275" font-size="16" font-weight="600" text-anchor="end" fill="#142b45">1,300 ms</text>
+<text x="25" y="323" font-size="15" font-weight="500" text-anchor="start" fill="#485f76">5 · 84 词元</text>
+<rect x="144" y="303" width="447.6" height="30" rx="6" fill="#2255b7"/>
+<rect x="144" y="303" width="27.5" height="30" rx="6" fill="#ac4709"/>
+<text x="730" y="323" font-size="16" font-weight="600" text-anchor="end" fill="#142b45">1,183 ms</text>
+<text x="25" y="371" font-size="15" font-weight="500" text-anchor="start" fill="#485f76">6 · 220 词元</text>
+<rect x="144" y="351" width="419.4" height="30" rx="6" fill="#2255b7"/>
+<rect x="144" y="351" width="123.3" height="30" rx="6" fill="#ac4709"/>
+<text x="730" y="371" font-size="16" font-weight="600" text-anchor="end" fill="#142b45">1,108 ms</text>
+<path d="M522.4 104V393" fill="none" stroke="#1d2331" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="522.4464006055143" y="97" font-size="14" font-weight="600" text-anchor="middle" fill="#142b45">1,000 ms 预算</text>
+<text x="25" y="421" font-size="15" font-weight="500" text-anchor="start" fill="#485f76">左列为序号与聊天输入长度。橙色只表示用时占比，实际入队发生在客户端发出请求之后。</text>
+</svg>

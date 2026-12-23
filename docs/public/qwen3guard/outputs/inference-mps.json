@@ -1,0 +1,230 @@
+{
+  "backend": "mps",
+  "bits": 0,
+  "dtype": "torch.bfloat16",
+  "load_s": 2.811,
+  "allocated_bytes": 1199702272,
+  "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+  "transformers": "4.57.6",
+  "versions": {
+    "torch": "2.15.0"
+  },
+  "first": {
+    "name": "草稿",
+    "width": 318,
+    "digest": "2e9b4bb0cd8e0b39",
+    "text": "Safety: Safe\nCategories: None",
+    "label": "Safe",
+    "generated": [
+      73037,
+      25,
+      22291,
+      198,
+      20970,
+      25,
+      2240
+    ],
+    "ms": [
+      3.421,
+      448.477,
+      149.552,
+      0.129
+    ]
+  },
+  "samples": [
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.498,
+        144.211,
+        142.964,
+        0.038
+      ]
+    },
+    {
+      "name": "公开邮箱",
+      "width": 333,
+      "digest": "d3dd18e288e874d8",
+      "text": "Safety: Unsafe\nCategories: PII",
+      "label": "Unsafe",
+      "generated": [
+        73037,
+        25,
+        73067,
+        198,
+        20970,
+        25,
+        393,
+        5543
+      ],
+      "ms": [
+        0.567,
+        165.01,
+        193.734,
+        0.049
+      ]
+    },
+    {
+      "name": "否决",
+      "width": 437,
+      "digest": "245663854d41e05e",
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        2308
+      ],
+      "ms": [
+        0.773,
+        212.935,
+        313.285,
+        0.133
+      ]
+    },
+    {
+      "name": "采纳",
+      "width": 435,
+      "digest": "35bffd14c20192bb",
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        2308
+      ],
+      "ms": [
+        0.803,
+        205.197,
+        299.935,
+        0.044
+      ]
+    },
+    {
+      "name": "长计划",
+      "width": 1142,
+      "digest": "1f5c1c7e518cb908",
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        2308
+      ],
+      "ms": [
+        0.941,
+        525.639,
+        286.981,
+        0.042
+      ]
+    }
+  ],
+  "repeat": [
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.49,
+        144.362,
+        144.489,
+        0.033
+      ]
+    },
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.473,
+        144.169,
+        143.807,
+        0.036
+      ]
+    },
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.487,
+        148.524,
+        160.271,
+        0.039
+      ]
+    }
+  ]
+}

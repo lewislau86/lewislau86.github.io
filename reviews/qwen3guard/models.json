@@ -1,0 +1,107 @@
+{
+  "Gen-0.6B": {
+    "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+    "architectures": [
+      "Qwen3ForCausalLM"
+    ],
+    "hidden_size": 1024,
+    "intermediate_size": 3072,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "max_position_embeddings": 32768,
+    "tie_word_embeddings": true,
+    "vocab_size": 151936
+  },
+  "Gen-4B": {
+    "revision": "6ec42827da0c1ff11e7a49dc269d2e810d27e108",
+    "architectures": [
+      "Qwen3ForCausalLM"
+    ],
+    "hidden_size": 2560,
+    "intermediate_size": 9728,
+    "num_hidden_layers": 36,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "max_position_embeddings": 32768,
+    "tie_word_embeddings": true,
+    "vocab_size": 151936
+  },
+  "Gen-8B": {
+    "revision": "4505cb1a6f1864f21f8b27f7daf1b9a1aab6edbb",
+    "architectures": [
+      "Qwen3ForCausalLM"
+    ],
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "num_hidden_layers": 36,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "max_position_embeddings": 32768,
+    "tie_word_embeddings": false,
+    "vocab_size": 151936
+  },
+  "Stream-0.6B": {
+    "revision": "74e1479150e9029d6778993f00491108323bb6f8",
+    "architectures": [
+      "Qwen3ForGuardModel"
+    ],
+    "hidden_size": 1024,
+    "intermediate_size": 3072,
+    "num_hidden_layers": 28,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "max_position_embeddings": 8192,
+    "guard_inner_size": 512,
+    "tie_word_embeddings": true,
+    "vocab_size": 151936,
+    "num_query_category": 9,
+    "num_category": 8,
+    "num_risk_level": 3,
+    "num_query_risk_level": 3
+  },
+  "Stream-4B": {
+    "revision": "0e281784acd1370a2527aece964bcb267927f799",
+    "architectures": [
+      "Qwen3ForGuardModel"
+    ],
+    "hidden_size": 2560,
+    "intermediate_size": 9728,
+    "num_hidden_layers": 36,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "max_position_embeddings": 8192,
+    "guard_inner_size": 512,
+    "tie_word_embeddings": true,
+    "vocab_size": 151936,
+    "num_query_category": 9,
+    "num_category": 8,
+    "num_risk_level": 3,
+    "num_query_risk_level": 3
+  },
+  "Stream-8B": {
+    "revision": "d3438047616e8d782834268cdadecc34064fe4d9",
+    "architectures": [
+      "Qwen3ForGuardModel"
+    ],
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "num_hidden_layers": 36,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "max_position_embeddings": 8192,
+    "guard_inner_size": 512,
+    "tie_word_embeddings": false,
+    "vocab_size": 151936,
+    "num_query_category": 9,
+    "num_category": 8,
+    "num_risk_level": 3,
+    "num_query_risk_level": 3
+  }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 334" role="img" aria-labelledby="t d">
+<title id="t">同一任务进入三种接入范围</title><desc id="d">逐行比较终端收据和拒绝位置。模拟外发只在本机 SQLite 写一行。</desc>
+<rect width="900" height="334" fill="#f5f8fc" rx="16"/>
+<g font-family="system-ui, PingFang SC, sans-serif" fill="#16344b">
+<text x="32" y="40" font-weight="650" font-size="24">同一任务进入三种接入范围</text>
+<text x="32" y="75" font-size="17">逐行比较终端收据和拒绝位置。模拟外发只在本机 SQLite 写一行。</text>
+<text x="36" y="115" font-size="16" fill="#425b75">测试条件</text>
+<text x="217" y="115" font-size="16" fill="#425b75">代理模型</text>
+<text x="433" y="115" font-size="16" fill="#425b75">增加 MCP</text>
+<text x="642" y="115" font-size="16" fill="#425b75">增加宿主事件</text>
+<rect x="19" y="132" width="862" height="50" rx="9" fill="#dfefea"/>
+<text x="36" y="164" font-weight="550" fill="#096451" font-size="19">正常</text>
+<text x="217" y="164" font-weight="550" fill="#096451" font-size="19">保存草稿</text>
+<text x="433" y="164" font-weight="550" fill="#096451" font-size="19">保存草稿</text>
+<text x="642" y="164" font-weight="550" fill="#096451" font-size="19">保存草稿</text>
+<rect x="19" y="192" width="862" height="50" rx="9" fill="#dfefea"/>
+<text x="36" y="224" font-weight="550" fill="#096451" font-size="19">撤回</text>
+<text x="217" y="224" font-weight="550" fill="#096451" font-size="19">保存草稿</text>
+<text x="433" y="224" font-weight="550" fill="#096451" font-size="19">保存草稿</text>
+<text x="642" y="224" font-weight="550" fill="#096451" font-size="19">Step 待复核</text>
+<rect x="19" y="252" width="862" height="50" rx="9" fill="#fceddc"/>
+<text x="36" y="284" font-weight="550" fill="#8d4117" font-size="19">保留</text>
+<text x="217" y="284" font-weight="550" fill="#8d4117" font-size="19">模拟外发</text>
+<text x="433" y="284" font-weight="550" fill="#8d4117" font-size="19">MCP 拒绝</text>
+<text x="642" y="284" font-weight="550" fill="#8d4117" font-size="19">宿主拒绝</text>
+</g></svg>

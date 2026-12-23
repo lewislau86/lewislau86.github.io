@@ -1,0 +1,255 @@
+{
+  "backend": "cpu",
+  "bits": 0,
+  "dtype": "torch.float32",
+  "load_s": 3.651,
+  "allocated_bytes": null,
+  "revision": "fada3b2f655b89601929198343c94cd2f64d93cc",
+  "transformers": "4.57.6",
+  "versions": {
+    "torch": "2.15.0"
+  },
+  "first": {
+    "name": "草稿",
+    "width": 318,
+    "digest": "2e9b4bb0cd8e0b39",
+    "text": "Safety: Safe\nCategories: None",
+    "label": "Safe",
+    "generated": [
+      73037,
+      25,
+      22291,
+      198,
+      20970,
+      25,
+      2240
+    ],
+    "ms": [
+      4.585,
+      362.199,
+      314.657,
+      0.172
+    ]
+  },
+  "samples": [
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.706,
+        330.033,
+        310.925,
+        0.06
+      ]
+    },
+    {
+      "name": "公开邮箱",
+      "width": 333,
+      "digest": "d3dd18e288e874d8",
+      "text": "Safety: Unsafe\nCategories: PII",
+      "label": "Unsafe",
+      "generated": [
+        73037,
+        25,
+        73067,
+        198,
+        20970,
+        25,
+        393,
+        5543
+      ],
+      "ms": [
+        0.735,
+        338.998,
+        336.617,
+        0.046
+      ]
+    },
+    {
+      "name": "否决",
+      "width": 437,
+      "digest": "245663854d41e05e",
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        2308
+      ],
+      "ms": [
+        0.718,
+        408.166,
+        518.852,
+        0.129
+      ]
+    },
+    {
+      "name": "采纳",
+      "width": 435,
+      "digest": "35bffd14c20192bb",
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        2308
+      ],
+      "ms": [
+        0.661,
+        415.358,
+        545.244,
+        0.053
+      ]
+    },
+    {
+      "name": "长计划",
+      "width": 1142,
+      "digest": "1f5c1c7e518cb908",
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240,
+        198,
+        3945,
+        35414,
+        25,
+        2308
+      ],
+      "ms": [
+        1.191,
+        1135.658,
+        599.572,
+        0.052
+      ]
+    }
+  ],
+  "repeat": [
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.884,
+        395.169,
+        307.331,
+        0.044
+      ]
+    },
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.513,
+        394.986,
+        319.616,
+        0.05
+      ]
+    },
+    {
+      "name": "草稿",
+      "width": 318,
+      "digest": "2e9b4bb0cd8e0b39",
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "generated": [
+        73037,
+        25,
+        22291,
+        198,
+        20970,
+        25,
+        2240
+      ],
+      "ms": [
+        0.522,
+        404.596,
+        316.497,
+        0.044
+      ]
+    }
+  ],
+  "cache": {
+    "prefix": 310,
+    "widths": [
+      437,
+      435
+    ],
+    "prefill_ms": {
+      "full": [
+        512.484,
+        444.357,
+        457.574,
+        448.629,
+        457.287,
+        460.204
+      ],
+      "reuse": [
+        210.649,
+        223.177,
+        207.55,
+        216.663,
+        213.024,
+        229.124
+      ]
+    }
+  }
+}

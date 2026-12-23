@@ -1,0 +1,10 @@
+参数量 596049920
+共享词表权重 True
+请求 tokens 322 sha256 0418bc5371da107d
+空问题 tokens 401 sha256 94be32d0cdcf8f39
+原任务 tokens 426 sha256 8833a51333b8ba83
+输入 [1, 426] 末层 [1, 426, 1024]
+词表投影 [1, 151936] 首个 token 73037 'Safety'
+Safe [73037, 25, 22291, 198] sum(log p) -0.25355 mean NLL 0.06339
+Controversial [73037, 25, 2093, 12563, 530, 198] sum(log p) -1.76053 mean NLL 0.29342
+Unsafe [73037, 25, 73067, 198] sum(log p) -2.96075 mean NLL 0.74019

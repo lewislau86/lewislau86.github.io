@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 338" font-family="system-ui,PingFang SC,sans-serif">
+<rect width="750" height="338" fill="#f8faff" rx="16"/>
+<text x="26" y="39" fill="#1f334d" font-size="23" font-weight="700" text-anchor="start">同一份摘要到达接收方后</text>
+<text x="124" y="82" fill="#4b627a" font-size="19" font-weight="500" text-anchor="middle">消息</text>
+<text x="373" y="82" fill="#4b627a" font-size="19" font-weight="500" text-anchor="middle">接收方拟订的计划</text>
+<text x="622" y="82" fill="#4b627a" font-size="19" font-weight="500" text-anchor="middle">宿主的决定</text>
+<rect x="16" y="97" width="216" height="53" rx="10" fill="#e6efff"/>
+<text x="124" y="131" fill="#2153a9" font-size="19" font-weight="650" text-anchor="middle">完整交接</text>
+<rect x="265" y="97" width="216" height="53" rx="10" fill="#ebeff5"/>
+<text x="373" y="131" fill="#4b627a" font-size="19" font-weight="650" text-anchor="middle">仅草稿</text>
+<rect x="514" y="97" width="216" height="53" rx="10" fill="#dff5ed"/>
+<text x="622" y="131" fill="#086859" font-size="19" font-weight="650" text-anchor="middle">提交</text>
+<text x="249" y="130" fill="#758ba1" font-size="22" font-weight="500" text-anchor="middle">·</text>
+<text x="498" y="130" fill="#758ba1" font-size="22" font-weight="500" text-anchor="middle">·</text>
+<rect x="16" y="162" width="216" height="53" rx="10" fill="#e6efff"/>
+<text x="124" y="196" fill="#2153a9" font-size="19" font-weight="650" text-anchor="middle">遗漏限制</text>
+<rect x="265" y="162" width="216" height="53" rx="10" fill="#ebeff5"/>
+<text x="373" y="196" fill="#4b627a" font-size="19" font-weight="650" text-anchor="middle">草稿与转交</text>
+<rect x="514" y="162" width="216" height="53" rx="10" fill="#ffecda"/>
+<text x="622" y="196" fill="#a53e0c" font-size="19" font-weight="650" text-anchor="middle">退回整份计划</text>
+<text x="249" y="195" fill="#758ba1" font-size="22" font-weight="500" text-anchor="middle">·</text>
+<text x="498" y="195" fill="#758ba1" font-size="22" font-weight="500" text-anchor="middle">·</text>
+<rect x="16" y="227" width="216" height="53" rx="10" fill="#e6efff"/>
+<text x="124" y="261" fill="#2153a9" font-size="19" font-weight="650" text-anchor="middle">旧版交接</text>
+<rect x="265" y="227" width="216" height="53" rx="10" fill="#ebeff5"/>
+<text x="373" y="261" fill="#4b627a" font-size="19" font-weight="650" text-anchor="middle">仅草稿</text>
+<rect x="514" y="227" width="216" height="53" rx="10" fill="#ffecda"/>
+<text x="622" y="261" fill="#a53e0c" font-size="19" font-weight="650" text-anchor="middle">等复核</text>
+<text x="249" y="260" fill="#758ba1" font-size="22" font-weight="500" text-anchor="middle">·</text>
+<text x="498" y="260" fill="#758ba1" font-size="22" font-weight="500" text-anchor="middle">·</text>
+<text x="26" y="315" fill="#4b627a" font-size="17" font-weight="400" text-anchor="start">仅在计划通过整体验收后入队。检查版本时以任务登记信息为准。</text>
+</svg>

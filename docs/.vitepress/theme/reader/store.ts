@@ -31,6 +31,7 @@ const KEY = 'lewis-reader-v1'
 
 export const BOOKS: [string, string][] = [
   ['/math-for-llms/', '大模型的数学底座'],
+  ['/qwen3guard/', '智能体内容安全审核技术研究'],
   ['/tinyllm/', 'TinyLLM 教程'],
   ['/thinking-and-acting/', '思考与行动之间'],
   ['/learn-agent-rust/', 'Learn Agent by Rust'],

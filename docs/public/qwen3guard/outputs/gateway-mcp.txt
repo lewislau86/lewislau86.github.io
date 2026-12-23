@@ -1,0 +1,4 @@
+直连测试函数 ｜ 本地收据 ['send_mail']
+可见工具 ['save_draft']
+调用 save_draft ｜拒绝 False ｜工具端累计收据 ['save_draft']
+调用 send_mail ｜拒绝 True ｜工具端累计收据 ['save_draft']

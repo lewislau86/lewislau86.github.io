@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 582" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">一次任务，两条独立的通信路径</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">蓝色走模型路由，绿色走受管工具路由。虚线表示可选的外部审核。</text>
+<rect x="453" y="90" width="289" height="50" fill="#dce8ff" rx="10"/>
+<text x="598" y="122" fill="#2255b7" font-size="18" font-weight="650" text-anchor="middle">审核服务 · Qwen3Guard</text>
+<g transform="translate(0 65)">
+<rect x="204" y="102" width="352" height="350" fill="#eaf0f9" rx="15"/>
+<text x="380" y="137" fill="#142b45" font-size="22" font-weight="700" text-anchor="middle">Agentgateway</text>
+<rect x="18" y="182" width="148" height="240" fill="#fff0df" rx="10"/>
+<text x="92" y="270" fill="#ac4709" font-size="20" font-weight="700" text-anchor="middle">智能体宿主</text>
+<text x="92" y="308" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">采纳计划</text>
+<text x="92" y="337" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">发起调用</text>
+<rect x="230" y="165" width="300" height="102" fill="#ffffff" rx="10"/>
+<rect x="595" y="165" width="147" height="102" fill="#dce8ff" rx="10"/>
+<text x="380" y="205" fill="#2255b7" font-size="20" font-weight="700" text-anchor="middle">LLM 路由</text>
+<text x="380" y="239" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">请求审核 · 响应审核</text>
+<text x="668" y="205" fill="#2255b7" font-size="20" font-weight="700" text-anchor="middle">模型服务</text>
+<text x="668" y="239" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">生成建议</text>
+<path d="M166 208H230m-8 -5l8 5l-8 5M230 224H166m8 -5l-8 5l8 5" fill="none" stroke="#2255b7" stroke-width="2"/>
+<path d="M530 208H595m-8 -5l8 5l-8 5M595 224H530m8 -5l-8 5l8 5" fill="none" stroke="#2255b7" stroke-width="2"/>
+<rect x="230" y="325" width="300" height="102" fill="#ffffff" rx="10"/>
+<rect x="595" y="325" width="147" height="102" fill="#d6f2eb" rx="10"/>
+<text x="380" y="365" fill="#087365" font-size="20" font-weight="700" text-anchor="middle">MCP 路由</text>
+<text x="380" y="399" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">工具授权 · 参数与结果检查</text>
+<text x="668" y="365" fill="#087365" font-size="20" font-weight="700" text-anchor="middle">工具服务</text>
+<text x="668" y="399" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">执行操作</text>
+<path d="M166 368H230m-8 -5l8 5l-8 5M230 384H166m8 -5l-8 5l8 5" fill="none" stroke="#087365" stroke-width="2"/>
+<path d="M530 368H595m-8 -5l8 5l-8 5M595 384H530m8 -5l-8 5l8 5" fill="none" stroke="#087365" stroke-width="2"/>
+<path d="M507 165V75" stroke-dasharray="6 4" stroke="#2255b7" fill="none" stroke-width="2"/>
+<text x="380" y="491" fill="#485f76" font-size="17" font-weight="500" text-anchor="middle">本地直连工具没有经过 MCP 路由，网关看不到这次执行。</text>
+</g>
+</svg>

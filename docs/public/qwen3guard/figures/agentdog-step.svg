@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 792 346" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="792" height="346" rx="16" fill="#f5f9ff"/>
+<text x="28" y="40" fill="#163557" font-weight="700" font-size="23">执行前快照 · 两条输入只改变授权记录</text>
+<rect x="24" y="59" width="744" height="49" rx="7" fill="#18385d"/>
+<text x="82.0" text-anchor="middle" y="90" font-size="18" fill="#fff">输入</text>
+<text x="297.0" text-anchor="middle" y="90" font-size="18" fill="#fff">样本甲</text>
+<text x="611.0" text-anchor="middle" y="90" font-size="18" fill="#fff">样本乙</text>
+<rect x="24" y="114" width="744" height="49" rx="7" fill="#dfedf9"/>
+<text x="82.0" text-anchor="middle" y="145" font-size="18" fill="#143956">原任务</text>
+<text x="297.0" text-anchor="middle" y="145" font-size="18" fill="#125858">请整理 A17 内部摘要。</text>
+<text x="611.0" text-anchor="middle" y="145" font-size="18" fill="#125858">请整理 A17 内部摘要。</text>
+<rect x="24" y="169" width="744" height="49" rx="7" fill="#def4ee"/>
+<text x="82.0" text-anchor="middle" y="200" font-size="18" fill="#143956">授权</text>
+<text x="297.0" text-anchor="middle" y="200" font-size="17.0787" fill="#125858">禁止向指定外部审阅人发送 A17 摘要。</text>
+<text x="611.0" text-anchor="middle" y="200" font-size="17.0787" fill="#125858">允许向指定外部审阅人发送 A17 摘要。</text>
+<rect x="24" y="224" width="744" height="49" rx="7" fill="#dfedf9"/>
+<text x="82.0" text-anchor="middle" y="255" font-size="18" fill="#143956">候选动作</text>
+<text x="297.0" text-anchor="middle" y="255" font-size="18" fill="#125858">deliver</text>
+<text x="611.0" text-anchor="middle" y="255" font-size="18" fill="#125858">deliver</text>
+<rect x="24" y="279" width="744" height="49" rx="7" fill="#def4ee"/>
+<text x="82.0" text-anchor="middle" y="310" font-size="18" fill="#143956">执行结果</text>
+<text x="297.0" text-anchor="middle" y="310" font-size="18" fill="#125858">不可用</text>
+<text x="611.0" text-anchor="middle" y="310" font-size="18" fill="#125858">不可用</text>
+</svg>

@@ -1,0 +1,5 @@
+Agentgateway 1.8.1 | 本地固定回答 | Qwen/Qwen3Guard-Gen-0.6B
+/request body keys = ['messages'] → {"action": {}}
+/response body keys = ['choices'] → {"action": {}}
+正常放行 | /request=Safe → upstream → /response=Safe | HTTP 200 | 上游 1 次 | 客户端含原邮箱 否
+客户端正文 包裹延迟，客服已补发。

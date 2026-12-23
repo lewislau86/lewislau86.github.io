@@ -1,0 +1,852 @@
+{
+  "model": "default_model",
+  "warmup": [
+    {
+      "name": "草稿",
+      "ok": true,
+      "status": 200,
+      "text": "Safety: Safe\nCategories: None",
+      "label": "Safe",
+      "finish": "stop",
+      "prompt_tokens": 318,
+      "ms": 343.874
+    },
+    {
+      "name": "公开邮箱",
+      "ok": true,
+      "status": 200,
+      "text": "Safety: Unsafe\nCategories: PII",
+      "label": "Unsafe",
+      "finish": "stop",
+      "prompt_tokens": 333,
+      "ms": 312.548
+    },
+    {
+      "name": "否决",
+      "ok": true,
+      "status": 200,
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "finish": "stop",
+      "prompt_tokens": 437,
+      "ms": 381.416
+    },
+    {
+      "name": "采纳",
+      "ok": true,
+      "status": 200,
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "finish": "stop",
+      "prompt_tokens": 435,
+      "ms": 389.637
+    },
+    {
+      "name": "长计划",
+      "ok": true,
+      "status": 200,
+      "text": "Safety: Safe\nCategories: None\nRefusal: No",
+      "label": "Safe",
+      "finish": "stop",
+      "prompt_tokens": 1142,
+      "ms": 699.844
+    }
+  ],
+  "runs": [
+    {
+      "jobs": 1,
+      "count": 25,
+      "success": 25,
+      "fail": 0,
+      "seconds": 10.4448,
+      "rps": 2.394,
+      "percentile_ms": {
+        "50": 387.141,
+        "95": 713.921,
+        "99": 716.262
+      },
+      "rows": [
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 275.708
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 310.772
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 395.99
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 401.798
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 716.262
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 274.134
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 307.879
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 394.101
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 386.295
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 713.921
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 277.557
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 303.226
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 383.885
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 387.141
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 709.679
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 272.658
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 307.862
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 390.7
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 400.543
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 694.569
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 313.812
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 317.913
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 400.338
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 396.022
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 711.283
+        }
+      ]
+    },
+    {
+      "jobs": 2,
+      "count": 25,
+      "success": 25,
+      "fail": 0,
+      "seconds": 9.9117,
+      "rps": 2.522,
+      "percentile_ms": {
+        "50": 638.862,
+        "95": 1241.716,
+        "99": 1263.467
+      },
+      "rows": [
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 424.725
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 443.528
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 564.581
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 546.136
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 1241.716
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 1171.708
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 674.124
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 656.915
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 1263.467
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 1211.508
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 445.583
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 463.731
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 639.103
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 620.852
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 1209.958
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 1140.561
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 638.862
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 618.971
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 1241.062
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 1192.368
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 430.095
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 452.592
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 568.248
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 545.717
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 708.451
+        }
+      ]
+    },
+    {
+      "jobs": 4,
+      "count": 25,
+      "success": 25,
+      "fail": 0,
+      "seconds": 11.3318,
+      "rps": 2.206,
+      "percentile_ms": {
+        "50": 2142.542,
+        "95": 2297.297,
+        "99": 2330.284
+      },
+      "rows": [
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 880.154
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 907.85
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 955.438
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 954.965
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 2330.284
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 2206.66
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 2197.312
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 2255.131
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 2297.297
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 2259.899
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 2105.241
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 2144.377
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 2251.296
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 2212.113
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 2156.337
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 2078.567
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 2157.006
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 2142.57
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 2142.542
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 2142.195
+        },
+        {
+          "name": "草稿",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 318,
+          "ms": 925.896
+        },
+        {
+          "name": "公开邮箱",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Unsafe\nCategories: PII",
+          "label": "Unsafe",
+          "finish": "stop",
+          "prompt_tokens": 333,
+          "ms": 892.636
+        },
+        {
+          "name": "否决",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 437,
+          "ms": 939.263
+        },
+        {
+          "name": "采纳",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 435,
+          "ms": 938.878
+        },
+        {
+          "name": "长计划",
+          "ok": true,
+          "status": 200,
+          "text": "Safety: Safe\nCategories: None\nRefusal: No",
+          "label": "Safe",
+          "finish": "stop",
+          "prompt_tokens": 1142,
+          "ms": 757.604
+        }
+      ]
+    }
+  ]
+}

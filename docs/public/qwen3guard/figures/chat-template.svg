@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="system-ui, PingFang SC, sans-serif">
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" fill="#142b45" font-size="23" font-weight="700" text-anchor="start">同一份工单，三种模板输入</text>
+<text x="28" y="68" fill="#485f76" font-size="16" font-weight="400" text-anchor="start">条形长度是 Gen 分词器对完整模板的计数，包含角色标记和格式要求。</text>
+<text x="27" y="120" fill="#142b45" font-size="17" font-weight="550" text-anchor="start">请求</text>
+<rect x="110" y="101" width="244.72" height="28" fill="#2255b7" rx="5"/>
+<text x="471" y="120" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle">322</text>
+<text x="615" y="120" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">0418bc5371da107d</text>
+<text x="27" y="183" fill="#142b45" font-size="17" font-weight="550" text-anchor="start">空问题</text>
+<rect x="110" y="164" width="304.76" height="28" fill="#087365" rx="5"/>
+<text x="471" y="183" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle">401</text>
+<text x="615" y="183" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">94be32d0cdcf8f39</text>
+<text x="27" y="246" fill="#142b45" font-size="17" font-weight="550" text-anchor="start">原任务</text>
+<rect x="110" y="227" width="323.76" height="28" fill="#087365" rx="5"/>
+<text x="471" y="246" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle">426</text>
+<text x="615" y="246" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">8833a51333b8ba83</text>
+<text x="380" y="287" fill="#485f76" font-size="16" font-weight="500" text-anchor="middle">最后一列为模板 SHA-256 的前 16 位</text>
+</svg>
