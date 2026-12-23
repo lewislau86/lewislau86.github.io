@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>零次失败能排除多大的风险</title>
+<rect x="0" y="0" width="660" height="330" rx="7" fill="#f8fafc"/>
+<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">零次失败能排除多大的风险</text>
+<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">独立样本</text>
+<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">失败数</text>
+<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">经验失败率</text>
+<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">单侧上限</text>
+<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">10</text>
+<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0</text>
+<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0%</text>
+<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">25.887%</text>
+<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">30</text>
+<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0</text>
+<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0%</text>
+<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">9.503%</text>
+<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">100</text>
+<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0</text>
+<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0%</text>
+<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">2.951%</text>
+<rect x="15" y="225" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">299</text>
+<text x="250" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0</text>
+<text x="410" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0%</text>
+<text x="570" y="252" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.997%</text>
+<rect x="15" y="269" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1000</text>
+<text x="250" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0</text>
+<text x="410" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0%</text>
+<text x="570" y="296" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.299%</text>
+</svg>

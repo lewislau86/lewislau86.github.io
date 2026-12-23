@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 443" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>改动丙的特征，甲的表示也会变吗？</title>
+<rect x="0" y="0" width="660" height="443" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">改动丙的特征，甲的表示也会变吗？</text>
+<line x1="82.0" y1="344.0" x2="615.0" y2="344.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="350.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-1.5</text>
+<line x1="82.0" y1="296.4" x2="615.0" y2="296.4" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="302.4" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-1</text>
+<line x1="82.0" y1="248.8" x2="615.0" y2="248.8" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="254.8" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-0.5</text>
+<line x1="82.0" y1="201.2" x2="615.0" y2="201.2" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="207.2" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<line x1="82.0" y1="153.6" x2="615.0" y2="153.6" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="159.6" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.5</text>
+<line x1="82.0" y1="106.0" x2="615.0" y2="106.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="112.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1</text>
+<text x="82.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-9</text>
+<text x="135.3" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-7</text>
+<text x="188.6" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-5</text>
+<text x="241.9" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-3</text>
+<text x="295.2" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">-1</text>
+<text x="348.5" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1</text>
+<text x="401.8" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">3</text>
+<text x="455.1" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">5</text>
+<text x="508.4" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">7</text>
+<text x="561.7" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">9</text>
+<text x="615.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">11</text>
+<line x1="88" y1="70" x2="124" y2="70" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="210" y="76" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">训练态 BatchNorm</text>
+<line x1="82.0" y1="152.84" x2="108.65" y2="154.77" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="108.65" y1="154.77" x2="135.3" y2="157.13" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="135.3" y1="157.13" x2="161.95" y2="160.08" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="161.95" y1="160.08" x2="188.6" y2="163.86" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="188.6" y1="163.86" x2="215.25" y2="168.86" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="215.25" y1="168.86" x2="241.9" y2="175.76" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="241.9" y1="175.76" x2="268.55" y2="185.76" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="268.55" y1="185.76" x2="295.2" y2="201.2" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="295.2" y1="201.2" x2="321.85" y2="226.64" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="321.85" y1="226.64" x2="348.5" y2="268.52" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="348.5" y1="268.52" x2="375.15" y2="317.79" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="375.15" y1="317.79" x2="401.8" y2="335.83" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="401.8" y1="335.83" x2="428.45" y2="328.42" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="428.45" y1="328.42" x2="455.1" y2="317.8" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="455.1" y1="317.8" x2="481.75" y2="309.3" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="481.75" y1="309.3" x2="508.4" y2="302.97" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="508.4" y1="302.97" x2="535.05" y2="298.21" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="535.05" y1="298.21" x2="561.7" y2="294.55" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="561.7" y1="294.55" x2="588.35" y2="291.66" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="588.35" y1="291.66" x2="615.0" y2="289.34" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="82.0" cy="152.84" r="6" fill="#2563eb"/>
+<circle cx="108.65" cy="154.77" r="6" fill="#2563eb"/>
+<circle cx="135.3" cy="157.13" r="6" fill="#2563eb"/>
+<circle cx="161.95" cy="160.08" r="6" fill="#2563eb"/>
+<circle cx="188.6" cy="163.86" r="6" fill="#2563eb"/>
+<circle cx="215.25" cy="168.86" r="6" fill="#2563eb"/>
+<circle cx="241.9" cy="175.76" r="6" fill="#2563eb"/>
+<circle cx="268.55" cy="185.76" r="6" fill="#2563eb"/>
+<circle cx="295.2" cy="201.2" r="6" fill="#2563eb"/>
+<circle cx="321.85" cy="226.64" r="6" fill="#2563eb"/>
+<circle cx="348.5" cy="268.52" r="6" fill="#2563eb"/>
+<circle cx="375.15" cy="317.79" r="6" fill="#2563eb"/>
+<circle cx="401.8" cy="335.83" r="6" fill="#2563eb"/>
+<circle cx="428.45" cy="328.42" r="6" fill="#2563eb"/>
+<circle cx="455.1" cy="317.8" r="6" fill="#2563eb"/>
+<circle cx="481.75" cy="309.3" r="6" fill="#2563eb"/>
+<circle cx="508.4" cy="302.97" r="6" fill="#2563eb"/>
+<circle cx="535.05" cy="298.21" r="6" fill="#2563eb"/>
+<circle cx="561.7" cy="294.55" r="6" fill="#2563eb"/>
+<circle cx="588.35" cy="291.66" r="6" fill="#2563eb"/>
+<circle cx="615.0" cy="289.34" r="6" fill="#2563eb"/>
+<line x1="374" y1="70" x2="410" y2="70" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<text x="496" y="76" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">LayerNorm</text>
+<line x1="82.0" y1="302.97" x2="108.65" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="108.65" y1="302.97" x2="135.3" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="135.3" y1="302.97" x2="161.95" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="161.95" y1="302.97" x2="188.6" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="188.6" y1="302.97" x2="215.25" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="215.25" y1="302.97" x2="241.9" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="241.9" y1="302.97" x2="268.55" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="268.55" y1="302.97" x2="295.2" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="295.2" y1="302.97" x2="321.85" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="321.85" y1="302.97" x2="348.5" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="348.5" y1="302.97" x2="375.15" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="375.15" y1="302.97" x2="401.8" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="401.8" y1="302.97" x2="428.45" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="428.45" y1="302.97" x2="455.1" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="455.1" y1="302.97" x2="481.75" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="481.75" y1="302.97" x2="508.4" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="508.4" y1="302.97" x2="535.05" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="535.05" y1="302.97" x2="561.7" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="561.7" y1="302.97" x2="588.35" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="588.35" y1="302.97" x2="615.0" y2="302.97" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<circle cx="82.0" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="108.65" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="135.3" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="161.95" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="188.6" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="215.25" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="241.9" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="268.55" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="295.2" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="321.85" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="348.5" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="375.15" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="401.8" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="428.45" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="455.1" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="481.75" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="508.4" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="535.05" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="561.7" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="588.35" cy="302.97" r="6" fill="#b45309"/>
+<circle cx="615.0" cy="302.97" r="6" fill="#b45309"/>
+<text x="330" y="418" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">横轴为丙的首项 · 纵轴为归一化后甲的首项</text>
+</svg>

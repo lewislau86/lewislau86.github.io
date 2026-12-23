@@ -234,6 +234,259 @@ pageClass: math-book
 | oversmoothing / over-squashing | 过平滑 / 过度挤压 | 区分节点表示趋同与大量远端信息难以通过有限维消息传递 |
 | stochastic block model | 随机块模型（SBM） | 用两个顶点所属的组决定它们连边的概率 |
 
+## 第 12 章的泛函分析
+
+小写 $\ell^2$ 用于平方可和序列，大写 $L^2$ 用于平方可积函数类。本章采用第一变量线性的内积约定。核岭回归的训练损失按样本求和，截距也参与正则化。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| norm / seminorm | 范数 / 半范数 | 半范数允许非零向量的长度为零 |
+| Cauchy sequence | 柯西列 | 任意两项在足够靠后时都足够接近 |
+| Banach space | 巴拿赫空间 | 每个柯西列都能在这个赋范空间内收敛 |
+| dual norm | 对偶范数 | 衡量线性读数在单位球上的最大绝对变化，必要时取上确界 |
+| contraction | 压缩映射 | 用同一个小于一的系数控制每对点的距离 |
+| Hilbert space | 希尔伯特空间 | 内积诱导的范数使整个空间完备 |
+| orthogonal projection | 正交投影 $P_M$ | 向闭子空间投影，剩下的误差与整个子空间正交 |
+| Riesz representation | 里斯表示 | 用一个向量的内积表示有界线性泛函 |
+| adjoint | 伴随 $A^*$ | 将内积一侧的算子移到另一侧 |
+| Gram matrix | 格拉姆矩阵 $K$ | 记录每对特征的内积 |
+| reproducing kernel Hilbert space | 再生核希尔伯特空间（RKHS） | 用核函数的内积读出点值 |
+| representer theorem | 表示定理 | 在相应的正则化条件下，把最优函数写成训练点核函数的线性组合 |
+| kernel ridge regression | 核岭回归 | 用函数范数惩罚约束平方误差拟合 |
+
+## 第 13 章的机器学习数学
+
+[13.1](./loss-functions.md#contrast) 和 [13.4](./sampling-methods.md#gumbel) 都用了温度。前者把原始分数除以温度来改变候选概率，后者把加过噪声的分数整体除以温度来调节连续松弛的尖锐程度。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| empirical risk | 经验风险 | 在观测数据上平均逐点损失，先说明平均的单位 |
+| reduction | 归约 | 把一组损失合成一个标量，例如按有效位置求均值 |
+| logit | 原始分数 | 二分类中是正类概率的对数几率，多分类中指 softmax 之前的分数 |
+| proper scoring rule | 适当评分规则 | 按真实分布报告概率可以使期望损失最小 |
+| saturation | 饱和 | 输入继续变化，输出几乎不动，局部导数很小 |
+| gated linear unit | 门控线性单元（GLU） | 用一条投影支路产生的门逐项调节另一条支路 |
+| running statistics | 运行统计量 | 跨批次积累的统计值，推理时可固定使用 |
+| root mean square | 均方根（RMS） | 平方的均值再开根，保留原始偏移的影响 |
+| proposal distribution | 提议分布 $q$ | 指定实际从哪里抽，检查它是否覆盖目标贡献 |
+| importance weight | 重要性权重 $p/q$ | 让来自提议分布的样本代表目标分布 |
+| effective sample size | 有效样本量（ESS） | 需区分权重集中程度的诊断和链自相关的诊断 |
+| reparameterization | 重参数化 | 把随机变量写成参数和独立噪声的函数，便于沿计算路径求导 |
+
+## 第 14 章的模型
+
+| 英文 | 中文 | 在实验中怎样辨认 |
+| --- | --- | --- |
+| residual | 残差 | [14.1](./linear-models.md) 用预测减观测，正值代表高估 |
+| activation | 激活函数 | [14.2](./neural-networks.md) 的第二个 ReLU 决定从哪里开始扣分 |
+| responsibility | 责任度 | [14.3](./probabilistic-models.md) 中一篇文档属于某个来源的后验概率 |
+| forget gate | 遗忘门 | [14.4](./rnn-and-lstm.md) 中旧细胞状态逐步乘上的系数 |
+| causal mask | 因果掩码 | [14.5](./transformer-architecture.md) 在归一化前排除未来位置 |
+| return | 回报 | [14.6](./reinforcement-learning.md) 从当前时刻开始累加的折扣奖励 |
+| autoregressive model | 自回归模型 | [14.7](./generative-models.md) 用已有前缀决定下一个字符的分布 |
+| receptive field | 感受野 | [14.8](./convolutional-networks.md) 一个输出位置可能依赖的输入区域 |
+
+## 第 15 章的语言模型与推理服务
+
+| 英文 | 中文 | 在实验中怎样辨认 |
+| --- | --- | --- |
+| BPE | 字节对编码 | [15.1](./tokenization.md) 按优先级合并相邻符号 |
+| embedding | 嵌入 | [15.2](./embedding-space.md) 用编号查出一行向量 |
+| causal mask | 因果掩码 | [15.3](./attention.md) 让每行只归一化可见位置 |
+| RoPE | 旋转位置编码 | [15.4](./positional-encoding.md) 通过查询和键的相位差体现位移 |
+| perplexity | 困惑度 | [15.5](./language-model-probability.md) 正确词元概率几何平均数的倒数 |
+| gradient accumulation | 梯度累积 | [15.6](./training-at-scale.md) 多个微批共用一次参数更新 |
+| LoRA | 低秩适配 | [15.7](./fine-tuning.md) 用两个小矩阵表示权重增量 |
+| scaling law | 规模定律 | [15.8](./scaling-laws.md) 拟合损失随规模和数据量的变化 |
+| GQA | 分组查询注意力 | [15.9](./efficient-inference.md) 多个查询头共享键和值 |
+| capacity factor | 容量因子 | [15.10](./expert-routing.md) 由平均分配量计算每个专家的接收上限 |
+| distillation | 蒸馏 | [15.11](./quantization-and-distillation.md) 用教师输出监督学生 |
+| RAG | 检索增强生成 | [15.12](./retrieval-and-rag.md) 让生成模型读取检索并装入的证据 |
+| TTFT | 首词元延迟 | [15.13](./serving-tradeoffs.md) 从发出请求到收到第一个词元的时间 |
+
+## 第 16 章的训练数据流水线
+
+本章用虚构的渡口资料做独立算例。统计配比时区分来源库存、实际训练词元和评价权重。示意分词器让每个汉字和特殊标记各占一格。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| record / schema | 记录 / 结构约定 | 规定一条样本的字段、类型和跨字段关系 |
+| loss mask | 损失掩码 $m_t$ | 标明哪些目标参与平均损失 |
+| shard / manifest | 分片 / 清单 | 分片保存内容，清单列出版本、顺序与核对信息 |
+| quarantine | 隔离 | 暂停使用可疑记录，保留原因与可追查的位置 |
+| precision / recall | 精确率 / 召回率 | 分母分别为被保留的记录数与人工认可的适用记录数 |
+| sequence packing | 序列装箱 | 把多篇文档放入定长块，同时维护文档边界 |
+| shingle | 连续词片 | 对切好的词序列使用滑动窗口 |
+| Jaccard similarity | 雅卡尔相似度 | 交集大小除以并集大小 |
+| contamination | 评测污染 | 追查训练材料与评测题面、答案或解析的重叠 |
+| lineage / data card | 数据血缘 / 数据卡 | 前者记录依赖，后者说明用途和局限 |
+| mixture weights | 混合权重 $w_i$ | 给域 $i$ 分配总训练词元预算的 $w_i$ 份额 |
+| excess loss | 超额损失 | 相对参考模型衡量某个域的损失差距 |
+
+## 第 17 章的评估与可靠性
+
+读 [17.2](./calibration-and-uncertainty.md#coverage) 时先核对「覆盖」的对象。自动回答覆盖率数接了多少题，保形预测覆盖率数有多少次把真值包含在候选集合里。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| evaluation protocol | 评测协议 | 规定输入、生成预算、判分规则和汇总方式 |
+| paired comparison | 配对比较 | 让两个系统答同一道题，保留每题的分数差 |
+| macro average | 宏平均 | 先在各组内求指标，再对组等权平均 |
+| pass@k | 至少一次通过的概率 | 给定每题的尝试次数，检查是否至少一个候选通过 |
+| calibration | 校准 | 核对报告概率相同的一批回答中有多少实际合格 |
+| expected calibration error | 期望校准误差（ECE） | 按箱内人数加权平均各箱的绝对偏差 |
+| selective risk | 选择风险 | 只在系统接下的任务上平均损失 |
+| distribution shift | 分布偏移 | 对照源环境和目标环境，区分构成变化与组内变化 |
+| conditional value at risk | 条件风险价值（CVaR） | 用指定尾部质量内的平均损失衡量严重程度 |
+| ablation | 消融实验 | 固定其余配置，移除或替换一个组件并记录效果 |
+| interaction | 交互效应 | 在同一度量尺度上比较两个条件效应的差 |
+| intention to treat | 意向处理（ITT） | 按最初随机分配的组别分析，保留发生回退的用户 |
+| sample ratio mismatch | 样本比例失配（SRM） | 检查观测分组人数与分流设计是否相容 |
+| guardrail metric | 护栏指标 | 提前限定允许的损害，结合区间判断能否排除超限 |
+
+## 第 18 章的对齐与安全
+
+| 英文 | 中文 | 本章用法 |
+| --- | --- | --- |
+| supervised fine-tuning | 监督微调 | [18.1](./instruction-tuning.md) 用示范回答的有效目标训练模型 |
+| loss mask | 损失掩码 | [18.1](./instruction-tuning.md) 指明哪些目标参与损失计算 |
+| reference policy | 参考策略 | [18.2](./preference-optimization.md) 比较偏好变化时固定的概率基线 |
+| DPO | 直接偏好优化 | [18.2](./preference-optimization.md) 用同题回答的相对对数几率构造损失 |
+| over-refusal | 过度拒绝 | [18.3](./safety-evaluations.md) 本可正常回答却拒绝帮助 |
+| one-sided upper confidence bound | 单侧置信上限 | [18.3](./safety-evaluations.md) 根据预设置信水平和样本量约束失败概率 |
+| false positive | 误拦 | [18.4](./policy-and-guardrails.md) 将可放行的草稿判为应拦截 |
+| false negative | 漏放 | [18.4](./policy-and-guardrails.md) 将应拦截的草稿判为可放行 |
+| stratified sampling | 分层抽样 | [18.5](./human-review-and-monitoring.md) 分别抽检各层，再按总体占比加权 |
+| inter-rater agreement | 审核者一致性 | [18.5](./human-review-and-monitoring.md) 衡量独立审核人对同一批案例的判断是否一致 |
+
+## 第 19 章的生产环境与 MLOps
+
+[19.1](./data-versioning-and-lineage.md#lineage) 的血缘图回答「这套服务由哪些版本构成」，[19.6](./llm-evaluation-and-observability.md#trace) 的追踪记录回答「这次请求实际走过哪些步骤」。通过服务版本和运行编号把两边连起来，才能定位旧证据从哪里进入了新回答。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| snapshot | 数据快照 | 固定一个时点的数据内容和读取方式 |
+| lineage | 血缘 | 从产物反查来源，从变更正查影响 |
+| run | 运行 | 一次具体执行，保留实际参数、指标曲线和产物 |
+| model registry | 模型注册表 | 将候选文件、验收依据和发布状态联系起来 |
+| data contract | 数据契约 | 约定实体、类型、业务语义、时效和兼容规则 |
+| point-in-time join | 时点关联 | 为历史请求取当时已经可见的特征 |
+| materialization | 物化 | 预先写入变换结果，便于在线低延迟读取 |
+| training-serving skew | 训练与服务偏差 | 对照同一实体、同一时刻在线和离线计算的值 |
+| tail latency | 尾延迟 | 用高分位数检查等待较久的那批请求 |
+| service level objective | 服务水平目标（SLO） | 给指定窗口中的服务指标设定目标 |
+| population stability index | 群体稳定性指数（PSI） | 在同一分箱上计算两个方向的 KL 散度之和 |
+| retraining | 再训练 | 用更新的数据拟合候选，再与线上版本独立比较 |
+| trace / span | 链路追踪 / 操作区间 | 还原单个请求的执行关系和起止时刻 |
+| critical path | 关键路径 | 沿依赖关系查找决定总历时的操作序列 |
+| guardrail | 防护措施 | 在接入、检索、操作或交付时执行约束并记录处置 |
+
+## 第 20 章的傅里叶分析与信号处理
+
+| 英文 | 译名 | 约定 |
+| --- | --- | --- |
+| fundamental frequency / harmonic | 基频 / 谐波 | 周期为 $T$ 秒，第 $k$ 次谐波的频率为 $k/T$ Hz |
+| Fourier coefficient | 傅里叶系数 | 周期投影除以周期长度，零频项是均值 |
+| magnitude / phase | 幅度 / 相位 | 复数的模与辐角。零幅度处相位未定义 |
+| Gibbs phenomenon | 吉布斯现象 | 截断重建在跳点附近呈现持续过冲 |
+| normalized sinc | 归一化 sinc 函数 | $\sin(\pi u)/(\pi u)$，在零点取 1 |
+| Parseval identity / Plancherel theorem | 帕塞瓦尔等式 / 普朗歇尔定理 | 对照所用变换的归一化，核对时域与频域的平方和或平方积分 |
+| DFT / FFT | 离散傅里叶变换 / 快速傅里叶变换 | 前者定义有限序列的变换，后者是一类快速计算算法 |
+| frequency bin | 频率格 | 采样率 $f_s$，变换长度 $L$，相邻格间隔 $f_s/L$ |
+| aliasing / spectral leakage | 混叠 / 频谱泄漏 | 不同频率采样后不可区分 / 有限观测把单频响应分散到多格 |
+| zero-padding | 补零 | 可加密频率网格，也可避免循环卷积的尾部折回 |
+| STFT | 短时傅里叶变换 | 沿时间移动分析窗，对每帧做傅里叶变换 |
+| impulse response | 冲激响应 | 线性时不变系统对单位冲激的输出 |
+| linear / circular convolution | 线性卷积 / 循环卷积 | 本章有限记录分别采用零延拓与周期延拓 |
+| overlap-add / overlap-save | 重叠相加 / 重叠保留 | 前者叠加输出重叠区，后者重叠输入并舍弃受折回影响的输出 |
+| CWT / DWT | 连续 / 离散小波变换 | 连续调节尺度与位置，或沿离散尺度与位置分解 |
+| approximation / detail | 近似 / 细节 | Haar 分解用归一化的和与差，细节取左减右 |
+| vanishing moment | 消失矩 | 前 $p$ 阶矩从零阶起为零时，消去次数低于 $p$ 的多项式 |
+
+## 第 21 章的统计学习理论
+
+| 英文 | 中文 | 本章用法 |
+| --- | --- | --- |
+| empirical risk / population risk | 经验风险 / 总体风险 | [21.1](./pac-learning.md#risk) 在已观察样本上求平均损失，或对独立新记录求期望 |
+| empirical risk minimization | 经验风险最小化 | 在给定的候选类中选出训练平均损失最小的规则，简称 ERM |
+| PAC learning | 以高概率近似正确的学习 | [21.1](./pac-learning.md#pac) 用容许误差和失败概率分别描述预测目标与抽样保证 |
+| excess risk | 超额风险 | [21.1](./pac-learning.md#agnostic) 当前规则的总体风险减去指定类内最优风险 |
+| shattering | 打散 | [21.2](./vc-dimension.md#shatter) 在固定点集上能实现全部二元标记 |
+| VC dimension | VC 维 | 能打散的点集大小的上确界 |
+| growth function | 增长函数 | [21.2](./vc-dimension.md#growth) 在给定点数下最多有多少种不同预测向量 |
+| bias / variance | 偏差 / 方差 | [21.3](./bias-variance-tradeoff.md#decomposition) 固定输入，考察平均预测的偏离与重新训练产生的波动 |
+| shrinkage | 收缩 | [21.3](./bias-variance-tradeoff.md#records) 把分档估计向共同中心拉近 |
+| generalization bound | 泛化界 | [21.4](./generalization-bounds.md#selection) 在指定抽样和选择条件下，控制总体风险或泛化差距 |
+| margin | 间隔 | [21.4](./generalization-bounds.md#complexity) 用带标签符号的得分衡量分类的余量 |
+| empirical Rademacher complexity | 经验拉德马赫复杂度 | [21.5](./rademacher-complexity.md#exact) 固定样本，先对函数取最高分，再对独立随机符号求平均 |
+| symmetrization | 对称化 | [21.5](./rademacher-complexity.md#symmetrize) 用独立影子样本和成对随机交换控制最大泛化差距 |
+
+## 第 22 章的因果推断
+
+[观察与干预](./structural-causal-models.md#surgery)的区别在于筛选请求还是替换机制。[反事实](./counterfactuals.md#abduction)还会先用已知事实缩小可能的背景范围。
+
+| 英文 | 译名与记号 | 怎么用 |
+| --- | --- | --- |
+| structural causal model | 结构因果模型（SCM） | 指定背景分布和各变量的生成机制 |
+| intervention | 干预 $\operatorname{do}(A=a)$ | 替换生成动作的规则，让下游重新计算 |
+| confounder | 混杂因素 | 寻找同时影响动作和结果的原因 |
+| collider | 碰撞点 | 路径上的两条箭头汇入该点，给定它可能打开路径 |
+| d-separation | d-分离 | 检查给定条件后两端之间的每条路径是否都被阻断 |
+| identification | 识别 | 判断给定假设与分布能否唯一确定目标量 |
+| backdoor adjustment | 后门调整 | [按总体构成混合层内均值](./do-calculus.md#backdoor) |
+| frontdoor criterion | 前门准则 | 检查中介是否截住全部作用，以及两段各自的后门 |
+| positivity | 正值性 | 确认要比较的动作在目标各层都有支持 |
+| potential outcome | 潜在结果 $Y_a$ | 同一单位在指定动作下的结果 |
+| average treatment effect | 平均处理效应（ATE） | 对目标总体求 $Y_1-Y_0$ 的期望 |
+| abduction | 溯因 | 从已观察的事实反推背景分布 |
+| faithfulness | 忠实性 | 要求分布中的条件独立可由图上的分离解释 |
+| Markov equivalence | 马尔可夫等价 | [比较骨架与无屏蔽碰撞](./causal-discovery.md#equivalence)，保留未定方向 |
+
+## 第 23 章的博弈论
+
+| 英文 | 中文 | 本章用法 |
+| --- | --- | --- |
+| best response | 最佳回应 | [23.1](./nash-equilibria.md) 给定其他人的策略，自己能取得最高期望收益的选择 |
+| Nash equilibrium | 纳什均衡 | [23.1](./nash-equilibria.md) 任何一方都无法靠单独改选提高期望收益 |
+| saddle point | 鞍点 | [23.2](./minimax-theorem.md) 对行方最大化、列方最小化的收益表，同时为行最小和列最大的格子 |
+| duality gap | 对偶间隙 | [23.2](./minimax-theorem.md) 列方给出的收益上界减去行方保证的下界 |
+| Markov game | 马尔可夫博弈 | [23.3](./multi-agent-systems.md) 联合动作决定即时收益和下一状态的分布 |
+| credit assignment | 信用分配 | [23.3](./multi-agent-systems.md) 区分各智能体对团队结果的贡献 |
+| Stackelberg game | 斯塔克尔伯格博弈 | [23.4](./adversarial-game-theory.md) 先行方承诺策略，后行方观察后作出回应 |
+| robust risk | 稳健风险 | [23.4](./adversarial-game-theory.md) 在指定变化范围内按最坏情形衡量的损失 |
+
+## 第 24 章的测度论
+
+| 英文 | 中文 | 本章用法 |
+| --- | --- | --- |
+| σ-algebra | σ 代数 | [24.1](./sigma-algebras.md#closure) 包含全集，并对补集和可数并封闭的集合族 |
+| generated σ-algebra | 生成的 σ 代数 | [24.1](./sigma-algebras.md#generated) 包含给定集合族的最小 σ 代数 |
+| preimage | 原像 | 给定输出条件，找出所有能产生相应输出的输入 |
+| measurable map | 可测映射 | [24.1](./sigma-algebras.md#measurable) 目标空间中每个可测集的原像都可测 |
+| filtration | 滤过 | [24.1](./sigma-algebras.md#sequence) 按时间递增的 σ 代数族，表示截至各步可利用的信息 |
+| measure | 测度 | [24.2](./lebesgue-integration.md#measure) 赋给可测集的非负质量，对不交事件可数可加，空集质量为零 |
+| simple function | 简单函数 | [24.2](./lebesgue-integration.md#simple) 只取有限多个值的可测函数 |
+| dominated convergence | 支配收敛 | [24.2](./lebesgue-integration.md#convergence) 共同可积上界支配绝对值时，可将几乎处处收敛传到积分 |
+| pushforward measure | 推前测度 | [24.3](./probability-measure-spaces.md#pushforward) 输出事件的质量等于原像的质量 |
+| conditional expectation | 条件期望 | [24.3](./probability-measure-spaces.md#condition) 用可见信息作预测，在每个可见事件上保持原积分 |
+| almost surely | 几乎必然 | 除一个概率为零的例外集合外成立 |
+| absolute continuity | 绝对连续 | [24.4](./radon-nikodym-theorem.md#absolute) 若旧测度的所有零测集在新测度下也为零，新测度就相对于旧测度绝对连续 |
+| Radon–Nikodym derivative | 拉东–尼科迪姆导数 | [24.4](./radon-nikodym-theorem.md#theorem) 对参考测度积分即可恢复目标测度的非负密度 |
+| importance sampling | 重要性采样 | [24.4](./radon-nikodym-theorem.md#importance) 在供样分布下按目标与供样的密度比修正期望 |
+
+## 第 25 章的微分几何
+
+| 英文 | 中文 | 本章用法 |
+| --- | --- | --- |
+| chart | 坐标图 | [25.1](./manifolds.md) 把流形上的开邻域映到欧氏空间开集 |
+| tangent space | 切空间 | [25.1](./manifolds.md) 通过给定点的光滑曲线在该点的所有速度 |
+| Riemannian metric | 黎曼度量 | [25.2](./riemannian-geometry.md) 在各点光滑变化的切空间内积 |
+| natural gradient | 自然梯度 | [25.2](./riemannian-geometry.md) 以 Fisher 信息作为度量求得的梯度 |
+| geodesic | 测地线 | [25.3](./geodesics.md) 沿自身运动时协变加速度为零的曲线 |
+| parallel transport | 平行移动 | [25.3](./geodesics.md) 沿指定曲线传递向量并保持协变导数为零 |
+| retraction | 回缩 | [25.4](./optimization-on-manifolds.md) 把切向步送回流形并在零点保留一阶速度 |
+| Grassmann manifold | 格拉斯曼流形 | [25.4](./optimization-on-manifolds.md) 把同一维数的线性子空间各视为一个点 |
+
 ## 数值表示
 
 | 英文 | 译名 | 容易混淆的地方 |

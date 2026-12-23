@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 333" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>短借规则改了，沿着哪条路径重查？</title>
+<rect x="0" y="0" width="660" height="333" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">短借规则改了，沿着哪条路径重查？</text>
+<line x1="76" y1="108" x2="157" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="149" y1="102" x2="157" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="149" y1="114" x2="157" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="203" y1="108" x2="284" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="276" y1="102" x2="284" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="276" y1="114" x2="284" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="330" y1="222" x2="330" y2="132" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<line x1="324" y1="140" x2="330" y2="132" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<line x1="336" y1="140" x2="330" y2="132" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<line x1="330" y1="108" x2="411" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="403" y1="102" x2="411" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="403" y1="114" x2="411" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="457" y1="222" x2="457" y2="132" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<line x1="451" y1="140" x2="457" y2="132" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<line x1="463" y1="140" x2="457" y2="132" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<line x1="584" y1="222" x2="584" y2="132" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<line x1="578" y1="140" x2="584" y2="132" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<line x1="590" y1="140" x2="584" y2="132" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+<line x1="457" y1="108" x2="538" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="530" y1="102" x2="538" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="530" y1="114" x2="538" y2="108" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<rect x="31" y="85" width="90" height="46" rx="7" fill="#dbeafe"/>
+<text x="76" y="115" fill="#1d4ed8" font-size="20" font-weight="600" text-anchor="middle">规则</text>
+<rect x="158" y="85" width="90" height="46" rx="7" fill="#dbeafe"/>
+<text x="203" y="115" fill="#1d4ed8" font-size="20" font-weight="600" text-anchor="middle">段落</text>
+<rect x="285" y="85" width="90" height="46" rx="7" fill="#dbeafe"/>
+<text x="330" y="115" fill="#1d4ed8" font-size="20" font-weight="600" text-anchor="middle">索引</text>
+<rect x="412" y="85" width="90" height="46" rx="7" fill="#dbeafe"/>
+<text x="457" y="115" fill="#1d4ed8" font-size="20" font-weight="600" text-anchor="middle">服务</text>
+<rect x="539" y="85" width="90" height="46" rx="7" fill="#dbeafe"/>
+<text x="584" y="115" fill="#1d4ed8" font-size="20" font-weight="600" text-anchor="middle">报告</text>
+<rect x="285" y="199" width="90" height="46" rx="7" fill="#e2e8f0"/>
+<text x="330" y="229" fill="#334155" font-size="20" font-weight="600" text-anchor="middle">编码器</text>
+<rect x="412" y="199" width="90" height="46" rx="7" fill="#e2e8f0"/>
+<text x="457" y="229" fill="#334155" font-size="20" font-weight="600" text-anchor="middle">模板</text>
+<rect x="539" y="199" width="90" height="46" rx="7" fill="#e2e8f0"/>
+<text x="584" y="229" fill="#334155" font-size="20" font-weight="600" text-anchor="middle">题集</text>
+<text x="330" y="303" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">蓝色为本次改动涉及的节点 · 箭头由输入指向产物</text>
+</svg>

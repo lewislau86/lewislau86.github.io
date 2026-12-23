@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 365" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>同样的边际正确率，可以有不同的配对</title>
+<rect x="0" y="0" width="660" height="365" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">同样的边际正确率，可以有不同的配对</text>
+<rect x="88" y="70" width="22" height="22" rx="7" fill="#cbd5e1"/>
+<text x="143" y="88" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">都错</text>
+<rect x="124" y="123" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<rect x="164" y="123" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<rect x="204" y="123" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<rect x="244" y="123" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<rect x="284" y="123" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<text x="65" y="148" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">重叠 2</text>
+<text x="583" y="148" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">挽回 3 份</text>
+<rect x="124" y="191" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<rect x="164" y="191" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<rect x="204" y="191" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<rect x="244" y="191" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<text x="65" y="216" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">重叠 1</text>
+<text x="583" y="216" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">挽回 4 份</text>
+<rect x="124" y="259" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<rect x="164" y="259" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<rect x="204" y="259" width="34" height="36" rx="7" fill="#cbd5e1"/>
+<text x="65" y="284" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">重叠 0</text>
+<text x="583" y="284" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">挽回 5 份</text>
+<rect x="232" y="70" width="22" height="22" rx="7" fill="#0f766e"/>
+<text x="287" y="88" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">挽回</text>
+<rect x="324" y="123" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="364" y="123" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="404" y="123" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="284" y="191" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="324" y="191" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="364" y="191" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="404" y="191" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="244" y="259" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="284" y="259" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="324" y="259" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="364" y="259" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="404" y="259" width="34" height="36" rx="7" fill="#0f766e"/>
+<rect x="376" y="70" width="22" height="22" rx="7" fill="#c2410c"/>
+<text x="431" y="88" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">受损</text>
+<rect x="444" y="191" width="34" height="36" rx="7" fill="#c2410c"/>
+<rect x="444" y="259" width="34" height="36" rx="7" fill="#c2410c"/>
+<rect x="484" y="259" width="34" height="36" rx="7" fill="#c2410c"/>
+<rect x="520" y="70" width="22" height="22" rx="7" fill="#2563eb"/>
+<text x="575" y="88" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">都对</text>
+<rect x="444" y="123" width="34" height="36" rx="7" fill="#2563eb"/>
+<rect x="484" y="123" width="34" height="36" rx="7" fill="#2563eb"/>
+<rect x="484" y="191" width="34" height="36" rx="7" fill="#2563eb"/>
+<text x="330" y="338" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">每行代表十份等概率背景 · 绿色与橙色之差保持不变</text>
+</svg>

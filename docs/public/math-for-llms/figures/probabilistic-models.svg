@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 286" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>观测到一次命中后更新来源概率</title>
+<rect x="0" y="0" width="660" height="286" rx="7" fill="#f8fafc"/>
+<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">观测到一次命中后更新来源概率</text>
+<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">来源先验</text>
+<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">来源贡献</text>
+<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">证据概率</text>
+<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">来源后验</text>
+<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.100</text>
+<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.080</text>
+<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.260</text>
+<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.308</text>
+<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.200</text>
+<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.160</text>
+<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.320</text>
+<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.500</text>
+<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.500</text>
+<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.400</text>
+<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.500</text>
+<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.800</text>
+<rect x="15" y="225" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.800</text>
+<text x="250" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.640</text>
+<text x="410" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.680</text>
+<text x="570" y="252" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.941</text>
+</svg>

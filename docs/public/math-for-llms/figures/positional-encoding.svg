@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>同时平移查询和键的位置</title>
+<rect x="0" y="0" width="660" height="330" rx="7" fill="#f8fafc"/>
+<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">同时平移查询和键的位置</text>
+<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">查询位置</text>
+<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">键位置</text>
+<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">相对距离</text>
+<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">旋转后点积</text>
+<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2</text>
+<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2</text>
+<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0</text>
+<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">1.000</text>
+<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2</text>
+<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1</text>
+<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1</text>
+<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.866</text>
+<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">3</text>
+<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1</text>
+<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2</text>
+<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.500</text>
+<rect x="15" y="225" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">8</text>
+<text x="250" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">6</text>
+<text x="410" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2</text>
+<text x="570" y="252" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.500</text>
+<rect x="15" y="269" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">9</text>
+<text x="250" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">6</text>
+<text x="410" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">3</text>
+<text x="570" y="296" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.000</text>
+</svg>

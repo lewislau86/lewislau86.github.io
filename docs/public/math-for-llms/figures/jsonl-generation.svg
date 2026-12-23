@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 300" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>七行输入转换成三个可复读分片</title>
+<rect x="0" y="0" width="660" height="300" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">先隔离异常，再按有效行数分片</text>
+<text x="78" y="81" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">第 1 行</text>
+<rect x="41.5" y="93.5" width="73" height="43" rx="7" fill="#2563eb"/>
+<text x="78" y="121.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">A1</text>
+<text x="162" y="81" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">第 2 行</text>
+<rect x="125.5" y="93.5" width="73" height="43" rx="7" fill="#b45309"/>
+<text x="162" y="121.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">A2</text>
+<text x="162" y="162" fill="#b45309" font-size="16" font-weight="600" text-anchor="middle">空正文</text>
+<text x="246" y="81" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">第 3 行</text>
+<rect x="209.5" y="93.5" width="73" height="43" rx="7" fill="#2563eb"/>
+<text x="246" y="121.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">A3</text>
+<text x="330" y="81" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">第 4 行</text>
+<rect x="293.5" y="93.5" width="73" height="43" rx="7" fill="#b45309"/>
+<text x="330" y="121.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">A1</text>
+<text x="330" y="162" fill="#b45309" font-size="16" font-weight="600" text-anchor="middle">重复编号</text>
+<text x="414" y="81" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">第 5 行</text>
+<rect x="377.5" y="93.5" width="73" height="43" rx="7" fill="#2563eb"/>
+<text x="414" y="121.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">B1</text>
+<text x="498" y="81" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">第 6 行</text>
+<rect x="461.5" y="93.5" width="73" height="43" rx="7" fill="#2563eb"/>
+<text x="498" y="121.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">B2</text>
+<text x="582" y="81" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">第 7 行</text>
+<rect x="545.5" y="93.5" width="73" height="43" rx="7" fill="#2563eb"/>
+<text x="582" y="121.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">B3</text>
+<rect x="35.0" y="192.0" width="184" height="46" rx="7" fill="#0f766e"/>
+<text x="127" y="221.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">A1  ·  A3</text>
+<text x="127" y="269" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">分片 1  ·  2 条</text>
+<rect x="238.0" y="192.0" width="184" height="46" rx="7" fill="#0f766e"/>
+<text x="330" y="221.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">B1  ·  B2</text>
+<text x="330" y="269" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">分片 2  ·  2 条</text>
+<rect x="441.0" y="192.0" width="184" height="46" rx="7" fill="#0f766e"/>
+<text x="533" y="221.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">B3</text>
+<text x="533" y="269" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">分片 3  ·  1 条</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 286" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>方向相同的向量放大后会怎样</title>
+<rect x="0" y="0" width="660" height="286" rx="7" fill="#f8fafc"/>
+<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">方向相同的向量放大后会怎样</text>
+<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">放大倍数</text>
+<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">点积</text>
+<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">余弦</text>
+<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">欧氏距离</text>
+<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.2</text>
+<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.60</text>
+<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.60</text>
+<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.894</text>
+<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.5</text>
+<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1.50</text>
+<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.60</text>
+<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">2.062</text>
+<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1</text>
+<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">3.00</text>
+<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.60</text>
+<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">4.472</text>
+<rect x="15" y="225" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2</text>
+<text x="250" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">6.00</text>
+<text x="410" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.60</text>
+<text x="570" y="252" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">9.434</text>
+</svg>

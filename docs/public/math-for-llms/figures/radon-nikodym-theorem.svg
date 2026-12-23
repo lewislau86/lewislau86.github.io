@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 443" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>旧策略越少检索，单次估计的波动有多大？</title>
+<rect x="0" y="0" width="660" height="443" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">旧策略越少检索，单次估计的波动有多大？</text>
+<line x1="82.0" y1="344.0" x2="615.0" y2="344.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="350.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<line x1="82.0" y1="296.4" x2="615.0" y2="296.4" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="302.4" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">50</text>
+<line x1="82.0" y1="248.8" x2="615.0" y2="248.8" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="254.8" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">100</text>
+<line x1="82.0" y1="201.2" x2="615.0" y2="201.2" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="207.2" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">150</text>
+<line x1="82.0" y1="153.6" x2="615.0" y2="153.6" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="159.6" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">200</text>
+<line x1="82.0" y1="106.0" x2="615.0" y2="106.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="112.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">250</text>
+<text x="82.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1/2</text>
+<text x="188.6" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1/4</text>
+<text x="295.2" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1/8</text>
+<text x="401.8" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1/16</text>
+<text x="508.4" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1/32</text>
+<text x="615.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1/64</text>
+<line x1="233" y1="70" x2="269" y2="70" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="355" y="76" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">加权成本的方差</text>
+<line x1="82.0" y1="339.7" x2="188.6" y2="332.63" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="188.6" y1="332.63" x2="295.2" y2="317.76" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="295.2" y1="317.76" x2="401.8" y2="287.82" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="401.8" y1="287.82" x2="508.4" y2="227.86" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="508.4" y1="227.86" x2="615.0" y2="107.92" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="82.0" cy="339.7" r="6" fill="#2563eb"/>
+<circle cx="188.6" cy="332.63" r="6" fill="#2563eb"/>
+<circle cx="295.2" cy="317.76" r="6" fill="#2563eb"/>
+<circle cx="401.8" cy="287.82" r="6" fill="#2563eb"/>
+<circle cx="508.4" cy="227.86" r="6" fill="#2563eb"/>
+<circle cx="615.0" cy="107.92" r="6" fill="#2563eb"/>
+<text x="330" y="418" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">横轴每格将旧检索率减半，目标检索率固定为 3/4</text>
+</svg>

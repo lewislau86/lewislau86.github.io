@@ -355,13 +355,16 @@
     "collapsed": true,
     "items": [
       {
-        "text": "12.1　赋范空间（待译）"
+        "text": "12.1　赋范空间",
+        "link": "/math-for-llms/normed-spaces"
       },
       {
-        "text": "12.2　希尔伯特空间（待译）"
+        "text": "12.2　希尔伯特空间",
+        "link": "/math-for-llms/hilbert-spaces"
       },
       {
-        "text": "12.3　核方法（待译）"
+        "text": "12.3　核方法",
+        "link": "/math-for-llms/kernel-methods"
       }
     ]
   },
@@ -370,16 +373,20 @@
     "collapsed": true,
     "items": [
       {
-        "text": "13.1　损失函数（待译）"
+        "text": "13.1　损失函数",
+        "link": "/math-for-llms/loss-functions"
       },
       {
-        "text": "13.2　激活函数（待译）"
+        "text": "13.2　激活函数",
+        "link": "/math-for-llms/activation-functions"
       },
       {
-        "text": "13.3　归一化方法（待译）"
+        "text": "13.3　归一化方法",
+        "link": "/math-for-llms/normalization-techniques"
       },
       {
-        "text": "13.4　采样方法（待译）"
+        "text": "13.4　采样方法",
+        "link": "/math-for-llms/sampling-methods"
       }
     ]
   },
@@ -388,28 +395,36 @@
     "collapsed": true,
     "items": [
       {
-        "text": "14.1　线性模型（待译）"
+        "text": "14.1　线性模型",
+        "link": "/math-for-llms/linear-models"
       },
       {
-        "text": "14.2　神经网络（待译）"
+        "text": "14.2　神经网络",
+        "link": "/math-for-llms/neural-networks"
       },
       {
-        "text": "14.3　概率模型（待译）"
+        "text": "14.3　概率模型",
+        "link": "/math-for-llms/probabilistic-models"
       },
       {
-        "text": "14.4　RNN 与 LSTM（待译）"
+        "text": "14.4　RNN 与 LSTM",
+        "link": "/math-for-llms/rnn-and-lstm"
       },
       {
-        "text": "14.5　Transformer 架构（待译）"
+        "text": "14.5　Transformer 架构",
+        "link": "/math-for-llms/transformer-architecture"
       },
       {
-        "text": "14.6　强化学习（待译）"
+        "text": "14.6　强化学习",
+        "link": "/math-for-llms/reinforcement-learning"
       },
       {
-        "text": "14.7　生成模型（待译）"
+        "text": "14.7　生成模型",
+        "link": "/math-for-llms/generative-models"
       },
       {
-        "text": "14.8　卷积与卷积神经网络（待译）"
+        "text": "14.8　卷积与卷积神经网络",
+        "link": "/math-for-llms/convolutional-networks"
       }
     ]
   },
@@ -418,44 +433,56 @@
     "collapsed": true,
     "items": [
       {
-        "text": "15.1　分词原理（待译）"
+        "text": "15.1　分词原理",
+        "link": "/math-for-llms/tokenization"
       },
       {
-        "text": "15.2　嵌入空间（待译）"
+        "text": "15.2　嵌入空间",
+        "link": "/math-for-llms/embedding-space"
       },
       {
         "text": "15.3　注意力机制的数学原理",
         "link": "/math-for-llms/attention"
       },
       {
-        "text": "15.4　位置编码（待译）"
+        "text": "15.4　位置编码",
+        "link": "/math-for-llms/positional-encoding"
       },
       {
-        "text": "15.5　语言模型的概率基础（待译）"
+        "text": "15.5　语言模型的概率基础",
+        "link": "/math-for-llms/language-model-probability"
       },
       {
-        "text": "15.6　大规模训练（待译）"
+        "text": "15.6　大规模训练",
+        "link": "/math-for-llms/training-at-scale"
       },
       {
-        "text": "15.7　微调原理（待译）"
+        "text": "15.7　微调原理",
+        "link": "/math-for-llms/fine-tuning"
       },
       {
-        "text": "15.8　规模定律（待译）"
+        "text": "15.8　规模定律",
+        "link": "/math-for-llms/scaling-laws"
       },
       {
-        "text": "15.9　高效注意力与推理（待译）"
+        "text": "15.9　高效注意力与推理",
+        "link": "/math-for-llms/efficient-inference"
       },
       {
-        "text": "15.10　混合专家与路由（待译）"
+        "text": "15.10　混合专家与路由",
+        "link": "/math-for-llms/expert-routing"
       },
       {
-        "text": "15.11　量化与蒸馏（待译）"
+        "text": "15.11　量化与蒸馏",
+        "link": "/math-for-llms/quantization-and-distillation"
       },
       {
-        "text": "15.12　检索与 RAG（待译）"
+        "text": "15.12　检索与 RAG",
+        "link": "/math-for-llms/retrieval-and-rag"
       },
       {
-        "text": "15.13　推理服务与系统权衡（待译）"
+        "text": "15.13　推理服务与系统权衡",
+        "link": "/math-for-llms/serving-tradeoffs"
       }
     ]
   },
@@ -464,25 +491,32 @@
     "collapsed": true,
     "items": [
       {
-        "text": "16.1　数据格式标准（待译）"
+        "text": "16.1　数据格式标准",
+        "link": "/math-for-llms/data-formats"
       },
       {
-        "text": "16.2　生成 JSONL（待译）"
+        "text": "16.2　生成 JSONL",
+        "link": "/math-for-llms/jsonl-generation"
       },
       {
-        "text": "16.3　质量检查（待译）"
+        "text": "16.3　质量检查",
+        "link": "/math-for-llms/data-quality"
       },
       {
-        "text": "16.4　数据集组装（待译）"
+        "text": "16.4　数据集组装",
+        "link": "/math-for-llms/dataset-assembly"
       },
       {
-        "text": "16.5　污染与去重审计（待译）"
+        "text": "16.5　污染与去重审计",
+        "link": "/math-for-llms/contamination-audit"
       },
       {
-        "text": "16.6　文档与治理（待译）"
+        "text": "16.6　文档与治理",
+        "link": "/math-for-llms/data-governance"
       },
       {
-        "text": "16.7　数据混合比例优化（待译）"
+        "text": "16.7　数据混合比例优化",
+        "link": "/math-for-llms/data-mixtures"
       }
     ]
   },
@@ -491,19 +525,24 @@
     "collapsed": true,
     "items": [
       {
-        "text": "17.1　能力基准（待译）"
+        "text": "17.1　能力基准",
+        "link": "/math-for-llms/capability-benchmarks"
       },
       {
-        "text": "17.2　校准与不确定性（待译）"
+        "text": "17.2　校准与不确定性",
+        "link": "/math-for-llms/calibration-and-uncertainty"
       },
       {
-        "text": "17.3　鲁棒性与分布偏移（待译）"
+        "text": "17.3　鲁棒性与分布偏移",
+        "link": "/math-for-llms/robustness-and-distribution-shift"
       },
       {
-        "text": "17.4　误差分析与消融实验（待译）"
+        "text": "17.4　误差分析与消融实验",
+        "link": "/math-for-llms/error-analysis-and-ablations"
       },
       {
-        "text": "17.5　在线实验与 A/B 测试（待译）"
+        "text": "17.5　在线实验与 A/B 测试",
+        "link": "/math-for-llms/online-experimentation-and-ab-testing"
       }
     ]
   },
@@ -512,19 +551,24 @@
     "collapsed": true,
     "items": [
       {
-        "text": "18.1　指令微调与监督微调（待译）"
+        "text": "18.1　指令微调与监督微调",
+        "link": "/math-for-llms/instruction-tuning"
       },
       {
-        "text": "18.2　偏好优化、RLHF 与 DPO（待译）"
+        "text": "18.2　偏好优化、RLHF 与 DPO",
+        "link": "/math-for-llms/preference-optimization"
       },
       {
-        "text": "18.3　红队测试与安全评估（待译）"
+        "text": "18.3　红队测试与安全评估",
+        "link": "/math-for-llms/safety-evaluations"
       },
       {
-        "text": "18.4　策略与防护机制（待译）"
+        "text": "18.4　策略与防护机制",
+        "link": "/math-for-llms/policy-and-guardrails"
       },
       {
-        "text": "18.5　人工参与与监控（待译）"
+        "text": "18.5　人工参与与监控",
+        "link": "/math-for-llms/human-review-and-monitoring"
       }
     ]
   },
@@ -533,22 +577,28 @@
     "collapsed": true,
     "items": [
       {
-        "text": "19.1　数据版本与血缘（待译）"
+        "text": "19.1　数据版本与血缘",
+        "link": "/math-for-llms/data-versioning-and-lineage"
       },
       {
-        "text": "19.2　实验追踪与可复现性（待译）"
+        "text": "19.2　实验追踪与可复现性",
+        "link": "/math-for-llms/experiment-tracking-and-reproducibility"
       },
       {
-        "text": "19.3　特征库与数据契约（待译）"
+        "text": "19.3　特征库与数据契约",
+        "link": "/math-for-llms/feature-stores-and-data-contracts"
       },
       {
-        "text": "19.4　模型服务与推理优化（待译）"
+        "text": "19.4　模型服务与推理优化",
+        "link": "/math-for-llms/model-serving-and-inference-optimization"
       },
       {
-        "text": "19.5　监控、漂移与再训练（待译）"
+        "text": "19.5　监控、漂移与再训练",
+        "link": "/math-for-llms/monitoring-drift-and-retraining"
       },
       {
-        "text": "19.6　大模型评估、可观测性与防护（待译）"
+        "text": "19.6　大模型评估、可观测性与防护",
+        "link": "/math-for-llms/llm-evaluation-and-observability"
       }
     ]
   },
@@ -557,19 +607,24 @@
     "collapsed": true,
     "items": [
       {
-        "text": "20.1　傅里叶级数（待译）"
+        "text": "20.1　傅里叶级数",
+        "link": "/math-for-llms/fourier-series"
       },
       {
-        "text": "20.2　傅里叶变换（待译）"
+        "text": "20.2　傅里叶变换",
+        "link": "/math-for-llms/fourier-transform"
       },
       {
-        "text": "20.3　离散傅里叶变换与 FFT（待译）"
+        "text": "20.3　离散傅里叶变换与 FFT",
+        "link": "/math-for-llms/dft-and-fft"
       },
       {
-        "text": "20.4　卷积定理（待译）"
+        "text": "20.4　卷积定理",
+        "link": "/math-for-llms/convolution-theorem"
       },
       {
-        "text": "20.5　小波（待译）"
+        "text": "20.5　小波",
+        "link": "/math-for-llms/wavelets"
       }
     ]
   },
@@ -578,19 +633,24 @@
     "collapsed": true,
     "items": [
       {
-        "text": "21.1　PAC 学习（待译）"
+        "text": "21.1　PAC 学习",
+        "link": "/math-for-llms/pac-learning"
       },
       {
-        "text": "21.2　VC 维（待译）"
+        "text": "21.2　VC 维",
+        "link": "/math-for-llms/vc-dimension"
       },
       {
-        "text": "21.3　偏差与方差的权衡（待译）"
+        "text": "21.3　偏差与方差的权衡",
+        "link": "/math-for-llms/bias-variance-tradeoff"
       },
       {
-        "text": "21.4　泛化界（待译）"
+        "text": "21.4　泛化界",
+        "link": "/math-for-llms/generalization-bounds"
       },
       {
-        "text": "21.5　拉德马赫复杂度（待译）"
+        "text": "21.5　拉德马赫复杂度",
+        "link": "/math-for-llms/rademacher-complexity"
       }
     ]
   },
@@ -599,16 +659,20 @@
     "collapsed": true,
     "items": [
       {
-        "text": "22.1　结构因果模型（待译）"
+        "text": "22.1　结构因果模型",
+        "link": "/math-for-llms/structural-causal-models"
       },
       {
-        "text": "22.2　干预演算（待译）"
+        "text": "22.2　干预演算",
+        "link": "/math-for-llms/do-calculus"
       },
       {
-        "text": "22.3　反事实（待译）"
+        "text": "22.3　反事实",
+        "link": "/math-for-llms/counterfactuals"
       },
       {
-        "text": "22.4　因果发现（待译）"
+        "text": "22.4　因果发现",
+        "link": "/math-for-llms/causal-discovery"
       }
     ]
   },
@@ -617,16 +681,20 @@
     "collapsed": true,
     "items": [
       {
-        "text": "23.1　纳什均衡（待译）"
+        "text": "23.1　纳什均衡",
+        "link": "/math-for-llms/nash-equilibria"
       },
       {
-        "text": "23.2　极小极大定理（待译）"
+        "text": "23.2　极小极大定理",
+        "link": "/math-for-llms/minimax-theorem"
       },
       {
-        "text": "23.3　多智能体系统（待译）"
+        "text": "23.3　多智能体系统",
+        "link": "/math-for-llms/multi-agent-systems"
       },
       {
-        "text": "23.4　对抗博弈论（待译）"
+        "text": "23.4　对抗博弈论",
+        "link": "/math-for-llms/adversarial-game-theory"
       }
     ]
   },
@@ -635,16 +703,20 @@
     "collapsed": true,
     "items": [
       {
-        "text": "24.1　σ 代数（待译）"
+        "text": "24.1　σ 代数",
+        "link": "/math-for-llms/sigma-algebras"
       },
       {
-        "text": "24.2　勒贝格积分（待译）"
+        "text": "24.2　勒贝格积分",
+        "link": "/math-for-llms/lebesgue-integration"
       },
       {
-        "text": "24.3　概率测度空间（待译）"
+        "text": "24.3　概率测度空间",
+        "link": "/math-for-llms/probability-measure-spaces"
       },
       {
-        "text": "24.4　拉东–尼科迪姆定理（待译）"
+        "text": "24.4　拉东–尼科迪姆定理",
+        "link": "/math-for-llms/radon-nikodym-theorem"
       }
     ]
   },
@@ -653,16 +725,20 @@
     "collapsed": true,
     "items": [
       {
-        "text": "25.1　流形（待译）"
+        "text": "25.1　流形",
+        "link": "/math-for-llms/manifolds"
       },
       {
-        "text": "25.2　黎曼几何（待译）"
+        "text": "25.2　黎曼几何",
+        "link": "/math-for-llms/riemannian-geometry"
       },
       {
-        "text": "25.3　测地线（待译）"
+        "text": "25.3　测地线",
+        "link": "/math-for-llms/geodesics"
       },
       {
-        "text": "25.4　流形上的优化（待译）"
+        "text": "25.4　流形上的优化",
+        "link": "/math-for-llms/optimization-on-manifolds"
       }
     ]
   }

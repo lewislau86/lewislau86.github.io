@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 286" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>同一批观测下的岭回归</title>
+<rect x="0" y="0" width="660" height="286" rx="7" fill="#f8fafc"/>
+<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">同一批观测下的岭回归</text>
+<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">惩罚系数</text>
+<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">斜率</text>
+<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">训练均方误差</text>
+<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">新点预测</text>
+<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0</text>
+<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2.500</text>
+<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.500</text>
+<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">8.000</text>
+<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1</text>
+<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1.667</text>
+<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.963</text>
+<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">6.333</text>
+<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">3</text>
+<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1.000</text>
+<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2.000</text>
+<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">5.000</text>
+<rect x="15" y="225" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">8</text>
+<text x="250" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.500</text>
+<text x="410" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">3.167</text>
+<text x="570" y="252" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">4.000</text>
+</svg>

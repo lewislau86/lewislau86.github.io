@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 468" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>把八条路径的概率汇到四个成本值上</title>
+<rect x="0" y="0" width="660" height="468" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">把八条路径的概率汇到四个成本值上</text>
+<text x="64" y="83" fill="#475569" font-size="18" font-weight="600" text-anchor="middle">成本</text>
+<text x="215" y="83" fill="#475569" font-size="18" font-weight="600" text-anchor="middle">路径与概率</text>
+<text x="484" y="83" fill="#475569" font-size="18" font-weight="600" text-anchor="middle">合并后的概率</text>
+<text x="64" y="142" fill="#1e40af" font-size="22" font-weight="650" text-anchor="middle">0</text>
+<text x="215" y="128" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">000    1/8</text>
+<text x="215" y="155" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">010    1/8</text>
+<rect x="342" y="118" width="202" height="38" rx="7" fill="#e2e8f0"/>
+<rect x="342" y="118" width="101.0" height="38" rx="7" fill="#99f6e4"/>
+<text x="592" y="143" fill="#134e4a" font-size="18" font-weight="600" text-anchor="middle">1/4</text>
+<text x="64" y="221" fill="#1e40af" font-size="22" font-weight="650" text-anchor="middle">1</text>
+<text x="215" y="207" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">100    1/16</text>
+<text x="215" y="234" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">110    1/8</text>
+<rect x="342" y="197" width="202" height="38" rx="7" fill="#e2e8f0"/>
+<rect x="342" y="197" width="75.75" height="38" rx="7" fill="#99f6e4"/>
+<text x="592" y="222" fill="#134e4a" font-size="18" font-weight="600" text-anchor="middle">3/16</text>
+<text x="64" y="300" fill="#1e40af" font-size="22" font-weight="650" text-anchor="middle">4</text>
+<text x="215" y="286" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">001    1/4</text>
+<text x="215" y="313" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">011    1/4</text>
+<rect x="342" y="276" width="202" height="38" rx="7" fill="#e2e8f0"/>
+<rect x="342" y="276" width="202.0" height="38" rx="7" fill="#99f6e4"/>
+<text x="592" y="301" fill="#134e4a" font-size="18" font-weight="600" text-anchor="middle">1/2</text>
+<text x="64" y="379" fill="#1e40af" font-size="22" font-weight="650" text-anchor="middle">5</text>
+<text x="215" y="365" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">101    1/16</text>
+<text x="215" y="392" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">111    0</text>
+<rect x="342" y="355" width="202" height="38" rx="7" fill="#e2e8f0"/>
+<rect x="342" y="355" width="25.25" height="38" rx="7" fill="#99f6e4"/>
+<text x="592" y="380" fill="#134e4a" font-size="18" font-weight="600" text-anchor="middle">1/16</text>
+<text x="330" y="441" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">同一行的两条路径有相同成本，右侧满格代表概率 1/2</text>
+</svg>

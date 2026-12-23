@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 443" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>哪几种批量能让 P95 达标？</title>
+<rect x="0" y="0" width="660" height="443" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">哪几种批量能让 P95 达标？</text>
+<line x1="82.0" y1="344.0" x2="615.0" y2="344.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="350.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<line x1="82.0" y1="284.5" x2="615.0" y2="284.5" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="290.5" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">40</text>
+<line x1="82.0" y1="225.0" x2="615.0" y2="225.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="231.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">80</text>
+<line x1="82.0" y1="165.5" x2="615.0" y2="165.5" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="171.5" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">120</text>
+<line x1="82.0" y1="106.0" x2="615.0" y2="106.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="112.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">160</text>
+<text x="82.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1</text>
+<text x="141.22" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">2</text>
+<text x="200.44" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">3</text>
+<text x="259.67" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">4</text>
+<text x="318.89" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">5</text>
+<text x="378.11" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">6</text>
+<text x="437.33" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">7</text>
+<text x="496.56" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">8</text>
+<text x="555.78" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">9</text>
+<text x="615.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">10</text>
+<line x1="88" y1="70" x2="124" y2="70" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="210" y="76" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">P95</text>
+<line x1="82.0" y1="108.97" x2="141.22" y2="317.23" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="141.22" y1="317.23" x2="200.44" y2="305.32" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="200.44" y1="305.32" x2="259.67" y2="293.43" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="259.67" y1="293.43" x2="318.89" y2="281.52" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="318.89" y1="281.52" x2="378.11" y2="269.62" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="378.11" y1="269.62" x2="437.33" y2="257.73" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="437.33" y1="257.73" x2="496.56" y2="245.82" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="496.56" y1="245.82" x2="555.78" y2="233.93" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="555.78" y1="233.93" x2="615.0" y2="222.03" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="82.0" cy="108.97" r="6" fill="#2563eb"/>
+<circle cx="141.22" cy="317.23" r="6" fill="#2563eb"/>
+<circle cx="200.44" cy="305.32" r="6" fill="#2563eb"/>
+<circle cx="259.67" cy="293.43" r="6" fill="#2563eb"/>
+<circle cx="318.89" cy="281.52" r="6" fill="#2563eb"/>
+<circle cx="378.11" cy="269.62" r="6" fill="#2563eb"/>
+<circle cx="437.33" cy="257.73" r="6" fill="#2563eb"/>
+<circle cx="496.56" cy="245.82" r="6" fill="#2563eb"/>
+<circle cx="555.78" cy="233.93" r="6" fill="#2563eb"/>
+<circle cx="615.0" cy="222.03" r="6" fill="#2563eb"/>
+<line x1="374" y1="70" x2="410" y2="70" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="496" y="76" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">时限</text>
+<line x1="82.0" y1="284.5" x2="615.0" y2="284.5" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="330" y="418" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">横轴为批量 · 纵轴为端到端延迟（毫秒）</text>
+</svg>

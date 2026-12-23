@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 522" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>观察时题目不同，干预时题目相同</title>
+<rect x="0" y="0" width="660" height="522" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">观察时题目不同，干预时题目相同</text>
+<text x="175" y="82" fill="#1e293b" font-size="19" font-weight="600" text-anchor="middle">观察</text>
+<rect x="125" y="96" width="100" height="38" rx="7" fill="#fef3c7"/>
+<text x="175" y="122" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">难度 D</text>
+<rect x="34" y="180" width="100" height="38" rx="7" fill="#dbeafe"/>
+<text x="84" y="206" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">检索 A</text>
+<rect x="216" y="180" width="100" height="38" rx="7" fill="#ccfbf1"/>
+<text x="266" y="206" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">答案 Y</text>
+<line x1="198" y1="135" x2="253" y2="178" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<line x1="242.04231850478791" y1="175.77981616763677" x2="253" y2="178" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<line x1="248.20153816876334" y1="167.9017445044124" x2="253" y2="178" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<line x1="135" y1="199" x2="214" y2="199" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="204.0" y1="204.0" x2="214" y2="199" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="204.0" y1="194.0" x2="214" y2="199" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="152" y1="135" x2="97" y2="178" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<line x1="101.79846183123665" y1="167.9017445044124" x2="97" y2="178" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<line x1="107.95768149521207" y1="175.77981616763677" x2="97" y2="178" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<text x="485" y="82" fill="#1e293b" font-size="19" font-weight="600" text-anchor="middle">指定</text>
+<rect x="435" y="96" width="100" height="38" rx="7" fill="#fef3c7"/>
+<text x="485" y="122" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">难度 D</text>
+<rect x="344" y="180" width="100" height="38" rx="7" fill="#dbeafe"/>
+<text x="394" y="206" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">检索 A</text>
+<rect x="526" y="180" width="100" height="38" rx="7" fill="#ccfbf1"/>
+<text x="576" y="206" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">答案 Y</text>
+<line x1="508" y1="135" x2="563" y2="178" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<line x1="552.042318504788" y1="175.77981616763677" x2="563" y2="178" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<line x1="558.2015381687634" y1="167.9017445044124" x2="563" y2="178" stroke="#475569" stroke-width="3" stroke-linecap="round"/>
+<line x1="445" y1="199" x2="524" y2="199" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="514.0" y1="204.0" x2="524" y2="199" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="514.0" y1="194.0" x2="524" y2="199" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<text x="420" y="163" fill="#b45309" font-size="17" font-weight="500" text-anchor="middle">切断</text>
+<g transform="translate(0 185)">
+<text x="280" y="83" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">难题占比</text>
+<text x="518" y="83" fill="#0f766e" font-size="19" font-weight="600" text-anchor="middle">正确率</text>
+<text x="82" y="130" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">观察 A=0</text>
+<rect x="174" y="112" width="150" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="174" y="112" width="30.0" height="22" rx="7" fill="#b45309"/>
+<text x="356" y="130" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">20%</text>
+<rect x="412" y="112" width="150" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="412" y="112" width="102.00000000000001" height="22" rx="7" fill="#0f766e"/>
+<text x="594" y="130" fill="#0f766e" font-size="19" font-weight="600" text-anchor="middle">68%</text>
+<text x="82" y="187" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">观察 A=1</text>
+<rect x="174" y="169" width="150" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="174" y="169" width="120.0" height="22" rx="7" fill="#b45309"/>
+<text x="356" y="187" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">80%</text>
+<rect x="412" y="169" width="150" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="412" y="169" width="87.0" height="22" rx="7" fill="#0f766e"/>
+<text x="594" y="187" fill="#0f766e" font-size="19" font-weight="600" text-anchor="middle">58%</text>
+<text x="82" y="244" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">指定 A=0</text>
+<rect x="174" y="226" width="150" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="174" y="226" width="75.0" height="22" rx="7" fill="#b45309"/>
+<text x="356" y="244" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">50%</text>
+<rect x="412" y="226" width="150" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="412" y="226" width="75.0" height="22" rx="7" fill="#0f766e"/>
+<text x="594" y="244" fill="#0f766e" font-size="19" font-weight="600" text-anchor="middle">50%</text>
+<text x="82" y="301" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">指定 A=1</text>
+<rect x="174" y="283" width="150" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="174" y="283" width="75.0" height="22" rx="7" fill="#b45309"/>
+<text x="356" y="301" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">50%</text>
+<rect x="412" y="283" width="150" height="22" rx="7" fill="#e2e8f0"/>
+<rect x="412" y="283" width="105.0" height="22" rx="7" fill="#0f766e"/>
+<text x="594" y="301" fill="#0f766e" font-size="19" font-weight="600" text-anchor="middle">70%</text>
+<line x1="30" y1="208" x2="630" y2="208" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round"/>
+</g>
+</svg>

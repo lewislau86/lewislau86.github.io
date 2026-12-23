@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 291" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>按来源拆开的召回率</title>
+<rect x="0" y="0" width="660" height="291" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">门槛 0.8  ·  谁的合格样本被漏掉了？</text>
+<text x="81" y="112" fill="#1e293b" font-size="21" font-weight="600" text-anchor="middle">A  手册</text>
+<rect x="143.0" y="79.0" width="92" height="52" rx="7" fill="#0f766e"/>
+<text x="189" y="111.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">保留</text>
+<rect x="244.0" y="79.0" width="92" height="52" rx="7" fill="#0f766e"/>
+<text x="290" y="111.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">保留</text>
+<text x="541" y="112" fill="#1e293b" font-size="21" font-weight="600" text-anchor="middle">召回 100.0%</text>
+<text x="81" y="192" fill="#1e293b" font-size="21" font-weight="600" text-anchor="middle">B  问答</text>
+<rect x="143.0" y="159.0" width="92" height="52" rx="7" fill="#0f766e"/>
+<text x="189" y="191.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">保留</text>
+<rect x="244.0" y="159.0" width="92" height="52" rx="7" fill="#b45309"/>
+<text x="290" y="191.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">漏掉</text>
+<rect x="345.0" y="159.0" width="92" height="52" rx="7" fill="#b45309"/>
+<text x="391" y="191.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">漏掉</text>
+<text x="541" y="192" fill="#1e293b" font-size="21" font-weight="600" text-anchor="middle">召回 33.3%</text>
+<text x="330" y="260" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">每格代表一条经人工标为适用的记录</text>
+</svg>

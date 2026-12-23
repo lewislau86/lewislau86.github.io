@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 443" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>同样开启重排，为什么一升一降？</title>
+<rect x="0" y="0" width="660" height="443" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">同样开启重排，为什么一升一降？</text>
+<line x1="82.0" y1="344.0" x2="615.0" y2="344.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="350.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">76</text>
+<line x1="82.0" y1="296.4" x2="615.0" y2="296.4" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="302.4" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">78</text>
+<line x1="82.0" y1="248.8" x2="615.0" y2="248.8" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="254.8" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">80</text>
+<line x1="82.0" y1="201.2" x2="615.0" y2="201.2" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="207.2" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">82</text>
+<line x1="82.0" y1="153.6" x2="615.0" y2="153.6" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="159.6" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">84</text>
+<line x1="82.0" y1="106.0" x2="615.0" y2="106.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="112.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">86</text>
+<text x="82.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">关闭</text>
+<text x="615.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">开启</text>
+<line x1="88" y1="70" x2="124" y2="70" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="210" y="76" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">有引用核验</text>
+<line x1="82.0" y1="225.0" x2="615.0" y2="153.6" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="82.0" cy="225.0" r="6" fill="#2563eb"/>
+<circle cx="615.0" cy="153.6" r="6" fill="#2563eb"/>
+<line x1="374" y1="70" x2="410" y2="70" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="496" y="76" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">无引用核验</text>
+<line x1="82.0" y1="248.8" x2="615.0" y2="296.4" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="330" y="418" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">横轴为重排开关 · 纵轴为正确率（%）</text>
+</svg>

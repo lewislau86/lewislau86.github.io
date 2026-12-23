@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 504" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>前门公式 · 两种动作共用一对证据效果</title>
+<rect x="0" y="0" width="660" height="504" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">前门公式 · 两种动作共用一对证据效果</text>
+<rect x="250" y="68" width="160" height="40" rx="7" fill="#fef3c7"/>
+<text x="330" y="95" fill="#92400e" font-size="19" font-weight="500" text-anchor="middle">难度 D（隐藏）</text>
+<rect x="39" y="156" width="128" height="42" rx="7" fill="#dbeafe"/>
+<text x="103" y="184" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">检索 A</text>
+<rect x="266" y="156" width="128" height="42" rx="7" fill="#dbeafe"/>
+<text x="330" y="184" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">证据 M</text>
+<rect x="493" y="156" width="128" height="42" rx="7" fill="#dbeafe"/>
+<text x="557" y="184" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">答案 Y</text>
+<line x1="250" y1="89" x2="105" y2="154" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="112.07981372468497" y1="145.34689433649615" x2="105" y2="154" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="116.17037276561406" y1="154.47198758164566" x2="105" y2="154" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="410" y1="89" x2="555" y2="154" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="543.829627234386" y1="154.47198758164566" x2="555" y2="154" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="547.920186275315" y1="145.34689433649615" x2="555" y2="154" stroke="#b45309" stroke-width="3" stroke-linecap="round"/>
+<line x1="169" y1="177" x2="264" y2="177" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="254.0" y1="182.0" x2="264" y2="177" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="254.0" y1="172.0" x2="264" y2="177" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="396" y1="177" x2="491" y2="177" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="481.0" y1="182.0" x2="491" y2="177" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<line x1="481.0" y1="172.0" x2="491" y2="177" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(0 156)">
+<text x="178" y="84" fill="#1e293b" font-size="21" font-weight="600" text-anchor="middle">指定 A = 0</text>
+<rect x="45" y="103" width="266" height="56" rx="7" fill="#dbeafe"/>
+<text x="178" y="138" fill="#1d4ed8" font-size="20" font-weight="600" text-anchor="middle">M=0    3/4 × 7/20 = 21/80</text>
+<rect x="45" y="177" width="266" height="56" rx="7" fill="#ccfbf1"/>
+<text x="178" y="212" fill="#0f766e" font-size="20" font-weight="600" text-anchor="middle">M=1    1/4 × 3/4 = 3/16</text>
+<text x="178" y="274" fill="#1e293b" font-size="21" font-weight="650" text-anchor="middle">两支相加   9/20</text>
+<text x="482" y="84" fill="#1e293b" font-size="21" font-weight="600" text-anchor="middle">指定 A = 1</text>
+<rect x="349" y="103" width="266" height="56" rx="7" fill="#dbeafe"/>
+<text x="482" y="138" fill="#1d4ed8" font-size="20" font-weight="600" text-anchor="middle">M=0    1/4 × 7/20 = 7/80</text>
+<rect x="349" y="177" width="266" height="56" rx="7" fill="#ccfbf1"/>
+<text x="482" y="212" fill="#0f766e" font-size="20" font-weight="600" text-anchor="middle">M=1    3/4 × 3/4 = 9/16</text>
+<text x="482" y="274" fill="#1e293b" font-size="21" font-weight="650" text-anchor="middle">两支相加   13/20</text>
+<text x="330" y="323" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">每支贡献 = 证据状态的概率 × 固定该状态的正确率</text>
+</g>
+</svg>

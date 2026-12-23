@@ -7,7 +7,7 @@ outline: 2
 
 # 15.3 · 注意力机制的数学原理
 
-[全书目录](./index.md) · [上一篇译编](./random-graphs.md) · [术语表](./glossary.md)
+[全书目录](./index.md) · [上一节](./embedding-space.md) · [术语表](./glossary.md) · [下一节](./positional-encoding.md)
 
 ::: tip 本章学习目标
 能手算一行注意力并检查形状；能解释缩放、掩码和温度分别改变了什么；能估算 KV 缓存，验证分块计算与整行计算的一致性。
@@ -302,4 +302,4 @@ $Q,K,V$ 均为 $2\times2$，分数矩阵也是 $2\times2$。第二行权重约�
 - 论文研读：[Transformer](/thinking-and-acting/transformer) · [注意力的数学原理](/thinking-and-acting/attention-math) · [FlashAttention](/thinking-and-acting/flashattention)。
 - 对照实现：[TinyLLM · 自注意力](/tinyllm/self-attention) · [推理效率与 KV 缓存](/tinyllm/inference-efficiency)。
 
-原书下一节是 15.4「位置编码」，尚待翻译。可先读 [TinyLLM · 位置编码 →](/tinyllm/position-encoding)，或[返回全书目录](./index.md#chapter-15)。
+[下一节 · 15.4 位置编码 →](./positional-encoding.md) · [TinyLLM 位置编码实验](/tinyllm/position-encoding)

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>三角尖峰的面积和二范数都在下降</title>
+<rect x="0" y="0" width="660" height="340" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">底宽缩小，峰顶读数始终相同</text>
+<text x="118" y="76" fill="#2563eb" font-size="20" font-weight="650" text-anchor="middle">n = 1</text>
+<line x1="26" y1="222" x2="210" y2="222" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<line x1="118" y1="100" x2="118" y2="222" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="28.0" y1="222" x2="118" y2="106" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<line x1="208.0" y1="222" x2="118" y2="106" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+<circle cx="118" cy="106" r="6" fill="#2563eb"/>
+<text x="28" y="247" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">−1</text>
+<text x="118" y="247" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">0</text>
+<text x="208" y="247" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">1</text>
+<text x="118" y="282" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">面积 1</text>
+<text x="118" y="314" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">L² 范数 0.8165</text>
+<text x="330" y="76" fill="#0f766e" font-size="20" font-weight="650" text-anchor="middle">n = 4</text>
+<line x1="238" y1="222" x2="422" y2="222" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<line x1="330" y1="100" x2="330" y2="222" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="307.5" y1="222" x2="330" y2="106" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<line x1="352.5" y1="222" x2="330" y2="106" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="330" cy="106" r="6" fill="#0f766e"/>
+<text x="240" y="247" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">−1</text>
+<text x="330" y="247" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">0</text>
+<text x="420" y="247" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">1</text>
+<text x="330" y="282" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">面积 0.25</text>
+<text x="330" y="314" fill="#0f766e" font-size="19" font-weight="600" text-anchor="middle">L² 范数 0.4082</text>
+<text x="542" y="76" fill="#b45309" font-size="20" font-weight="650" text-anchor="middle">n = 16</text>
+<line x1="450" y1="222" x2="634" y2="222" stroke="#64748b" stroke-width="2" stroke-linecap="round"/>
+<line x1="542" y1="100" x2="542" y2="222" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="536.375" y1="222" x2="542" y2="106" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+<line x1="547.625" y1="222" x2="542" y2="106" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+<circle cx="542" cy="106" r="6" fill="#b45309"/>
+<text x="452" y="247" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">−1</text>
+<text x="542" y="247" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">0</text>
+<text x="632" y="247" fill="#1e293b" font-size="16" font-weight="500" text-anchor="middle">1</text>
+<text x="542" y="282" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">面积 0.0625</text>
+<text x="542" y="314" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">L² 范数 0.2041</text>
+</svg>

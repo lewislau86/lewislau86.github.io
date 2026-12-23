@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 355" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>文档排列如何改变定长块的利用率</title>
+<rect x="0" y="0" width="660" height="355" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">固定文档和块宽，只改放入顺序</text>
+<text x="82" y="111" fill="#1e293b" font-size="19" font-weight="600" text-anchor="middle">按来源</text>
+<rect x="142" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="155" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="168" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="181" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="194" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="207" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="220" y="83" width="12" height="44" rx="7" fill="#e2e8f0"/>
+<rect x="233" y="83" width="12" height="44" rx="7" fill="#e2e8f0"/>
+<rect x="246" y="83" width="12" height="44" rx="7" fill="#e2e8f0"/>
+<text x="200" y="156" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">6 / 9</text>
+<rect x="267" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="280" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="293" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="306" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="319" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="332" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="345" y="83" width="12" height="44" rx="7" fill="#e2e8f0"/>
+<rect x="358" y="83" width="12" height="44" rx="7" fill="#e2e8f0"/>
+<rect x="371" y="83" width="12" height="44" rx="7" fill="#e2e8f0"/>
+<text x="325" y="156" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">6 / 9</text>
+<rect x="392" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="405" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="418" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="431" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="444" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="457" y="83" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="470" y="83" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="483" y="83" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="496" y="83" width="12" height="44" rx="7" fill="#0f766e"/>
+<text x="450" y="156" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">9 / 9</text>
+<rect x="517" y="83" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="530" y="83" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="543" y="83" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="556" y="83" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="569" y="83" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="582" y="83" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="595" y="83" width="12" height="44" rx="7" fill="#e2e8f0"/>
+<rect x="608" y="83" width="12" height="44" rx="7" fill="#e2e8f0"/>
+<rect x="621" y="83" width="12" height="44" rx="7" fill="#e2e8f0"/>
+<text x="575" y="156" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">6 / 9</text>
+<text x="82" y="156" fill="#0f766e" font-size="18" font-weight="650" text-anchor="middle">75%</text>
+<text x="82" y="217" fill="#1e293b" font-size="19" font-weight="600" text-anchor="middle">交替放入</text>
+<rect x="142" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="155" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="168" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="181" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="194" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="207" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="220" y="189" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="233" y="189" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="246" y="189" width="12" height="44" rx="7" fill="#0f766e"/>
+<text x="200" y="262" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">9 / 9</text>
+<rect x="267" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="280" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="293" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="306" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="319" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="332" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="345" y="189" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="358" y="189" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="371" y="189" width="12" height="44" rx="7" fill="#0f766e"/>
+<text x="325" y="262" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">9 / 9</text>
+<rect x="392" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="405" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="418" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="431" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="444" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="457" y="189" width="12" height="44" rx="7" fill="#2563eb"/>
+<rect x="470" y="189" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="483" y="189" width="12" height="44" rx="7" fill="#0f766e"/>
+<rect x="496" y="189" width="12" height="44" rx="7" fill="#0f766e"/>
+<text x="450" y="262" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">9 / 9</text>
+<text x="82" y="262" fill="#0f766e" font-size="18" font-weight="650" text-anchor="middle">100%</text>
+<rect x="81.5" y="289.0" width="147" height="40" rx="7" fill="#2563eb"/>
+<text x="155" y="315.3" fill="white" font-size="18" font-weight="600" text-anchor="middle">手册</text>
+<rect x="256.5" y="289.0" width="147" height="40" rx="7" fill="#0f766e"/>
+<text x="330" y="315.3" fill="white" font-size="18" font-weight="600" text-anchor="middle">问答</text>
+<rect x="431.5" y="289.0" width="147" height="40" rx="7" fill="#e2e8f0"/>
+<text x="505" y="315.3" fill="#334155" font-size="18" font-weight="600" text-anchor="middle">填充</text>
+</svg>

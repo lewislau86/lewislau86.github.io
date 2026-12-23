@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 443" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>哪次越界会触发调查？</title>
+<rect x="0" y="0" width="660" height="443" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">哪次越界会触发调查？</text>
+<line x1="82.0" y1="344.0" x2="615.0" y2="344.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="350.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<line x1="82.0" y1="284.5" x2="615.0" y2="284.5" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="290.5" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.015</text>
+<line x1="82.0" y1="225.0" x2="615.0" y2="225.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="231.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.03</text>
+<line x1="82.0" y1="165.5" x2="615.0" y2="165.5" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="171.5" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.045</text>
+<line x1="82.0" y1="106.0" x2="615.0" y2="106.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="112.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.06</text>
+<text x="82.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1</text>
+<text x="158.14" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">2</text>
+<text x="234.29" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">3</text>
+<text x="310.43" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">4</text>
+<text x="386.57" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">5</text>
+<text x="462.71" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">6</text>
+<text x="538.86" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">7</text>
+<text x="615.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">8</text>
+<line x1="88" y1="70" x2="124" y2="70" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="210" y="76" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">观测值</text>
+<line x1="82.0" y1="343.0" x2="158.14" y2="338.08" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="158.14" y1="338.08" x2="234.29" y2="203.84" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="234.29" y1="203.84" x2="310.43" y2="343.46" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="310.43" y1="343.46" x2="386.57" y2="257.13" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="386.57" y1="257.13" x2="462.71" y2="138.08" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="462.71" y1="138.08" x2="538.86" y2="108.4" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="538.86" y1="108.4" x2="615.0" y2="342.77" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="82.0" cy="343.0" r="6" fill="#2563eb"/>
+<circle cx="158.14" cy="338.08" r="6" fill="#2563eb"/>
+<circle cx="234.29" cy="203.84" r="6" fill="#2563eb"/>
+<circle cx="310.43" cy="343.46" r="6" fill="#2563eb"/>
+<circle cx="386.57" cy="257.13" r="6" fill="#2563eb"/>
+<circle cx="462.71" cy="138.08" r="6" fill="#2563eb"/>
+<circle cx="538.86" cy="108.4" r="6" fill="#2563eb"/>
+<circle cx="615.0" cy="342.77" r="6" fill="#2563eb"/>
+<line x1="374" y1="70" x2="410" y2="70" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="496" y="76" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">演练阈值</text>
+<line x1="82.0" y1="284.5" x2="615.0" y2="284.5" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="330" y="418" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">横轴为监控窗口 · 纵轴为 JS 散度（自然对数）</text>
+</svg>

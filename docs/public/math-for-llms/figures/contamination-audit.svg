@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 314" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>短题的三个词对全部出现在长文里</title>
+<rect x="0" y="0" width="660" height="314" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">同一处交集，两个不同的分母</text>
+<text x="54" y="109" fill="#1e293b" font-size="19" font-weight="600" text-anchor="middle">手册</text>
+<rect x="94.5" y="78.0" width="85" height="48" rx="7" fill="#0f766e"/>
+<text x="137" y="107.6" fill="white" font-size="16" font-weight="600" text-anchor="middle">北岸·末班</text>
+<rect x="185.5" y="78.0" width="85" height="48" rx="7" fill="#0f766e"/>
+<text x="228" y="107.6" fill="white" font-size="16" font-weight="600" text-anchor="middle">末班·八点</text>
+<rect x="276.5" y="78.0" width="85" height="48" rx="7" fill="#0f766e"/>
+<text x="319" y="107.6" fill="white" font-size="16" font-weight="600" text-anchor="middle">八点·开船</text>
+<rect x="367.5" y="78.0" width="85" height="48" rx="7" fill="#e2e8f0"/>
+<text x="410" y="107.6" fill="#334155" font-size="16" font-weight="600" text-anchor="middle">开船·请</text>
+<rect x="458.5" y="78.0" width="85" height="48" rx="7" fill="#e2e8f0"/>
+<text x="501" y="107.6" fill="#334155" font-size="16" font-weight="600" text-anchor="middle">请·提前</text>
+<rect x="549.5" y="78.0" width="85" height="48" rx="7" fill="#e2e8f0"/>
+<text x="592" y="107.6" fill="#334155" font-size="16" font-weight="600" text-anchor="middle">提前·到达</text>
+<text x="54" y="179" fill="#1e293b" font-size="19" font-weight="600" text-anchor="middle">题面</text>
+<rect x="94.5" y="148.0" width="85" height="48" rx="7" fill="#0f766e"/>
+<text x="137" y="177.6" fill="white" font-size="16" font-weight="600" text-anchor="middle">北岸·末班</text>
+<rect x="185.5" y="148.0" width="85" height="48" rx="7" fill="#0f766e"/>
+<text x="228" y="177.6" fill="white" font-size="16" font-weight="600" text-anchor="middle">末班·八点</text>
+<rect x="276.5" y="148.0" width="85" height="48" rx="7" fill="#0f766e"/>
+<text x="319" y="177.6" fill="white" font-size="16" font-weight="600" text-anchor="middle">八点·开船</text>
+<text x="502" y="179" fill="#0f766e" font-size="18" font-weight="500" text-anchor="middle">共同词对全部命中</text>
+<text x="175" y="243" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">整篇相似度</text>
+<text x="175" y="281" fill="#0f766e" font-size="23" font-weight="650" text-anchor="middle">3 / 6 = 50%</text>
+<text x="485" y="243" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">题面覆盖率</text>
+<text x="485" y="281" fill="#0f766e" font-size="23" font-weight="650" text-anchor="middle">3 / 3 = 100%</text>
+</svg>

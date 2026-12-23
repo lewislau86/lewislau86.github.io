@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>把分层抽检结果还原到全量</title>
+<rect x="0" y="0" width="660" height="330" rx="7" fill="#f8fafc"/>
+<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">把分层抽检结果还原到全量</text>
+<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">高风险抽检</text>
+<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">常规抽检</text>
+<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">直接合并</text>
+<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">分层加权</text>
+<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">5</text>
+<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">100</text>
+<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2.86%</text>
+<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">3.80%</text>
+<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">10</text>
+<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">100</text>
+<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">3.64%</text>
+<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">3.80%</text>
+<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">25</text>
+<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">100</text>
+<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">5.60%</text>
+<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">3.80%</text>
+<rect x="15" y="225" width="630" height="40" rx="7" fill="#f1f5f9"/>
+<text x="90" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">50</text>
+<text x="250" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">100</text>
+<text x="410" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">8.00%</text>
+<text x="570" y="252" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">3.80%</text>
+<rect x="15" y="269" width="630" height="40" rx="7" fill="#eff6ff"/>
+<text x="90" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">100</text>
+<text x="250" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">100</text>
+<text x="410" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">11.00%</text>
+<text x="570" y="296" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">3.80%</text>
+</svg>

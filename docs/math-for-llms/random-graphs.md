@@ -7,7 +7,7 @@ outline: 2
 
 # 11.6 · 随机图
 
-[全书目录](./index.md) · [上一节](./graph-neural-networks.md) · [术语表](./glossary.md) · [下一篇译编](./attention.md)
+[全书目录](./index.md) · [上一节](./graph-neural-networks.md) · [术语表](./glossary.md) · [下一节](./normed-spaces.md)
 
 ::: tip 本章学习目标
 能区分固定边数与固定概率两种随机图，算出偶然成团的概率，说明巨型分量和全图连通的区别，并按研究问题选择对照模型。
@@ -236,4 +236,4 @@ $$
 - RiazML：[英文讲义](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/11-Graph-Theory/06-Random-Graphs/notes.md) · [原版理论 Notebook](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/11-Graph-Theory/06-Random-Graphs/theory.ipynb) · [原版练习 Notebook](https://github.com/RiazML/math-for-llms/blob/1fd3d13a099df97532bcfcb356535c1cc57afdba/11-Graph-Theory/06-Random-Graphs/exercises.ipynb)。
 - 原始论文：[Mossel、Neeman 与 Sly 对随机块模型弱恢复阈值的证明](https://arxiv.org/abs/1311.4115) · 站内延伸：[7.3 假设检验](./hypothesis-testing.md)。
 
-接下来是[第 12 章 · 泛函分析](./index.md#chapter-12)。也可以继续读 [15.3 注意力机制的数学原理](./attention.md)，把邻居的加权聚合换成词元之间的注意力。
+下一节：[12.1 赋范空间](./normed-spaces.md)。从三个测量值出发，看看怎样衡量一组误差。

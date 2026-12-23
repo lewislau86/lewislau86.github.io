@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 437" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>一次请求的时间花在哪里？</title>
+<rect x="0" y="0" width="660" height="437" rx="7" fill="#f8fafc"/>
+<text x="330" y="38" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">一次请求的时间花在哪里？</text>
+<text x="56" y="112" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">接入</text>
+<rect x="105.0" y="90" width="26.666666666666657" height="30" rx="7" fill="#2563eb"/>
+<text x="155.66666666666666" y="112" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">8</text>
+<text x="56" y="164" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">检索</text>
+<rect x="131.66666666666666" y="142" width="100.00000000000003" height="30" rx="7" fill="#b45309"/>
+<text x="181.66666666666669" y="164" fill="#ffffff" font-size="19" font-weight="600" text-anchor="middle">30</text>
+<text x="56" y="216" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">状态</text>
+<rect x="131.66666666666666" y="194" width="166.6666666666667" height="30" rx="7" fill="#2563eb"/>
+<text x="215.0" y="216" fill="#ffffff" font-size="19" font-weight="600" text-anchor="middle">50</text>
+<text x="56" y="268" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">生成</text>
+<rect x="298.33333333333337" y="246" width="266.66666666666663" height="30" rx="7" fill="#2563eb"/>
+<text x="431.6666666666667" y="268" fill="#ffffff" font-size="19" font-weight="600" text-anchor="middle">80</text>
+<text x="56" y="320" fill="#1e293b" font-size="19" font-weight="500" text-anchor="middle">核验</text>
+<rect x="565.0" y="298" width="40.0" height="30" rx="7" fill="#2563eb"/>
+<text x="541.0" y="320" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">12</text>
+<text x="105.0" y="366" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<line x1="131.66666666666666" y1="81" x2="131.66666666666666" y2="339" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="131.66666666666666" y="366" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">8</text>
+<line x1="231.66666666666669" y1="81" x2="231.66666666666669" y2="339" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="231.66666666666669" y="366" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">38</text>
+<line x1="298.33333333333337" y1="81" x2="298.33333333333337" y2="339" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="298.33333333333337" y="366" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">58</text>
+<line x1="565.0" y1="81" x2="565.0" y2="339" stroke="#94a3b8" stroke-width="1" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="565.0" y="366" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">138</text>
+<text x="605.0" y="366" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">150</text>
+<text x="330" y="410" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">横轴为相对时刻 · 条形标注持续时间（毫秒）</text>
+</svg>

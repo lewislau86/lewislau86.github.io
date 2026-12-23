@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 314" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>手册及其三件下游产物进入复核范围</title>
+<rect x="0" y="0" width="660" height="314" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">更正手册以后，沿依赖边追查</text>
+<line x1="141" y1="106" x2="182" y2="106" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<path d="M181 100 l12 6 -12 6 Z" fill="#0f766e"/>
+<line x1="141" y1="208" x2="182" y2="208" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+<path d="M181 202 l12 6 -12 6 Z" fill="#94a3b8"/>
+<line x1="305" y1="106" x2="353" y2="145" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<path d="M352 139 l12 6 -12 6 Z" fill="#0f766e"/>
+<line x1="305" y1="208" x2="353" y2="169" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+<path d="M352 163 l12 6 -12 6 Z" fill="#94a3b8"/>
+<line x1="476" y1="157" x2="512" y2="157" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<path d="M511 151 l12 6 -12 6 Z" fill="#0f766e"/>
+<rect x="31.0" y="81.0" width="112" height="50" rx="7" fill="#0f766e"/>
+<text x="87" y="112.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">手册</text>
+<rect x="31.0" y="183.0" width="112" height="50" rx="7" fill="#e2e8f0"/>
+<text x="87" y="214.65" fill="#334155" font-size="19" font-weight="600" text-anchor="middle">问答</text>
+<rect x="195.0" y="81.0" width="112" height="50" rx="7" fill="#0f766e"/>
+<text x="251" y="112.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">分片甲</text>
+<rect x="195.0" y="183.0" width="112" height="50" rx="7" fill="#e2e8f0"/>
+<text x="251" y="214.65" fill="#334155" font-size="19" font-weight="600" text-anchor="middle">分片乙</text>
+<rect x="366.0" y="132.0" width="112" height="50" rx="7" fill="#0f766e"/>
+<text x="422" y="163.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">清单</text>
+<rect x="525.0" y="132.0" width="112" height="50" rx="7" fill="#0f766e"/>
+<text x="581" y="163.65" fill="white" font-size="19" font-weight="600" text-anchor="middle">模型</text>
+<text x="330" y="283" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">绿色对象需复核  ·  灰色分支可先核对旧摘要</text>
+</svg>

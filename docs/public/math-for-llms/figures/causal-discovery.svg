@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 369" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>同一张观察表，三种方向</title>
+<rect x="0" y="0" width="660" height="369" rx="7" fill="#f8fafc"/>
+<text x="330" y="39" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">同一张观察表，三种方向</text>
+<text x="180" y="85" fill="#1e293b" font-size="20" font-weight="600" text-anchor="middle">候选图</text>
+<text x="385" y="85" fill="#1e293b" font-size="20" font-weight="600" text-anchor="middle">关闭</text>
+<text x="490" y="85" fill="#1e293b" font-size="20" font-weight="600" text-anchor="middle">开启</text>
+<text x="592" y="85" fill="#1e293b" font-size="20" font-weight="600" text-anchor="middle">差值</text>
+<rect x="22" y="105" width="616" height="55" rx="7" fill="#ccfbf1"/>
+<text x="180" y="140" fill="#1e293b" font-size="24" font-weight="650" text-anchor="middle">A   →   M   →   Y</text>
+<text x="385" y="140" fill="#0f766e" font-size="21" font-weight="600" text-anchor="middle">8/25</text>
+<text x="490" y="140" fill="#0f766e" font-size="21" font-weight="600" text-anchor="middle">17/25</text>
+<text x="592" y="140" fill="#0f766e" font-size="21" font-weight="600" text-anchor="middle">9/25</text>
+<rect x="22" y="173" width="616" height="55" rx="7" fill="#e2e8f0"/>
+<text x="180" y="208" fill="#1e293b" font-size="24" font-weight="650" text-anchor="middle">A   ←   M   →   Y</text>
+<text x="385" y="208" fill="#334155" font-size="21" font-weight="600" text-anchor="middle">1/2</text>
+<text x="490" y="208" fill="#334155" font-size="21" font-weight="600" text-anchor="middle">1/2</text>
+<text x="592" y="208" fill="#334155" font-size="21" font-weight="600" text-anchor="middle">0</text>
+<rect x="22" y="241" width="616" height="55" rx="7" fill="#e2e8f0"/>
+<text x="180" y="276" fill="#1e293b" font-size="24" font-weight="650" text-anchor="middle">A   ←   M   ←   Y</text>
+<text x="385" y="276" fill="#334155" font-size="21" font-weight="600" text-anchor="middle">1/2</text>
+<text x="490" y="276" fill="#334155" font-size="21" font-weight="600" text-anchor="middle">1/2</text>
+<text x="592" y="276" fill="#334155" font-size="21" font-weight="600" text-anchor="middle">0</text>
+<text x="330" y="341" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">各行按自己的图指定 A，再计算答对的概率</text>
+</svg>

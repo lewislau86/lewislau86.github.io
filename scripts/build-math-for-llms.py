@@ -1150,6 +1150,672 @@ def group_selection(d):
     return svg('固定分组与择优分组的对照', 411, parts)
 
 
+def model_trace(d):
+    """用同一列尺度呈现一次模型实验的各步读数。"""
+    frames = d['frames']
+    parts = [label(330, 34, d['chart'], 21, weight=700)]
+    for j, (name, _) in enumerate(frames[0]['cells']):
+        parts.append(label(90+160*j, 78, name, 17, '#475569', 600))
+    for i, step in enumerate(frames):
+        y = 93 + i*44
+        parts.append(rect(15, y, 630, 40, '#eff6ff' if i%2 == 0 else '#f1f5f9'))
+        for j, (_, value) in enumerate(step['cells']):
+            parts.append(label(90+160*j, y+27, value, 18, '#0f766e' if j == 3 else '#1e293b', 600))
+    return svg(d['chart'], 110+44*len(frames), parts)
+
+
+def tent_norms(d):
+    colors = ['#2563eb', '#0f766e', '#b45309']
+    parts = [label(330, 36, '底宽缩小，峰顶读数始终相同', 23, weight=650)]
+    for i, (n, area, l2, peak) in enumerate(d['spikes'][:3]):
+        cx, color = 118 + i*212, colors[i]
+        parts += [label(cx, 76, f'n = {n}', 20, color, 650),
+                  segment((cx-92, 222), (cx+92, 222)),
+                  segment((cx, 100), (cx, 222), '#94a3b8', 2, True)]
+        for sign in (-1, 1):
+            parts.append(segment((cx+sign*90/n, 222), (cx, 222-116*peak), color, 4))
+        parts += [point((cx, 222-116*peak), color), label(cx-90, 247, '−1', 16),
+                  label(cx, 247, '0', 16), label(cx+90, 247, '1', 16),
+                  label(cx, 282, f'面积 {area:g}', 18),
+                  label(cx, 314, f'L² 范数 {l2:.4f}', 19, color, 600)]
+    return svg('三角尖峰的面积和二范数都在下降', 340, parts)
+
+
+def signal_panel(title, d):
+    def xy(x, y):
+        return 330+232*x, 296-204*y
+
+    parts = [label(330, 37, title, 23, weight=650)]
+    for y in (0, .5, 1):
+        parts += [segment(xy(-1.12, y), xy(1.12, y), '#cbd5e1', 2, y != 0),
+                  label(39, xy(0, y)[1]+6, f'{y:g}', 17)]
+    for x, y in zip(d['x'], d['y']):
+        parts.extend([point(xy(x, y), '#1e293b'), label(xy(x, 0)[0], 326, str(x), 18)])
+    return parts, xy
+
+
+def residual_plot(d):
+    parts, xy = signal_panel('直线拟合 · 哪些偏差还留在原地？', d)
+    blue, amber = '#2563eb', '#b45309'
+    parts.append(segment(xy(-1.1, d['fit'][0]), xy(1.1, d['fit'][-1]), blue, 4))
+    for i, (x, y, p, r) in enumerate(zip(d['x'], d['y'], d['fit'], d['r'])):
+        parts += [segment(xy(x, y), xy(x, p), amber, 3, True),
+                  point(xy(x, y), '#1e293b'), point(xy(x, p), blue),
+                  label(xy(x, 0)[0]+(46 if i < 2 else -46), xy(x, (y+p)/2)[1]+6,
+                        f'{r:+.3f}', 18, amber, 600)]
+    parts += [label(130, 368, '● 观测值', 19), label(325, 368, f"● 预测 {d['fit'][0]:.4f}", 19, blue),
+              label(525, 368, '┆ 有向残差', 19, amber)]
+    return svg('等权直线拟合及三个位置的残差', 394, parts)
+
+
+def ridge_curves(d):
+    parts, xy = signal_panel('同一组三点 · 两条曲线怎样预测新位置？', d)
+    probe = d['probe']
+    parts += [segment(xy(probe, 0), xy(probe, 1), '#64748b', 2, True),
+              label(xy(probe, 0)[0], 326, f'{probe:g}', 18)]
+    for pos, lam, color in [(174, 0, '#0f766e'), (481, d['lam'], '#2563eb')]:
+        coeff = d['ridge'](lam)
+        pred = lambda t: d['predict'](coeff, t)
+        parts += [curve(xy, pred, -1, 1, color), point(xy(probe, pred(probe)), color),
+                  label(pos, 366, f'λ = {lam:g}   预测 {pred(probe):.3f}', 20, color, 600)]
+    parts += [point(xy(x, y), '#1e293b') for x, y in zip(d['x'], d['y'])]
+    return svg('二次多项式核在不同正则系数下的预测', 394, parts)
+
+
+def reduction_gradients(d):
+    return optimization_chart('同一批标签，哪一段的梯度符号相反？', '横轴为预测概率 · 纵轴为损失对共享分数的导数',
+        [(i/5, f'{i/5:g}') for i in range(6)], [-0.5, -0.25, 0, 0.25, 0.5, 0.75],
+        [(name, [(row[0], row[j]) for row in d['rows']], 'steps')
+         for j, name in enumerate(['按有效位置', '按非空行'], 1)])
+
+
+def gate_slopes(d):
+    xs = [i/20 for i in range(-80, 81)]
+    return optimization_chart('输入为负，局部斜率一定同号吗？', '横轴为门的输入 · 纵轴为激活函数的一阶导数',
+        [(i, i) for i in range(-4, 5)], [-0.25, 0, 0.25, 0.5, 0.75, 1, 1.25],
+        [(kind, [(x, d['gate'](x, kind)[1]) for x in xs], style)
+         for kind, style in [('SiLU', 'line'), ('GELU', 'dash')]])
+
+
+def batch_dependence(d):
+    return optimization_chart('改动丙的特征，甲的表示也会变吗？', '横轴为丙的首项 · 纵轴为归一化后甲的首项',
+        [(c, c) for c, *_ in d['rows'][::2]], [-1.5, -1, -0.5, 0, 0.5, 1],
+        [(name, [(row[0], row[j]) for row in d['rows']], 'steps')
+         for j, name in enumerate(['训练态 BatchNorm', 'LayerNorm'], 1)])
+
+
+def proposal_error(d):
+    return optimization_chart('多抽一些丙，估计原概率能准多少？', '横轴为提议丙的概率 · 纵轴为抽取一百次的理论标准误',
+        [(i/5, f'{i/5:g}') for i in range(6)], [0, 0.01, 0.02, 0.03, 0.04, 0.05],
+        [('重要性采样', [(r, se) for r, se, _ in d['rows']], 'steps'),
+         ('直接采样', [(r, d['metrics'](0.1)[1]) for r in (0, 1)], 'dash')])
+
+
+def benchmark_mix(d):
+    return optimization_chart('跨篇题占多少时，领先方会改变？', '横轴为跨篇题占比 · 纵轴为正确率',
+        [(i/5, f'{i*20}%') for i in range(6)], [0.6, 0.7, 0.8, 0.9, 1],
+        [('新版', [(w, b) for w, a, b in d['rows']], 'steps'),
+         ('旧版', [(w, a) for w, a, b in d['rows']], 'dash')])
+
+
+def reliability_bins(d):
+    return optimization_chart('平均置信度准确，分档以后呢？', '横轴为报告的概率 · 纵轴为回答合格的频率',
+        [(i/10, f'{i*10}%') for i in range(4, 11)], [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+        [('四档观测', [(p, f) for p, f, _ in d['bins']], 'dots'),
+         ('理想校准', [(0.4, 0.4), (1, 1)], 'dash')])
+
+
+def shift_risks(d):
+    return optimization_chart('只修正题型比例，漏掉了多少风险？', '横轴为跨篇题占比 · 纵轴为新版错误率',
+        [(i/5, f'{i*20}%') for i in range(6)], [0, 0.1, 0.2, 0.3, 0.4, 0.5],
+        [('更换模板后', [(w, d['mix']([1-w, w], d['new'])) for w, _, _ in d['rows']], 'steps'),
+         ('只换比例', [(w, e) for w, e, _ in d['rows']], 'dash')])
+
+
+def ablation_lines(d):
+    return optimization_chart('同样开启重排，为什么一升一降？', '横轴为重排开关 · 纵轴为正确率（%）',
+        [(0, '关闭'), (1, '开启')], [76, 78, 80, 82, 84, 86],
+        [(name, [(r, d['points'][r, c]) for r in (0, 1)], style)
+         for c, name, style in [(1, '有引用核验', 'steps'), (0, '无引用核验', 'dash')]])
+
+
+def timeout_precision(d):
+    from math import log2
+    return optimization_chart('每组一万人，能排除超时风险吗？', '横轴为每组人数（万，对数轴） · 纵轴为百分点',
+        [(log2(n), f'{n/10000:g}') for n, _, _ in d['rows'] if n != 160000],
+        [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1],
+        [('超时差区间上端', [(log2(n), u) for n, _, u in d['rows']], 'steps'),
+         ('容许上限', [(log2(n), 100*d['margin']) for n, _, _ in d['rows'][::6]], 'dash')])
+
+
+def pipeline_chart():
+    blue, teal, gold, gray = '#2563eb', '#0f766e', '#b45309', '#e2e8f0'
+    parts = []
+
+    def heading(text):
+        parts.append(label(330, 39, text, 23, weight=650))
+
+    def tile(cx, cy, w, h, text, color, size=19):
+        parts.extend([rect(cx-w/2, cy-h/2, w, h, color),
+                      label(cx, cy+size*.35, text, size, '#334155' if color == gray else 'white', 600)])
+
+    return parts, heading, tile, blue, teal, gold, gray
+
+
+def supervision_map(d):
+    parts, heading, tile, blue, teal, gold, gray = pipeline_chart()
+    heading('哪些位置要预测，哪些位置要计分？')
+    for i, (word, flag) in enumerate(zip(d['tokens'], d['mask'])):
+        cx = 66 + 66*i
+        parts.append(label(cx, 85, str(i), 18))
+        tile(cx, 126, 57, 54, word, teal if flag else gray, 23)
+        parts.append(label(cx, 191, str(flag), 21, teal if flag else '#64748b', 600))
+    parts.append(label(330, 242, '计分目标  ·  ' + '　/　'.join(
+        f'{a} → {b}' for a, b, flag in d['pairs'] if flag), 21, teal, 650))
+    return svg('从角色标记到回答结束的监督掩码', 275, parts)
+
+
+def jsonl_shards(d):
+    parts, heading, tile, blue, teal, gold, gray = pipeline_chart()
+    heading('先隔离异常，再按有效行数分片')
+    bad = dict(d['rejects'])
+    for i, (key, _) in enumerate(d['source'], 1):
+        cx = 78 + (i-1)*84
+        parts.append(label(cx, 81, f'第 {i} 行', 16))
+        tile(cx, 115, 73, 43, key, gold if i in bad else blue)
+        if i in bad:
+            parts.append(label(cx, 162, bad[i], 16, gold, 600))
+    offset = 0
+    for i, n in enumerate(d['sizes']):
+        cx = 127 + i*203
+        tile(cx, 215, 184, 46, '  ·  '.join(d['ids'][offset:offset+n]), teal)
+        parts.append(label(cx, 269, f'分片 {i+1}  ·  {n} 条', 18))
+        offset += n
+    return svg('七行输入转换成三个可复读分片', 300, parts)
+
+
+def quality_recall(d):
+    parts, heading, tile, blue, teal, gold, gray = pipeline_chart()
+    heading(f"门槛 {d['cut']:g}  ·  谁的合格样本被漏掉了？")
+    for i, (src, name) in enumerate([('A', '手册'), ('B', '问答')]):
+        tp, _, fn, _ = d['assess'](d['cut'], src)
+        y = 105 + i*80
+        parts.append(label(81, y+7, f'{src}  {name}', 21, weight=600))
+        for j in range(tp+fn):
+            tile(189+101*j, y, 92, 52, '保留' if j < tp else '漏掉', teal if j < tp else gold)
+        parts.append(label(541, y+7, f'召回 {tp/(tp+fn):.1%}', 21, weight=600))
+    parts.append(label(330, 260, '每格代表一条经人工标为适用的记录', 18))
+    return svg('按来源拆开的召回率', 291, parts)
+
+
+def packing_layout(d):
+    parts, heading, tile, blue, teal, gold, gray = pipeline_chart()
+    heading('固定文档和块宽，只改放入顺序')
+    for i, (plan, name, order) in enumerate([(d['blocks'], '按来源', d['selected']),
+                                             (d['better'], '交替放入', d['balanced'])]):
+        y = 105 + i*106
+        used = sum(map(len, plan))
+        parts.append(label(82, y+6, name, 19, weight=600))
+        for j, block in enumerate(plan):
+            left = 142+125*j
+            for k in range(d['width']):
+                color = gray
+                if k < len(block):
+                    color = blue if order[block[k][0]][0] == '手册' else teal
+                parts.append(rect(left+k*13, y-22, 12, 44, color))
+            parts.append(label(left+58, y+51, f"{len(block)} / {d['width']}", 17))
+        parts.append(label(82, y+51, f"{used/(len(plan)*d['width']):.0%}", 18, teal, 650))
+    for cx, text, color in [(155, '手册', blue), (330, '问答', teal), (505, '填充', gray)]:
+        tile(cx, 309, 147, 40, text, color, 18)
+    return svg('文档排列如何改变定长块的利用率', 355, parts)
+
+
+def prompt_overlap(d):
+    parts, heading, tile, blue, teal, gold, gray = pipeline_chart()
+    heading('同一处交集，两个不同的分母')
+    doc, question = d['sets'][0], d['prompt']
+    pairs = list(zip(d['words'][0], d['words'][0][1:]))
+    for row, (name, group) in enumerate([('手册', doc), ('题面', question)]):
+        y = 102+row*70
+        parts.append(label(54, y+7, name, 19, weight=600))
+        for j, pair in enumerate(pairs):
+            if pair in group:
+                tile(137+j*91, y, 85, 48, '·'.join(pair), teal if pair in question else gray, 16)
+    parts.append(label(502, 179, '共同词对全部命中', 18, teal))
+    n = len(question & doc)
+    for x, key, total in [(175, '整篇相似度', len(doc | question)), (485, '题面覆盖率', len(question))]:
+        parts.extend([label(x, 243, key, 19),
+                      label(x, 281, f'{n} / {total} = {n/total:.0%}', 23, teal, 650)])
+    return svg('短题的三个词对全部出现在长文里', 314, parts)
+
+
+def lineage_graph(d):
+    parts, heading, tile, blue, teal, gold, gray = pipeline_chart()
+    heading('更正手册以后，沿依赖边追查')
+    positions = {'手册': (87, 106), '问答': (87, 208), '分片甲': (251, 106),
+                 '分片乙': (251, 208), '清单': (422, 157), '模型': (581, 157)}
+    for node, deps in d['parents'].items():
+        for dep in deps:
+            x, y = positions[dep]
+            u, v = positions[node]
+            if len(deps) > 1:
+                v += -12 if y < v else 12
+            c = teal if dep in d['affected'] else '#94a3b8'
+            parts.extend([segment((x+54, y), (u-69, v), c, 3),
+                          f'<path d="M{u-70} {v-6} l12 6 -12 6 Z" fill="{c}"/>'])
+    for node, (x, y) in positions.items():
+        tile(x, y, 112, 50, node, teal if node in d['affected'] else gray)
+    parts.append(label(330, 283, '绿色对象需复核  ·  灰色分支可先核对旧摘要', 18))
+    return svg('手册及其三件下游产物进入复核范围', 314, parts)
+
+
+def mixture_chart(d):
+    parts, heading, tile, blue, teal, gold, gray = pipeline_chart()
+    heading('公告的评价权重与实际训练配额')
+    colors = [blue, teal, gold]
+    parts.append(label(78, 79, '评价权重', 16))
+    for j, name in enumerate(['手册', '问答', '公告']):
+        parts.append(label(219+j*163, 79, name, 18, colors[j], 650))
+    for i, (goal, weights) in enumerate(d['path']):
+        y, left = 117 + i*48, 137
+        parts.append(label(78, y+6, f'{goal:.0%}', 19, weight=600))
+        for w, color in zip(weights, colors):
+            tile(left+244*w, y, 488*w-3, 38, f'{w:.0%}', color, 16)
+            left += 488*w
+    return svg('改变目标人群后重新选择的三域配比', 396, parts)
+
+
+def frequency_plot(title, legends, axis, ticks, levels, lines, marks=()):
+    """两条共用刻度的连续曲线，刻度和标记由各实验给出。"""
+    colors = ['#2563eb', '#b45309']
+    x = lambda t: 68 + 530*(t-ticks[0])/(ticks[-1]-ticks[0])
+    y = lambda v: 262 - 153*(v-levels[0])/(levels[-1]-levels[0])
+    parts = [label(330, 32, title, 21, weight=700)]
+    for i, name in enumerate(legends):
+        parts.append(label(185+i*290, 65, name, 18, colors[i], 600))
+    for v in levels:
+        parts.extend([segment((68, y(v)), (598, y(v)), '#94a3b8' if v == 0 else '#cbd5e1'),
+                      label(38, y(v)+5, f'{v:g}', 15)])
+    for t in ticks:
+        parts.extend([segment((x(t), 109), (x(t), 262), '#cbd5e1', 1, True),
+                      label(x(t), 287, f'{t:g}', 16)])
+    for pairs, color in zip(lines, colors):
+        path = ' '.join(f'{x(t):.2f},{y(v):.2f}' for t, v in pairs)
+        parts.append(f'<polyline points="{path}" stroke="{color}" stroke-width="3" fill="none"/>')
+    for t, v, i in marks:
+        parts.append(point((x(t), y(v)), colors[i]))
+    return svg(title, 336, parts + [label(330, 319, axis, 17)])
+
+
+def switch_peaks(d):
+    counts = (4, 16)
+    times = [j/4096 for j in range(-512, 513)]
+    return frequency_plot('开灯后，首峰向跳点靠近', [f'{m} 个正弦项' for m in counts],
+                          '时间（秒） · 圆点标出第一处峰值', [-0.125, 0, 0.125], [0, 0.5, 1],
+                          [[(t, d['partial'](t, m)) for t in times] for m in counts],
+                          [(*d['first_peak'](m)[:2], i) for i, m in enumerate(counts)])
+
+
+def pulse_spectra(d):
+    widths = (1, 0.5)
+    return frequency_plot('同样亮的灯，闪得越短，主瓣越宽', ['持续 1 秒', '持续半秒'],
+                          '频率（Hz） · 圆点标出各自的第一个正零点', list(range(-4, 5)), [0, 0.5, 1],
+                          [[(j/64, abs(d['spectrum'](j/64, w))) for j in range(-256, 257)] for w in widths],
+                          [(1/w, 0, i) for i, w in enumerate(widths)])
+
+
+def observation_window(d):
+    center = 3.5
+    lengths = [d['n'], d['long_n']]
+    lines = []
+    for n in lengths:
+        signal = d['tone'](center, n)
+        lines.append([(j/128, abs(sum(a*b.conjugate() for a, b in zip(signal, d['tone'](j/128, n))))/n)
+                      for j in range(320, 577)])
+    marks = [(k*d['fs']/d['long_n'], abs(d[key][k])/n, i)
+             for i, (key, n) in enumerate(zip(['padded', 'longer'], lengths)) for k in range(10, 19)]
+    return frequency_plot('同算 64 点，主瓣宽度取决于观测时长', ['16 个样本补零', '64 个实测样本'],
+                          '频率（Hz） · 曲线为连续响应，圆点为 DFT 读数', [2.5, 3, 3.5, 4, 4.5],
+                          [0, 0.5, 1], lines, marks)
+
+
+def sample_rows(title, rows, footer):
+    count = max(len(values) for _, values in rows)
+    scale = 68/max(max(values) for _, values in rows)
+    parts = [label(330, 32, title, 21, weight=700)]
+    for i, (name, values) in enumerate(rows):
+        base = 145 + i*116
+        color = ['#2563eb', '#b45309', '#0f766e', '#475569'][i]
+        parts.extend([label(76, base-28, name, 17, color, 600),
+                      segment((148, base), (632, base), '#cbd5e1')])
+        for k, value in enumerate(values):
+            x = 150+(k+0.5)*480/count
+            top = base-scale*value
+            parts.extend([rect(x-20, top, 40, base-top, color), label(x, top-8, f'{value:g}', 16)])
+    for k in range(count):
+        parts.append(label(150+(k+0.5)*480/count, base+23, str(k), 15))
+    return svg(title, base+77, parts + [label(330, base+58, footer, 17)])
+
+
+def folded_tail(d):
+    rows = [(f'长度 {n}', frame['plot']['values']) for n, frame in zip(d['lengths'], d['frames'])]
+    return sample_rows('变换长度不足，尾巴会加到开头', rows[:3], '输出下标 · 从下往上看，先折回 1，再折回 2')
+
+
+def haar_recovery(d):
+    rows = list(zip(['仅近似', '加粗层细节', '再加中层', '再加细层'],
+                    [f['plot']['values'] for f in d['frames']]))
+    return sample_rows('从全局平均到定位一次短闪', rows, '样本下标 · 最后一层才区分第 4 格和第 5 格（从 0 数起）')
+
+
+def lineage_map(d):
+    title = '短借规则改了，沿着哪条路径重查？'
+    parts = [label(330, 38, title, 23, weight=650)]
+    positions = {'规则': (76, 108), '段落': (203, 108), '索引': (330, 108),
+                 '服务': (457, 108), '报告': (584, 108), '编码器': (330, 222),
+                 '模板': (457, 222), '题集': (584, 222)}
+    affected = {'规则'} | {item for layer in d['forward'] for item in layer}
+    for name, deps in d['parents'].items():
+        x, y = positions[name]
+        for dep in deps:
+            a, b = positions[dep]
+            color = '#2563eb' if dep in affected else '#64748b'
+            end = (x-46, y) if b == y else (x, y+24)
+            parts.append(segment((a, b), end, color, 3))
+            for sign in (-1, 1):
+                tip = (end[0]-8, y+sign*6) if b == y else (x+sign*6, end[1]+8)
+                parts.append(segment(tip, end, color, 3))
+    for name, (x, y) in positions.items():
+        main = name in affected
+        parts.extend([rect(x-45, y-23, 90, 46, '#dbeafe' if main else '#e2e8f0'),
+                      label(x, y+7, name, 20, '#1d4ed8' if main else '#334155', 600)])
+    parts.append(label(330, 303, '蓝色为本次改动涉及的节点 · 箭头由输入指向产物', 18))
+    return svg(title, 333, parts)
+
+
+def paired_validation(d):
+    ticks = [(i, str(s)) for i, (s, _, _) in enumerate(d['rows'])]
+    return optimization_chart('同一初值，两种步长差多少？', '横轴为初始化种子（等距列出） · 纵轴为验证均方误差',
+        [(-0.35, ""), *ticks, (len(ticks)-0.65, "")], [0.10, 0.12, 0.14, 0.16, 0.18, 0.20],
+        [(f'步长 {lr}', [(i + (j-1.5)*0.16, row[j]) for i, row in enumerate(d['rows'])], 'dots')
+         for j, lr in enumerate((0.1, 0.5), 1)])
+
+
+def feature_timeline(d):
+    def staircase(j):
+        steps = []
+        for row in d['rows']:
+            if steps:
+                steps.append((row[0], steps[-1][1]))
+            steps.append((row[0], row[j]))
+        return steps
+    return optimization_chart('第几分钟才能看到剩余次数变化？', '横轴为请求时刻（分钟） · 纵轴为剩余次数',
+        [(i, i) for i in range(0, 17, 2)], [0, 1, 2],
+        [('当时可见', staircase(2), 'line'), ('事后回看', staircase(1), 'dash')])
+
+
+def serving_tail(d):
+    return optimization_chart('哪几种批量能让 P95 达标？', '横轴为批量 · 纵轴为端到端延迟（毫秒）',
+        [(b, b) for b, *_ in d['rows']], [0, 40, 80, 120, 160],
+        [('P95', [(b, tail) for b, _, tail, _ in d['rows']], 'steps'),
+         ('时限', [(1, 40), (10, 40)], 'dash')])
+
+
+def drift_windows(d):
+    return optimization_chart('哪次越界会触发调查？', '横轴为监控窗口 · 纵轴为 JS 散度（自然对数）',
+        [(i, i) for i, _, _ in d['rows']], [0, 0.015, 0.03, 0.045, 0.06],
+        [('观测值', [(i, js) for i, js, _ in d['rows']], 'steps'),
+         ('演练阈值', [(i, d['limit']) for i in (1, len(d['rows']))], 'dash')])
+
+
+def request_spans(d):
+    title = '一次请求的时间花在哪里？'
+    parts = [label(330, 38, title, 23, weight=650)]
+    def xpos(t):
+        return 105 + 500*t/d['wall']
+    for i, (name, start, end) in enumerate(d['spans']):
+        top = 90 + 52*i
+        color = '#b45309' if name == '检索' else '#2563eb'
+        parts += [label(56, top+22, name, 19),
+                  rect(xpos(start), top, xpos(end)-xpos(start), 30, color)]
+        width = end-start
+        pos = (xpos(start)+xpos(end))/2 if width >= 20 else (xpos(end)+24 if start == 0 else xpos(start)-24)
+        parts.append(label(pos, top+22, str(width), 19, '#ffffff' if width >= 20 else color, 600))
+    for t in sorted({t for _, start, end in d['spans'] for t in (start, end)}):
+        if t not in (0, d['wall']):
+            parts.append(segment((xpos(t), 81), (xpos(t), 339), '#94a3b8', 1, True))
+        parts.append(label(xpos(t), 366, str(t), 17))
+    parts.append(label(330, 410, '横轴为相对时刻 · 条形标注持续时间（毫秒）', 18))
+    return svg(title, 437, parts)
+
+
+def pac_failure(d):
+    return optimization_chart('同一失败事件，精确概率与通用上界相差多远',
+        '横轴为训练样本数 · 纵轴为失败概率', [(n, str(n)) for n in (1, 11, 21, 31, 42, 48)],
+        [0, 0.25, 0.5, 0.75, 1],
+        [('本例精确值', [(n, f) for n, f, _ in d['bound_curve']], 'line'),
+         ('可实现情形上界', [(n, b) for n, _, b in d['bound_curve']], 'dash')])
+
+
+def label_patterns(d):
+    title = '在同一组三个点上，哪种标记画不出来？'
+    parts = [label(330, 34, title, 22, weight=650)]
+    for x, text in [(130, '三点标记'), (332, '向右阈值'), (524, '单区间')]:
+        parts.append(label(x, 78, text, 19, '#475569', 600))
+    for i, word in enumerate(sorted(d['words'](len(d['points'])))):
+        y = 114 + i*43
+        for j, bit in enumerate(word):
+            x = 86+j*44
+            parts.extend([rect(x-17, y-17, 34, 34, '#2563eb' if bit == '1' else '#e2e8f0'),
+                          label(x, y+6, bit, 18, '#ffffff' if bit == '1' else '#475569', 600)])
+        for x, patterns in [(332, d['th']), (524, d['iv'])]:
+            allowed = word in patterns
+            parts.extend([rect(x-70, y-17, 140, 34, '#ccfbf1' if allowed else '#ffedd5'),
+                          label(x, y+6, '可实现' if allowed else '缺失', 17,
+                                '#0f766e' if allowed else '#b45309', 600)])
+    parts.append(label(330, 469, '按光强递增排列 · 蓝色 1 表示报警，灰色 0 表示不报警', 17))
+    return svg(title, 490, parts)
+
+
+def shrinkage_risk(d):
+    ticks = [(r, f'{r:.2f}') for r, *_ in d['rows']]
+    return optimization_chart('照抄训练读数时，新测量的误差反而上升',
+        '横轴为档位差异保留比例 · 纵轴为期望均方误差', ticks, [0, 0.5, 1, 1.5, 2, 2.5],
+        [('训练读数', [(r, train) for r, _, _, _, _, train in d['rows']], 'steps'),
+         ('独立新读数', [(r, test) for r, _, _, _, test, _ in d['rows']], 'steps')])
+
+
+def selection_probability(d):
+    return optimization_chart('候选越多，越容易挑到一次低错误率',
+        '横轴为候选数 · 纵轴为至少一个候选错不超过五次的概率',
+        [(k, str(k)) for k in (1, 10, 20, 40, 60, 80, 100)], [0, 0.25, 0.5, 0.75, 1],
+        [('独立候选', [(k, p) for k, p, _ in d['curve']], 'line'),
+         ('并集上界', [(k, p) for k, _, p in d['curve']], 'dash')])
+
+
+def sign_capacity(d):
+    title = '当光强读数重复时，拟合随机符号的能力怎样变？'
+    parts = [label(330, 35, title, 21, weight=650)]
+    for j, name in enumerate(['四档互异', '两档各两次', '同一档四次']):
+        parts.append(label(264+j*147, 79, name, 17, '#475569', 600))
+    for i, name in enumerate(['常数', '向右阈值', '单区间', '任意函数']):
+        y = 125+65*i
+        parts.append(label(98, y+6, name, 18))
+        for j, row in enumerate(d['table']):
+            x = 264+j*147
+            parts.extend([rect(x-62, y-23, 124, 46, '#e2e8f0'),
+                          rect(x-62, y-23, 124*row[i], 46, '#99f6e4'),
+                          label(x, y+6, f'{row[i]:g}', 18, '#134e4a', 650)])
+    parts.append(label(330, 387, '色条表示经验拉德马赫复杂度 · 满格为 1', 17))
+    return svg(title, 410, parts)
+
+
+def causal_edge(start, end, color='#475569'):
+    # 箭头顶点停在目标节点边缘。
+    x, y = end
+    dx, dy = x-start[0], y-start[1]
+    length = (dx*dx + dy*dy)**0.5
+    dx, dy = dx/length, dy/length
+    return [segment(start, end, color, 3)] + [
+        segment((x-10*dx+s*5*dy, y-10*dy-s*5*dx), end, color, 3)
+        for s in (-1, 1)]
+
+
+def retrieval_groups(d):
+    title = '观察时题目不同，干预时题目相同'
+    parts = [label(330, 39, title, 23, weight=650),
+             label(280, 83, '难题占比', 19, '#b45309', 600),
+             label(518, 83, '正确率', 19, '#0f766e', 600)]
+    for j, (name, hard, rate) in enumerate(d['groups']):
+        y = 112 + 57*j
+        parts.append(label(82, y+18, name, 19))
+        for x, val, color in [(174, hard, '#b45309'), (412, rate, '#0f766e')]:
+            parts.extend([rect(x, y, 150, 22, '#e2e8f0'),
+                          rect(x, y, 150*val, 22, color),
+                          label(x+182, y+18, f'{val:.0%}', 19, color, 600)])
+    parts.append(segment((30, 208), (630, 208), '#cbd5e1'))
+    diagram = []
+    for x, mode in [(175, '观察'), (485, '指定')]:
+        diagram += [label(x, 82, mode, 19, weight=600),
+                    rect(x-50, 96, 100, 38, '#fef3c7'), label(x, 122, '难度 D'),
+                    rect(x-141, 180, 100, 38, '#dbeafe'), label(x-91, 206, '检索 A'),
+                    rect(x+41, 180, 100, 38, '#ccfbf1'), label(x+91, 206, '答案 Y')]
+        diagram += causal_edge((x+23, 135), (x+78, 178))
+        diagram += causal_edge((x-40, 199), (x+39, 199), '#0f766e')
+        if mode == '观察':
+            diagram += causal_edge((x-23, 135), (x-78, 178))
+        else:
+            diagram.append(label(x-65, 163, '切断', 17, '#b45309'))
+    return svg(title, 522, [parts[0], *diagram, '<g transform="translate(0 185)">',
+                            *parts[1:], '</g>'])
+
+
+def evidence_mixture(d):
+    title = '前门公式 · 两种动作共用一对证据效果'
+    parts = [label(330, 39, title, 23, weight=650)]
+    for a in (0, 1):
+        x = 178 + 304*a
+        parts.append(label(x, 84, f'指定 A = {a}', 21, weight=600))
+        for m, color in enumerate(('#1d4ed8', '#0f766e')):
+            y = 103 + m*74
+            w, rate = d['q'][a][m], d['g'][m]
+            parts.extend([rect(x-133, y, 266, 56, '#dbeafe' if not m else '#ccfbf1'),
+                          label(x, y+35, f'M={m}    {w} × {rate} = {w*rate}', 20, color, 600)])
+        parts.append(label(x, 274, f"两支相加   {d['front'][a]}", 21, weight=650))
+    parts.append(label(330, 323, '每支贡献 = 证据状态的概率 × 固定该状态的正确率', 18))
+    diagram = [rect(250, 68, 160, 40, '#fef3c7'),
+               label(330, 95, '难度 D（隐藏）', 19, '#92400e')]
+    for x, name in [(103, '检索 A'), (330, '证据 M'), (557, '答案 Y')]:
+        diagram.extend([rect(x-64, 156, 128, 42, '#dbeafe'), label(x, 184, name)])
+    for sign in (-1, 1):
+        diagram += causal_edge((330+sign*80, 89), (330+sign*225, 154), '#b45309')
+    diagram += causal_edge((169, 177), (264, 177), '#0f766e')
+    diagram += causal_edge((396, 177), (491, 177), '#0f766e')
+    return svg(title, 504, [parts[0], *diagram, '<g transform="translate(0 156)">',
+                            *parts[1:], '</g>'])
+
+
+def outcome_pairs(d):
+    title = '同样的边际正确率，可以有不同的配对'
+    parts = [label(330, 39, title, 23, weight=650)]
+    for j, (name, color) in enumerate(zip(('都错', '挽回', '受损', '都对'),
+                                         ('#cbd5e1', '#0f766e', '#c2410c', '#2563eb'))):
+        x = 88 + j*144
+        parts.extend([rect(x, 70, 22, 22, color), label(x+55, 88, name)])
+        for i, (k, row) in enumerate(d['tables']):
+            y = 123 + i*68
+            for col in range(sum(row[:j]), sum(row[:j+1])):
+                parts.append(rect(124+col*40, y, 34, 36, color))
+            if j == 0:
+                parts.extend([label(65, y+25, f'重叠 {k}'),
+                              label(583, y+25, f'挽回 {row[1]} 份', 18, '#0f766e', 600)])
+    parts.append(label(330, 338, '每行代表十份等概率背景 · 绿色与橙色之差保持不变', 18))
+    return svg(title, 365, parts)
+
+
+def equivalent_graphs(d):
+    title = '同一张观察表，三种方向'
+    parts = [label(330, 39, title, 23, weight=650)]
+    for x, name in [(180, '候选图'), (385, '关闭'), (490, '开启'), (592, '差值')]:
+        parts.append(label(x, 85, name, 20, weight=600))
+    for i, (graph, off, on) in enumerate(d['predictions']):
+        y = 105 + i*68
+        parts.append(rect(22, y, 616, 55, '#ccfbf1' if off != on else '#e2e8f0'))
+        parts.append(label(180, y+35, graph.replace(' ', '   '), 24, weight=650))
+        for x, val in zip((385, 490, 592), (off, on, on-off)):
+            parts.append(label(x, y+35, str(val), 21, '#0f766e' if on != off else '#334155', 600))
+    parts.append(label(330, 341, '各行按自己的图指定 A，再计算答对的概率', 18))
+    return svg(title, 369, parts)
+
+
+def observation_blocks(d):
+    title = '每多看一位，哪些路径就能分开？'
+    parts = [label(330, 36, title, 23, weight=650)]
+    for j, path in enumerate(d['paths']):
+        parts.append(label(138+j*59, 85, path, 18, '#475569', 600))
+    parts.append(label(616, 85, '事件数', 16))
+    for k, blocks, count in d['stages']:
+        y = 109 + 69*k
+        parts.append(label(54, y+30, f'前 {k} 位', 18))
+        parts.append(label(616, y+30, str(count), 19, '#1e40af', 650))
+        for i, block in enumerate(blocks):
+            x = 110 + 59*d['paths'].index(min(block))
+            w = 59*len(block)-4
+            color = '#ccfbf1' if i % 2 == 0 else '#dbeafe'
+            parts.extend([rect(x, y, w, 48, color),
+                          label(x+w/2, y+30, min(block)[:k]+'·'*(3-k), 18, '#1e3a5f', 600)])
+    parts.append(label(330, 408, '同一块里的路径有相同的可见前缀，圆点表示尚未记录的位', 17))
+    return svg(title, 435, parts)
+
+
+def level_staircase(d):
+    title = '把高度等分为四层，横轴上的宽度并不相等'
+    parts = [label(330, 35, title, 22, weight=650)]
+    x = lambda v: round(76+525*v, 2)
+    y = lambda v: round(366-289*v, 2)
+    for j in range(5):
+        v = j/4
+        parts += [segment((x(0), y(v)), (x(1), y(v)), '#cbd5e1'),
+                  label(38, y(v)+6, f'{v:g}', 16)]
+    for a, b, h in d['staircase'](4):
+        if h:
+            parts.append(rect(x(a), y(h), x(b)-x(a), y(0)-y(h), '#ccfbf1'))
+        parts.extend([segment((x(a), y(0)), (x(a), y(h)), '#64748b', 1, True),
+                      segment((x(a), y(h)), (x(b), y(h)), '#0f766e', 4),
+                      label(x(a), 393, f'{a:.3f}'.rstrip('0').rstrip('.'), 16)])
+    parts += [label(x(1), 393, '1', 16), label(194, 111, '蓝线为平方函数', 18, '#2563eb', 600),
+              label(194, 143, '绿线为向下取整的高度', 18, '#0f766e', 600)]
+    curve = ' '.join(f'{x(i/100)},{y((i/100)**2)}' for i in range(101))
+    parts.append(f'<polyline points="{curve}" fill="none" stroke="#2563eb" stroke-width="3"/>')
+    parts.append(label(330, 435, f'绿色矩形总面积 {d["area"](4):.6f}，曲线下面积为 1/3', 18))
+    return svg(title, 462, parts)
+
+
+def cost_distribution(d):
+    title = '把八条路径的概率汇到四个成本值上'
+    parts = [label(330, 36, title, 23, weight=650)]
+    for x, name in [(64, '成本'), (215, '路径与概率'), (484, '合并后的概率')]:
+        parts.append(label(x, 83, name, 18, '#475569', 600))
+    for i, (value, mass) in enumerate(sorted(d['law'].items())):
+        y = 137+i*79
+        parts.append(label(64, y+5, str(value), 22, '#1e40af', 650))
+        for j, path in enumerate(x for x in d['paths'] if d['cost'](x) == value):
+            parts.append(label(215, y-9+27*j, f"{path}    {d['q'][path]}", 18))
+        parts.extend([rect(342, y-19, 202, 38, '#e2e8f0'),
+                      rect(342, y-19, float(404*mass), 38, '#99f6e4'),
+                      label(592, y+6, str(mass), 18, '#134e4a', 600)])
+    parts.append(label(330, 441, '同一行的两条路径有相同成本，右侧满格代表概率 1/2', 17))
+    return svg(title, 468, parts)
+
+
+def coverage_variance(d):
+    return optimization_chart('旧策略越少检索，单次估计的波动有多大？',
+        '横轴每格将旧检索率减半，目标检索率固定为 3/4',
+        [(i, f'1/{m}') for i, (m, _) in enumerate(d['rows'])],
+        [0, 50, 100, 150, 200, 250],
+        [('加权成本的方差', [(i, v) for i, (_, v) in enumerate(d['rows'])], 'steps')])
+
+
 def main(check):
     for slug, title, draw in [('number-systems', '数系与数值表示', layout),
                               ('sets-and-logic', '集合与逻辑', mask_grid),
@@ -1219,6 +1885,82 @@ def main(check):
                               ('spectral-graph-theory', '谱图理论', fiedler_split),
                               ('graph-neural-networks', '图神经网络', graph_messages),
                               ('random-graphs', '随机图', group_selection),
+                              ('normed-spaces', '赋范空间', tent_norms),
+                              ('hilbert-spaces', '希尔伯特空间', residual_plot),
+                              ('kernel-methods', '核方法', ridge_curves),
+                              ('loss-functions', '损失函数', reduction_gradients),
+                              ('activation-functions', '激活函数', gate_slopes),
+                              ('normalization-techniques', '归一化方法', batch_dependence),
+                              ('sampling-methods', '采样方法', proposal_error),
+                              ('linear-models', '线性模型', model_trace),
+                              ('neural-networks', '神经网络', model_trace),
+                              ('probabilistic-models', '概率模型', model_trace),
+                              ('rnn-and-lstm', 'RNN 与 LSTM', model_trace),
+                              ('transformer-architecture', 'Transformer 架构', model_trace),
+                              ('reinforcement-learning', '强化学习', model_trace),
+                              ('generative-models', '生成模型', model_trace),
+                              ('convolutional-networks', '卷积与卷积神经网络', model_trace),
+                              ('tokenization', '分词原理', model_trace),
+                              ('embedding-space', '嵌入空间', model_trace),
+                              ('positional-encoding', '位置编码', model_trace),
+                              ('language-model-probability', '语言模型的概率基础', model_trace),
+                              ('training-at-scale', '大规模训练', model_trace),
+                              ('fine-tuning', '微调原理', model_trace),
+                              ('scaling-laws', '规模定律', model_trace),
+                              ('efficient-inference', '高效注意力与推理', model_trace),
+                              ('expert-routing', '混合专家与路由', model_trace),
+                              ('quantization-and-distillation', '量化与蒸馏', model_trace),
+                              ('retrieval-and-rag', '检索与 RAG', model_trace),
+                              ('serving-tradeoffs', '推理服务与系统权衡', model_trace),
+                              ('data-formats', '数据格式标准', supervision_map),
+                              ('jsonl-generation', '生成 JSONL', jsonl_shards),
+                              ('data-quality', '质量检查', quality_recall),
+                              ('dataset-assembly', '数据集组装', packing_layout),
+                              ('contamination-audit', '污染与去重审计', prompt_overlap),
+                              ('data-governance', '文档与治理', lineage_graph),
+                              ('data-mixtures', '数据混合比例优化', mixture_chart),
+                              ('capability-benchmarks', '能力基准', benchmark_mix),
+                              ('calibration-and-uncertainty', '校准与不确定性', reliability_bins),
+                              ('robustness-and-distribution-shift', '鲁棒性与分布偏移', shift_risks),
+                              ('error-analysis-and-ablations', '误差分析与消融实验', ablation_lines),
+                              ('online-experimentation-and-ab-testing', '在线实验与 A/B 测试', timeout_precision),
+                              ('instruction-tuning', '指令微调与监督微调', model_trace),
+                              ('preference-optimization', '偏好优化、RLHF 与 DPO', model_trace),
+                              ('safety-evaluations', '红队测试与安全评估', model_trace),
+                              ('policy-and-guardrails', '策略与防护机制', model_trace),
+                              ('human-review-and-monitoring', '人工参与与监控', model_trace),
+                              ('data-versioning-and-lineage', '数据版本与血缘', lineage_map),
+                              ('experiment-tracking-and-reproducibility', '实验追踪与可复现性', paired_validation),
+                              ('feature-stores-and-data-contracts', '特征库与数据契约', feature_timeline),
+                              ('model-serving-and-inference-optimization', '模型服务与推理优化', serving_tail),
+                              ('monitoring-drift-and-retraining', '监控、漂移与再训练', drift_windows),
+                              ('llm-evaluation-and-observability', '大模型评估、可观测性与防护', request_spans),
+                              ('fourier-series', '傅里叶级数', switch_peaks),
+                              ('fourier-transform', '傅里叶变换', pulse_spectra),
+                              ('dft-and-fft', '离散傅里叶变换与 FFT', observation_window),
+                              ('convolution-theorem', '卷积定理', folded_tail),
+                              ('wavelets', '小波', haar_recovery),
+                              ('structural-causal-models', '结构因果模型', retrieval_groups),
+                              ('do-calculus', '干预演算', evidence_mixture),
+                              ('counterfactuals', '反事实', outcome_pairs),
+                              ('causal-discovery', '因果发现', equivalent_graphs),
+                              ('nash-equilibria', '纳什均衡', model_trace),
+                              ('minimax-theorem', '极小极大定理', model_trace),
+                              ('multi-agent-systems', '多智能体系统', model_trace),
+                              ('adversarial-game-theory', '对抗博弈论', model_trace),
+                              ('pac-learning', 'PAC 学习', pac_failure),
+                              ('vc-dimension', 'VC 维', label_patterns),
+                              ('bias-variance-tradeoff', '偏差与方差的权衡', shrinkage_risk),
+                              ('generalization-bounds', '泛化界', selection_probability),
+                              ('rademacher-complexity', '拉德马赫复杂度', sign_capacity),
+                              ('manifolds', '流形', model_trace),
+                              ('riemannian-geometry', '黎曼几何', model_trace),
+                              ('geodesics', '测地线', model_trace),
+                              ('optimization-on-manifolds', '流形上的优化', model_trace),
+                              ('sigma-algebras', 'σ 代数', observation_blocks),
+                              ('lebesgue-integration', '勒贝格积分', level_staircase),
+                              ('probability-measure-spaces', '概率测度空间', cost_distribution),
+                              ('radon-nikodym-theorem', '拉东–尼科迪姆定理', coverage_variance),
                               ('attention', '注意力机制的数学原理', heatmap)]:
         nb, env = notebook(slug, title)
         if check:

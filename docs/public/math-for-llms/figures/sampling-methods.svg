@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 443" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>多抽一些丙，估计原概率能准多少？</title>
+<rect x="0" y="0" width="660" height="443" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">多抽一些丙，估计原概率能准多少？</text>
+<line x1="82.0" y1="344.0" x2="615.0" y2="344.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="350.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<line x1="82.0" y1="296.4" x2="615.0" y2="296.4" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="302.4" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.01</text>
+<line x1="82.0" y1="248.8" x2="615.0" y2="248.8" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="254.8" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.02</text>
+<line x1="82.0" y1="201.2" x2="615.0" y2="201.2" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="207.2" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.03</text>
+<line x1="82.0" y1="153.6" x2="615.0" y2="153.6" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="159.6" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.04</text>
+<line x1="82.0" y1="106.0" x2="615.0" y2="106.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="112.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.05</text>
+<text x="82.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<text x="188.6" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.2</text>
+<text x="295.2" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.4</text>
+<text x="401.8" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.6</text>
+<text x="508.4" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0.8</text>
+<text x="615.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1</text>
+<line x1="88" y1="70" x2="124" y2="70" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="210" y="76" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">重要性采样</text>
+<line x1="108.65" y1="136.52" x2="135.3" y2="201.2" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="135.3" y1="201.2" x2="161.95" y2="230.69" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="161.95" y1="230.69" x2="188.6" y2="248.8" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="188.6" y1="248.8" x2="215.25" y2="261.55" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="215.25" y1="261.55" x2="241.9" y2="271.29" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="241.9" y1="271.29" x2="268.55" y2="279.13" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="268.55" y1="279.13" x2="295.2" y2="285.7" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="295.2" y1="285.7" x2="321.85" y2="291.38" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="321.85" y1="291.38" x2="348.5" y2="296.4" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="348.5" y1="296.4" x2="375.15" y2="300.94" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="375.15" y1="300.94" x2="401.8" y2="305.13" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="401.8" y1="305.13" x2="428.45" y2="309.07" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="428.45" y1="309.07" x2="455.1" y2="312.84" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="455.1" y1="312.84" x2="481.75" y2="316.52" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="481.75" y1="316.52" x2="508.4" y2="320.2" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="508.4" y1="320.2" x2="535.05" y2="324.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="535.05" y1="324.0" x2="561.7" y2="328.13" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="561.7" y1="328.13" x2="588.35" y2="333.08" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="108.65" cy="136.52" r="6" fill="#2563eb"/>
+<circle cx="135.3" cy="201.2" r="6" fill="#2563eb"/>
+<circle cx="161.95" cy="230.69" r="6" fill="#2563eb"/>
+<circle cx="188.6" cy="248.8" r="6" fill="#2563eb"/>
+<circle cx="215.25" cy="261.55" r="6" fill="#2563eb"/>
+<circle cx="241.9" cy="271.29" r="6" fill="#2563eb"/>
+<circle cx="268.55" cy="279.13" r="6" fill="#2563eb"/>
+<circle cx="295.2" cy="285.7" r="6" fill="#2563eb"/>
+<circle cx="321.85" cy="291.38" r="6" fill="#2563eb"/>
+<circle cx="348.5" cy="296.4" r="6" fill="#2563eb"/>
+<circle cx="375.15" cy="300.94" r="6" fill="#2563eb"/>
+<circle cx="401.8" cy="305.13" r="6" fill="#2563eb"/>
+<circle cx="428.45" cy="309.07" r="6" fill="#2563eb"/>
+<circle cx="455.1" cy="312.84" r="6" fill="#2563eb"/>
+<circle cx="481.75" cy="316.52" r="6" fill="#2563eb"/>
+<circle cx="508.4" cy="320.2" r="6" fill="#2563eb"/>
+<circle cx="535.05" cy="324.0" r="6" fill="#2563eb"/>
+<circle cx="561.7" cy="328.13" r="6" fill="#2563eb"/>
+<circle cx="588.35" cy="333.08" r="6" fill="#2563eb"/>
+<line x1="374" y1="70" x2="410" y2="70" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="496" y="76" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">直接采样</text>
+<line x1="82.0" y1="201.2" x2="615.0" y2="201.2" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="330" y="418" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">横轴为提议丙的概率 · 纵轴为抽取一百次的理论标准误</text>
+</svg>

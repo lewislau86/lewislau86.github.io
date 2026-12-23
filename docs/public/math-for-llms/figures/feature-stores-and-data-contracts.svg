@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 443" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>第几分钟才能看到剩余次数变化？</title>
+<rect x="0" y="0" width="660" height="443" rx="7" fill="#f8fafc"/>
+<text x="330" y="36" fill="#1e293b" font-size="23" font-weight="650" text-anchor="middle">第几分钟才能看到剩余次数变化？</text>
+<line x1="82.0" y1="344.0" x2="615.0" y2="344.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="350.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<line x1="82.0" y1="225.0" x2="615.0" y2="225.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="231.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">1</text>
+<line x1="82.0" y1="106.0" x2="615.0" y2="106.0" stroke="#dbe3ed" stroke-width="2" stroke-linecap="round"/>
+<text x="41" y="112.0" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">2</text>
+<text x="82.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">0</text>
+<text x="148.62" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">2</text>
+<text x="215.25" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">4</text>
+<text x="281.88" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">6</text>
+<text x="348.5" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">8</text>
+<text x="415.12" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">10</text>
+<text x="481.75" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">12</text>
+<text x="548.38" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">14</text>
+<text x="615.0" y="376" fill="#1e293b" font-size="17" font-weight="500" text-anchor="middle">16</text>
+<line x1="88" y1="70" x2="124" y2="70" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<text x="210" y="76" fill="#2563eb" font-size="19" font-weight="600" text-anchor="middle">当时可见</text>
+<line x1="82.0" y1="106.0" x2="115.31" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="115.31" y1="106.0" x2="115.31" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="115.31" y1="106.0" x2="148.62" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="148.62" y1="106.0" x2="148.62" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="148.62" y1="106.0" x2="181.94" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="181.94" y1="106.0" x2="181.94" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="181.94" y1="106.0" x2="215.25" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="215.25" y1="106.0" x2="215.25" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="215.25" y1="106.0" x2="248.56" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="248.56" y1="106.0" x2="248.56" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="248.56" y1="106.0" x2="281.88" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="281.88" y1="106.0" x2="281.88" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="281.88" y1="106.0" x2="315.19" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="315.19" y1="106.0" x2="315.19" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="315.19" y1="106.0" x2="348.5" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="348.5" y1="106.0" x2="348.5" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="348.5" y1="106.0" x2="381.81" y2="106.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="381.81" y1="106.0" x2="381.81" y2="225.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="381.81" y1="225.0" x2="415.12" y2="225.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="415.12" y1="225.0" x2="415.12" y2="225.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="415.12" y1="225.0" x2="448.44" y2="225.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="448.44" y1="225.0" x2="448.44" y2="225.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="448.44" y1="225.0" x2="481.75" y2="225.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="481.75" y1="225.0" x2="481.75" y2="225.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="481.75" y1="225.0" x2="515.06" y2="225.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="515.06" y1="225.0" x2="515.06" y2="344.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="515.06" y1="344.0" x2="548.38" y2="344.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="548.38" y1="344.0" x2="548.38" y2="344.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="548.38" y1="344.0" x2="581.69" y2="344.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="581.69" y1="344.0" x2="581.69" y2="344.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="581.69" y1="344.0" x2="615.0" y2="344.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="615.0" y1="344.0" x2="615.0" y2="344.0" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+<line x1="374" y1="70" x2="410" y2="70" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="496" y="76" fill="#b45309" font-size="19" font-weight="600" text-anchor="middle">事后回看</text>
+<line x1="82.0" y1="106.0" x2="115.31" y2="106.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="115.31" y1="106.0" x2="115.31" y2="106.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="115.31" y1="106.0" x2="148.62" y2="106.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="148.62" y1="106.0" x2="148.62" y2="106.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="148.62" y1="106.0" x2="181.94" y2="106.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="181.94" y1="106.0" x2="181.94" y2="106.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="181.94" y1="106.0" x2="215.25" y2="106.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="215.25" y1="106.0" x2="215.25" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="215.25" y1="225.0" x2="248.56" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="248.56" y1="225.0" x2="248.56" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="248.56" y1="225.0" x2="281.88" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="281.88" y1="225.0" x2="281.88" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="281.88" y1="225.0" x2="315.19" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="315.19" y1="225.0" x2="315.19" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="315.19" y1="225.0" x2="348.5" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="348.5" y1="225.0" x2="348.5" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="348.5" y1="225.0" x2="381.81" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="381.81" y1="225.0" x2="381.81" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="381.81" y1="225.0" x2="415.12" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="415.12" y1="225.0" x2="415.12" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="415.12" y1="225.0" x2="448.44" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="448.44" y1="225.0" x2="448.44" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="448.44" y1="225.0" x2="481.75" y2="225.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="481.75" y1="225.0" x2="481.75" y2="344.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="481.75" y1="344.0" x2="515.06" y2="344.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="515.06" y1="344.0" x2="515.06" y2="344.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="515.06" y1="344.0" x2="548.38" y2="344.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="548.38" y1="344.0" x2="548.38" y2="344.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="548.38" y1="344.0" x2="581.69" y2="344.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="581.69" y1="344.0" x2="581.69" y2="344.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="581.69" y1="344.0" x2="615.0" y2="344.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="615.0" y1="344.0" x2="615.0" y2="344.0" stroke="#b45309" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 5"/>
+<text x="330" y="418" fill="#1e293b" font-size="18" font-weight="500" text-anchor="middle">横轴为请求时刻（分钟） · 纵轴为剩余次数</text>
+</svg>
