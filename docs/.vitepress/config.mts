@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import * as sfc from 'vue/compiler-sfc'
 import { servePython, copyPython } from './notebook-runtime'
 import mathSidebar from './math-for-llms-sidebar.json'
 import tinyllmSidebar from './tinyllm-sidebar.json'
@@ -15,15 +16,58 @@ import ontologySidebar from './ontology-sidebar.json'
 import ggufSidebar from './gguf-quant-internals-sidebar.json'
 import strataInferenceSidebar from './strata-inference-sidebar.json'
 
+// plugin-vue 会为热更新保留每个页面的描述符。生产构建只需在当前
+// Markdown 页编译期间保留模板语法树，下一轮 SSR 会重新解析页面。
+const templates = new Map<string, NonNullable<sfc.SFCDescriptor['template']>>()
+
 export default defineConfig({
   lang: 'zh-CN',
   title: 'Lewis 的知识库',
   description: '按主题整理技术研究、项目文档与学习笔记。',
   base: '/',
   srcExclude: ['public/**'],
-  buildConcurrency: 12,
+  buildConcurrency: 4,
+  vue: process.env.NODE_ENV === 'production' ? {
+    compiler: {
+      ...sfc,
+      parse(source, options) {
+        const result = sfc.parse(source, options)
+        const { filename, template } = result.descriptor
+        if (filename.endsWith('.md') && template) templates.set(filename, template)
+        return result
+      },
+    },
+  } : undefined,
   vite: {
-    plugins: [servePython],
+    plugins: [
+      servePython,
+      {
+        name: 'release-compiled-pages',
+        apply: 'build',
+        enforce: 'post',
+        transform(_, id) {
+          const template = templates.get(id)
+          if (!template) return
+          delete template.ast
+          templates.delete(id)
+        },
+        buildEnd() {
+          templates.clear()
+          sfc.parseCache.clear()
+        },
+        writeBundle: {
+          order: 'post',
+          sequential: true,
+          handler(_, bundle) {
+            // VitePress 在渲染 HTML 时仍持有两份打包结果。写盘后释放
+            // Rollup 的模块源码 getter，保留路由预加载所需的 moduleIds 和 imports。
+            for (const chunk of Object.values(bundle)) {
+              if (chunk.type === 'chunk') chunk.modules = {}
+            }
+          },
+        },
+      },
+    ],
     optimizeDeps: {
       include: ['@waline/client', '@jupyter-kit/vue', '@jupyter-kit/editor-codemirror', '@codemirror/lang-python', '@codemirror/view'],
     },
