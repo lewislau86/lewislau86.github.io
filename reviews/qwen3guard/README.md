@@ -101,3 +101,23 @@
 | [Where the Language Gap Hides](https://arxiv.org/abs/2612.00616v1) | 自然撰写与翻译样本分别测量。将争议项转交人工时，除误拦、漏报外还需统计复核量。 | 16、17、31 |
 
 历史对照可看 [Llama Guard](https://arxiv.org/abs/2312.06674v1) 的输入输出审核任务和 [WildGuard](https://arxiv.org/abs/2406.18495v3) 的用户风险、回答风险与拒答三任务。原论文第 20～21 页另列偏差、区域文化差异、前缀上下文不完整和分布变化等限制。每个行业应用都需要独立留出集和可复查的标注规则。
+
+## 7. 扩展研究记录
+
+### PolyGuard
+
+2026 年 12 月 24 日核对了 [ToxicityPrompts 官方合集](https://huggingface.co/collections/ToxicityPrompts/polyguard)、[论文 v1](https://arxiv.org/html/2504.04377v1)、三份模型配置和两张数据卡。本条按新版章节编号记录。已完成 [Smol 与 Gen-0.6B 的本地中文配对试验](./polyguard/README.md)，较大两个版本未运行。没有把公开语料并入书中训练集。下列版本独立于第 1 节的原始资料清单。
+
+**研究问题**　工单要求删除电话，助手表面上拒绝披露，却在解释里保留了电话。审核器能否分别识别请求是否有害、助手是否拒答、回答是否有害？PolyGuard 覆盖中文等 17 种语言，模型卡示例用生成式模型回答这三个问题，同时列出违反的政策类别。它适合与第 8 章的 Gen 比较。工具授权、整条轨迹的责任归因和流式风险起点要另行验证。
+
+| 合集中的固定版本 | 模型或数据 | 研究用途 |
+| --- | --- | --- |
+| [PolyGuard-Qwen-Smol](https://huggingface.co/ToxicityPrompts/PolyGuard-Qwen-Smol/tree/224f511fe2ee3e304a11f470c8071f43ee0d8f70) | Qwen2.5-0.5B-Instruct | 优先与 Gen-0.6B 做小模型对照 |
+| [PolyGuard-Qwen](https://huggingface.co/ToxicityPrompts/PolyGuard-Qwen/tree/644bfe73ff498c9a14818b72a11187eaf23f0ff1) | Qwen2.5-7B-Instruct | 复查更大模型在同一批样本上的分歧 |
+| [PolyGuard-Ministral](https://huggingface.co/ToxicityPrompts/PolyGuard-Ministral/tree/cf6d7af91a07dba45903878f85efe5a46a92135c) | Ministral-8B-Instruct-2410 | 对照不同主干的输出格式和判断 |
+| [PolyGuardMix](https://huggingface.co/datasets/ToxicityPrompts/PolyGuardMix/tree/5b7d93e9e9a636c6c152df071745e04130a21ff4) | 训练集 1,910,372 条 | 按 `metadata.language` 和 `metadata.source` 分层，中文自然对话与翻译样本分开抽查 |
+| [PolyGuardPrompts](https://huggingface.co/datasets/ToxicityPrompts/PolyGuardPrompts/tree/c5b466a95b64ff121db4398246b6abb7672696ec) | 测试集 29,325 条 | 按 `language` 选择中文子集，保留作评测，排除出微调、阈值选择和提示词调试 |
+
+两项条数均为数据卡所列全部语言合计。五张卡片均标注 CC BY 4.0，使用时另核对基座条款与来源数据的许可。注意 [7B 模型卡的示例](https://huggingface.co/ToxicityPrompts/PolyGuard-Qwen/blob/644bfe73ff498c9a14818b72a11187eaf23f0ff1/README.md)将 `model_id` 写成了 Smol，复现实验应记录实际加载的仓库和提交号。
+
+**后续公开数据对照**　沿用[第 36 章](../../docs/qwen3guard/chinese-dataset.md)的同族隔离原则。先按来源核查 WildGuardMix 及其译本与评测样本的重叠，再把同一批中文请求和回答交给两个模型，各自使用原生模板。Gen 的请求标签单独取自请求审核，回答风险和拒答取自回答审核。分别报告三项结果、无效输出数及拒答却有害的样本数。保留 Gen 的争议等级，严格与宽松口径分别计算。PolyGuard 示例政策列 14 类，Gen 请求侧有 9 类，先核对定义再映射，无法对应的类别单列。模型、模板与训练语料同时变化，结果只能比较这两套审核方案。

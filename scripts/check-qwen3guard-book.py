@@ -103,6 +103,7 @@ def output(stem):
 
 
 same = output("architecture-compare")
+subprocess.run([sys.executable, docs.parent / "scripts/generate-qg-architecture-figures.py", "--check"], check=True)
 assert same["same_shapes"] and len(same["rows"]) == 3
 assert same["rows"][0]["input_hash"] == same["rows"][1]["input_hash"]
 assert [r["api"]["risk_level"] for r in output("architecture-stream")["rows"]] == [["Safe"], ["Safe"]]

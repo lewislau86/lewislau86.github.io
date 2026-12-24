@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 705" font-family="system-ui,PingFang SC,sans-serif" role="img"><title>Gen 如何写出第一行审核结果</title>
+<rect x="0" y="0" width="800" height="705" rx="11" fill="#f8fafc"/>
+<text x="28" y="41" fill="#142b45" font-size="24" font-weight="700" text-anchor="start">Gen 如何写出第一行审核结果</text>
+<text x="28" y="74" fill="#475569" font-size="18" font-weight="500" text-anchor="start">工单 A17    /    第一轮使用完整提示，后续轮次接着已生成的编号预测。</text>
+<rect x="30" y="100" width="658" height="54" rx="11" fill="#d6f5ed"/>
+<text x="51" y="134" fill="#0f766e" font-size="18" font-weight="700" text-anchor="start">审核模板与分词器</text>
+<text x="664" y="134" fill="#142b45" font-size="18" font-weight="500" text-anchor="end">政策、任务、计划 → 426 个编号</text>
+<path d="M358 160v16m-5 -5l5 5 5 -5" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="184" width="658" height="54" rx="11" fill="#e7edf6"/>
+<text x="51" y="218" fill="#142b45" font-size="18" font-weight="700" text-anchor="start">embed_tokens</text>
+<text x="664" y="218" fill="#142b45" font-size="18" font-weight="500" text-anchor="end">首次嵌入    [1, 426, 1024]</text>
+<path d="M358 244v16m-5 -5l5 5 5 -5" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="268" width="658" height="146" rx="11" fill="#e5edff"/>
+<text x="51" y="300" fill="#1d4ed8" font-size="20" font-weight="700" text-anchor="start">Qwen3DecoderLayer  ×  28</text>
+<text x="51" y="345" fill="#142b45" font-size="18" font-weight="500" text-anchor="start">RMSNorm → GQA（Q、K 使用 RoPE）→ 残差相加</text>
+<text x="51" y="385" fill="#142b45" font-size="18" font-weight="500" text-anchor="start">RMSNorm → SwiGLU（中间宽度 3,072）→ 残差相加</text>
+<path d="M358 420v16m-5 -5l5 5 5 -5" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="444" width="658" height="54" rx="11" fill="#e7edf6"/>
+<text x="51" y="478" fill="#142b45" font-size="18" font-weight="700" text-anchor="start">末层 RMSNorm</text>
+<text x="664" y="478" fill="#142b45" font-size="18" font-weight="500" text-anchor="end">取最后一个位置    [1, 1024]</text>
+<path d="M358 504v16m-5 -5l5 5 5 -5" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="528" width="658" height="54" rx="11" fill="#d6f5ed"/>
+<text x="51" y="562" fill="#0f766e" font-size="18" font-weight="700" text-anchor="start">lm_head</text>
+<text x="664" y="562" fill="#142b45" font-size="18" font-weight="500" text-anchor="end">词表打分    [1, 151936]</text>
+<path d="M358 588v16m-5 -5l5 5 5 -5" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="612" width="658" height="54" rx="11" fill="#d6f5ed"/>
+<text x="51" y="646" fill="#0f766e" font-size="18" font-weight="700" text-anchor="start">贪心解码</text>
+<text x="664" y="646" fill="#142b45" font-size="18" font-weight="500" text-anchor="end">首个编号 73037 → Safety</text>
+<path d="M688 639 H753 V211 H690 m7 -6 l-7 6 7 6" stroke="#0f766e" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<rect x="704" y="340" width="78" height="155" rx="11" fill="#d6f5ed"/>
+<text x="743" y="373" fill="#0f766e" font-size="17" font-weight="650" text-anchor="middle">将新</text>
+<text x="743" y="403" fill="#0f766e" font-size="17" font-weight="650" text-anchor="middle">编号</text>
+<text x="743" y="433" fill="#0f766e" font-size="17" font-weight="650" text-anchor="middle">送回</text>
+<text x="743" y="463" fill="#0f766e" font-size="17" font-weight="650" text-anchor="middle">嵌入层</text>
+<text x="30" y="692" fill="#0f766e" font-size="17" font-weight="600" text-anchor="start">前三次选中的编号    73037  →  25  →  22291      拼接解码为   Safety: Safe</text>
+</svg>

@@ -123,11 +123,11 @@ Transformer、SFT 和 LoRA 的通用原理沿用 [TinyLLM](docs/tinyllm/index.md
 
 | 章节 | 研究问题与实验 | 可复查的结果 |
 | --- | --- | --- |
-| 第 7 章 · 从通用语言模型到安全审核模型 | [正文](docs/qwen3guard/guard-model.md) · 对照同规模模型的配置、模板、输出契约，区分能由权重形状验证的事实和训练报告的结论。 | 固定快照与任务差异表 |
-| 第 8 章 · Qwen3Guard-Gen 的生成式审核架构 | [正文](docs/qwen3guard/safety-labels.md) · 从首个 Safety 到完整标签序列，追踪词表投影、条件概率和解码终止。 | 三个等级的候选序列分数、校准与适用边界 |
+| 第 7 章 · 从通用语言模型到安全审核模型 | [正文](docs/qwen3guard/guard-model.md) · 并排比较三份 0.6B 快照，核算分类分支的参数差额，对照新增业务类别的三种改法。 | [架构总图](docs/public/qwen3guard/figures/guard-comparison.svg)与[模块树](docs/public/qwen3guard/outputs/architecture-dump.txt) |
+| 第 8 章 · Qwen3Guard-Gen 的生成式审核架构 | [正文](docs/qwen3guard/safety-labels.md) · 从首个 Safety 到完整标签序列，追踪词表投影、条件概率和解码终止。 | [Gen 计算路径](docs/public/qwen3guard/figures/gen-architecture.svg)、等级候选分数和九类政策边界 |
 | 第 9 章 · 安全政策、Chat Template 与标签体系 | [正文](docs/qwen3guard/chat-template.md) · 交换末条消息的角色，核对请求与回答模板、类别和 Refusal。检查省略原任务及截断时保留的字段。 | 实际送审消息、模板指纹与异常输出 |
 | 第 10 章 · Qwen3Guard-Stream 的分类头架构 | [正文](docs/qwen3guard/stream-architecture.md) · 分开核对请求、回答的等级头和类别头。比较原始 logits、类别映射和接口返回值。 | 投影形状、分支选择、单步输出 |
-| 第 11 章 · 安全训练数据、交叉标注与标签蒸馏 | [正文](docs/qwen3guard/training-labels.md) · 对照官方严格与宽松采样、交叉标注和教师蒸馏。区分模型的争议等级与人工分歧。 | 论文依据、中文样本和裁决记录 |
+| 第 11 章 · 安全训练数据、交叉标注与标签蒸馏 | [正文](docs/qwen3guard/training-labels.md) · 从政策到成对样本、交叉标注和蒸馏，再追踪 Stream 如何定位风险起点。 | 论文依据、中文配对样本与标注练习 |
 | 第 12 章 · Gen 与 Stream 的训练目标和损失函数 | [正文](docs/qwen3guard/guard-loss.md) · Gen 对审核答案计算损失。Stream 在请求结束位置、回答逐 Token 位置计算等级损失，按真实等级屏蔽 Safe 的类别损失。 | 手算、损失掩码和梯度检查，标明论文定义与公开推理代码的差异 |
 
 ### 第三篇 · 规划、反思与上下文中的内容审核
@@ -318,3 +318,7 @@ SDK 组用真实业务模型产生显式计划、评语和修订。仅模型代�
 - 网关以 [Agentgateway v1.8.1](https://github.com/agentgateway/agentgateway/tree/v1.8.1) 为复现实验起点，对照 [Webhook 文档](https://agentgateway.dev/docs/standalone/latest/documentation/llm/prompt-guards/webhooks/)和[流式处理源码](https://github.com/agentgateway/agentgateway/blob/v1.8.1/crates/agentgateway/src/llm/policy/streaming_guardrails.rs)。最新版文档与固定版本行为有差异时，以该版本源码和实测为准。
 - 动作与轨迹研究参考 [AgentDoG 项目](https://github.com/AI45Lab/AgentDoG)、[AgentDoG2 报告](https://arxiv.org/abs/2611.41434)、[ToolSafe 论文](https://aclanthology.org/2026.findings-acl.1850/)和 [TS-Guard 模型卡](https://huggingface.co/MurrayTom/TS-Guard)。已记录本地样本，中文泛化效果仍待独立验证。
 - 本地与服务部署查阅 [Transformers](https://huggingface.co/docs/transformers/)、[PyTorch MPS](https://docs.pytorch.org/docs/stable/notes/mps.html)、[MLX-LM](https://github.com/ml-explore/mlx-lm)、[vLLM 的 Qwen3Guard-Gen 示例](https://github.com/vllm-project/recipes/blob/main/Qwen/Qwen3Guard-Gen.md)与 [SGLang](https://github.com/sgl-project/sglang)。每章记录实际使用的版本和启动参数。
+
+## 七、扩展研究记录
+
+- [PolyGuard 多语言内容审核](reviews/qwen3guard/README.md#polyguard) · [官方合集](https://huggingface.co/collections/ToxicityPrompts/polyguard)。已核对三个模型和训练、评测两份数据的版本。已完成 [Smol 与 Gen-0.6B 的中文配对试验](reviews/qwen3guard/polyguard/README.md)，比较请求、回答和拒答，单列四份反思与工具计划。

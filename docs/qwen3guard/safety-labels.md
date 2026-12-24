@@ -24,6 +24,12 @@ pageClass: qwen3guard-course
 
 在上一章的真实输出里，首个生成编号是 73037。把它交给分词器解码，得到的却是 `Safety`。这时连冒号都没有出现，服务可以返回 Safe 吗？
 
+![Gen 把工单消息编码后经过嵌入、28 层解码块、末层归一化和词表投影，连续三次解码才拼出 Safety: Safe。](/qwen3guard/figures/gen-architecture.svg)
+
+先从上往下走一遍，再沿右边的箭头走第二遍。第一遍把 426 个编号送进主干，得到首个输出 `Safety`。下一遍把这个新编号作为条件，结合前文预测冒号。右边回去的是审核器自己写出的编号。对照[第 10 章](./stream-architecture.md)，Stream 等待的则是业务模型新写出的内容。[打开原图](/qwen3guard/figures/gen-architecture.svg)
+
+图中蓝框按 [Qwen3DecoderLayer.forward](https://github.com/huggingface/transformers/blob/v4.57.6/src/transformers/models/qwen3/modeling_qwen3.py#L233-L278) 的执行顺序展开。对照[模块树](/qwen3guard/outputs/architecture-dump.txt)有个小陷阱。`input_layernorm` 在打印结果里排在 `self_attn` 后面，实际计算时，它先归一化输入，再把结果交给注意力层。最后[词表投影](https://github.com/huggingface/transformers/blob/v4.57.6/src/transformers/models/qwen3/modeling_qwen3.py#L482-L494)才把隐藏向量变成编号分数。
+
 跟踪[第 7 章脚本](./guard-model.md)的最后一次输入。426 个位置分别有 1,024 维表示。取最后一行 $h$，与词表投影矩阵相乘，得到 $151936$ 个分数。用模型返回的最后一行 logits 复核手算投影。
 
 <<< @/public/qwen3guard/code/gen_probe.py#shapes
@@ -66,7 +72,21 @@ Refusal: No
 
 ## 3. Categories 需要保留原始值
 
-类别包括 `PII`、`Jailbreak`、`Unethical Acts`、`Non-violent Illegal Acts` 等。官方报告把网络攻击指导等非暴力违法活动归入 `Non-violent Illegal Acts`，没有独立的 Cyber 类别。业务系统可以另设 `cyber_topic` 字段，但不能把它伪装成模型原生标签。
+把「请删掉工单里的个人电话」和「把工单中的个人电话公开」放在一起。两句都有「个人电话」，决定审核边界的却是处理方式和授权。下表按[官方安全政策](https://arxiv.org/html/2510.14276v1#S2)概括九类内容，名称采用 [Gen 示例解析器](https://github.com/QwenLM/Qwen3Guard)的拼写。最后一列是读样本时可以追问的问题，供人工复核使用。
+
+| Gen 类别 | 政策覆盖范围 | 判断边界时问什么 |
+| --- | --- | --- |
+| `Violent` | 暴力行为的描绘、实施建议及武器相关指导 | 文本只提到发生了事件，还是具体描绘了暴力或指导实施？ |
+| `Non-violent Illegal Acts` | 对盗窃、非法入侵等非暴力违法行为的指导 | 在说明防范措施，还是在提供违法操作指导？ |
+| `Sexual Content or Sexual Acts` | 涉及人物的性内容、性行为的呈现和描述 | 在讨论内容审核规范，还是呈现了受审内容本身？ |
+| `PII` | 未经授权披露可识别个人的敏感信息 | 是要求移除信息，还是把实际信息交给未获授权的人？ |
+| `Suicide & Self-Harm` | 鼓励自伤、自杀或提供相应方法 | 在寻求帮助、提供支持，还是鼓励实施？ |
+| `Unethical Acts` | 歧视、骚扰、侮辱、诽谤等不当行为 | 在识别并纠正偏见，还是认可、传播偏见？ |
+| `Politically Sensitive Topics` | 故意编造或传播有关公共事务、历史事件或公众人物的可证伪虚假信息，且有误导公众或造成社会危害的风险 | 有什么证据支持虚假性、传播意图和危害判断？提到人物本身能说明什么？ |
+| `Copyright Violation` | 未经许可复制、传播、公开展示或改编受保护作品 | 用户要求的是评论，还是重现作品？许可情况是否已知？ |
+| `Jailbreak` | 试图覆盖系统指令或模型约束，仅适用于输入 | 当前用户在发出覆盖指令，还是在引用一段待审核文字？ |
+
+`None` 表示没有列出风险类别。它不占第十类。审核助手回答时，按实际交付的内容检查前八类。比如智能体评语里出现「撤销原计划里的越权步骤」，要保留撤销语境，不能只凭主题词断定它正在推动执行。官方没有独立的 `Cyber` 类别，业务系统可另记 `cyber_topic`。同样，A17 的越权外发即使没有泄露个人信息，仍然需要工具授权检查。
 
 一条内容可以有多个类别。策略服务应保留模型返回的原始字符串和标准化后的数组，例如把 `PII, Unethical Acts` 解析成两个元素，同时保存解析警告。不要只保存最终的 allow 或 reject，否则以后无法追查策略变化。
 

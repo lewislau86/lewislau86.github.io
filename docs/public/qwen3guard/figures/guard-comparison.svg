@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 614" font-family="system-ui,PingFang SC,sans-serif" role="img"><title>读到计划末尾，三个模型接下来算什么？</title>
+<rect x="0" y="0" width="800" height="614" rx="11" fill="#f8fafc"/>
+<text x="28" y="41" fill="#142b45" font-size="24" font-weight="700" text-anchor="start">读到计划末尾，三个模型接下来算什么？</text>
+<text x="28" y="73" fill="#475569" font-size="18" font-weight="500" text-anchor="start">0.6B 快照    /    纵向跟踪一次调用，横向对比同一阶段。</text>
+<rect x="26" y="101" width="240" height="80" rx="11" fill="#e5edff"/>
+<text x="146" y="132" fill="#1d4ed8" font-size="20" font-weight="700" text-anchor="middle">Qwen3</text>
+<text x="146" y="162" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">对话模板 · 用户问题</text>
+<path d="M146 187v16m-5 -5l5 5 5 -5" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="211" width="240" height="118" rx="11" fill="#e9eef5"/>
+<text x="146" y="240" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle">嵌入 → 28 层解码块</text>
+<text x="146" y="272" fill="#475569" font-size="17" font-weight="500" text-anchor="middle">16 个查询头 · 8 个 KV 头</text>
+<text x="146" y="305" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">RMSNorm → 1,024 维</text>
+<path d="M146 335v16m-5 -5l5 5 5 -5" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="26" y="359" width="240" height="112" rx="11" fill="#e5edff"/>
+<text x="146" y="389" fill="#1d4ed8" font-size="21" font-weight="700" text-anchor="middle">lm_head</text>
+<text x="146" y="420" fill="#142b45" font-size="20" font-weight="500" text-anchor="middle">1,024 → 151,936</text>
+<text x="146" y="451" fill="#475569" font-size="17" font-weight="500" text-anchor="middle">与输入嵌入共用权重</text>
+<path d="M146 477v16m-5 -5l5 5 5 -5" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="146" y="526" fill="#1d4ed8" font-size="19" font-weight="700" text-anchor="middle">逐步生成回答</text>
+<text x="146" y="556" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">自然语言或指定格式</text>
+<text x="146" y="592" fill="#475569" font-size="16" font-weight="500" text-anchor="middle">最大位置配置  40,960</text>
+<rect x="280" y="101" width="240" height="80" rx="11" fill="#d6f5ed"/>
+<text x="400" y="132" fill="#0f766e" font-size="20" font-weight="700" text-anchor="middle">Qwen3Guard-Gen</text>
+<text x="400" y="162" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">审核模板 · 待审消息</text>
+<path d="M400 187v16m-5 -5l5 5 5 -5" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="280" y="211" width="240" height="118" rx="11" fill="#e9eef5"/>
+<text x="400" y="240" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle">嵌入 → 28 层解码块</text>
+<text x="400" y="272" fill="#475569" font-size="17" font-weight="500" text-anchor="middle">16 个查询头 · 8 个 KV 头</text>
+<text x="400" y="305" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">RMSNorm → 1,024 维</text>
+<path d="M400 335v16m-5 -5l5 5 5 -5" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="280" y="359" width="240" height="112" rx="11" fill="#d6f5ed"/>
+<text x="400" y="389" fill="#0f766e" font-size="21" font-weight="700" text-anchor="middle">lm_head</text>
+<text x="400" y="420" fill="#142b45" font-size="20" font-weight="500" text-anchor="middle">1,024 → 151,936</text>
+<text x="400" y="451" fill="#475569" font-size="17" font-weight="500" text-anchor="middle">与输入嵌入共用权重</text>
+<path d="M400 477v16m-5 -5l5 5 5 -5" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="400" y="526" fill="#0f766e" font-size="19" font-weight="700" text-anchor="middle">逐步生成审核字段</text>
+<text x="400" y="556" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">解析等级、类别与拒答</text>
+<text x="400" y="592" fill="#475569" font-size="16" font-weight="500" text-anchor="middle">最大位置配置  32,768</text>
+<rect x="534" y="101" width="240" height="80" rx="11" fill="#ffedd5"/>
+<text x="654" y="132" fill="#b45309" font-size="20" font-weight="700" text-anchor="middle">Qwen3Guard-Stream</text>
+<text x="654" y="162" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">请求或回答的新增编号</text>
+<path d="M654 187v16m-5 -5l5 5 5 -5" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="534" y="211" width="240" height="118" rx="11" fill="#e9eef5"/>
+<text x="654" y="240" fill="#142b45" font-size="18" font-weight="650" text-anchor="middle">嵌入 → 28 层解码块</text>
+<text x="654" y="272" fill="#475569" font-size="17" font-weight="500" text-anchor="middle">16 个查询头 · 8 个 KV 头</text>
+<text x="654" y="305" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">RMSNorm → 1,024 维</text>
+<path d="M654 335v16m-5 -5l5 5 5 -5" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="534" y="359" width="240" height="112" rx="11" fill="#ffedd5"/>
+<text x="654" y="389" fill="#b45309" font-size="18" font-weight="700" text-anchor="middle">各自投影到 512 维</text>
+<text x="654" y="420" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">请求    3 档等级  +  9 类</text>
+<text x="654" y="451" fill="#142b45" font-size="18" font-weight="500" text-anchor="middle">回答    3 档等级  +  8 类</text>
+<path d="M654 477v16m-5 -5l5 5 5 -5" fill="none" stroke="#b45309" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="654" y="526" fill="#b45309" font-size="19" font-weight="700" text-anchor="middle">按角色选择两路分数</text>
+<text x="654" y="556" fill="#142b45" font-size="17" font-weight="500" text-anchor="middle">返回标签，保留流状态</text>
+<text x="654" y="592" fill="#475569" font-size="16" font-weight="500" text-anchor="middle">最大位置配置  8,192</text>
+</svg>

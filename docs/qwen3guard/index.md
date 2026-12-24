@@ -56,7 +56,7 @@ next:
 
 ### 第二篇 · Qwen3Guard 特有架构与训练机制
 
-跟踪同一条中文计划，比较 Gen 的词表投影与 Stream 的四个分类头。用梯度验证哪些位置真的参与了训练。
+从[三种模型的架构对照图](./guard-model.md#architecture)出发，跟踪同一条中文计划，比较 Gen 的词表投影与 Stream 的四个分类头。可以[直接导出模块树](./guard-model.md#dump)，再用梯度验证哪些位置真的参与了训练。
 
 - [第 7 章 · 从通用语言模型到安全审核模型](./guard-model.md)
 - [第 8 章 · Qwen3Guard-Gen 的生成式审核架构](./safety-labels.md)

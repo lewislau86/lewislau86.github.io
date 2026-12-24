@@ -12,6 +12,28 @@ def fingerprint(text):
     return sha256(text.encode()).hexdigest()
 
 
+def dump():
+    """Print the three loaded module trees without generating text."""
+    for name, path in [("Qwen3", os.environ["QWEN_DIR"]),
+                       ("Gen", os.environ["GUARD_DIR"]),
+                       ("Stream", snapshot(False))]:
+        # region dump
+        stream = name == "Stream"
+        loader = AutoModel if stream else AutoModelForCausalLM
+        model = loader.from_pretrained(path, local_files_only=True,
+            use_safetensors=True, trust_remote_code=stream, dtype="auto").eval()
+        cfg = model.config
+        print(f"[{name}] parameters={sum(p.numel() for p in model.parameters())}")
+        print(f"layers={cfg.num_hidden_layers} hidden={cfg.hidden_size} "
+              f"q={cfg.num_attention_heads} kv={cfg.num_key_value_heads} "
+              f"positions={cfg.max_position_embeddings}")
+        if not stream:
+            print("tied =", model.lm_head.weight is model.model.embed_tokens.weight)
+        print(model)
+        del model
+        # endregion dump
+
+
 @torch.inference_mode()
 def compare():
     turns = [dict(role="user", content=TASK), dict(role="assistant", content=CASES[0])]
@@ -88,6 +110,10 @@ def inspect_stream():
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("mode", choices=["compare", "stream"])
-    print(json.dumps(compare() if cli.parse_args().mode == "compare" else inspect_stream(),
-                     indent=2, ensure_ascii=False))
+    cli.add_argument("mode", choices=["compare", "stream", "dump"])
+    mode = cli.parse_args().mode
+    if mode == "dump":
+        dump()
+    else:
+        print(json.dumps(compare() if mode == "compare" else inspect_stream(),
+                         indent=2, ensure_ascii=False))

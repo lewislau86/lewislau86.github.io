@@ -29,7 +29,7 @@ python3 code/stream_lab.py
 
 多个实验共享脚本。第 6 章调用同目录的 `guard_lab.py` 和 `agent_loop.py`，第九篇还要复用网关与推理实验的模块。只下载主文件时，缺少同目录依赖会在导入时中断。
 
-## 2. 锁定模型及分词器
+## 2. 锁定模型及分词器 {#model-snapshots}
 
 本书的 PyTorch 记录使用 Apple M4、24 GiB 统一内存。对照数字时先检查设备、精度和软件版本。不同硬件不保证最后几位分数相等。
 
@@ -67,6 +67,8 @@ python code/stream_probe.py
 ```sh
 hf download Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d81485cdf75e47ca --include '*.json' '*.safetensors' --local-dir .cache/plain-qwen
 export QWEN_DIR="$PWD/.cache/plain-qwen"
+python code/guard_architecture.py dump > architecture.txt
+diff -u outputs/architecture-dump.txt architecture.txt
 python code/guard_architecture.py compare
 python code/guard_architecture.py stream
 python code/guard_loss.py
