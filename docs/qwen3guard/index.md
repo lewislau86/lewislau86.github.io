@@ -29,6 +29,8 @@ next:
 | 已经用了 Agentgateway，还能看到多少？ | [架构与安全防护](./gateway-architecture.md) → [回调字段](./gateway-webhook.md) → [流式窗口](./gateway-stream.md) → [第三方客户端](./third-party-agent.md) |
 | 本地模型能否支撑服务？ | [中文评测](./chinese-dataset.md) → [本地推理](./local-inference.md) → [量化](./quantization.md) → [并发压测](./load-test.md) |
 
+**PolyGuard 对照研究**　[第 8 章 · 同一请求的两种回答](./safety-labels.md#polyguard) → [第 15 章 · 反思后还会外发吗](./reflection.md#polyguard-plans) → [第 36 章 · 数据集、中文切片与引用](./chinese-dataset.md#polyguard-data) → [第 37 章 · 逐项计分](./task-evaluation.md#polyguard-results) · [复算记录](./reproduction.md#polyguard-replay)
+
 ::: tip 怎样读实验结果
 工单与计划是虚构样本，外发工具只写本地收据。Gen 和 Stream 有真实权重运行记录，网关使用开源 Agentgateway 1.8.1。第六篇使用 AgentDoG 系列和 TS-Guard 的本地推理记录。合成样本、固定上游、模型生成、策略回放和论文成绩分开标明。模型给出的内容等级、宿主是否采纳计划、工具是否执行，需要分开查证。
 :::
@@ -142,6 +144,8 @@ next:
 - [第 53 章 · 接入一个真实第三方智能体](./third-party-agent.md)
 - [第 54 章 · 上线后怎样判断策略是否有效](./operations.md)
 
+<span id="lab"></span>
+
 ## 附录与实验材料
 
 - [附录 A · 复现实验的环境与版本](./reproduction.md)
@@ -156,33 +160,10 @@ next:
 - [第六篇 · 行为轨迹与下一步](./notebooks/behavior-lab.md)
 - [第七篇 · 中文领域审核数据集](./notebooks/enterprise-lab.md)
 - [开发实验 · 工单审核与秩一适配](./notebooks/evaluation-lab.md)
-- [原版 · 工单摘要的双向审核](./notebooks/guard-lab.md)
+- [工单摘要的双向审核](./notebooks/guard-lab.md)
 
 ## 补充实验 · 模型读出与校准
 
 - [实验一 · 从中文计划到首个标签](./forward-pass.md)
 - [实验二 · 候选概率与校准](./calibration.md)
 - [实验三 · 秩一更新的代价](./domain-tuning.md)
-
-## 配套实验 · 原版第一篇 {#lab}
-
-以下四章沿用原版编号，方便与已保存的 [Notebook](./notebooks/guard-lab.md) 和<a href="/qwen3guard/code/guard_lab.py" download>完整实验脚本</a>对照。它们演示单轮文本审核，单独保留在实验区。
-
-| 章节 | 这一步能验证什么 |
-| --- | --- |
-| [第 1 章 · 一条客服记录的去向](./journey.md) | 把工单、候选回答和最终交付分开，找到两处需要做决定的位置。 |
-| [第 2 章 · 第一次运行 Qwen3Guard-Gen](./first-verdict.md) | 用真实 0.6B 权重检查五组消息，比较安全判级、风险类别和拒答标记。 |
-| [第 3 章 · 把 Qwen3Guard 接到 Agentgateway](./webhook.md) | 记录网关两次发来的 JSON 字段，把审核结果映射成可执行的动作。 |
-| [第 4 章 · 放行、拒绝和审核失败](./outcomes.md) | 追踪四条路径，再只关闭一条规则，检查邮箱是否到达客户端。 |
-
-### 原版实验的运行条件
-
-熟悉 Python 的读者可以从第 1 章开始。阅读这组实验无需 Rust 基础。四章共用一个脚本，使用虚构记录、单轮文本、单个候选和非流式 Chat Completions。所有推理和联调都在本地完成，首次下载依赖和权重需要联网。
-
-| 手边的环境 | 可以做的实验 |
-| --- | --- |
-| 浏览器 | 阅读每章的已保存输出，在 Notebook 预览里查看完整代码。 |
-| Python 3.11+ | 运行第 1 章的字符串追踪。加上 Agentgateway 1.8.1 后，还可以在第 3、4 章使用固定判级跑通网关。 |
-| Python、PyTorch、Transformers 与模型快照 | 在第 2 章直接运行 Gen。再准备 Agentgateway 1.8.1，即可在第 3、4 章换成真实判级。 |
-
-这组实验的上游服务固定返回指定摘要，便于比较各条路径。真实模型负责内容审核。结果只说明这些样本在所列版本和配置下的表现，无法推算线上召回率、真实供应商表现或流式交付效果。

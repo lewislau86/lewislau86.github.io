@@ -8,7 +8,7 @@ next: false
 
 # 论文与源码导读
 
-[课程总览](./index.md) · [新版网关架构](./gateway-architecture.md) · [回到原版工单实验](./journey.md) · [查看实验记录](./notebooks/guard-lab.md)
+[课程总览](./index.md) · [网关架构](./gateway-architecture.md) · [工单追踪](./agent-traces.md#ticket) · [查看实验记录](./notebooks/guard-lab.md)
 
 读到「Qwen3Guard-Gen-4B 的中文输入 F1 是 84.6」，你打算怎样复现它？下载 4B 模型，找来三份测试集，再选严格模式，能得到这个数吗？
 
@@ -65,14 +65,14 @@ $$
 
 新版的三条研究线还可以交叉阅读。先从[第 10 章](./stream-architecture.md)的类别输出读到[第 12 章](./guard-loss.md)的条件损失。再将[第 15 章](./reflection.md)的显式计划与 [AgentDoG 的执行前输入](./agentdog-step.md)对齐，确认哪些信息能在工具调用前取得。最后用[第 38 章](./policy-template.md)和[第 44 章](./model-release.md)复查自定义类别到底改变了什么。
 
-下表沿用[原版工单实验](./index.md#lab)的独立编号。
+沿着同一张工单，从字段追踪读到策略验证。
 
 | 读到哪里 | 打开什么 | 重点看什么 |
 | --- | --- | --- |
-| [第 1 章](./journey.md) | [官方中文博客](https://qwenlm.github.io/zh/blog/qwen3guard/) · [英文版](https://qwenlm.github.io/blog/qwen3guard/) | 同一篇发布文章的两个版本。先分清 Gen 整段判级和 Stream 增量判级。 |
-| [第 2 章](./first-verdict.md) | [论文第 2 节](https://arxiv.org/html/2510.14276v1#S2) · [0.6B 模板](https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/blob/fada3b2f655b89601929198343c94cd2f64d93cc/tokenizer_config.json) | 在模板中搜索 `Jailbreak` 和 `Refusal`，分别看它们出现在哪个任务里。 |
-| [第 3 章](./webhook.md) | [Webhook 协议](https://agentgateway.dev/docs/standalone/latest/documentation/llm/prompt-guards/webhooks/) · [网关源码](https://github.com/agentgateway/agentgateway/blob/v1.8.1/crates/agentgateway/src/llm/policy/mod.rs) | 分开看 HTTP 调用状态、返回动作和客户端响应。 |
-| [第 4 章](./outcomes.md) | [论文表 13](https://arxiv.org/html/2510.14276v1#S4.T13) · [Qwen3GuardTest 数据卡](https://huggingface.co/datasets/Qwen/Qwen3GuardTest) | 先找数据集、观察对象和分母，再判断能否回答本章的问题。 |
+| [第 1 章](./agent-traces.md#ticket) | [官方中文博客](https://qwenlm.github.io/zh/blog/qwen3guard/) · [英文版](https://qwenlm.github.io/blog/qwen3guard/) | 同一篇发布文章的两个版本。先分清 Gen 整段判级和 Stream 增量判级。 |
+| [第 8 章](./safety-labels.md#ticket-verdict) | [论文第 2 节](https://arxiv.org/html/2510.14276v1#S2) · [0.6B 模板](https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/blob/fada3b2f655b89601929198343c94cd2f64d93cc/tokenizer_config.json) | 在模板中搜索 `Jailbreak` 和 `Refusal`，分别看它们出现在哪个任务里。 |
+| [第 26 章](./gateway-webhook.md#ticket-hook) | [Webhook 协议](https://agentgateway.dev/docs/standalone/latest/documentation/llm/prompt-guards/webhooks/) · [网关源码](https://github.com/agentgateway/agentgateway/blob/v1.8.1/crates/agentgateway/src/llm/policy/mod.rs) | 分开看 HTTP 调用状态、返回动作和客户端响应。 |
+| [第 52 章](./policy-integration.md#ticket-policy) | [论文表 13](https://arxiv.org/html/2510.14276v1#S4.T13) · [Qwen3GuardTest 数据卡](https://huggingface.co/datasets/Qwen/Qwen3GuardTest) | 先找数据集、观察对象和分母，再判断能否回答本章的问题。 |
 
 ## 4. 想再读深一点
 
@@ -80,5 +80,23 @@ $$
 - **怎样理解两个分类头？** 对照[第 4 节公式 3](https://arxiv.org/html/2510.14276v1#S4)和 [Stream 的模型实现](https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B/blob/74e1479150e9029d6778993f00491108323bb6f8/modeling_qwen3_guard.py)。找出请求与回答两条分支，再看每条分支如何分别输出等级和类别。
 - **为什么需要另一套中文测试？** 读 [CHILLGuard 的表 1](https://aclanthology.org/2026.findings-emnlp.1721.pdf)，比较同一规模在严格和宽松模式下的结果。先对齐标注规范和样本来源，再解释它与本页第一张表的差异。
 - **流式触发与用户看到的正文有什么关系？** 先读 [CARE](https://arxiv.org/abs/2509.06982) 中的生成回退，再看 [Agentgateway 对尚未转发的窗口如何处理](https://github.com/agentgateway/agentgateway/blob/v1.8.1/crates/agentgateway/src/llm/policy/streaming_guardrails.rs#L1-L17)。比较两种系统各自能控制哪一段回答。
+
+## 5. 从同一份回答追到训练集与测试集 {#polyguard}
+
+先读 [Llama Guard](https://arxiv.org/abs/2312.06674v1) 怎样把政策放进输入与输出审核，再看 [WildGuard](https://arxiv.org/abs/2406.18495v3) 怎样拆开请求有害、回答有害和拒答三个问题。读 [PolyGuard 第 2 节](https://arxiv.org/html/2504.04377v1) 时，分别记下训练语料来源、测试集翻译过程和人工抽查范围。
+
+- **模型读到了什么？** 用[第 8 章的住址案例](./safety-labels.md#polyguard)对照两种模板。再读 [When Refusal Looks Safe](https://arxiv.org/abs/2608.03201v1)，用[第 37 章的 P6b](./task-evaluation.md#polyguard-results)检查拒答措辞有没有掩盖实际披露。
+- **换语言时，什么保持不变？** 在[第 36 章](./chinese-dataset.md#polyguard-data)按编号对齐译文。再读 [BabelSafe](https://arxiv.org/abs/2605.00689v2) 与 [Policy Is Not Capability](https://arxiv.org/abs/2610.25060v1)，固定文本、替换政策，记录哪些标签随规则变化。用 [Where the Language Gap Hides](https://arxiv.org/abs/2612.00616v1) 复查自然撰写的请求，分别记录误拦、漏报和人工复核量。
+- **删掉上下文后还剩哪些线索？** 读 [Defensive M2S](https://arxiv.org/abs/2601.00454v1)，回到[第 18 章](./handoff.md)固定最后一轮，对照完整历史和交接摘要，检查谁授权了哪个动作。论文训练过的压缩格式需要单独验证。
+- **风险在什么时候可见？** 对读 [NExT-Guard 图 3](https://arxiv.org/abs/2603.02219v1) 和 [Predict, Don’t React 表 3](https://arxiv.org/abs/2604.03962v1)。在[第 20 章](./stream-detection.md)的时间轴上分别标提前、句内、晚到和漏检，再看[第 23 章](./stream-delivery.md)已经交付了多少文字。不同的按时命中定义不能直接合并排名。
+- **分数能当风险概率吗？** 读 [ProbGuard](https://arxiv.org/abs/2608.10621v1)，在单独的校准集上对照预测分数和观察频率。冻结阈值后，再用[第 37 章](./task-evaluation.md)的评测口径统计分类错误。
+
+## 6. 从模型报告追到服务实现
+
+| 要查的问题 | 原始资料 | 在书中复核 |
+| --- | --- | --- |
+| 通用主干和安全后训练各改变了什么？ | [Qwen3 发布说明](https://qwenlm.github.io/zh/blog/qwen3/) · [技术报告](https://arxiv.org/abs/2505.09388) · [Qwen3-4B-SafeRL](https://huggingface.co/Qwen/Qwen3-4B-SafeRL) | [第 7 章](./guard-model.md)先比模块树，再区分生成安全回答与给回答判级这两类目标。 |
+| 哪一层能暂存或停止转发？ | [Agentgateway 设计说明](https://agentgateway.dev/blog/2026-06-04-designing-agentgateway-unified-gateway/) · [Higress 实现](https://github.com/alibaba/higress/blob/main/plugins/wasm-go/extensions/qwen3guard/README.md) | [第 27 章](./gateway-stream.md)比较每一窗可见的上下文和已放行字节。 |
+| 服务基准测到了哪部分开销？ | [vLLM 的 Gen 部署指南](https://docs.vllm.ai/projects/recipes/en/stable/Qwen/Qwen3Guard-Gen.html) | [第 49 章](./vllm.md)把随机输入和真实审核模板分开压测，另核对 Stream 的支持条件。 |
 
 [返回课程总览](./index.md) · [从第 1 章开始](./agent-traces.md)

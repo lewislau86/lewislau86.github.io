@@ -33,7 +33,43 @@ pageClass: qwen3guard-course
 
 五条中只有两条是单独的用户请求。其余三条分别在 `user` 之后保留 `assistant`，由模板启动回答审核。长计划重复同一段话，只用来放大处理上下文的开销。不要把重复材料解释成自然发生的多轮对话。
 
-按[原版工单实验](./first-verdict.md)准备 Python 环境，下载 <a href="/qwen3guard/code/guard_lab.py" download>guard_lab.py</a>，运行 `python3 guard_lab.py download`，把最后打印的模型目录赋给 `GUARD_DIR`。脚本只读本地文件，启动前会核对权重的 SHA-256。先用 CPU 运行，这也会执行第 48 章的缓存对照。
+### 准备固定快照 {#guard-setup}
+
+本章选用 [Qwen3Guard-Gen-0.6B 固定快照](https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/tree/fada3b2f655b89601929198343c94cd2f64d93cc)。选小模型方便在个人电脑上反复观察一次推理，其他规模的表现要分别验证。
+
+::: info 本章代码从哪里来
+下载 <a href="/qwen3guard/code/guard_lab.py" download>guard_lab.py</a> 或[查看 GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/qwen3guard/code/guard_lab.py)。[五组工单判级](./safety-labels.md#ticket-verdict)的记录来自 Apple M4、macOS 27.2.1、Python 3.11.15、PyTorch 2.15.0、Transformers 4.57.6、huggingface-hub 0.36.2。使用 MPS、BF16 权重和贪心解码。
+:::
+
+在文件所在目录打开终端。以下命令适用于 macOS 或 Linux，先建立独立环境。使用 NVIDIA GPU 时，按 [PyTorch 官方安装页](https://pytorch.org/get-started/locally/)选择匹配驱动的构建。
+
+```sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch "transformers==4.57.6" "huggingface-hub==0.36.2"
+python guard_lab.py download
+python guard_lab.py judge --device cpu
+```
+
+`download` 联网取回指定提交的配置、分词器和权重。`judge` 只从本地读取，加载前会计算权重的 SHA-256 并与脚本记录核对。若已有这份快照，可以把环境变量 `GUARD_DIR` 指向含 `model.safetensors` 和 `tokenizer_config.json` 的完整目录，跳过下载。
+
+CPU 路线使用 FP32。Apple Silicon 可将最后一行的 `cpu` 换成 `mps`，支持 BF16 的 NVIDIA 设备可选 `cuda`。如果只打算做第 24 章的固定判级实验，可以跳过整个安装过程。
+
+### 从生成序列中取出判级 {#guard-infer}
+
+Gen 将分类任务写成一段文本生成任务。先看实际调用，再沿着数组的第二个维度读一次。
+
+<<< @/public/qwen3guard/code/guard_lab.py#infer
+
+`apply_chat_template` 把审核任务、风险定义、对话和输出约定拼成一段文字。模板已写入特殊标记，随后分词时用 `add_special_tokens=False`。一条请求的 `input_ids` 有两维，第一维是批大小，第二维是模板展开后的 token 数。
+
+第一次实测的形状是 `[1, 337]`。生成结果前 337 个位置仍是输入，模型新写的内容从下标 337 开始。`sequence[0, width:]` 取出这一段。若把整个序列一起解码，再搜索第一个 `Safety`，可能直接读到模板中的格式说明。
+
+`max_new_tokens=128` 给生成长度设了上限。脚本先确认模型生成了结束标记，再跳过特殊标记解码。若达到上限仍未正常结束，脚本报告错误。读到半个标签时，审核服务还没有足够信息作决定。
+
+### 切换到耗时实验
+
+把 `download` 最后打印的模型目录赋给 `GUARD_DIR`。脚本只读本地文件，启动前会核对权重的 SHA-256。先用 CPU 运行，这也会执行第 48 章的缓存对照。
 
 ```sh
 export GUARD_DIR="$(python3 guard_lab.py download)"

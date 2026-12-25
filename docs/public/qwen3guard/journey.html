@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>工单实验已并入正文</title>
+<noscript><meta http-equiv="refresh" content="0;url=./agent-traces.html#ticket"></noscript>
+<a href="./agent-traces.html#ticket">继续阅读工单实验</a>
+<script>
+const sections = {
+  "_1-先把两条要求分开": "agent-traces.html#ticket",
+  "_2-两次审核分别看见什么": "model-calls.html#ticket-calls",
+  "_3-用两份回答跟踪一个字段": "agent-traces.html#ticket-trace",
+  "_4-给网关留下一道可以验收的题": "model-calls.html#ticket-calls",
+  "动手实验": "agent-traces.html#ticket-trace",
+  "本章结论": "agent-traces.html#本章结论",
+  "检查理解": "model-calls.html#检查理解",
+  "参考资料": "model-calls.html#参考资料"
+};
+const section = decodeURIComponent(location.hash.slice(1));
+location.replace("./" + (Object.hasOwn(sections, section) ? sections[section] : "agent-traces.html#ticket"));
+</script>
+</html>

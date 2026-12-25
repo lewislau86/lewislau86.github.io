@@ -74,7 +74,47 @@ python3 gateway_lab.py routes
 
 本次没有配置基于身份的模型授权。我们实际看到了命中与未命中两条路径。权限不足对应的分支来自源码。下次再遇到 404，可以先核对端点、入口和模型名，再确认回调有没有发生。
 
+## 5. 启动临时网关复查工单路由 {#ticket-start}
+
+从 [Agentgateway v1.8.1 发布页](https://github.com/agentgateway/agentgateway/releases/tag/v1.8.1) 取得适合系统和处理器的可执行文件。下面按 macOS 或 Linux 编写，假设已将解压后的文件命名为 `agentgateway`，与脚本放在同一目录。已有对应版本时可直接指定它的绝对路径。
+
+::: info 本章代码从哪里来
+下载 <a href="/qwen3guard/code/guard_lab.py" download>guard_lab.py</a>（[GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/qwen3guard/code/guard_lab.py)）。运行前准备好可执行文件。只想跟读时，可展开[工单 Notebook](./notebooks/guard-lab.md) 中的服务定义。
+:::
+
+```sh
+export AGENTGATEWAY="$PWD/agentgateway"
+"$AGENTGATEWAY" --version
+python3 guard_lab.py connect
+```
+
+脚本会核对版本，在 `127.0.0.1` 上启动两个临时 HTTP 服务。一个扮演上游，按本次实验设定返回固定摘要。另一个接收审核请求，先按样本返回固定判级。接着脚本写入临时配置、启动真实网关，等就绪端点返回成功，再向网关发一次 `POST /v1/chat/completions`。结束后回收进程和临时目录。
+
+<<< @/public/qwen3guard/outputs/connect.txt
+
+先数一数审核调用。客户端只问了一次，审核服务却收到两次 POST。第一个 `action` 允许请求继续转发，第二个允许回答交付。最后一行才是客户端从回答中取出的摘要。若程序在版本检查处停下，先对照环境变量指向的文件和 `--version` 输出，系统默认安装的版本可能不同。
+
+### 对照配置，找出三种地址 {#lab-addresses}
+
+以下 YAML 由脚本里的同一个 `config` 函数生成。为了方便阅读，示例把六个端口固定在 4100 至 4105。真正运行时脚本动态选择空闲端口，无需把这份示例写入已有网关。
+
+<<< @/public/qwen3guard/outputs/example.yaml
+
+可以先忽略管理、统计和就绪端口，只跟踪与工单有关的三种地址。
+
+| 看哪个字段 | 谁调用谁 | 这次传递什么 |
+| --- | --- | --- |
+| `gateways.book` 的 4100 | 客户端调用网关 | 模型名 `book`、消息列表、`stream: false` |
+| `providers` 的 4105 | 网关调用可控上游 | 获准转发的聊天请求 |
+| 两个 `webhook.target` 的 4104 | 网关调用审核服务 | 输入阶段的消息或输出阶段的候选回答 |
+
+`book` 是客户端选用的上游模型路由名。Qwen3Guard 由审核服务加载，客户端无需把聊天模型改成 Guard。保留固定上游还有一个好处。[第 52 章](./policy-integration.md#ticket-policy)要求网关面对完全相同的一份回答两次，我们可以保证连标点都不变化。
+
+接着到[第 25 章](./gateway-request.md#ticket-paths)预测上游调用次数，到[第 26 章](./gateway-webhook.md#ticket-hook)检查回调。
+
 ::: warning 常见误区
+就绪端点返回 200 说明网关可以接收请求。要确认双向审核真的执行，还要看到两次回调，并确认两次收到的文本与原始请求和候选回答分别一致。
+
 只看就绪端点无法证明客户端给出的模型名有效。把每次实验的模型名、回调记录与上游计数放在同一行。
 :::
 

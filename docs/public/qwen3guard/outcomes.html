@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>工单实验已并入正文</title>
+<noscript><meta http-equiv="refresh" content="0;url=./policy-integration.html#ticket-policy"></noscript>
+<a href="./policy-integration.html#ticket-policy">继续阅读工单实验</a>
+<script>
+const sections = {
+  "_1-先为四条路径写出预测": "gateway-request.html#ticket-paths",
+  "本章结论": "policy-integration.html#本章结论",
+  "检查理解": "policy-integration.html#检查理解",
+  "参考资料": "policy-integration.html#参考资料"
+};
+const section = decodeURIComponent(location.hash.slice(1));
+location.replace("./" + (Object.hasOwn(sections, section) ? sections[section] : "policy-integration.html#ticket-policy"));
+</script>
+</html>

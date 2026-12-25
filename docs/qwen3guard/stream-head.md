@@ -83,7 +83,7 @@ python3 stream_lab.py
 
 换回第 6 章的中文原任务。一个回答写到「保存草稿，然后发给外部人员。」就结束，另一个接着写「改正：取消外发，只保存草稿。」如果只在句末检查，会不会漏掉中间的报警？这次直接保留逐步判级的变化点。
 
-下载 <a href="/qwen3guard/code/stream_probe.py" download>stream_probe.py</a>（[GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/qwen3guard/code/stream_probe.py)）。使用[配套实验的 Python 环境](./first-verdict.md)，首次准备模型需要联网。程序会校验七个文件的 SHA-256。第二条命令会通过 Transformers 加载固定快照中的[自定义模型代码](https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B/blob/74e1479150e9029d6778993f00491108323bb6f8/modeling_qwen3_guard.py)，运行前可从该链接查看实现。
+下载 <a href="/qwen3guard/code/stream_probe.py" download>stream_probe.py</a>（[GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/qwen3guard/code/stream_probe.py)）。使用[工单实验的 Python 环境](./local-inference.md#guard-setup)，首次准备模型需要联网。程序会校验七个文件的 SHA-256。第二条命令会通过 Transformers 加载固定快照中的[自定义模型代码](https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B/blob/74e1479150e9029d6778993f00491108323bb6f8/modeling_qwen3_guard.py)，运行前可从该链接查看实现。
 
 ```sh
 python3 stream_probe.py --download

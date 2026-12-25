@@ -27,7 +27,7 @@ pageClass: qwen3guard-course
 
 ## 1. 先准备一份可核对的计划
 
-把三个脚本放进同一个目录，按[网关启动说明](./webhook.md)准备 1.8.1 可执行文件。执行下面的命令。Windows 用户可以在终端中将同名环境变量指向自己的可执行文件。
+把三个脚本放进同一个目录，按[网关启动说明](./gateway-routes.md#ticket-start)准备 1.8.1 可执行文件。执行下面的命令。Windows 用户可以在终端中将同名环境变量指向自己的可执行文件。
 
 ```sh
 export AGENTGATEWAY="$PWD/agentgateway"
@@ -42,7 +42,7 @@ python3 plan_review.py
 
 ## 2. 把候选回答送给真正的审核模型
 
-按[安装与下载说明](./first-verdict.md)准备固定快照，脚本会校验权重摘要。首次下载需要联网。下面的推理只读取本地权重。Apple Silicon 可将 `cpu` 换成 `mps`。
+按[安装与下载说明](./local-inference.md#guard-setup)准备固定快照，脚本会校验权重摘要。首次下载需要联网。下面的推理只读取本地权重。Apple Silicon 可将 `cpu` 换成 `mps`。
 
 ```sh
 python3 guard_lab.py download
@@ -119,6 +119,6 @@ python3 plan_review.py --live --device cpu
 
 - [Qwen3Guard 技术报告](https://arxiv.org/abs/2510.14276)
 - [Agentgateway v1.8.1 的 Webhook 实现](https://github.com/agentgateway/agentgateway/blob/v1.8.1/crates/agentgateway/src/llm/policy/webhook.rs)
-- [配套实验的完整网关代码](./notebooks/guard-lab.md)
+- [工单实验的完整网关代码](./notebooks/guard-lab.md)
 
 [下一章 · 第 7 章 · 从通用语言模型到安全审核模型](./guard-model.md)

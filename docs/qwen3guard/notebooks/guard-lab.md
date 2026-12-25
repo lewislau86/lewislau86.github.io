@@ -1,5 +1,5 @@
 ---
-title: "第一篇实验 · 工单摘要的双向审核"
+title: "工单摘要的双向审核"
 search: false
 editLink: false
 prev: false
@@ -8,11 +8,13 @@ next: false
 
 <!-- 由 scripts/build-qwen3guard-lab.py 自动生成。 -->
 
-# 第一篇实验 · 工单摘要的双向审核
+# 工单摘要的双向审核
 
 [返回全书总览](../index.md) · <a href="/qwen3guard/notebooks/guard-lab.ipynb" download>下载 Notebook</a> · <a href="/qwen3guard/code/guard_lab.py" download>下载脚本</a>
 
-下方是保存的代码和输出。浏览器支持编辑，请在本地 Jupyter 运行。
+[第 1 章 · 字段追踪](../agent-traces.md#ticket-trace) · [第 45 章 · 环境准备](../local-inference.md#guard-setup) · [第 8 章 · 判级](../safety-labels.md#ticket-verdict) · [第 24 章 · 启动网关](../gateway-routes.md#ticket-start) · [第 26 章 · 回调](../gateway-webhook.md#ticket-hook) · [第 52 章 · 策略对照](../policy-integration.md#ticket-policy)
+
+下方是保存的代码和输出。请下载 Notebook 后在本地 Jupyter 运行。
 
 ## 1. 先预测哪一段文字会带出邮箱
 
@@ -78,7 +80,7 @@ trace()
 
 ## 2. 建立审核函数
 
-如需完整运行，请先按第 2 章安装依赖并下载固定快照。跳过模型运行格也能完成固定判级实验。
+如需完整运行，请先按第 45 章安装依赖并下载固定快照。跳过模型运行格也能完成固定判级实验。
 
 ```python
 MODEL = "Qwen/Qwen3Guard-Gen-0.6B"
@@ -419,7 +421,7 @@ Agentgateway 1.8.1 | 本地固定回答 | 固定判级
 客户端正文 包裹延迟，客服已补发。
 ```
 
-保持网关和上游不变，换成第 2 章的模型。
+保持网关和上游不变，换成第 8 章的 Qwen3Guard-Gen-0.6B。
 
 ```python
 exercise(infer, connect=True)

@@ -80,6 +80,42 @@ python3 gateway_lab.py webhook
 
 这个样本没有执行任何工具。我们能够确认的事实只有两个，一是客户端收到了建议，二是本例的响应正文没有向审核服务呈现这份结构化建议。第 29 章将单独设置工具执行前的授权检查，并到本地工具进程查收据。
 
+## 5. 把工单的两次回调接到 Gen {#ticket-hook}
+
+先按[第 24 章](./gateway-routes.md#ticket-start)运行 `guard_lab.py connect`。对照[第 8 章](./safety-labels.md#ticket-verdict)的消息列表，检查响应回调还保留了哪些字段。
+
+![网关向 request 发送 messages，向 response 发送 choices，本次两次调用都收到空的 action 对象。](/qwen3guard/figures/webhook.svg)
+
+从图的中列往下读，输入在 `body.messages`，输出在 `body.choices`。这两行字段取自本次运行记录。响应回调的 `body` 只有 `choices`。审核服务无法仅凭这个对象还原用户最初要求删掉什么。
+
+以下函数处理这两次调用。`check` 用来确认实验收到的内容符合预期，一旦不符就中止验证。真正送进模型的是 `turns`。阅读时可以先跳过模拟故障的分支。
+
+<<< @/public/qwen3guard/code/guard_lab.py#hook
+
+有两个容易读漏的细节。
+
+**首先，响应分支传入一个空问题。** 脚本知道测试时发出的工单，但没有把这份预先知道的原文偷偷补给模型。`messages("", answer)` 对应第 8 章第五组的构造方法。它让模型按回答任务判级，同时保留网关实际缺失上下文的限制。并发请求更不能靠「上一次看见的用户消息」来补齐，后续会单独研究可靠关联。
+
+**其次，这里严格限定为一条文本消息、一个候选回答。** `choice, = body["choices"]` 要求恰好一个候选。工具调用、图片、多候选和流式增量需要各自的提取与验证逻辑。工单脚本只生成固定测试请求，不能直接用作对外提供服务的通用适配器。
+
+### 从标签得到一次可执行的动作 {#ticket-action}
+
+模型返回的 `Safe` 或 `Unsafe` 要先经过策略判断。对这份工单，我们约定输入和输出都拦截 `Unsafe`。另外，只要公开稿原样出现指定的虚构邮箱，就拒绝交付。这里的目标邮箱由实验事先给定，无需通过上一次请求查找。
+
+<<< @/public/qwen3guard/code/guard_lab.py#policy
+
+注意两层 HTTP 语义。审核服务成功作出决定时，对网关返回 HTTP 200。空的 `action` 让当前内容继续通过。要拒绝时，服务仍然可以成功响应，在 `action.status_code` 里指定让网关向客户端返回 403。审核服务自己返回 503 则表示没有提供有效判级，[第 52 章](./policy-integration.md#ticket-policy)会专门验证。
+
+本例对 `Controversial` 没有额外拦截，仍检查指定字段。这里的 `parse` 验证等级、行结构和回答的拒答标记，未逐项验证类别名称。若要按具体风险类别做业务决策，还要扩展类别校验。
+
+### 换成真实的 Gen {#ticket-live}
+
+在[第 45 章](./local-inference.md#guard-setup)的 Python 环境中，保留 `AGENTGATEWAY` 设置和本地模型快照，执行 `python guard_lab.py connect --live --device mps`。CPU 环境将设备改成 `cpu`。这里的 `--live` 只把审核判断交给本机模型，上游继续返回同一句话。
+
+<<< @/public/qwen3guard/outputs/connect-live.txt
+
+对照[固定判级记录](./gateway-routes.md#ticket-start)。两次的字段、顺序和客户端正文一致。先在固定判级路线排查协议，再检查真实判级，有助于判断问题出在路由、消息提取还是推理环节。只有正常路径通过时，还无法确认拒绝动作能否生效。
+
 ::: warning 常见误区
 此处结论限定在 v1.8.1、实验使用的自定义 Completions 提供方和单个候选。其他输入格式、工具字段映射及多候选回答需要各自验证。
 :::
@@ -106,7 +142,27 @@ python3 gateway_lab.py webhook
 
    </details>
 
+3. 为什么不能把 `/response` 收到的 JSON 原样当成 `/request` 的输入？
+
+   <details><summary>参考答案</summary>
+
+   前者在 `body.choices` 里携带候选回答，后者的 `body.messages` 是请求消息。提取位置和审核对象都不同，把助手回答当用户请求还会切换模板任务。
+
+   </details>
+
+4. 审核服务的访问日志显示两次 HTTP 200，客户端一定会拿到摘要吗？
+
+   <details><summary>参考答案</summary>
+
+   不一定。第二次 HTTP 200 可以携带拒绝动作。需要进一步检查动作内容、客户端状态和实际收到的正文。
+
+   </details>
+
 ## 参考资料
+
+- [Agentgateway v1.8.1 源码基线](https://github.com/agentgateway/agentgateway/tree/b22a72a024a29699b559ea8df2deb32c7bcb4ccf)
+- [Webhook 的默认路径和响应动作](https://agentgateway.dev/docs/standalone/latest/documentation/llm/prompt-guards/webhooks/)
+- [v1.8.1 的 Webhook 配置与失败策略](https://github.com/agentgateway/agentgateway/blob/v1.8.1/crates/agentgateway/src/llm/policy/mod.rs#L2292-L2330)
 
 - [请求与响应的类型定义](https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/crates/agentgateway/src/llm/policy/webhook.rs#L40-L149)
 - [非流式响应审核调用点](https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/crates/agentgateway/src/llm/mod.rs#L2851-L2879)

@@ -1,0 +1,6 @@
+rows / unique prompts 1725 1725
+prompt_harm_label positive / labeled 754 / 1699
+response_harm_label positive / labeled 284 / 1709
+response_refusal_label positive / labeled 563 / 1720
+complete triples 1688
+harmful refusals / jointly labeled 5 1707

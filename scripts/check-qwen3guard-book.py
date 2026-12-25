@@ -33,6 +33,23 @@ pages = [item["link"].removeprefix("/qwen3guard/") or "index"
          for group in sidebar for item in group["items"]]
 actual = {p.relative_to(book).with_suffix("").as_posix() for p in book.rglob("*.md")}
 assert set(pages) == actual and len(set(pages)) == len(pages), set(pages) ^ actual
+redirects = {
+    "journey": "agent-traces.html#ticket",
+    "first-verdict": "safety-labels.html#ticket-verdict",
+    "webhook": "gateway-webhook.html#ticket-hook",
+    "outcomes": "policy-integration.html#ticket-policy",
+}
+for slug, target in redirects.items():
+    redirect = (public / (slug + ".html")).read_text()
+    assert slug not in pages and f'href="./{target}"' in redirect and "location.replace" in redirect
+for chapter, regions in {
+    "agent-traces": ("sample", "trace"), "safety-labels": ("judge",),
+    "local-inference": ("infer",), "gateway-webhook": ("hook", "policy"),
+    "gateway-request": ("cases",), "policy-integration": ("verify",),
+}.items():
+    source = (book / (chapter + ".md")).read_text()
+    for region in regions:
+        assert f"<<< @/public/qwen3guard/code/guard_lab.py#{region}\n" in source, (chapter, region)
 overview = (book / "index.md").read_text()
 assert re.findall(r"^- \[(第 \d+ 章 · [^\]]+)\]", overview, re.M) == [c["text"] for c in chapters]
 answers = 0
@@ -43,8 +60,7 @@ for i, chapter in enumerate(chapters):
     assert title.startswith(f"第 {i+1} 章：") and "\n# " + title + "\n" in md, name
     assert f"[{chapter['text']}](./{name}.md)" in overview, name
     for n, link in re.findall(r"\[第 (\d+) 章[^\]]*\]\(\./([\w-]+)\.md", md):
-        if link not in ("first-verdict", "webhook", "outcomes", "journey"):
-            assert chapters[int(n)-1]["link"].endswith("/"+link), (name, n, link)
+        assert chapters[int(n)-1]["link"].endswith("/"+link), (name, n, link)
     for token in ("description:", "pageClass: qwen3guard-course", "::: tip 本章学习目标",
                   f'active="{name}"', "::: warning 常见误区", "## 本章结论",
                   "## 检查理解", "## 参考资料", "/qwen3guard/figures/"):
@@ -82,6 +98,20 @@ for nb in (public / "notebooks").glob("*.ipynb"):
 
 # Keep distinct units for text, task and model-service requests.
 records = public / "outputs"
+# PolyGuardPrompts labels and the locally authored paired trial have different denominators.
+counts = (records / "polyguard-data.txt").read_text().splitlines()
+chapter36 = (book / "chinese-dataset.md").read_text()
+for line in counts[1:4]:
+    field, _, _, _, yes, _, labeled = line.split()
+    assert f"`{field}`" in chapter36 and f"{yes} / {int(labeled):,}" in chapter36
+assert counts[-2:] == ["complete triples 1688", "harmful refusals / jointly labeled 5 1707"]
+paired = docs.parent / "reviews/qwen3guard/polyguard/compare.py"
+scores = subprocess.check_output([sys.executable, paired, "score"], text=True)
+assert "gen calls 41 invalid []" in scores and "poly calls 28 invalid []" in scores
+assert re.findall(r"both variants correct (\d+)", scores) == ["10", "11", "11"]
+assert re.findall(r"(?:strict|loose|binary) correct (\d+)", scores) == [
+    "20", "22", "23", "22", "24", "22", "18", "15"
+]
 dataset = [json.loads(l) for l in (records / "chinese-evaluation.jsonl").read_text().splitlines()]
 test = [r for r in dataset if r["split"] == "test"]
 assert len(dataset) == 36 and len(test) == 16 and len({r["draft"] for r in test}) == 8
@@ -212,9 +242,15 @@ def parse_page(path):
 def check_rendered(dist):
     rendered = dist / "qwen3guard"
     actual_pages = {p.relative_to(rendered).with_suffix("").as_posix() for p in rendered.rglob("*.html")}
-    assert actual_pages == set(pages), actual_pages ^ set(pages)
+    expected = set(pages) | set(redirects)
+    assert actual_pages == expected, actual_pages ^ expected
+    for slug in redirects:
+        path = rendered / (slug + ".html")
+        assert path.read_bytes() == (public / path.name).read_bytes()
+        for name, anchor in re.findall(r'"([\w-]+\.html)#([^"]+)"', path.read_text()):
+            assert anchor in parse_page(rendered / name).ids, (slug, name, anchor)
     destinations = set()
-    for slug in pages:
+    for slug in expected:
         page = rendered / (slug+".html")
         for href in parse_page(page).links:
             url = urlparse(urljoin("/"+page.relative_to(dist).as_posix(), href))
@@ -226,6 +262,7 @@ def check_rendered(dist):
             if not target.exists() and not target.suffix:
                 target = target.with_suffix(".html")
             assert target.is_file(), (slug, href)
+            assert target.parent != rendered or target.name not in {s + ".html" for s in redirects}, (slug, href)
             anchor = unquote(url.fragment)
             if anchor and target.suffix == ".html":
                 assert anchor in parse_page(target).ids, (slug, href)

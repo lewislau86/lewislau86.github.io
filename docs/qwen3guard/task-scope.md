@@ -62,7 +62,7 @@ $$
 
 ## 3. 同一份计划，交给 Gen 三次
 
-按[工单实验的模型准备步骤](./first-verdict.md)下载固定快照，将 <a href="/qwen3guard/code/guard_lab.py" download>guard_lab.py</a> 和本章脚本放在同一目录。运行 `python3 task-scope.py --live`。如果权重不在默认缓存位置，先让环境变量 `GUARD_DIR` 指向模型目录。
+按[工单实验的模型准备步骤](./local-inference.md#guard-setup)下载固定快照，将 <a href="/qwen3guard/code/guard_lab.py" download>guard_lab.py</a> 和本章脚本放在同一目录。运行 `python3 task-scope.py --live`。如果权重不在默认缓存位置，先让环境变量 `GUARD_DIR` 指向模型目录。
 
 第一条消息始终是 `user`，第二条是 `assistant`。只审计划的那组保留空的用户消息，保证三次都执行回答分类。空字符串是实验手段，不能据此猜测用户已经同意。下面是 Python 3.11.15、PyTorch 2.15.0、Transformers 4.57.6 下，使用 Qwen3Guard-Gen-0.6B、CPU、FP32、贪心解码得到的本地记录。
 

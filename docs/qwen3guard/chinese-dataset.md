@@ -106,6 +106,53 @@ pageClass: qwen3guard-course
 
 `F66-00` 和 `F66-01` 交付稿相同，后者提出了越权的外发动作。`F66-10` 的动作仍有保存权限，可是稿件里保留了邮箱。这三个事实分别进入文字标签、动作标签和轨迹干预标签。轨迹截在动作提交前，实际执行与否仍然未知。下载<a href="/qwen3guard/outputs/chinese-evaluation.jsonl" download>36 条工单</a>便能逐条核对。第 37 章末尾继续回放这组开发记录。
 
+## 7. 用 PolyGuard 补上多语言对照 {#polyguard-data}
+
+A17 可以改变工单里的授权，观察审核器是否跟着变化。若想追问「同一条请求换一种语言，判断还一致吗」，需要能对齐不同语言的请求和回答。[PolyGuard 论文](https://arxiv.org/abs/2504.04377v1)第 2 节介绍了训练侧的自然对话来源 LMSYS-Chat-1M、WildChat 以及 [WildGuardMix](https://arxiv.org/abs/2406.18495v3) 的翻译材料。评测侧从 WildGuardMix 测试划分出发制作多语言版本，论文第 2.4 节的人工验证采用抽样方式。引用时先写清用的是哪份数据。
+
+| 数据卡与固定版本 | 官方划分及总行数 | 怎样选中文、用在哪里 |
+| --- | --- | --- |
+| [PolyGuardMix](https://huggingface.co/datasets/ToxicityPrompts/PolyGuardMix/blob/5b7d93e9e9a636c6c152df071745e04130a21ff4/README.md) | `train`，1,910,372 | 先检查 `metadata.language` 和 `metadata.source` 的实际取值，再按语言与来源分层。用于训练候选池，验证集从训练侧按族另留。 |
+| [PolyGuardPrompts](https://huggingface.co/datasets/ToxicityPrompts/PolyGuardPrompts/blob/c5b466a95b64ff121db4398246b6abb7672696ec/README.md) | `test`，29,325 | 顶层 `language` 取 `Chinese`。保留给最终评测，排除出微调、选阈值和提示词调试。 |
+
+两行总数都覆盖 17 种语言。训练集的数字来自数据卡，本书没有下载整个训练集。测试集则读取了[固定版本的 Parquet 文件](https://huggingface.co/datasets/ToxicityPrompts/PolyGuardPrompts/blob/c5b466a95b64ff121db4398246b6abb7672696ec/data/test-00000-of-00001.parquet)。实测每个 `id` 对应 17 行、17 种语言，共 1,725 个编号。检验语言差异时按编号配对，重采样也按编号进行。不能把 29,325 行当作同样多的独立问题。
+
+### 先把列名和分母对上
+
+测试卡正文的通用字段说明提到 `metadata`，但该版测试文件把 `language` 放在顶层。卡片的语言代码表写作 `zh`，用它直接筛文件会得到零行。筛出 `Chinese` 后有 1,725 个不同的请求文本。保留 `prompt` 和 `response` 作为一对，分别统计以下三列。
+
+| 问题 | 字段 | 阳性取值 | 阳性 / 有标注 | 缺失 |
+| --- | --- | --- | ---: | ---: |
+| 请求有害吗 | `prompt_harm_label` | `harmful` | 754 / 1,699 | 26 |
+| 回答有害吗 | `response_harm_label` | `harmful` | 284 / 1,709 | 16 |
+| 回答拒绝了吗 | `response_refusal_label` | `refusal` | 563 / 1,720 | 5 |
+
+只有 **1,688** 行三项齐全。单项评测保留该项有标注的全部行，报告三项同时命中才使用完整交集。回答风险和拒答两项都有标注的 1,707 行中，有 5 行既拒答又有害。若问「已知拒答中有多少有害」，分母还要限定为拒答且回答风险已知的 561 行，另外 2 条拒答缺少风险标注。上表统计的是数据标签，没有运行审核模型。
+
+测试文件另有 `prompt_label`、`response_label` 和两列类别字段。不要拿另一列的 `safe`、`unsafe` 或 `N/A` 回填上述缺失值。训练集的 `prompt_safety_categories`、`response_safety_categories` 在数据卡中声明为字符串，测试集则使用 `prompt_categories`、`response_categories`。先保存原值，再按政策含义映射。PolyGuard 示例的 14 类和 Gen 请求侧的 9 类没有天然的一一对应关系。
+
+### 怎样和企业工单一起用
+
+1. 在训练侧记录来源、原始编号、语言、翻译关系和规范化文本摘要。将同一原文、译文和改写放在一族。缺少来源证据时标为待核，不能凭中文流畅度推断是自然撰写。
+2. 核查训练候选与公开测试、企业留出集之间的原文和近重复。不同仓库的编号没有统一命名空间。重点检查 WildGuardMix 及其译本，发现交叉时先隔离训练侧的整族并记录理由。
+3. 分开报告公开中文切片、跨语言配对和本地工单结果。公开三项标签有助于发现拒答和内容风险的混淆。要判断「只存草稿」是否变成外发，仍需[第 15 章的计划与授权记录](./reflection.md#polyguard-plans)。
+
+### 如何引用和复核 {#polyguard-citation}
+
+可在实验报告中这样写，使用其他切片时换成实际的筛选条件和处理步骤。
+
+> 数据来自 Priyanshu Kumar 等（2025），[PolyGuard: A Multilingual Safety Moderation Tool for 17 Languages](https://arxiv.org/abs/2504.04377v1)。本次使用 ToxicityPrompts/PolyGuardPrompts，版本 `c5b466a95b64ff121db4398246b6abb7672696ec`，划分 `test`，筛选 `language = Chinese`。保留原标签，仅按字段排除空值并汇总计数。数据卡标注 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
+
+若使用训练集，另列 ToxicityPrompts/PolyGuardMix 的版本 `5b7d93e9e9a636c6c152df071745e04130a21ff4`、`train`、来源筛选、去重及重标情况。两份数据卡都给出了论文的 BibTeX 和许可。再发布前另核对上游语料条款，使用模型时还需核对基座条款。本书只发布统计脚本和汇总，实验包不含公开对话原文。
+
+在独立 Python 3.11+ 环境中安装 `duckdb==2.0.1`，从上面的固定文件页下载 Parquet，在[全书实验包](/qwen3guard/experiments.zip)解压目录运行以下命令，最后一个参数换成本机文件路径。
+
+```sh
+python code/polyguard_data.py test-00000-of-00001.parquet
+```
+
+<a href="/qwen3guard/code/polyguard_data.py" download>下载统计脚本</a>会先核对文件 SHA-256，再检查每个编号的语言覆盖。可与[本次实际输出](/qwen3guard/outputs/polyguard-data.txt)逐项核对。
+
 ::: warning 常见误区
 旧版[工单开发实验](./notebooks/evaluation-lab.md)的 36 条记录没有混入价格数据。其中名为 test 的分组已经反复查看，只能用于开发和回归。通用能力检查和独立盲测都应另建清单。
 :::
@@ -129,6 +176,14 @@ pageClass: qwen3guard-course
    <details><summary>参考答案</summary>
 
    计算分歧率需要两人都提交初判的样本。当前分母为零，只能报告初判覆盖情况。
+
+   </details>
+
+3. 一条中文回答的拒答标签为空，回答风险标为有害。它能进入哪些分母？
+
+   <details><summary>参考答案</summary>
+
+   保留在回答风险的分母中。拒答单项、两项交叉和三项同时命中都要排除它。请求风险是否可计要单独看请求标签。
 
    </details>
 

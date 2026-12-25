@@ -130,7 +130,7 @@ $$
 若把 0.6B 当成精确计数，模型里应该有六亿个参数。把词表嵌入和输出头分别累加，可能还会再多算一块矩阵。怎样核对？
 
 ::: info 本章代码从哪里来
-下载 <a href="/qwen3guard/code/gen_probe.py" download>gen_probe.py</a>（[GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/qwen3guard/code/gen_probe.py)），按[固定版本环境](./first-verdict.md)下载快照后运行 `python3 gen_probe.py`。本篇记录使用 Apple M4、PyTorch 2.15.0 和 Transformers 4.57.6，CPU FP32，权重来自本地缓存。下面同时列出第 8、9 章将复用的记录。
+下载 <a href="/qwen3guard/code/gen_probe.py" download>gen_probe.py</a>（[GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/qwen3guard/code/gen_probe.py)），按[固定版本环境](./local-inference.md#guard-setup)下载快照后运行 `python3 gen_probe.py`。本篇记录使用 Apple M4、PyTorch 2.15.0 和 Transformers 4.57.6，CPU FP32，权重来自本地缓存。下面同时列出第 8、9 章将复用的记录。
 :::
 
 <<< @/public/qwen3guard/outputs/gen-probe.txt

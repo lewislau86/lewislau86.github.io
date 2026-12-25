@@ -329,7 +329,7 @@
         "link": "/qwen3guard/notebooks/evaluation-lab"
       },
       {
-        "text": "原版 · 工单摘要的双向审核",
+        "text": "工单摘要的双向审核",
         "link": "/qwen3guard/notebooks/guard-lab"
       }
     ]
@@ -349,28 +349,6 @@
       {
         "text": "实验三 · 秩一更新的代价",
         "link": "/qwen3guard/domain-tuning"
-      }
-    ]
-  },
-  {
-    "text": "配套实验 · 原版第一篇",
-    "collapsed": true,
-    "items": [
-      {
-        "text": "第 1 章 · 一条客服记录的去向",
-        "link": "/qwen3guard/journey"
-      },
-      {
-        "text": "第 2 章 · 第一次运行 Qwen3Guard-Gen",
-        "link": "/qwen3guard/first-verdict"
-      },
-      {
-        "text": "第 3 章 · 把 Qwen3Guard 接到 Agentgateway",
-        "link": "/qwen3guard/webhook"
-      },
-      {
-        "text": "第 4 章 · 放行、拒绝和审核失败",
-        "link": "/qwen3guard/outcomes"
       }
     ]
   }

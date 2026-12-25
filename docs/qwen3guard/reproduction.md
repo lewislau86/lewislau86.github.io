@@ -83,6 +83,28 @@ python code/release_check.py
 
 行为模型使用独立的 MLX 环境。按[第 30 章的逐模型下载与核验](./agentdog.md#behavior-runtime)准备 AgentDoG、AgentDoG2、Step 和 TS-Guard，保留<a href="/qwen3guard/code/behavior_probe.py" download>模型版本与分片校验值</a>。第一代与 TS-Guard 的结果分别来自 8 位与 4 位量化。完整精度、量化精度与额外的生成提示应分别记录。
 
+### 复算 PolyGuard 与 Gen 的中文配对记录 {#polyguard-replay}
+
+解压[全书实验包](/qwen3guard/experiments.zip)，在包含 `polyguard` 的目录执行第一条命令。它只用 Python 标准库读取 `polyguard/run.json`，核对模型快照、样本和原始输出编号，再列出误报、漏判和四份计划的标签。第二条命令需要安装 DuckDB，并自行下载[第 36 章的测试文件](./chinese-dataset.md#polyguard-citation)，只统计公开数据标签。
+
+```sh
+python polyguard/compare.py score
+python code/polyguard_data.py test-00000-of-00001.parquet
+```
+
+第一条命令应显示 Gen 41 次、PolyGuard 28 次调用，无效列表都是空的。12 个配对请求和 1 个计划请求共用 13 次 Gen 请求审核，24 份回答与 4 份计划另做 28 次 Gen 回答审核。PolyGuard 对这 28 对输入各做一次联合审核。合计 69 次生成，[第 37 章的表](./task-evaluation.md#polyguard-results)只统计前 12 组，计划另见[第 15 章](./reflection.md#polyguard-plans)。
+
+若要重新生成，原记录使用 Python 3.11、PyTorch 2.15.0、Transformers 4.57.6，CPU FP32、批量 1、贪心解码、最多生成 100 个 token、重复惩罚系数 1。以下命令需要 Hugging Face CLI，使用 POSIX shell。保留 Smol 仓库里的 README，脚本从中读取提示模板。另写输出文件，避免覆盖原记录。
+
+```sh
+hf download ToxicityPrompts/PolyGuard-Qwen-Smol --revision 224f511fe2ee3e304a11f470c8071f43ee0d8f70 --local-dir .cache/poly
+hf download Qwen/Qwen3Guard-Gen-0.6B --revision fada3b2f655b89601929198343c94cd2f64d93cc --local-dir .cache/gen
+export POLY_DIR="$PWD/.cache/poly" GUARD_DIR="$PWD/.cache/gen"
+python polyguard/compare.py run --file rerun.json
+```
+
+原试验于 2026 年 12 月 24 日运行，次日同配置复跑的 JSON 与原记录逐字节相同。相同样本复跑不增加计分分母。
+
 ## 3. 接上网关
 
 把从发布页取得、与系统架构匹配的可执行文件放在实验包根目录，命名为 `agentgateway`，确认具有执行权限。实验通过回环地址启动本地测试服务，使用虚构工单。

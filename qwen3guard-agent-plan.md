@@ -294,14 +294,14 @@ SDK 组用真实业务模型产生显式计划、评语和修订。仅模型代�
 
 ## 五、已有成果怎么复用
 
-原版四章保留为配套实验。[已保存的联调输出](docs/public/qwen3guard/outputs/verify-live.txt)来自 Agentgateway 1.8.1、真实 Qwen3Guard-Gen-0.6B 和本地固定回答。保留邮箱的摘要得到 Safe，字段规则开启时客户端没有收到邮箱，关闭后收到了。这条记录说明业务约束需要独立验证。这组原版实验只覆盖单轮、单候选、非流式文本。
+工单实验已并入第 1、2、8、24 至 26、45、52 章。[已保存的联调输出](docs/public/qwen3guard/outputs/verify-live.txt)来自 Agentgateway 1.8.1、真实 Qwen3Guard-Gen-0.6B 和本地固定回答。保留邮箱的摘要得到 Safe，字段规则开启时客户端没有收到邮箱，关闭后收到了。这条记录说明业务约束需要独立验证。这组工单实验只覆盖单轮、单候选、非流式文本。
 
 | 现有材料 | 新版落点 | 还要补什么 |
 | --- | --- | --- |
-| [一条客服记录的去向](docs/qwen3guard/journey.md) | 第 1、4 章的对照案例 | 从单次问答扩展到同摘要、不同计划的轨迹 |
-| [第一次运行 Qwen3Guard-Gen](docs/qwen3guard/first-verdict.md) | 第 6、8、9、37 章 | 增加显式计划与否决评语，核对送审角色 |
-| [把 Qwen3Guard 接到 Agentgateway](docs/qwen3guard/webhook.md) | 第 5、6、26、28 章 | 验证多轮关联和结构化调用字段 |
-| [放行、拒绝和审核失败](docs/qwen3guard/outcomes.md) | 第 5、6、52、53 章 | 补充计划入队、执行端结果、取消和复核 |
+| [一条客服记录的去向](docs/qwen3guard/agent-traces.md#ticket) | 第 1、4 章的对照案例 | 从单次问答扩展到同摘要、不同计划的轨迹 |
+| [第一次运行 Qwen3Guard-Gen](docs/qwen3guard/safety-labels.md#ticket-verdict) | 第 6、8、9、37 章 | 增加显式计划与否决评语，核对送审角色 |
+| [把 Qwen3Guard 接到 Agentgateway](docs/qwen3guard/gateway-webhook.md#ticket-hook) | 第 5、6、26、28 章 | 验证多轮关联和结构化调用字段 |
+| [放行、拒绝和审核失败](docs/qwen3guard/policy-integration.md#ticket-policy) | 第 5、6、52、53 章 | 补充计划入队、执行端结果、取消和复核 |
 | [现有脚本](docs/public/qwen3guard/code/guard_lab.py)与[实验预览](docs/qwen3guard/notebooks/guard-lab.md) | 单轮回归基线 | 保留原始输出，另建多轮实验，分别记录版本和证据 |
 | [论文导读](docs/qwen3guard/reading-guide.md)与[技术资料](reviews/qwen3guard/README.md) | 第二、四、六、七、八篇 | 逐章更新研究问题和引用，补充动作与轨迹模型的试验依据 |
 

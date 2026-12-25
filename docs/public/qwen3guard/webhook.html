@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>工单实验已并入正文</title>
+<noscript><meta http-equiv="refresh" content="0;url=./gateway-webhook.html#ticket-hook"></noscript>
+<a href="./gateway-webhook.html#ticket-hook">继续阅读工单实验</a>
+<script>
+const sections = {
+  "_1-启动一个用完就退出的网关": "gateway-routes.html#ticket-start",
+  "lab-addresses": "gateway-routes.html#lab-addresses",
+  "_4-从标签得到一次可执行的动作": "gateway-webhook.html#ticket-action",
+  "动手实验-·-换成真实的-gen": "gateway-webhook.html#ticket-live",
+  "本章结论": "gateway-webhook.html#本章结论",
+  "检查理解": "gateway-webhook.html#检查理解",
+  "参考资料": "gateway-webhook.html#参考资料"
+};
+const section = decodeURIComponent(location.hash.slice(1));
+location.replace("./" + (Object.hasOwn(sections, section) ? sections[section] : "gateway-webhook.html#ticket-hook"));
+</script>
+</html>

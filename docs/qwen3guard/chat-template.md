@@ -118,6 +118,6 @@ Qwen3Guard 的审核对象由消息角色和模板共同确定。网关响应审
 ## 参考资料
 
 - [Gen-0.6B tokenizer_config.json](https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B/blob/fada3b2f655b89601929198343c94cd2f64d93cc/tokenizer_config.json)
-- [配套实验的 Webhook 字段实测](./webhook.md#lab-addresses)
+- [工单实验的 Webhook 字段实测](./gateway-routes.md#lab-addresses)
 
 [下一章 · 第 10 章 · Qwen3Guard-Stream 的分类头架构](./stream-architecture.md)

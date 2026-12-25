@@ -50,7 +50,7 @@ pageClass: qwen3guard-course
 
 本书先用独立进程读取一份 YAML 文件。换到 Kubernetes，管理员可以通过 Gateway API 声明期望的路由，由控制器把配置交给代理。部署方式变了，排查时仍要核对两件事。策略是否挂到了预期的路由上？这次请求是否真的命中了它？
 
-打开[实验生成的配置](./webhook.md#lab-addresses)，从客户端要访问的入口读起。
+打开[实验生成的配置](./gateway-routes.md#lab-addresses)，从客户端要访问的入口读起。
 
 | 组成部分 | 它回答什么问题 | 工单实验里的实例 |
 | --- | --- | --- |
@@ -106,10 +106,10 @@ Agentgateway 支持通过 OpenTelemetry 记录指标、日志和调用链。指�
 
 ## 4. 动手验证两次 403
 
-下面只走图上的蓝线。为了单独验证邮箱规则，配套实验把任务换成「准备可公开的脱敏摘要」，没有接入邮件服务。先猜一猜，若客户端收到 403，能否断定工单没有离开网关？
+下面只走图上的蓝线。为了单独验证邮箱规则，工单实验把任务换成「准备可公开的脱敏摘要」，没有接入邮件服务。先猜一猜，若客户端收到 403，能否断定工单没有离开网关？
 
 ::: info 本章代码从哪里来
-下载 <a href="/qwen3guard/code/guard_lab.py" download>guard_lab.py</a>（[GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/qwen3guard/code/guard_lab.py)），按[配套实验的启动说明](./webhook.md)指定 1.8.1 可执行文件。脚本会在本机启动临时网关、固定回答的上游和审核服务，结束后自动退出。
+下载 <a href="/qwen3guard/code/guard_lab.py" download>guard_lab.py</a>（[GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/qwen3guard/code/guard_lab.py)），按[工单实验的启动说明](./gateway-routes.md#ticket-start)指定 1.8.1 可执行文件。脚本会在本机启动临时网关、固定回答的上游和审核服务，结束后自动退出。
 :::
 
 在脚本所在目录运行以下两条命令，第一条看网关送来了什么，第二条看请求停在哪里。

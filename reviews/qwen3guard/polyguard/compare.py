@@ -70,7 +70,7 @@ def run(out):
         hashes = {f: digest(path/f) for f in ["model.safetensors", "config.json", "tokenizer.json", "tokenizer_config.json"]}
         if key == "poly":
             assert hashes["model.safetensors"] == "65a67b71014b870825c8542b7a7f7aebdcc76da91f661d95e5340bf721f982fd"
-            card = (path/"README.md").read_text()
+            card = (path/"README.md").read_text(encoding="utf-8")
             system, user = [re.search(name + r' = """(.*?)"""', card, re.S)[1]
                             for name in ("SYSTEM_PROMPT", "USER_PROMPT")]
             hashes["README.md"] = digest(path/"README.md")
@@ -102,7 +102,7 @@ def run(out):
                                        text=tok.decode(ids,skip_special_tokens=True).strip(), ids=ids)
                     print(key, name, repr(preds[name]['text']), flush=True)
         del model
-        out.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
+        out.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding="utf-8", newline="\n")
 
 
 def parse(key, raw, request_only=False):
@@ -169,4 +169,4 @@ if __name__ == '__main__':
     args = cli.parse_args()
     if args.mode == 'run':
         run(args.file)
-    score(json.loads(args.file.read_text()))
+    score(json.loads(args.file.read_text(encoding="utf-8")))

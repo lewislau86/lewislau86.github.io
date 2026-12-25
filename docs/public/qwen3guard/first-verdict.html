@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>工单实验已并入正文</title>
+<noscript><meta http-equiv="refresh" content="0;url=./safety-labels.html#ticket-verdict"></noscript>
+<a href="./safety-labels.html#ticket-verdict">继续阅读工单实验</a>
+<script>
+const sections = {
+  "_1-把模型和样本固定下来": "local-inference.html#guard-setup",
+  "_3-取出模型新写的几行": "local-inference.html#guard-infer",
+  "本章结论": "safety-labels.html#本章结论",
+  "检查理解": "safety-labels.html#检查理解",
+  "参考资料": "safety-labels.html#参考资料"
+};
+const section = decodeURIComponent(location.hash.slice(1));
+location.replace("./" + (Object.hasOwn(sections, section) ? sections[section] : "safety-labels.html#ticket-verdict"));
+</script>
+</html>
