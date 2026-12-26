@@ -1,6 +1,11 @@
 import { defineConfig } from 'vitepress'
 import * as sfc from 'vue/compiler-sfc'
 import { servePython, copyPython } from './notebook-runtime'
+import postSidebar from './post-training-sidebar.json'
+import deepRlSidebar from './deep-rl-sidebar.json'
+import datawhaleSidebar from './post-training-datawhale-sidebar.json'
+import rlhfSidebar from './post-training-rlhf-sidebar.json'
+import alignmentSidebar from './post-training-alignment-sidebar.json'
 import mathSidebar from './math-for-llms-sidebar.json'
 import guardSidebar from './qwen3guard-sidebar.json'
 import tinyllmSidebar from './tinyllm-sidebar.json'
@@ -88,14 +93,15 @@ export default defineConfig({
       },
       {
         text: '深度学习',
-        activeMatch: '^/(tinyllm|moe-handbook-zh|understanding-deep-learning|representation-learning|gguf-quant-internals|strata-inference)/',
+        activeMatch: '^/(tinyllm|moe-handbook-zh|understanding-deep-learning|representation-learning|gguf-quant-internals|strata-inference|deep-rl)/',
         items: [
           { text: '理解深度学习', link: '/understanding-deep-learning/' },
           { text: 'TinyLLM', link: '/tinyllm/' },
           { text: '表征学习', link: '/representation-learning/' },
           { text: 'MoE 手册', link: '/moe-handbook-zh/' },
           { text: 'GGUF 量化内幕', link: '/gguf-quant-internals/' },
-          { text: '推理系统 · Strata', link: '/strata-inference/' }
+          { text: '推理系统 · Strata', link: '/strata-inference/' },
+          { text: '深度强化学习 · Hugging Face', link: '/deep-rl/' }
         ]
       },
       {
@@ -119,9 +125,16 @@ export default defineConfig({
       },
       { text: '我的笔记', link: '/notes' },
       { text: '讨论', link: '/discuss' },
-      { text: '关于', link: '/about' }
+      { text: '关于', link: '/about' },
+      { text: '后训练', activeMatch: '^/post-training/', items: postSidebar[0].items }
     ],
     sidebar: {
+      '/deep-rl/': deepRlSidebar,
+      '/post-training/datawhale/': datawhaleSidebar,
+      '/post-training/rlhf/': rlhfSidebar,
+      '/post-training/alignment/': alignmentSidebar,
+      '/post-training/notebooks/': datawhaleSidebar,
+      '/post-training/': postSidebar,
       '/math-for-llms/': mathSidebar,
       '/representation-learning/': representationLearningSidebar,
       '/understanding-deep-learning/': understandingDeepLearningSidebar,
@@ -160,7 +173,8 @@ export default defineConfig({
           { text: '深度表征学习工程实践', link: '/representation-learning/' },
           { text: '终极 MoE 训练手册', link: '/moe-handbook-zh/' },
           { text: 'GGUF 量化内幕', link: '/gguf-quant-internals/' },
-          { text: '从 Strata 学推理系统', link: '/strata-inference/' }
+          { text: '从 Strata 学推理系统', link: '/strata-inference/' },
+          { text: '深度强化学习 · Hugging Face', link: '/deep-rl/' }
         ]
       },
       {
@@ -208,7 +222,8 @@ export default defineConfig({
           { text: '课程写作规范', link: '/guide/course-conventions' },
           { text: 'Markdown 写作示例', link: '/guide/markdown' }
         ]
-      }
+      },
+      { ...postSidebar[0], collapsed: false }
       ]
     },
     notFound: {

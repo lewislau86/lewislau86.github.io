@@ -41,10 +41,16 @@ export const BOOKS: [string, string][] = [
   ['/ontology/', '本体工程'],
   ['/gguf-quant-internals/', 'GGUF 量化内幕'],
   ['/strata-inference/', '从 Strata 学推理系统'],
+  ['/deep-rl/', 'Hugging Face 深度强化学习'],
   ['/nautilus-trader/', '深入理解 NautilusTrader'],
   ['/mini-redis/', 'mini-redis 源码分析'],
   ['/burn/', 'Burn · 深度学习框架'],
   ['/guide/', '使用指南'],
+  ['/post-training/datawhale/', '大语言模型后训练 · Datawhale'],
+  ['/post-training/notebooks/', '大语言模型后训练 · Datawhale'],
+  ['/post-training/rlhf/', 'RLHF 中文手册'],
+  ['/post-training/alignment/', '大模型后训练：对齐、推理与智能体'],
+  ['/post-training/', '后训练'],
 ]
 
 export function bookOf(path: string): string {
@@ -62,7 +68,7 @@ export function normPath(p: string): string {
     // 非法的百分号编码：按原样使用
   }
   s = s.replace(/\.html$/, '').replace(/\/index$/, '/')
-  return s || '/'
+  return s.replace(/^\/post-training\/deep-rl\//, '/deep-rl/') || '/'
 }
 
 function empty(): ReaderDB {
@@ -75,7 +81,16 @@ function read(): ReaderDB {
     const raw = localStorage.getItem(KEY)
     if (!raw) return empty()
     const db = JSON.parse(raw) as ReaderDB
-    return db && db.version === 1 && db.pages ? db : empty()
+    if (!db || db.version !== 1 || !db.pages) return empty()
+    // 兼容课程独立前保存的书签和批注。
+    for (const old of Object.keys(db.pages)) {
+      if (!old.startsWith('/post-training/deep-rl/')) continue
+      const current = normPath(old)
+      if (db.pages[current]) continue
+      db.pages[current] = db.pages[old]
+      delete db.pages[old]
+    }
+    return db
   } catch {
     return empty()
   }

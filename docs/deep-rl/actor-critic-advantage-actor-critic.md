@@ -1,0 +1,85 @@
+---
+title: "Actor-Critic · 优势演员-评论员算法（A2C）"
+pageClass: deep-rl-book
+outline: 2
+editLink: false
+---
+
+<!-- 由 scripts/import-deep-rl.py 生成，来源 huggingface-cn/deep-rl-class-zh-CN@98e99e1021913ffecf261519155e6cd518726592 units/zh-CN/unit6/advantage-actor-critic.mdx -->
+
+# Actor-Critic · 优势演员-评论员算法（A2C）
+
+[知识库首页](../index.md) · [全书目录](./index.md#part-10) · [上一篇](./actor-critic-variance-problem.md) · [下一篇](./actor-critic-hands-on.md)
+
+## 使用演员--评论员方法减少方差
+
+减少强化学习算法的方差并更快更好地训练我们的智能体的解决方案是结合使用基于策略和基于价值的方法：*演员--评论员方法*。
+
+要了解*演员--评论员*方法，请想象你玩电子游戏。 你可以和一个朋友一起玩，他会给你一些反馈。 此种情况下，你是演员，你的朋友是评论员。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit8/ac.jpg" alt="Actor Critic" />
+
+一开始你不知道怎么玩，<strong>所以你随机尝试一些动作</strong>。 评论员会观察你的行为并<strong>提供反馈</strong>。
+
+从此反馈中学习，<strong>你将更新你的策略并更好地玩该游戏。</strong>
+
+另一方面，你的朋友（评论员）也会更新他们提供反馈的方式，以便下次可以做得更好。
+
+这就是“演员--评论员”方法背后的理念。我们学习了两个函数近似:
+
+- *一项策略*，<strong>控制我们的智能体如何行动</strong>: $\pi_{\theta}(s,a)$
+- *一个价值函数*，通过衡量所采取的行动有多好来协助策略更新: $\hat{q}_{w}(s,a)$
+
+## 演员--评论员方法过程
+
+现在我们已经有了对演员--评论员方法的总体看法，让我们更深入地了解演员和评论员在训练过程中是如何一起改进的。
+
+正如我们所见，对于演员--评论员方法，有两个函数近似（两个神经网络）：
+
+- *演员*，一个参数化的<strong>策略函数</strong> theta: $\pi_{\theta}(s,a)$
+- *评论员*，一个参数化的<strong>价值函数</strong> w: $\hat{q}_{w}(s,a)$
+
+让我们看看训练过程，了解 演员 和 评论员 是如何优化的：
+
+- 在每个时间步长 t，我们从环境中得到当前状态 $S_t$ 并将其<strong>通过我们的演员和评论员</strong>作为输入传递。
+- 我们的训练策略接收状态并<strong>输出一个动作</strong> $A_t$。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit8/step1.jpg" alt="Step 1 Actor Critic" />
+
+- 评论员也将该动作作为输入，并使用 $S_t$ 和 $A_t$，<strong>计算在该状态下采取该动作的值：Q 值</strong>。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit8/step2.jpg" alt="Step 2 Actor Critic" />
+
+- 在环境中执行的动作 $A_t$ 输出一个新状态 $S_{t+1}$ 和一个奖励 $R_{t+1}$ 。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit8/step3.jpg" alt="Step 3 Actor Critic" />
+
+- 演员使用 Q 值更新其策略参数。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit8/step4.jpg" alt="Step 4 Actor Critic" />
+
+- 由于其更新的参数，在给定新状态 $S_{t+1}$ 的情况下，Actor 会在 $A_{t+1}$ 处产生要采取的下一个动作。
+- 然后评论员更新它的参数的值。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit8/step5.jpg" alt="Step 5 Actor Critic" />
+
+## 在 A2C 中增加优势
+
+我们可以通过<strong>使用优势函数作为评论员以替代动作价值函数</strong>来进一步稳定学习。
+
+这个想法是优势函数计算一个动作与一个状态下可能的其他动作相比的相对优势：<strong>与状态的平均值相比，在一个状态下采取该动作如何更好</strong>。 它是从状态动作对中减去状态的平均值：
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit8/advantage1.jpg" alt="Advantage Function" />
+
+换句话说，这个函数计算<strong>如果我们在那个状态下采取这个行动，我们得到的额外奖励和我们在那个状态下得到的平均奖励相比较的结果</strong>。
+
+额外的奖励是超出该状态期望价值的东西。
+
+- 如果 A(s,a) > 0: 我们的梯度被<strong>推向那个方向</strong>。
+- 如果 A(s,a) < 0 （我们的动作确实比那个状态的平均值差），<strong>我们的梯度被推向相反的方向</strong>。
+
+实现这个优势函数的问题在于它需要两个值函数——$Q(s,a)$ 和 $V(s)$。 幸运的是，<strong>我们可以使用 TD 误差作为优势函数的较好估计量。</strong>
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit8/advantage2.jpg" alt="Advantage Function" />
+
+[查看社区原文](https://github.com/huggingface-cn/deep-rl-class-zh-CN/blob/98e99e1021913ffecf261519155e6cd518726592/units/zh-CN/unit6/advantage-actor-critic.mdx)

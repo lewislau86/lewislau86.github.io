@@ -11,6 +11,10 @@ const book = computed(() => {
   if (route.path.startsWith('/strata-inference/')) return 'strata'
   if (route.path.startsWith('/gguf-quant-internals/')) return 'gguf'
   if (route.path.startsWith('/ontology/')) return 'ontology'
+  if (route.path.startsWith('/deep-rl/')) return 'deep-rl'
+  if (/^\/post-training\/(datawhale|notebooks)\//.test(route.path)) return 'datawhale'
+  if (route.path.startsWith('/post-training/rlhf/')) return 'rlhf'
+  if (route.path.startsWith('/post-training/alignment/')) return 'alignment'
   return null
 })
 </script>
@@ -56,5 +60,31 @@ const book = computed(() => {
     本站调整了版式与导航，补充导读和自测，校订部分算例与附录代码。原作与本站改编版均按
     <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
     共享，仅供非商业使用。
+  </aside>
+  <aside v-else-if="book === 'deep-rl'" class="book-source reader-ignore">
+    原课由 Thomas Simonini、Omar Sanseviero 与
+    <a href="https://github.com/huggingface/deep-rl-class" target="_blank" rel="noopener">Hugging Face 团队</a>编写，
+    译文与实验来自<a href="https://github.com/huggingface-cn/deep-rl-class-zh-CN/tree/98e99e1021913ffecf261519155e6cd518726592" target="_blank" rel="noopener">中文社区版（98e99e1）</a>。
+    本站调整导航、排版、公式和链接，补充导读，将测验改为折叠答案，并据英文稿补齐第 1 单元的选项。
+    按 <a href="/deep-rl/LICENSE.txt">Apache 2.0</a> 转载，第三方材料遵循各自许可。
+  </aside>
+  <aside v-else-if="book === 'datawhale'" class="book-source reader-ignore">
+    来源为 <a href="https://github.com/datawhalechina/post-training-of-llms/tree/caeb066fb13ff059e2572c7d067be532d47d3441" target="_blank" rel="noopener">Datawhale 中文教程</a>，
+    基于 <a href="https://www.deeplearning.ai/short-courses/post-training-of-llms/" target="_blank" rel="noopener">DeepLearning.AI 原课</a>。
+    本站调整了排版、公式与导航，补充导读和自测，按
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>
+    非商业共享。原课与第三方材料保留各自权利。
+  </aside>
+  <aside v-else-if="book === 'rlhf'" class="book-source reader-ignore">
+    <a href="https://github.com/natolambert/rlhf-book" target="_blank" rel="noopener">Nathan Lambert 原著</a>，
+    <a href="https://github.com/jweihe/RLHF-book-Chinese/tree/af321f73f469019b9d481a4fd96403c9b6a871f1" target="_blank" rel="noopener">Junwei He 维护中文译本（af321f7）</a>。
+    本站调整导航、排版与交叉引用，补充导读和自测。正文按
+    <a href="/post-training/rlhf/LICENSE-Content.txt">CC BY-NC-SA 4.0</a> 非商业共享，
+    代码按 <a href="/post-training/rlhf/LICENSE-Code.txt">MIT 许可</a>，插图与引用材料遵循原署名和许可。
+  </aside>
+  <aside v-else-if="book === 'alignment'" class="book-source reader-ignore">
+    本站独立编写导读与练习，配合
+    <a href="https://github.com/2218342221/llm-post-training-book/tree/aecf554f9f4ff3a71cc950fc862036bff5a2d980" target="_blank" rel="noopener">《大模型后训练：对齐、推理与智能体》2026 年 7 月版</a>
+    阅读。中文 PDF 由<a href="https://2218342221.github.io/llm-post-training-book/" target="_blank" rel="noopener">原书网站</a>提供，版权归原作者所有。
   </aside>
 </template>

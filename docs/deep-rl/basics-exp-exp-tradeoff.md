@@ -1,0 +1,49 @@
+---
+title: "强化学习入门 · 探索与利用的权衡"
+pageClass: deep-rl-book
+outline: 2
+editLink: false
+---
+
+<!-- 由 scripts/import-deep-rl.py 生成，来源 huggingface-cn/deep-rl-class-zh-CN@98e99e1021913ffecf261519155e6cd518726592 units/zh-CN/unit1/exp-exp-tradeoff.mdx -->
+
+# 强化学习入门 · 探索与利用的权衡
+
+[知识库首页](../index.md) · [全书目录](./index.md#part-2) · [上一篇](./basics-tasks.md) · [下一篇](./basics-two-methods.md)
+
+最后，在研究解决强化学习问题的不同方法之前，我们必须讨论一个更重要的主题：*探索/利用*
+
+- *探索* 正在通过尝试随机动作来探索环境，以<strong>找到有关环境的更多信息。</strong>
+- *利用* 是<strong>利用已知信息来最大化奖励。</strong>
+
+请记住，我们的 RL 智能体的目标是最大化预期的累积奖励。然而，<strong>我们可能会陷入一个常见的陷阱</strong>。
+
+让我们举个例子：
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit1/exp_1.jpg" alt="Exploration" />
+
+在这个游戏中，我们的老鼠可以拥有<strong>无限数量的小奶酪</strong>（每个 +1）。但是在迷宫的顶端，有一大笔奶酪（+1000）。
+
+然而，如果我们只专注于利用，我们的智能体将永远无法取得巨量奶酪。相反，它只会利用<strong>最近的奖励来源</strong>，即使这个来源很小（利用）。
+
+但如果我们的智能体进行一点点探索，它就可以<strong>发现大奖励</strong>（那堆大奶酪）。
+
+这就是我们所说的探索/利用权衡。我们需要平衡<strong>探索环境</strong>的程度和<strong>利用我们对环境的了解的程度。</strong>
+
+因此，我们必须<strong>定义一个有助于处理这种权衡的规则</strong>。我们将在以后的单元中看到处理它的不同方法。
+
+如果还是一头雾水，<strong>想想一个真正的问题：挑选餐厅：</strong>
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit1/exp_2.jpg" alt="Exploration" />
+
+<p class="post-caption">来源：<a href="https://inst.eecs.berkeley.edu/~cs188/sp20/assets/lecture/lec15_6up.pdf">伯克利人工智能课程</a>
+</p>
+
+- *利用*：你每天都去同一家你认为不错的餐厅，<strong>冒着错过另一家更好的餐厅的风险。</strong>
+- *探索*：尝试你以前从未去过的餐厅，有可能会有糟糕的体验<strong>但可能有机会获得美妙的体验。</strong>
+
+回顾一下：
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit1/expexpltradeoff.jpg" alt="Exploration Exploitation Tradeoff" />
+
+[查看社区原文](https://github.com/huggingface-cn/deep-rl-class-zh-CN/blob/98e99e1021913ffecf261519155e6cd518726592/units/zh-CN/unit1/exp-exp-tradeoff.mdx)

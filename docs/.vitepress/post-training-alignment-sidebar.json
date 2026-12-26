@@ -1,0 +1,177 @@
+[
+  {
+    "text": "大模型后训练",
+    "items": [
+      {
+        "text": "后训练专栏",
+        "link": "/post-training/"
+      },
+      {
+        "text": "全书目录",
+        "link": "/post-training/alignment/"
+      }
+    ]
+  },
+  {
+    "text": "第一部分 · 基础",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 1 章 · 后训练范式",
+        "link": "/post-training/alignment/paradigm"
+      },
+      {
+        "text": "第 2 章 · 预备知识：作为策略的语言模型",
+        "link": "/post-training/alignment/policy"
+      },
+      {
+        "text": "第 3 章 · 监督微调",
+        "link": "/post-training/alignment/sft"
+      },
+      {
+        "text": "第 4 章 · 后训练的数据",
+        "link": "/post-training/alignment/data"
+      }
+    ]
+  },
+  {
+    "text": "第二部分 · 反馈与对齐",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 5 章 · 偏好建模与奖励模型",
+        "link": "/post-training/alignment/reward"
+      },
+      {
+        "text": "第 6 章 · 面向语言模型的策略梯度方法",
+        "link": "/post-training/alignment/policy-gradient"
+      },
+      {
+        "text": "第 7 章 · RLHF 的工程实践",
+        "link": "/post-training/alignment/rlhf-practice"
+      },
+      {
+        "text": "第 8 章 · 直接对齐算法",
+        "link": "/post-training/alignment/direct-alignment"
+      },
+      {
+        "text": "第 9 章 · 在线、迭代与博弈论式对齐",
+        "link": "/post-training/alignment/online-alignment"
+      }
+    ]
+  },
+  {
+    "text": "第三部分 · 推理",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 10 章 · 推理与测试时计算",
+        "link": "/post-training/alignment/test-time"
+      },
+      {
+        "text": "第 11 章 · 可验证奖励的强化学习",
+        "link": "/post-training/alignment/rlvr"
+      },
+      {
+        "text": "第 12 章 · 组相对策略优化的解剖",
+        "link": "/post-training/alignment/group-relative"
+      },
+      {
+        "text": "第 13 章 · 信用分配与过程监督",
+        "link": "/post-training/alignment/credit"
+      },
+      {
+        "text": "第 14 章 · 强化学习究竟教会了什么？",
+        "link": "/post-training/alignment/what-rl-teaches"
+      },
+      {
+        "text": "第 15 章 · 超越可验证领域",
+        "link": "/post-training/alignment/beyond-verifiable"
+      }
+    ]
+  },
+  {
+    "text": "第四部分 · 智能体",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 16 章 · 从推理到智能体",
+        "link": "/post-training/alignment/agency"
+      },
+      {
+        "text": "第 17 章 · 工具集成的强化学习",
+        "link": "/post-training/alignment/tool-use"
+      },
+      {
+        "text": "第 18 章 · 长时域智能体强化学习",
+        "link": "/post-training/alignment/long-horizon"
+      },
+      {
+        "text": "第 19 章 · 环境、沙箱与任务供给",
+        "link": "/post-training/alignment/environments"
+      },
+      {
+        "text": "第 20 章 · 多智能体训练与自博弈",
+        "link": "/post-training/alignment/self-play"
+      }
+    ]
+  },
+  {
+    "text": "第五部分 · 系统",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 21 章 · 大规模后训练的系统",
+        "link": "/post-training/alignment/systems"
+      },
+      {
+        "text": "第 22 章 · 采样与训练的失配",
+        "link": "/post-training/alignment/mismatch"
+      },
+      {
+        "text": "第 23 章 · 效率与成本控制",
+        "link": "/post-training/alignment/efficiency"
+      }
+    ]
+  },
+  {
+    "text": "第六部分 · 评测与安全",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 24 章 · 评测与测量",
+        "link": "/post-training/alignment/evaluation"
+      },
+      {
+        "text": "第 25 章 · 安全对齐与稳健性",
+        "link": "/post-training/alignment/safety"
+      },
+      {
+        "text": "第 26 章 · 开放问题与前沿",
+        "link": "/post-training/alignment/frontiers"
+      }
+    ]
+  },
+  {
+    "text": "附录 · 数学与实现",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "附录 A · 数学背景",
+        "link": "/post-training/alignment/math"
+      },
+      {
+        "text": "附录 B · 扩展推导",
+        "link": "/post-training/alignment/derivations"
+      },
+      {
+        "text": "附录 C · 参考实现",
+        "link": "/post-training/alignment/implementation"
+      },
+      {
+        "text": "附录 D · 术语表",
+        "link": "/post-training/alignment/glossary"
+      }
+    ]
+  }
+]

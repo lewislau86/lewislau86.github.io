@@ -1,0 +1,85 @@
+---
+title: "策略梯度 · （可选）策略梯度定理"
+pageClass: deep-rl-book
+outline: 2
+editLink: false
+---
+
+<!-- 由 scripts/import-deep-rl.py 生成，来源 huggingface-cn/deep-rl-class-zh-CN@98e99e1021913ffecf261519155e6cd518726592 units/zh-CN/unit4/pg-theorem.mdx -->
+
+# 策略梯度 · （可选）策略梯度定理
+
+[知识库首页](../index.md) · [全书目录](./index.md#part-8) · [上一篇](./policy-policy-gradient.md) · [下一篇](./policy-hands-on.md)
+
+在这个选修部分中，我们将<strong>研究如何我们将对用于近似策略梯度的目标函数进行微分。</strong>
+
+让我们首先回顾一下我们的不同公式：
+
+1. 目标函数
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit6/expected_reward.png" alt="Return" />
+
+2. 轨迹的概率（给定来自 $\pi_\theta$ 的动作）：
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit6/probability.png" alt="Probability" />
+
+所以我们有：
+
+$\nabla_\theta J(\theta) =  \nabla_\theta \sum_{\tau}P(\tau;\theta)R(\tau)$
+
+我们可以将求和的梯度重写为梯度求和：
+
+$=  \sum_{\tau} \nabla_\theta P(\tau;\theta)R(\tau)$
+
+然后我们将总和中的每一项乘以 $\frac{P(\tau;\theta)}{P(\tau;\theta)}$（这是可能的，因为它 = 1）
+
+$= \sum_{\tau} \frac{P(\tau;\theta)}{P(\tau;\theta)}\nabla_\theta P(\tau;\theta)R(\tau)$
+
+我们可以进一步简化这个因为 $\frac{P(\tau;\theta)}{P(\tau;\theta)}\nabla_\theta P(\tau;\theta) =  P(\tau;\theta)\frac{\nabla_\theta P(\tau;\theta)}{P(\tau;\theta)}$
+
+$= \sum_{\tau} P(\tau;\theta) \frac{\nabla_\theta P(\tau;\theta)}{P(\tau;\theta)}R(\tau)$
+
+接着我们可以运用“对数求导技巧”（也称“似然比技巧”或“REINFORCE技巧”），这是微积分中的一个简单规则，它意味着 $\nabla_x log f(x) = \frac{\nabla_x f(x)}{f(x)}$
+
+因此，对于我们已有的 $\frac{\nabla_\theta P(\tau;\theta)}{P(\tau;\theta)}$，我们将其转化为 $\nabla_\theta log P(\tau|\theta)$
+
+因此，这就是我们的似然策略梯度：
+
+$\nabla_\theta J(\theta) = \sum_{\tau} P(\tau;\theta)  \nabla_\theta log P(\tau;\theta) R(\tau)$
+
+感谢这个新公式，我们可以使用轨迹样本来估计梯度（如果你愿意，我们可以使用基于样本的估计来近似似然比策略梯度）
+
+$\nabla_\theta J(\theta) = \frac{1}{m} \sum^{m}_{i=1} \nabla_\theta \log P(\tau^{(i)};\theta)R(\tau^{(i)})$，其中每个$\tau^{(i)}$都是一个采样的轨迹。
+
+但是我们还有一些数学工作要做：我们需要简化 $\nabla_\theta log P(\tau|\theta)$
+
+我们知道：
+
+$\nabla_\theta log P(\tau^{(i)};\theta)= \nabla_\theta log[ \mu(s_0) \prod_{t=0}^{H} P(s_{t+1}^{(i)}|s_{t}^{(i)}, a_{t}^{(i)}) \pi_\theta(a_{t}^{(i)}|s_{t}^{(i)})]$
+
+这里的 $\mu(s_0)$ 是初始状态分布，$P(s_{t+1}^{(i)}|s_{t}^{(i)}, a_{t}^{(i)})$ 是 MDP 的状态转移动力学。
+
+我们知道一个对数的乘积等于两个对数之和：
+
+$\nabla_\theta log P(\tau^{(i)};\theta)= \nabla_\theta \left[log \mu(s_0) + \sum\limits_{t=0}^{H}log P(s_{t+1}^{(i)}|s_{t}^{(i)} a_{t}^{(i)}) + \sum\limits_{t=0}^{H}log \pi_\theta(a_{t}^{(i)}|s_{t}^{(i)})\right]$
+
+我们也知道和的梯度等于梯度的和：
+
+$\nabla_\theta log P(\tau^{(i)};\theta)=\nabla_\theta log\mu(s_0) + \nabla_\theta \sum\limits_{t=0}^{H} log P(s_{t+1}^{(i)}|s_{t}^{(i)} a_{t}^{(i)}) + \nabla_\theta \sum\limits_{t=0}^{H} log \pi_\theta(a_{t}^{(i)}|s_{t}^{(i)})$
+
+由于 MDP 的初始状态分布或状态转换动力学都不依赖于 $\theta$ ，两项的导数都是 0。因此我们可以移除它们：
+
+因此：
+$\nabla_\theta \sum_{t=0}^{H} log P(s_{t+1}^{(i)}|s_{t}^{(i)}  a_{t}^{(i)}) = 0$ and $\nabla_\theta \mu(s_0) = 0$
+
+$\nabla_\theta log P(\tau^{(i)};\theta) =   \nabla_\theta \sum_{t=0}^{H} log \pi_\theta(a_{t}^{(i)}|s_{t}^{(i)})$
+
+我们可以将求和的梯度重写为梯度求和：
+
+$\nabla_\theta log P(\tau^{(i)};\theta)=    \sum_{t=0}^{H} \nabla_\theta log \pi_\theta(a_{t}^{(i)}|s_{t}^{(i)})$
+
+因此，估计策略梯度的最终公式为：
+
+$\nabla_{\theta} J(\theta) = \hat{g} = \frac{1}{m} \sum^{m}_{i=1} \sum^{H}_{t=0} \nabla_\theta \log \pi_\theta(a^{(i)}_{t} | s_{t}^{(i)})R(\tau^{(i)})$
+
+[查看社区原文](https://github.com/huggingface-cn/deep-rl-class-zh-CN/blob/98e99e1021913ffecf261519155e6cd518726592/units/zh-CN/unit4/pg-theorem.mdx)

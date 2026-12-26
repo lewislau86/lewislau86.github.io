@@ -1,0 +1,331 @@
+---
+title: "多智能体 · 训练一支足球队"
+pageClass: deep-rl-book
+outline: 2
+editLink: false
+---
+
+<!-- 由 scripts/import-deep-rl.py 生成，来源 huggingface-cn/deep-rl-class-zh-CN@98e99e1021913ffecf261519155e6cd518726592 units/zh-CN/unit7/hands-on.mdx -->
+
+# 多智能体 · 训练一支足球队
+
+[知识库首页](../index.md) · [全书目录](./index.md#part-11) · [上一篇](./marl-self-play.md) · [下一篇](./marl-conclusion.md)
+
+::: info 版本提示
+这是 2023 年的社区译稿。原课排行榜和第 7 单元在线对战已停用，实验依赖、报名和证书信息请核对[原课维护说明](https://github.com/huggingface/deep-rl-class#course-maintenance-notice-)和当前课程页面。
+:::
+
+现在你已经了解了多智能体系统的基础知识。你可以开始训练我们的第一个多智能体系统：<strong>一个 2 对 2 的足球队，需要击败对手队伍</strong>。
+
+你将参加 AI 对抗 AI 的挑战，你的训练智能体将每天与其他同学的智能体进行竞争，并在新的排行榜上排名。
+
+为了验证这个动手尝试项目，你只需要提交一个经过训练的模型。<strong>没有达到最低结果要求来验证它</strong>。
+
+有关认证流程的更多信息，请查看此部分👉 [认证流程](./setup-introduction.md#认证过程)
+
+这个动手尝试项目将会有所不同，因为为了获得正确的结果，<strong>你需要将智能体训练时间设置为 4 小时到 8 小时</strong>。鉴于在 Colab 中可能会超时，我们建议你在自己的计算机上进行训练。你不需要超级计算机：一台普通的笔记本电脑就足够完成这个练习。
+
+让我们开始吧！🔥
+
+## 什么是 AI vs. AI？
+
+AI vs. AI 是我们在 Hugging Face 开发的一个开源工具，用于在 Hub 上让智能体之间在多智能体环境中进行竞争。这些模型将在排行榜上进行排名。
+
+这个工具的想法是为了有一个强大的评估工具：<strong>通过与其他许多智能体进行评估，你将对自己策略的质量有一个很好的了解。</strong>
+
+具体来说，AI vs. AI 是三个工具：
+
+- 一个*匹配过程*，用于定义比赛（哪个模型对战哪个模型）并在 Space 中使用后台任务运行模型对战。
+- 一个*排行榜*，获取比赛历史结果并显示模型的 ELO 评分：[https://huggingface.co/spaces/huggingface-projects/AIvsAI-SoccerTwos](https://huggingface.co/spaces/huggingface-projects/AIvsAI-SoccerTwos)
+- 一个*Space 演示*，用于可视化你的智能体与其他智能体的对战：[https://huggingface.co/spaces/unity/ML-Agents-SoccerTwos](https://huggingface.co/spaces/unity/ML-Agents-SoccerTwos)
+
+除了这三个工具，你的同学 cyllum 还创建了一个 🤗 SoccerTwos Challenge Analytics，你可以在其中查看模型的详细比赛结果：[https://huggingface.co/spaces/cyllum/soccertwos-analytics](https://huggingface.co/spaces/cyllum/soccertwos-analytics)
+
+我们将撰写一篇博文详细介绍这个 AI vs. AI 工具，但为了给你一个大致的概念，它的工作原理如下：
+
+- 每隔四个小时，我们的算法<strong>获取给定环境（在我们的情况下是 ML-Agents-SoccerTwos）的所有可用模型</strong>。
+- 它使用匹配算法创建一个<strong>匹配队列</strong>。
+- 我们在一个 Unity 无头进程中模拟比赛，<strong>并将比赛结果（如果第一个模型赢，则为 1，如果是平局，则为 0.5，如果第二个模型赢，则为 0）收集到一个数据集中</strong>。
+- 当匹配队列中的所有比赛都完成后，<strong>我们更新每个模型的 ELO 分数并更新排行榜</strong>。
+
+### 竞赛规则
+
+这次的 AI 对战 AI 竞赛是<strong>一个实验</strong>：目标是根据你们的反馈意见在将来改进这个工具。所以在竞赛期间<strong>可能会发生一些中断情况</strong>。但不用担心，<strong>所有的结果都会保存在一个数据集中，这样我们就可以始终正确地重新计算，不会丢失信息</strong>。
+
+为了确保你的模型能够正确地与其他模型进行评估，请遵守以下规则：
+
+1. <strong>你不能更改智能体程序的观察空间或动作空间。</strong>如果这样做，你的模型在评估过程中将无法正常工作。
+2. 目前你不能<strong>使用自定义训练器</strong>，你需要使用 Unity MLAgents。
+3. 我们提供了可执行文件来训练你的智能体程序。你也可以使用 Unity 编辑器，<strong>但为了避免错误，我们建议你使用我们的可执行文件</strong>。
+
+在这次竞赛中，决定胜负的将是你选择的超参数。
+
+AI 对战 AI 算法将持续运行直到 2023 年 4 月 30 日。
+
+我们一直在努力改进我们的教程，如果你在这个 Notebook 中发现了一些问题，请在[GitHub 仓库上提出问题](https://github.com/huggingface/deep-rl-class/issues)。
+
+### 在 Discord 上与你的同学交流，分享建议和提问
+
+- 我们创建了一个名为 `ai-vs-ai-challenge` 的新频道，用于交流建议和提问。
+- 如果你还没有加入 Discord ，你可以[在这里加入](https://discord.gg/ydHrjt3WP5)。
+
+## 步骤 0：安装 MLAgents 并下载正确的可执行文件
+
+⚠ 我们将使用一个实验版本的 ML-Agents，它允许你将模型从 Hub 中上传和下载到 / 。<strong>你需要安装相同的版本。</strong>
+
+⚠ ⚠ ⚠ 我们将不使用与第5单元相同的版本：ML-Agents 入门 ⚠ ⚠ ⚠
+
+我们建议使用 [conda](https://docs.conda.io/en/latest/) 作为包管理器，并创建一个新的环境。
+
+使用 conda，我们创建一个名为 rl 的新环境，使用 <strong>Python 3.9</strong>：
+
+```bash
+conda create --name rl python=3.9
+conda activate rl
+```
+
+为了能够正确训练我们的智能体并推送到 Hub，我们需要安装一个实验版本的 ML-Agents（Hugging Face ML-Agents 分支中的 aivsai）
+
+```bash
+git clone --branch aivsai https://github.com/huggingface/ml-agents
+```
+
+当克隆完成（需要 2.63 GB）后，我们进入仓库并安装该软件包。
+
+```bash
+cd ml-agents
+pip install -e ./ml-agents-envs
+pip install -e ./ml-agents
+```
+
+我们同样需要用以下命令安装 PyTorch:
+
+```bash
+pip install torch
+```
+
+最后，你需要安装 git-lfs：https://git-lfs.com/
+
+安装完成后，我们需要添加环境训练可执行文件。根据你的操作系统，你需要下载其中一个可执行文件，并解压缩并放置在 `ml-agents` 目录下的一个名为 `training-envs-executables` 的新文件夹中。
+
+最终，你的可执行文件应位于 `mlagents/training-envs-executables/SoccerTwos` 中。
+
+Windows：下载[此可执行文件](https://drive.google.com/file/d/1sqFxbEdTMubjVktnV4C6ICjp89wLhUcP/view?usp=sharing)
+
+Linux（Ubuntu）：下载[此可执行文件](https://drive.google.com/file/d/1KuqBKYiXiIcU4kNMqEzhgypuFP5_45CL/view?usp=sharing)
+
+Mac：下载[此可执行文件](https://drive.google.com/drive/folders/1h7YB0qwjoxxghApQdEUQmk95ZwIDxrPG?usp=share_link)
+
+⚠ 对于 Mac，你还需要运行以下命令  `xattr -cr training-envs-executables/SoccerTwos/SoccerTwos.app`  以使 SoccerTwos 能够运行。
+
+## 第一步：了解环境
+
+该环境称为 *SoccerTwos*。这是由 Unity MLAgents 团队制作的。你可以在[这里](https://github.com/Unity-Technologies/ml-agents/blob/develop/docs/Learning-Environment-Examples.md#soccer-twos)找到它的文档。
+
+在这个环境中，目标是<strong>将球送入对手的球门，同时防止球进入自己的球门</strong>。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit10/soccertwos.gif" alt="SoccerTwos" />
+
+<p class="post-caption">环境由 <a href="https://github.com/Unity-Technologies/ml-agents"> Unity MLAgents 团队创建</a></p>
+
+### 奖励函数
+
+奖励函数如下所示：
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit10/soccerreward.png" alt="SoccerTwos Reward" />
+
+### 观测空间
+
+观测空间由大小为 336 的向量组成：
+
+- 11 个向前分布在 120 度范围内的射线（264 个状态维度）
+- 3 个向后分布在 90 度范围内的射线（72 个状态维度）
+- 这些射线可以检测到 6 个物体：
+    - 球
+    - 蓝色球门
+    - 紫色球门
+    - 墙壁
+    - 蓝色智能体
+    - 紫色智能体
+
+### 动作空间
+
+动作空间有三个离散分支：
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit10/socceraction.png" alt="SoccerTwos Action" />
+
+## 第2步：了解 MA-POCA
+
+我们知道如何训练智能体程序以与其他智能体程序对抗：我们可以使用自我对抗（self-play）的技术。这是一种适用于 1 对 1 情况的完美技术。
+
+但在我们的情况下，我们是 2 对 2 的比赛，每个队有 2 个智能体程序。那么，我们如何能够训练智能体程序之间的协作行为呢？
+
+正如在[ Unity 博客](https://blog.unity.com/technology/ml-agents-v20-release-now-supports-training-complex-cooperative-behaviors)中所解释的那样，智能体程序通常作为一个团队获得奖励（+1-惩罚），当团队进球时。这意味着<strong>即使每个智能体程序的贡献不同，团队中的每个智能体程序都会获得奖励</strong>，这使得独立学习变得困难。
+
+Unity MLAgents 团队在一个名为 *MA-POCA（Multi-Agent POsthumous Credit Assignment）* 的新的多智能体程序训练器中开发了解决方案。
+
+这个想法简单而强大：一个集中化的评论员<strong>处理团队中所有智能体程序的状态，以估计每个智能体程序的表现如何</strong>。可以将这个评论员看作是一名教练。
+
+这使得每个智能体程序可以<strong>仅根据其局部感知做出决策</strong>，并<strong>同时评估其行为在整个团队环境中的优劣</strong>。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit10/mapoca.png" alt="MA POCA" />
+
+<p class="post-caption">这说明了 MA-POCA 的集中式学习和分布式执行。来源：<a href="https://blog.unity.com/technology/ml-agents-plays-dodgeball">MLAgents Plays Dodgeball</a>
+</p>
+
+解决方案是使用带有 MA-POCA 训练器（称为 poca）的自我对抗。poca 训练器将帮助我们训练协同行为并进行自我对抗以获得对手团队。
+
+如果你想深入了解 MA-POCA 算法，你需要阅读他们发表的论文[这里](https://arxiv.org/pdf/2111.05992.pdf)以及我们在补充阅读部分提供的资料。
+
+## 第三步：定义配置文件
+
+我们已经在[第 5 单元](./unity-introduction.md)中学习了，在 ML-Agents 中，你将<strong>训练超参数定义在`config.yaml`文件中</strong>。
+
+有多个超参数。要更好地了解它们，你应该查看<strong>[文档](https://github.com/Unity-Technologies/ml-agents/blob/release_20_docs/docs/Training-Configuration-File.md)</strong>中的每个解释。
+
+我们要在这里使用的配置文件位于 `./config/poca/SoccerTwos.yaml` ，它的内容如下：
+
+```csharp
+behaviors:
+  SoccerTwos:
+    trainer_type: poca
+    hyperparameters:
+      batch_size: 2048
+      buffer_size: 20480
+      learning_rate: 0.0003
+      beta: 0.005
+      epsilon: 0.2
+      lambd: 0.95
+      num_epoch: 3
+      learning_rate_schedule: constant
+    network_settings:
+      normalize: false
+      hidden_units: 512
+      num_layers: 2
+      vis_encode_type: simple
+    reward_signals:
+      extrinsic:
+        gamma: 0.99
+        strength: 1.0
+    keep_checkpoints: 5
+    max_steps: 5000000
+    time_horizon: 1000
+    summary_freq: 10000
+    self_play:
+      save_steps: 50000
+      team_change: 200000
+      swap_steps: 2000
+      window: 10
+      play_against_latest_model_ratio: 0.5
+      initial_elo: 1200.0
+```
+
+与 Pyramids 或 SnowballTarget 相比，我们有了一个包含自我对抗部分的新超参数。你如何修改它们对于获得良好结果至关重要。
+
+我在这里可以给你的建议是，使用<strong>[文档](https://github.com/Unity-Technologies/ml-agents/blob/release_20_docs/docs/Training-Configuration-File.md)</strong>检查每个参数（特别是自我对抗参数）的解释和推荐值。
+
+现在，你已经修改了我们的配置文件，准备好训练你的智能体了。
+
+## 第四步：开始训练
+
+要训练智能体，我们需要<strong>启动 mlagents-learn 并选择包含环境的可执行文件</strong>。
+
+我们定义了四个参数：
+
+1. `mlagents-learn <config>`：超参数配置文件的路径。
+2. `-env`：环境可执行文件的路径。
+3. `-run_id`：你要为训练运行分配的名称。
+4. `-no-graphics`：在训练过程中不启动可视化。
+
+根据你的硬件配置，训练 500 万个时间步（建议值，但你也可以尝试1000万）需要 5 到 8 小时。在此期间，你可以继续使用计算机，但我建议停用计算机的待机模式，以防止训练中止。
+
+根据你使用的可执行文件（Windows、Ubuntu、Mac），训练命令将如下所示（你的可执行文件路径可能不同，因此在运行之前请务必进行检查）。
+
+```bash
+mlagents-learn ./config/poca/SoccerTwos.yaml --env=./training-envs-executables/SoccerTwos.exe --run-id="SoccerTwos" --no-graphics
+```
+
+可执行文件中包含 8 个 SoccerTwos 的副本。
+
+⚠️ 如果在 200 万个时间步之前你没有看到 ELO 分数的显著增长（甚至可能下降到 1200 以下），这是正常的，因为你的智能体将在能够进球之前大部分时间都在场地上随机移动。
+
+⚠️ 你可以使用 Ctrl + C 停止训练，但请注意仅键入此命令一次来停止训练，因为 MLAgents 在关闭运行之前需要生成一个最终的 .onnx 文件。
+
+## 步骤 5: <strong>将智能体推送到 Hugging Face Hub</strong>
+
+现在我们已经训练好了我们的智能体，我们准备将它们推送到 Hub 上，以便参加 AI 对抗赛并在浏览器上观看它们的比赛🔥。
+
+为了能够分享你的模型到社区，你需要遵循以下三个步骤：
+
+1️⃣ (如果没有) 创建一个 HF 账号 ➡ https://huggingface.co/join
+
+2️⃣ 登陆, 从网站中获取认证 token。
+
+创建一个具有<strong>写权限</strong>的新 token (https://huggingface.co/settings/tokens)
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/notebooks/create-token.jpg" alt="Create HF Token" />
+
+复制 token 运行下面单元格代码并粘贴 token
+
+```bash
+huggingface-cli login
+```
+
+然后，我们需要运行 `mlagents-push-to-hf` 命令。
+
+我们定义了四个参数：
+
+1. `-run-id`：训练运行的名称。
+2. `-local-dir`：智能体所保存的位置，即results/&lt;run_id&gt;，在我的例子中是results/First Training。
+3. `-repo-id`：你想要创建或更新的Hugging Face repo的名称。它的格式是&lt;你的Huggingface用户名&gt;/&lt;repo名称&gt;。如果该repo不存在，<strong>它将被自动创建</strong>。
+4. `--commit-message`：由于HF repos是git存储库，你需要定义一个提交消息。
+
+在我的情况中，命令如下：
+
+```bash
+mlagents-push-to-hf  --run-id="SoccerTwos" --local-dir="./results/SoccerTwos" --repo-id="ThomasSimonini/poca-SoccerTwos" --commit-message="First Push"`
+```
+
+```bash
+mlagents-push-to-hf  --run-id= # Add your run id  --local-dir= # Your local dir  --repo-id= # Your repo id --commit-message="First Push"
+```
+
+如果一切顺利，你应该在过程结束时看到以下内容（但 URL 会不同 😆）：
+
+你的模型已推送到 Hub。你可以在此处查看你的模型：https://huggingface.co/ThomasSimonini/poca-SoccerTwos
+
+这是指向你模型的链接。它包含一个模型卡片，其中解释了如何使用模型，你的 Tensorboard 和配置文件。<strong>令人惊奇的是，这是一个 git 存储库，这意味着你可以拥有不同的提交，通过新的推送更新你的存储库等等。</strong>
+
+## 步骤 6：验证你的模型是否准备参加 AI vs AI 挑战
+
+既然你的模型已推送到Hub，<strong>它将自动添加到 AI vs AI 挑战模型池中。</strong>在你的模型被添加到排行榜之前可能需要一些时间，因为我们每 4 小时进行一次比赛。
+
+但是，为了确保一切运行正常，你需要检查以下内容：
+
+1. 你的模型是否具有此标签：ML-Agents-SoccerTwos。这是我们用于选择要添加到挑战池的模型的标签。要执行此操作，请转到你的模型并检查标签
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit10/verify1.png" alt="Verify" />
+
+如果不是这种情况，你只需要修改自述文件并添加该标签即可。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit10/verify2.png" alt="Verify" />
+
+2. 现在你有了 `SoccerTwos.onnx` 文件
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit10/verify3.png" alt="Verify" />
+
+我们强烈建议在将模型推送到 Hub 时创建一个新的模型，如果你想要重新训练它或训练一个新版本。
+
+## 步骤7：在我们的演示中可视化一些对战
+
+现在，你的模型已经成为 AI vs AI 挑战赛的一部分，<strong>你可以通过以下链接可视化它与其他模型的对战结果</strong>：https://huggingface.co/spaces/unity/ML-Agents-SoccerTwos
+
+为了实现这一点，你只需按照以下步骤操作：
+
+- 在演示页面中选择你的模型作为蓝队（或者如果你更喜欢，选择紫队）以及另一个模型。为了与排行榜上的模型进行比较，你可以选择排行榜上排名靠前的模型，或者使用[基准模型作为对手](https://huggingface.co/unity/MLAgents-SoccerTwos)。
+
+请注意，这些实时观看的比赛结果不会用于计算你的最终结果，它们仅用于可视化你的智能体性能。
+
+同时，请随时在 Discord 的 #rl-i-made-this 频道中分享你的智能体所获得的最佳分数🔥。
+
+[查看社区原文](https://github.com/huggingface-cn/deep-rl-class-zh-CN/blob/98e99e1021913ffecf261519155e6cd518726592/units/zh-CN/unit7/hands-on.mdx)

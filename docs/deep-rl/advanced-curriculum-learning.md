@@ -1,0 +1,65 @@
+---
+title: "强化学习前沿 · （自动）课程学习在强化学习中的应用"
+pageClass: deep-rl-book
+outline: 2
+editLink: false
+---
+
+<!-- 由 scripts/import-deep-rl.py 生成，来源 huggingface-cn/deep-rl-class-zh-CN@98e99e1021913ffecf261519155e6cd518726592 units/zh-CN/unitbonus3/curriculum-learning.mdx -->
+
+# 强化学习前沿 · （自动）课程学习在强化学习中的应用
+
+[知识库首页](../index.md) · [全书目录](./index.md#part-14) · [上一篇](./advanced-language-models.md) · [下一篇](./advanced-envs-to-try.md)
+
+虽然本课程中介绍的大部分强化学习方法在实践中表现良好，但在某些情况下，仅使用这些方法可能会失败。例如，在以下情况下可能会出现这种情况：
+
+- 学习任务很困难，需要<strong>逐步获取技能</strong>（例如，当希望使双足机器人学会穿过困难的障碍时，它必须先学会站立，然后行走，然后可能跳跃...）
+- 环境存在变化（影响难度），而希望自己的智能体能够<strong>对其鲁棒性优化</strong>。
+
+在这些情况下，采用（自动）课程学习的方法可能是有益的。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit9/bipedal.gif" alt="Bipedal" />
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit9/movable_creepers.gif" alt="Movable creepers" />
+
+<p class="post-caption"> <a href="https://developmentalsystems.org/TeachMyAgent/">TeachMyAgent</a> </p>
+
+在这种情况下，似乎需要向我们的强化学习智能体提供不同的任务，并将它们组织起来，以使智能体逐步习得技能。这种方法被称为<strong>课程学习</strong>，通常涉及手动设计的课程（或按照特定顺序组织的任务集合）。在实践中，我们可以控制环境的生成、初始状态，或者使用自我对抗（Self-Play）来控制提供给强化学习智能体的对手水平。
+
+由于设计这样的课程并不总是简单明了的，<strong>自动课程学习（Automatic Curriculum Learning，ACL）</strong>领域提出了一种学习如何创建任务组织的方法，以最大化强化学习智能体的性能。Portelas 等人将 ACL 定义为：
+
+> ...一种机制的集合，通过学习调整学习情境的选择，自动调整训练数据的分布，以适应强化学习智能体的能力。
+>
+
+以 OpenAI 为例，他们使用了<strong>域随机化</strong>（对环境进行随机变化）来让机械手解决魔方问题。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit9/dr.jpg" alt="Dr" />
+
+<p class="post-caption"> <a href="https://openai.com/blog/solving-rubiks-cube/">OpenAI - 用机械手解决 Rubik 魔方</a></p>
+
+最后，你可以通过控制环境变化或甚至绘制地形来调整在 TeachMyAgent 基准测试中训练的智能体的鲁棒性。你可以在<a href="https://huggingface.co/spaces/flowers-team/Interactive_DeepRL_Demo">这里</a>进行操作。👇
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit9/demo.png" alt="Demo" />
+
+<p class="post-caption"> <a href="https://huggingface.co/spaces/flowers-team/Interactive_DeepRL_Demo">https://huggingface.co/spaces/flowers-team/Interactive_DeepRL_Demo</a></p>
+
+## 补充阅读
+
+欲了解更多信息，建议你查阅以下资源：
+
+### 领域概述
+
+- [自动课程学习用于深度强化学习：简要综述](https://arxiv.org/pdf/2003.04664.pdf)
+- [自动课程学习](https://lilianweng.github.io/posts/2020-01-29-curriculum-rl/)
+
+### 最近的理论
+
+- [基于遗憾的环境设计演化课程](https://arxiv.org/abs/2203.01302)
+- [通过约束最优传输实现课程强化学习](https://proceedings.mlr.press/v162/klink22a.html)
+- [优先层次回放](https://arxiv.org/abs/2010.03934)
+
+## 作者
+
+本节由 <a href="https://twitter.com/ClementRomac"> Clément Romac </a> 撰写。
+
+[查看社区原文](https://github.com/huggingface-cn/deep-rl-class-zh-CN/blob/98e99e1021913ffecf261519155e6cd518726592/units/zh-CN/unitbonus3/curriculum-learning.mdx)

@@ -1,0 +1,121 @@
+[
+  {
+    "text": "RLHF 中文手册",
+    "items": [
+      {
+        "text": "后训练专栏",
+        "link": "/post-training/"
+      },
+      {
+        "text": "全书目录",
+        "link": "/post-training/rlhf/"
+      }
+    ]
+  },
+  {
+    "text": "第一部分 · 背景与流程",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 1 章 · 引言",
+        "link": "/post-training/rlhf/introduction"
+      },
+      {
+        "text": "第 2 章 · 关键相关工作",
+        "link": "/post-training/rlhf/related-works"
+      },
+      {
+        "text": "第 3 章 · 定义与背景",
+        "link": "/post-training/rlhf/setup"
+      },
+      {
+        "text": "第 4 章 · 训练概览",
+        "link": "/post-training/rlhf/optimization"
+      }
+    ]
+  },
+  {
+    "text": "第二部分 · 偏好与奖励",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 5 章 · 偏好的本质",
+        "link": "/post-training/rlhf/preferences"
+      },
+      {
+        "text": "第 6 章 · 偏好数据",
+        "link": "/post-training/rlhf/preference-data"
+      },
+      {
+        "text": "第 7 章 · 奖励建模",
+        "link": "/post-training/rlhf/reward-models"
+      },
+      {
+        "text": "第 8 章 · 正则化",
+        "link": "/post-training/rlhf/regularization"
+      }
+    ]
+  },
+  {
+    "text": "第三部分 · 训练算法",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 9 章 · 指令微调",
+        "link": "/post-training/rlhf/instruction-tuning"
+      },
+      {
+        "text": "第 10 章 · 拒绝采样",
+        "link": "/post-training/rlhf/rejection-sampling"
+      },
+      {
+        "text": "第 11 章 · 策略梯度算法",
+        "link": "/post-training/rlhf/policy-gradients"
+      },
+      {
+        "text": "第 12 章 · 直接对齐算法",
+        "link": "/post-training/rlhf/direct-alignment"
+      }
+    ]
+  },
+  {
+    "text": "第四部分 · 反馈与推理",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 13 章 · 宪法 AI 与 AI 反馈",
+        "link": "/post-training/rlhf/cai"
+      },
+      {
+        "text": "第 14 章 · 推理训练与推理时扩展",
+        "link": "/post-training/rlhf/reasoning"
+      },
+      {
+        "text": "第 15 章 · 合成数据与蒸馏",
+        "link": "/post-training/rlhf/synthetic"
+      }
+    ]
+  },
+  {
+    "text": "第五部分 · 评测与产品",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 16 章 · 评测",
+        "link": "/post-training/rlhf/evaluation"
+      },
+      {
+        "text": "第 17 章 · 过度优化",
+        "link": "/post-training/rlhf/over-optimization"
+      },
+      {
+        "text": "第 18 章 · 风格与信息",
+        "link": "/post-training/rlhf/style"
+      },
+      {
+        "text": "第 19 章 · 产品、用户体验与模型个性",
+        "link": "/post-training/rlhf/character"
+      }
+    ]
+  }
+]

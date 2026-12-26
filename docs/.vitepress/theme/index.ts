@@ -3,6 +3,8 @@ import { defineAsyncComponent } from 'vue'
 import type { Theme } from 'vitepress'
 import Layout from './Layout.vue'
 import QwenGuardMap from './components/QwenGuardMap.vue'
+import PostTrainingMap from './components/PostTrainingMap.vue'
+import PostTrainingReader from './components/PostTrainingReader.vue'
 import GgufMap from './components/GgufMap.vue'
 import TinyLLMMap from './components/TinyLLMMap.vue'
 import ThinkingActingMap from './components/ThinkingActingMap.vue'
@@ -32,6 +34,8 @@ export default {
     // 课程地图组件在 Markdown 中直接使用：<TinyLLMMap active="normalization" />
     app.component('RdfLab', defineAsyncComponent(() => import('./components/RdfLab.vue')))
     app.component('QwenGuardMap', QwenGuardMap)
+    app.component('PostTrainingMap', PostTrainingMap)
+    app.component('PostTrainingReader', PostTrainingReader)
     app.component('GgufMap', GgufMap)
     app.component('MathMap', defineAsyncComponent(() => import('./components/MathMap.vue')))
     app.component('MathExperiment', defineAsyncComponent(() => import('./components/MathExperiment.vue')))

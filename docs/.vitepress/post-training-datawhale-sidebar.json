@@ -1,0 +1,81 @@
+[
+  {
+    "text": "大语言模型后训练 · Datawhale",
+    "items": [
+      {
+        "text": "后训练专栏",
+        "link": "/post-training/"
+      },
+      {
+        "text": "全书目录",
+        "link": "/post-training/datawhale/"
+      }
+    ]
+  },
+  {
+    "text": "第 1 章 · 走进后训练",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "1.1 · 课程介绍",
+        "link": "/post-training/datawhale/introduction"
+      },
+      {
+        "text": "1.2 · 后训练技术介绍",
+        "link": "/post-training/datawhale/feedback"
+      }
+    ]
+  },
+  {
+    "text": "第 2 章 · 监督微调",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "2.1 · 监督微调基础理论",
+        "link": "/post-training/datawhale/sft"
+      },
+      {
+        "text": "2.2 · 监督微调实践",
+        "link": "/post-training/datawhale/sft-practice"
+      }
+    ]
+  },
+  {
+    "text": "第 3 章 · 直接偏好优化",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "3.1 · 直接偏好优化基础理论",
+        "link": "/post-training/datawhale/dpo"
+      },
+      {
+        "text": "3.2 · 直接偏好优化实践",
+        "link": "/post-training/datawhale/dpo-practice"
+      }
+    ]
+  },
+  {
+    "text": "第 4 章 · 在线强化学习",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "4.1 · 在线强化学习基础理论",
+        "link": "/post-training/datawhale/online-rl"
+      },
+      {
+        "text": "4.2 · 在线强化学习实践",
+        "link": "/post-training/datawhale/grpo-practice"
+      }
+    ]
+  },
+  {
+    "text": "第 5 章 · 方法选择",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "5.1 · 课程总结",
+        "link": "/post-training/datawhale/summary"
+      }
+    ]
+  }
+]

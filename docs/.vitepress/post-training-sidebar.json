@@ -1,0 +1,11 @@
+[
+  {
+    "text": "后训练",
+    "items": [
+      { "text": "专栏总览", "link": "/post-training/" },
+      { "text": "大语言模型后训练", "link": "/post-training/datawhale/" },
+      { "text": "RLHF 中文手册", "link": "/post-training/rlhf/" },
+      { "text": "对齐、推理与智能体", "link": "/post-training/alignment/" }
+    ]
+  }
+]

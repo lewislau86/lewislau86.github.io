@@ -56,6 +56,12 @@ Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按�
 
 [阅读从 Strata 学推理系统 →](./strata-inference/index.md)
 
+### [深度强化学习 · Hugging Face 中文社区版](./deep-rl/index.md)
+
+小老鼠走到迷宫尽头才吃到奶酪，下次出发时，它怎么知道第一步该往哪走？先手算一次 Q 表更新，再训练月球着陆器、控制机械臂、让智能体自我对弈。全书从奖励与策略讲到深度 Q 网络、策略梯度、Actor-Critic 和 PPO，配有 9 份实验 Notebook。
+
+[查看全书目录 →](./deep-rl/index.md) · [什么是强化学习](./deep-rl/basics-what-is-rl.md) · [迷宫里的 Q 表](./deep-rl/tabular-q-learning-example.md)
+
 ## Agent 工程实践
 
 从 Agent 的运行机制、工具和编排，读到经过网关的模型调用与内容审核。
@@ -127,3 +133,9 @@ Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按�
 ## 开始整理文档
 
 准备写第一篇文档时，可以从 [新增与发布文档](./guide/writing.md) 开始。需要标题、代码块、表格等写作格式时，参考 [Markdown 写作示例](./guide/markdown.md)。
+
+## [后训练](./post-training/index.md)
+
+从示范、偏好对和可验证的答案出发，看同一个模型怎样学会遵循指令、比较回答和使用工具。先跟 Datawhale 做 SFT、DPO 与在线强化学习，再读《RLHF 中文手册》的推导，最后对照《大模型后训练》研究推理和智能体训练。
+
+[进入后训练专栏 →](./post-training/index.md) · [Datawhale 教程](./post-training/datawhale/index.md) · [RLHF 中文手册](./post-training/rlhf/index.md) · [对齐、推理与智能体](./post-training/alignment/index.md)

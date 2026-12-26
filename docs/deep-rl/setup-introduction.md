@@ -1,0 +1,153 @@
+---
+title: "课程与环境 · 欢迎来到课程 🤗"
+pageClass: deep-rl-book
+outline: 2
+editLink: false
+---
+
+<!-- 由 scripts/import-deep-rl.py 生成，来源 huggingface-cn/deep-rl-class-zh-CN@98e99e1021913ffecf261519155e6cd518726592 units/zh-CN/unit0/introduction.mdx -->
+
+# 课程与环境 · 欢迎来到课程 🤗
+
+[知识库首页](../index.md) · [全书目录](./index.md#part-1) · [下一篇](./setup.md)
+
+::: info 版本提示
+这是 2023 年的社区译稿。原课排行榜和第 7 单元在线对战已停用，实验依赖、报名和证书信息请核对[原课维护说明](https://github.com/huggingface/deep-rl-class#course-maintenance-notice-)和当前课程页面。
+:::
+
+​
+
+欢迎来到人工智能领域中最有吸引力的话题之一：深度强化学习。
+
+这是一个完全免费并且开源的课程，<strong>教你如何从一个深度强化学习领域的小白蜕变为大佬。</strong>
+
+在该介绍单元你可以：
+
+- 对<strong>课程内容</strong>有进一步的了解。
+- 制定属于<strong>自己的学习路线</strong>（无时间限制的自学或在规定时间内完成课程并领取证书）
+- 对于你即将学习的<strong>AI 挑战</strong>有更多的了解。
+- 对 <strong>Hugging Face</strong> 有更多的了解。
+- <strong>创建一个免费的 Hugging Face 账号。</strong>
+- <strong>注册我们的 Discord 服务器</strong>，在这里你可以与一同学习这门课程的小伙伴以及我们的官方团队探讨交流。
+
+让我们开始吧！
+
+## 学习目标
+
+在该系列课程中，你可以：
+- 📖 在<strong>理论和实践中</strong>学习深度强化学习。
+- 🧑‍💻 学习<strong>使用著名的深度 RL 库</strong>，如 [Stable Baselines3](https://stable-baselines3.readthedocs.io/en/master/)、[RL Baselines3 Zoo](https://github.com/DLR-RM/rl-baselines3-zoo)、[Sample Factory](https://samplefactory.dev/) 和 [CleanRL](https://github.com/vwxyzjn/cleanrl)。
+- 🤖 在独特的环境中<strong>训练智能体</strong>，如 [SnowballFight](https://huggingface.co/spaces/ThomasSimonini/SnowballFight)、[Huggy the Doggo 🐶](https://huggingface.co/spaces/ThomasSimonini/Huggy)、[VizDoom (Doom)](https://vizdoom.cs.put.edu.pl/) 和经典的 [Space Invaders](https://gymnasium.farama.org/environments/atari/space_invaders/)、[PyBullet](https://pybullet.org/wordpress/) 等。
+- 💾 用一行代码将你的<strong>训练过的智能体分享到 Hub</strong>，并从社区下载强大的智能体。
+- 🏆 参加挑战，在其中<strong>评估你的智能体与其他团队的表现。你还可以与你训练的智能体对战。</strong>
+- 🎓 完成 80% 的作业后，<strong>获得完成证书</strong>。
+
+还有更多！
+
+在本课程结束时，<strong>你将从基础到 SOTA（最先进方法）获得坚实的基础。</strong>
+
+别忘了<strong><a href="http://eepurl.com/ic5ZUD">注册该课程</a></strong>哦！当最新的学习单元发布或有其他的最新消息时，我们会通过你注册时填写的邮箱向你发送链接。
+
+点击这里  👉 <a href="http://eepurl.com/ic5ZUD">注册课程</a>
+
+## 课程是什么样子的？
+
+课程由以下部分组成：
+
+- *理论部分*：你将学习<strong>理论概念</strong>。
+- *动手实践*：你将学习<strong>使用著名的深度 RL 库</strong>来训练你的智能体。如果你喜欢视频格式学习，这些动手实践将是<strong>带有配套教程视频的 Google Colab notebook</strong>！
+
+- *挑战*：你将在不同的挑战中让你的智能体与其他智能体竞争。还有[排行榜](https://huggingface.co/spaces/huggingface-projects/Deep-Reinforcement-Learning-Leaderboard)，供你比较智能体的表现。
+
+## 课程大纲是什么？
+
+这是课程的大纲：
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit0/syllabus1.jpg" alt="Syllabus Part 1" />
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit0/syllabus2.jpg" alt="Syllabus Part 2" />
+
+## 两条路：选择你自己的旅程
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit0/two-paths.jpg" alt="Two paths" />
+
+你可以选择按照以下方式学习本课程：
+
+- *获得完成证书*：你需要在 2023 年 7 月底之前完成 80% 的作业。
+- *获得荣誉证书*：你需要在 2023 年 7 月底之前完成 100% 的作业。
+- *作为简单的旁听*：你可以参加所有挑战并按照自己的意愿完成作业，但没有截止日期。
+
+两条路线<strong>都是完全免费的</strong>。
+无论你选择哪条路线，我们建议你<strong>按照推荐的步伐，与同学一起享受课程和挑战。</strong>
+
+你不需要告诉我们你选择了哪条路线。<strong>如果你完成了超过80%的作业，你将获得证书。</strong>
+
+## 认证过程
+
+认证过程是<strong>完全免费的</strong>：
+
+- *获得完成证书*：你需要在 2023 年 7 月底之前完成 80% 的作业。
+- *获得荣誉证书*：你需要在 2023 年 7 月底之前完成 100% 的作业。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit0/certification.jpg" alt="Course certification" />
+
+## 如何充分利用课程？
+
+为了充分利用课程，我们有一些建议：
+
+1. <a href="https://discord.gg/ydHrjt3WP5">在 Discord 中加入学习小组</a>：集体学习总是更容易。为此，你需要加入我们的 Discord 服务器。如果你不熟悉 Discord，不用担心！我们有一些工具可以帮助你了解他。
+2. <strong>做每单元的测验和课程任务</strong>：这是学习和检测自己学习成果的最好的方式！
+3. <strong>根据课程目录制定学习计划：</strong>你可以使用我们推荐的学习计划或者置顶一个属于自己的。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit0/advice.jpg" alt="Course advice" />
+
+## 学习环境
+
+你只需要三个东西：
+
+- 一台有网络连接的电脑。
+- 免费版本的 Google Colab ：大多数的实践操作将会用到<strong>免费版本的Google Colab</strong>。
+- 一个 Hugging Face 账号：以此来上传和加载模型。如果你还没有账号，可以在这里免费<strong>[创建](https://hf.co/join)</strong>一个。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit0/tools.jpg" alt="Course tools needed" />
+
+## 学习计划
+
+我们制订了一个学习计划，你可以跟随这个学习计划来学习该课程。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit0/pace1.jpg" alt="Course advice" />
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit0/pace2.jpg" alt="Course advice" />
+
+该课程的每一个单元都<strong>计划在一个星期内完成</strong>，<strong>每星期大约要学习 3-4 个小时</strong>。不过你可以花尽可能多的时间来完成这个课程。如果你想更深入的研究某个主题，我们将提供额外的资源来帮助你实现这一目标。
+
+## 教学团队
+关于作者：
+
+- <a href="https://twitter.com/ThomasSimonini">Thomas Simonini</a> 是 Hugging Face 🤗 的开发倡导者，专攻深度强化学习。 他于 2018 年创办了深度强化学习课程，该课程成为深度强化学习中使用率最高的课程之一。
+
+关于团队：
+
+- <a href="https://twitter.com/osanviero">Omar Sanseviero</a> 是 Hugging Face 的一名机器学习工程师，他在 ML、社区和开源的交叉领域工作。 此前，Omar 在谷歌的 Assistant 和 TensorFlow Graphics 团队担任软件工程师。 他来自秘鲁，喜欢骆驼🦙。
+- <a href="https://twitter.com/RisingSayak">Sayak Paul</a> 是 Hugging Face 的一名开发工程师。 他对表示学习领域（自监督、半监督、模型鲁棒性）感兴趣。 他喜欢看犯罪和动作惊悚片🔪。
+
+## 挑战什么时候开始？
+
+在本课程的新版本中，你有两种挑战：
+- [排行榜](https://huggingface.co/spaces/huggingface-projects/Deep-Reinforcement-Learning-Leaderboard)，用于比较你的智能体与其他同学的表现。
+- [AI对抗AI挑战](./marl-introduction.md)，你可以训练你的智能体并与其他同学的智能体竞争。
+
+<img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit0/challenges.jpg" alt="Challenges" />
+
+## 意见反馈
+
+- 欢迎投稿🤗
+
+  - 如果你*在 notebook *中发现错误🐛，请<a href="https://github.com/huggingface/deep-rl-class/issues">发起提交</a>并<strong>描述 问题</strong>。
+  - 如果你*想要改进课程*，你可以<a href="https://github.com/huggingface/deep-rl-class/pulls">发起一个合并请求。</a>
+
+## 讨论问答
+
+请在我们的<a href="https://discord.gg/ydHrjt3WP5">discord 服务器 #rl-discussions 频道</a>中提出你的疑问。
+
+[查看社区原文](https://github.com/huggingface-cn/deep-rl-class-zh-CN/blob/98e99e1021913ffecf261519155e6cd518726592/units/zh-CN/unit0/introduction.mdx)

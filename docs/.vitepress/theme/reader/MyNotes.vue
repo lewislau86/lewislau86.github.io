@@ -34,7 +34,7 @@ function matches(x: Item, q: string): boolean {
 /** 有笔记或高亮的页面，按书分组；书的顺序与站点导航一致。 */
 const groups = computed(() => {
   const q = filter.value.trim().toLowerCase()
-  const order = [...BOOKS.map(([, name]) => name), '其他']
+  const order = [...new Set(BOOKS.map(([, name]) => name)), '其他']
   const map = new Map<string, Item[]>()
   for (const x of all.value) {
     if (!x.e.note && x.e.highlights.length === 0) continue

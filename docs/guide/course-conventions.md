@@ -24,8 +24,17 @@
 | 终极 MoE 训练手册 | `docs/moe-handbook-zh/`（封面 `index.md` 手写） | `docs/public/moe-handbook-zh/{viz,headline-*,figures,fn-data.json}` | `moe-handbook-sidebar.json` | `python3 scripts/import-moe-handbook.py <上游构建出的 index.html>`，同时生成脚注数据和 `theme/moe/{anchors,pages}.json`；交互图、脚注浮窗、复制代码由 `theme/moe/MoeHandbook.vue` 接上 |
 | 从 Strata 学推理系统 | `docs/strata-inference/`（全部生成，包括封面） | `docs/public/strata-inference/{widget,files,terms.json}` 与许可文件 | `strata-inference-sidebar.json` | `python3 scripts/import-strata-textbook.py <上游仓库目录>`（需要 Node.js，脚本会先运行上游的零依赖构建）；交互图沿用上游教学代码，在 `widget/widget.html` 里单独挂载，由 `theme/strata/StrataBook.vue` 按需嵌入并提供术语浮窗 |
 | GGUF 量化内幕 | `docs/gguf-quant-internals/` | `docs/public/gguf-quant-internals/{examples,code}/` | `gguf-quant-internals-sidebar.json` | `python3 scripts/import-gguf-book.py <上游仓库目录>`，版本见脚本 `REV`。附录 C 校订版以 `code/reference.py` 为唯一源码，导入前后均可直接运行检查。 |
+| Hugging Face 深度强化学习 | `docs/deep-rl/` | `docs/public/deep-rl/` | `deep-rl-sidebar.json` | `python3 scripts/import-deep-rl.py <deep-rl-class-zh-CN 仓库目录>` |
+| 大语言模型后训练 · Datawhale | `docs/post-training/datawhale/`、`docs/post-training/notebooks/` | `docs/public/post-training/{datawhale,labs,notebooks}/` | `post-training-datawhale-sidebar.json` | 与《RLHF 中文手册》共同导入 |
+| RLHF 中文手册 | `docs/post-training/rlhf/` | `docs/public/post-training/rlhf/` | `post-training-rlhf-sidebar.json` | `python3 scripts/import-post-training.py <两份上游仓库的父目录>` |
 
 上游更新后重新运行导入脚本，用 `git diff` 检查改动，再本地构建一次。
+
+《Hugging Face 深度强化学习》使用 [huggingface-cn 中文社区版](https://github.com/huggingface-cn/deep-rl-class-zh-CN)，按脚本的 `REV` 检出，使用 Python 3.10 以上运行。脚本校验上游内容摘要，按中文目录生成 101 个阅读页（两份直播译稿合在一页），将原课测验转为折叠答案，生成 9 份英文 Notebook 预览并保留原文件、依赖清单与许可。插图引用原站。手写首页导读保留至 `<!-- toc -->`，单元目标和自测在脚本的 `GUIDES` 中维护。使用 `--check` 比对全部产物，包括目录、配套下载和旧网址跳转页。
+
+**后训练专栏**的总览和各书导言在 `docs/post-training/` 下维护。导入前安装 `bibtexparser==1.4.3`，将 `post-training-of-llms` 和 `RLHF-book-Chinese` 分别检出到脚本中 `REPOS` 指定的提交。两书首页只更新 `<!-- toc -->` 后的目录。加 `--check` 逐文件比对转载页、配图、许可、侧栏、上游 Notebook 与配套下载包。原课代码按原书示例展示，不执行上游训练。
+
+《大模型后训练：对齐、推理与智能体》在 `docs/post-training/alignment/` 直接撰写本站导读，目录顺序见 `post-training-alignment-sidebar.json`。原书由 `PostTrainingReader.vue` 按需加载原站 PDF。更新时先读中文版 PDF 书签，再按正文标题核对文件页码（从 1 起，部分书签偏移，附录 D 各字母书签共用首页），同时更新章节源码与 `BookSource.vue` 的版本链接。
 
 **《大模型的数学底座》是本站中文译编。** 译稿直接维护在 `docs/math-for-llms/`，原书版本、目录顺序和译稿对应关系在 `scripts/sync-math-for-llms.py`。译名与校订规则见[术语、符号与译例](/math-for-llms/glossary)。新增译稿后运行 `python scripts/sync-math-for-llms.py --source <原书解压目录>`，核对原稿指纹、许可、Notebook 路径，生成总览目录和侧栏。未译小节不建页面。上游版本变化时复核译稿，不能用原文覆盖；同步修改首页和 BookSource 的版本链接。
 
