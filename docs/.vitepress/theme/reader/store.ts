@@ -42,6 +42,7 @@ export const BOOKS: [string, string][] = [
   ['/gguf-quant-internals/', 'GGUF 量化内幕'],
   ['/strata-inference/', '从 Strata 学推理系统'],
   ['/deep-rl/', 'Hugging Face 深度强化学习'],
+  ['/tinyzero/', 'TinyZero · 五子棋实战'],
   ['/nautilus-trader/', '深入理解 NautilusTrader'],
   ['/mini-redis/', 'mini-redis 源码分析'],
   ['/burn/', 'Burn · 深度学习框架'],

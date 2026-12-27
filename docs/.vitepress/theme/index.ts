@@ -31,6 +31,8 @@ export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
+    app.component('TinyZeroMap', defineAsyncComponent(() => import('./components/TinyZeroMap.vue')))
+    app.component('TinyZeroBoard', defineAsyncComponent(() => import('./components/TinyZeroBoard.vue')))
     // 课程地图组件在 Markdown 中直接使用：<TinyLLMMap active="normalization" />
     app.component('RdfLab', defineAsyncComponent(() => import('./components/RdfLab.vue')))
     app.component('QwenGuardMap', QwenGuardMap)

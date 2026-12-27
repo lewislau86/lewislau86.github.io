@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { withBase } from 'vitepress'
+import { canRunInBrowser } from './runtime'
 import { Notebook, type CellHandle, type Ipynb, type OutputType, type Plugin } from '@jupyter-kit/vue'
 import { createEditorPlugin } from '@jupyter-kit/editor-codemirror'
 import { python } from '@codemirror/lang-python'
@@ -9,7 +10,7 @@ import { EditorView } from '@codemirror/view'
 const props = defineProps<{ course: string; slug: string; notebook: Ipynb }>()
 const emit = defineEmits<{ close: [] }>()
 const dialog = ref<HTMLDialogElement>()
-const canRun = props.course === 'math-for-llms'
+const canRun = canRunInBrowser(props.course, props.slug)
 const busy = ref(false)
 const dirty = ref(false)
 const status = ref(canRun ? '首次运行按需加载 Python（约 13 MB）。仅运行你信任的代码。'

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 311" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>新模型的对局得分率 · 每行交换先后手共八局</title>
+<rect x="0" y="0" width="660" height="311" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">新模型的对局得分率 · 每行交换先后手共八局</text>
+<text x="128" y="69" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">初始 · 7</text>
+<rect x="146" y="52" width="318" height="20" rx="6" fill="#e2e8f0"/>
+<rect x="146" y="52" width="119.25" height="20" rx="6" fill="#0f766e"/>
+<text x="477" y="68" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">37.50%</text>
+<text x="128" y="111" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">初始 · 17</text>
+<rect x="146" y="94" width="318" height="20" rx="6" fill="#e2e8f0"/>
+<rect x="146" y="94" width="119.25" height="20" rx="6" fill="#2563eb"/>
+<text x="477" y="110" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">37.50%</text>
+<text x="128" y="153" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">初始 · 27</text>
+<rect x="146" y="136" width="318" height="20" rx="6" fill="#e2e8f0"/>
+<rect x="146" y="136" width="159.0" height="20" rx="6" fill="#b45309"/>
+<text x="477" y="152" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">50.00%</text>
+<text x="128" y="195" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">规则 · 7</text>
+<rect x="146" y="178" width="318" height="20" rx="6" fill="#e2e8f0"/>
+<rect x="146" y="178" width="0.0" height="20" rx="6" fill="#0f766e"/>
+<text x="477" y="194" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.00%</text>
+<text x="128" y="237" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">规则 · 17</text>
+<rect x="146" y="220" width="318" height="20" rx="6" fill="#e2e8f0"/>
+<rect x="146" y="220" width="19.88" height="20" rx="6" fill="#2563eb"/>
+<text x="477" y="236" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">6.25%</text>
+<text x="128" y="279" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">规则 · 27</text>
+<rect x="146" y="262" width="318" height="20" rx="6" fill="#e2e8f0"/>
+<rect x="146" y="262" width="0.0" height="20" rx="6" fill="#b45309"/>
+<text x="477" y="278" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.00%</text>
+</svg>

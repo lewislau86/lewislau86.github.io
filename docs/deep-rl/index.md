@@ -12,6 +12,8 @@ pageClass: deep-rl-book
 
 先看[小老鼠的 Q 表](./tabular-q-learning-example.md)。每走一步，找出表里哪一格变了。等迷宫大到一张表装不下，再看[深度 Q 网络](./dqn-deep-q-network.md)怎样从游戏画面估计每个动作的价值。
 
+想用一个项目把这些概念串起来，可以从 [TinyZero 五子棋实战](../tinyzero/index.md) 的第一道防守题开始。
+
 <PostTrainingMap />
 
 ## 从迷宫到机器人控制

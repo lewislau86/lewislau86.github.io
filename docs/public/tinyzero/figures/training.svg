@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 248" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>种子 7 · 两轮数据怎样进入样本池</title>
+<rect x="0" y="0" width="660" height="248" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">种子 7 · 两轮数据怎样进入样本池</text>
+<rect x="20" y="56" width="184" height="74" rx="6" fill="white"/>
+<rect x="20" y="56" width="184" height="4" rx="2" fill="#2563eb"/>
+<text x="112" y="88" text-anchor="middle" font-size="17" fill="#2563eb" font-weight="650">第 1 轮</text>
+<text x="112" y="114" text-anchor="middle" font-size="16" fill="#1e293b" font-weight="450">3 盘</text>
+<text x="221" y="100" text-anchor="middle" font-size="22" fill="#64748b" font-weight="450">→</text>
+<rect x="238" y="56" width="184" height="74" rx="6" fill="white"/>
+<rect x="238" y="56" width="184" height="4" rx="2" fill="#0f766e"/>
+<text x="330" y="88" text-anchor="middle" font-size="17" fill="#0f766e" font-weight="650">新增</text>
+<text x="330" y="114" text-anchor="middle" font-size="16" fill="#1e293b" font-weight="450">142 条</text>
+<text x="439" y="100" text-anchor="middle" font-size="22" fill="#64748b" font-weight="450">→</text>
+<rect x="456" y="56" width="184" height="74" rx="6" fill="white"/>
+<rect x="456" y="56" width="184" height="4" rx="2" fill="#b45309"/>
+<text x="548" y="88" text-anchor="middle" font-size="17" fill="#b45309" font-weight="650">池中保留</text>
+<text x="548" y="114" text-anchor="middle" font-size="16" fill="#1e293b" font-weight="450">142 条</text>
+<rect x="20" y="152" width="184" height="74" rx="6" fill="white"/>
+<rect x="20" y="152" width="184" height="4" rx="2" fill="#2563eb"/>
+<text x="112" y="184" text-anchor="middle" font-size="17" fill="#2563eb" font-weight="650">第 2 轮</text>
+<text x="112" y="210" text-anchor="middle" font-size="16" fill="#1e293b" font-weight="450">3 盘</text>
+<text x="221" y="196" text-anchor="middle" font-size="22" fill="#64748b" font-weight="450">→</text>
+<rect x="238" y="152" width="184" height="74" rx="6" fill="white"/>
+<rect x="238" y="152" width="184" height="4" rx="2" fill="#0f766e"/>
+<text x="330" y="184" text-anchor="middle" font-size="17" fill="#0f766e" font-weight="650">新增</text>
+<text x="330" y="210" text-anchor="middle" font-size="16" fill="#1e293b" font-weight="450">136 条</text>
+<text x="439" y="196" text-anchor="middle" font-size="22" fill="#64748b" font-weight="450">→</text>
+<rect x="456" y="152" width="184" height="74" rx="6" fill="white"/>
+<rect x="456" y="152" width="184" height="4" rx="2" fill="#b45309"/>
+<text x="548" y="184" text-anchor="middle" font-size="17" fill="#b45309" font-weight="650">池中保留</text>
+<text x="548" y="210" text-anchor="middle" font-size="16" fill="#1e293b" font-weight="450">256 条</text>
+</svg>

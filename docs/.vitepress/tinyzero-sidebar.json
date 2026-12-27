@@ -1,0 +1,155 @@
+[
+  {
+    "text": "TinyZero · 五子棋实战",
+    "items": [
+      {
+        "text": "全书目录",
+        "link": "/tinyzero/"
+      },
+      {
+        "text": "五子棋实验室",
+        "link": "/tinyzero/play"
+      }
+    ]
+  },
+  {
+    "text": "第一部分 · 棋盘与对手",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 0 章 · 环境准备",
+        "link": "/tinyzero/setup"
+      },
+      {
+        "text": "第 1 章 · 轮到你了",
+        "link": "/tinyzero/board"
+      },
+      {
+        "text": "第 2 章 · 为什么它不堵四",
+        "link": "/tinyzero/players"
+      }
+    ]
+  },
+  {
+    "text": "第二部分 · 模拟与搜索",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 3 章 · 把一盘棋下到最后",
+        "link": "/tinyzero/rollout"
+      },
+      {
+        "text": "第 4 章 · 把时间花在哪一手",
+        "link": "/tinyzero/mcts"
+      }
+    ]
+  },
+  {
+    "text": "第三部分 · 策略与价值",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 5 章 · 让网络看懂局面",
+        "link": "/tinyzero/encoding"
+      },
+      {
+        "text": "第 6 章 · 同时猜落点和胜负",
+        "link": "/tinyzero/two-heads"
+      },
+      {
+        "text": "第 7 章 · 让搜索用上网络",
+        "link": "/tinyzero/puct"
+      }
+    ]
+  },
+  {
+    "text": "第四部分 · 自我对弈",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 8 章 · 自己给自己出题",
+        "link": "/tinyzero/self-play"
+      },
+      {
+        "text": "第 9 章 · 第一次完整训练",
+        "link": "/tinyzero/training"
+      }
+    ]
+  },
+  {
+    "text": "第五部分 · 评测与对局",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 10 章 · 它到底学会了什么",
+        "link": "/tinyzero/diagnosis"
+      },
+      {
+        "text": "第 11 章 · 新版本真的更强吗",
+        "link": "/tinyzero/arena"
+      },
+      {
+        "text": "第 12 章 · 把自己的 AI 放进浏览器",
+        "link": "/tinyzero/export"
+      }
+    ]
+  },
+  {
+    "text": "配套 Notebook",
+    "collapsed": true,
+    "items": [
+      {
+        "text": "第 0 章 · 环境准备",
+        "link": "/tinyzero/notebooks/setup"
+      },
+      {
+        "text": "第 1 章 · 轮到你了",
+        "link": "/tinyzero/notebooks/board"
+      },
+      {
+        "text": "第 2 章 · 为什么它不堵四",
+        "link": "/tinyzero/notebooks/players"
+      },
+      {
+        "text": "第 3 章 · 把一盘棋下到最后",
+        "link": "/tinyzero/notebooks/rollout"
+      },
+      {
+        "text": "第 4 章 · 把时间花在哪一手",
+        "link": "/tinyzero/notebooks/mcts"
+      },
+      {
+        "text": "第 5 章 · 让网络看懂局面",
+        "link": "/tinyzero/notebooks/encoding"
+      },
+      {
+        "text": "第 6 章 · 同时猜落点和胜负",
+        "link": "/tinyzero/notebooks/two-heads"
+      },
+      {
+        "text": "第 7 章 · 让搜索用上网络",
+        "link": "/tinyzero/notebooks/puct"
+      },
+      {
+        "text": "第 8 章 · 自己给自己出题",
+        "link": "/tinyzero/notebooks/self-play"
+      },
+      {
+        "text": "第 9 章 · 第一次完整训练",
+        "link": "/tinyzero/notebooks/training"
+      },
+      {
+        "text": "第 10 章 · 它到底学会了什么",
+        "link": "/tinyzero/notebooks/diagnosis"
+      },
+      {
+        "text": "第 11 章 · 新版本真的更强吗",
+        "link": "/tinyzero/notebooks/arena"
+      },
+      {
+        "text": "第 12 章 · 把自己的 AI 放进浏览器",
+        "link": "/tinyzero/notebooks/export"
+      }
+    ]
+  }
+]

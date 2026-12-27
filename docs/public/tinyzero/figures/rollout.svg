@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 143" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>从第九手开始随机续弈 · 黑棋获胜局数</title>
+<rect x="0" y="0" width="660" height="143" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">从第九手开始随机续弈 · 黑棋获胜局数</text>
+<text x="128" y="69" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">D4</text>
+<rect x="146" y="52" width="318" height="20" rx="6" fill="#e2e8f0"/>
+<rect x="146" y="52" width="104.34" height="20" rx="6" fill="#0f766e"/>
+<text x="477" y="68" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">黑胜 21 / 64</text>
+<text x="128" y="111" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">F5</text>
+<rect x="146" y="94" width="318" height="20" rx="6" fill="#e2e8f0"/>
+<rect x="146" y="94" width="144.09" height="20" rx="6" fill="#2563eb"/>
+<text x="477" y="110" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">黑胜 29 / 64</text>
+</svg>

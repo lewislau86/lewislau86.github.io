@@ -62,6 +62,12 @@ Hugging Face《The Ultimate MoE Training Handbook》的中文社区译本，按�
 
 [查看全书目录 →](./deep-rl/index.md) · [什么是强化学习](./deep-rl/basics-what-is-rl.md) · [迷宫里的 Q 表](./deep-rl/tabular-q-learning-example.md)
 
+### [TinyZero · 从零训练一个会下五子棋的 AI](./tinyzero/index.md)
+
+白棋已经连成四子。你能看出该堵在哪里，怎么让程序也看出来？围绕同一盘五子棋，从写规则、搜索落点到训练神经网络，动手做一个能和自己对弈的棋手。全书 13 章，配有可运行的 Notebook、Python 实验包和网页棋盘。最后可以上传自己训练的模型，和它下一局。
+
+[查看全书目录 →](./tinyzero/index.md) · [第 0 章 · 环境准备](./tinyzero/setup.md) · [先下一手](./tinyzero/play.md)
+
 ## Agent 工程实践
 
 从 Agent 的运行机制、工具和编排，读到经过网关的模型调用与内容审核。

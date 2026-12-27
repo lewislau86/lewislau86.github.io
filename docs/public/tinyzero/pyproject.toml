@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinyzero-gomoku"
+version = "1.0.0"
+description = "TinyZero 教学项目 · 五子棋搜索与自我对弈"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26"]
+
+[project.optional-dependencies]
+train = ["torch>=2.2"]
+test = ["pytest>=8"]
+
+[project.scripts]
+tinyzero = "tinyzero.__main__:main"
+
+[tool.setuptools]
+packages = ["tinyzero"]

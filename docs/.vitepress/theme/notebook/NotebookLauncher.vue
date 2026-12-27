@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref, shallowRef, type Component } from 'vue'
 import { withBase } from 'vitepress'
+import { canRunInBrowser } from './runtime'
 
 const props = defineProps<{ course: string; slug: string }>()
 const editor = shallowRef<Component>()
@@ -37,7 +38,7 @@ onBeforeUnmount(() => request.abort())
     <div>
       <strong>Notebook 实验室</strong>
       <p v-if="error" role="alert">打开失败，请重试或使用下方的预览与下载。</p>
-      <p v-else-if="course === 'math-for-llms'">在浏览器里改参数、逐格运行，结果留在本机。</p>
+      <p v-else-if="canRunInBrowser(course, slug)">在浏览器里改参数、逐格运行，结果留在本机。</p>
       <p v-else>在线编辑并下载副本。完整实验请在 Colab 或本地运行。</p>
     </div>
     <button type="button" :disabled="loading" @click="open">{{ loading ? '正在打开…' : '打开实验室' }}</button>

@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 355" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>从最后一手向两侧找同色棋子</title>
+<rect x="0" y="0" width="660" height="355" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">从最后一手向两侧找同色棋子</text>
+<text x="172" y="65" text-anchor="middle" font-size="17" fill="#0f766e" font-weight="650">落子前 · 白方可胜点</text>
+<rect x="49" y="91" width="246" height="246" rx="6" fill="#f6e2bf"/>
+<text x="64" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">A</text>
+<text x="40" y="111" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">1</text>
+<rect x="64" y="106" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="64" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="91" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">B</text>
+<text x="40" y="138" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">2</text>
+<rect x="64" y="133" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="91" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="118" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">C</text>
+<text x="40" y="165" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">3</text>
+<rect x="64" y="160" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="118" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="145" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">D</text>
+<text x="40" y="192" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">4</text>
+<rect x="64" y="187" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="145" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="172" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">E</text>
+<text x="40" y="219" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">5</text>
+<rect x="64" y="214" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="172" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="199" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">F</text>
+<text x="40" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">6</text>
+<rect x="64" y="241" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="199" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="226" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">G</text>
+<text x="40" y="273" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">7</text>
+<rect x="64" y="268" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="226" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="253" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">H</text>
+<text x="40" y="300" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">8</text>
+<rect x="64" y="295" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="253" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="280" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">I</text>
+<text x="40" y="327" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">9</text>
+<rect x="64" y="322" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="280" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<circle cx="118" cy="160" r="10" fill="#1e293b" stroke="#64748b"/>
+<circle cx="91" cy="214" r="10" fill="white" stroke="#64748b"/>
+<circle cx="172" cy="160" r="10" fill="#1e293b" stroke="#64748b"/>
+<circle cx="118" cy="214" r="10" fill="white" stroke="#64748b"/>
+<circle cx="226" cy="268" r="10" fill="#1e293b" stroke="#64748b"/>
+<circle cx="145" cy="214" r="10" fill="white" stroke="#64748b"/>
+<circle cx="64" cy="214" r="10" fill="#1e293b" stroke="#64748b"/>
+<circle cx="172" cy="214" r="10" fill="white" stroke="#64748b"/>
+<circle cx="199" cy="214" r="12" stroke="#b91c1c" stroke-width="3" fill="none"/>
+<text x="500" y="65" text-anchor="middle" font-size="17" fill="#0f766e" font-weight="650">落子后 · 白棋连线</text>
+<rect x="377" y="91" width="246" height="246" rx="6" fill="#f6e2bf"/>
+<text x="392" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">A</text>
+<text x="368" y="111" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">1</text>
+<rect x="392" y="106" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="392" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="419" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">B</text>
+<text x="368" y="138" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">2</text>
+<rect x="392" y="133" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="419" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="446" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">C</text>
+<text x="368" y="165" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">3</text>
+<rect x="392" y="160" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="446" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="473" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">D</text>
+<text x="368" y="192" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">4</text>
+<rect x="392" y="187" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="473" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="500" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">E</text>
+<text x="368" y="219" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">5</text>
+<rect x="392" y="214" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="500" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="527" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">F</text>
+<text x="368" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">6</text>
+<rect x="392" y="241" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="527" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="554" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">G</text>
+<text x="368" y="273" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">7</text>
+<rect x="392" y="268" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="554" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="581" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">H</text>
+<text x="368" y="300" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">8</text>
+<rect x="392" y="295" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="581" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<text x="608" y="85" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">I</text>
+<text x="368" y="327" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">9</text>
+<rect x="392" y="322" width="216" height="1" rx="0" fill="#b79b70"/>
+<rect x="608" y="106" width="1" height="216" rx="0" fill="#b79b70"/>
+<circle cx="446" cy="160" r="10" fill="#1e293b" stroke="#64748b"/>
+<circle cx="419" cy="214" r="10" fill="white" stroke="#64748b"/>
+<circle cx="500" cy="160" r="10" fill="#1e293b" stroke="#64748b"/>
+<circle cx="446" cy="214" r="10" fill="white" stroke="#64748b"/>
+<circle cx="554" cy="268" r="10" fill="#1e293b" stroke="#64748b"/>
+<circle cx="473" cy="214" r="10" fill="white" stroke="#64748b"/>
+<circle cx="392" cy="214" r="10" fill="#1e293b" stroke="#64748b"/>
+<circle cx="500" cy="214" r="10" fill="white" stroke="#64748b"/>
+<circle cx="473" cy="187" r="10" fill="#1e293b" stroke="#64748b"/>
+<circle cx="527" cy="214" r="10" fill="white" stroke="#64748b"/>
+<circle cx="419" cy="214" r="12" stroke="#b91c1c" stroke-width="3" fill="none"/>
+<circle cx="446" cy="214" r="12" stroke="#b91c1c" stroke-width="3" fill="none"/>
+<circle cx="473" cy="214" r="12" stroke="#b91c1c" stroke-width="3" fill="none"/>
+<circle cx="500" cy="214" r="12" stroke="#b91c1c" stroke-width="3" fill="none"/>
+<circle cx="527" cy="214" r="12" stroke="#b91c1c" stroke-width="3" fill="none"/>
+</svg>

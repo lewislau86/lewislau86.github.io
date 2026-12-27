@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 152" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>把训练后的权重带到网页棋盘</title>
+<rect x="0" y="0" width="660" height="152" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">把训练后的权重带到网页棋盘</text>
+<rect x="20" y="56" width="184" height="74" rx="6" fill="white"/>
+<rect x="20" y="56" width="184" height="4" rx="2" fill="#2563eb"/>
+<text x="112" y="88" text-anchor="middle" font-size="17" fill="#2563eb" font-weight="650">PyTorch</text>
+<text x="112" y="114" text-anchor="middle" font-size="16" fill="#1e293b" font-weight="450">参数转成列表</text>
+<text x="221" y="100" text-anchor="middle" font-size="22" fill="#64748b" font-weight="450">→</text>
+<rect x="238" y="56" width="184" height="74" rx="6" fill="white"/>
+<rect x="238" y="56" width="184" height="4" rx="2" fill="#0f766e"/>
+<text x="330" y="88" text-anchor="middle" font-size="17" fill="#0f766e" font-weight="650">JSON</text>
+<text x="330" y="114" text-anchor="middle" font-size="16" fill="#1e293b" font-weight="450">只保存数值和格式</text>
+<text x="439" y="100" text-anchor="middle" font-size="22" fill="#64748b" font-weight="450">→</text>
+<rect x="456" y="56" width="184" height="74" rx="6" fill="white"/>
+<rect x="456" y="56" width="184" height="4" rx="2" fill="#b45309"/>
+<text x="548" y="88" text-anchor="middle" font-size="17" fill="#b45309" font-weight="650">浏览器 · 白走</text>
+<text x="548" y="114" text-anchor="middle" font-size="16" fill="#1e293b" font-weight="450">C1   价值 0.3412</text>
+</svg>

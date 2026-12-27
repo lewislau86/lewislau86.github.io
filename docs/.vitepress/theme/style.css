@@ -57,6 +57,8 @@
   /* Keep comparison columns readable inside VitePress's scrolling tables. */
   .burn-course .vp-doc th,
   .burn-course .vp-doc td,
+  .tinyzero-course .vp-doc th,
+  .tinyzero-course .vp-doc td,
   .tinyllm-course .vp-doc th,
   .tinyllm-course .vp-doc td,
   .mini-redis-course .vp-doc th,
@@ -69,6 +71,8 @@
   }
   .burn-course .vp-doc th:first-child,
   .burn-course .vp-doc td:first-child,
+  .tinyzero-course .vp-doc th:first-child,
+  .tinyzero-course .vp-doc td:first-child,
   .tinyllm-course .vp-doc th:first-child,
   .tinyllm-course .vp-doc td:first-child,
   .mini-redis-course .vp-doc th:first-child,

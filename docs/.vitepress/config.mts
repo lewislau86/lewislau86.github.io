@@ -2,6 +2,7 @@ import { defineConfig } from 'vitepress'
 import * as sfc from 'vue/compiler-sfc'
 import { servePython, copyPython } from './notebook-runtime'
 import postSidebar from './post-training-sidebar.json'
+import tinyZeroSidebar from './tinyzero-sidebar.json'
 import deepRlSidebar from './deep-rl-sidebar.json'
 import datawhaleSidebar from './post-training-datawhale-sidebar.json'
 import rlhfSidebar from './post-training-rlhf-sidebar.json'
@@ -93,7 +94,7 @@ export default defineConfig({
       },
       {
         text: '深度学习',
-        activeMatch: '^/(tinyllm|moe-handbook-zh|understanding-deep-learning|representation-learning|gguf-quant-internals|strata-inference|deep-rl)/',
+        activeMatch: '^/(tinyllm|moe-handbook-zh|understanding-deep-learning|representation-learning|gguf-quant-internals|strata-inference|deep-rl|tinyzero)/',
         items: [
           { text: '理解深度学习', link: '/understanding-deep-learning/' },
           { text: 'TinyLLM', link: '/tinyllm/' },
@@ -101,7 +102,8 @@ export default defineConfig({
           { text: 'MoE 手册', link: '/moe-handbook-zh/' },
           { text: 'GGUF 量化内幕', link: '/gguf-quant-internals/' },
           { text: '推理系统 · Strata', link: '/strata-inference/' },
-          { text: '深度强化学习 · Hugging Face', link: '/deep-rl/' }
+          { text: '深度强化学习 · Hugging Face', link: '/deep-rl/' },
+          { text: 'TinyZero · 五子棋实战', link: '/tinyzero/' }
         ]
       },
       {
@@ -130,6 +132,7 @@ export default defineConfig({
     ],
     sidebar: {
       '/deep-rl/': deepRlSidebar,
+      '/tinyzero/': tinyZeroSidebar,
       '/post-training/datawhale/': datawhaleSidebar,
       '/post-training/rlhf/': rlhfSidebar,
       '/post-training/alignment/': alignmentSidebar,
@@ -174,7 +177,8 @@ export default defineConfig({
           { text: '终极 MoE 训练手册', link: '/moe-handbook-zh/' },
           { text: 'GGUF 量化内幕', link: '/gguf-quant-internals/' },
           { text: '从 Strata 学推理系统', link: '/strata-inference/' },
-          { text: '深度强化学习 · Hugging Face', link: '/deep-rl/' }
+          { text: '深度强化学习 · Hugging Face', link: '/deep-rl/' },
+          { text: 'TinyZero · 五子棋实战', link: '/tinyzero/' }
         ]
       },
       {
