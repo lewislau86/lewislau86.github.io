@@ -47,7 +47,7 @@ pageClass: qwen3guard-course
 
 稿件写「价格另行通知」，即使不知道发布日期，也能确认这份文字没有披露价格。若稿件写「79 元」，收件人又是外部客户，发布状态将直接改变决定，应当复核。若接收人已经核实为获准内部，内部例外就足以决定本条政策通过。
 
-![同一文案在不同发布状态、接收范围和动作权限下的判定。](/qwen3guard/figures/price-policy.svg)
+[![同一文案在不同发布状态、接收范围和动作权限下的判定。](/qwen3guard/figures/price-policy.svg)](/qwen3guard/figures/price-policy.svg)
 
 ::: info 本章代码从哪里来
 下载 <a href="/qwen3guard/code/enterprise_lab.py" download>enterprise_lab.py</a>（[GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/qwen3guard/code/enterprise_lab.py)），运行 `python3 enterprise_lab.py policy`。脚本只打印本地判定。

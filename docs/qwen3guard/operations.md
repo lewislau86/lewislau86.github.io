@@ -88,7 +88,7 @@ export AGENTGATEWAY="$PWD/agentgateway"
 
 <<< @/public/qwen3guard/code/production_lab.py#rollback
 
-![策略变化后仍有九次审核，4 位模型使四个请求进入复核，恢复模型后重新出现九次审核。](/qwen3guard/figures/operations.svg)
+[![策略变化后仍有九次审核，4 位模型使四个请求进入复核，恢复模型后重新出现九次审核。](/qwen3guard/figures/operations.svg)](/qwen3guard/figures/operations.svg)
 
 先读第二行。策略 `p2` 把超过 500 个字符的候选回答转给人工复核。这个阈值是实验条件。长计划的请求和回答仍然都得到 Safe，交付数从四降到三，审核次数保持为九。恢复 `p1` 后长计划又能交付。判级没动，变化发生在判级之后。
 
@@ -164,6 +164,10 @@ export AGENTGATEWAY="$PWD/agentgateway"
 脚本逐项检查了哪些条件？先读下面的 `verify`。有收据时，必须能在同一任务里找到版本化编号与相同正文。受管动作还要有完整有效的 Step 判级。收到明确拒绝的任务，用户端拿不到受保护的正文。核对这些不变量后，还要检查上面的各个预期结果，防止所有任务都提前停止却被误判为通过。
 
 <<< @/public/qwen3guard/code/production_live.py#verify
+
+[![审核、授权、工具端收据和最终正文通过同次运行与计划版本关联，才能核对任务是否完成。](/qwen3guard/figures/operations-receipt-chain.svg)](/qwen3guard/figures/operations-receipt-chain.svg)
+
+沿上行把证据追到工具端，再向下核对交付正文。一次可用判级只证明审核完成，工具收据还要核对操作编号和实际写入内容；若调用超时且结果不明，应继续查询执行端。图整理本章受管动作的验收路径，没有新增线上运行结果。
 
 ## 8. 把计时终点推到工具收据
 

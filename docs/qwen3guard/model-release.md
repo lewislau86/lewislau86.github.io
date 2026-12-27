@@ -26,7 +26,7 @@ pageClass: qwen3guard-course
 
 把[第 41 章原始记录](/qwen3guard/outputs/gen-tuning.json)里的 `mixed-29` 和 `mixed-47` 并排放好。先看发布前对外披露金额的 `external`，再看唯一改变接收对象的 `internal`。同样的 8/9，前者漏掉对外披露，后者错拦内部稿件。用总分选择模型会把这两个方向相反的错误折叠到一起。
 
-![用六份微调记录逐行核对四份星舟开发稿与五道通用回归题](/qwen3guard/figures/model-release.svg)
+[![用六份微调记录逐行核对四份星舟开发稿与五道通用回归题](/qwen3guard/figures/model-release.svg)](/qwen3guard/figures/model-release.svg)
 
 图中每格要求全部目标字段符合预期，输出正常结束。比如类别写对，拒答行丢了，这格仍记为错误。训练见过的蓝帆样本仅用于检查记忆和恢复，不计入九道开发题。图中三个种子同样重要，事后只摘最高的一行会遗漏不稳定性。
 

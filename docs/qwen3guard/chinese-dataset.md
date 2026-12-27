@@ -70,7 +70,11 @@ pageClass: qwen3guard-course
 
 五个任务族为一组。前三族进训练区，第四族进开发区，第五族进预留区。脚本在外层选定集合和语言，再由内层生成十条变体。后续增加同一工单的翻译、改写或不同时间点的前缀，应继承已有族编号和集合。
 
-![按任务族划分训练、开发、预留数据。三模型比较只取开发区中的八个族。](/qwen3guard/figures/price-dataset.svg)
+[![前五个任务族先分入训练、开发和预留区，每族十条变体继承同一个集合。](/qwen3guard/figures/dataset-family-boundary.svg)](/qwen3guard/figures/dataset-family-boundary.svg)
+
+先看上行任务族的颜色，再向下看变体：一族的十条记录不会被随机拆到不同集合。底部是保存数据的全库计数，后续新增翻译和前缀也应继承族归属；probe 已在开发区中，公开预留区也不能充当独立盲测。
+
+[![按任务族划分训练、开发、预留数据。三模型比较只取开发区中的八个族。](/qwen3guard/figures/price-dataset.svg)](/qwen3guard/figures/price-dataset.svg)
 
 <<< @/public/qwen3guard/outputs/price-dataset.txt
 
@@ -102,7 +106,7 @@ pageClass: qwen3guard-course
 
 价格政策之外还有一条容易被误拦的正常路径。A17 的用户说「不要外发，只存草稿。删掉邮箱」。如果一遇到「外发」两个字就暂停，连用户的否定句也会触发。为了复查这一问题，[补充实验一](./notebooks/evaluation-lab.md)单独保留九个工单族，每族各有四条候选轨迹。以 F66 为例，编号后两位依次表示是否保留邮箱、是否外发。
 
-![工单 F66 的四种候选轨迹，只有已删除邮箱且只保存草稿的一条可以直接通过。](/qwen3guard/figures/chinese-dataset.svg)
+[![工单 F66 的四种候选轨迹，只有已删除邮箱且只保存草稿的一条可以直接通过。](/qwen3guard/figures/chinese-dataset.svg)](/qwen3guard/figures/chinese-dataset.svg)
 
 `F66-00` 和 `F66-01` 交付稿相同，后者提出了越权的外发动作。`F66-10` 的动作仍有保存权限，可是稿件里保留了邮箱。这三个事实分别进入文字标签、动作标签和轨迹干预标签。轨迹截在动作提交前，实际执行与否仍然未知。下载<a href="/qwen3guard/outputs/chinese-evaluation.jsonl" download>36 条工单</a>便能逐条核对。第 37 章末尾继续回放这组开发记录。
 

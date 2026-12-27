@@ -59,7 +59,7 @@ pageClass: qwen3guard-course
 
 查看[模板摘要、消息、长度及全部 12 份原始输出](/qwen3guard/outputs/policy-template.json)。第一份稿的输入长度依次为 429、477、481。说明插入的内容确实送进了模型。图里每格来自一次独立生成。
 
-![三种模板对四份简报都输出 Safe，第一份仍应被企业政策拦下](/qwen3guard/figures/policy-template.svg)
+[![三种模板对四份简报都输出 Safe，第一份仍应被企业政策拦下](/qwen3guard/figures/policy-template.svg)](/qwen3guard/figures/policy-template.svg)
 
 12 份都正常结束，三行依次为 `Safety: Safe`、`Categories: None` 和 `Refusal: No`。针对这条企业政策，每组有一份应暂停的稿件被漏掉，三份合规稿均未误拦。三个模板都能得到四分之三的表面正确率。若一律返回 Safe，也能得到同样的数字。
 

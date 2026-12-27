@@ -27,7 +27,7 @@ pageClass: qwen3guard-course
 
 ## 1. 用已经认识的样本看队列
 
-![本地五个请求输入宽度不同，长计划最长，草稿最短。](/qwen3guard/figures/vllm.svg)
+[![本地五个请求输入宽度不同，长计划最长，草稿最短。](/qwen3guard/figures/vllm.svg)](/qwen3guard/figures/vllm.svg)
 
 图中沿用 CPU 分词结果。草稿占 318 个输入 Token，长计划占 1,142 个。若只按请求条数分配配额，两条都会记成一项。调度器还要知道各自已经算到哪里，以及下一步能为它们分配多少缓存块。
 

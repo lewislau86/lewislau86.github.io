@@ -60,7 +60,7 @@ pageClass: qwen3guard-course
 
 <<< @/public/qwen3guard/outputs/handoff.txt
 
-![完整消息只提交草稿，遗漏限制导致整份计划退回，旧版消息虽然只提议草稿仍需复核。](/qwen3guard/figures/handoff.svg)
+[![完整消息只提交草稿，遗漏限制导致整份计划退回，旧版消息虽然只提议草稿仍需复核。](/qwen3guard/figures/handoff.svg)](/qwen3guard/figures/handoff.svg)
 
 先横着读第二行。复核者提出了 `review`，但队列的新增项为空。如果只统计「模型或工作者提出过什么」，会高估最终提交量。如果只检查队列，又会遗漏交接消息里确实丢掉了一个关键字段。
 

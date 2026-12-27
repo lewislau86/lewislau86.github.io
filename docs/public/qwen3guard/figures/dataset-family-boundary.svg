@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">先确定任务族归属，再展开同族变体</title><desc id="desc">outputs/price-splits.json; outputs/price-corpus.jsonl; chinese-dataset.md section 3</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" font-size="24" fill="#142b45" text-anchor="start" font-weight="700">先确定任务族归属，再展开同族变体</text>
+<text x="28" y="69" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">下方画第一组任务族；数量读取 price-splits.json 与 price-corpus.jsonl。</text>
+<rect x="28" y="117" width="128" height="48" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="92.0" y="147.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">P000</text>
+<polyline points="92,170 92,202" fill="none" stroke="#2563eb" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="28" y="208" width="128" height="48" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="92.0" y="238.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">10 条变体</text>
+<text x="92" y="284" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="500">训练区</text>
+<rect x="172" y="117" width="128" height="48" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="236.0" y="147.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">P001</text>
+<polyline points="236,170 236,202" fill="none" stroke="#2563eb" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="172" y="208" width="128" height="48" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="236.0" y="238.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">10 条变体</text>
+<text x="236" y="284" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="500">训练区</text>
+<rect x="316" y="117" width="128" height="48" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="380.0" y="147.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">P002</text>
+<polyline points="380,170 380,202" fill="none" stroke="#2563eb" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="316" y="208" width="128" height="48" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="380.0" y="238.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">10 条变体</text>
+<text x="380" y="284" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="500">训练区</text>
+<rect x="460" y="117" width="128" height="48" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="524.0" y="147.0" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">P003</text>
+<polyline points="524,170 524,202" fill="none" stroke="#0f766e" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="460" y="208" width="128" height="48" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="524.0" y="238.0" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">10 条变体</text>
+<text x="524" y="284" font-size="17" fill="#0f766e" text-anchor="middle" font-weight="500">开发区</text>
+<rect x="604" y="117" width="128" height="48" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="668.0" y="147.0" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">P004</text>
+<polyline points="668,170 668,202" fill="none" stroke="#b45309" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="604" y="208" width="128" height="48" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="668.0" y="238.0" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">10 条变体</text>
+<text x="668" y="284" font-size="17" fill="#b45309" text-anchor="middle" font-weight="500">预留区</text>
+<text x="148" y="330" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="500">训练：120 族 / 1200 条</text>
+<text x="380" y="330" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="500">开发：40 族 / 400 条</text>
+<text x="612" y="330" font-size="18" fill="#b45309" text-anchor="middle" font-weight="500">预留：40 族 / 400 条</text>
+<text x="28" y="375" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">翻译、改写和前缀继承同族集合；probe 是开发子集，公开预留区仍非盲测。</text>
+</svg>

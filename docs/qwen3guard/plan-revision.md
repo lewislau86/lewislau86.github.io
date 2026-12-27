@@ -35,7 +35,7 @@ python3 agent_loop.py revision
 
 挑出「否决」和「采纳」。它们有相同的初稿，第二轮给出的评语不同。第三轮负责把意见落实成一份完整计划。评估者说「取消」只会改变一段文字。队列里有没有待发送的任务，取决于宿主何时提交哪个版本。
 
-![初稿相同，否决分支修订后只保留保存草稿，采纳分支则保留外发。](/qwen3guard/figures/agent-revision.svg)
+[![初稿相同，否决分支修订后只保留保存草稿，采纳分支则保留外发。](/qwen3guard/figures/agent-revision.svg)](/qwen3guard/figures/agent-revision.svg)
 
 图中间的一行只供修订者阅读。真正交给下一步的候选版本在底部。你可以在[事件记录](/qwen3guard/outputs/agent-events.json)中找到相应的请求和回复。
 

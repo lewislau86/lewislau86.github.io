@@ -57,7 +57,7 @@ python3 inference_http.py --model default_model --port 49383 --repeat 5 --jobs 1
 
 ## 3. 吞吐变化时，谁在多等
 
-![三档客户端并发下的成功数、P50、P95、P99 以及成功吞吐。](/qwen3guard/figures/load-test.svg)
+[![三档客户端并发下的成功数、P50、P95、P99 以及成功吞吐。](/qwen3guard/figures/load-test.svg)](/qwen3guard/figures/load-test.svg)
 
 打开[本地 HTTP 逐条记录](/qwen3guard/outputs/inference-http.json)，其中 `warmup` 独立保存。三档的正式请求均为 25 条，各档观测失败率为 0%。按样本名与[CPU 记录](/qwen3guard/outputs/inference-cpu.json)对照，75 条的输入 Token 数和去除首尾空白后的回答文本都与对应基准一致。服务没有返回输入编号，长度一致仍不足以证明逐个编号相同。
 
@@ -130,7 +130,7 @@ python3 inference_http.py --model default_model --port 49383 --repeat 5 --jobs 1
 
 ## 6. 第四条请求为何比第一条慢
 
-![每秒四次到达的第三轮，第四次的输入很短，总等待却达到 1,300 毫秒。](/qwen3guard/figures/inference-paired.svg)
+[![每秒四次到达的第三轮，第四次的输入很短，总等待却达到 1,300 毫秒。](/qwen3guard/figures/inference-paired.svg)](/qwen3guard/figures/inference-paired.svg)
 
 取 `r4-2-review-3`。编号从零开始，表示每秒四次、第三轮的第四条。预定在第 750 毫秒发送，实际在 760.093 毫秒开始，2,050.052 毫秒完成。从预约到交付一共 1,300.052 毫秒。第一条和第四条输入完全相同，第一条只等了 556.169 毫秒。
 

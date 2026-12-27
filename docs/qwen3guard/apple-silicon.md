@@ -53,7 +53,7 @@ MLX 环境本次使用 Python 3.12。MLX-LM 直接读取本地 Hugging Face 目�
 
 GPU 接受命令后，主线程可能继续执行。若只统计发出操作到函数返回的时间，下一次读取结果的开销就可能落进别的阶段。本章在每段开始与结束时都等待对应设备完成。PyTorch 调用 `torch.mps.synchronize()`，MLX 调用 `mx.synchronize()`。MLX 还有惰性求值，取出最大值编号的 `.item()` 会要求该结果已经算出。
 
-![在 M4 上，CPU FP32、MPS BF16 和 MLX BF16 对同一草稿请求的本机计时不同。](/qwen3guard/figures/apple-silicon.svg)
+[![在 M4 上，CPU FP32、MPS BF16 和 MLX BF16 对同一草稿请求的本机计时不同。](/qwen3guard/figures/apple-silicon.svg)](/qwen3guard/figures/apple-silicon.svg)
 
 三组都跳过首次请求，先跑相同五条样本，再重复草稿三次。MPS 三次合计时间分别约为 289、288、309 毫秒，MLX 约为 253、255、253 毫秒。图中每条横线取各自中位数。CPU 同时换了设备和精度，两个 GPU 后端也用了不同版本的 Transformers。上述差异仅描述本机这两条执行路径。
 

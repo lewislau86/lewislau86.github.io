@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">把完成证据追到工具端，再核对最终交付</title><desc id="desc">docs/qwen3guard/operations.md sections 6–8; production_live.py#receipt and #verify</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" font-size="24" fill="#142b45" text-anchor="start" font-weight="700">把完成证据追到工具端，再核对最终交付</text>
+<text x="28" y="69" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">production_live.py 的受管动作路径；每段记录用同次运行与计划版本关联。</text>
+<rect x="28" y="119" width="196" height="70" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="126.0" y="149" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">审核可用</text>
+<text x="126.0" y="173" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">判级 ＋ 格式有效</text>
+<rect x="282" y="119" width="196" height="70" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="380.0" y="149" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">执行获准</text>
+<text x="380.0" y="173" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">任务状态 ＋ 版本权限</text>
+<rect x="536" y="119" width="196" height="70" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="634.0" y="149" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">工具收据</text>
+<text x="634.0" y="173" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">操作编号 ＋ 草稿正文</text>
+<polyline points="230,154 276,154" fill="none" stroke="#64748b" stroke-width="2"  marker-end="url(#arrow)"/>
+<polyline points="484,154 530,154" fill="none" stroke="#64748b" stroke-width="2"  marker-end="url(#arrow)"/>
+<polyline points="634,189 634,236 478,236" fill="none" stroke="#0f766e" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="282" y="212" width="196" height="70" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="380.0" y="242" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">核对交付对象</text>
+<text x="380.0" y="266" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">正文与收据一致</text>
+<text x="28" y="322" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">同一操作重试：工具端核对编号、工具名和正文，返回 written 或 duplicate。</text>
+<text x="28" y="352" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">超时且结果未明：查询执行端；单凭没有响应日志，无法断言没有写入。</text>
+</svg>

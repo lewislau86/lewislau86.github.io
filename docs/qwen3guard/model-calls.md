@@ -43,7 +43,7 @@ python3 agent_loop.py calls
 
 ## 2. 换到模型代理的位置
 
-![宿主保留了规划、评估、修订和后续本地事件，模型接口只呈现前三轮响应。](/qwen3guard/figures/agent-calls.svg)
+[![宿主保留了规划、评估、修订和后续本地事件，模型接口只呈现前三轮响应。](/qwen3guard/figures/agent-calls.svg)](/qwen3guard/figures/agent-calls.svg)
 
 图右侧是从本地事件抽出的响应字段，模拟只看模型通信的观察结果。后三类操作由宿主自己完成。右边的空白告诉我们这里没有模型消息，宿主仍然可以在这个时段修改队列。
 
@@ -78,7 +78,7 @@ python3 agent_loop.py calls
 
 客户端把请求交给开源网关 **Agentgateway**。网关选好上游后，可以先发一个 HTTP 请求给审核服务，等它返回处理意见。这种由网关主动调用的接口称为 Webhook。审核服务在本地运行 **Qwen3Guard-Gen**，读取模型判级，再根据业务规则告诉网关是否继续。
 
-![请求获准后原始工单到达模拟上游，回答获准后摘要才到达客户端。](/qwen3guard/figures/journey.svg)
+[![请求获准后原始工单到达模拟上游，回答获准后摘要才到达客户端。](/qwen3guard/figures/journey.svg)](/qwen3guard/figures/journey.svg)
 
 从上往下找两条绿色的回程箭头。第一条箭头后面接着「转发含邮箱的工单」。如果到这里才决定原始工单不能出本机，还来得及停止。第二条箭头后面接着「交付摘要」。这时上游已经读过工单，网关仍能扣住回答。
 

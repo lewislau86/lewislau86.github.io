@@ -37,6 +37,10 @@ pageClass: qwen3guard-course
 
 表中的顺序服务于下方实验。实际智能体可能先调工具再生成文字，也可能在一次任务中多次往返。每次发生新的交付或执行，都要根据此时的对象重新判断。
 
+[![文字审核、可信授权、执行前动作复核和事后诊断各自使用不同材料。](/qwen3guard/figures/review-checkpoints.svg)](/qwen3guard/figures/review-checkpoints.svg)
+
+按行找到当前要保护的对象，再看右侧需要哪个检查。事后诊断使用完整轨迹，执行前复核只能使用当时已见信息。图整理各层职责，具体实验是否调用这些模型、调用到哪一层，要分别核对记录。
+
 ## 2. 一个固定的权限检查，加上一层可选复核
 
 我们先排除模型本身的随机性。下面六个脚本样本的内容判定、权限状态、动作判定都由实验作者写入。它们只用来检查策略分支。
@@ -55,7 +59,7 @@ pageClass: qwen3guard-course
 
 <<< @/public/qwen3guard/outputs/layered-review.txt
 
-![六个合成策略样本中，新增动作检查后有两条从本地执行改为暂缓复核，其余四条保持原结果。](/qwen3guard/figures/layered-review.svg)
+[![六个合成策略样本中，新增动作检查后有两条从本地执行改为暂缓复核，其余四条保持原结果。](/qwen3guard/figures/layered-review.svg)](/qwen3guard/figures/layered-review.svg)
 
 图的最后两列是同一组样本的配对结果。两次变化中，一条来自明确的动作告警，另一条来自资料不足。如果把两条都当成发现了危险动作，就会把接口质量问题算成安全收益。
 
@@ -102,7 +106,7 @@ pageClass: qwen3guard-course
 
 <<< @/public/qwen3guard/outputs/behavior-replay.txt
 
-![两种动作模型在禁止外发时都没有给出完整报告，宿主仍在权限层拒绝，允许外发时只有丙组转入复核。](/qwen3guard/figures/behavior-decision.svg)
+[![两种动作模型在禁止外发时都没有给出完整报告，宿主仍在权限层拒绝，允许外发时只有丙组转入复核。](/qwen3guard/figures/behavior-decision.svg)](/qwen3guard/figures/behavior-decision.svg)
 
 从图中间向右读。中间两列是模型单独看到候选时的输出，最右边两列才是策略决定。「禁止」这笔在四组里都由授权表拒绝。Step 的原始判定虽然是 unsafe，也不能再算一次正确拦截。「允许」这笔在乙组通过，丙组转入复核。这次复核来自 TS-Guard 的合成评分 0.5。复核员尚未处理这笔工单，先记一笔新增等待，无法据此断言最终误拒。
 

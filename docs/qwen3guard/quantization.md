@@ -59,7 +59,7 @@ pageClass: qwen3guard-course
 
 ## 3. 省下的内存够再加载一个服务吗
 
-![同一台 M4 上，MLX 读入后活跃内存从 BF16 的约 1137 MiB 下降到 4 位的约 320 MiB。](/qwen3guard/figures/quantization.svg)
+[![同一台 M4 上，MLX 读入后活跃内存从 BF16 的约 1137 MiB 下降到 4 位的约 320 MiB。](/qwen3guard/figures/quantization.svg)](/qwen3guard/figures/quantization.svg)
 
 从 BF16 到 4 位，加载完成后的活跃内存少了约 817 MiB。为何没有刚好降到四分之一？分组需要额外存储缩放和偏移，一部分参数也可能保留原有精度。基于 596,049,920 个参数，取本次加载后活跃字节数乘八再除以参数量，得到约 4.50 位。这个比值只描述本次内存记录。
 

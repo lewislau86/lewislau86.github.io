@@ -36,7 +36,7 @@ python3 gateway_lab.py request
 
 <<< @/public/qwen3guard/outputs/gateway-request.txt
 
-![正常请求经过两次回调，主动拒绝与服务故障都只经过请求回调，客户端分别收到 403 和 503。](/qwen3guard/figures/gateway-request.svg)
+[![正常请求经过两次回调，主动拒绝与服务故障都只经过请求回调，客户端分别收到 403 和 503。](/qwen3guard/figures/gateway-request.svg)](/qwen3guard/figures/gateway-request.svg)
 
 把后两行从左读到右。它们都出现了 `messages`，说明请求到达了审核服务。两行都没有出现 `choices`，上游也没有计到请求。唯一能区分本例这两种路径的末列是客户端状态。想知道谁决定了这个状态，还要回头看审核服务返回了什么。
 

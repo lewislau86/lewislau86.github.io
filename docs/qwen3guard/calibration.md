@@ -60,7 +60,7 @@ Gen 生成的每个 token 都有条件概率。把 `Safety: Safe` 的几个 toke
 
 逐项核对 `Safe` 那行。候选的四个编号是 73037、25、22291、198，依次对应字段名、冒号、含前导空格的标签、换行。把四个条件概率的自然对数相加得到 −0.25355，取相反数后除以 4 得到约 0.06339。换成 Controversial 时，候选多了两个 Token。程序对每个候选都单独取末尾相应数量的 logits。
 
-![三种第一行的序列概率与候选长度](/qwen3guard/figures/calibration.svg)
+[![三种第一行的序列概率与候选长度](/qwen3guard/figures/calibration.svg)](/qwen3guard/figures/calibration.svg)
 
 把 −0.25355 取指数，得到约 0.776。这表示在本条模板后恰好生成这一串 Token 的条件概率。换行、空格和字段名也参与计分。若想把分数用于人工复核排序，先固定分数定义，再像第 5 节那样按独立标注集验证。
 

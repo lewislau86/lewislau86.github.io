@@ -36,7 +36,7 @@ python3 gateway_lab.py routes
 
 <<< @/public/qwen3guard/outputs/gateway-routes.txt
 
-![draft 命中模型路由并触发两个回调，absent 返回 404 且没有抵达上游。](/qwen3guard/figures/gateway-routes.svg)
+[![draft 命中模型路由并触发两个回调，absent 返回 404 且没有抵达上游。](/qwen3guard/figures/gateway-routes.svg)](/qwen3guard/figures/gateway-routes.svg)
 
 第一行的两个回调分别带有 `messages` 和 `choices`。第二行既没有请求审核，也没有回答审核。上游计数取自接收模型请求的服务。脚本每发一次请求，就计算计数器相对于发送前的增量。这样，前一次成功不会混到下一次失败里。
 

@@ -32,7 +32,7 @@ pageClass: qwen3guard-course
 
 <QwenGuardMap edition="agent" active="stream-delivery" />
 
-![教学回放显示风险起点、首次检出和客户端已交付位置可能不同。](/qwen3guard/figures/stream-delivery-timeline.svg)
+[![教学回放显示风险起点、首次检出和客户端已交付位置可能不同。](/qwen3guard/figures/stream-delivery-timeline.svg)](/qwen3guard/figures/stream-delivery-timeline.svg)
 
 图里的位置一律用累计长度。假定前 100 个 Token 安全，风险从零基下标 100 开始，读完 128 个 Token 后触发停止。这里的计数来自下方回放设定。
 

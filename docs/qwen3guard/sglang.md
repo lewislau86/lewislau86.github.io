@@ -33,7 +33,7 @@ pageClass: qwen3guard-course
 
 ## 2. 为什么结构像一棵树
 
-![两次反思可以沿着相同的 310 个 Token 走到同一处分叉，之后分别补 127 和 125 个位置。](/qwen3guard/figures/sglang.svg)
+[![两次反思可以沿着相同的 310 个 Token 走到同一处分叉，之后分别补 127 和 125 个位置。](/qwen3guard/figures/sglang.svg)](/qwen3guard/figures/sglang.svg)
 
 图中长度来自本地分词。先沿公用部分走 310 个位置。到分歧处，「否决」的一支继续 127 个，「采纳」的一支继续 125 个。把连续相同的前缀合并成一段，只有在路径分叉处才分开存储，可以减少重复记录。
 

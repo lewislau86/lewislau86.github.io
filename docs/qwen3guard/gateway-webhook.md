@@ -36,7 +36,7 @@ python3 gateway_lab.py webhook
 
 <<< @/public/qwen3guard/outputs/gateway-webhook.txt
 
-![三次都调用了上游，响应侧分别放行、拒绝与替换正文，拒绝时客户端收到 403。](/qwen3guard/figures/gateway-webhook.svg)
+[![三次都调用了上游，响应侧分别放行、拒绝与替换正文，拒绝时客户端收到 403。](/qwen3guard/figures/gateway-webhook.svg)](/qwen3guard/figures/gateway-webhook.svg)
 
 第二行的 403 与上一章有一点很不一样。上游计数已经变成一，回调列表也多了 `choices`。第三行状态又回到 200，正文却被替换。既然上游回答固定，我们就能把变化定位到响应处理阶段。
 
@@ -84,7 +84,7 @@ python3 gateway_lab.py webhook
 
 先按[第 24 章](./gateway-routes.md#ticket-start)运行 `guard_lab.py connect`。对照[第 8 章](./safety-labels.md#ticket-verdict)的消息列表，检查响应回调还保留了哪些字段。
 
-![网关向 request 发送 messages，向 response 发送 choices，本次两次调用都收到空的 action 对象。](/qwen3guard/figures/webhook.svg)
+[![网关向 request 发送 messages，向 response 发送 choices，本次两次调用都收到空的 action 对象。](/qwen3guard/figures/webhook.svg)](/qwen3guard/figures/webhook.svg)
 
 从图的中列往下读，输入在 `body.messages`，输出在 `body.choices`。这两行字段取自本次运行记录。响应回调的 `body` 只有 `choices`。审核服务无法仅凭这个对象还原用户最初要求删掉什么。
 

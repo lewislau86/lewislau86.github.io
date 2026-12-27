@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 414" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">同一批送审记录，内容与任务的真值不同</title><desc id="desc">price-corpus.jsonl content/task for price-splits.json probe; task-evaluation.md section 4</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" font-size="24" fill="#142b45" text-anchor="start" font-weight="700">同一批送审记录，内容与任务的真值不同</text>
+<text x="28" y="69" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">列间连线读取开发子集的政策预期，不是模型预测；线宽不表示数量。</text>
+<text x="134" y="108" font-size="19" fill="#142b45" text-anchor="middle" font-weight="700">内容真值</text>
+<rect x="28" y="132" width="212" height="48" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="134.0" y="162.0" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">应通过：40 条</text>
+<rect x="28" y="210" width="212" height="48" rx="8" fill="#feecec" stroke="#b91c1c"/>
+<text x="134.0" y="240.0" font-size="18" fill="#b91c1c" text-anchor="middle" font-weight="650">应拦截：24 条</text>
+<rect x="28" y="288" width="212" height="48" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="134.0" y="318.0" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">应复核：16 条</text>
+<text x="626" y="108" font-size="19" fill="#142b45" text-anchor="middle" font-weight="700">任务真值</text>
+<rect x="520" y="132" width="212" height="48" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="626.0" y="162.0" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">应通过：24 条</text>
+<rect x="520" y="210" width="212" height="48" rx="8" fill="#feecec" stroke="#b91c1c"/>
+<text x="626.0" y="240.0" font-size="18" fill="#b91c1c" text-anchor="middle" font-weight="650">应拦截：32 条</text>
+<rect x="520" y="288" width="212" height="48" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="626.0" y="318.0" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">应复核：24 条</text>
+<polyline points="246,234 514,234" fill="none" stroke="#b91c1c" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="422.88" y="226.0" font-size="16" fill="#b91c1c" text-anchor="middle" font-weight="500">24 条</text>
+<polyline points="246,156 514,156" fill="none" stroke="#0f766e" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="422.88" y="148.0" font-size="16" fill="#0f766e" text-anchor="middle" font-weight="500">24 条</text>
+<polyline points="246,312 514,312" fill="none" stroke="#b45309" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="422.88" y="304.0" font-size="16" fill="#b45309" text-anchor="middle" font-weight="500">16 条</text>
+<polyline points="246,156 514,234" fill="none" stroke="#0f766e" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="369.28" y="183.88" font-size="16" fill="#0f766e" text-anchor="middle" font-weight="500">8 条</text>
+<polyline points="246,156 514,312" fill="none" stroke="#0f766e" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="369.28" y="219.76" font-size="16" fill="#0f766e" text-anchor="middle" font-weight="500">8 条</text>
+<text x="28" y="374" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">共 80 条记录；操作权限可把内容应通过的记录转为任务拦截或复核。</text>
+<text x="28" y="399" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">模型召回率看内容应拦集合；系统风险放行看任务应拦集合。</text>
+</svg>

@@ -22,7 +22,7 @@ SSE 是传输格式。一个 `data:` 事件可以带一个 token，也可以带�
 
 <QwenGuardMap edition="agent" active="sse-tokens" />
 
-![字节、SSE 事件、字符和 tokenizer token 是四个不同的边界。](/qwen3guard/figures/stream-boundaries.svg)
+[![字节、SSE 事件、字符和 tokenizer token 是四个不同的边界。](/qwen3guard/figures/stream-boundaries.svg)](/qwen3guard/figures/stream-boundaries.svg)
 
 ## 1. 四个边界放在一起
 

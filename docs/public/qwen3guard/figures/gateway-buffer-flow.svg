@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 456" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">待审帧先留下，通过后才进入交付队列</title><desc id="desc">docs/qwen3guard/gateway-stream.md section 3; pinned GuardedSseBody::poll_frame</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" font-size="24" fill="#142b45" text-anchor="start" font-weight="700">待审帧先留下，通过后才进入交付队列</text>
+<text x="28" y="69" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">Agentgateway v1.8.1 的正常审核分支；未画缓冲上限与所有错误分支。</text>
+<rect x="28" y="124" width="196" height="70" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="126.0" y="154" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">Buffering</text>
+<text x="126.0" y="178" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">保存原始 SSE 帧</text>
+<rect x="282" y="124" width="196" height="70" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="380.0" y="154" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">Evaluating</text>
+<text x="380.0" y="178" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">Pending：继续等待</text>
+<polyline points="230,159 276,159" fill="none" stroke="#64748b" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="253" y="111" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">阈值 / EOF</text>
+<rect x="536" y="124" width="196" height="70" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="634.0" y="154" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">Flushing</text>
+<text x="634.0" y="178" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">逐帧交付原始内容</text>
+<polyline points="484,159 530,159" fill="none" stroke="#0f766e" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="507" y="111" font-size="16" fill="#0f766e" text-anchor="middle" font-weight="500">通过</text>
+<polyline points="634,194 634,226 126,226 126,200" fill="none" stroke="#2563eb" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="380" y="219" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="500">队列耗尽且未 EOF：回到暂存</text>
+<rect x="282" y="282" width="196" height="70" rx="8" fill="#feecec" stroke="#b91c1c"/>
+<text x="380.0" y="312" font-size="18" fill="#b91c1c" text-anchor="middle" font-weight="650">Blocked</text>
+<text x="380.0" y="336" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">清空尚未交付的帧</text>
+<polyline points="380,194 380,276" fill="none" stroke="#b91c1c" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="415" y="264" font-size="16" fill="#b91c1c" text-anchor="middle" font-weight="500">拒绝</text>
+<rect x="536" y="282" width="196" height="70" rx="8" fill="#eaf0f6" stroke="#64748b"/>
+<text x="634.0" y="312" font-size="18" fill="#64748b" text-anchor="middle" font-weight="650">Done</text>
+<text x="634.0" y="336" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">结束本次响应</text>
+<polyline points="484,317 530,317" fill="none" stroke="#b91c1c" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="507" y="270" font-size="16" fill="#b91c1c" text-anchor="middle" font-weight="500">错误事件</text>
+<polyline points="732,159 747,159 747,317 738,317" fill="none" stroke="#0f766e" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="650" y="258" font-size="16" fill="#0f766e" text-anchor="middle" font-weight="500">队列空且 EOF</text>
+<text x="28" y="395" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">文本尾部的重叠只供下次送审；客户端队列仍保留原始帧顺序。</text>
+<text x="28" y="425" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">清空当前窗口，无法收回前一个窗口已经交付的内容。</text>
+</svg>

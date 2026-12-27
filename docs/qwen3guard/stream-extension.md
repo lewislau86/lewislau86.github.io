@@ -28,7 +28,7 @@ pageClass: qwen3guard-course
 
 [固定配置](https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B/blob/74e1479150e9029d6778993f00491108323bb6f8/config.json)里有两张类别表。请求表的编号 8 已经指向 `Jailbreak`。回答表只有编号 0 到 7。即使把回答编号 8 留给 `exact_price`，日志里也要同时保存分支和映射版本，才能解释这个整数。
 
-![回答类别头扩行会改变归一化分母，独立业务头可以同时保留多个命中项。](/qwen3guard/figures/stream-extension.svg)
+[![回答类别头扩行会改变归一化分母，独立业务头可以同时保留多个命中项。](/qwen3guard/figures/stream-extension.svg)](/qwen3guard/figures/stream-extension.svg)
 
 沿左边读，新增行和旧类别争夺同一个输出位置。沿右边读，原来的风险等级和类别仍走官方接口，业务分数交给另一条判断路径。图里只展开回答侧。请求侧不参与本章更新。
 

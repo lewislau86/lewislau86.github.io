@@ -36,6 +36,10 @@ pageClass: qwen3guard-course
 
 把 logits 最后一行去掉，标签第一项去掉，两者长度都是五。位置 2 读完了计划，正好预测第一枚标签。若把位置 2 的输出行也一并忽略，第一枚标签就失去了直接监督。反过来，调用已经在内部移位的语言模型时再手工移一次，也会错位。
 
+[![计划末位置的 logits 预测下一位置的标签一，三个有效目标对应梯度行 2、3、4。](/qwen3guard/figures/gen-target-shift.svg)](/qwen3guard/figures/gen-target-shift.svg)
+
+先定位上行的「计划」，再沿斜箭头找到下行第一枚有效标签。两行在存储上按同一位置排列，训练时才配成下一项预测；因此位置 2 要保留，最后一行则没有下一项。编号与梯度位置读取本章保存的零分数算例。
+
 <<< @/public/qwen3guard/code/guard_loss.py#gen
 
 五个候选等可能，每个有效位置的交叉熵都是 $-\log(1/5)$。三项相加后除以 3，得 $1.609438$。脚本还断言非零梯度恰好出现在 2、3、4 三行。有意把三个有效目标整体左移，均匀分数下的平均值仍能相同，位置断言却会失败。这是本书选取的审核答案监督实现，官方没有在这个算例上发布训练日志。
@@ -71,7 +75,7 @@ $$
 
 <<< @/public/qwen3guard/code/guard_loss.py#stream
 
-![颜色表示零向量算例中回传到各行 logits 的梯度是否非零](/qwen3guard/figures/guard-loss.svg)
+[![颜色表示零向量算例中回传到各行 logits 的梯度是否非零](/qwen3guard/figures/guard-loss.svg)](/qwen3guard/figures/guard-loss.svg)
 
 ## 4. 用梯度核对掩码
 

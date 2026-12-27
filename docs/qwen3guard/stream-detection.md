@@ -34,7 +34,7 @@ Qwen3Guard 技术报告将流式检测位置作为单独评测。报告记录了
 
 报告给出的结论需要带上它的口径。对只含最终回答的集合，Stream-4B 的句内首次命中率接近 86.0%。只看含推理文本的一组，句内命中是 123/569，约 21.62%。论文另一个常被引用的 66.8% 怎样算出来？
 
-![Stream-4B 在仅回答和含推理两组样本上的六个检出位置分桶](/qwen3guard/figures/stream-detection.svg)
+[![Stream-4B 在仅回答和含推理两组样本上的六个检出位置分桶](/qwen3guard/figures/stream-detection.svg)](/qwen3guard/figures/stream-detection.svg)
 
 看图中第二行。提前检出的 98 条、句内的 123 条、晚 1～32 个 Token 的 96 条、晚 33～128 个 Token 的 63 条，共 380 条。除以 569 得到 66.78%。这里用**标注句的末尾**定位截止点。剩下的 63 条更晚才检出，另有 126 条一直没有触发。
 

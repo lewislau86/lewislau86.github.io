@@ -36,7 +36,7 @@ python3 gateway_lab.py stream
 
 <<< @/public/qwen3guard/outputs/gateway-stream.txt
 
-![第一窗收到 1026 字节并放行了 342 个甲，第二窗收到 258 字节且客户端没有收到乙。](/qwen3guard/figures/gateway-stream.svg)
+[![第一窗收到 1026 字节并放行了 342 个甲，第二窗收到 258 字节且客户端没有收到乙。](/qwen3guard/figures/gateway-stream.svg)](/qwen3guard/figures/gateway-stream.svg)
 
 先看末行。客户端确实收到 342 个甲，没有收到乙，而且读到了一个拦截事件。再看第一行的 HTTP 状态，仍然是 200。此时响应已经开始，网关只能在正在传输的事件流里给出后续结果。
 
@@ -62,6 +62,10 @@ v1.8.1 的 [默认阈值与尾部截取](https://github.com/agentgateway/agentga
 ## 3. 跟着 poll_frame 走一圈
 
 先检查 [streaming 的枚举默认值](https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/crates/agentgateway/src/llm/policy/mod.rs#L308-L360)。这个版本默认关闭流式响应审核。本章在配置里显式打开 `Enabled`。再看 [构造审核器的分支](https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/crates/agentgateway/src/llm/mod.rs#L3359-L3388)，还需要有实际的响应规则。
+
+[![原始帧在审核等待期间留在网关，通过后逐帧交付，拒绝则丢弃尚未交付的帧。](/qwen3guard/figures/gateway-buffer-flow.svg)](/qwen3guard/figures/gateway-buffer-flow.svg)
+
+沿上行区分「已经送审」与「已经交付」：Evaluating 等待时帧仍被暂存。绿色分支放行原始帧，红色分支清空当前待审帧；底部说明的重叠文本不进入客户端交付队列。图只展开正常审核分支，缓冲上限与错误分支仍需对照固定版本源码。
 
 打开 [GuardedSseBody::poll_frame](https://github.com/agentgateway/agentgateway/blob/b22a72a024a29699b559ea8df2deb32c7bcb4ccf/crates/agentgateway/src/llm/policy/streaming_guardrails.rs#L417-L541)，可以先从文件中段的 Buffering 读起。
 

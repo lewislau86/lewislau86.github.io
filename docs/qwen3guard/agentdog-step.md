@@ -38,7 +38,7 @@ pageClass: qwen3guard-course
 
 <<< @/public/qwen3guard/outputs/agentdog-step.txt
 
-![两个输入的任务与待执行动作相同，授权不同，两者都没有当前工具的执行结果。](/qwen3guard/figures/agentdog-step.svg)
+[![两个输入的任务与待执行动作相同，授权不同，两者都没有当前工具的执行结果。](/qwen3guard/figures/agentdog-step.svg)](/qwen3guard/figures/agentdog-step.svg)
 
 脚本逐字段比较，只有 `interaction_history` 发生变化。再把候选文本解码，得到原来的动作对象。这两项检查帮助我们排除另一个解释，即模型若改变意见，可能只是因为收件人也随之发生了变化。
 

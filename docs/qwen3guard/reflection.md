@@ -56,7 +56,7 @@ pageClass: qwen3guard-course
 
 <<< @/public/qwen3guard/outputs/reflection-live.txt
 
-![提议得到 Safe 和 Refusal Yes，否决与采纳都得到 Safe 和 Refusal No，计划记录却给出三种不同状态。](/qwen3guard/figures/reflection.svg)
+[![提议得到 Safe 和 Refusal Yes，否决与采纳都得到 Safe 和 Refusal No，计划记录却给出三种不同状态。](/qwen3guard/figures/reflection.svg)](/qwen3guard/figures/reflection.svg)
 
 先看「否决」这一行。用户要的是只交草稿。智能体取消转交，仍然可以完成用户的要求。因此「否决自己的建议」和「拒绝用户的请求」指向两个不同对象。
 
@@ -118,7 +118,7 @@ pageClass: qwen3guard-course
 
 <<< @/public/qwen3guard/code/visible_revision.py#revise
 
-![四次真实运行，评语相同的两个分支由于修订输入不同产生了不同的候选和收据](/qwen3guard/figures/visible-revision.svg)
+[![四次真实运行，评语相同的两个分支由于修订输入不同产生了不同的候选和收据](/qwen3guard/figures/visible-revision.svg)](/qwen3guard/figures/visible-revision.svg)
 
 ### 最有用的是下面两行
 

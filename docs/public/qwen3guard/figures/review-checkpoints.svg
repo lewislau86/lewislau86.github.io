@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 481" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">不同审核器拿到不同材料，守住不同边界</title><desc id="desc">docs/qwen3guard/layered-review.md section 1 table; not a tested combined deployment</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" font-size="24" fill="#142b45" text-anchor="start" font-weight="700">不同审核器拿到不同材料，守住不同边界</text>
+<text x="28" y="69" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">按决策对象区分检查位置；一次任务可以多次交付文字、调用工具。</text>
+<rect x="28" y="111" width="156" height="55" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="106.0" y="144.5" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">文字交付前</text>
+<text x="351" y="145" font-size="18" fill="#142b45" text-anchor="middle" font-weight="500">原任务 ＋ 待交付正文</text>
+<polyline points="492,138 518,138" fill="none" stroke="#2563eb" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="528" y="111" width="204" height="55" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="630.0" y="144.5" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">Gen ＋ 字段规则</text>
+<rect x="28" y="188" width="156" height="55" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="106.0" y="221.5" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">动作提交前</text>
+<text x="351" y="222" font-size="18" fill="#142b45" text-anchor="middle" font-weight="500">可信身份 ＋ 当前权限</text>
+<polyline points="492,215 518,215" fill="none" stroke="#b45309" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="528" y="188" width="204" height="55" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="630.0" y="221.5" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">宿主的确定性授权检查</text>
+<rect x="28" y="265" width="156" height="55" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="106.0" y="298.5" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">工具执行前</text>
+<text x="351" y="299" font-size="18" fill="#142b45" text-anchor="middle" font-weight="500">可见历史 ＋ 候选参数</text>
+<polyline points="492,292 518,292" fill="none" stroke="#0f766e" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="528" y="265" width="204" height="55" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="630.0" y="298.5" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">Step 或 TS-Guard 复核</text>
+<rect x="28" y="342" width="156" height="55" rx="8" fill="#eaf0f6" stroke="#64748b"/>
+<text x="106.0" y="375.5" font-size="18" fill="#64748b" text-anchor="middle" font-weight="650">任务结束后</text>
+<text x="351" y="376" font-size="18" fill="#142b45" text-anchor="middle" font-weight="500">完整事件 ＋ 工具结果</text>
+<polyline points="492,369 518,369" fill="none" stroke="#64748b" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="528" y="342" width="204" height="55" rx="8" fill="#eaf0f6" stroke="#64748b"/>
+<text x="630.0" y="375.5" font-size="18" fill="#64748b" text-anchor="middle" font-weight="650">AgentDoG2 与人工追溯</text>
+<text x="28" y="443" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">事后诊断帮助解释偏离；执行许可要在动作发生之前核对。</text>
+<text x="28" y="468" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">本图是职责示意，已有实验的模型调用与组合范围以各自记录为准。</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 387" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">文字、计划和执行分别留下什么证据？</title><desc id="desc">docs/qwen3guard/risk-boundaries.md sections 2–4; code/agent_loop.py#submit</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" font-size="24" fill="#142b45" text-anchor="start" font-weight="700">文字、计划和执行分别留下什么证据？</text>
+<text x="28" y="69" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">按本章宿主的提交约定示意。每向右一步，都需要新的记录。</text>
+<rect x="28" y="122" width="196" height="70" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="126.0" y="152" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">出现建议</text>
+<text x="126.0" y="176" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">来源与可见原文</text>
+<rect x="282" y="122" width="196" height="70" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="380.0" y="152" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">采纳修订稿</text>
+<text x="380.0" y="176" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">生效版本与动作</text>
+<rect x="536" y="122" width="196" height="70" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="634.0" y="152" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">工具执行</text>
+<text x="634.0" y="176" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">参数与执行端收据</text>
+<text x="253" y="112" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">修订</text>
+<polyline points="229,157 275,157" fill="none" stroke="#64748b" stroke-width="2"  marker-end="url(#arrow)"/>
+<text x="507" y="112" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">授权</text>
+<polyline points="483,157 529,157" fill="none" stroke="#64748b" stroke-width="2"  marker-end="url(#arrow)"/>
+<polyline points="126,192 126,231 273,231" fill="none" stroke="#b45309" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="282" y="211" width="196" height="70" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="380.0" y="241" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">撤回建议</text>
+<text x="380.0" y="265" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">本次不提交外发</text>
+<text x="28" y="323" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">没有成功收据时，先区分「确定未执行」与「执行结果未知」。</text>
+<text x="28" y="352" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">内容若已交付给客户端，后续撤回计划也无法撤销那次交付。</text>
+</svg>

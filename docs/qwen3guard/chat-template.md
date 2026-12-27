@@ -71,7 +71,7 @@ pageClass: qwen3guard-course
 
 用[第 7 章的脚本](./guard-model.md)找到三条带摘要指纹的输出。只提交原任务时长度为 322，助手回答存在但问题留空时长度为 401，补回任务后则为 426。将后两项相减，多出 25 个 Token。第一项与第三项的差值能直接当成计划的长度吗？
 
-![Gen 模板长度随角色和原任务变化，完整模板的指纹也随之改变](/qwen3guard/figures/chat-template.svg)
+[![Gen 模板长度随角色和原任务变化，完整模板的指纹也随之改变](/qwen3guard/figures/chat-template.svg)](/qwen3guard/figures/chat-template.svg)
 
 不能。第一项到第三项之间，最后一条消息由用户变成了助手，模板还切换了分类要求。要测计划本身的分词长度，应单独编码计划，明确是否添加特殊标记。脚本取模板文本 UTF-8 字节的 SHA-256 前 16 位作核对线索，只用在这组公开的虚构材料上。
 

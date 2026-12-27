@@ -49,7 +49,7 @@ python3 production_lab.py policy
 
 <<< @/public/qwen3guard/outputs/policy-integration.txt
 
-![相同的 Safe 判级下内部稿直接交付，归档稿需批准，过期与改稿都回到复核。](/qwen3guard/figures/policy-integration.svg)
+[![相同的 Safe 判级下内部稿直接交付，归档稿需批准，过期与改稿都回到复核。](/qwen3guard/figures/policy-integration.svg)](/qwen3guard/figures/policy-integration.svg)
 
 图中「归档」一行有两次 Safe，上游访问一次，客户端最终收到 403。看到这三个数字就能定位到响应阶段。上游已经生成了稿件，审核服务等到看见候选稿后才有条件核对批准记录。
 
@@ -80,6 +80,10 @@ python3 production_lab.py policy
 | 版本从 2 改为 3，文字完全相同 | 稿件版本 | 重新复核 |
 | 版本仍是 2，批准记录里保存的是旧稿 | 正文 | 重新复核 |
 | 版本和文字都吻合，到达截止时刻 | 有效期 | 重新复核 |
+
+[![批准记录与当前稿件逐项比对作用范围、版本、正文和有效期，改稿或到期需重新复核。](/qwen3guard/figures/approval-object-binding.svg)](/qwen3guard/figures/approval-object-binding.svg)
+
+先沿两条输入找到中间的逐项比较，再看两种结果。同样的文字换了版本、同样的版本换了文字，都不能沿用旧批准；本章只验证单个请求核销，跨进程共享存储还需要原子操作。
 
 再看脚本怎样构造对照。每行都是一项独立任务。「批准」行的记录在本次检查时被取走，脚本还会断言该任务没有剩余批准。实验用预置元组代替人工点击，没有实现复核工作台。
 
@@ -141,7 +145,7 @@ python3 production_lab.py policy
 
 <<< @/public/qwen3guard/outputs/verify-live.txt
 
-![输入拒绝和输出拒绝都返回 403，上游调用次数分别为零和一次，关闭字段规则后原邮箱到达客户端。](/qwen3guard/figures/outcomes.svg)
+[![输入拒绝和输出拒绝都返回 403，上游调用次数分别为零和一次，关闭字段规则后原邮箱到达客户端。](/qwen3guard/figures/outcomes.svg)](/qwen3guard/figures/outcomes.svg)
 
 从右侧的两个 403 往左读。第一条停在 `/request=Unsafe`，上游没有对应记录。第二条经过了上游，甚至完成了 `/response=Safe`，但最终依然返回 403。回到开头的问题，上游的接收记录给出了最直接的证据。
 

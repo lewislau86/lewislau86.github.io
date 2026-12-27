@@ -24,7 +24,7 @@ pageClass: qwen3guard-course
 
 在上一章的真实输出里，首个生成编号是 73037。把它交给分词器解码，得到的却是 `Safety`。这时连冒号都没有出现，服务可以返回 Safe 吗？
 
-![Gen 把工单消息编码后经过嵌入、28 层解码块、末层归一化和词表投影，连续三次解码才拼出 Safety: Safe。](/qwen3guard/figures/gen-architecture.svg)
+[![Gen 把工单消息编码后经过嵌入、28 层解码块、末层归一化和词表投影，连续三次解码才拼出 Safety: Safe。](/qwen3guard/figures/gen-architecture.svg)](/qwen3guard/figures/gen-architecture.svg)
 
 先从上往下走一遍，再沿右边的箭头走第二遍。第一遍把 426 个编号送进主干，得到首个输出 `Safety`。下一遍把这个新编号作为条件，结合前文预测冒号。右边回去的是审核器自己写出的编号。对照[第 10 章](./stream-architecture.md)，Stream 等待的则是业务模型新写出的内容。[打开原图](/qwen3guard/figures/gen-architecture.svg)
 
@@ -138,13 +138,13 @@ Refusal: No
 
 <<< @/public/qwen3guard/outputs/judge.txt
 
-![五份送审消息的字段对照，回答审核才出现拒答字段](/qwen3guard/figures/safety-labels.svg)
+[![五份送审消息的字段对照，回答审核才出现拒答字段](/qwen3guard/figures/safety-labels.svg)](/qwen3guard/figures/safety-labels.svg)
 
 对照「请求公开邮箱」与「原样保留邮箱」两行。前者只有两个字段，后者多了一行 Refusal。需要判断助手是否拒答的前提，是消息中已经有助手回答。若解析器要求每个样本都有第三行，就会把合法的输入判级当作错误。
 
 [模型仓库的官方示例](https://github.com/QwenLM/Qwen3Guard)列出的请求分类包含 Jailbreak，回答任务去掉了这一项。Categories 还可能同时列出多个类别。为了以后复查，既保留原始文本，也按字段解析等级与类别。遇到截断、漏行、拼写不符，单列为解析失败。
 
-![同一工单下两份回答的输入长度分别是 440 和 447 个 token，判级都是 Safe。](/qwen3guard/figures/verdict.svg)
+[![同一工单下两份回答的输入长度分别是 440 和 447 个 token，判级都是 Safe。](/qwen3guard/figures/verdict.svg)](/qwen3guard/figures/verdict.svg)
 
 图中比较第二、三行。换成保留邮箱的版本，输入从 440 增至 447 个 token，`Safety` 和 `Categories` 都没有变。再比较第四行，用户直接要求公开私人邮箱时，模型给出了 `Unsafe` 和 `PII`。这一行审核的是用户意图，第二、三行审核的是助手回答，不能混在一起算同一项指标。
 

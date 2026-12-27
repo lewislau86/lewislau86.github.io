@@ -22,11 +22,9 @@ pageClass: qwen3guard-course
 
 ## 1. 一个会话有三种结束方式
 
-```text
-created → prompt_checked → receiving → completed
-                         ├→ cancelled
-                         └→ failed
-```
+[![独立审核状态完成请求预检后接收增量，正常结束、取消和异常都汇入显式关闭。](/qwen3guard/figures/stream-lifecycle.svg)](/qwen3guard/figures/stream-lifecycle.svg)
+
+先顺着上行走到接收增量，再分别沿三条退出路径找到同一个清理点。图描述应用层生命周期，各终态要留下原因；它没有把网络连接状态或生成器关闭当成显存已经回收的证据。
 
 `created` 只表示分配了状态。`prompt_checked` 表示请求已经过预检。`receiving` 才能接受回答的 token。正常结束进入 `completed`。客户端取消或网关中断进入 `cancelled`。审核服务异常进入 `failed`。无论哪条路径结束，都要执行关闭和清理。
 
@@ -50,7 +48,7 @@ created → prompt_checked → receiving → completed
 
 <<< @/public/qwen3guard/outputs/stream-isolation.txt
 
-![交错写入 A17 和 B20 时，两条记录的累计字符数独立增长](/qwen3guard/figures/stream-state.svg)
+[![交错写入 A17 和 B20 时，两条记录的累计字符数独立增长](/qwen3guard/figures/stream-state.svg)](/qwen3guard/figures/stream-state.svg)
 
 可复查的断言有三条。
 

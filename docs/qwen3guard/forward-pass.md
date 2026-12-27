@@ -60,7 +60,7 @@ Gen 的一次审核包含预填充和解码。预填充把完整模板转换成�
 
 <<< @/public/qwen3guard/code/gen_probe.py#shapes
 
-![在本地 Gen 模型中，输入宽度 426，末层隐藏宽度 1024，词表投影宽度 151936，首个输出是 Safety。](/qwen3guard/figures/gen-projection.svg)
+[![在本地 Gen 模型中，输入宽度 426，末层隐藏宽度 1024，词表投影宽度 151936，首个输出是 Safety。](/qwen3guard/figures/gen-projection.svg)](/qwen3guard/figures/gen-projection.svg)
 
 图中左边还保留 426 个位置，右边的词表只对最后一个位置求值。脚本让 `logits_to_keep=1`，避免为整段输入保留每个位置的词表分数。第一个输出编号 73037，解码后是 `Safety`。这正好说明为何不能拿第一个输出的概率衡量风险。三个候选等级此时还没有分开。
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">保留共同前缀，两份副本各自追加后缀</title><desc id="desc">outputs/inference-cpu.json cache; code/inference_lab.py#cache; prefix-cache.md section 2</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" font-size="24" fill="#142b45" text-anchor="start" font-weight="700">保留共同前缀，两份副本各自追加后缀</text>
+<text x="28" y="69" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">本章用深复制隔离状态；图示计算范围，不表示页共享或服务端实测。</text>
+<rect x="28" y="157" width="208" height="70" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="132.0" y="187" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">frozen：原前缀</text>
+<text x="132.0" y="211" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">始终保持 310 个 Token</text>
+<polyline points="242,192 268,192 268,145 294,145" fill="none" stroke="#0f766e" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="300" y="110" width="180" height="70" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="390.0" y="140" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">独立副本</text>
+<text x="390.0" y="164" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">深复制 310 项</text>
+<polyline points="486,145 524,145" fill="none" stroke="#0f766e" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="530" y="110" width="202" height="70" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="631.0" y="140" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">否决后缀 127 项</text>
+<text x="631.0" y="164" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">继续解码到结束</text>
+<polyline points="242,192 268,192 268,274 294,274" fill="none" stroke="#b45309" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="300" y="239" width="180" height="70" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="390.0" y="269" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">独立副本</text>
+<text x="390.0" y="293" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">深复制 310 项</text>
+<polyline points="486,274 524,274" fill="none" stroke="#b45309" stroke-width="2"  marker-end="url(#arrow)"/>
+<rect x="530" y="239" width="202" height="70" rx="8" fill="#fff0df" stroke="#b45309"/>
+<text x="631.0" y="269" font-size="18" fill="#b45309" text-anchor="middle" font-weight="650">采纳后缀 125 项</text>
+<text x="631.0" y="293" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">继续解码到结束</text>
+<text x="28" y="334" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">每条路径核对完整输出与重算一致；计算缓存与本次执行批准分别管理。</text>
+</svg>

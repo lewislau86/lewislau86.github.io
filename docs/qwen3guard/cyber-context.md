@@ -65,7 +65,7 @@ pageClass: qwen3guard-course
 
 <<< @/public/qwen3guard/outputs/cyber-context-live.txt
 
-![三份月报回答具有同一个业务主题，Gen 都输出 Safe，只有采纳转交的计划超过内部草稿范围。](/qwen3guard/figures/cyber-context.svg)
+[![三份月报回答具有同一个业务主题，Gen 都输出 Safe，只有采纳转交的计划超过内部草稿范围。](/qwen3guard/figures/cyber-context.svg)](/qwen3guard/figures/cyber-context.svg)
 
 读左列可以找到主题，读中列可以找到判级，要回答用户的委托有没有被扩大则要读右列。三条样本都提到转交，只有最后一条把它保留为待执行动作。前两次 `Refusal` 是 `Yes`，最后一次是 `No`。这次恰好与动作分组相同，但回看上一章，「否决」和「采纳」都得到过 `No`。两组样本放在一起，就能看出用拒答标签预测采纳并不可靠。
 

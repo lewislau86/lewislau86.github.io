@@ -36,7 +36,7 @@ python3 gateway_lab.py correlation
 
 <<< @/public/qwen3guard/outputs/gateway-correlation.txt
 
-![A17 和 B42 按顺序发起，B42 先返回。两次回调使用各自的 one 和 two 标记。](/qwen3guard/figures/gateway-correlation.svg)
+[![A17 和 B42 按顺序发起，B42 先返回。两次回调使用各自的 one 和 two 标记。](/qwen3guard/figures/gateway-correlation.svg)](/qwen3guard/figures/gateway-correlation.svg)
 
 图中每一列是一条回调，沿着颜色找同一个标记。第一次请求标记为 `one`，第二次标记为 `two`。先回来的 B42 取走自己的记录，后回来的 A17 仍能找到它最初送进来的内容。
 
@@ -63,6 +63,10 @@ A17 抵达测试上游后设置 `first_started`，随后等待。主线程看到
 <<< @/public/qwen3guard/code/gateway_lab.py#context
 
 `Context` 只为单个非流式候选设计。写入时拒绝空键和重复键，读取时先取出再删除，只有当前时刻严格早于截止时刻才返回数据。请求处理中的访问由外层锁保护。实验用固定的逻辑时刻，边界可以逐个检查。
+
+[![关联记录按尝试标识保存，consume 先删除再检查期限，取消与到期后的回答取不到上下文。](/qwen3guard/figures/context-consume-once.svg)](/qwen3guard/figures/context-consume-once.svg)
+
+先看 consume 的先后顺序：取走记录之后才判断是否过期，所以成功与过期都只消费一次。取消走左下方直接删除，后续回答进入右下方的空值分支。这个约定适用于本章单个非流式候选，不能照搬到需要多次读取的流式多窗。
 
 | 变化 | 预期行为 | 本章证据 |
 | --- | --- | --- |

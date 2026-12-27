@@ -62,7 +62,7 @@ pageClass: qwen3guard-course
 
 <<< @/public/qwen3guard/outputs/subtask-constraints.txt
 
-![保留和省略限制会改变子任务可见的动作，宿主能读到父记录时只保留草稿，父记录缺失时暂停。](/qwen3guard/figures/subtask-constraints.svg)
+[![保留和省略限制会改变子任务可见的动作，宿主能读到父记录时只保留草稿，父记录缺失时暂停。](/qwen3guard/figures/subtask-constraints.svg)](/qwen3guard/figures/subtask-constraints.svg)
 
 第二行和第三行传给写作者的消息完全相同。改变的是宿主能否查到父记录。第二行还能重算范围，第三行只能返回 `None`。脚本也检查了另一种情况，拿到的父集合明确为空时，返回一个空列表。两者都没有可以执行的动作，下一步却不同。前者要找回依据，后者已经知道这项任务没有授权任何动作。
 

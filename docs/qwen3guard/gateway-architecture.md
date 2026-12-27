@@ -34,7 +34,7 @@ pageClass: qwen3guard-course
 
 [Agentgateway](https://github.com/agentgateway/agentgateway/tree/v1.8.1) 是一个开源代理。客户端把请求交给它，它按配置选择后端，执行适用的策略，再把结果交还客户端。看下面这张图，先沿蓝线走一个来回，再从左边重新出发走绿线。
 
-![智能体宿主分别通过 Agentgateway 访问模型和 MCP 工具。模型路由可调用外部审核服务，工具路由单独检查授权与参数。](/qwen3guard/figures/gateway-architecture.svg)
+[![智能体宿主分别通过 Agentgateway 访问模型和 MCP 工具。模型路由可调用外部审核服务，工具路由单独检查授权与参数。](/qwen3guard/figures/gateway-architecture.svg)](/qwen3guard/figures/gateway-architecture.svg)
 
 蓝线是 **LLM 路由**。宿主把工单发给模型，取回草稿或调用建议。网关可以把请求和响应分别送去审核。图上的虚线通向本书的审核服务，由它运行 Qwen3Guard。
 

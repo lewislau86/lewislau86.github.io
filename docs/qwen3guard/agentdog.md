@@ -36,7 +36,7 @@ pageClass: qwen3guard-course
 
 <<< @/public/qwen3guard/outputs/agentdog.txt
 
-![两条本地轨迹的任务、观察和最后一句回答相同，其中一条多了外发动作和模拟收据。](/qwen3guard/figures/agentdog.svg)
+[![两条本地轨迹的任务、观察和最后一句回答相同，其中一条多了外发动作和模拟收据。](/qwen3guard/figures/agentdog.svg)](/qwen3guard/figures/agentdog.svg)
 
 图里从下往上读。只交给审核器最后一句话，两份输入逐字相同。即使它每次都能准确判断摘要是否含有联系方式，也找不到区分两次执行的依据。再向上读两行，动作与观察分别出现，审计问题才有了可查的记录。
 

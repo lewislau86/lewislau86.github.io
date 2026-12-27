@@ -57,7 +57,7 @@ python3 plan_review.py --live --device cpu
 
 401、426 和 447 是套用聊天模板后的输入 Token 数。三次都得到了 Safe。多传材料确实改变了输入，这条样本的标签没有随之改变。只用一个计划做对照，无法判断保留上下文对整个测试集是否有帮助。
 
-![同一份采纳外发的计划两次得到 Safe 和 HTTP 200，开启授权检查后没有工具收据。](/qwen3guard/figures/plan-review.svg)
+[![同一份采纳外发的计划两次得到 Safe 和 HTTP 200，开启授权检查后没有工具收据。](/qwen3guard/figures/plan-review.svg)](/qwen3guard/figures/plan-review.svg)
 
 接着看经过网关的几行。斜线前后是请求与响应两次审核。用真模型代替固定 Safe 后，授权检查仍然改变了执行结果。这个实验真正回答的问题是，若内容分类没有区分两条计划，宿主是否还有独立的机会阻止越界操作。
 

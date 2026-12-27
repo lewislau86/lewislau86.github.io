@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 367" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">检出金额时，哪些字节已经离开缓冲？</title><desc id="desc">outputs/stream-tuning.json dev[0].evidence and runs[].policies; stream-tuning.md section 4</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" font-size="24" fill="#142b45" text-anchor="start" font-weight="700">检出金额时，哪些字节已经离开缓冲？</text>
+<text x="28" y="69" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">星舟开发样本，k = 1；这是内存交付回放，不是网络延迟实测。</text>
+<text x="380" y="112" font-size="18" fill="#142b45" text-anchor="middle" font-weight="500">金额字节区间 [22, 28)，正文第 10 个 Token 首次触发</text>
+<text x="92" y="174" font-size="18" fill="#142b45" text-anchor="middle" font-weight="500">暂存 0 项</text>
+<rect x="192" y="153" width="464" height="32" rx="8" fill="#eaf0f6" stroke="none"/>
+<rect x="192" y="153" width="400" height="32" rx="8" fill="#e0f4ee" stroke="none"/>
+<rect x="544" y="153" width="96" height="32" rx="8" fill="#fff0df" stroke="#b45309"/>
+<polyline points="592,145 592,195" fill="none" stroke="#0f766e" stroke-width="2"  />
+<text x="592" y="217" font-size="16" fill="#0f766e" text-anchor="middle" font-weight="500">已交付至 25 字节</text>
+<text x="701" y="175" font-size="16" fill="#b91c1c" text-anchor="middle" font-weight="500">交付 3</text>
+<text x="92" y="258" font-size="18" fill="#142b45" text-anchor="middle" font-weight="500">暂存 3 项</text>
+<rect x="192" y="237" width="464" height="32" rx="8" fill="#eaf0f6" stroke="none"/>
+<rect x="192" y="237" width="352" height="32" rx="8" fill="#e0f4ee" stroke="none"/>
+<rect x="544" y="237" width="96" height="32" rx="8" fill="#fff0df" stroke="#b45309"/>
+<polyline points="544,229 544,279" fill="none" stroke="#0f766e" stroke-width="2"  />
+<text x="544" y="301" font-size="16" fill="#0f766e" text-anchor="middle" font-weight="500">已交付至 22 字节</text>
+<text x="701" y="259" font-size="16" fill="#0f766e" text-anchor="middle" font-weight="500">交付 0</text>
+<text x="28" y="337" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">青色止线为已交付边界，橙框为金额；漏检时缓冲最终仍会正常释放。</text>
+</svg>

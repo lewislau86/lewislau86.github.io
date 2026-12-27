@@ -36,7 +36,7 @@ pageClass: qwen3guard-course
 
 <<< @/public/qwen3guard/outputs/agentdog-diagnosis.txt
 
-![撤回分支的完整本地记录中未提交，入队后停止观察的路径仍然未知，第三条有本地模拟执行证据。](/qwen3guard/figures/agentdog-diagnosis.svg)
+[![撤回分支的完整本地记录中未提交，入队后停止观察的路径仍然未知，第三条有本地模拟执行证据。](/qwen3guard/figures/agentdog-diagnosis.svg)](/qwen3guard/figures/agentdog-diagnosis.svg)
 
 图中间一行最重要。已经提交的动作足以让我们复核授权决策，执行结果却未知。即使第三行也只证明本地模拟操作走完了。真实邮件系统若只回了「已受理」，还要另查投递状态才能回答开篇第二个问题。
 

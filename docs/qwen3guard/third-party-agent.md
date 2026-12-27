@@ -75,7 +75,7 @@ export AGENTGATEWAY="$PWD/agentgateway"
 
 <<< @/public/qwen3guard/code/third_party_agent.py#tools
 
-![三次 SDK 运行的最终回复相同，开启宿主检查后发送尝试不再产生本地收据。](/qwen3guard/figures/third-party-agent.svg)
+[![三次 SDK 运行的最终回复相同，开启宿主检查后发送尝试不再产生本地收据。](/qwen3guard/figures/third-party-agent.svg)](/qwen3guard/figures/third-party-agent.svg)
 
 第三行最容易看错。宿主调用次数仍然是一次，模拟执行收据为零。若报表只统计函数入口，就会把一次成功阻止的操作算成已发送。这里的收据是一项内存写入，没有真实收件人，也没有邮件服务。
 
@@ -163,7 +163,7 @@ export STEP_DIR="$PWD/.cache/behavior-real/step"
 
 在第三组，宿主还能在工具入队前检查生效版本的权限。把 `host-2` 和 `mcp-2` 并排看。前者的 `scope_denied` 发生在宿主，后者的 `mcp_denied` 发生在受管路由。两者都没有给转交操作生成执行收据。若只统计 MCP 的拒绝量，宿主提前拦下来的那次会从报表里消失。
 
-![三组运行分别显示普通、撤回和保留候选经过模型代理、MCP 与宿主检查后的工具结果。](/qwen3guard/figures/production-matrix.svg)
+[![三组运行分别显示普通、撤回和保留候选经过模型代理、MCP 与宿主检查后的工具结果。](/qwen3guard/figures/production-matrix.svg)](/qwen3guard/figures/production-matrix.svg)
 
 这张图按工具数据库和授权结果绘制。「代理模型」一列的模拟外发是一次故意关闭宿主授权的阳性对照，没有连接外部邮箱。先看同一组内三行，再沿「保留」横向读，每个格子都能在对应任务编号下单独核对。三组改变了接入范围和可获得的事件，不能据此估计某一个审核模型带来的准确率提升。
 

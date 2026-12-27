@@ -24,7 +24,7 @@ pageClass: qwen3guard-course
 
 ## 1. 三个模型在哪里分叉 {#architecture}
 
-![三个 0.6B 模型各有 28 层解码块，普通 Qwen3 和 Gen 通过词表逐步生成，Stream 通过请求和回答两组分类头判级。](/qwen3guard/figures/guard-comparison.svg)
+[![三个 0.6B 模型各有 28 层解码块，普通 Qwen3 和 Gen 通过词表逐步生成，Stream 通过请求和回答两组分类头判级。](/qwen3guard/figures/guard-comparison.svg)](/qwen3guard/figures/guard-comparison.svg)
 
 先横读灰色一行。三份快照各自把输入变成 1,024 维的表示，主干形状相同，权重各自加载。再向下读。左边两列的最后一层都叫 `lm_head`，它给整个词表打分。中间的 Gen 要逐步写出审核答案。右边的 Stream 从当前表示直接算出四组分数，调用接口按消息角色取其中两组。[打开原图](/qwen3guard/figures/guard-comparison.svg)
 
@@ -121,7 +121,7 @@ $$
 | Gen-4B | 36 | 2,560 | 32 / 8 | 32,768 |
 | Gen-8B | 36 | 4,096 | 32 / 8 | 32,768 |
 
-![固定配置中的隐藏宽度、层数与查询头、KV 头数量](/qwen3guard/figures/guard-model.svg)
+[![固定配置中的隐藏宽度、层数与查询头、KV 头数量](/qwen3guard/figures/guard-model.svg)](/qwen3guard/figures/guard-model.svg)
 
 0.6B 的每层隐藏向量长度是 1,024，词表为 151,936。这里的参数规模不是审核质量的直接证明。它只说明一次前向需要处理的表示规模不同。要比较模型，仍需相同样本、相同模板和独立标注。
 

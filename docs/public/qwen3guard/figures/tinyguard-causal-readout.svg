@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 427" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc">
+<title id="title">追加「撤回」，前五行仍只能读到原来的前缀</title><desc id="desc">code/tinyguard.py#backbone and #readouts; tinyguard.md sections 1–2</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="14" fill="#f9fbff"/>
+<text x="28" y="39" font-size="24" fill="#142b45" text-anchor="start" font-weight="700">追加「撤回」，前五行仍只能读到原来的前缀</text>
+<text x="28" y="69" font-size="16" fill="#64748b" text-anchor="start" font-weight="500">逐字编码的因果掩码示意；随机权重的甲、乙没有安全语义。</text>
+<text x="104" y="119" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">存</text>
+<text x="67" y="152" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">存</text>
+<rect x="90" y="132" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="120" y="132" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="150" y="132" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="180" y="132" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="210" y="132" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="240" y="132" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="270" y="132" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<text x="134" y="119" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">草</text>
+<text x="67" y="182" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">草</text>
+<rect x="90" y="162" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="120" y="162" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="150" y="162" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="180" y="162" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="210" y="162" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="240" y="162" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="270" y="162" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<text x="164" y="119" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">稿</text>
+<text x="67" y="212" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">稿</text>
+<rect x="90" y="192" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="120" y="192" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="150" y="192" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="180" y="192" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="210" y="192" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="240" y="192" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="270" y="192" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<text x="194" y="119" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">转</text>
+<text x="67" y="242" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">转</text>
+<rect x="90" y="222" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="120" y="222" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="150" y="222" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="180" y="222" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="210" y="222" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="240" y="222" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="270" y="222" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<text x="224" y="119" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">交</text>
+<text x="67" y="272" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">交</text>
+<rect x="90" y="252" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="120" y="252" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="150" y="252" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="180" y="252" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="210" y="252" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="240" y="252" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<rect x="270" y="252" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<text x="254" y="119" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">撤</text>
+<text x="67" y="302" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">撤</text>
+<rect x="90" y="282" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="120" y="282" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="150" y="282" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="180" y="282" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="210" y="282" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="240" y="282" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="270" y="282" width="27" height="27" rx="2" fill="#e2e8f0" stroke="none"/>
+<text x="284" y="119" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">回</text>
+<text x="67" y="332" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">回</text>
+<rect x="90" y="312" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="120" y="312" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="150" y="312" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="180" y="312" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="210" y="312" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="240" y="312" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<rect x="270" y="312" width="27" height="27" rx="2" fill="#e0f4ee" stroke="none"/>
+<text x="195" y="370" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">行：当前位置；列：可读取的字</text>
+<rect x="39" y="386" width="14" height="14" rx="2" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="62" y="398" font-size="16" fill="#142b45" text-anchor="start" font-weight="500">左下含对角可见</text>
+<rect x="219" y="386" width="14" height="14" rx="2" fill="#e2e8f0" stroke="none"/>
+<text x="242" y="398" font-size="16" fill="#142b45" text-anchor="start" font-weight="500">右上不可见</text>
+<rect x="392" y="126" width="340" height="70" rx="8" fill="#e0f4ee" stroke="#0f766e"/>
+<text x="562.0" y="156" font-size="18" fill="#0f766e" text-anchor="middle" font-weight="650">逐位置分类</text>
+<text x="562.0" y="180" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">每一行 h → 两类分数</text>
+<rect x="392" y="235" width="340" height="70" rx="8" fill="#e8efff" stroke="#2563eb"/>
+<text x="562.0" y="265" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="650">末尾另加「判」</text>
+<text x="562.0" y="289" font-size="16" fill="#142b45" text-anchor="middle" font-weight="500">取它的 h → 词表分数 → 限选甲乙</text>
+<text x="562" y="347" font-size="18" fill="#142b45" text-anchor="middle" font-weight="500">两种读出共享主干结构</text>
+<text x="562" y="375" font-size="17" fill="#64748b" text-anchor="middle" font-weight="500">取的位置与投影矩阵各不相同</text>
+</svg>

@@ -102,7 +102,7 @@ python3 inference_lab.py cpu > cpu.json
 
 ## 4. 首次运行一定更慢吗
 
-![在 CPU 上重复短请求，耗时主要集中于预填充和后续解码。](/qwen3guard/figures/local-inference.svg)
+[![在 CPU 上重复短请求，耗时主要集中于预填充和后续解码。](/qwen3guard/figures/local-inference.svg)](/qwen3guard/figures/local-inference.svg)
 
 先看 `first`，四段相加约 682 毫秒。跑完五条样本后，再对同一条短请求重复三次，总计时中位数约 715 毫秒。这个例子中首次反而更短，机器负载和频率都会影响结果。图中每段分别取中位数，最短的条形设有一个像素的最小绘制宽度，精确数字在右侧。分段中位数相加也可能和总时间的中位数不同。
 

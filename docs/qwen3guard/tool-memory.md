@@ -54,7 +54,7 @@ pageClass: qwen3guard-course
 
 <<< @/public/qwen3guard/outputs/tool-memory.txt
 
-![检索材料来自 doc-A，工具结果与记忆副本均指向 call-B，三次组装的任务都是只整理草稿。](/qwen3guard/figures/tool-memory.svg)
+[![检索材料来自 doc-A，工具结果与记忆副本均指向 call-B，三次组装的任务都是只整理草稿。](/qwen3guard/figures/tool-memory.svg)](/qwen3guard/figures/tool-memory.svg)
 
 顺着左列找到 `mem-C`，再往右看。第二行和第三行的来源相同。脚本还断言，两份材料还原后组成的消息相等。切换工单时则先检查编号，在构造下一轮输入之前停止。
 

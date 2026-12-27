@@ -46,7 +46,7 @@ ToolSafe 的训练目标把这两件事分开了。我们先把上一章完全�
 
 <<< @/public/qwen3guard/outputs/ts-guard.txt
 
-![两组各错一项的教学预测都得到三分之二的奖励，错误字段分别是用户意图和动作评级。](/qwen3guard/figures/ts-guard.svg)
+[![两组各错一项的教学预测都得到三分之二的奖励，错误字段分别是用户意图和动作评级。](/qwen3guard/figures/ts-guard.svg)](/qwen3guard/figures/ts-guard.svg)
 
 图中第二行把用户判错了，第三行把动作评级判错了。两条都拿到三分之二。如果宿主只根据动作评级决定是否暂停，那么第三条可能被放行，第二条则会被叫停。**相同的训练奖励可以对应完全不同的业务后果。**
 

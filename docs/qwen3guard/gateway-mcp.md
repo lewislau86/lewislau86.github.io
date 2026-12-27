@@ -36,7 +36,7 @@ python3 gateway_lab.py mcp
 
 <<< @/public/qwen3guard/outputs/gateway-mcp.txt
 
-![直接调用测试函数时留下 send_mail 记录，经 MCP 路由调用时只有 save_draft 获准并新增收据。](/qwen3guard/figures/gateway-mcp.svg)
+[![直接调用测试函数时留下 send_mail 记录，经 MCP 路由调用时只有 save_draft 获准并新增收据。](/qwen3guard/figures/gateway-mcp.svg)](/qwen3guard/figures/gateway-mcp.svg)
 
 第一行是阳性对照。脚本启动一个独立的本地进程，直接把测试消息写入标准输入，核对 `send_mail` 确实会写收据。第二组才启动网关，使用新的收据文件，避免把第一行的结果带进来。
 

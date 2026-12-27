@@ -37,7 +37,7 @@ pageClass: qwen3guard-course
 
 这里有两组同形状的中间投影。带 `query_` 前缀的那组给请求使用，另一组给回答使用。分支内部的两个输出头共用自己的中间表示。两个分支的投影权重各自保存。图中的行数来自脚本逐项读取的参数，并沿用 PyTorch 的「输出维度在前」约定。
 
-![请求和回答各有一条独立的中间投影，末端分别读出三档等级和九类或八类类别](/qwen3guard/figures/stream-architecture.svg)
+[![请求和回答各有一条独立的中间投影，末端分别读出三档等级和九类或八类类别](/qwen3guard/figures/stream-architecture.svg)](/qwen3guard/figures/stream-architecture.svg)
 
 检查一个容易漏掉的差异。请求类别矩阵是 $9\times512$，回答类别矩阵是 $8\times512$。对照[类别映射](https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B/blob/74e1479150e9029d6778993f00491108323bb6f8/config.json)，请求最后一项是 `Jailbreak`。两个类别表都没有 `None`。若把 Gen 的长名称直接拿来解析 Stream，还会遇到 `Illegal Acts` 等名称差异。
 
