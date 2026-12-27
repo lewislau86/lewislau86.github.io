@@ -58,7 +58,7 @@ const showComments = computed(() =>
     <template #layout-bottom>
       <ClientOnly>
         <ReaderHighlighter v-if="showReader" />
-        <TinyZeroFigureViewer v-if="frontmatter.pageClass === 'tinyzero-course' && !notebook" :key="page.relativePath" />
+        <TinyZeroFigureViewer v-if="['tinyzero-course', 'math-book'].includes(frontmatter.pageClass) && !notebook" :key="page.relativePath" />
         <MoeHandbook v-if="isMoeHandbook" />
         <StrataBook v-if="isStrata" />
       </ClientOnly>

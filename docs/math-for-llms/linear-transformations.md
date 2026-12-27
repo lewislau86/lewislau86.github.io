@@ -74,6 +74,12 @@ $$
 
 若输出侧的基也变了，用 $S$ 把新输出坐标还原为原输出。等式成为 $Sd=APc$，从而新矩阵为 $S^{-1}AP$。当 $T$ 从一个空间映回自身，且两侧共用同一套新基，才写成 $P^{-1}AP$，这叫相似变换（similarity transformation）。对角化就是把新基选成特征向量。
 
+[![蓝、绿箭头分别是矩阵的两列。右图把标准基与网格一起变换，格点的新位置由两列的线性组合确定。](/math-for-llms/figures/linear-transformations-intuition.svg)](/math-for-llms/figures/linear-transformations-intuition.svg)
+
+蓝、绿箭头分别是矩阵的两列。右图把标准基与网格一起变换，格点的新位置由两列的线性组合确定。
+
+<MathLens lesson="linear-transformations" figure="linear-transformations-intuition" />
+
 ## 3. 一个方向能否恢复？
 
 变换的核（kernel）由所有满足 $T(x)=0$ 的输入组成。像（image）由所有能达到的输出组成。这就是矩阵语言里的零空间和列空间。有限维情形有

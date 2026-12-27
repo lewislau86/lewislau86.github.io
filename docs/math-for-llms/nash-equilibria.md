@@ -55,6 +55,12 @@ $$
 
 允许维持原选择，故 $g_i\ge0$。当 $g(a)=0$，每个人都已经在做最佳回应，这就是纯策略纳什均衡。若 $g(a)\le\varepsilon$，得到同一收益单位下的近似均衡判据。
 
+[![从同选的格子沿箭头走，只让一方改变行动。AB 和 BA 都没有继续提高个人收益的单方出口，因此是本例的纯策略均衡。](/math-for-llms/figures/nash-equilibria.svg)](/math-for-llms/figures/nash-equilibria.svg)
+
+从同选的格子沿箭头走，只让一方改变行动。AB 和 BA 都没有继续提高个人收益的单方出口，因此是本例的纯策略均衡。
+
+<MathLens lesson="nash-equilibria" figure="nash-equilibria" />
+
 ## 动手实验 · 固定对方的选择，检查单方改选收益 {#lab}
 
 依次查看四个联合动作。程序固定另一人的选择，分别计算甲和乙能够获得的最大增量。预测最后一列有几个零，再核对混合均衡的期望积分。

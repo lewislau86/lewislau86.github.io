@@ -1,28 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 286" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>同一批请求在单个服务台依次执行</title>
-<rect x="0" y="0" width="660" height="286" rx="7" fill="#f8fafc"/>
-<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">同一批请求在单个服务台依次执行</text>
-<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">请求</text>
-<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">到达毫秒</text>
-<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">等待毫秒</text>
-<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">完成毫秒</text>
-<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">A</text>
-<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0</text>
-<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0</text>
-<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">80</text>
-<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">B</text>
-<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">10</text>
-<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">70</text>
-<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">100</text>
-<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">C</text>
-<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">20</text>
-<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">80</text>
-<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">120</text>
-<rect x="15" y="225" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">D</text>
-<text x="250" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">130</text>
-<text x="410" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0</text>
-<text x="570" y="252" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">140</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 475" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>在途时间包含等待和执行</title>
+<rect x="0" y="0" width="660" height="475" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">在途时间包含等待和执行</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,423.00 638.00,423.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="454.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">橙色表示等待，绿色表示服务。下面的阶梯高度等于同时在途的请求数。</text>
+<text x="51" y="107.3" font-size="18" text-anchor="middle" fill="#172b42" font-weight="650">A</text>
+<rect x="92" y="89" width="296" height="24" rx="2" fill="#0f766e"/>
+<text x="51" y="151.3" font-size="18" text-anchor="middle" fill="#172b42" font-weight="650">B</text>
+<rect x="129" y="133" width="259" height="24" rx="2" fill="#ac510b"/>
+<rect x="388" y="133" width="74" height="24" rx="2" fill="#0f766e"/>
+<text x="51" y="195.3" font-size="18" text-anchor="middle" fill="#172b42" font-weight="650">C</text>
+<rect x="166" y="177" width="296" height="24" rx="2" fill="#ac510b"/>
+<rect x="462" y="177" width="74" height="24" rx="2" fill="#0f766e"/>
+<text x="51" y="239.3" font-size="18" text-anchor="middle" fill="#172b42" font-weight="650">D</text>
+<rect x="573" y="221" width="37" height="24" rx="2" fill="#0f766e"/>
+<polyline points="92.00,80.00 92.00,370.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="92" y="397.25" font-size="15" text-anchor="middle" fill="#172b42" font-weight="500">0</text>
+<polyline points="129.00,80.00 129.00,370.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="129" y="397.25" font-size="15" text-anchor="middle" fill="#172b42" font-weight="500">10</text>
+<polyline points="166.00,80.00 166.00,370.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="166" y="397.25" font-size="15" text-anchor="middle" fill="#172b42" font-weight="500">20</text>
+<polyline points="388.00,80.00 388.00,370.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="388" y="397.25" font-size="15" text-anchor="middle" fill="#172b42" font-weight="500">80</text>
+<polyline points="462.00,80.00 462.00,370.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="462" y="397.25" font-size="15" text-anchor="middle" fill="#172b42" font-weight="500">100</text>
+<polyline points="536.00,80.00 536.00,370.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="536" y="397.25" font-size="15" text-anchor="middle" fill="#172b42" font-weight="500">120</text>
+<polyline points="573.00,80.00 573.00,370.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="573" y="397.25" font-size="15" text-anchor="middle" fill="#172b42" font-weight="500">130</text>
+<polyline points="610.00,80.00 610.00,370.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="610" y="397.25" font-size="15" text-anchor="middle" fill="#172b42" font-weight="500">140</text>
+<text x="53" y="373.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">0</text>
+<text x="53" y="346.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">1</text>
+<text x="53" y="319.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">2</text>
+<text x="53" y="292.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">3</text>
+<polyline points="92.00,341.00 95.70,341.00 95.70,341.00 99.40,341.00 99.40,341.00 103.10,341.00 103.10,341.00 106.80,341.00 106.80,341.00 110.50,341.00 110.50,341.00 114.20,341.00 114.20,341.00 117.90,341.00 117.90,341.00 121.60,341.00 121.60,341.00 125.30,341.00 125.30,341.00 129.00,341.00 129.00,314.00 132.70,314.00 132.70,314.00 136.40,314.00 136.40,314.00 140.10,314.00 140.10,314.00 143.80,314.00 143.80,314.00 147.50,314.00 147.50,314.00 151.20,314.00 151.20,314.00 154.90,314.00 154.90,314.00 158.60,314.00 158.60,314.00 162.30,314.00 162.30,314.00 166.00,314.00 166.00,287.00 169.70,287.00 169.70,287.00 173.40,287.00 173.40,287.00 177.10,287.00 177.10,287.00 180.80,287.00 180.80,287.00 184.50,287.00 184.50,287.00 188.20,287.00 188.20,287.00 191.90,287.00 191.90,287.00 195.60,287.00 195.60,287.00 199.30,287.00 199.30,287.00 203.00,287.00 203.00,287.00 206.70,287.00 206.70,287.00 210.40,287.00 210.40,287.00 214.10,287.00 214.10,287.00 217.80,287.00 217.80,287.00 221.50,287.00 221.50,287.00 225.20,287.00 225.20,287.00 228.90,287.00 228.90,287.00 232.60,287.00 232.60,287.00 236.30,287.00 236.30,287.00 240.00,287.00 240.00,287.00 243.70,287.00 243.70,287.00 247.40,287.00 247.40,287.00 251.10,287.00 251.10,287.00 254.80,287.00 254.80,287.00 258.50,287.00 258.50,287.00 262.20,287.00 262.20,287.00 265.90,287.00 265.90,287.00 269.60,287.00 269.60,287.00 273.30,287.00 273.30,287.00 277.00,287.00 277.00,287.00 280.70,287.00 280.70,287.00 284.40,287.00 284.40,287.00 288.10,287.00 288.10,287.00 291.80,287.00 291.80,287.00 295.50,287.00 295.50,287.00 299.20,287.00 299.20,287.00 302.90,287.00 302.90,287.00 306.60,287.00 306.60,287.00 310.30,287.00 310.30,287.00 314.00,287.00 314.00,287.00 317.70,287.00 317.70,287.00 321.40,287.00 321.40,287.00 325.10,287.00 325.10,287.00 328.80,287.00 328.80,287.00 332.50,287.00 332.50,287.00 336.20,287.00 336.20,287.00 339.90,287.00 339.90,287.00 343.60,287.00 343.60,287.00 347.30,287.00 347.30,287.00 351.00,287.00 351.00,287.00 354.70,287.00 354.70,287.00 358.40,287.00 358.40,287.00 362.10,287.00 362.10,287.00 365.80,287.00 365.80,287.00 369.50,287.00 369.50,287.00 373.20,287.00 373.20,287.00 376.90,287.00 376.90,287.00 380.60,287.00 380.60,287.00 384.30,287.00 384.30,287.00 388.00,287.00 388.00,314.00 391.70,314.00 391.70,314.00 395.40,314.00 395.40,314.00 399.10,314.00 399.10,314.00 402.80,314.00 402.80,314.00 406.50,314.00 406.50,314.00 410.20,314.00 410.20,314.00 413.90,314.00 413.90,314.00 417.60,314.00 417.60,314.00 421.30,314.00 421.30,314.00 425.00,314.00 425.00,314.00 428.70,314.00 428.70,314.00 432.40,314.00 432.40,314.00 436.10,314.00 436.10,314.00 439.80,314.00 439.80,314.00 443.50,314.00 443.50,314.00 447.20,314.00 447.20,314.00 450.90,314.00 450.90,314.00 454.60,314.00 454.60,314.00 458.30,314.00 458.30,314.00 462.00,314.00 462.00,341.00 465.70,341.00 465.70,341.00 469.40,341.00 469.40,341.00 473.10,341.00 473.10,341.00 476.80,341.00 476.80,341.00 480.50,341.00 480.50,341.00 484.20,341.00 484.20,341.00 487.90,341.00 487.90,341.00 491.60,341.00 491.60,341.00 495.30,341.00 495.30,341.00 499.00,341.00 499.00,341.00 502.70,341.00 502.70,341.00 506.40,341.00 506.40,341.00 510.10,341.00 510.10,341.00 513.80,341.00 513.80,341.00 517.50,341.00 517.50,341.00 521.20,341.00 521.20,341.00 524.90,341.00 524.90,341.00 528.60,341.00 528.60,341.00 532.30,341.00 532.30,341.00 536.00,341.00 536.00,368.00 539.70,368.00 539.70,368.00 543.40,368.00 543.40,368.00 547.10,368.00 547.10,368.00 550.80,368.00 550.80,368.00 554.50,368.00 554.50,368.00 558.20,368.00 558.20,368.00 561.90,368.00 561.90,368.00 565.60,368.00 565.60,368.00 569.30,368.00 569.30,368.00 573.00,368.00 573.00,341.00 576.70,341.00 576.70,341.00 580.40,341.00 580.40,341.00 584.10,341.00 584.10,341.00 587.80,341.00 587.80,341.00 591.50,341.00 591.50,341.00 595.20,341.00 595.20,341.00 598.90,341.00 598.90,341.00 602.60,341.00 602.60,341.00 606.30,341.00 606.30,341.00 610.00,341.00 610.00,368.00" fill="none" stroke="#2459c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="351" y="268.95" font-size="17" text-anchor="middle" fill="#2459c4" font-weight="500">在途请求数</text>
+<text x="49" y="396.25" font-size="15" text-anchor="middle" fill="#485f77" font-weight="500">ms</text>
 </svg>

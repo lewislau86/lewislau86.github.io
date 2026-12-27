@@ -46,6 +46,12 @@ $$
 
 同时把两个位置加上五，右边的下标没有变化。若 $q=k=(1,0)$，每步转 30 度，位置 3 与 1 相差 60 度，点积为 0.5。位置 8 与 6 也应得到 0.5。
 
+[![左右两组位置同时增加 5，查询和键都旋转 150°。两箭头间的夹角保持 60°，因此固定内容时点积仍为 0.5。](/math-for-llms/figures/positional-encoding.svg)](/math-for-llms/figures/positional-encoding.svg)
+
+左右两组位置同时增加 5，查询和键都旋转 150°。两箭头间的夹角保持 60°，因此固定内容时点积仍为 0.5。
+
+<MathLens lesson="positional-encoding" figure="positional-encoding" />
+
 ## 动手实验 · 同时平移查询和键的位置 {#lab}
 
 从头播放，比较位置对 (3, 1) 与 (8, 6)。把角频率改成其他值时，最后一条周期断言也要按新周期修改。

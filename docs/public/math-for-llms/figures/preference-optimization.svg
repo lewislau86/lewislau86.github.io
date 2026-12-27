@@ -1,33 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>固定偏好对，改变策略的相对几率</title>
-<rect x="0" y="0" width="660" height="330" rx="7" fill="#f8fafc"/>
-<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">固定偏好对，改变策略的相对几率</text>
-<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">策略几率</text>
-<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">相对倍数</text>
-<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">偏好概率</text>
-<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">DPO损失</text>
-<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.5</text>
-<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.25</text>
-<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.333</text>
-<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">1.099</text>
-<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1</text>
-<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.5</text>
-<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.414</text>
-<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.881</text>
-<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2</text>
-<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1.0</text>
-<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.500</text>
-<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.693</text>
-<rect x="15" y="225" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">4</text>
-<text x="250" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2.0</text>
-<text x="410" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.586</text>
-<text x="570" y="252" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.535</text>
-<rect x="15" y="269" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">8</text>
-<text x="250" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">4.0</text>
-<text x="410" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.667</text>
-<text x="570" y="296" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.405</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一对偏好样本，怎样进入训练？</title>
+<rect x="0" y="0" width="660" height="390" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">同一对偏好样本，怎样进入训练？</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,338.00 638.00,338.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="369.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">按箭头分阶段读：RLHF 先训练奖励模型，再固定它来更新策略。</text>
+<rect x="24" y="153" width="110" height="68" rx="8" fill="#ffedd5"/>
+<text x="79" y="180.65" font-size="19" text-anchor="middle" fill="#ac510b" font-weight="650">偏好对</text>
+<text x="79" y="206.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">甲胜乙</text>
+<polyline points="139.00,187.00 159.00,187.00 159.00,130.00 190.00,130.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="181.00,125.00 190.00,130.00 181.00,135.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="194.5" y="96" width="173" height="68" rx="8" fill="#cff4e9"/>
+<text x="281" y="123.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">训练奖励模型</text>
+<text x="281" y="149.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">胜答与负答</text>
+<text x="281" y="87.3" font-size="18" text-anchor="middle" fill="#172b42" font-weight="650">RLHF</text>
+<polyline points="372.00,130.00 438.00,130.00" fill="none" stroke="#485f77" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="429.00,125.00 438.00,130.00 429.00,135.00" fill="none" stroke="#485f77" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="443" y="96" width="190" height="68" rx="8" fill="#cff4e9"/>
+<text x="538" y="123.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">更新策略</text>
+<text x="538" y="149.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">采样新回答</text>
+<text x="534" y="188.6" font-size="16" text-anchor="middle" fill="#485f77" font-weight="500">固定奖励模型与参考策略</text>
+<polyline points="139.00,187.00 159.00,187.00 159.00,258.00 190.00,258.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="181.00,253.00 190.00,258.00 181.00,263.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="194.5" y="224" width="173" height="68" rx="8" fill="#e8eef5"/>
+<text x="281" y="251.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">策略与参考评分</text>
+<text x="281" y="277.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">同一对回答</text>
+<text x="281" y="215.3" font-size="18" text-anchor="middle" fill="#172b42" font-weight="650">DPO</text>
+<polyline points="372.00,258.00 438.00,258.00" fill="none" stroke="#485f77" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="429.00,253.00 438.00,258.00 429.00,263.00" fill="none" stroke="#485f77" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="443" y="224" width="190" height="68" rx="8" fill="#cff4e9"/>
+<text x="538" y="251.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">更新策略</text>
+<text x="538" y="277.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">计算几率比</text>
+<text x="534" y="316.6" font-size="16" text-anchor="middle" fill="#485f77" font-weight="500">固定参考策略</text>
 </svg>

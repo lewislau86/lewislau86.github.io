@@ -1,28 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 286" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>同一组权重使用不同截断范围</title>
-<rect x="0" y="0" width="660" height="286" rx="7" fill="#f8fafc"/>
-<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">同一组权重使用不同截断范围</text>
-<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">截断值</text>
-<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">量化步长</text>
-<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">小值均方误差</text>
-<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">总均方误差</text>
-<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.7</text>
-<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.10</text>
-<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.0000</text>
-<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">7.9380</text>
-<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2.1</text>
-<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.30</text>
-<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.0000</text>
-<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">4.8020</text>
-<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">4.2</text>
-<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.60</text>
-<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.0450</text>
-<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">1.6040</text>
-<rect x="15" y="225" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">7.0</text>
-<text x="250" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1.00</text>
-<text x="410" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.1250</text>
-<text x="570" y="252" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.1000</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 386" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一组权重，换一把刻度尺</title>
+<rect x="0" y="0" width="660" height="386" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">同一组权重，换一把刻度尺</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,334.00 638.00,334.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="365.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">两条数轴均放大原点附近。右侧单独跟踪离群值 7。</text>
+<text x="208" y="101.3" font-size="18" text-anchor="middle" fill="#2459c4" font-weight="650">范围 ±7    步长 1</text>
+<polyline points="39.00,158.00 407.00,158.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="43.00,152.00 43.00,165.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="43" y="186.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">-1</text>
+<polyline points="223.00,152.00 223.00,165.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="223" y="186.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">0</text>
+<polyline points="403.00,152.00 403.00,165.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="403" y="186.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">1</text>
+<circle cx="115" cy="121" r="4" stroke="#2459c4" stroke-width="2" fill="#2459c4"/>
+<polyline points="115.00,127.00 43.00,155.00" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="53.20,156.40 43.00,155.00 49.58,147.08" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="169" cy="121" r="4" stroke="#2459c4" stroke-width="2" fill="#2459c4"/>
+<polyline points="169.00,127.00 223.00,155.00" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="217.31,146.42 223.00,155.00 212.71,155.30" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="277" cy="121" r="4" stroke="#2459c4" stroke-width="2" fill="#2459c4"/>
+<polyline points="277.00,127.00 223.00,155.00" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="233.29,155.30 223.00,155.00 228.69,146.42" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="331" cy="121" r="4" stroke="#2459c4" stroke-width="2" fill="#2459c4"/>
+<polyline points="331.00,127.00 403.00,155.00" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="396.42,147.08 403.00,155.00 392.80,156.40" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="454.5" y="107" width="163" height="68" rx="8" fill="#e8eef5"/>
+<text x="536" y="134.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">7 → 7</text>
+<text x="536" y="160.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">保留原值</text>
+<text x="208" y="229.3" font-size="18" text-anchor="middle" fill="#0f766e" font-weight="650">范围 ±0.7    步长 0.1</text>
+<polyline points="39.00,286.00 407.00,286.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="97.00,280.00 97.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="97" y="314.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">-0.7</text>
+<polyline points="115.00,280.00 115.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="133.00,280.00 133.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="151.00,280.00 151.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="169.00,280.00 169.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="187.00,280.00 187.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="205.00,280.00 205.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="223.00,280.00 223.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="223" y="314.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">0</text>
+<polyline points="241.00,280.00 241.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="259.00,280.00 259.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="277.00,280.00 277.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="295.00,280.00 295.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="313.00,280.00 313.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="331.00,280.00 331.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="349.00,280.00 349.00,293.00" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="349" y="314.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">0.7</text>
+<circle cx="115" cy="249" r="4" stroke="#0f766e" stroke-width="2" fill="#0f766e"/>
+<polyline points="115.00,255.00 115.00,283.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="120.00,274.00 115.00,283.00 110.00,274.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="169" cy="249" r="4" stroke="#0f766e" stroke-width="2" fill="#0f766e"/>
+<polyline points="169.00,255.00 169.00,283.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="174.00,274.00 169.00,283.00 164.00,274.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="277" cy="249" r="4" stroke="#0f766e" stroke-width="2" fill="#0f766e"/>
+<polyline points="277.00,255.00 277.00,283.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="282.00,274.00 277.00,283.00 272.00,274.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="331" cy="249" r="4" stroke="#0f766e" stroke-width="2" fill="#0f766e"/>
+<polyline points="331.00,255.00 331.00,283.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="336.00,274.00 331.00,283.00 326.00,274.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="454.5" y="235" width="163" height="68" rx="8" fill="#ffedd5"/>
+<text x="536" y="262.65" font-size="19" text-anchor="middle" fill="#ac510b" font-weight="650">7 → 0.7</text>
+<text x="536" y="288.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">被截断</text>
 </svg>

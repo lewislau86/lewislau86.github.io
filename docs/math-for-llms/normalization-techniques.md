@@ -80,6 +80,10 @@ $$
 
 当 $c$ 越来越大，分母也在增长，整个比值趋向 $-1/\sqrt2$。只跟踪均值会漏掉这次回升。
 
+[![先定位左上角，再看参与它的统计量计算的全部同色格。修改丙的第一项 c 会进入 BatchNorm 的第一列，LayerNorm 则只读取甲的整行。](/math-for-llms/figures/normalization-techniques-intuition.svg)](/math-for-llms/figures/normalization-techniques-intuition.svg)
+
+先定位左上角，再看参与它的统计量计算的全部同色格。修改丙的第一项 c 会进入 BatchNorm 的第一列，LayerNorm 则只读取甲的整行。
+
 ## 2. 同一层切到推理模式后读什么？ {#running}
 
 假设用第一列 $(1,3,5)$ 做一次校准，记录均值 3 和总体方差 $8/3$。部署时固定这两个数。把丙换成 $-9$，同一个输入 1 会得到两种输出。

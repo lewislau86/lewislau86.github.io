@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 390" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>走一样远，在哪个方向降得最多？</title>
+<rect x="0" y="0" width="660" height="390" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">走一样远，在哪个方向降得最多？</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,338.00 638.00,338.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="369.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">平行斜线是等高线。箭头长度都代表 0.1，右侧读数为移动后的损失。</text>
+<polyline points="23.00,82.00 139.00,314.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="71.00,82.00 187.00,314.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="119.00,82.00 235.00,314.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="167.00,82.00 283.00,314.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="215.00,82.00 331.00,314.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="177" cy="198" r="104" stroke="#cbd5e1" stroke-width="2" fill="none"/>
+<polyline points="177.00,198.00 177.00,94.00" fill="none" stroke="#485f77" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="172.00,103.00 177.00,94.00 182.00,103.00" fill="none" stroke="#485f77" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="442" y="111.3" font-size="18" text-anchor="middle" fill="#485f77" font-weight="650">只动偏置</text>
+<text x="564" y="111.3" font-size="18" text-anchor="middle" fill="#485f77" font-weight="650">0.2873</text>
+<polyline points="177.00,198.00 281.00,198.00" fill="none" stroke="#485f77" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="272.00,193.00 281.00,198.00 272.00,203.00" fill="none" stroke="#485f77" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="442" y="157.3" font-size="18" text-anchor="middle" fill="#485f77" font-weight="650">只动权重</text>
+<text x="564" y="157.3" font-size="18" text-anchor="middle" fill="#485f77" font-weight="650">0.2633</text>
+<polyline points="177.00,198.00 223.51,291.02" fill="none" stroke="#2459c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="223.96,280.73 223.51,291.02 215.01,285.21" fill="none" stroke="#2459c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="442" y="203.3" font-size="18" text-anchor="middle" fill="#2459c4" font-weight="650">沿等高线</text>
+<text x="564" y="203.3" font-size="18" text-anchor="middle" fill="#2459c4" font-weight="650">0.3133</text>
+<polyline points="177.00,198.00 83.98,244.51" fill="none" stroke="#ac510b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="94.27,244.96 83.98,244.51 89.79,236.01" fill="none" stroke="#ac510b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="442" y="249.3" font-size="18" text-anchor="middle" fill="#ac510b" font-weight="650">最陡上升</text>
+<text x="564" y="249.3" font-size="18" text-anchor="middle" fill="#ac510b" font-weight="650">0.3785</text>
+<polyline points="177.00,198.00 270.02,151.49" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="259.73,151.04 270.02,151.49 264.21,159.99" fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="442" y="295.3" font-size="18" text-anchor="middle" fill="#0f766e" font-weight="650">最陡下降</text>
+<text x="564" y="295.3" font-size="18" text-anchor="middle" fill="#0f766e" font-weight="650">0.2579</text>
+<polyline points="191.00,191.00 198.00,205.00 184.00,212.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

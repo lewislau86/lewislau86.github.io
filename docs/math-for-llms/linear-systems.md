@@ -137,6 +137,10 @@ $$
 
 本例 $Ah$ 的前两项就是 $h$ 的两个分量。只要 $h\ne0$，平方和严格增加。因此刚才的答案还是唯一最优解。
 
+[![蓝色平面表示所有可达预测，垂足是最小二乘预测。绿色残差垂直于平面，故沿任何可达方向移动都无法继续减小误差平方。](/math-for-llms/figures/linear-systems-intuition.svg)](/math-for-llms/figures/linear-systems-intuition.svg)
+
+蓝色平面表示所有可达预测，垂足是最小二乘预测。绿色残差垂直于平面，故沿任何可达方向移动都无法继续减小误差平方。
+
 ## 5. 不知道答案时，怎样算出它？ {#normal}
 
 把「残差与每一列垂直」写成 $A^\top(b-Ax_*)=0$，整理得到正规方程（normal equations）：

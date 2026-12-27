@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 393" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>四点 FFT，一次旋转供两个输出使用</title>
+<rect x="0" y="0" width="660" height="393" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">四点 FFT，一次旋转供两个输出使用</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,341.00 638.00,341.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="372.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">先分偶数和奇数下标。每只蝶形的上路相加，下路相减。</text>
+<text x="47" y="132.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">k = 0</text>
+<rect x="94" y="73" width="130" height="44" rx="8" fill="#e1ecff"/>
+<text x="159" y="101.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">偶路  0</text>
+<polyline points="230.00,95.00 266.00,95.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="257.00,90.00 266.00,95.00 257.00,100.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="274" y="73" width="110" height="44" rx="8" fill="#e1ecff"/>
+<text x="329" y="101.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">0</text>
+<polyline points="388.00,95.00 485.00,95.00" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="388.00,95.00 485.00,159.00" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="501" y="102.35" font-size="21" text-anchor="middle" fill="#172b42" font-weight="650">+</text>
+<rect x="522.5" y="73" width="109" height="44" rx="8" fill="#e8eef5"/>
+<text x="577" y="101.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">X[0] = 1</text>
+<rect x="94" y="137" width="130" height="44" rx="8" fill="#cff4e9"/>
+<text x="159" y="165.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">奇路  1</text>
+<polyline points="230.00,159.00 266.00,159.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="257.00,154.00 266.00,159.00 257.00,164.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="274" y="137" width="110" height="44" rx="8" fill="#cff4e9"/>
+<text x="329" y="165.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">× 1</text>
+<polyline points="388.00,159.00 485.00,159.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="388.00,159.00 485.00,95.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="501" y="166.35" font-size="21" text-anchor="middle" fill="#172b42" font-weight="650">−</text>
+<rect x="522.5" y="137" width="109" height="44" rx="8" fill="#e8eef5"/>
+<text x="577" y="165.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">X[2] = -1</text>
+<text x="47" y="265.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">k = 1</text>
+<rect x="94" y="206" width="130" height="44" rx="8" fill="#e1ecff"/>
+<text x="159" y="234.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">偶路  0</text>
+<polyline points="230.00,228.00 266.00,228.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="257.00,223.00 266.00,228.00 257.00,233.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="274" y="206" width="110" height="44" rx="8" fill="#e1ecff"/>
+<text x="329" y="234.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">0</text>
+<polyline points="388.00,228.00 485.00,228.00" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="388.00,228.00 485.00,292.00" fill="none" stroke="#2459c4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="501" y="235.35" font-size="21" text-anchor="middle" fill="#172b42" font-weight="650">+</text>
+<rect x="522.5" y="206" width="109" height="44" rx="8" fill="#e8eef5"/>
+<text x="577" y="234.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">X[1] = −i</text>
+<rect x="94" y="270" width="130" height="44" rx="8" fill="#cff4e9"/>
+<text x="159" y="298.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">奇路  1</text>
+<polyline points="230.00,292.00 266.00,292.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="257.00,287.00 266.00,292.00 257.00,297.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="274" y="270" width="110" height="44" rx="8" fill="#cff4e9"/>
+<text x="329" y="298.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">× (−i)</text>
+<polyline points="388.00,292.00 485.00,292.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="388.00,292.00 485.00,228.00" fill="none" stroke="#0f766e" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="501" y="299.35" font-size="21" text-anchor="middle" fill="#172b42" font-weight="650">−</text>
+<rect x="522.5" y="270" width="109" height="44" rx="8" fill="#e8eef5"/>
+<text x="577" y="298.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">X[3] = i</text>
+</svg>

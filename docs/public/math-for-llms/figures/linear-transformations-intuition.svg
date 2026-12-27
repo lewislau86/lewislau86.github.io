@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 370" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>矩阵的两列决定两根新轴</title>
+<rect x="0" y="0" width="660" height="370" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">矩阵的两列决定两根新轴</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,318.00 638.00,318.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="349.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">蓝色箭头跟随第一列，绿色跟随第二列。网格交点也随两根轴一起移动。</text>
+<polyline points="119.00,247.00 119.00,145.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="119.00,247.00 221.00,247.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="144.50,247.00 144.50,145.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="119.00,221.50 221.00,221.50" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.00,247.00 170.00,145.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="119.00,196.00 221.00,196.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="195.50,247.00 195.50,145.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="119.00,170.50 221.00,170.50" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="221.00,247.00 221.00,145.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="119.00,145.00 221.00,145.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.00,196.00 221.00,196.00" fill="none" stroke="#2459c4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="212.00,191.00 221.00,196.00 212.00,201.00" fill="none" stroke="#2459c4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="170.00,196.00 170.00,145.00" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="165.00,154.00 170.00,145.00 175.00,154.00" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="170" y="296.3" font-size="18" text-anchor="middle" fill="#172b42" font-weight="650">标准基</text>
+<polyline points="388.00,196.00 490.00,298.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="388.00,196.00 490.00,94.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="413.50,170.50 515.50,272.50" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="413.50,221.50 515.50,119.50" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="439.00,145.00 541.00,247.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="439.00,247.00 541.00,145.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="464.50,119.50 566.50,221.50" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="464.50,272.50 566.50,170.50" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="490.00,94.00 592.00,196.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="490.00,298.00 592.00,196.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="490.00,196.00 541.00,145.00" fill="none" stroke="#2459c4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="531.10,147.83 541.00,145.00 538.17,154.90" fill="none" stroke="#2459c4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="490.00,196.00 541.00,247.00" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="538.17,237.10 541.00,247.00 531.10,244.17" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="490" y="92.3" font-size="18" text-anchor="middle" fill="#172b42" font-weight="650">矩阵 P</text>
+<polyline points="278.00,196.00 360.00,196.00" fill="none" stroke="#485f77" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="351.00,191.00 360.00,196.00 351.00,201.00" fill="none" stroke="#485f77" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -83,6 +83,12 @@ $$
 
 <MathSteps lesson="gradient-descent" title="逐步看纵向误差换边">把进度退到第 1 步，再连续走两步。先只看纵向误差的符号，再对照最右边的损失。</MathSteps>
 
+[![从左下方的共同起点沿折线追踪。右图虽反复越过目标，误差幅度仍递减；两幅图保持相同坐标尺度。](/math-for-llms/figures/gradient-descent-intuition.svg)](/math-for-llms/figures/gradient-descent-intuition.svg)
+
+从左下方的共同起点沿折线追踪。右图虽反复越过目标，误差幅度仍递减；两幅图保持相同坐标尺度。
+
+<MathLens lesson="gradient-descent" figure="gradient-descent-intuition" />
+
 ## 3. 不知道最优点时怎样保证下降？ {#descent}
 
 如果梯度是 $L$-利普希茨连续的，沿位移积分可得[光滑性上界](./convex-optimization.md#curvature)。代入 $d=-\eta g$ 得到下降引理的直接推论

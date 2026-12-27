@@ -1,0 +1,278 @@
+{
+  "linear-models": {
+    "section": 1,
+    "figure": "linear-models",
+    "replace": true,
+    "caption": "先看黑色观测点，再看橙色残差。中间一天的正残差抵消两端的负残差，虚线延伸到明天给出 8。"
+  },
+  "neural-networks": {
+    "section": 2,
+    "figure": "neural-networks",
+    "replace": true,
+    "caption": "左边四个点按输入之和折到右边的横轴：两个异或为 1 的点落在峰顶，另外两个落在两端。"
+  },
+  "probabilistic-models": {
+    "section": 1,
+    "figure": "probabilistic-models",
+    "replace": true,
+    "caption": "先按颜色数来源，再只数深色的命中文档。后验的分母是 8 + 18 = 26，浅色未命中格不进入这次条件概率。"
+  },
+  "rnn-and-lstm": {
+    "section": 3,
+    "figure": "rnn-and-lstm",
+    "replace": true,
+    "caption": "沿每一排从左往右看信号缩小。上排是导数上界，下排是在固定遗忘门且没有新写入时的状态保留量，二者的定义不同。"
+  },
+  "transformer-architecture": {
+    "section": 3,
+    "figure": "transformer-architecture",
+    "replace": true,
+    "caption": "先沿蓝色残差流走，再读归一化后的绿色支路。每次相加前两路都回到 T × 512；注意力头拼接后还经过输出投影。"
+  },
+  "reinforcement-learning": {
+    "section": 3,
+    "figure": "reinforcement-learning",
+    "replace": true,
+    "caption": "先沿上排向右读奖励，再沿下排向左读价值回传。终点前先得到 3，起点到第三轮才得到 2.43，超过立即结束的 2。"
+  },
+  "generative-models": {
+    "section": 1,
+    "figure": "generative-models",
+    "replace": true,
+    "caption": "每个叶子的数值等于沿路两条边相乘。末尾为 A 的两条绿色路径概率相加，得到最后一个符号为 A 的边缘概率。"
+  },
+  "convolutional-networks": {
+    "section": 1,
+    "figure": "convolutional-networks",
+    "replace": true,
+    "caption": "每行向右移动一个窗口，但核的顺序始终是 −1、0、+1。将这一行高亮位置的输入乘权重相加，就得到最右侧的响应。"
+  },
+  "tokenization": {
+    "section": 3,
+    "figure": "tokenization",
+    "replace": true,
+    "caption": "上下括号都命中了 aa，但共用了中间的 a。按从左到右、不重叠的规则处理时，这轮实际只合并一次。"
+  },
+  "embedding-space": {
+    "section": 2,
+    "figure": "embedding-space",
+    "replace": true,
+    "caption": "两支绿色向量方向相同，因此余弦相同。放大后水平投影变长，点积增加；橙色虚线表示的欧氏距离也随之改变。"
+  },
+  "attention": {
+    "section": 7,
+    "figure": "attention-intuition",
+    "replace": false,
+    "caption": "从上往下读：旧块最大值小于新分数，因此旧分母和旧分子都要先重缩放，再加上新键的贡献，最后相除。"
+  },
+  "positional-encoding": {
+    "section": 2,
+    "figure": "positional-encoding",
+    "replace": true,
+    "caption": "左右两组位置同时增加 5，查询和键都旋转 150°。两箭头间的夹角保持 60°，因此固定内容时点积仍为 0.5。"
+  },
+  "language-model-probability": {
+    "section": 3,
+    "figure": "language-model-probability",
+    "replace": true,
+    "caption": "条段长度表示目标词元的负对数概率。先相加得到 7 bit，再除以四得到 1.75 bit，最后用 2 的幂换成困惑度。"
+  },
+  "training-at-scale": {
+    "section": 1,
+    "figure": "training-at-scale",
+    "replace": true,
+    "caption": "同一列小格表示同时计算的各张卡；横向表示依次累积的微批。两排都在处理完 64 条序列后同步梯度并更新一次。"
+  },
+  "fine-tuning": {
+    "section": 2,
+    "figure": "fine-tuning",
+    "replace": true,
+    "caption": "先看冻结的 W 路径，再看 512 → 8 → 768 的增量路径。两路输出相加；B 零初始化时，第一步 A 的梯度为零，B 的梯度可能非零。"
+  },
+  "scaling-laws": {
+    "section": 2,
+    "figure": "scaling-laws",
+    "replace": true,
+    "caption": "沿横轴增加参数，参数项下降、数据项上升。总损失还加了固定下限 1；当前预算和玩具公式下，最低点在参数 16、数据 4。"
+  },
+  "efficient-inference": {
+    "section": 3,
+    "figure": "efficient-inference",
+    "replace": true,
+    "caption": "上下对应同一批 32 个查询头。绿色每一段是一组共享 KV，头数从 32 减到 8、1 时，按本节配置计算的缓存也同比缩小。"
+  },
+  "expert-routing": {
+    "section": 2,
+    "figure": "expert-routing",
+    "replace": true,
+    "caption": "先看虚线左侧的接收名额，再看右侧橙色词元。专家 0 有三个溢出，而其他专家仍有三个空位；总容量相等并不保证局部可用。"
+  },
+  "quantization-and-distillation": {
+    "section": 2,
+    "figure": "quantization-and-distillation",
+    "replace": true,
+    "caption": "两条轴都放大原点附近，以便看清小权重的舍入。下轴步长更细，但右侧的离群值 7 已被截断到 0.7。"
+  },
+  "retrieval-and-rag": {
+    "section": 2,
+    "figure": "retrieval-and-rag",
+    "replace": true,
+    "caption": "两排总长都代表 100 个词元。只把实际装入上下文的绿色证据计入覆盖率，检索到但装不下的 B 不计入第一排。"
+  },
+  "serving-tradeoffs": {
+    "section": 1,
+    "figure": "serving-tradeoffs",
+    "replace": true,
+    "caption": "沿横轴读到达、橙色等待、绿色服务和结束。再竖直看同一时刻有几份请求在途，就能核对下面阶梯曲线的高度与面积。"
+  },
+  "instruction-tuning": {
+    "section": 3,
+    "figure": "instruction-tuning",
+    "replace": true,
+    "caption": "把每种颜色的宽度加起来。按词元平均时长回答更重；按回答平均时每份回答各占三分之一，回答内部再由有效词元均分。"
+  },
+  "preference-optimization": {
+    "section": 3,
+    "figure": "preference-optimization",
+    "replace": true,
+    "caption": "上路按阶段先训练奖励模型，随后固定奖励模型和参考策略，用新采样更新策略。下路直接用同一偏好对计算策略相对固定参考的几率变化。"
+  },
+  "safety-evaluations": {
+    "section": 3,
+    "figure": "safety-evaluations",
+    "replace": true,
+    "caption": "沿曲线读独立样本量增加时零失败的单侧置信上限。299 次零失败才将本例的 95% 上限压到 1% 以下；这不表示真实风险为零。"
+  },
+  "policy-and-guardrails": {
+    "section": 3,
+    "figure": "policy-and-guardrails",
+    "replace": true,
+    "caption": "圆内写真实应采取的处理方式，虚线右侧会被系统拦截。比较两排中的 0.35 和 0.45，就能看到阈值下移怎样交换漏拦与误拦。"
+  },
+  "human-review-and-monitoring": {
+    "section": 2,
+    "figure": "human-review-and-monitoring",
+    "replace": true,
+    "caption": "颜色表示两个人群，条段宽度表示合并时使用的权重。相同组内错误率，按抽检占比合并是 11%，按总体占比回推是 3.8%。"
+  },
+  "nash-equilibria": {
+    "section": 2,
+    "figure": "nash-equilibria",
+    "replace": true,
+    "caption": "从同选的格子沿箭头走，只让一方改变行动。AB 和 BA 都没有继续提高个人收益的单方出口，因此是本例的纯策略均衡。"
+  },
+  "minimax-theorem": {
+    "section": 2,
+    "figure": "minimax-theorem",
+    "replace": true,
+    "caption": "细线分别是对方选两列时的收益，绿色粗线逐点取较低者。保底收益最高处在 p = 1/3，两列都给出 2。"
+  },
+  "multi-agent-systems": {
+    "section": 2,
+    "figure": "multi-agent-systems",
+    "replace": true,
+    "caption": "按列对照两排。同步更新总是读取旧动作，导致 AA、BB 来回切换；轮流更新时，乙读到甲的新动作，分工在 BA 稳定下来。"
+  },
+  "adversarial-game-theory": {
+    "section": 3,
+    "figure": "adversarial-game-theory",
+    "replace": true,
+    "caption": "绿色粗线逐点取两类损失中较大者，最低点在 p = 2/3。灰色虚线按历史频率加权，所回答的是另一种平均风险问题。"
+  },
+  "manifolds": {
+    "section": 1,
+    "figure": "manifolds",
+    "replace": true,
+    "caption": "左边两点具有相同的前两个坐标，投影后落在右边同一点。选择北半球坐标图才可确定取正根；赤道需要换一张局部坐标图。"
+  },
+  "riemannian-geometry": {
+    "section": 2,
+    "figure": "riemannian-geometry",
+    "replace": true,
+    "caption": "两段纬圈弧对应相同的经度差。北纬 60° 的纬圈半径减半，沿纬圈的路径长度也减半；这里测量的是指定路径。"
+  },
+  "geodesics": {
+    "section": 3,
+    "figure": "geodesics",
+    "replace": true,
+    "caption": "橙点沿弦等距，蓝点把弦上点归一化，绿点沿圆弧等角度前进。先比较第一步的 10.893° 与 20°，再看相同的中点。"
+  },
+  "optimization-on-manifolds": {
+    "section": 3,
+    "figure": "optimization-on-manifolds",
+    "replace": true,
+    "caption": "左图先沿切线到 (0.5, 1)，再沿半径归一化。右图把下一步的普通下降方向分成切向与法向，只保留绿色切向部分。"
+  },
+  "number-systems": {
+    "section": 3,
+    "figure": "number-systems-intuition",
+    "replace": false,
+    "caption": "先找相邻刻度的中点，再定位 1.001。它尚未跨过半格，写回 BF16 后仍为 1，下一次加法又从 1 开始。"
+  },
+  "index-notation": {
+    "section": 4,
+    "figure": "index-notation-intuition",
+    "replace": false,
+    "caption": "每排高亮左矩阵的一行和右矩阵的一列。沿相同颜色相乘求和得到高亮输出格；上下两次收缩消去的轴分别是 d 和 j。"
+  },
+  "linear-systems": {
+    "section": 4,
+    "figure": "linear-systems-intuition",
+    "replace": false,
+    "caption": "蓝色平面表示所有可达预测，垂足是最小二乘预测。绿色残差垂直于平面，故沿任何可达方向移动都无法继续减小误差平方。"
+  },
+  "svd": {
+    "section": 4,
+    "figure": "svd-intuition",
+    "replace": false,
+    "caption": "右图只保留长轴，短轴被压到零。橙点跟踪输入 (1, −1)：完整映射仍有非零输出，秩一近似却把它完全消去。"
+  },
+  "linear-transformations": {
+    "section": 2,
+    "figure": "linear-transformations-intuition",
+    "replace": false,
+    "caption": "蓝、绿箭头分别是矩阵的两列。右图把标准基与网格一起变换，格点的新位置由两列的线性组合确定。"
+  },
+  "partial-derivatives": {
+    "section": 3,
+    "figure": "partial-derivatives-intuition",
+    "replace": false,
+    "caption": "所有箭头代表同样长度的参数步。沿等高线走损失不变，垂直于等高线的负梯度方向给出本例最小的新损失。"
+  },
+  "jacobian-and-hessian": {
+    "section": 5,
+    "figure": "jacobian-and-hessian-intuition",
+    "replace": false,
+    "caption": "两个截面都通过同一点，并以单位方向衡量距离。左边沿等高线，曲率为零；右边弯曲，实线偏离起点切线。"
+  },
+  "markov-chains": {
+    "section": 1,
+    "figure": "markov-chains-intuition",
+    "replace": false,
+    "caption": "从同一个状态沿出边读下一步概率，自环表示重复当前词元。每个起点的两条出边概率相加都是 1。"
+  },
+  "gradient-descent": {
+    "section": 2,
+    "figure": "gradient-descent-intuition",
+    "replace": false,
+    "caption": "从左下方的共同起点沿折线追踪。右图虽反复越过目标，误差幅度仍递减；两幅图保持相同坐标尺度。"
+  },
+  "optimization-landscape": {
+    "section": 2,
+    "figure": "optimization-landscape-intuition",
+    "replace": false,
+    "caption": "先看坐标轴，再看两条斜线。坐标轴上损失不变，沿 v = u 可到零损失曲线，沿 v = −u 则损失增大。"
+  },
+  "normalization-techniques": {
+    "section": 1,
+    "figure": "normalization-techniques-intuition",
+    "replace": false,
+    "caption": "先定位左上角，再看参与它的统计量计算的全部同色格。修改丙的第一项 c 会进入 BatchNorm 的第一列，LayerNorm 则只读取甲的整行。"
+  },
+  "dft-and-fft": {
+    "section": 3,
+    "figure": "dft-and-fft-intuition",
+    "replace": false,
+    "caption": "每只蝶形都将同一个旋转后的奇路值分别加、减到偶路。上下两个输出因此共用一次旋转因子的乘法。"
+  }
+}

@@ -1,23 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 242" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>逐个放开可见的键</title>
-<rect x="0" y="0" width="660" height="242" rx="7" fill="#f8fafc"/>
-<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">逐个放开可见的键</text>
-<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">可见位置</text>
-<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">当前分数</text>
-<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">归一化分母</text>
-<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">加权输出</text>
-<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1</text>
-<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.000</text>
-<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1.000</text>
-<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">2.000</text>
-<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2</text>
-<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1.414</text>
-<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1.243</text>
-<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">3.609</text>
-<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">3</text>
-<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2.828</text>
-<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1.302</text>
-<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">8.517</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 413" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>解码器里，两次相加都要对齐宽度</title>
+<rect x="0" y="0" width="660" height="413" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">解码器里，两次相加都要对齐宽度</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,361.00 638.00,361.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="392.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">每行代表一个子层。蓝色主路保持宽度，绿色支路先变换再相加。</text>
+<rect x="27" y="83" width="124" height="44" rx="8" fill="#e1ecff"/>
+<text x="89" y="111.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">输入 X</text>
+<polyline points="155.00,105.00 456.00,105.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="447.00,100.00 456.00,105.00 447.00,110.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="316" y="93.95" font-size="17" text-anchor="middle" fill="#2459c4" font-weight="500">T × 512</text>
+<polyline points="183.00,105.00 183.00,180.00 228.00,180.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="219.00,175.00 228.00,180.00 219.00,185.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="145" y="166.6" font-size="16" text-anchor="middle" fill="#0f766e" font-weight="500">层归一化</text>
+<rect x="235" y="146" width="198" height="68" rx="8" fill="#cff4e9"/>
+<text x="334" y="173.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">多头拼接与输出投影</text>
+<text x="334" y="199.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">8 × 64 → 512</text>
+<polyline points="437.00,180.00 480.00,180.00 480.00,130.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="475.00,139.00 480.00,130.00 485.00,139.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="480" cy="105" r="19" stroke="#2459c4" stroke-width="2" fill="white"/>
+<text x="480" y="113.4" font-size="24" text-anchor="middle" fill="#2459c4" font-weight="650">+</text>
+<polyline points="505.00,105.00 551.00,105.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="542.00,100.00 551.00,105.00 542.00,110.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="559" y="83" width="74" height="44" rx="8" fill="#e1ecff"/>
+<text x="596" y="111.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">Y</text>
+<rect x="27" y="230" width="124" height="44" rx="8" fill="#e1ecff"/>
+<text x="89" y="258.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">中间量 Y</text>
+<polyline points="155.00,252.00 456.00,252.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="447.00,247.00 456.00,252.00 447.00,257.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="316" y="240.95" font-size="17" text-anchor="middle" fill="#2459c4" font-weight="500">T × 512</text>
+<polyline points="183.00,252.00 183.00,327.00 228.00,327.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="219.00,322.00 228.00,327.00 219.00,332.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="145" y="313.6" font-size="16" text-anchor="middle" fill="#0f766e" font-weight="500">层归一化</text>
+<rect x="235" y="293" width="198" height="68" rx="8" fill="#cff4e9"/>
+<text x="334" y="320.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">逐位置前馈层</text>
+<text x="334" y="346.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">512 → 2048 → 512</text>
+<polyline points="437.00,327.00 480.00,327.00 480.00,277.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="475.00,286.00 480.00,277.00 485.00,286.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="480" cy="252" r="19" stroke="#2459c4" stroke-width="2" fill="white"/>
+<text x="480" y="260.4" font-size="24" text-anchor="middle" fill="#2459c4" font-weight="650">+</text>
+<polyline points="505.00,252.00 551.00,252.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="542.00,247.00 551.00,252.00 542.00,257.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="559" y="230" width="74" height="44" rx="8" fill="#e1ecff"/>
+<text x="596" y="258.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">Z</text>
 </svg>

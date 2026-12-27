@@ -41,6 +41,7 @@ export default {
     app.component('GgufMap', GgufMap)
     app.component('MathMap', defineAsyncComponent(() => import('./components/MathMap.vue')))
     app.component('MathExperiment', defineAsyncComponent(() => import('./components/MathExperiment.vue')))
+    app.component('MathLens', defineAsyncComponent(() => import('./components/MathLens.vue')))
     app.component('MathSteps', defineAsyncComponent(() => import('./components/MathSteps.vue')))
     app.component('TinyLLMMap', TinyLLMMap)
     app.component('ThinkingActingMap', ThinkingActingMap)

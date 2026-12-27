@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 314" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>从当前词元出发，下一步去哪儿？</title>
+<rect x="0" y="0" width="660" height="314" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">从当前词元出发，下一步去哪儿？</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,262.00 638.00,262.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="293.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">离开同一个圆的两条箭头概率相加等于 1。绕回自己的箭头表示重复。</text>
+<circle cx="208" cy="163" r="37" stroke="#2459c4" stroke-width="2" fill="#e1ecff"/>
+<text x="208" y="170.7" font-size="22" text-anchor="middle" fill="#2459c4" font-weight="650">甲</text>
+<polyline points="178.00,141.00 119.00,105.00 84.00,163.00 119.00,221.00 178.00,185.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="167.71,185.42 178.00,185.00 172.92,193.96" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="248.00,143.00 410.00,143.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="401.00,138.00 410.00,143.00 401.00,148.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="122" y="168.95" font-size="17" text-anchor="middle" fill="#2459c4" font-weight="500">0.8</text>
+<text x="330" y="127.3" font-size="18" text-anchor="middle" fill="#2459c4" font-weight="650">0.2</text>
+<circle cx="452" cy="163" r="37" stroke="#0f766e" stroke-width="2" fill="#cff4e9"/>
+<text x="452" y="170.7" font-size="22" text-anchor="middle" fill="#0f766e" font-weight="650">乙</text>
+<polyline points="482.00,141.00 541.00,105.00 576.00,163.00 541.00,221.00 482.00,185.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="487.08,193.96 482.00,185.00 492.29,185.42" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="412.00,183.00 250.00,183.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="259.00,188.00 250.00,183.00 259.00,178.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="538" y="168.95" font-size="17" text-anchor="middle" fill="#0f766e" font-weight="500">0.7</text>
+<text x="330" y="211.3" font-size="18" text-anchor="middle" fill="#0f766e" font-weight="650">0.3</text>
+</svg>

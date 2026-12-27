@@ -1,23 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 242" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>按频次逐轮合并相邻符号</title>
-<rect x="0" y="0" width="660" height="242" rx="7" fill="#f8fafc"/>
-<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">按频次逐轮合并相邻符号</text>
-<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">轮次</text>
-<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">合并项</text>
-<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">命中次数</text>
-<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">总词元数</text>
-<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1</text>
-<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">a+b</text>
-<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">5</text>
-<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">7</text>
-<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2</text>
-<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">ab+ab</text>
-<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2</text>
-<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">5</text>
-<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">3</text>
-<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">a+c</text>
-<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1</text>
-<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">4</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 325" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一轮里，中间的 a 只能用一次</title>
+<rect x="0" y="0" width="660" height="325" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">同一轮里，中间的 a 只能用一次</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,273.00 638.00,273.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="304.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">上沿和下沿标出两次命中。左边先合并，右边就只剩一个 a。</text>
+<rect x="46" y="137" width="74" height="44" rx="8" fill="#e8eef5"/>
+<text x="83" y="165.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">a</text>
+<rect x="130" y="137" width="74" height="44" rx="8" fill="#e8eef5"/>
+<text x="167" y="165.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">a</text>
+<rect x="214" y="137" width="74" height="44" rx="8" fill="#e8eef5"/>
+<text x="251" y="165.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">a</text>
+<polyline points="48.00,125.00 48.00,110.00 202.00,110.00 202.00,125.00" fill="none" stroke="#2459c4" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="132.00,193.00 132.00,208.00 286.00,208.00 286.00,193.00" fill="none" stroke="#ac510b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="125" y="93.95" font-size="17" text-anchor="middle" fill="#2459c4" font-weight="500">下标 0、1</text>
+<text x="209" y="238.95" font-size="17" text-anchor="middle" fill="#ac510b" font-weight="500">下标 1、2</text>
+<polyline points="310.00,159.00 398.00,159.00" fill="none" stroke="#485f77" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="389.00,154.00 398.00,159.00 389.00,164.00" fill="none" stroke="#485f77" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="354" y="138.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">从左读</text>
+<rect x="415" y="137" width="100" height="44" rx="8" fill="#e1ecff"/>
+<text x="465" y="165.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">aa</text>
+<rect x="525" y="137" width="100" height="44" rx="8" fill="#cff4e9"/>
+<text x="575" y="165.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">a</text>
+<text x="520" y="218.3" font-size="18" text-anchor="middle" fill="#0f766e" font-weight="650">3 项变成 2 项</text>
 </svg>

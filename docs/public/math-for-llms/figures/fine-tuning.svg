@@ -1,33 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>固定输入，逐步增加适配器秩</title>
-<rect x="0" y="0" width="660" height="330" rx="7" fill="#f8fafc"/>
-<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">固定输入，逐步增加适配器秩</text>
-<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">秩</text>
-<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">可训练参数</text>
-<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">稠密参数</text>
-<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">占比</text>
-<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1</text>
-<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1280</text>
-<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">393216</text>
-<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.33%</text>
-<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">4</text>
-<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">5120</text>
-<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">393216</text>
-<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">1.30%</text>
-<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">8</text>
-<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">10240</text>
-<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">393216</text>
-<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">2.60%</text>
-<rect x="15" y="225" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">16</text>
-<text x="250" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">20480</text>
-<text x="410" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">393216</text>
-<text x="570" y="252" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">5.21%</text>
-<rect x="15" y="269" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">32</text>
-<text x="250" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">40960</text>
-<text x="410" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">393216</text>
-<text x="570" y="296" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">10.42%</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 388" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一个输入走两条路</title>
+<rect x="0" y="0" width="660" height="388" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">同一个输入走两条路</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,336.00 638.00,336.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="367.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">上路用冻结权重计算。下路先压缩再展开，只训练两个小矩阵。</text>
+<rect x="19" y="144" width="94" height="68" rx="8" fill="#e8eef5"/>
+<text x="66" y="171.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">输入 x</text>
+<text x="66" y="197.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">512 维</text>
+<polyline points="116.00,178.00 141.00,178.00 141.00,111.00 214.00,111.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="205.00,106.00 214.00,111.00 205.00,116.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="219.5" y="77" width="191" height="68" rx="8" fill="#e1ecff"/>
+<text x="315" y="104.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">W   冻结</text>
+<text x="315" y="130.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">768 × 512</text>
+<polyline points="415.00,111.00 514.00,111.00 514.00,153.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="519.00,144.00 514.00,153.00 509.00,144.00" fill="none" stroke="#2459c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="141.00,178.00 141.00,240.00 173.00,240.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="164.00,235.00 173.00,240.00 164.00,245.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="178" y="206" width="104" height="68" rx="8" fill="#cff4e9"/>
+<text x="230" y="233.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">A</text>
+<text x="230" y="259.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">512 → 8</text>
+<polyline points="286.00,240.00 323.00,240.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="314.00,235.00 323.00,240.00 314.00,245.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="328" y="206" width="104" height="68" rx="8" fill="#cff4e9"/>
+<text x="380" y="233.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">B</text>
+<text x="380" y="259.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">8 → 768</text>
+<polyline points="436.00,240.00 514.00,240.00 514.00,203.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="509.00,212.00 514.00,203.00 519.00,212.00" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="477" y="223.6" font-size="16" text-anchor="middle" fill="#0f766e" font-weight="500">× s</text>
+<circle cx="514" cy="178" r="20" stroke="#172b42" stroke-width="2" fill="white"/>
+<text x="514" y="186.4" font-size="24" text-anchor="middle" fill="#172b42" font-weight="650">+</text>
+<polyline points="540.00,178.00 567.00,178.00" fill="none" stroke="#485f77" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="558.00,173.00 567.00,178.00 558.00,183.00" fill="none" stroke="#485f77" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="605" y="184.3" font-size="18" text-anchor="middle" fill="#172b42" font-weight="650">768 维</text>
+<text x="330" y="312.95" font-size="17" text-anchor="middle" fill="#0f766e" font-weight="500">B 从零开始    首步 ∇A = 0    ∇B 可能非零    共 10,240 个可训练参数</text>
 </svg>

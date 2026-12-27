@@ -5,6 +5,7 @@ import io
 import json
 import re
 from pathlib import Path
+from math_diagrams import DRAW
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'docs/public/math-for-llms'
@@ -1817,6 +1818,8 @@ def coverage_variance(d):
 
 
 def main(check):
+    guides = json.loads((ROOT / 'scripts/math-figure-guides.json').read_text('utf8'))
+    assert set(guides) == set(DRAW), '配图登记与绘图函数不一致'
     for slug, title, draw in [('number-systems', '数系与数值表示', layout),
                               ('sets-and-logic', '集合与逻辑', mask_grid),
                               ('functions-and-mappings', '函数与映射', mapping),
@@ -1973,6 +1976,15 @@ def main(check):
                    ROOT / 'docs/math-for-llms/notebooks' / f'{slug}.md': preview(slug, title, nb),
                    PUBLIC / 'figures' / f'{slug}.svg': draw(env),
                    ROOT / 'scripts/data' / f'math-{slug}.json': dumps(env['frames'])}
+        if slug in guides:
+            guide = guides[slug]
+            figure = guide['figure']
+            outputs[PUBLIC / 'figures' / f'{figure}.svg'] = DRAW[slug](env).svg()
+            lesson = (ROOT / 'docs/math-for-llms' / f'{slug}.md').read_text('utf8')
+            assert f'/math-for-llms/figures/{figure}.svg' in lesson, f'{slug} 缺少正文配图'
+            assert guide['caption'] in lesson, f'{slug} 缺少读图说明'
+        if 'lens' in env:
+            outputs[ROOT / 'scripts/data' / f'math-lens-{slug}.json'] = json.dumps(env['lens'], ensure_ascii=False, allow_nan=False, separators=(',', ':')) + '\n'
         for path, content in outputs.items():
             if check:
                 if path.read_text('utf8') != content:

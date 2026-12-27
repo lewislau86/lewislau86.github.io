@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 324" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一个左上角，谁和它一起计算统计量？</title>
+<rect x="0" y="0" width="660" height="324" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">同一个左上角，谁和它一起计算统计量？</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,272.00 638.00,272.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="303.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">每行是一篇文档。修改丙的第一项 c，只会进入左图高亮的那组数。</text>
+<text x="171" y="105.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">训练时的 BatchNorm</text>
+<text x="39" y="153.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">甲</text>
+<rect x="54" y="126" width="58" height="44" rx="8" fill="#e1ecff"/>
+<text x="83" y="154.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">1</text>
+<rect x="117" y="126" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="146" y="154.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">2</text>
+<rect x="180" y="126" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="209" y="154.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">3</text>
+<rect x="243" y="126" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="272" y="154.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">6</text>
+<text x="39" y="199.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">乙</text>
+<rect x="54" y="172" width="58" height="44" rx="8" fill="#e1ecff"/>
+<text x="83" y="200.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">3</text>
+<rect x="117" y="172" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="146" y="200.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">4</text>
+<rect x="180" y="172" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="209" y="200.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">5</text>
+<rect x="243" y="172" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="272" y="200.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">8</text>
+<text x="39" y="245.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">丙</text>
+<rect x="54" y="218" width="58" height="44" rx="8" fill="#e1ecff"/>
+<text x="83" y="246.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">c</text>
+<rect x="117" y="218" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="146" y="246.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">6</text>
+<rect x="180" y="218" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="209" y="246.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">7</text>
+<rect x="243" y="218" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="272" y="246.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">10</text>
+<text x="488" y="105.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">LayerNorm</text>
+<text x="356" y="153.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">甲</text>
+<rect x="371" y="126" width="58" height="44" rx="8" fill="#cff4e9"/>
+<text x="400" y="154.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">1</text>
+<rect x="434" y="126" width="58" height="44" rx="8" fill="#cff4e9"/>
+<text x="463" y="154.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">2</text>
+<rect x="497" y="126" width="58" height="44" rx="8" fill="#cff4e9"/>
+<text x="526" y="154.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">3</text>
+<rect x="560" y="126" width="58" height="44" rx="8" fill="#cff4e9"/>
+<text x="589" y="154.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">6</text>
+<text x="356" y="199.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">乙</text>
+<rect x="371" y="172" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="400" y="200.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">3</text>
+<rect x="434" y="172" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="463" y="200.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">4</text>
+<rect x="497" y="172" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="526" y="200.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">5</text>
+<rect x="560" y="172" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="589" y="200.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">8</text>
+<text x="356" y="245.6" font-size="16" text-anchor="middle" fill="#172b42" font-weight="500">丙</text>
+<rect x="371" y="218" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="400" y="246.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">c</text>
+<rect x="434" y="218" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="463" y="246.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">6</text>
+<rect x="497" y="218" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="526" y="246.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">7</text>
+<rect x="560" y="218" width="58" height="44" rx="8" fill="#e8eef5"/>
+<text x="589" y="246.65" font-size="19" text-anchor="middle" fill="#485f77" font-weight="650">10</text>
+</svg>

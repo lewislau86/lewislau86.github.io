@@ -1,43 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 418" font-family="Inter,Segoe UI,Microsoft YaHei,sans-serif" role="img"><title>同一对端点的弦与大圆短弧</title>
-<rect x="0" y="0" width="660" height="418" rx="7" fill="#f8fafc"/>
-<text x="330" y="34" fill="#1e293b" font-size="21" font-weight="700" text-anchor="middle">同一对端点的弦与大圆短弧</text>
-<text x="90" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">进度</text>
-<text x="250" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">弦上模长</text>
-<text x="410" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">弦方向转角</text>
-<text x="570" y="78" fill="#475569" font-size="17" font-weight="600" text-anchor="middle">短弧转角</text>
-<rect x="15" y="93" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0/6</text>
-<text x="250" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1.00000</text>
-<text x="410" y="120" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.000</text>
-<text x="570" y="120" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">0.000</text>
-<rect x="15" y="137" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1/6</text>
-<text x="250" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.76376</text>
-<text x="410" y="164" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">10.893</text>
-<text x="570" y="164" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">20.000</text>
-<rect x="15" y="181" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">2/6</text>
-<text x="250" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.57735</text>
-<text x="410" y="208" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">30.000</text>
-<text x="570" y="208" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">40.000</text>
-<rect x="15" y="225" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">3/6</text>
-<text x="250" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.50000</text>
-<text x="410" y="252" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">60.000</text>
-<text x="570" y="252" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">60.000</text>
-<rect x="15" y="269" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">4/6</text>
-<text x="250" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.57735</text>
-<text x="410" y="296" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">90.000</text>
-<text x="570" y="296" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">80.000</text>
-<rect x="15" y="313" width="630" height="40" rx="7" fill="#f1f5f9"/>
-<text x="90" y="340" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">5/6</text>
-<text x="250" y="340" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">0.76376</text>
-<text x="410" y="340" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">109.107</text>
-<text x="570" y="340" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">100.000</text>
-<rect x="15" y="357" width="630" height="40" rx="7" fill="#eff6ff"/>
-<text x="90" y="384" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">6/6</text>
-<text x="250" y="384" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">1.00000</text>
-<text x="410" y="384" fill="#1e293b" font-size="18" font-weight="600" text-anchor="middle">120.000</text>
-<text x="570" y="384" fill="#0f766e" font-size="18" font-weight="600" text-anchor="middle">120.000</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 419" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同样六步，从弦走到圆弧上</title>
+<rect x="0" y="0" width="660" height="419" rx="9" fill="#f8fafc"/>
+<rect x="22" y="20" width="5" height="24" rx="2" fill="#0f766e"/>
+<text x="40" y="40.05" font-size="23" text-anchor="start" fill="#172b42" font-weight="650">同样六步，从弦走到圆弧上</text>
+<polyline points="22.00,62.00 638.00,62.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="22.00,367.00 638.00,367.00" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="398.95" font-size="17" text-anchor="middle" fill="#485f77" font-weight="500">橙点沿弦等距，蓝点按弦的方向归一化，绿点按等角度插值。</text>
+<polyline points="273.00,255.00 272.92,250.36 272.68,245.72 272.27,241.10 271.71,236.49 270.98,231.90 270.09,227.35 269.05,222.82 267.85,218.34 266.49,213.90 264.98,209.51 263.32,205.18 261.50,200.90 259.54,196.70 257.43,192.56 255.18,188.50 252.79,184.52 250.26,180.63 247.60,176.82 244.81,173.12 241.88,169.51 238.84,166.01 235.67,162.61 232.39,159.33 228.99,156.16 225.49,153.12 221.88,150.19 218.18,147.40 214.37,144.74 210.48,142.21 206.50,139.82 202.44,137.57 198.30,135.46 194.10,133.50 189.82,131.68 185.49,130.02 181.10,128.51 176.66,127.15 172.18,125.95 167.65,124.91 163.10,124.02 158.51,123.29 153.90,122.73 149.28,122.32 144.64,122.08 140.00,122.00 135.36,122.08 130.72,122.32 126.10,122.73 121.49,123.29 116.90,124.02 112.35,124.91 107.82,125.95 103.34,127.15 98.90,128.51 94.51,130.02 90.18,131.68 85.90,133.50 81.70,135.46 77.56,137.57 73.50,139.82" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140.00,255.00 273.00,255.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="140.00,255.00 73.50,139.82" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="273.00,255.00 73.50,139.82" fill="none" stroke="#ac510b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="273.00,255.00 273.00,255.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="273" cy="255" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="273" cy="255" r="5" stroke="#2459c4" stroke-width="2" fill="#2459c4"/>
+<polyline points="239.75,235.80 270.60,229.87" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="239.75" cy="235.804" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="270.604" cy="229.866" r="5" stroke="#2459c4" stroke-width="2" fill="#2459c4"/>
+<polyline points="206.50,216.61 255.18,188.50" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="206.5" cy="216.606" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="255.181" cy="188.5" r="5" stroke="#2459c4" stroke-width="2" fill="#2459c4"/>
+<polyline points="173.25,197.41 206.50,139.82" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="173.25" cy="197.409" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="206.5" cy="139.819" r="5" stroke="#2459c4" stroke-width="2" fill="#2459c4"/>
+<polyline points="140.00,178.21 140.00,122.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="140" cy="178.212" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="140" cy="122" r="5" stroke="#2459c4" stroke-width="2" fill="#2459c4"/>
+<polyline points="106.75,159.02 96.46,129.33" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="106.749" cy="159.016" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="96.4647" cy="129.327" r="5" stroke="#2459c4" stroke-width="2" fill="#2459c4"/>
+<polyline points="73.50,139.82 73.50,139.82" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="73.5" cy="139.819" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="73.5" cy="139.819" r="5" stroke="#2459c4" stroke-width="2" fill="#2459c4"/>
+<text x="173" y="105.65" font-size="19" text-anchor="middle" fill="#2459c4" font-weight="650">归一化弦插值</text>
+<text x="173" y="311.3" font-size="18" text-anchor="middle" fill="#172b42" font-weight="650">第一步 10.893°</text>
+<polyline points="585.00,255.00 584.92,250.36 584.68,245.72 584.27,241.10 583.71,236.49 582.98,231.90 582.09,227.35 581.05,222.82 579.85,218.34 578.49,213.90 576.98,209.51 575.32,205.18 573.50,200.90 571.54,196.70 569.43,192.56 567.18,188.50 564.79,184.52 562.26,180.63 559.60,176.82 556.81,173.12 553.88,169.51 550.84,166.01 547.67,162.61 544.39,159.33 540.99,156.16 537.49,153.12 533.88,150.19 530.18,147.40 526.37,144.74 522.48,142.21 518.50,139.82 514.44,137.57 510.30,135.46 506.10,133.50 501.82,131.68 497.49,130.02 493.10,128.51 488.66,127.15 484.18,125.95 479.65,124.91 475.10,124.02 470.51,123.29 465.90,122.73 461.28,122.32 456.64,122.08 452.00,122.00 447.36,122.08 442.72,122.32 438.10,122.73 433.49,123.29 428.90,124.02 424.35,124.91 419.82,125.95 415.34,127.15 410.90,128.51 406.51,130.02 402.18,131.68 397.90,133.50 393.70,135.46 389.56,137.57 385.50,139.82" fill="none" stroke="#485f77" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="452.00,255.00 585.00,255.00" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="452.00,255.00 385.50,139.82" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="585.00,255.00 385.50,139.82" fill="none" stroke="#ac510b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="585" cy="255" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="585" cy="255" r="5" stroke="#0f766e" stroke-width="2" fill="#0f766e"/>
+<circle cx="551.75" cy="235.804" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="576.979" cy="209.511" r="5" stroke="#0f766e" stroke-width="2" fill="#0f766e"/>
+<circle cx="518.5" cy="216.606" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="553.884" cy="169.509" r="5" stroke="#0f766e" stroke-width="2" fill="#0f766e"/>
+<circle cx="485.25" cy="197.409" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="518.5" cy="139.819" r="5" stroke="#0f766e" stroke-width="2" fill="#0f766e"/>
+<circle cx="452" cy="178.212" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="475.095" cy="124.021" r="5" stroke="#0f766e" stroke-width="2" fill="#0f766e"/>
+<circle cx="418.749" cy="159.016" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="428.905" cy="124.021" r="5" stroke="#0f766e" stroke-width="2" fill="#0f766e"/>
+<circle cx="385.5" cy="139.819" r="4" stroke="#ac510b" stroke-width="2" fill="#ac510b"/>
+<circle cx="385.5" cy="139.819" r="5" stroke="#0f766e" stroke-width="2" fill="#0f766e"/>
+<text x="485" y="105.65" font-size="19" text-anchor="middle" fill="#0f766e" font-weight="650">球面线性插值</text>
+<text x="485" y="311.3" font-size="18" text-anchor="middle" fill="#172b42" font-weight="650">第一步 20°</text>
 </svg>
