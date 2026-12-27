@@ -79,7 +79,7 @@ pageClass: tinyllm-course
 加 z-loss：5 个学习率上的平均验证损失 5.312
 ```
 
-![左：峰值学习率从 3e-3 扫到 3e-1。主线 1e-2 附近三种设置差不多；学习率更大时，原样和加 z-loss 迅速变差，加 QK Norm 变差得慢得多。右：注意力分数的最大值，原样时从 36 涨到 22 万；QK Norm 把它压在 217 以内。z-loss 管的是输出 logits，对注意力分数没有作用](/tinyllm/figures/scale-instability.svg)
+[![左：峰值学习率从 3e-3 扫到 3e-1。主线 1e-2 附近三种设置差不多；学习率更大时，原样和加 z-loss 迅速变差，加 QK Norm 变差得慢得多。右：注意力分数的最大值，原样时从 36 涨到 22 万；QK Norm 把它压在 217 以内。z-loss 管的是输出 logits，对注意力分数没有作用](/tinyllm/figures/scale-instability.svg)](/tinyllm/figures/scale-instability.svg)
 
 怎么读这张表和这张图：
 
@@ -157,7 +157,7 @@ SP  宽度 128       5.457    5.051    5.215    5.401    5.874   3e-03
 μP  宽度 128       5.783    5.090    5.017    5.297    5.713   1e-02
 ```
 
-![左：标准参数化下，宽度 32、64、128 的最佳学习率分别是 3e-2、1e-2、3e-3，宽度每翻一倍，最佳学习率就往小移一档。右：μP 下三种宽度的最佳学习率都是 1e-2，而且同一个学习率下，宽度越大验证损失越低](/tinyllm/figures/scale-mup.svg)
+[![左：标准参数化下，宽度 32、64、128 的最佳学习率分别是 3e-2、1e-2、3e-3，宽度每翻一倍，最佳学习率就往小移一档。右：μP 下三种宽度的最佳学习率都是 1e-2，而且同一个学习率下，宽度越大验证损失越低](/tinyllm/figures/scale-mup.svg)](/tinyllm/figures/scale-mup.svg)
 
 - **标准参数化下，最佳学习率随宽度漂移。** 宽度 32 最好是 3e-2，64 是 1e-2，128 是 3e-3。宽度每翻一倍，最佳学习率就往小移一档（网格每档约 3 倍；理论上按宽度成反比，即每翻一倍减半，网格分辨不出这个差别）。在宽度 64 上调好的 1e-2，直接用到宽度 128 上，验证损失是 5.215，比它在 3e-3 上的 5.051 差了不少。
 - **μP 下，三种宽度的最佳学习率都是 1e-2。** 在宽度 64 上调好的学习率，可以直接用到宽度 32 和 128 上。
@@ -182,7 +182,7 @@ ZeRO-2：再切梯度           参数   14.0 GB  梯度    1.8 GB  优化器   
 ZeRO-3 / FSDP：再切参数    参数    1.8 GB  梯度    1.8 GB  优化器   10.5 GB  合计   14.0 GB
 ```
 
-![70 亿参数、8 张卡，混合精度每个参数 16 字节。普通数据并行每张卡放一整份，112 GB，超过一张 80 GB 的卡；ZeRO-1 把优化器状态切成 8 份，降到 38.5 GB；ZeRO-2 再切梯度，26.2 GB；ZeRO-3 / FSDP 连参数也切，14.0 GB](/tinyllm/figures/scale-memory.svg)
+[![70 亿参数、8 张卡，混合精度每个参数 16 字节。普通数据并行每张卡放一整份，112 GB，超过一张 80 GB 的卡；ZeRO-1 把优化器状态切成 8 份，降到 38.5 GB；ZeRO-2 再切梯度，26.2 GB；ZeRO-3 / FSDP 连参数也切，14.0 GB](/tinyllm/figures/scale-memory.svg)](/tinyllm/figures/scale-memory.svg)
 
 优化器状态（FP32 主权重、$m$、$v$，共 12 字节）是最大的一块，ZeRO-1 只切它，就从 112 GB 降到 38.5 GB。ZeRO-3 把参数也切开，每张卡只剩总量的八分之一。PyTorch 的 [FSDP](https://arxiv.org/abs/2304.11277)（Fully Sharded Data Parallel）就是 ZeRO-3 的思路。
 
@@ -192,7 +192,7 @@ ZeRO-3 / FSDP：再切参数    参数    1.8 GB  梯度    1.8 GB  优化器   
 
 反向传播要用前向的中间结果（[第 2 章](./tensors-and-autograd.md)），所以前向时每一层的输出都要存着，等反向用完才能释放。**激活重计算**（activation checkpointing，也叫 gradient checkpointing，[Chen 等，2016](https://arxiv.org/abs/1604.06174)）用时间换显存：前向时只存每个 Block 的输入，Block 内部的中间结果都不存；反向到这个 Block 时，从它的输入把前向重算一遍，再接着反向。
 
-![激活重计算：普通训练时 Block 内部的中间结果全都存着；激活重计算只存每个 Block 的输入，反向到这个 Block 时从输入重算](/tinyllm/figures/activation-recompute.svg)
+[![激活重计算：普通训练时 Block 内部的中间结果全都存着；激活重计算只存每个 Block 的输入，反向到这个 Block 时从输入重算](/tinyllm/figures/activation-recompute.svg)](/tinyllm/figures/activation-recompute.svg)
 
 怎么读这张图：黄格是一直留在显存里、等反向用的激活。上面一行每个 Block 都存了输入和五个中间结果；下面一行只存输入，中间结果算完就扔（虚线格），反向传播到这个 Block 时从黄格出发重算一遍。下面的代码直接量出两种做法各存了多少字节。
 
@@ -248,11 +248,11 @@ ZeRO-3 / FSDP：再切参数    参数    1.8 GB  梯度    1.8 GB  优化器   
 
 这种“先按列切、再按行切”的安排，让中间那个 SiLU 门控完全在各卡内部算完，前向只在最后需要一次 all-reduce。注意力也可以这样切：按头分到不同的卡上。张量并行每一层都要通信，通信量和激活一样大，所以通常只在同一台机器内、用高速互连的几张卡之间做。
 
-![数据并行：每张卡放完整的模型，各算 batch 的一部分，反向后 all-reduce 梯度。ZeRO-3/FSDP：每张卡只放参数、梯度、优化器状态的一部分，每层用之前 all-gather 参数，反向后 reduce-scatter 梯度。张量并行：每个矩阵切开放在不同的卡上，所有卡处理同一个 batch，每个子层之后 all-reduce 激活](/tinyllm/figures/scale-parallel.svg)
+[![数据并行：每张卡放完整的模型，各算 batch 的一部分，反向后 all-reduce 梯度。ZeRO-3/FSDP：每张卡只放参数、梯度、优化器状态的一部分，每层用之前 all-gather 参数，反向后 reduce-scatter 梯度。张量并行：每个矩阵切开放在不同的卡上，所有卡处理同一个 batch，每个子层之后 all-reduce 激活](/tinyllm/figures/scale-parallel.svg)](/tinyllm/figures/scale-parallel.svg)
 
 怎么读这张图：三栏是三种切法，每栏上下两个框是两张卡，写着这张卡上放了什么、处理哪一部分数据；红色箭头和下面的红字是这种切法需要的通信。数据并行每张卡都有完整的模型，切的是数据；ZeRO-3/FSDP 每张卡只放模型的一份，用到某一层时再从别的卡把参数凑齐；张量并行把每个矩阵切开，两张卡处理同一批数据。下面这张图把张量并行展开到一个前馈层。
 
-![SwiGLU 的张量并行切分：两张卡各有完整输入，gate 和 up 按列切成两半，门控在本卡内完成，down 按行切成两半得到部分和，最后 all-reduce 相加](/tinyllm/figures/tensor-parallel-swiglu.svg)
+[![SwiGLU 的张量并行切分：两张卡各有完整输入，gate 和 up 按列切成两半，门控在本卡内完成，down 按行切成两半得到部分和，最后 all-reduce 相加](/tinyllm/figures/tensor-parallel-swiglu.svg)](/tinyllm/figures/tensor-parallel-swiglu.svg)
 
 怎么读这张图：左右两个大框是两张卡，每张卡只存一半的 gate、up 和 down。gate、up 按列切，所以每张卡算出的是中间 341 维里的一半，SiLU 门控只看自己这一半就能算完；down 按行切，每张卡得到的是完整形状的一份部分和，最后一次 all-reduce 把两份加起来。整个前馈层只通信一次。
 

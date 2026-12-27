@@ -74,7 +74,7 @@ context 形状: (3, 4)
 缓存了 3 个位置的 K 和 V；缓存的是 K/V，不是注意力分数
 ```
 
-![KV cache 的两个阶段：prefill 一次算出提示词所有位置的 K/V；之后每个解码步只为新 token 计算 K/V 并追加到缓存，新 token 的 Q 与缓存中全部 K 打分，再对全部 V 加权求和](/tinyllm/figures/kv-cache.svg)
+[![KV cache 的两个阶段：prefill 一次算出提示词所有位置的 K/V；之后每个解码步只为新 token 计算 K/V 并追加到缓存，新 token 的 Q 与缓存中全部 K 打分，再对全部 V 加权求和](/tinyllm/figures/kv-cache.svg)](/tinyllm/figures/kv-cache.svg)
 
 怎么读这张图：左边 prefill 一次把提示词的 K、V 全算出来；右边每个 decode 步只算新来的一个位置。橙色是这一步新算的，灰色是从缓存直接读的。**缓存里没有注意力权重**——权重取决于新来的 Q，每一步都得重算。这一点常被记错，而它决定了缓存能省什么、不能省什么。
 
@@ -121,7 +121,7 @@ Llama 3 8B（32 层，8 个 KV 头，每头 128 维，FP16）
   每个 token 128 KiB；权重 FP16 约 16 GiB，80 GiB 的卡上留给缓存的空间约 64 GiB，理论上限约 64 条 8K 序列
 ```
 
-![KV cache 的大小：横轴是上下文长度（对数），两条线分别是 TinyLLM 与 Llama 3 8B 的单请求缓存；右侧条形图是同一条 80 GiB 卡上权重与缓存的空间分配](/tinyllm/figures/kv-cache-size.svg)
+[![KV cache 的大小：横轴是上下文长度（对数），两条线分别是 TinyLLM 与 Llama 3 8B 的单请求缓存；右侧条形图是同一条 80 GiB 卡上权重与缓存的空间分配](/tinyllm/figures/kv-cache-size.svg)](/tinyllm/figures/kv-cache-size.svg)
 
 怎么读这张图：**缓存随 token 数线性增长，而权重是常数。** 小模型上权重占大头，大模型上缓存会先撑满显存——Llama 3 8B 每条 8K 序列要 1 GiB，一张 80 GiB 卡把 16 GiB 留给权重之后，剩下只够约 64 条并发序列。这就是“能同时服务多少用户，往往先卡在缓存而不是权重”的来源。
 
@@ -145,7 +145,7 @@ Llama 3 8B 在 H100 上的单请求上限是每秒 209 个 token，和实践中�
 
 把“读一次权重能做多少计算”画在横轴上，就是常用的 roofline 图：
 
-![prefill 与 decode 在 roofline 上的位置：用 H100 的公布值，拐点约 295 FLOP/字节；decode batch 1 和 10 个 token 的 prefill 在左边卡在带宽，decode batch 64 仍在左边，2048 个 token 的 prefill 在右边卡在算力](/tinyllm/figures/roofline.svg)
+[![prefill 与 decode 在 roofline 上的位置：用 H100 的公布值，拐点约 295 FLOP/字节；decode batch 1 和 10 个 token 的 prefill 在左边卡在带宽，decode batch 64 仍在左边，2048 个 token 的 prefill 在右边卡在算力](/tinyllm/figures/roofline.svg)](/tinyllm/figures/roofline.svg)
 
 怎么读这张图：横轴是算术强度，对 BF16 权重的矩阵乘来说，约等于一次前向里同时处理的 token 数；纵轴是这种强度下能达到的算力上限。斜线部分受带宽限制，平线部分受算力限制，拐点约 295。单请求 decode 的强度是 1，只能用到峰值算力的零头；10 个 token 的 prefill 也还在斜线上；要几百个 token 一起算才到平线。所以“prefill 卡在计算”要加一个条件：提示词足够长，或者把多个请求拼在一起。这张图只算了权重读取，KV cache 和激活的读写会让实际位置再往左移一点。这条估算也说明了批处理为什么有效：一次读进权重，可以同时伺候多个请求。把这份读取代价摊薄是[第 32 章](./batching.md)的主题。
 
@@ -162,7 +162,7 @@ Llama 3 8B 在 H100 上的单请求上限是每秒 209 个 token，和实践中�
 
 8 条请求、各生成 16 个字，脚本打印三个指标的中位数与最慢值。在这台机器上分别是：TTFT 约 1.2 ms、TPOT 约 1.3 ms、E2EL 约 21 ms；最慢的那条比中位数慢一到三成。三个数每次运行都会浮动，比例关系不变：**TTFT 只占 E2EL 的一小部分，绝大部分时间花在 15 段 decode 上。**
 
-![延迟指标的时间线：请求发出后先做 prefill（红色括号是 TTFT），之后每生成一个字做一次 decode（浅绿块），块与块之间的间隔是 ITL；decode 段的总时间除以字数减一是 TPOT，全程是 E2EL](/tinyllm/figures/latency-metrics.svg)
+[![延迟指标的时间线：请求发出后先做 prefill（红色括号是 TTFT），之后每生成一个字做一次 decode（浅绿块），块与块之间的间隔是 ITL；decode 段的总时间除以字数减一是 TPOT，全程是 E2EL](/tinyllm/figures/latency-metrics.svg)](/tinyllm/figures/latency-metrics.svg)
 
 怎么读这张图：TTFT 只覆盖 prefill，E2EL 覆盖全程，TPOT 是 decode 段的平均值。一个系统可以 TTFT 很快、TPOT 很慢，也可以反过来，所以三个数必须一起报。
 
@@ -184,7 +184,7 @@ Llama 3 8B 在 H100 上的单请求上限是每秒 209 个 token，和实践中�
 
 线上不会只有一条请求。一个长提示词的 prefill 会占住整个前向，正在 decode 的请求只能在旁边等——用户看到的是“输出卡住了一下”。把提示词切成几块、分几次前向，每块之间让 decode 插进来，就叫 **chunked prefill**。
 
-![chunked prefill 的调度：不分块时新请求 C 的 2000 个 token 一次前向做完，A、B 在这段时间里一个字也出不来；分成 4 块后每次前向都带上 A、B 的 decode](/tinyllm/figures/chunked-prefill-timeline.svg)
+[![chunked prefill 的调度：不分块时新请求 C 的 2000 个 token 一次前向做完，A、B 在这段时间里一个字也出不来；分成 4 块后每次前向都带上 A、B 的 decode](/tinyllm/figures/chunked-prefill-timeline.svg)](/tinyllm/figures/chunked-prefill-timeline.svg)
 
 怎么读这张图：每个格子是一次前向，格子里写着这次前向处理了谁。上面一行，C 的长 prefill 独占一次很长的前向，A、B 只能等；下面一行把它切成 4 块，每块都和 A、B 的 decode 拼在同一次前向里。示意图，格子长短不代表实测时间。
 

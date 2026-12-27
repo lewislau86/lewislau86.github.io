@@ -58,7 +58,7 @@ pageClass: tinyllm-course
 
 ## 3. 对话模板与损失掩码
 
-![SFT 样本的模板与损失掩码：一条样本由 user、指令、assistant、回答和 eos 拼成，前三段不算损失，回答和 eos 算损失；推理时拼到 assistant 为止，模型从那里开始生成](/tinyllm/figures/sft-template.svg)
+[![SFT 样本的模板与损失掩码：一条样本由 user、指令、assistant、回答和 eos 拼成，前三段不算损失，回答和 eos 算损失；推理时拼到 assistant 为止，模型从那里开始生成](/tinyllm/figures/sft-template.svg)](/tinyllm/figures/sft-template.svg)
 
 怎么读这张图：上面一行是一条训练样本，灰线上方的格子不算损失，橙线上方的格子算损失；下面一行是推理时交给模型的提示。
 
@@ -125,7 +125,7 @@ SFT 种子 2         每句五字 0.81  句数对 0.80  首字对 0.45  按时�
 写一首五言律诗，用“南”字开头。 → 南游九家子，遗讲不掩神。云满南方至，漾人复此生。断虽西北望，鹤随千里余。千轺一琴日，何曾讲世难。
 ```
 
-![指令微调的结果：左图是基座、SFT、两个对照的各项合格率；中图是种子 0 随 SFT 步数的变化；右图是推理时换模板的影响](/tinyllm/figures/sft-results.svg)
+[![指令微调的结果：左图是基座、SFT、两个对照的各项合格率；中图是种子 0 随 SFT 步数的变化；右图是推理时换模板的影响](/tinyllm/figures/sft-results.svg)](/tinyllm/figures/sft-results.svg)
 
 怎么读这张图：左图每组柱子是一项指标，灰色是基座，蓝色是 SFT（3 个种子的平均，竖线是范围），橙色、红色是第 6 节的两个对照（红色的“没有 `<eos>`”只训了 500 步，它的每句五字低，部分是因为回答一直写到 80 个 token 的上限）；中图横轴是 SFT 步数；右图对应第 7 节。
 

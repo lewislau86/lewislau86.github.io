@@ -59,7 +59,7 @@ pageClass: tinyllm-course
 位置也用 BF16 的平均误差           0.023   0.101   1.296   3.061   3.060   3.059   3.055
 ```
 
-![BF16 下的 RoPE：全程 FP32 的误差在 0.001 以下；角度 FP32、旋转 BF16 时误差稳定在约 0.02；位置也用 BF16 时，256 以后误差迅速变大，1024 以后约 3.06，和分数本身同一量级](/tinyllm/figures/incidents-rope-bf16.svg)
+[![BF16 下的 RoPE：全程 FP32 的误差在 0.001 以下；角度 FP32、旋转 BF16 时误差稳定在约 0.02；位置也用 BF16 时，256 以后误差迅速变大，1024 以后约 3.06，和分数本身同一量级](/tinyllm/figures/incidents-rope-bf16.svg)](/tinyllm/figures/incidents-rope-bf16.svg)
 
 怎么读这张图：横轴是绝对位置，相对距离固定为 3，所以三条线理想情况下都应该贴在底部。纵轴是对数刻度，虚线是分数本身的平均大小。
 
@@ -87,7 +87,7 @@ pageClass: tinyllm-course
         注意力落在位置 0 的份额最多 0.035（均匀分配是 0.036）；落在标点和 <eos> 上的份额最多 82%
 ```
 
-![种子 0 的残差流：64 个维度上，逗号、句号和 eos 的平均绝对值大多比普通的字大，第 42 维最突出，约 62，普通的字在这一维约 20](/tinyllm/figures/incidents-massive.svg)
+[![种子 0 的残差流：64 个维度上，逗号、句号和 eos 的平均绝对值大多比普通的字大，第 42 维最突出，约 62，普通的字在这一维约 20](/tinyllm/figures/incidents-massive.svg)](/tinyllm/figures/incidents-massive.svg)
 
 怎么读这张图：每个维度两根柱子，蓝色是普通的字，橙色是标点和 `<eos>`。两种 token 的差别不是均匀的，有一个维度特别突出。
 

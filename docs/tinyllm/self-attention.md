@@ -74,7 +74,7 @@ $$
 
 自己写的版本和 PyTorch 的 `F.scaled_dot_product_attention` 最大只差约 $10^{-7}$，说明实现是对的。实际使用时推荐直接调用这个官方函数：它在 GPU 上会自动选用更快、更省显存的内核（例如 FlashAttention），算的是同一个数学式。
 
-![注意力的数据流：输入 [T, d] 经三个投影得到 Q、K、V，Q 乘 K 转置除以根号 d_h 得到 [T, T] 分数，因果掩码、softmax 后对 V 加权求和，多头拼接后经输出投影回到 [T, d]](/tinyllm/figures/attention-dataflow.svg)
+[![注意力的数据流：输入 [T, d] 经三个投影得到 Q、K、V，Q 乘 K 转置除以根号 d_h 得到 [T, T] 分数，因果掩码、softmax 后对 V 加权求和，多头拼接后经输出投影回到 [T, d]](/tinyllm/figures/attention-dataflow.svg)](/tinyllm/figures/attention-dataflow.svg)
 
 怎么读这张图：中间一列是第 1、2 节手算过的四步：打分、遮住未来、softmax、按权重取 V，方括号是每一步的形状。左边括起来的三步都要一张 $T\times T$ 的表，这是第 6 节“代价”的来源。最下面一步是第 4 节的多头：每个头各走一遍中间这一列，最后拼起来交给输出投影。
 
@@ -82,7 +82,7 @@ $$
 
 一个位置可能同时需要好几种信息：上一个字是什么、这句话的主语在哪、押韵的字在哪。只用一组 Q、K、V，权重只能有一种分配方式。**多头注意力**把 $d$ 维切成 $H$ 份，每份各做一次注意力，再拼回来：
 
-![输入 x 的形状是 B、T、D；线性层算出 Q、K、V；把最后一维切成 H 份并转置成 B、H、T、D/H；每个头各做一次因果注意力；再转置、reshape 拼回 B、T、D，最后经过输出投影](/tinyllm/figures/multihead-shapes.svg)
+[![输入 x 的形状是 B、T、D；线性层算出 Q、K、V；把最后一维切成 H 份并转置成 B、H、T、D/H；每个头各做一次因果注意力；再转置、reshape 拼回 B、T、D，最后经过输出投影](/tinyllm/figures/multihead-shapes.svg)](/tinyllm/figures/multihead-shapes.svg)
 
 整个过程就是[第 2 章](./tensors-and-autograd.md)讲过的 `view` 和 `transpose`：把头这一维挪到前面，后两维就是每个头自己的 `[T, D/H]`，矩阵乘法会自动对每个头分别计算。
 
@@ -96,7 +96,7 @@ $$
 
 <<< @/public/tinyllm/code/self-attention.py#ablation
 
-![同一份唐诗语料、同一个模型、同样 600 步：有注意力时训练损失降到约 0.11；把注意力去掉后，每个位置只能看到自己，损失停在约 1.6](/tinyllm/figures/attention-ablation.svg)
+[![同一份唐诗语料、同一个模型、同样 600 步：有注意力时训练损失降到约 0.11；把注意力去掉后，每个位置只能看到自己，损失停在约 1.6](/tinyllm/figures/attention-ablation.svg)](/tinyllm/figures/attention-ablation.svg)
 
 两条曲线开头几乎重合，100 步以后就分开了。有注意力的模型损失降到约 0.11，能把整首诗背出来；没有注意力的模型停在约 1.6，因为它只知道“当前这个字后面常跟什么字”。以“床前”开头各生成一次：
 
@@ -128,7 +128,7 @@ T = 128,000  分数矩阵    2097.15 GB
 
 GQA 在本章结论里是主线的一部分，这里把它画出来：
 
-![MHA、GQA 与 MQA：都是 8 个 Q 头，MHA 有 8 组 K/V，GQA 每 4 个 Q 头共用一组共 2 组，MQA 只有 1 组；KV cache 分别是 MHA 的 8/8、2/8、1/8](/tinyllm/figures/gqa-heads.svg)
+[![MHA、GQA 与 MQA：都是 8 个 Q 头，MHA 有 8 组 K/V，GQA 每 4 个 Q 头共用一组共 2 组，MQA 只有 1 组；KV cache 分别是 MHA 的 8/8、2/8、1/8](/tinyllm/figures/gqa-heads.svg)](/tinyllm/figures/gqa-heads.svg)
 
 怎么读这张图：三行的 Q 头一样多，区别只在 K、V 有几组。GQA 让相邻的几个 Q 头读同一组 K、V，每个头仍然有自己的 Q，打分方式各不相同，但要缓存的 K、V 少了很多。写法上只是把 K、V 的投影宽度改小，计算前把每组复制给对应的 Q 头；transformers 里的 `repeat_kv` 就是这一步。TinyLLM 先用 MHA 把形状核对清楚，推理成本成为问题时再换 GQA。
 

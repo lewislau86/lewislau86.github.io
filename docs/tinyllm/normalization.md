@@ -22,7 +22,7 @@ pageClass: tinyllm-course
 
 [第 10 章](./initialization-and-residuals.md)把 Block 写成“旧状态 + 子层更新”。每经过一层，残差流就多加一份更新。下面的实验把 32 个随机初始化的子层叠起来，记录每一层**子层实际收到的输入**有多大（用均方根 RMS 衡量）：
 
-![32 层随机残差网络中各层子层输入的 RMS：不做归一化时随层数指数增长到约 100；Pre-Norm 时子层输入始终约为 1，残差流本身缓慢增长](/tinyllm/figures/norm-motivation.svg)
+[![32 层随机残差网络中各层子层输入的 RMS：不做归一化时随层数指数增长到约 100；Pre-Norm 时子层输入始终约为 1，残差流本身缓慢增长](/tinyllm/figures/norm-motivation.svg)](/tinyllm/figures/norm-motivation.svg)
 
 红线没有归一化：到第 32 层，子层收到的数值已经比第 1 层大一百多倍。子层里的线性层、softmax 都是按“输入大约是这个尺寸”设计和初始化的，输入尺寸一直漂移，训练就很难稳定。绿线在每个子层前加了一步归一化：不管残差流（灰色虚线）长到多大，子层看到的输入 RMS 始终约为 1。
 
@@ -36,7 +36,7 @@ pageClass: tinyllm-course
 
 隐藏状态的形状是 `[batch, seq, d]`。归一化**对每个 token 单独处理**，只在最后一维的 $d$ 个数之间算统计量，不跨 token、也不跨样本：
 
-![归一化沿哪一维：左边 RMSNorm 和 LayerNorm 对每个 token 的 d 个数算统计量；右边 BatchNorm 对每一维特征在 batch 的全部位置上算统计量](/tinyllm/figures/norm-axes.svg)
+[![归一化沿哪一维：左边 RMSNorm 和 LayerNorm 对每个 token 的 d 个数算统计量；右边 BatchNorm 对每一维特征在 batch 的全部位置上算统计量](/tinyllm/figures/norm-axes.svg)](/tinyllm/figures/norm-axes.svg)
 
 怎么读这张图：两边是同一个 `[B, T, d]` 张量，画成 B 层、每层 T 行 d 列，橙色是“放在一起算均值或均方根”的那组数。左边是一个 token 的一行，B×T 个 token 各算各的；右边是同一维特征穿过所有样本、所有位置的一整列，结果依赖 batch 里有谁。语言模型的 batch 大小和序列长度经常变，推理时甚至只有一条，所以用左边这种。
 
@@ -77,7 +77,7 @@ $$
 
 几何上看，RMSNorm 把每个向量沿原方向拉长或压短，让它们都落在同一个“球面”上。二维时就是一个圆：
 
-![二维平面上散落的向量沿各自方向被拉伸或压缩，全部落到半径为根号 2 的圆上](/tinyllm/figures/norm-geometry.svg)
+[![二维平面上散落的向量沿各自方向被拉伸或压缩，全部落到半径为根号 2 的圆上](/tinyllm/figures/norm-geometry.svg)](/tinyllm/figures/norm-geometry.svg)
 
 <<< @/public/tinyllm/code/normalization.py#rmsnorm
 
@@ -87,7 +87,7 @@ $$
 
 给向量的每一维都加同一个常数，就能看出两者的区别：
 
-![输入 [1,2,3,4] 与整体加 10 后的 [11,12,13,14]：LayerNorm 两组输出完全重合；RMSNorm 与 ScaleNorm 两组输出不同，平移后各分量差别被压小](/tinyllm/figures/norm-three-ways.svg)
+[![输入 [1,2,3,4] 与整体加 10 后的 [11,12,13,14]：LayerNorm 两组输出完全重合；RMSNorm 与 ScaleNorm 两组输出不同，平移后各分量差别被压小](/tinyllm/figures/norm-three-ways.svg)](/tinyllm/figures/norm-three-ways.svg)
 
 LayerNorm 先减均值，整体平移被完全抵消，两组柱子重合。RMSNorm 不减均值，加了 10 之后整个向量主要由“10 左右”这个共同部分组成，归一化后各分量的差别被压小了。
 
@@ -121,7 +121,7 @@ ScaleNorm 出自 [Transformers without Tears](https://arxiv.org/abs/1910.05895) 
 
 上面讲的是**怎么算**。同样重要的是**放在哪里算**。一个子层 $F$（注意力或前馈层）配一次残差和一次归一化，有两种经典摆法：
 
-![左：Pre-Norm 先归一化再进入子层，残差直通路径不经过归一化；右：Post-Norm 先相加再归一化，直通路径也要经过归一化](/tinyllm/figures/pre-post-norm.svg)
+[![左：Pre-Norm 先归一化再进入子层，残差直通路径不经过归一化；右：Post-Norm 先相加再归一化，直通路径也要经过归一化](/tinyllm/figures/pre-post-norm.svg)](/tinyllm/figures/pre-post-norm.svg)
 
 $$
 \text{Pre-Norm: } y=x+F(\operatorname{Norm}(x)),\qquad

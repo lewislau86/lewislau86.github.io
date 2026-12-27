@@ -119,7 +119,7 @@ $$
 online 结果与先算完整 softmax 再加权的最大误差：6.0e-08
 ```
 
-![online softmax 的更新过程：一行 64 个分数分 4 块到来，每块之后更新目前最大值 m、校正系数和指数和 ℓ；第三、四块出现了更大的分数，旧的指数和要乘以小于 1 的校正系数](/tinyllm/figures/kernels-online.svg)
+[![online softmax 的更新过程：一行 64 个分数分 4 块到来，每块之后更新目前最大值 m、校正系数和指数和 ℓ；第三、四块出现了更大的分数，旧的指数和要乘以小于 1 的校正系数](/tinyllm/figures/kernels-online.svg)](/tinyllm/figures/kernels-online.svg)
 
 怎么读这张表：第一块之前什么都没有，校正系数是 0。第二块的最大值 0.776 没超过 1.112，基准不变，校正系数是 1，$\ell$ 只是往上加。第三、四块各出现了一次更大的分数，旧的 $\ell$ 分别乘上 0.856 和 0.403 再加新的部分，所以最后一块之后 $\ell$ 反而变小了：它是以更大的 $m$ 为基准的。最后的误差 6.0e-08 只是浮点舍入。
 
@@ -141,7 +141,7 @@ online 结果与先算完整 softmax 再加权的最大误差：6.0e-08
 64 个位置切成 4×4 = 16 个方块，算了 10 个，跳过 6 个（整块都在未来）
 ```
 
-![分块注意力的计算顺序：左边 4×4 个方块，因果掩码跳过右上方 6 块，对角线上的块只算左下半；右边是一行 Q 块的处理过程，Q 块常驻片上，K、V 块依次读进来，只把输出和 lse 写回主存](/tinyllm/figures/kernels-tiling.svg)
+[![分块注意力的计算顺序：左边 4×4 个方块，因果掩码跳过右上方 6 块，对角线上的块只算左下半；右边是一行 Q 块的处理过程，Q 块常驻片上，K、V 块依次读进来，只把输出和 lse 写回主存](/tinyllm/figures/kernels-tiling.svg)](/tinyllm/figures/kernels-tiling.svg)
 
 怎么读这张图：左边每个方块就是一次 `s = qi @ kj.T`，只有 16×16 个分数。对角线上的方块一半在未来，靠 `masked_fill` 盖掉；对角线右上方的 6 块整块都在未来，连乘法都不做。右边是一行 Q 块的旅程：Q 块和这些行的 $m$、$\ell$、$o$ 一直留在片上，K、V 的块一个接一个读进来，分数块用完就扔，最后只把输出和 lse 写回去。
 
@@ -169,7 +169,7 @@ T= 4096  朴素  2120.0 MiB   块  16:  518.1 MiB   块  64:  134.1 MiB   块 25
 一个方块同时要放在片上的数据（Q、K、V 块 + 分数块 + 累加器，FP32、每头 32 维）： 块 16: 9 KiB，块 64: 48 KiB，块 256: 384 KiB
 ```
 
-![左：朴素注意力与 SDPA 的中间张量峰值随序列长度变化；右：朴素写法与三种块大小的分块写法的读写字节数，块越大读写越少](/tinyllm/figures/kernels-memory.svg)
+[![左：朴素注意力与 SDPA 的中间张量峰值随序列长度变化；右：朴素写法与三种块大小的分块写法的读写字节数，块越大读写越少](/tinyllm/figures/kernels-memory.svg)](/tinyllm/figures/kernels-memory.svg)
 
 怎么读这张图：右边四条线的斜率一样，都随 $T^2$ 增长，差别在系数上。
 
@@ -180,7 +180,7 @@ T= 4096  朴素  2120.0 MiB   块  16:  518.1 MiB   块  64:  134.1 MiB   块 25
 
 “片上存储”在 GPU 上指的是下面这一层：
 
-![GPU 的存储层次（H100 SXM）：HBM 显存 80 GB、约 3.35 TB/s；L2 缓存 50 MB；每个 SM 的共享内存最多 228 KB，共 132 个 SM；寄存器每个 SM 256 KB](/tinyllm/figures/gpu-memory-hierarchy.svg)
+[![GPU 的存储层次（H100 SXM）：HBM 显存 80 GB、约 3.35 TB/s；L2 缓存 50 MB；每个 SM 的共享内存最多 228 KB，共 132 个 SM；寄存器每个 SM 256 KB](/tinyllm/figures/gpu-memory-hierarchy.svg)](/tinyllm/figures/gpu-memory-hierarchy.svg)
 
 怎么读这张图：从上往下越来越小、越来越快。权重、KV cache、激活都放在最上面的 HBM 里；分块内核把一个方块的 Q、K、V 和累加器搬进第三层的共享内存，在那里算完再把输出写回 HBM。朴素写法的 $T\times T$ 表放不进共享内存，只能在 HBM 里来回读写。
 
@@ -234,7 +234,7 @@ SiLU 门控  2 个算子 ['silu', 'mul']
 
 `nn.RMSNorm` 在 CPU 上拆成了 6 个算子：平方、求均值、加 eps、开方倒数、两次乘法，每一步的中间结果都写进内存。RoPE 把输入拆成奇偶两半，乘、减、加之后再拼回去，7 个算子每一步都把结果写进内存。这些运算每个元素只做几次乘加，时间几乎全花在搬数据上，搬多少倍就大致慢多少倍。
 
-![逐元素小算子的读写：RMSNorm、RoPE、SiLU 门控在 eager 模式下的读写字节，与融合成一个内核后的下限对比](/tinyllm/figures/kernels-fusion.svg)
+[![逐元素小算子的读写：RMSNorm、RoPE、SiLU 门控在 eager 模式下的读写字节，与融合成一个内核后的下限对比](/tinyllm/figures/kernels-fusion.svg)](/tinyllm/figures/kernels-fusion.svg)
 
 怎么读这张图：每个算子一组柱子，红柱是 eager 模式下实际读写的字节，绿柱是“输入读一次、输出写一次”的下限，括号里是多搬的倍数。RMSNorm 和 RoPE 由五六个小算子拼成，每一步的中间结果都写回内存，所以多搬三四倍；SiLU 门控只有两个算子，多搬得少。
 

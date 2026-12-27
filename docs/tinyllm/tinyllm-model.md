@@ -77,7 +77,7 @@ pageClass: tinyllm-course
 
 先看装好以后的全貌，再看代码：
 
-![完整 TinyLLM 的结构：左边 token ID 查嵌入表、穿过 4 个 Block、最终 RMSNorm、乘嵌入表转置得到 logits；右边展开一个 Block，注意力半块是 RMSNorm、qkv、拆头、RoPE、因果 SDPA、proj、加回残差，前馈半块是 RMSNorm、gate 和 up、SiLU 相乘、down、加回残差](/tinyllm/figures/tinyllm-architecture.svg)
+[![完整 TinyLLM 的结构：左边 token ID 查嵌入表、穿过 4 个 Block、最终 RMSNorm、乘嵌入表转置得到 logits；右边展开一个 Block，注意力半块是 RMSNorm、qkv、拆头、RoPE、因果 SDPA、proj、加回残差，前馈半块是 RMSNorm、gate 和 up、SiLU 相乘、down、加回残差](/tinyllm/figures/tinyllm-architecture.svg)](/tinyllm/figures/tinyllm-architecture.svg)
 
 怎么读这张图：左边是整机，右边把一个 Block 展开，方括号是一句 11 个 token 的诗在每一步的形状，括号里是讲这个零件的章节。注意三处细节：qkv 用一个 Linear 一次算出 Q、K、V，再切开、拆成 4 个头；红框的 `proj` 和 `down` 是把结果写回残差流的两个投影，初始化时要再乘 $1/\sqrt{2L}$；输出层没有自己的矩阵，用的就是最上面那张嵌入表。下面的代码按这张图从上往下写。
 
@@ -99,7 +99,7 @@ Block 是第 9、11 章选定的写法，两次 Pre-RMSNorm、两次残差相加
 
 <<< @/public/tinyllm/code/tinyllm-model.py#model
 
-![完整 TinyLLM 的数据流：11 个 token 的 ID 查嵌入表变成 [1, 11, 128]，穿过 4 个 Pre-Norm Block 形状不变，最终 RMSNorm 后乘嵌入表的转置得到 [1, 11, 4096] 的 logits；右侧条形图显示 131 万个参数里嵌入表占 40%，4 个 Block 占 60%](/tinyllm/figures/tinyllm-model-shapes.svg)
+[![完整 TinyLLM 的数据流：11 个 token 的 ID 查嵌入表变成 [1, 11, 128]，穿过 4 个 Pre-Norm Block 形状不变，最终 RMSNorm 后乘嵌入表的转置得到 [1, 11, 4096] 的 logits；右侧条形图显示 131 万个参数里嵌入表占 40%，4 个 Block 占 60%](/tinyllm/figures/tinyllm-model-shapes.svg)](/tinyllm/figures/tinyllm-model-shapes.svg)
 
 怎么读这张图：左边从上往下是一次前向计算，虚线框里的 Block 重复 4 次，进出形状都是 `[1, 11, 128]`；橙色虚线表示输出层用的就是最上面那张嵌入表。右边是参数的去处，下一节先猜再数。
 
@@ -174,7 +174,7 @@ $$
 - **batch 计划。** 训练时每步从训练流里切 32 段、每段 65 个 token（输入 64 个，目标往后错一位）。切哪几段由一个单独的随机数生成器事先排好，和模型初始化用的随机种子分开。后面换结构、换超参数时，各个模型吃的是同一批数据、同样的顺序。
 - **验证。** 把整条验证流切成不重叠的 64-token 窗口，每个位置预测下一个 token，全部算一遍取平均，结果不带随机性。除了每 token 的 nats，再换算成**每个字多少比特**：不同分词器切出的 token 数不同，每 token 损失无法直接比较，按字算就可以。
 
-![数据流与评估口径：训练流和验证流各自拼接、诗之间接 eos；训练时由单独的随机数生成器排好起点，切 65 个 token，输入前 64 个、目标后 64 个；验证流切成 191 个不重叠的 64-token 窗口](/tinyllm/figures/data-eval-protocol.svg)
+[![数据流与评估口径：训练流和验证流各自拼接、诗之间接 eos；训练时由单独的随机数生成器排好起点，切 65 个 token，输入前 64 个、目标后 64 个；验证流切成 191 个不重叠的 64-token 窗口](/tinyllm/figures/data-eval-protocol.svg)](/tinyllm/figures/data-eval-protocol.svg)
 
 怎么读这张图：上半是训练，红线是事先排好的起点，每个起点切一个 65 个 token 的窗口，窗口内错一位得到输入和目标；窗口可以跨过 `<eos>`，也可以互相重叠。下半是验证，窗口首尾相接、互不重叠，全部算一遍。两者都和模型的随机种子无关：后面每一章不管换了什么，数据这一侧都不变。
 
@@ -204,7 +204,7 @@ step 250  验证损失 5.654  (7.78 比特/字)
 step 300  验证损失 5.579  (7.68 比特/字)
 ```
 
-![完整 TinyLLM 基线的训练与验证损失：两条线一起从约 8.75 降到约 5.58，贴在一起，第 300 步时验证损失仍在下降](/tinyllm/figures/tinyllm-model-loss.svg)
+[![完整 TinyLLM 基线的训练与验证损失：两条线一起从约 8.75 降到约 5.58，贴在一起，第 300 步时验证损失仍在下降](/tinyllm/figures/tinyllm-model-loss.svg)](/tinyllm/figures/tinyllm-model-loss.svg)
 
 怎么读这张图：
 

@@ -230,6 +230,7 @@ pageClass: tinyllm-course
 
 - 图由脚本生成，不手工编辑 SVG：TinyLLM 用 `scripts/generate-tinyllm-figures.py`，mini-redis 用 `scripts/generate-mini-redis-figures.py`，Burn 用 `scripts/generate-burn-math-figures.py`。改图就改脚本，再重新运行。
 - 数据图的数据来自真实运行。需要训练记录的图，把记录保存在 `scripts/data/`，脚本只负责读取和绘制。
+- TinyLLM 补充机制图由主生成器调用 `scripts/tinyllm_mechanism_figures.py`，可用 `python scripts/generate-tinyllm-figures.py --only mechanisms` 单独刷新。梯度标记和 Agent token 计数读取已有章节 Notebook 的保存输出，其余结构图或解析曲线标明示意与公式口径。TinyLLM 正文配图使用指向原 SVG 的图片链接，支持点击放大。
 - Learn Agent by Rust 自制图由 `scripts/generate-learn-agent-rust-figures.py` 生成。经许可复用的参考站原图原样保留，由 `scripts/learn-agent-rust-upstream-assets.json` 登记来源、版本校验值与许可；运行 `python3 scripts/sync-learn-agent-rust-assets.py --fetch` 同步，`--check` 检查。不要手改原始 SVG；逐图来源与上游许可保留在资源目录，正文说明原图语境。
 - 图片的替代文本写成一句完整描述，说明图中“看到了什么结论”，而不只是图名。
 - 图下紧跟一段“怎么读这张图”，指出读者应该注意的地方。

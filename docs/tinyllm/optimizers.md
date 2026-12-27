@@ -136,7 +136,7 @@ $$
 
 默认的 `betas=(0.9, 0.999)` 就是这两个指数平均的记忆系数。Adam 在训练初期通常比较省心，学习率仍然要调，损失和梯度仍然要看。
 
-![AdamW 一步的数据流：梯度同时更新 m（平均方向）和 v（平均大小），偏差修正后用 m 除以根号 v 得到每个方向各自归一的步子，乘学习率后减掉，权重衰减直接作用在参数上；下方是每个参数 16 字节的内存账](/tinyllm/figures/adam-step.svg)
+[![AdamW 一步的数据流：梯度同时更新 m（平均方向）和 v（平均大小），偏差修正后用 m 除以根号 v 得到每个方向各自归一的步子，乘学习率后减掉，权重衰减直接作用在参数上；下方是每个参数 16 字节的内存账](/tinyllm/figures/adam-step.svg)](/tinyllm/figures/adam-step.svg)
 
 怎么读这张图：从左上的梯度出发，分成两路记忆：$m$ 记方向，$v$ 记大小。它们在除法那一步汇合，每个参数的步子都按自己的 $\sqrt{\hat v}$ 归一，所以不同方向可以走不同大小的步。右边红框是第 5 节要讲的 AdamW：衰减不经过 $m$、$v$，直接作用在参数上。下面的内存账说明了为什么优化器状态要占显存的大头，第 7 节和[第 21 章](./training-loop.md)会用到。
 
@@ -156,7 +156,7 @@ $$
 w_{t+1}=w_t-\eta\,\mathrm{AdamStep}(g_t)-\eta\lambda w_t
 $$
 
-![左：Adam + L2 先把 λw 加进梯度，再一起更新 m、v，衰减项也被除以根号 v；右：AdamW 只用原损失的梯度更新 m、v，衰减项 ηλw 绕过自适应缩放，直接作用在参数上](/tinyllm/figures/adamw-vs-l2.svg)
+[![左：Adam + L2 先把 λw 加进梯度，再一起更新 m、v，衰减项也被除以根号 v；右：AdamW 只用原损失的梯度更新 m、v，衰减项 ηλw 绕过自适应缩放，直接作用在参数上](/tinyllm/figures/adamw-vs-l2.svg)](/tinyllm/figures/adamw-vs-l2.svg)
 
 读图时跟着 $\lambda w$ 这一项走。左边（Adam + L2）它先混进梯度 $g=\nabla L+\lambda w$，然后和梯度一起进入 $m$、$v$，最后被除以 $\sqrt{v}$：梯度一直很大的参数，衰减反而被压小。右边（AdamW）梯度只有 $\nabla L$，衰减 $\eta\lambda w$ 绕过 $m$、$v$，对每个参数按同样的比例生效。在普通 SGD 中两种写法很接近；在 Adam 中它们的效果不同。AdamW 采用右边的方式，是语言模型常用的默认选择：
 
@@ -195,7 +195,7 @@ Adam/AdamW 为每个参数保存两份同形状的移动平均，优化器状态
 <<< @/public/tinyllm/code/optimizers.py#fixed-data
 <<< @/public/tinyllm/code/optimizers.py#compare
 
-![同一初始化下 300 步的训练损失（对数坐标）：四条曲线都从 0.735 开始，SGD 降到 0.0256，Momentum 降到 0.0017，Adam 与 AdamW 都降到 0.0070，两条曲线几乎重合](/tinyllm/figures/optimizer-curves.svg)
+[![同一初始化下 300 步的训练损失（对数坐标）：四条曲线都从 0.735 开始，SGD 降到 0.0256，Momentum 降到 0.0017，Adam 与 AdamW 都降到 0.0070，两条曲线几乎重合](/tinyllm/figures/optimizer-curves.svg)](/tinyllm/figures/optimizer-curves.svg)
 
 四条曲线都从 0.735 出发。这一次运行里，SGD 300 步后到 0.0256；Momentum 最低，到 0.0017；Adam 和 AdamW 都到 0.0070，曲线几乎重合，因为 `weight_decay=1e-3` 在 300 步里对参数的影响很小。这组数字只属于这组学习率和步数：把 Adam 的学习率改成 `0.1`，或把 SGD 的学习率改成 `0.001`，曲线会明显变化。<strong>公平比较优化器，要固定数据、初始参数和训练预算，并为每个优化器分别调学习率。</strong>
 

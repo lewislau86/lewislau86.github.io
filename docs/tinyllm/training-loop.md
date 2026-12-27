@@ -73,7 +73,7 @@ pageClass: tinyllm-course
 
 <<< @/public/tinyllm/code/training-loop.py#loop
 
-![最外面是 progress（step、epoch、batch_in_epoch）。每个 epoch 先 sampler.set_epoch(epoch, start)，跳过这个 epoch 已经用过的样本；每个 batch 依次 zero_grad、前向、backward、裁剪、optimizer.step、scheduler.step，然后推进 progress。每隔若干步取一次 .item() 打印日志、测一次验证损失、保存一次完整检查点；到达 until 就返回，下次从 progress 接着来](/tinyllm/figures/loop-structure.svg)
+[![最外面是 progress（step、epoch、batch_in_epoch）。每个 epoch 先 sampler.set_epoch(epoch, start)，跳过这个 epoch 已经用过的样本；每个 batch 依次 zero_grad、前向、backward、裁剪、optimizer.step、scheduler.step，然后推进 progress。每隔若干步取一次 .item() 打印日志、测一次验证损失、保存一次完整检查点；到达 until 就返回，下次从 progress 接着来](/tinyllm/figures/loop-structure.svg)](/tinyllm/figures/loop-structure.svg)
 
 每一步的六个调用，前几章都分别讲过：
 
@@ -166,7 +166,7 @@ iter(loader) 之后，全局随机数状态变了： True
 
 修法是给 `DataLoader` 一个自己的随机数生成器（`generator=...`），它就不再碰全局随机数了。
 
-![全局随机数的取用顺序：一口气训练时第 121 步的 dropout 取 r3；恢复后先创建迭代器，DataLoader 取走 r3，第 121 步只能取 r4，之后全部错开一位](/tinyllm/figures/rng-timeline.svg)
+[![全局随机数的取用顺序：一口气训练时第 121 步的 dropout 取 r3；恢复后先创建迭代器，DataLoader 取走 r3，第 121 步只能取 r4，之后全部错开一位](/tinyllm/figures/rng-timeline.svg)](/tinyllm/figures/rng-timeline.svg)
 
 怎么读这张图：把全局随机数想成一串依次取用的数。上面一行一口气训到底，第 121 步取到 r3；下面一行从第 120 步恢复，随机数状态也恢复到“下一个该取 r3”，可是 `iter(loader)` 先取走了 r3（红框），dropout 从此每一步都拿到“下一个”数。这是一个很隐蔽的坑：没有报错，没有警告，结果只差小数点后第 4 位，看最终损失根本发现不了。只有用“逐位相同”这个标准，才把它揪了出来。
 
@@ -197,7 +197,7 @@ iter(loader) 之后，全局随机数状态变了： True
 缺随机数状态        5.2102          0.0742    3.27e-01    4.8660
 ```
 
-![第 120 步存档后恢复、接着训练到第 240 步。完整恢复时每一步的损失都和一口气训完相同。缺优化器状态时，恢复后头几步的损失明显跳高；缺调度器状态时学习率重新 warmup、最后的衰减段没有发生，损失降不下去；缺数据位置、缺随机数状态时，损失从第 121 步起就和参照不同，但走势相近](/tinyllm/figures/ckpt-resume.svg)
+[![第 120 步存档后恢复、接着训练到第 240 步。完整恢复时每一步的损失都和一口气训完相同。缺优化器状态时，恢复后头几步的损失明显跳高；缺调度器状态时学习率重新 warmup、最后的衰减段没有发生，损失降不下去；缺数据位置、缺随机数状态时，损失从第 121 步起就和参照不同，但走势相近](/tinyllm/figures/ckpt-resume.svg)](/tinyllm/figures/ckpt-resume.svg)
 
 怎么读这张表和这张图：
 
@@ -220,7 +220,7 @@ iter(loader) 之后，全局随机数状态变了： True
 
 把这一节的结果画成检查点的“成分表”：
 
-![检查点由模型参数（646 KB）、优化器状态（1294 KB）、调度器状态、训练进度、随机数状态和配置组成。恢复时缺了优化器状态、调度器状态、数据位置或随机数状态中的任何一样，接着训练的参数都会偏离一口气训完的结果；全部存齐时最大差为 0.0，逐位相同](/tinyllm/figures/ckpt-contents.svg)
+[![检查点由模型参数（646 KB）、优化器状态（1294 KB）、调度器状态、训练进度、随机数状态和配置组成。恢复时缺了优化器状态、调度器状态、数据位置或随机数状态中的任何一样，接着训练的参数都会偏离一口气训完的结果；全部存齐时最大差为 0.0，逐位相同](/tinyllm/figures/ckpt-contents.svg)](/tinyllm/figures/ckpt-contents.svg)
 
 ## 8. 写到一半断电会怎样
 

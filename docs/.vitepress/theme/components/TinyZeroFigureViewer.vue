@@ -11,7 +11,7 @@ const fit = ref(false)
 function open(event: MouseEvent) {
   if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey ||
       event.shiftKey || event.altKey || !(event.target instanceof Element)) return
-  const link = event.target.closest<HTMLAnchorElement>('.tinyzero-course .vp-doc a[href*="/tinyzero/figures/"], .math-book .vp-doc a[href*="/math-for-llms/figures/"]')
+  const link = event.target.closest<HTMLAnchorElement>('.tinyzero-course .vp-doc a[href*="/tinyzero/figures/"], .tinyllm-course .vp-doc a[href*="/tinyllm/figures/"], .math-book .vp-doc a[href*="/math-for-llms/figures/"]')
   const img = link?.querySelector('img')
   if (!link || !img || !dialog.value) return
   event.preventDefault()
@@ -44,12 +44,12 @@ onBeforeUnmount(() => {
 </template>
 
 <style>
-:is(.tinyzero-course, .math-book) .vp-doc a[href*="/figures/"]:has(> img) {
+:is(.tinyzero-course, .tinyllm-course, .math-book) .vp-doc a[href*="/figures/"]:has(> img) {
   display: block;
   cursor: zoom-in;
   border-radius: 8px;
 }
-:is(.tinyzero-course, .math-book) .vp-doc a[href*="/figures/"]:is(:hover, :focus-visible):has(> img) {
+:is(.tinyzero-course, .tinyllm-course, .math-book) .vp-doc a[href*="/figures/"]:is(:hover, :focus-visible):has(> img) {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 2px;
 }

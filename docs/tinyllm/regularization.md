@@ -80,7 +80,7 @@ pageClass: tinyllm-course
 验证损失最低在第 100 步：5.541；那一步的参数在测试集上 5.514
 ```
 
-![300 首诗、不加正则化（种子 0）：训练损失从 5.83 一路降到 2.65；验证损失在第 100 步见底（5.541），之后一路回升到 6.35，两者的差从 0.19 拉大到 3.70](/tinyllm/figures/reg-overfit.svg)
+[![300 首诗、不加正则化（种子 0）：训练损失从 5.83 一路降到 2.65；验证损失在第 100 步见底（5.541），之后一路回升到 6.35，两者的差从 0.19 拉大到 3.70](/tinyllm/figures/reg-overfit.svg)](/tinyllm/figures/reg-overfit.svg)
 
 怎么读这张图：
 
@@ -105,7 +105,7 @@ pageClass: tinyllm-course
 
 第一行就是 300 首的情形，3 个种子都在第 100 步见底，测试损失平均 5.508。600 首和 1200 首只跑了一个种子，但差距很大，足以看清趋势：
 
-![同一个模型、同样 300 步，只改训练集大小（种子 0）：300 首在第 100 步见底（5.54）后回升；600 首推迟到第 225 步（5.16）；1200 首和全部 5419 首在 300 步内一直在下降](/tinyllm/figures/reg-data-size.svg)
+[![同一个模型、同样 300 步，只改训练集大小（种子 0）：300 首在第 100 步见底（5.54）后回升；600 首推迟到第 225 步（5.16）；1200 首和全部 5419 首在 300 步内一直在下降](/tinyllm/figures/reg-data-size.svg)](/tinyllm/figures/reg-data-size.svg)
 
 - **数据翻一倍（600 首），** 最低点推迟到第 225 步，测试损失从 5.508 降到 5.142。
 - **翻两番（1200 首），** 300 步内验证损失一直在降，没有出现回升，测试损失 4.831。
@@ -168,7 +168,7 @@ weight_decay 10    最好的一步 225         测试 5.298                第 3
 第 300 步矩阵权重的 L2 范数（种子 0）： 0 → 53.9  0.1 → 50.6  1 → 31.6  3 → 16.4  10 → 7.8
 ```
 
-![左：300 首诗、种子 0。weight_decay=0 和 0.1 的验证损失几乎重合，第 100 步后一路回升；1 推迟并压低了回升；3 的验证损失一直在降，最好；10 压得太狠，最低点反而比 3 高。右：第 300 步矩阵权重的 L2 范数从 53.9 依次降到 7.8](/tinyllm/figures/reg-weight-decay.svg)
+[![左：300 首诗、种子 0。weight_decay=0 和 0.1 的验证损失几乎重合，第 100 步后一路回升；1 推迟并压低了回升；3 的验证损失一直在降，最好；10 压得太狠，最低点反而比 3 高。右：第 300 步矩阵权重的 L2 范数从 53.9 依次降到 7.8](/tinyllm/figures/reg-weight-decay.svg)](/tinyllm/figures/reg-weight-decay.svg)
 
 怎么读这张图：
 
@@ -191,7 +191,7 @@ dropout 的做法是：训练时，每次前向都随机把一部分数置零，
 
 dropout 放在哪？常见的位置有三处，本章都加上，用同一个比例：
 
-![左：TinyLLM 的三处 dropout。① 注意力权重在 softmax 之后随机丢掉一部分；② 注意力和 SwiGLU 的输出在加回残差流之前各过一次 dropout；③ 词嵌入之后过一次。右：model.train() 时每个数以概率 p 置零，留下的乘 1/(1−p)，p=0.3 时约乘 1.43；model.eval() 时原样通过](/tinyllm/figures/reg-dropout-positions.svg)
+[![左：TinyLLM 的三处 dropout。① 注意力权重在 softmax 之后随机丢掉一部分；② 注意力和 SwiGLU 的输出在加回残差流之前各过一次 dropout；③ 词嵌入之后过一次。右：model.train() 时每个数以概率 p 置零，留下的乘 1/(1−p)，p=0.3 时约乘 1.43；model.eval() 时原样通过](/tinyllm/figures/reg-dropout-positions.svg)](/tinyllm/figures/reg-dropout-positions.svg)
 
 怎么读这张图：左边是一个 Block，三个带编号的位置是 dropout 插进去的地方；右边是 dropout 本身做的事。训练时随机把一部分数置零、其余放大，让模型不能依赖某几个特定的数；评估时原样通过。三处的概率可以分开设，下面先把三处都设成同一个 `p`。
 
@@ -238,7 +238,7 @@ dropout 0.3        最好的一步 250         测试 5.251                第 3
 dropout 0.3 最好的一步（第 250 步）：训练 4.304  验证 5.274  差 +0.970
 ```
 
-![300 首诗、种子 0。不加 dropout 时验证损失第 100 步见底（5.541）；dropout 0.3 让训练损失降得更慢，验证损失推迟到第 250 步才见底，最低点 5.274 更低，之后的回升也平缓得多](/tinyllm/figures/reg-dropout.svg)
+[![300 首诗、种子 0。不加 dropout 时验证损失第 100 步见底（5.541）；dropout 0.3 让训练损失降得更慢，验证损失推迟到第 250 步才见底，最低点 5.274 更低，之后的回升也平缓得多](/tinyllm/figures/reg-dropout.svg)](/tinyllm/figures/reg-dropout.svg)
 
 怎么读这张图（实线是验证损失，虚线是在 eval 模式下测的训练损失）：
 
@@ -284,7 +284,7 @@ label smoothing 0.1 最好的一步 100/125/100 测试 5.484（5.468～5.494） 
 全部数据、无正则化（种子 0）第 300 步：训练 4.679  验证 4.733
 ```
 
-![左：300 首诗上，3 个种子的测试损失。无正则化 5.508；weight_decay 0.1 与 label smoothing 几乎没变化（都是 5.484）；dropout 0.3 降到 5.253；weight_decay 3 最好，5.078，和训练集换成 600 首（5.142，单种子）相当；换成 1200 首是 4.831。右：全部数据上，无正则化 4.711 最好，dropout 0.1 变差到 4.782，weight_decay 3 变差到 4.866](/tinyllm/figures/reg-compare.svg)
+[![左：300 首诗上，3 个种子的测试损失。无正则化 5.508；weight_decay 0.1 与 label smoothing 几乎没变化（都是 5.484）；dropout 0.3 降到 5.253；weight_decay 3 最好，5.078，和训练集换成 600 首（5.142，单种子）相当；换成 1200 首是 4.831。右：全部数据上，无正则化 4.711 最好，dropout 0.1 变差到 4.782，weight_decay 3 变差到 4.866](/tinyllm/figures/reg-compare.svg)](/tinyllm/figures/reg-compare.svg)
 
 **两种手段都让结果变差了**，3 个种子的范围都不重叠：`dropout=0.1` 从 4.711 变成 4.782，`weight_decay=3` 变成 4.866。
 

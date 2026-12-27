@@ -26,7 +26,7 @@ pageClass: tinyllm-course
 
 做个小实验：用一个 $1\to32\to1$ 的两层网络拟合区间 $[-\pi,\pi]$ 上的 $\sin x$，Adam、学习率 0.01、训练 1500 步。一个版本两层之间什么都不加，另一个版本在中间加一个 GELU。先猜：中间有 32 个隐藏单元，不加激活的版本能拟合出正弦曲线吗？
 
-![两层网络拟合 sin(x)：不加激活函数时只能得到一条直线，MSE 为 0.200；中间加 GELU 后几乎与正弦曲线重合，MSE 为 5.2e-7](/tinyllm/figures/activation-fit.svg)
+[![两层网络拟合 sin(x)：不加激活函数时只能得到一条直线，MSE 为 0.200；中间加 GELU 后几乎与正弦曲线重合，MSE 为 5.2e-7](/tinyllm/figures/activation-fit.svg)](/tinyllm/figures/activation-fit.svg)
 
 灰色是目标 $\sin x$。不加激活的版本训练完只得到一条斜直线，均方误差停在 0.200；加了 GELU 的版本几乎与正弦曲线重合，误差只有 $5.2\times10^{-7}$。32 个隐藏单元本身没有帮上忙，起作用的是中间那一步非线性。
 
@@ -68,7 +68,7 @@ $$
 | GELU | $x\Phi(x)$，$\Phi$ 是标准正态分布累积分布函数 | 平滑地压低负值，部分负输入仍有非零输出；`approximate='tanh'` 是近似实现 |
 | SiLU/Swish | $x\sigma(x)$，$\sigma(x)=1/(1+e^{-x})$ | 用 Sigmoid 做平滑门控，负输入被逐渐压小 |
 
-![ReLU、GELU、SiLU 在输入 -4 到 4 时的函数曲线：ReLU 将负值置零，GELU 和 SiLU 在负半轴平滑变化](/tinyllm/figures/activation-functions.svg)
+[![ReLU、GELU、SiLU 在输入 -4 到 4 时的函数曲线：ReLU 将负值置零，GELU 和 SiLU 在负半轴平滑变化](/tinyllm/figures/activation-functions.svg)](/tinyllm/figures/activation-functions.svg)
 
 横轴是输入 $x$，纵轴是函数输出。蓝色实线为 ReLU，橙色虚线为 GELU，紫色点线为 SiLU。正半轴三条线逐渐靠拢；负半轴 ReLU 是一条贴着 0 的直线，GELU 和 SiLU 先略微下探再回到 0 附近。配套 notebook 可以改变区间重画曲线。
 
@@ -76,7 +76,7 @@ $$
 
 反向传播要把每层的局部导数相乘，所以挑激活函数时，导数曲线和函数曲线同样重要。
 
-![Sigmoid、Tanh、ReLU、GELU 与 SiLU 在输入 -4 到 4 时的导数曲线：Sigmoid 与 Tanh 在两端趋近 0，ReLU 在负半轴为 0、正半轴为 1，GELU 与 SiLU 平滑过渡并在部分负输入上保留梯度](/tinyllm/figures/activation-derivatives.svg)
+[![Sigmoid、Tanh、ReLU、GELU 与 SiLU 在输入 -4 到 4 时的导数曲线：Sigmoid 与 Tanh 在两端趋近 0，ReLU 在负半轴为 0、正半轴为 1，GELU 与 SiLU 平滑过渡并在部分负输入上保留梯度](/tinyllm/figures/activation-derivatives.svg)](/tinyllm/figures/activation-derivatives.svg)
 
 ### Sigmoid 与 Tanh：两端饱和
 
@@ -127,7 +127,7 @@ $g$ 与 $v$ 的形状都是 `[batch, seq, m]`，$\odot$ 是同一 token、同一
 
 先猜：普通 FFN 取 $m=4d$ 时，SwiGLU 的 $m$ 取多少，两者权重数才相同？
 
-![普通 FFN 与 SwiGLU 的结构与参数量对比：普通 FFN 由 d 升到 4d、激活、再降回 d，共 8d² 个权重；SwiGLU 的 gate 和 value 都由 d 升到 m，SiLU(gate) 与 value 逐元素相乘后降回 d，m 约为 8d/3 时同样是 8d²；d=12 时中间宽度分别为 48 与 32，权重都是 1152 个](/tinyllm/figures/swiglu-vs-ffn.svg)
+[![普通 FFN 与 SwiGLU 的结构与参数量对比：普通 FFN 由 d 升到 4d、激活、再降回 d，共 8d² 个权重；SwiGLU 的 gate 和 value 都由 d 升到 m，SiLU(gate) 与 value 逐元素相乘后降回 d，m 约为 8d/3 时同样是 8d²；d=12 时中间宽度分别为 48 与 32，权重都是 1152 个](/tinyllm/figures/swiglu-vs-ffn.svg)](/tinyllm/figures/swiglu-vs-ffn.svg)
 
 左边是普通 FFN：$2\times d\times4d=8d^2$。右边是 SwiGLU：令 $3dm=8d^2$，得 $m=8d/3$，也就是普通版中间宽度的 $2/3$，实际再按硬件或实现需要取整。图中用 $d=12$ 手算：普通版 $m=48$，权重 $2\times12\times48=1152$；门控版 $m=32$，权重 $3\times12\times32=1152$，两边相等。
 
@@ -135,7 +135,7 @@ $g$ 与 $v$ 的形状都是 `[batch, seq, m]`，$\odot$ 是同一 token、同一
 
 ## 6. 放进 Pre-Norm Block，接上残差
 
-![注意力与前馈层的分工：左边注意力里每个位置的输出混合了自己和前面所有位置；右边前馈层对每个位置单独做同一个变换，5 个框共用一组参数](/tinyllm/figures/ffn-vs-attention.svg)
+[![注意力与前馈层的分工：左边注意力里每个位置的输出混合了自己和前面所有位置；右边前馈层对每个位置单独做同一个变换，5 个框共用一组参数](/tinyllm/figures/ffn-vs-attention.svg)](/tinyllm/figures/ffn-vs-attention.svg)
 
 怎么读这张图：Block 里的两种子层分工不同。左边的注意力在位置之间搬信息，连线随输入而变；右边的前馈层没有任何跨位置的连线，同一组 $W_{\text{gate}}$、$W_{\text{up}}$、$W_{\text{down}}$ 分别作用在每个位置上。所以前馈层可以看成“对每个 token 各做一次加工”，本章前面的分析都只针对一个向量。
 

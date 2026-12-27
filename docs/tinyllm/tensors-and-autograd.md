@@ -40,7 +40,7 @@ token 编号只是索引，不能直接告诉模型“这个词有什么特征�
 
 `[2, 3, 4]` 读作：<strong>2 条样本 × 每条 3 个 token × 每个 token 4 个特征</strong>，简写为 `[batch, seq, hidden]`。`hidden[0, 1, :]` 选中第一条样本的第二个 token；最后的 `:` 表示取它的全部四个特征。索引从 0 开始。`torch.arange(24)` 只是为演示形状填入 0 到 23，真实隐藏向量来自模型计算。
 
-![两张 3 行 4 列的表分别代表两条样本，每行是一个 token 的 4 个特征；第 0 张表第 1 行被高亮，值为 4、5、6、7](/tinyllm/figures/tensor-shape.svg)
+[![两张 3 行 4 列的表分别代表两条样本，每行是一个 token 的 4 个特征；第 0 张表第 1 行被高亮，值为 4、5、6、7](/tinyllm/figures/tensor-shape.svg)](/tinyllm/figures/tensor-shape.svg)
 
 看张量时再留意三个属性：`ndim` 是轴数，`dtype` 是每个数的类型，`device` 是它存放和计算的位置。上面的 `token_ids` 是整数；`hidden` 是浮点数。可训练参数通常也是浮点数。`torch.tensor(...)` 用现有数据创建张量，`torch.zeros(...)` 创建全零张量，`torch.randn(...)` 创建随机张量；模型参数该怎样初始化要在 [第 10 章](initialization-and-residuals.md) 再讨论。
 
@@ -52,7 +52,7 @@ token 编号只是索引，不能直接告诉模型“这个词有什么特征�
 
 `transpose` 做的是另一件事：<strong>交换轴</strong>。`hidden.transpose(1, 2)` 得到 `[2, 4, 3]`。原来第二轴代表 token、第三轴代表特征；交换后，第二轴代表特征、第三轴代表 token。不能仅凭数字总数相同，就把 `reshape` 和 `transpose` 当成同一种操作。
 
-![reshape 与 transpose 的区别：同一个装着 0 到 11 的 [3, 4] 张量，reshape(4, 3) 按内存顺序重新分行，第 0 行是 0 1 2；transpose(0, 1) 交换行列，第 0 行是原来的第 0 列 0 4 8](/tinyllm/figures/reshape-vs-transpose.svg)
+[![reshape 与 transpose 的区别：同一个装着 0 到 11 的 [3, 4] 张量，reshape(4, 3) 按内存顺序重新分行，第 0 行是 0 1 2；transpose(0, 1) 交换行列，第 0 行是原来的第 0 列 0 4 8](/tinyllm/figures/reshape-vs-transpose.svg)](/tinyllm/figures/reshape-vs-transpose.svg)
 
 怎么读这张图：三个张量的数字总数一样，数的位置不同。看橙色的 1、5、9，它们原来是第 1 列：`transpose` 之后正好成了第 1 行，意思是“换个方向看同一张表”；`reshape` 之后散在三行里，因为 `reshape` 只是把内存里排成一串的 12 个数重新分行。[第 6 章](./self-attention.md)拆注意力头时两种操作都要用，顺序不能换。
 
@@ -66,7 +66,7 @@ token 编号只是索引，不能直接告诉模型“这个词有什么特征�
 
 `bias` 对准最后一轴的四个特征；两条样本中的每个 token 都加同一组数。这叫<strong>广播</strong>。判断能否广播时，从形状最右边开始比较：两轴长度相等，或其中一轴为 1，才可以配对；缺少的左侧轴可看作长度为 1。`[2, 3, 4] + [4]` 可以，`[2, 3, 4] + [3]` 不可以，因为最后一轴的 4 和 3 对不上。[PyTorch 广播规则](https://docs.pytorch.org/docs/stable/notes/broadcasting.html)给出了完整定义。
 
-![3 行 4 列的隐藏向量加上长度为 4 的偏置：偏置被看作一行并复制到三行，逐格相加得到同形状结果](/tinyllm/figures/broadcast.svg)
+[![3 行 4 列的隐藏向量加上长度为 4 的偏置：偏置被看作一行并复制到三行，逐格相加得到同形状结果](/tinyllm/figures/broadcast.svg)](/tinyllm/figures/broadcast.svg)
 
 加法和 `*` 都是逐位置运算。如果要把一个 token 的<strong>四个旧特征组合成六个新特征</strong>，则要用矩阵乘法。设权重形状为 `[4, 6]`：
 
@@ -120,7 +120,7 @@ $$
 
 可以按“旧参数减去学习率乘梯度”走一小步。学习率取 `0.01`，$w$ 从 2 变为 $2-0.01\times30=1.7$；同一个输入的预测从 6 降到 5.1，损失从 25 降到 $(5.1-1)^2=16.81$：
 
-![损失曲线 (3w-1)^2 上，w=2 处切线斜率为 30；以学习率 0.01 更新到 w=1.7，损失从 25 降到 16.81](/tinyllm/figures/gradient-step.svg)
+[![损失曲线 (3w-1)^2 上，w=2 处切线斜率为 30；以学习率 0.01 更新到 w=1.7，损失从 25 降到 16.81](/tinyllm/figures/gradient-step.svg)](/tinyllm/figures/gradient-step.svg)
 
 图里的橙色虚线是 $w=2$ 处的切线，斜率就是梯度 30。沿着让损失变小的方向（这里是向左）走一小步，就从 25 降到了 16.81。学习率决定这一步迈多大：太小走得慢，太大可能直接跨过谷底。
 
@@ -156,7 +156,7 @@ autograd 用的是**反向模式**：从损失这一个数出发，沿计算图�
 
 我在 CPU 上把参数量从 40 个一路加到约 210 万个，量了两种做法各要多少时间，都换算成“相当于几次前向”：
 
-![参数从 40 个增加到约 210 万个：逐个参数做差分需要 N+1 次前向，随参数量线性增长，第 1 章 39 万参数的模型要约 39 万次；一次前向加反向传播实测始终只相当于 3 到 7 次前向，与参数量无关](/tinyllm/figures/autograd-cost.svg)
+[![参数从 40 个增加到约 210 万个：逐个参数做差分需要 N+1 次前向，随参数量线性增长，第 1 章 39 万参数的模型要约 39 万次；一次前向加反向传播实测始终只相当于 3 到 7 次前向，与参数量无关](/tinyllm/figures/autograd-cost.svg)](/tinyllm/figures/autograd-cost.svg)
 
 橙色那条线随参数量一路往上，参数多 10 倍，差分就要多做 10 倍的前向。绿色那条线几乎是平的：不管参数是 40 个还是 210 万个，一次前向加反向只相当于 3～7 次前向的时间，模型越大越接近 3 次（210 万参数时是 3.5 次）。小模型那几个点偏高，是因为计算量太小，Python 调用本身的开销占了大头。这条平线，就是神经网络能训练到几千亿参数的前提。
 
@@ -168,7 +168,7 @@ autograd 用的是**反向模式**：从损失这一个数出发，沿计算图�
 
 往回走的每一步，按教科书写法是“上游梯度乘这个运算的雅可比矩阵”。但雅可比矩阵本身可能大得吓人，PyTorch 从来不把它算出来，而是让每个算子直接给出“上游梯度乘雅可比”的结果：
 
-![前向 y = x @ W；反向已知 g = dL/dy，直接算 dL/dW = xᵀg 和 dL/dx = gWᵀ，两次矩阵乘法的计算量与前向同一量级。若先构造完整雅可比矩阵 dy/dW，在 d_in = d_out = 4096 时就有约 687 亿个数，FP32 下约 275 GB](/tinyllm/figures/vjp-matmul.svg)
+[![前向 y = x @ W；反向已知 g = dL/dy，直接算 dL/dW = xᵀg 和 dL/dx = gWᵀ，两次矩阵乘法的计算量与前向同一量级。若先构造完整雅可比矩阵 dy/dW，在 d_in = d_out = 4096 时就有约 687 亿个数，FP32 下约 275 GB](/tinyllm/figures/vjp-matmul.svg)](/tinyllm/figures/vjp-matmul.svg)
 
 以矩阵乘法 `y = x @ W` 为例，反向时只需要 `x.T @ g` 和 `g @ W.T` 两次矩阵乘法，计算量和前向是同一个量级。小例子里可以把完整的雅可比矩阵真的算出来对比一下：
 

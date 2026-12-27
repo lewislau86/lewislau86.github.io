@@ -122,7 +122,7 @@ python scripts/prepare-tinyllm-large-corpus.py
 
 计时前后都调用了 `synchronize()`，因为 GPU 是**异步**执行的：Python 把运算交给 GPU 之后马上返回，不等它算完。不同步就读时间，量到的只是“发命令”的时间。
 
-![CPU 与 GPU 的异步时间线：好的写法下 CPU 依次发射，GPU 连续执行；每步调用 loss.item() 时 CPU 要等 GPU 算完，GPU 在两步之间空转](/tinyllm/figures/gpu-async-timeline.svg)
+[![CPU 与 GPU 的异步时间线：好的写法下 CPU 依次发射，GPU 连续执行；每步调用 loss.item() 时 CPU 要等 GPU 算完，GPU 在两步之间空转](/tinyllm/figures/gpu-async-timeline.svg)](/tinyllm/figures/gpu-async-timeline.svg)
 
 怎么读这张图：上下各两行，蓝色是 CPU，绿色是 GPU。上面 CPU 发完命令就去做别的，GPU 一步接一步地算；下面每步都 `.item()`，CPU 必须等 GPU 把结果拷回来（红色虚线框），然后才发下一步，GPU 在中间空着。这是示意图，块的长短不代表实测时间。本章训练循环把损失留在 GPU 上、隔若干步才取一次，就是为了避免下面这种情况；计时则相反，必须先 `synchronize()`，让两条时间线对齐。
 
@@ -185,7 +185,7 @@ T4 不支持 BF16，脚本会自动关闭混合精度、用 FP32 训练，吞吐
 
 本章的训练循环是“能跑通、口径对”的写法，不是最快的写法。下图把一个训练步拆开，红圈标出后面可以优化的地方：
 
-![GPU 上一个训练步的流程：CPU 按计划切出 batch 拷到显存，GPU 上依次做 BF16 前向、交叉熵、反向求梯度，重复 accum 次后裁剪并用 AdamW 更新；七个红圈标出数据预取、减少拷贝、FlashAttention、torch.compile、激活重计算、融合优化器、减少同步七个优化点](/tinyllm/figures/gpu-step-anatomy.svg)
+[![GPU 上一个训练步的流程：CPU 按计划切出 batch 拷到显存，GPU 上依次做 BF16 前向、交叉熵、反向求梯度，重复 accum 次后裁剪并用 AdamW 更新；七个红圈标出数据预取、减少拷贝、FlashAttention、torch.compile、激活重计算、融合优化器、减少同步七个优化点](/tinyllm/figures/gpu-step-anatomy.svg)](/tinyllm/figures/gpu-step-anatomy.svg)
 
 | | 优化点 | 现在的写法 | 改进方向 | 在哪里展开 |
 | --- | --- | --- | --- | --- |

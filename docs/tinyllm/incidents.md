@@ -35,7 +35,7 @@ pageClass: tinyllm-course
 
 不过，说“小模型完全看不到”也不对。[Wortsman 等（2023）](https://arxiv.org/abs/2309.14322)发现，好几种大模型上的不稳定，在小模型上把学习率调大就能诱发出来，对策也同样有效；[第 25 章](./large-model-stability.md)就是这样复现了注意力分数失控。附录 B～D 沿用这个思路，把下面能复现的几件在小模型上量了一遍。
 
-![真实大模型事故簿总览：四列分别是预训练数值、基础设施、推理、后训练，每列三件事故，例如 PaLM 的损失尖峰、Llama 3 的 419 次中断、BF16 下的 RoPE、MiniMax-M1 的训推不一致](/tinyllm/figures/incidents-overview.svg)
+[![真实大模型事故簿总览：四列分别是预训练数值、基础设施、推理、后训练，每列三件事故，例如 PaLM 的损失尖峰、Llama 3 的 419 次中断、BF16 下的 RoPE、MiniMax-M1 的训推不一致](/tinyllm/figures/incidents-overview.svg)](/tinyllm/figures/incidents-overview.svg)
 
 怎么读这张图：四列对应模型生命周期的四段，每张卡片是一件事故和一句话的经过。下面按同样的顺序逐件展开。
 

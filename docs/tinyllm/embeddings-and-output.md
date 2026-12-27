@@ -30,7 +30,7 @@ pageClass: tinyllm-course
 
 <<< @/public/tinyllm/code/embeddings-and-output.py#lookup
 
-![六项词表的嵌入表 E 形状为 [6,4]；ID 序列 [2,3,4] 分别取出第 2、3、4 行，拼成形状为 [3,4] 的向量序列](/tinyllm/figures/embedding-lookup.svg)
+[![六项词表的嵌入表 E 形状为 [6,4]；ID 序列 [2,3,4] 分别取出第 2、3、4 行，拼成形状为 [3,4] 的向量序列](/tinyllm/figures/embedding-lookup.svg)](/tinyllm/figures/embedding-lookup.svg)
 
 图左边是整张嵌入表，每一行属于一个词表条目；右边是查表结果。ID 2、3、4 就是三个行号，`nn.Embedding` 按行号把这三行原样取出、按输入顺序排好，于是 `[3]` 个 ID 变成 `[3, 4]` 的向量。整批输入 `[batch, seq]` 也是同样的逐个取行，结果是 `[batch, seq, d]`。[PyTorch `nn.Embedding`](https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html) 做的正是这种按索引取行的操作。
 
@@ -84,7 +84,7 @@ $$
 z_{b,t,j}=H_{b,t}\cdot E_j.
 $$
 
-![权重共享：输入端按 ID 取出 E 的第 i 行，输出端用 logits = h @ E^T 把 [B,T,d] 映射成 [B,T,V]，两端引用的是同一个 Parameter](/tinyllm/figures/tied-output.svg)
+[![权重共享：输入端按 ID 取出 E 的第 i 行，输出端用 logits = h @ E^T 把 [B,T,d] 映射成 [B,T,V]，两端引用的是同一个 Parameter](/tinyllm/figures/tied-output.svg)](/tinyllm/figures/tied-output.svg)
 
 图的两侧是同一张表的两种用法。左边（输入）按行读取：ID $i$ 取出 $E_i$。右边（输出）整张表一起用：隐藏状态 $h$ 与每一行做点积，`h @ E^T` 把 `[B,T,d]` 变成 `[B,T,V]`。中间只有一个 Parameter，所以省下了一份 $V\times d$ 权重；训练时两端的梯度也汇入这同一个张量。
 
@@ -93,6 +93,10 @@ $$
 <<< @/public/tinyllm/code/embeddings-and-output.py#tying
 
 共享之后，第 3 节“只有出现过的行才有输入梯度”的规律就要改写：输出分类的梯度落在所有行上，并与输入查表的梯度汇合，所以没有出现在输入中的行也会获得梯度。Notebook 会用 `F.linear(hidden, embedding.weight)` 对照共享层的结果，并在反向传播后检查这一点。
+
+[![输入查表只让出现过的三行获得梯度，输出分类让所有候选行获得梯度；共享实验中所有行也有梯度。](/tinyllm/figures/embedding-gradient-rows.svg)](/tinyllm/figures/embedding-gradient-rows.svg)
+
+怎么读这张图：横着看同一个词元：即使“数学”没有作为输入出现，输出分类仍会给它梯度。颜色只表示是否非零，数值来自本章已保存的 Notebook；共享列来自另一组共享参数实验，不能把前两列的范数直接相加。
 
 这条“所有行都收到输出端梯度”有一个容易忽略的后果：词表里训练时一次都没出现过的 token，作为输入从没被查过，作为输出却每一步都被 softmax 往下压，它们收到的是同一种梯度“别预测我”，于是一起朝同一个方向走。[附录 B](./incidents-numerics.md#untrained) 在代理模型上数到 1024 个 token 里有 189 个从没出现过（ASCII 字母、数字和标点），训练完它们的嵌入几乎指向同一方向，彼此分不开；GPT-3 时代的 ` SolidGoldMagikarp` 这类“怪 token”就是这么来的。
 

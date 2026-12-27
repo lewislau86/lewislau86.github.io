@@ -56,7 +56,7 @@ $$
 
 <<< @/public/tinyllm/code/tokenization.py#unicode-lengths
 
-![五个样例的码点数与 UTF-8 字节数：A 是 1 个码点 1 个字节，猫是 1 个码点 3 个字节（E7 8C AB），é 是 1 个码点 2 个字节，e 加组合重音是 2 个码点 3 个字节，👩‍💻 是 3 个码点 11 个字节](/tinyllm/figures/utf8-lengths.svg)
+[![五个样例的码点数与 UTF-8 字节数：A 是 1 个码点 1 个字节，猫是 1 个码点 3 个字节（E7 8C AB），é 是 1 个码点 2 个字节，e 加组合重音是 2 个码点 3 个字节，👩‍💻 是 3 个码点 11 个字节](/tinyllm/figures/utf8-lengths.svg)](/tinyllm/figures/utf8-lengths.svg)
 
 从左往右读这张图：每一列是一个看起来“只有一个字”的样例，下面依次展开它的码点和字节。ASCII 字母最省，一码点一字节；常用汉字占 3 个字节；`é` 有两种写法，单个预组合码点占 2 字节，`e` 加组合重音则是 2 个码点、3 个字节；`👩‍💻` 由“女人”、零宽连接符和“电脑”三个码点拼成，共 11 个字节，却通常显示为一个 emoji。
 
@@ -89,7 +89,7 @@ Byte Pair Encoding，简称 BPE。先用只有 ASCII 字母的小语料看清机
 
 <<< @/public/tinyllm/code/tokenization.py#bpe-merges
 
-![BPE 在语料 abab×3、abac×2、ad×1 上的两步合并：第 1 步 a+b 的加权次数为 8，合并成 ab；第 2 步 ab+ab 的次数为 3，合并成 abab](/tinyllm/figures/bpe-merges.svg)
+[![BPE 在语料 abab×3、abac×2、ad×1 上的两步合并：第 1 步 a+b 的加权次数为 8，合并成 ab；第 2 步 ab+ab 的次数为 3，合并成 abab](/tinyllm/figures/bpe-merges.svg)](/tinyllm/figures/bpe-merges.svg)
 
 图从上往下是两轮“统计—合并”。第 1 步，`a b` 在 `abab` 里出现两次（×3 = 6），在 `abac` 里出现一次（×2 = 2），合计 8，是最高的一对，于是三条样本里的 `a b` 都变成 `ab`。第 2 步在合并后的序列上重新统计，只有 `abab` 里出现 `ab ab`，次数为 3，合并成 `abab`。训练器就这样持续更新统计，直到用完词表预算或没有符合条件的候选。每一步学到的合并按顺序记下来，就是这个 BPE 模型的全部“知识”。
 
@@ -113,7 +113,7 @@ Unigram 从一大批候选片段及其概率出发，逐步删减出词表，编
 
 一个 tokenizer 是一条流水线：<strong>规范化 → 预切分 → BPE 等模型切分并映射 ID → 添加特殊 token</strong>。解码时根据 ID 找回片段，再按解码规则拼回文本。规范化、预切分和后处理都属于配置，需要和词表一起保存。[Tokenizers 流水线](https://huggingface.co/docs/tokenizers/pipeline)
 
-![tokenizer 流水线：“猫在学习 TinyLLM。”加换行经规范化、预切分与字节映射、BPE 切分，变成 16 个 token 和 16 个 ID，解码时整段拼回原文](/tinyllm/figures/tokenizer-pipeline.svg)
+[![tokenizer 流水线：“猫在学习 TinyLLM。”加换行经规范化、预切分与字节映射、BPE 切分，变成 16 个 token 和 16 个 ID，解码时整段拼回原文](/tinyllm/figures/tokenizer-pipeline.svg)](/tinyllm/figures/tokenizer-pipeline.svg)
 
 怎么读这张图：从上往下是编码，最后一行是解码。第 ③ 行的每个小框是一个 token：开头三个片段合起来才是“猫”这一个字的 3 个 UTF-8 字节，“学习”两个字却合成了一个 token，`Ġ` 是空格、`Ċ` 是换行。第 ④ 行的数就是送进模型的全部内容。这些数据来自下面训练出的分词器，“观察切分”一段会打印同样的结果。
 
@@ -176,7 +176,7 @@ python -m pip install tokenizers==0.23.3 plotly==7.1.0
 
 <<< @/public/tinyllm/code/tokenization.py#label-shift
 
-![两条补齐到相同长度的样本：input_ids 取前 n-1 个位置，labels 取后 n-1 个位置；attention_mask 有效位置为 1、补齐位置为 0；补齐位置的标签记为 -100，EOS 保留为目标](/tinyllm/figures/label-shift.svg)
+[![两条补齐到相同长度的样本：input_ids 取前 n-1 个位置，labels 取后 n-1 个位置；attention_mask 有效位置为 1、补齐位置为 0；补齐位置的标签记为 -100，EOS 保留为目标](/tinyllm/figures/label-shift.svg)](/tinyllm/figures/label-shift.svg)
 
 图中用简化的 token 展示两条样本：短的 `[<bos> 猫 <eos> <pad>…]` 和长的 `[<bos> 我 在 学习 。 <eos>]`。先看上下两行的错位：`input_ids` 取每行前 n-1 个，`labels` 取后 n-1 个，于是每一列都是“看到这个，预测下一个”。再看短样本的尾部：补齐位置的 `attention_mask` 是 0，标签被换成 `-100`；而 `<eos>` 仍是一个正常的目标，模型要学会在该结束时预测结束。
 

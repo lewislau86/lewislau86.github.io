@@ -67,6 +67,10 @@ $$\text{每个 token 的缓存} = 2 \times \text{层数} \times \text{KV 头数}
 
 KIVI 的做法是：**K 按通道**量化（每个通道、每一组 token 算最小值和步长），离群通道只影响它自己；**V 按 token** 量化，因为 V 的误差最终要乘上注意力权重求和，按 token 分组的误差影响更小。K 按通道要先攒够一组 token 才能算范围，所以没攒满的那一组先存全精度（**残差窗口**）：对位置 $t$ 的 query，已经攒满的组读量化后的值，最后那个没攒满的组读原值。论文每组 32 个、残差窗口 128 个；本章上下文只有 64，组和窗口都取 16。为了分清“分组”和“残差窗口”各自的作用，再加一行对照：K 仍按 token 量化，但同样保留残差窗口。两种分组都用第 30 章的非对称量化（最小值 + 步长）。
 
+[![K 的量化组沿通道跨 token，V 的组沿 token 跨通道；已经攒满的组量化，未满的尾部保持原值。](/tinyllm/figures/kivi-groups-window.svg)](/tinyllm/figures/kivi-groups-window.svg)
+
+怎么读这张图：上半图每行是 token、每列是通道，色块表示共用最小值和步长的一组数，不是激活热力图。下半图按本章组大小 16 取一个已见 39 个 token 的前缀：前 32 个量化，尾部 7 个保留原值，未来 token 不参与范围计算。
+
 <<< @/public/tinyllm/code/kv-compression.py#quant
 
 ```text
@@ -78,7 +82,7 @@ INT2 按 token + 残差窗口 验证损失 +0.0187
 INT2 KIVI          验证损失 +0.0094
 ```
 
-![左：KV 量化后验证损失的增量，INT8 为 0，INT4 两种做法都在 0.001 以内，INT2 按 token 多 0.080，加上残差窗口 0.019，KIVI 0.009；中：每个 query 只能看 32、16、8 个 key 时三种淘汰方法的损失增量，预算 8 时 H2O 最差；右：缓存减半的三种做法，训练出来的 CLA 和 GQA 只多 0.01，不训练直接借用上一层多 0.705](/tinyllm/figures/kv-compress-results.svg)
+[![左：KV 量化后验证损失的增量，INT8 为 0，INT4 两种做法都在 0.001 以内，INT2 按 token 多 0.080，加上残差窗口 0.019，KIVI 0.009；中：每个 query 只能看 32、16、8 个 key 时三种淘汰方法的损失增量，预算 8 时 H2O 最差；右：缓存减半的三种做法，训练出来的 CLA 和 GQA 只多 0.01，不训练直接借用上一层多 0.705](/tinyllm/figures/kv-compress-results.svg)](/tinyllm/figures/kv-compress-results.svg)
 
 **怎么读这张图：** 三个小图的纵轴都是“比原模型多出的验证损失”，越低越好，但刻度不同：左图最高 0.08，右图最高 0.7。
 
@@ -94,6 +98,10 @@ INT2 KIVI          验证损失 +0.0094
 - **只留最近**：滑动窗口，看最近的 b 个；
 - **StreamingLLM**：开头 2 个，加最近的 b−2 个（开头的 token 常常是注意力汇聚，第 1.6 章）；
 - **H2O**：最近的 b/2 个，加上“此前被关注得最多”的 b/2 个（按前面各个 query 的完整注意力累计，不含当前 query 自己）。
+
+[![相同缓存预算分别给最近位置、开头加最近位置，以及累计高分加最近位置，名额的分配不同。](/tinyllm/figures/kv-eviction-rules.svg)](/tinyllm/figures/kv-eviction-rules.svg)
+
+怎么读这张图：从左到右是从旧到新的前缀。色块画的是规则示意，高分位置不代表实验中实际测出的索引。预算固定时，保留开头或累计高分就会减少最近窗口的名额；本章用完整前向的每个 query 掩码比较，未模拟不可逆的在线淘汰。
 
 <<< @/public/tinyllm/code/kv-compression.py#evict
 
@@ -113,6 +121,10 @@ INT2 KIVI          验证损失 +0.0094
 ## 5. 跨层共享：要训练出来
 
 最后一个因子是层数。CLA 让相邻两层共用一份 K、V：第 1、3 层不算自己的 K、V，直接用第 0、2 层的。先试一下“不训练，直接借用”，再从头训练一个 CLA 模型，和同样省一半缓存的 GQA（每层 2 组 K、V）比较：
+
+[![基线四层各存四组 K/V，GQA 每层只存两组，CLA 的两层借用上一层；后两种都把独立缓存组数减半。](/tinyllm/figures/kv-head-layer-sharing.svg)](/tinyllm/figures/kv-head-layer-sharing.svg)
+
+怎么读这张图：小块只数独立存储的 K/V：GQA 减少每层的组数，CLA 减少需要独立保存 K/V 的层数。CLA 箭头朝向提供缓存的上一层，各层仍有自己的 Q。缓存组数一样，并不代表训练方式或模型行为一样。
 
 <<< @/public/tinyllm/code/kv-compression.py#share
 

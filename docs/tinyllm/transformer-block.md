@@ -100,7 +100,7 @@ Pre-Norm 残差 1e-01 2e-01 3e-01 4e-01 5e-01 6e-01 7e-01 8e-01 8e-01 （种子 
 
 <<< @/public/tinyllm/code/transformer-block.py#block
 
-![左：直接堆叠，x 先过注意力再过 SwiGLU，输出整个替换 x。右：Pre-Norm 残差 Block，x 沿残差流一路向下，两次分出副本经 RMSNorm 进入注意力或 SwiGLU，结果加回残差流；d=64 时注意力 16,384 个参数，SwiGLU 32,640 个，两个 RMSNorm 128 个](/tinyllm/figures/block-anatomy.svg)
+[![左：直接堆叠，x 先过注意力再过 SwiGLU，输出整个替换 x。右：Pre-Norm 残差 Block，x 沿残差流一路向下，两次分出副本经 RMSNorm 进入注意力或 SwiGLU，结果加回残差流；d=64 时注意力 16,384 个参数，SwiGLU 32,640 个，两个 RMSNorm 128 个](/tinyllm/figures/block-anatomy.svg)](/tinyllm/figures/block-anatomy.svg)
 
 两样东西是一起加的。为了看清各自起什么作用，实验里还准备了只加其中一样的两个对照版本：
 
@@ -120,7 +120,7 @@ Pre-Norm 残差 4 层：训练 1.75（1.72～1.80）  验证 6.70（6.54～6.83�
 Pre-Norm 残差 8 层：训练 1.65（1.61～1.71）  验证 6.57（6.54～6.60）  第 1 个 Block 的梯度 7e-01
 ```
 
-![同一组 batch、3 个随机种子、各训练 100 步、PyTorch 默认初始化。训练损失：直接堆叠 1 层 4.37，4、8 层停在乱猜的 6.32；只加残差 4.3 到 4.7；只加 Pre-Norm 1 层 2.68，4、8 层停在 5.4 左右；残差加 Pre-Norm 从 2.34 降到 1.65。验证损失全部在 6.2 到 7.4 之间，没有明显好于乱猜。第一步时第 1 个 Block 的梯度：直接堆叠 4 层以上为 0，其余三种都能传回。训练前信号：直接堆叠每层至少缩小上千倍并下溢为 0，其余三种保持在 0.1 以上](/tinyllm/figures/block-depth.svg)
+[![同一组 batch、3 个随机种子、各训练 100 步、PyTorch 默认初始化。训练损失：直接堆叠 1 层 4.37，4、8 层停在乱猜的 6.32；只加残差 4.3 到 4.7；只加 Pre-Norm 1 层 2.68，4、8 层停在 5.4 左右；残差加 Pre-Norm 从 2.34 降到 1.65。验证损失全部在 6.2 到 7.4 之间，没有明显好于乱猜。第一步时第 1 个 Block 的梯度：直接堆叠 4 层以上为 0，其余三种都能传回。训练前信号：直接堆叠每层至少缩小上千倍并下溢为 0，其余三种保持在 0.1 以上](/tinyllm/figures/block-depth.svg)](/tinyllm/figures/block-depth.svg)
 
 先看训练损失：
 

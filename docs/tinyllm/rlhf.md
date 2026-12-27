@@ -28,7 +28,7 @@ SFT 需要“标准答案”：每条指令配一个写好的回答。可很多�
 
 [Learning to Summarize from Human Feedback](https://arxiv.org/abs/2009.01325)在摘要任务上用这套流程超过了人写的参考摘要；[InstructGPT](https://arxiv.org/abs/2203.02155)把它用在通用指令上，1.3B 的 InstructGPT 在人工评估里比 175B 的 GPT-3 更受欢迎，这就是 ChatGPT 背后的经典流程。
 
-![RLHF 的三步：SFT、奖励模型、PPO；PPO 同时用到策略、参考、奖励模型、价值模型四个模型](/tinyllm/figures/rlhf-pipeline.svg)
+[![RLHF 的三步：SFT、奖励模型、PPO；PPO 同时用到策略、参考、奖励模型、价值模型四个模型](/tinyllm/figures/rlhf-pipeline.svg)](/tinyllm/figures/rlhf-pipeline.svg)
 
 怎么读这张图：上排是三步，每一步的输出是下一步的输入；下排是 PPO 这一步同时在用的四个模型，只有策略和价值模型在训练。
 
@@ -92,7 +92,11 @@ PPO（[Schulman 等，2017](https://arxiv.org/abs/1707.06347)）放到语言模�
 1. 8 条指令各采样 4 个回答。
 2. 每个回答 token 的奖励是 $-\beta(\log\pi - \log\pi_\text{ref})$，即每走一步都按偏离 SFT 的程度扣分；回答的最后一个 token 再加上奖励模型的分数。
 3. 价值模型估计每个位置之后还能拿到多少奖励，用 GAE（γ=1，λ=0.95）算出每个 token 的优势：比价值模型预期的好多少。再把这一批所有回答 token 的优势减去平均、除以标准差（白化），让每一步的更新幅度差不多。
-4. 用这批数据更新 2 轮：策略按 PPO 的裁剪目标更新（新旧概率之比限制在 0.8～1.2，一次不许改太多），价值模型回归实际得到的回报。第 1 轮时策略还没变，比值都是 1，裁剪要到第 2 轮才起作用。
+4. 用这批数据更新 2 轮：策略按 PPO 的裁剪目标更新（目标函数用 0.8～1.2 裁剪新旧概率比，削弱继续向同方向改大的收益；实际比值仍可能越界），价值模型回归实际得到的回报。第 1 轮时策略还没变，比值都是 1，裁剪要到第 2 轮才起作用。
+
+[![PPO 在每个回答 token 上计算 KL 惩罚，在末尾加入整句评分，再用价值模型和 GAE 把回报变成各位置的优势。](/tinyllm/figures/ppo-token-credit.svg)](/tinyllm/figures/ppo-token-credit.svg)
+
+怎么读这张图：从上往下看：先记录逐 token 的奖励，再结合价值估计计算优势，最后更新策略。π旧是本轮采样时的策略，πref 是长期冻结的 SFT，两者承担不同作用；PPO 裁剪目标不保证实际概率比始终留在区间内。
 
 <<< @/public/tinyllm/code/rlhf.py#ppo
 
@@ -118,7 +122,7 @@ PPO（[Schulman 等，2017](https://arxiv.org/abs/1707.06347)）放到语言模�
 β=0.0  第 100 步  奖励模型 10.48  评审 0.00  KL 167.3
 ```
 
-![PPO 的训练曲线与评估：左图是奖励模型的分，两次都一路涨；中图是评审的分，β=0 时掉到 0；右图是 64 条新指令上的评估](/tinyllm/figures/rlhf-results.svg)
+[![PPO 的训练曲线与评估：左图是奖励模型的分，两次都一路涨；中图是评审的分，β=0 时掉到 0；右图是 64 条新指令上的评估](/tinyllm/figures/rlhf-results.svg)](/tinyllm/figures/rlhf-results.svg)
 
 怎么读这张图：左、中两张图是训练时采样到的回答，横轴是步数，实线 β=0.05、虚线 β=0；右图是训练完以后在新指令上的评估，评审分和意象字个数除以 4 画在同一个尺度上。
 

@@ -46,7 +46,7 @@ tensor(inf, dtype=torch.float16)
 
 把浮点数想成二进制科学计数法 $\pm\,1.xxx\times2^{e}$：符号位决定正负，<strong>指数</strong>决定能覆盖多大的范围，<strong>尾数</strong>决定相近的数能分得多细。三种常见格式把 16 或 32 位分给这三部分的方式不同：
 
-![FP32 为 1 位符号、8 位指数、23 位尾数，eps 约 1.19e-7，最大约 3.4e38；FP16 为 1/5/10，eps 约 9.8e-4，最大 65504；BF16 为 1/8/7，eps 约 7.8e-3，最大约 3.4e38](/tinyllm/figures/float-formats.svg)
+[![FP32 为 1 位符号、8 位指数、23 位尾数，eps 约 1.19e-7，最大约 3.4e38；FP16 为 1/5/10，eps 约 9.8e-4，最大 65504；BF16 为 1/8/7，eps 约 7.8e-3，最大约 3.4e38](/tinyllm/figures/float-formats.svg)](/tinyllm/figures/float-formats.svg)
 
 横着比位宽。BF16 和 FP32 有同样的 8 位指数，所以最大值都约为 $3.4\times10^{38}$；代价是尾数只剩 7 位，1 附近的刻度间隔 `eps` 约 $7.8\times10^{-3}$。FP16 把位数更多地给了尾数（10 位），`eps` 约 $9.8\times10^{-4}$，刻度比 BF16 细 8 倍；但指数只有 5 位，最大有限数是 65504。
 
@@ -64,7 +64,7 @@ tensor(inf, dtype=torch.float16)
 
 `eps` 只描述 1 附近的刻度。浮点数的尾数位数固定，指数每加 1，相邻两个可表示数的间隔就翻一倍：
 
-![相邻可表示数的间隔随数值大小成比例增长（对数坐标）；同一量级上 BF16 的间隔是 FP16 的 8 倍；在 1000 附近 BF16 的间隔是 4，1000 与 1001 被存成同一个数；FP16 在 65504 以上没有有限值](/tinyllm/figures/float-spacing.svg)
+[![相邻可表示数的间隔随数值大小成比例增长（对数坐标）；同一量级上 BF16 的间隔是 FP16 的 8 倍；在 1000 附近 BF16 的间隔是 4，1000 与 1001 被存成同一个数；FP16 在 65504 以上没有有限值](/tinyllm/figures/float-spacing.svg)](/tinyllm/figures/float-spacing.svg)
 
 三条线都是斜着向上的阶梯：数越大，刻度越稀。同一量级上 BF16 的间隔是 FP16 的 8 倍（尾数少 3 位）。看 1000 附近：BF16 的间隔是 4，能存的数是 …996、1000、1004…，1001 只能舍入到 1000，这就是开头第一行的结果；FP16 在这里的间隔是 0.5，1001 能精确存下。FP16 的线在 65504 处截止，再往上没有有限值，所以 90000 变成了 `inf`。
 
@@ -122,7 +122,7 @@ $$
 
 全部使用 FP32 最简单，但显存和计算成本较高。前几节给出了一个分工思路：矩阵乘法量大、对舍入相对宽容，适合低精度；求和、归一化、softmax 和损失对范围和舍入敏感，留在高精度。混合精度就是让框架<strong>按算子</strong>做这种选择：
 
-![参数始终以 FP32 存储；进入 autocast 区域后，matmul、linear、conv 以 FP16/BF16 执行，在 CUDA 上 softmax、layer_norm 和损失以 FP32 执行，其余算子跟随输入 dtype；反向传播把梯度累积到 FP32 参数上；只有 FP16 需要 GradScaler](/tinyllm/figures/autocast-flow.svg)
+[![参数始终以 FP32 存储；进入 autocast 区域后，matmul、linear、conv 以 FP16/BF16 执行，在 CUDA 上 softmax、layer_norm 和损失以 FP32 执行，其余算子跟随输入 dtype；反向传播把梯度累积到 FP32 参数上；只有 FP16 需要 GradScaler](/tinyllm/figures/autocast-flow.svg)](/tinyllm/figures/autocast-flow.svg)
 
 从左往右读。参数一直以 FP32 存储；进入 `autocast` 区域后，`matmul`、`linear`、`conv` 先把输入转成 FP16/BF16 再算，在 CUDA 上 `softmax`、`layer_norm` 和损失在 FP32 里算，其余算子跟随输入的 dtype。反向传播把梯度累积回 FP32 参数，优化器也在 FP32 上更新。最右边的 `GradScaler` 只在 FP16 时需要。图中的算子名单以 CUDA 为例。不同设备的名单不一样：在 CPU 上（本章用 PyTorch 2.14 实测），`layer_norm` 不会被强制转成 FP32，而是跟随输入。下面这段代码里它接在以 BF16 计算的 `Linear` 后面，所以输出是 `torch.bfloat16`。具体策略随设备和 PyTorch 版本变化，以 [PyTorch AMP 文档](https://docs.pytorch.org/docs/stable/amp.html)为准，最可靠的办法是打印实际 dtype。
 
@@ -132,7 +132,7 @@ $$
 
 为什么参数本身要留在 FP32？看 1 附近能表示的数有多密：
 
-![1 附近的浮点刻度：FP32 的间隔约 1.2e-7，1.001 能保留；FP16 的间隔约 0.00098，1.001 舍入成 1.0009766；BF16 的间隔是 0.0078125，1.001 舍入回 1.0](/tinyllm/figures/bf16-rounding.svg)
+[![1 附近的浮点刻度：FP32 的间隔约 1.2e-7，1.001 能保留；FP16 的间隔约 0.00098，1.001 舍入成 1.0009766；BF16 的间隔是 0.0078125，1.001 舍入回 1.0](/tinyllm/figures/bf16-rounding.svg)](/tinyllm/figures/bf16-rounding.svg)
 
 怎么读这张图：每条数轴上的竖线是这种格式在 1 附近能精确表示的数，黑点是 1.0，橙点是 1.001。一个大小为 1 的权重加上 0.001 的更新：FP32 记得住；BF16 的相邻两个数相隔 0.0078，1.001 离 1.0 更近，舍入后原样回到 1.0，这一步更新白做了。训练中每步的更新量往往就在这个量级，所以混合精度训练只让前向和反向的计算用低精度，参数本身（叫主权重）和优化器状态保持 FP32。
 

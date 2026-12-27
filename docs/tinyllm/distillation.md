@@ -32,6 +32,10 @@ pageClass: tinyllm-course
 
 这一章在预训练的层面把前两种做一遍：老师是第 38 章的基座，学生是一个更小的模型。
 
+[![离线软标签蒸馏在固定文本上比较师生分布，on-policy 蒸馏则在学生自己采样的前缀上获得老师的反馈。](/tinyllm/figures/kd-on-policy.svg)](/tinyllm/figures/kd-on-policy.svg)
+
+怎么读这张图：上半图的前缀固定；下半图先让学生写，再让老师在这些前缀上给出分布。更新学生以后，下一轮可能走到新的前缀。本图只解释 on-policy 的机制，本章运行的仍是前两种离线实验。
+
 ::: info 本章代码从哪里来
 本章所有代码都在一个文件里：<a href="/tinyllm/code/distillation.py" download>distillation.py</a>（[在 GitHub 上查看](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/tinyllm/code/distillation.py)）。下面的代码块都是从这个文件里直接截取的片段，所以单独复制一段可能缺少 `import` 或前面定义的变量；想自己运行，请下载完整文件，`python distillation.py` 从头跑到尾即可。notebook 版本也由同一个文件生成，可以[在线查看](/tinyllm/notebooks/distillation)，或[在 Colab 中直接运行](https://colab.research.google.com/github/lewislau86/lewislau86.github.io/blob/master/docs/public/tinyllm/notebooks/distillation.ipynb)。正文引用的输出来自 torch 2.14.1+cpu、tokenizers 0.23.3；以“[计时，本机]”开头的输出和机器有关，正文只引用它们的大致数值。
 :::
@@ -71,7 +75,7 @@ pageClass: tinyllm-course
 
 ## 3. 三种训法
 
-![三种训学生的办法：从头训和序列级蒸馏每个位置只有一个正确答案，软标签蒸馏每个位置的目标是老师的整个分布](/tinyllm/figures/kd-methods.svg)
+[![三种训学生的办法：从头训和序列级蒸馏每个位置只有一个正确答案，软标签蒸馏每个位置的目标是老师的整个分布](/tinyllm/figures/kd-methods.svg)](/tinyllm/figures/kd-methods.svg)
 
 怎么读这张图：每一行是一种训法，右边的小柱状图是某一个位置上学生要拟合的目标：前两行只有一根柱子（一个正确答案），第三行是老师给出的整个分布。
 
@@ -91,7 +95,7 @@ pageClass: tinyllm-course
 老师自己的验证损失 4.305
 ```
 
-![蒸馏的结果：左图是三种训法的验证损失随步数变化，软标签一直最低；中图是软标签的三个变体；右图是训到 1800 步时从头训和软标签的比较](/tinyllm/figures/kd-results.svg)
+[![蒸馏的结果：左图是三种训法的验证损失随步数变化，软标签一直最低；中图是软标签的三个变体；右图是训到 1800 步时从头训和软标签的比较](/tinyllm/figures/kd-results.svg)](/tinyllm/figures/kd-results.svg)
 
 怎么读这张图：三张图的纵轴都是真实验证集上的损失，越低越好。左图 600 步处的竖条是 3 个种子的范围；中图的虚线是从头训（种子 0），红柱被截断了，实际是 6.33。
 

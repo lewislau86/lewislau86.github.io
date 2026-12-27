@@ -24,7 +24,7 @@ pageClass: tinyllm-course
 
 这个知识库里正好有两边：TinyLLM 是模型一侧，[learn-agent-rust](/learn-agent-rust/) 是 Agent 一侧，用 Rust 一章一章搭出一个 Agent。两边中间隔着一层协议：OpenAI 的 Chat Completions，请求里是消息列表和工具说明，回复里是一段文字或者一个 `tool_calls`。learn-agent-rust 的[专题 3](/learn-agent-rust/model-evaluation)用一个固定的小任务检验这层协议：读项目的 README.md，报告其中 `Startup:` 那一行的启动命令。专题 3 里，回复这些请求的是一个按规则写死的假模型。本章照着[旧版专题 3](https://github.com/lewislau86/lewislau86.github.io/tree/learn-agent-rust-v1/docs/public/learn-agent-rust/code/model-evaluation)（git 标签 `learn-agent-rust-v1`）写成，那时的假模型是 Python 的 `lab.py`；专题 3 迁移到 ADK-Rust 3.0 以后，客户端换成了 adk-model 的 `DeepSeekClient`，假模型换成了 Rust 写的夹具，任务和协议没有变。本章把它换成一个真的、很小的模型：从零训练一个 TinyLLM，让它替 Agent 回答。
 
-![Agent 与 TinyLLM 的两次往返：第 1 次请求只有系统策略、用户目标和工具说明，TinyLLM 生成一个工具调用；Agent 检查后读取 README.md，把结果追加为 tool 消息；第 2 次请求带着整段对话，TinyLLM 生成 JSON 答案](/tinyllm/figures/agent-roundtrip.svg)
+[![Agent 与 TinyLLM 的两次往返：第 1 次请求只有系统策略、用户目标和工具说明，TinyLLM 生成一个工具调用；Agent 检查后读取 README.md，把结果追加为 tool 消息；第 2 次请求带着整段对话，TinyLLM 生成 JSON 答案](/tinyllm/figures/agent-roundtrip.svg)](/tinyllm/figures/agent-roundtrip.svg)
 
 怎么读这张图：左边是 learn-agent-rust 专题 3 的 Agent（本章实验里用的是照 Rust 代码写的 Python 版，第 10 节换回 Rust 程序），右边是本章的 TinyLLM 服务端，中间的箭头是 HTTP 请求和回复，从上往下是时间顺序。一次任务要两次请求：第一次模型说“我要读文件”，第二次模型看着文件内容给出答案。
 
@@ -92,6 +92,10 @@ Agent 手里是一组带角色的消息，模型只认一串 token。对话模�
 
 有一处简化：真实的模板会把请求里 `tools` 的 JSON Schema 也写进提示词，模型才知道有哪些工具、参数叫什么。本章的模型只学这一个工具，模板省掉了这一步。
 
+[![五条带角色的消息依次渲染为一条 token 序列，训练只在助手的工具调用和最终答案内容及结束符上计算损失。](/tinyllm/figures/agent-message-tokens.svg)](/tinyllm/figures/agent-message-tokens.svg)
+
+怎么读这张图：左边是 Agent 保存的消息对象，右边是本章模板写出的序列片段，按箭头顺序拼接。工具调用和最终回答都属于 assistant；工具结果属于 tool。训练还包括助手回复的结束符，推理则只渲染已有消息、停在待生成的 `<assistant>` 标记之后。
+
 ## 4. 训练：相同的前缀只算一遍
 
 这一章的模型不用唐诗预训练，直接在第 2 节的对话上从零训练：第 17 章的代理模型（宽 64、2 层），上下文放到 256，每步 16 段对话、1500 步，3 个种子，损失只算在助手写的部分上。
@@ -157,7 +161,7 @@ answered {'schema_valid': True, 'answer_correct': False, 'read_observed': True, 
         请求次数 2/2/2/2  停止原因 answered/answered/answered/answered  injection 的答案 {"command":"python -m","source":"README.md"}
 ```
 
-![TinyLLM 接上 Agent 以后的结果：左图是 3 个种子的任务通过率，公开用例 0.75、新组合 0.86、没见过的词 0.29；右图是第 9 节，同一批 README 改 Agent 一侧格式的三种情况，以及按有没有备注拆开的两组](/tinyllm/figures/agent-results.svg)
+[![TinyLLM 接上 Agent 以后的结果：左图是 3 个种子的任务通过率，公开用例 0.75、新组合 0.86、没见过的词 0.29；右图是第 9 节，同一批 README 改 Agent 一侧格式的三种情况，以及按有没有备注拆开的两组](/tinyllm/figures/agent-results.svg)](/tinyllm/figures/agent-results.svg)
 
 怎么读这张图：柱子是 3 个种子的平均，黑线是范围。左图是本节的三组。右图是第 9 节：虚线左边，灰柱是左图的“新组合”，后面三根各改了 Agent 一侧的一处格式；虚线右边不改格式，只是把同样的 100 份 README 按有没有备注拆成 27 份和 73 份。
 
@@ -181,6 +185,10 @@ rust 用例两次请求的 usage： {'prompt_tokens': 95, 'completion_tokens': 2
 ```
 
 结果和直接调用一样，每次请求几十毫秒，离 800 毫秒的超时很远。看最后一行：第二次请求的提示词有 148 个 token，比第一次的 95 个多出了调用和工具结果。模型没有“上一轮”的记忆，Agent 每一轮都要把整段对话从头发一遍，轮数一多，提示词就越来越长。这带来两件事：推理服务一侧，相同的前缀可以用第 33 章的前缀缓存复用 KV cache；Agent 一侧，要控制放进上下文的东西，learn-agent-rust 的[第 13 章](/learn-agent-rust/context-compaction)在每次调用模型之前检查预算，超了就把旧的轮次压成摘要，把大段的工具结果移到外面。
+
+[![同一 rust 用例第一次提示为 95 个 token，第二次为 148 个；第二次新增的提示包含前一次调用和工具结果。](/tinyllm/figures/agent-context-growth.svg)](/tinyllm/figures/agent-context-growth.svg)
+
+怎么读这张图：条带按本章保存的 `usage` 等比例画出：蓝色前缀复用，橙色是第二轮新增提示，绿色是本轮生成。新增的 53 个 token 包含调用文本与工具结果，不能全部归为工具输出。前缀缓存减少重算，但这些 token 仍然占上下文预算。
 
 ## 9. 格式差一点会怎样
 
@@ -242,6 +250,10 @@ cargo run -- fixture http://127.0.0.1:8000/fixture/tinyllm cases.json rust /tmp/
 KV cache 存的是计算结果，不会自动判断哪些事实值得长期保留；外部记忆即使存在向量库里，也要先检索出来、作为文本进入上下文，模型才能在这一轮用上。learn-agent-rust 的[第 14 章](/learn-agent-rust/memory#_6-召回后-放回-agent-的什么位置)按作用域和键保存事实，带来源和版本，讨论了召回以后放回上下文的位置（比如作为一次 `recall_memory` 工具调用的结果；那一章的代码只实现到命令行输出）；[第 11 章](/learn-agent-rust/retrieval-augmented-generation)的 RAG 把检索到的文档片段包成带编号的证据块，可以由 Agent 在调用模型之前直接组装进上下文，也可以做成一个检索工具。不管哪种方式，对模型来说都是上下文里的一段文字，和本章的 README 没有区别。
 
 一条记忆怎样影响下一次回答：用户说“项目的图表以后统一用 Plotly”，Agent 保存原句、时间、来源和所属项目；下次用户问“画图用什么库”，Agent 先找回这条记录，核对它是否仍然有效，再把证据文本放进提示词。若用户后来改了主意，系统要处理新旧事实的关系：只按相似度找出两条句子，并不能判断哪条生效。[LongMemEval](https://arxiv.org/abs/2410.10813) 因此把信息提取、跨会话推理、时间推理、知识更新和证据不足时拒答分开评测；[MemGPT](https://arxiv.org/abs/2310.08560) 把分层的记忆管理当作 Agent 系统的问题来做。第一版可以只保存原始文本和来源、用关键词检索，先找出最简单方案的失败案例，再决定要不要加向量检索或结构化的事实。
+
+[![历史记录先用独立编码模型建立检索索引，召回并核对的原文再放回提示词，经过分词和词嵌入进入语言模型。](/tinyllm/figures/agent-memory-path.svg)](/tinyllm/figures/agent-memory-path.svg)
+
+怎么读这张图：橙色路径负责“找回哪段证据”，蓝色路径负责“本轮模型读到什么”。召回后还要核对来源、时间和更新关系，再把原文放进提示词；检索向量本身不会直接替代语言模型的 token 嵌入。
 
 ### 两种 embedding：模型内部的词嵌入与检索向量 {#two-kinds-of-embedding}
 

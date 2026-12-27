@@ -9,6 +9,7 @@ produced by running the first-run notebook (see the README section on TinyLLM).
 
 from html import escape
 from pathlib import Path
+import argparse
 import json
 import xml.etree.ElementTree as ET
 
@@ -18,6 +19,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 import numpy as np
+
+from tinyllm_mechanism_figures import generate as mechanism_figures
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -6577,6 +6580,8 @@ def kv_compress_results():
 def configure_plots():
     # Windows 用微软雅黑；其他平台依次尝试 PingFang 与 Noto Sans CJK。
     candidates = [Path("C:/Windows/Fonts/msyh.ttc"), Path("/System/Library/Fonts/PingFang.ttc"),
+                  Path("/System/Library/Fonts/STHeiti Light.ttc"),
+                  Path("/System/Library/Fonts/Supplemental/Songti.ttc"),
                   *Path("/usr/share/fonts").rglob("NotoSansCJK-Regular.ttc")]
     family = "sans-serif"
     for preferred in candidates:
@@ -6584,7 +6589,7 @@ def configure_plots():
             font_manager.fontManager.addfont(str(preferred))
             family = font_manager.FontProperties(fname=str(preferred)).get_name()
             break
-    plt.rcParams.update({"font.family": family, "font.size": 14, "svg.fonttype": "path", "svg.hashsalt": "tinyllm",
+    plt.rcParams.update({"font.family": [family, "DejaVu Sans"], "font.size": 14, "svg.fonttype": "path", "svg.hashsalt": "tinyllm",
                          "axes.unicode_minus": False, "axes.labelcolor": INK,
                          "text.color": INK, "xtick.color": INK, "ytick.color": INK,
                          "figure.facecolor": "#f8fafc", "axes.facecolor": "#ffffff"})
@@ -6683,7 +6688,15 @@ def qwen3_family():
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--only', choices=['mechanisms'], help='只刷新补充机制图')
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    mechanism_figures(svg=svg, text=text, box=box, arrow=arrow, path=path,
+                      circle=circle, root=ROOT)
+    if args.only == 'mechanisms':
+        print('mechanism figures written to', OUT)
+        return
     configure_plots()
     tensor_shape()
     broadcast()

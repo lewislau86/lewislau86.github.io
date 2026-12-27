@@ -24,7 +24,7 @@ pageClass: tinyllm-course
 
 先看全貌，再一代一代拆开：
 
-![第一代（2017）：为翻译设计的编码器-解码器 Transformer，用注意力取代循环网络、用位置编码标出词序，需要成对数据。第二代（2018～2023）：只有解码器，预测下一个 token；GPT-1 去掉编码器，GPT-2 把归一化挪到子层前，GPT-3 扩大到 1750 亿参数，2021 年出现 RoPE，2023 年 LLaMA 与 Llama 2 采用 RMSNorm、SwiGLU、RoPE 和 GQA。第三代（2024～2026）：稀疏加混合注意力；DeepSeek-V2/V3 用 MLA 压缩 KV 并采用细粒度 MoE，Qwen3-Next 与 Kimi Linear 把线性注意力和完整注意力按 3:1 混合，Kimi K3 有 2.8 万亿参数、896 个专家每次选 16 个、100 万 token 上下文](/tinyllm/figures/architecture-timeline.svg)
+[![第一代（2017）：为翻译设计的编码器-解码器 Transformer，用注意力取代循环网络、用位置编码标出词序，需要成对数据。第二代（2018～2023）：只有解码器，预测下一个 token；GPT-1 去掉编码器，GPT-2 把归一化挪到子层前，GPT-3 扩大到 1750 亿参数，2021 年出现 RoPE，2023 年 LLaMA 与 Llama 2 采用 RMSNorm、SwiGLU、RoPE 和 GQA。第三代（2024～2026）：稀疏加混合注意力；DeepSeek-V2/V3 用 MLA 压缩 KV 并采用细粒度 MoE，Qwen3-Next 与 Kimi Linear 把线性注意力和完整注意力按 3:1 混合，Kimi K3 有 2.8 万亿参数、896 个专家每次选 16 个、100 万 token 上下文](/tinyllm/figures/architecture-timeline.svg)](/tinyllm/figures/architecture-timeline.svg)
 
 ::: info 本章代码从哪里来
 本章所有代码都在一个文件里：<a href="/tinyllm/code/architecture-evolution.py" download>architecture-evolution.py</a>（[在 GitHub 上查看](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/tinyllm/code/architecture-evolution.py)）。下面的代码块都是从这个文件里直接截取的片段；想自己运行，请下载完整文件，`python architecture-evolution.py` 从头跑到尾即可。notebook 版本也由同一个文件生成，可以[在线查看](/tinyllm/notebooks/architecture-evolution)，或[在 Colab 中直接运行](https://colab.research.google.com/github/lewislau86/lewislau86.github.io/blob/master/docs/public/tinyllm/notebooks/architecture-evolution.ipynb)。
@@ -51,11 +51,11 @@ pageClass: tinyllm-course
 
 解码器那张表是下三角：第 1 个译词只能看自己，第 4 个能看前 4 个。这正是[第 6 章](./self-attention.md)的因果掩码。
 
-![三种注意力的掩码：编码器自注意力 5×5 全部允许；解码器自注意力 4×4 只允许下三角，10/16；交叉注意力 4×5 全部允许](/tinyllm/figures/mask-patterns.svg)
+[![三种注意力的掩码：编码器自注意力 5×5 全部允许；解码器自注意力 4×4 只允许下三角，10/16；交叉注意力 4×5 全部允许](/tinyllm/figures/mask-patterns.svg)](/tinyllm/figures/mask-patterns.svg)
 
 怎么读这张图：每张表的一行是“谁在看”，一列是“被看的是谁”，着色的格子表示允许。编码器和交叉注意力是满的，解码器自注意力只有下三角。第二代以后的语言模型去掉了编码器和交叉注意力，只留下中间这一种。
 
-![左：2017 年的 Transformer 用编码器读完整句英文 the book on the table，解码器逐词生成“桌子上的书”，每生成一个词都通过交叉注意力回头看原文的任意位置，因此词序不同也能对上。右：GPT 去掉编码器，只保留只能看前文的解码器，在连续文本上预测下一个 token](/tinyllm/figures/transformer-to-gpt.svg)
+[![左：2017 年的 Transformer 用编码器读完整句英文 the book on the table，解码器逐词生成“桌子上的书”，每生成一个词都通过交叉注意力回头看原文的任意位置，因此词序不同也能对上。右：GPT 去掉编码器，只保留只能看前文的解码器，在连续文本上预测下一个 token](/tinyllm/figures/transformer-to-gpt.svg)](/tinyllm/figures/transformer-to-gpt.svg)
 
 **它怎样实现目标：** 注意力让“书”可以直接去看 book，不管它们隔得多远、语序是否相同；所有位置可以同时计算，训练比 RNN 快得多。注意力本身分不出先后，所以要加**位置编码**（[第 7 章](./position-encoding.md)）；每个子层后面接残差和 LayerNorm（Post-Norm），再配一个前馈层。今天大模型里的零件，在这里已经基本齐了。
 
@@ -79,7 +79,7 @@ pageClass: tinyllm-course
 
 书、网页、代码、论坛帖子都能拿来练，数据从此不再是瓶颈。接下来的几年，目标没变，主要是把规模做大：
 
-![GPT-1 于 2018 年发布，1.17 亿参数，训练语料约 7000 本书；GPT-2 于 2019 年，15 亿参数，约 40GB 网页文本；GPT-3 于 2020 年，1750 亿参数，约 3000 亿 token；2022 年的 ChatGPT 在 GPT-3.5 基础上做了指令微调和人类反馈训练](/tinyllm/figures/gpt-scale.svg)
+[![GPT-1 于 2018 年发布，1.17 亿参数，训练语料约 7000 本书；GPT-2 于 2019 年，15 亿参数，约 40GB 网页文本；GPT-3 于 2020 年，1750 亿参数，约 3000 亿 token；2022 年的 ChatGPT 在 GPT-3.5 基础上做了指令微调和人类反馈训练](/tinyllm/figures/gpt-scale.svg)](/tinyllm/figures/gpt-scale.svg)
 
 研究者发现，损失会随着数据、参数和算力的增加，按相当稳定的规律下降（缩放定律）。GPT-3 有 1750 亿参数，只要在提示词里看几个例子，就能做没专门训练过的任务。
 
@@ -142,7 +142,7 @@ pageClass: tinyllm-course
 
 状态的大小和读了多少 token 无关，所以线性注意力的层不会随上下文变长而占用更多缓存。代价是“压缩”会丢细节，没法像完整注意力那样精确地回头找某一个字。Kimi K3 的做法是混合：大约每 4 层里 3 层用 KDA（在朴素线性注意力上加了按通道的遗忘门和 delta 更新规则），1 层保留完整注意力，用 Gated MLA（KV 先压缩再存）。上一节表格右边那一列，就是这种 3:1 混合的缓存估算，约为全部用完整注意力的四分之一：
 
-![按 32 层、每层 8 个 KV 头、每头 128 维、BF16 估算：每层都用完整注意力时，缓存从 4096 个 token 的 0.54 GB 涨到 100 万个 token 的 137 GB；3 层线性注意力加 1 层完整注意力时只有约四分之一，100 万个 token 约 34 GB](/tinyllm/figures/architecture-cost.svg)
+[![按 32 层、每层 8 个 KV 头、每头 128 维、BF16 估算：每层都用完整注意力时，缓存从 4096 个 token 的 0.54 GB 涨到 100 万个 token 的 137 GB；3 层线性注意力加 1 层完整注意力时只有约四分之一，100 万个 token 约 34 GB](/tinyllm/figures/architecture-cost.svg)](/tinyllm/figures/architecture-cost.svg)
 
 **② 前馈层的账：稀疏专家（MoE）。** 把一个大前馈层拆成很多个小前馈层（专家），路由器给每个 token 只挑少数几个：
 
@@ -158,7 +158,7 @@ Kimi K3：总参数 2.8 万亿，每个 token 用到 1040 亿（3.7%）
 
 **③ 训练稳定性的账：改残差和优化器。** Kimi K3 的 Attention Residuals 把“每层简单地加回残差流”改成：每一层可以有选择地回看前面所有层的输出。配合专门为稀疏 MoE 设计的稳定训练方法，才撑得住这么大的规模。
 
-![左：GPT-1 由 12 个相同的 Block 组成，每个 Block 是完整注意力加稠密前馈层。右：2026 年的典型做法每 4 层为一组，前 3 层用便宜的线性注意力、第 4 层用完整注意力，每层后接 MoE 前馈层；MoE 由很多小专家组成，路由器为每个 token 只挑少数几个，另有所有 token 共用的共享专家](/tinyllm/figures/modern-block.svg)
+[![左：GPT-1 由 12 个相同的 Block 组成，每个 Block 是完整注意力加稠密前馈层。右：2026 年的典型做法每 4 层为一组，前 3 层用便宜的线性注意力、第 4 层用完整注意力，每层后接 MoE 前馈层；MoE 由很多小专家组成，路由器为每个 token 只挑少数几个，另有所有 token 共用的共享专家](/tinyllm/figures/modern-block.svg)](/tinyllm/figures/modern-block.svg)
 
 怎么读这张图：左边是 GPT-1 的一层，完整注意力加稠密前馈层，12 层都一样；右边是 2026 年典型做法的一组 4 层，前 3 层用便宜的线性注意力、第 4 层用完整注意力，每层后面都接 MoE 前馈层，下方把 MoE 的内部展开。TinyLLM 的主线是两者之间的第二代结构：每层都是完整注意力加稠密 SwiGLU，右边这些零件在第 26、28 章等专题里对照。
 
