@@ -59,6 +59,10 @@ pageClass: tinyzero-course
 新 首试 G9 并列 12 落子 C1
 ```
 
+[![新版第一个试走 G9，第四个试走 C1，十二个点并列时 C1 的动作编号最小。](/tinyzero/figures/tie-break.svg)](/tinyzero/figures/tie-break.svg)
+
+先找圆圈里的 1，它在 G9。再从棋盘左上角逐行扫描，遇到的第一个圆圈却在 C1。圆内的 4 是访问顺序，C1 实际只得了一票。
+
 两个版本都碰到了 12 个不同的点，每个只试过一次。按[第 8 章的自我对弈策略](./self-play.md#temperature)，这些点各有 $1/12$ 的概率被抽中。诊断时用 `best`，它从编号 0 扫到 80，遇到并列最大值保留第一个。C1 就是新版访问过的 12 个点里编号最小的那个。单看落子坐标，很容易把这个顺序误读为棋手对 C1 特别有把握。
 
 ## 2. 复盘一盘只多走两手的棋
@@ -70,7 +74,7 @@ pageClass: tinyzero-course
 规则玩家会选 F5
 ```
 
-![训练后的黑棋把第九手下在 G9，白棋随后占据 F5 取得胜利。](/tinyzero/figures/diagnosis.svg)
+[![训练后的黑棋把第九手下在 G9，白棋随后占据 F5 取得胜利。](/tinyzero/figures/diagnosis.svg)](/tinyzero/figures/diagnosis.svg)
 
 先遮住右图。黑棋把子下在右下角后，第五行发生了什么变化？什么也没有。白棋依旧只差 F5。再看右图，最后这一步就能解释整盘失败。
 

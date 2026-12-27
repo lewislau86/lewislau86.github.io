@@ -5,6 +5,7 @@ from collections import Counter
 import json
 from pathlib import Path
 from random import Random
+import re
 from statistics import mean
 import sys
 from xml.sax.saxutils import escape
@@ -13,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'docs/public/tinyzero'
 sys.path.insert(0, str(PUBLIC))
 sys.dont_write_bytecode = True
+from tinyzero_diagrams import draw as draw_diagrams
 from tinyzero import Board, format_move, RulePlayer, parse_move
 from tinyzero.match import PUZZLE, RACE
 from tinyzero.human_data import GAMES
@@ -23,6 +25,7 @@ from tinyzero.portable import read_model, portable_predict
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--check', action='store_true')
 args = parser.parse_args()
+generated = set()
 DARK, GREY, TEAL, BLUE, ORANGE = '#1e293b', '#64748b', '#0f766e', '#2563eb', '#b45309'
 
 
@@ -35,14 +38,17 @@ def box(x, y, w, h, color, r=6):
     return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{color}"/>'
 
 
-def write(name, title, h, shapes):
-    svg = '\n'.join(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 %d" '
-                     'font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">' % h,
-                     f'<title>{escape(title)}</title>', box(0, 0, 660, h, '#f8fafc'),
-                     text(330, 32, title, 20, bold=True), *shapes, '</svg>', ''])
+def write(name, title, h, shapes, width=660, header=True):
+    svg = '\n'.join(['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" '
+                     'font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">' % (width, h),
+                     f'<title>{escape(title)}</title>', box(0, 0, width, h, '#f8fafc'),
+                     *([text(width//2, 32, title, 20, bold=True)] if header else []), *shapes, '</svg>', ''])
     path = PUBLIC / 'figures' / (name + '.svg')
+    if path.name in generated:
+        raise SystemExit(f'配图重名：{path.name}')
+    generated.add(path.name)
     if args.check:
-        if path.read_text('utf8') != svg:
+        if not path.is_file() or path.read_text('utf8') != svg:
             raise SystemExit(f'{name} 需要重绘')
     else:
         path.parent.mkdir(exist_ok=True)
@@ -172,7 +178,17 @@ def comparison(slug, title, rows):
     shapes = []
     peak = max(abs(x) for _, x in rows) or 1
     signed = any(x < 0 for _, x in rows)
+    # 正确率、得分率统一画到 1，避免把 5% 误读为满分。其余图标出各自的刻度。
+    if title.endswith(('正确率', '得分率')):
+        peak = 1
     zero, width = (339, 161) if signed else (160, 344)
+    bottom = 48+37*len(rows)
+    left = zero-width if signed else zero
+    shapes.append(box(left, bottom, zero+width-left, 1, '#94a3b8', 0))
+    for fraction in ((-1, 0, 1) if signed else (0, 0.5, 1)):
+        pos = zero+fraction*width
+        tick = f'{fraction*peak:.5f}'.rstrip('0').rstrip('.')
+        shapes.extend([box(pos-0.5, bottom, 1, 5, GREY, 0), text(pos, bottom+22, tick, 14, GREY)])
     shapes.append(box(zero-1, 48, 2, 37*len(rows), GREY, 0))
     for i, (label, value) in enumerate(rows):
         y = 66+37*i
@@ -182,7 +198,7 @@ def comparison(slug, title, rows):
         shapes += [text(141, y+5, label, 16, DARK, True, 'end'),
                    box(zero if value >= 0 else zero-size, y-8, size, 16, color, 3),
                    text(532, y+5, number, 16, DARK, False, 'start')]
-    write(slug, title, 61+37*len(rows), shapes)
+    write(slug, title, bottom+35, shapes)
 
 
 def curves(slug, title, data):
@@ -199,14 +215,14 @@ def curves(slug, title, data):
             shapes.extend([box(x, ypos, 234, 1, '#cbd5e1', 0),
                            text(x-7, ypos+4, f'{peak*v:.2f}', 13, GREY, False, 'end')])
         for j in range(len(next(iter(data.values())))):
-            shapes.append(text(x+58*j, y+132, f'{j} 轮', 13, GREY))
+            shapes.append(text(x+58*j, y+139, f'{j} 轮', 13, GREY))
         for path, color in zip(data.values(), (BLUE, ORANGE)):
             points = [(x+j*58, y+112*(1-row[k]/peak)) for j, row in enumerate(path) if row[k] is not None]
             coords = ' '.join(f'{a},{b}' for a, b in points)
             shapes.append(f'<polyline points="{coords}" fill="none" stroke="{color}" stroke-width="2.5"/>')
             for a, b in points:
                 shapes.append(f'<circle cx="{a}" cy="{b}" r="3.6" fill="{color}"/>')
-    write(slug, title, 469, shapes)
+    write(slug, title, 481, shapes)
 
 
 def matrix(slug, title, rows):
@@ -224,3 +240,29 @@ def matrix(slug, title, rows):
 for slug, (title, values) in json.loads((ROOT/'scripts/data/tinyzero-advanced.json').read_text()).items():
     draw = {'league': matrix, 'beyond-imitation': curves}.get(slug, comparison)
     draw(slug, title, values)
+
+
+draw_diagrams(write)
+
+
+def check_references():
+    """VitePress 可能会内联小图，正文链接仍须能单独打开同一份原图。"""
+    source = ROOT / 'docs/tinyzero'
+    referenced = set()
+    image = re.compile(r'!\[([^\]]*)\]\((/tinyzero/figures/([^/)]+\.svg))\)')
+    for page in source.glob('*.md'):
+        body = page.read_text('utf8')
+        for match in image.finditer(body):
+            alt, url, filename = match.groups()
+            if filename not in generated:
+                raise SystemExit(f'{page.name} 引用了未生成的图：{filename}')
+            if not alt.strip() or f'[{match.group()}]({url})' not in body:
+                raise SystemExit(f'{page.name} 请为 {filename} 补齐替代文字及原图链接')
+            referenced.add(filename)
+    if missing := generated - referenced:
+        raise SystemExit(f'正文未引用这些图：{sorted(missing)}')
+    print(f'已核对 {len(referenced)} 张 TinyZero 配图和正文引用')
+
+
+if args.check:
+    check_references()

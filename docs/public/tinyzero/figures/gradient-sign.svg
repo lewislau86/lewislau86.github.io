@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 347" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>两种抽样，为什么都把 H6 的分数往上推？</title>
+<rect x="0" y="0" width="600" height="347" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">两种抽样，为什么都把 H6 的分数往上推？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="96" y="100.3" font-size="18" text-anchor="middle" font-weight="450" fill="#475e74">采样与回报</text>
+<text x="302" y="100.3" font-size="18" text-anchor="middle" font-weight="450" fill="#475e74">对数概率梯度</text>
+<text x="507" y="100.3" font-size="18" text-anchor="middle" font-weight="450" fill="#475e74">乘回报后</text>
+<rect x="23.5" y="132" width="145" height="44" rx="9" fill="#d5f4eb"/>
+<text x="96" y="160.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">H6   +1</text>
+<path d="M179 154 L217 154" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M217 154 L209.327 149.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M217 154 L209.327 158.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="223" y="132" width="158" height="44" rx="9" fill="#e3edff"/>
+<text x="302" y="160.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">+0.5 / -0.5</text>
+<path d="M384 154 L422 154" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M422 154 L414.327 149.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M422 154 L414.327 158.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="428" y="132" width="158" height="44" rx="9" fill="#d5f4eb"/>
+<text x="507" y="160.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">+0.5 / -0.5</text>
+<rect x="23.5" y="221" width="145" height="44" rx="9" fill="#ffedd5"/>
+<text x="96" y="249.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">B7   -1</text>
+<path d="M179 243 L217 243" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M217 243 L209.327 238.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M217 243 L209.327 247.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="223" y="221" width="158" height="44" rx="9" fill="#e3edff"/>
+<text x="302" y="249.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">-0.5 / +0.5</text>
+<path d="M384 243 L422 243" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M422 243 L414.327 238.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M422 243 L414.327 247.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="428" y="221" width="158" height="44" rx="9" fill="#d5f4eb"/>
+<text x="507" y="249.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">+0.5 / -0.5</text>
+<path d="M22 295 L578 295" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="326.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">两点等概率。每对数按 H6、B7 排列，最右列为上升方向。</text>
+</svg>

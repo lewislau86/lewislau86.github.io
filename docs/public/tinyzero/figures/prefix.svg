@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 337" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>从九手棋谱里抽出黑方的示范</title>
+<rect x="0" y="0" width="600" height="337" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">从九手棋谱里抽出黑方的示范</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="52" y="100.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">1</text>
+<circle cx="52" cy="141" r="24" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="52" y="147.65" font-size="19" text-anchor="middle" font-weight="650" fill="white">A1</text>
+<path d="M52 170 L52 207" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M52 207 L56.7042 199.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M52 207 L47.2958 199.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="10" y="214" width="84" height="44" rx="9" fill="#d5f4eb"/>
+<text x="52" y="242.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">前 0 手</text>
+<text x="114" y="100.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">2</text>
+<circle cx="114" cy="141" r="24" fill="white" stroke="#475e74" stroke-width="1"/>
+<text x="114" y="147.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">F9</text>
+<text x="176" y="100.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">3</text>
+<circle cx="176" cy="141" r="24" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="176" y="147.65" font-size="19" text-anchor="middle" font-weight="650" fill="white">B1</text>
+<path d="M176 170 L176 207" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M176 207 L180.704 199.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M176 207 L171.296 199.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="130" y="214" width="92" height="44" rx="9" fill="#d5f4eb"/>
+<text x="176" y="242.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">前 2 手</text>
+<text x="238" y="100.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">4</text>
+<circle cx="238" cy="141" r="24" fill="white" stroke="#475e74" stroke-width="1"/>
+<text x="238" y="147.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">H7</text>
+<text x="300" y="100.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">5</text>
+<circle cx="300" cy="141" r="24" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="300" y="147.65" font-size="19" text-anchor="middle" font-weight="650" fill="white">C1</text>
+<path d="M300 170 L300 207" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M300 207 L304.704 199.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M300 207 L295.296 199.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="254" y="214" width="92" height="44" rx="9" fill="#d5f4eb"/>
+<text x="300" y="242.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">前 4 手</text>
+<text x="362" y="100.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">6</text>
+<circle cx="362" cy="141" r="24" fill="white" stroke="#475e74" stroke-width="1"/>
+<text x="362" y="147.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">I5</text>
+<text x="424" y="100.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">7</text>
+<circle cx="424" cy="141" r="24" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="424" y="147.65" font-size="19" text-anchor="middle" font-weight="650" fill="white">D1</text>
+<path d="M424 170 L424 207" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M424 207 L428.704 199.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M424 207 L419.296 199.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="378" y="214" width="92" height="44" rx="9" fill="#d5f4eb"/>
+<text x="424" y="242.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">前 6 手</text>
+<text x="486" y="100.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">8</text>
+<circle cx="486" cy="141" r="24" fill="white" stroke="#475e74" stroke-width="1"/>
+<text x="486" y="147.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">C6</text>
+<text x="548" y="100.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">9</text>
+<circle cx="548" cy="141" r="24" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="548" y="147.65" font-size="19" text-anchor="middle" font-weight="650" fill="white">E1</text>
+<path d="M548 170 L548 207" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M548 207 L552.704 199.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M548 207 L543.296 199.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="502" y="214" width="92" height="44" rx="9" fill="#d5f4eb"/>
+<text x="548" y="242.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">前 8 手</text>
+<path d="M22 285 L578 285" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="316.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">每个黑子配一份落子前的快照。白方落子保留在后续输入里。</text>
+</svg>

@@ -47,6 +47,10 @@ pageClass: tinyzero-course
 
 ## 2. 输了一轮，下一轮从哪里开始？
 
+[![挑战失败后，续练从落败候选者出发，回退从现任冠军出发，两个分支都保留固定基准。](/tinyzero/figures/retry.svg)](/tinyzero/figures/retry.svg)
+
+先看中间一行。两条路线拿到同样的新增训练预算，唯一有意改变的是下一轮从哪份权重起步。底部两路各练三盘，互不交换训练样本。
+
 ::: details 展开代码 · 冠军与候选者分开保存
 
 <<< @/public/tinyzero/code/beyond-imitation.py#step2
@@ -69,7 +73,7 @@ pageClass: tinyzero-course
 
 ## 3. 同一轮变化，四种读法 {#curves}
 
-![续练与回退 · 同一套开局上的四项指标](/tinyzero/figures/beyond-imitation.svg)
+[![四张图对照续练与回退。续练组第 1 到第 4 轮自弈损失总体下降，真人落点命中率也下降。](/tinyzero/figures/beyond-imitation.svg)](/tinyzero/figures/beyond-imitation.svg)
 
 图中蓝色为续练，橙色为回退。两条线开始重合。第 0 轮还没有自弈损失，图上留空。先读续练组第 1 轮和第 4 轮。
 

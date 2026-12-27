@@ -44,6 +44,10 @@ pageClass: tinyzero-course
 
 把前 40 手当作提示词，落子视为回答。示范给出 H6，偏好对把 H6 排在 B7 前，轨迹还要写入动作后的状态和结果。B7 后的棋局尚未结束，追加白方 F5 才有黑负。比较偏好时可以用[第 13 章的反事实证明](./credit-assignment.md#branches)，而裁判逐步执行时要忠实保留未结束状态。
 
+[![同一盘面可以只示范 H6、比较 H6 和 B7，或执行 B7 和 F5 后按终局打分。](/tinyzero/figures/feedback.svg)](/tinyzero/figures/feedback.svg)
+
+从左往右读，每一行只保留一种反馈。若删掉最后一行的 F5，前两行仍能用，最后一行却少了裁判判负所需的一步。
+
 | 手里的数据 | 可以动手做什么 | 还需要补什么 |
 | --- | --- | --- |
 | 提示和一个答案 | [监督微调](../post-training/datawhale/sft-practice.md) | 序列训练时标明哪些 token 计入损失 |
@@ -60,7 +64,7 @@ H6 网络 0.02103 搜索 0.00000
 B7 网络 0.02586 搜索 0.08333
 ```
 
-![同一局面 · 网络概率与访问比例](/tinyzero/figures/post-training.svg)
+[![网络给 H6 约 2.1% 的概率，搜索没有访问它。B7 的网络概率约为 2.6%，访问占比约为 8.3%。](/tinyzero/figures/post-training.svg)](/tinyzero/figures/post-training.svg)
 
 黑棋在当前模型下有约 2.1% 的概率直接选 H6。12 次模拟却没给它一票。若当时从票数分布抽签，实际采样分布是 $\pi_{\mathrm{search}}$。若直接按网络抽签，才是 $p_\theta$。需要行为策略概率的算法必须知道当时用的是哪一套。
 
@@ -84,6 +88,10 @@ B7 网络 0.02586 搜索 0.08333
 $$
 A_i=\frac{r_i-\bar r}{\sqrt{\frac1K\sum_j(r_j-\bar r)^2}+\varepsilon}.
 $$
+
+[![组内六次采样有三次答对，答案 42 得正优势，答案 41 得负优势。](/tinyzero/figures/group.svg)](/tinyzero/figures/group.svg)
+
+先竖看第三列。回答 41 得到的奖励是零，减去本组均值以后却有了负号。再横看最后一行，正负相抵，恰好说明这些分数衡量的是组内相对表现。
 
 三对三错时，答对得 $+1$，答错得 $-1$。整组全错时，每个分子都是零。只加一个很小的分母保护项无法创造组内差异。需要改变采样或题目难度，或者补充有区分度的反馈。
 

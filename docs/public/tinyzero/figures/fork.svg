@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 469" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一个第 41 手，三种走法</title>
+<rect x="0" y="0" width="600" height="469" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">同一个第 41 手，三种走法</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="43.19" y="101.19" width="301.62" height="301.62" rx="6" fill="#f7e4c0"/>
+<path d="M62 120 L62 384" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M62 120 L326 120" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="62" y="93.44" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">A</text>
+<text x="29.19" y="125.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">1</text>
+<path d="M95 120 L95 384" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M62 153 L326 153" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="95" y="93.44" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">B</text>
+<text x="29.19" y="158.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">2</text>
+<path d="M128 120 L128 384" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M62 186 L326 186" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="128" y="93.44" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">C</text>
+<text x="29.19" y="191.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">3</text>
+<path d="M161 120 L161 384" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M62 219 L326 219" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="161" y="93.44" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">D</text>
+<text x="29.19" y="224.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">4</text>
+<path d="M194 120 L194 384" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M62 252 L326 252" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="194" y="93.44" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">E</text>
+<text x="29.19" y="257.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">5</text>
+<path d="M227 120 L227 384" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M62 285 L326 285" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="227" y="93.44" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">F</text>
+<text x="29.19" y="290.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">6</text>
+<path d="M260 120 L260 384" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M62 318 L326 318" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="260" y="93.44" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">G</text>
+<text x="29.19" y="323.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">7</text>
+<path d="M293 120 L293 384" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M62 351 L326 351" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="293" y="93.44" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">H</text>
+<text x="29.19" y="356.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">8</text>
+<path d="M326 120 L326 384" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M62 384 L326 384" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="326" y="93.44" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">I</text>
+<text x="29.19" y="389.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">9</text>
+<path d="M194 186 L326 318" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+<path d="M194 219 L326 351" stroke="#2159bd" stroke-width="6" stroke-linecap="round"/>
+<circle cx="128" cy="252" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="293" cy="318" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="161" cy="318" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="194" cy="318" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="293" cy="186" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="194" cy="219" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="260" cy="252" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="260" cy="318" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="227" cy="219" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="260" cy="384" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="326" cy="285" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="128" cy="285" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="293" cy="252" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="161" cy="252" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="161" cy="384" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="161" cy="120" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="128" cy="219" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="62" cy="153" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="62" cy="384" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="161" cy="285" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="194" cy="186" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="326" cy="351" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="128" cy="318" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="95" cy="285" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="194" cy="351" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="260" cy="285" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="227" cy="186" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="128" cy="384" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="326" cy="252" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="62" cy="252" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="62" cy="186" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="326" cy="153" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="227" cy="351" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="194" cy="153" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="128" cy="351" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="62" cy="120" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="326" cy="318" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="293" cy="120" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="260" cy="120" r="12.705" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="293" cy="153" r="12.705" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="293" cy="285" r="15.18" fill="#0f766e" stroke="white" stroke-width="1.5"/>
+<text x="293" y="290.6" font-size="16" text-anchor="middle" font-weight="650" fill="white">胜</text>
+<circle cx="227" cy="252" r="15.18" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="227" y="257.6" font-size="16" text-anchor="middle" font-weight="650" fill="white">挡</text>
+<circle cx="95" cy="318" r="15.18" fill="#a44a09" stroke="white" stroke-width="1.5"/>
+<text x="95" y="323.6" font-size="16" text-anchor="middle" font-weight="650" fill="white">实</text>
+<rect x="355" y="108" width="222" height="68" rx="9" fill="#d5f4eb"/>
+<text x="466" y="135.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">H6</text>
+<text x="466" y="161.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">黑方斜线连五</text>
+<rect x="355" y="209" width="222" height="68" rx="9" fill="#e3edff"/>
+<text x="466" y="236.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">F5</text>
+<text x="466" y="262.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">挡住白棋，继续</text>
+<rect x="355" y="310" width="222" height="68" rx="9" fill="#ffedd5"/>
+<text x="466" y="337.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">B7</text>
+<text x="466" y="363.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">白方接 F5 获胜</text>
+<path d="M22 417 L578 417" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="448.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">圆标都是空位。绿色是黑方可连成的线，蓝色是白方威胁。</text>
+</svg>

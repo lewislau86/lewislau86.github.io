@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 437" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>推理模型和训练断点各带走什么？</title>
+<rect x="0" y="0" width="600" height="437" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">推理模型和训练断点各带走什么？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="156" y="101" font-size="20" text-anchor="middle" font-weight="650" fill="#2159bd">导出模型</text>
+<rect x="38.5" y="124" width="235" height="44" rx="9" fill="#e3edff"/>
+<text x="156" y="152.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">权重和偏置</text>
+<rect x="38.5" y="184" width="235" height="44" rx="9" fill="#e9eff5"/>
+<text x="156" y="212.65" font-size="19" text-anchor="middle" font-weight="650" fill="#475e74">—</text>
+<rect x="38.5" y="244" width="235" height="44" rx="9" fill="#e9eff5"/>
+<text x="156" y="272.65" font-size="19" text-anchor="middle" font-weight="650" fill="#475e74">—</text>
+<path d="M156 293 L156 324" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M156 324 L160.704 316.327" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M156 324 L151.296 316.327" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<text x="156" y="357.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">载入棋盘</text>
+<text x="444" y="101" font-size="20" text-anchor="middle" font-weight="650" fill="#0f766e">本机训练断点</text>
+<rect x="326.5" y="124" width="235" height="44" rx="9" fill="#d5f4eb"/>
+<text x="444" y="152.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">权重和偏置</text>
+<rect x="326.5" y="184" width="235" height="44" rx="9" fill="#d5f4eb"/>
+<text x="444" y="212.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">优化器动量</text>
+<rect x="326.5" y="244" width="235" height="44" rx="9" fill="#d5f4eb"/>
+<text x="444" y="272.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">经验池与轮次</text>
+<path d="M444 293 L444 324" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M444 324 L448.704 316.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M444 324 L439.296 316.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="444" y="357.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">恢复下一局训练</text>
+<path d="M22 385 L578 385" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="416.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">这里只列候选者。浏览器还保存陪练、冠军和已学习的棋谱。</text>
+</svg>

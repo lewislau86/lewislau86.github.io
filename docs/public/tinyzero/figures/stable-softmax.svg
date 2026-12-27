@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 411" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>先平移再取指数，两个分数仍差 1</title>
+<rect x="0" y="0" width="600" height="411" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">先平移再取指数，两个分数仍差 1</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="34" y="109.3" font-size="18" text-anchor="start" font-weight="450" fill="#172b42">原始分数</text>
+<rect x="167.5" y="81" width="163" height="44" rx="9" fill="#e3edff"/>
+<text x="249" y="109.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">1000</text>
+<rect x="381.5" y="81" width="163" height="44" rx="9" fill="#d5f4eb"/>
+<text x="463" y="109.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">999</text>
+<text x="34" y="179.3" font-size="18" text-anchor="start" font-weight="450" fill="#172b42">减去最大值</text>
+<path d="M249 128 L249 148" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M249 148 L253.704 140.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M249 148 L244.296 140.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="167.5" y="151" width="163" height="44" rx="9" fill="#e3edff"/>
+<text x="249" y="179.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">0</text>
+<path d="M463 128 L463 148" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M463 148 L467.704 140.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M463 148 L458.296 140.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="381.5" y="151" width="163" height="44" rx="9" fill="#d5f4eb"/>
+<text x="463" y="179.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">-1</text>
+<text x="34" y="249.3" font-size="18" text-anchor="start" font-weight="450" fill="#172b42">取指数</text>
+<path d="M249 198 L249 218" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M249 218 L253.704 210.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M249 218 L244.296 210.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="167.5" y="221" width="163" height="44" rx="9" fill="#e3edff"/>
+<text x="249" y="249.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">1</text>
+<path d="M463 198 L463 218" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M463 218 L467.704 210.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M463 218 L458.296 210.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="381.5" y="221" width="163" height="44" rx="9" fill="#d5f4eb"/>
+<text x="463" y="249.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">0.3679</text>
+<text x="34" y="319.3" font-size="18" text-anchor="start" font-weight="450" fill="#172b42">归一化</text>
+<path d="M249 268 L249 288" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M249 288 L253.704 280.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M249 288 L244.296 280.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="167.5" y="291" width="163" height="44" rx="9" fill="#e3edff"/>
+<text x="249" y="319.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">73.11%</text>
+<path d="M463 268 L463 288" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M463 288 L467.704 280.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M463 288 L458.296 280.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="381.5" y="291" width="163" height="44" rx="9" fill="#d5f4eb"/>
+<text x="463" y="319.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">26.89%</text>
+<path d="M22 359 L578 359" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="390.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">两列始终使用同一个平移量，最大指数被固定在 1。</text>
+</svg>

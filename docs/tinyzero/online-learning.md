@@ -39,6 +39,10 @@ pageClass: tinyzero-course
 
 保存下来的九个坐标足够恢复棋盘和胜负。若想知道白方当时怎么想，还得记下版本、策略概率、是否做过搜索和搜索票数。默认文件里没有这些字段。
 
+[![九手人机棋谱只提取黑方五个落子前缀，最后一条示范输入已有八手。](/tinyzero/figures/prefix.svg)](/tinyzero/figures/prefix.svg)
+
+沿 E1 的箭头往下读，目标是第九手，输入只到第八手。白棋走过的 C6 在输入里，程序没有要求模型预测 C6。
+
 ## 2. 从对手身上学什么？
 
 我们只取黑方走之前的五个局面。第一种老师把黑方落子作为独热目标，第二种老师从原来的网络重新搜索 64 次。这两种老师看到相同的前缀，区别在标签。
@@ -48,6 +52,10 @@ pageClass: tinyzero-course
 ```text
 黑方示范 5 末手示范 E1 重搜首选 E1
 ```
+
+[![白棋第八手可在 E1 防守，白走 C6 后轮到黑棋在 E1 取胜，只有后者进入示范。](/tinyzero/figures/whose-turn.svg)](/tinyzero/figures/whose-turn.svg)
+
+对照两图的 C6。多了这颗白子，E1 就从白方的防守点变成黑方的胜点。只学右图这道题，模型没有练到左图的防守。
 
 最后一手意见一致，两份分布仍可能差得很远。模仿目标把全部质量给 E1，搜索可能分票。脚本也支持读到一半的棋，因此这里只更新策略，不给未完局猜一个胜负。
 
@@ -65,7 +73,7 @@ pageClass: tinyzero-course
 重搜 原题概率 0.0526 下一局空盘首选 E4
 ```
 
-![同一盘示范 · 末手在更新后的概率](/tinyzero/figures/online-learning.svg)
+[![同一盘示范，末手概率在只存档、模仿和重搜三组依次约为 1.3%、11.4%、5.3%。](/tinyzero/figures/online-learning.svg)](/tinyzero/figures/online-learning.svg)
 
 三个分支都从相同的种子 7 权重开始。两个更新分支用同一张抽样表，训练 24 批。把参数转成 JSON 再读回，确认同一局面的预测一致。重搜分支会写入或覆盖 `tinyzero-review.json`，可在[第 12 章的棋盘](./play.md)载入。
 

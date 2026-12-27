@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 407" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一手棋可以留下三种不同的反馈</title>
+<rect x="0" y="0" width="600" height="407" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">同一手棋可以留下三种不同的反馈</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="31" y="98" width="142" height="44" rx="9" fill="#e3edff"/>
+<text x="102" y="126.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">示范</text>
+<path d="M178 120 L201 120" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M201 120 L193.327 115.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M201 120 L193.327 124.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<text x="306" y="126.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">选 H6</text>
+<path d="M408 120 L431 120" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M431 120 L423.327 115.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M431 120 L423.327 124.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="438" y="98" width="134" height="44" rx="9" fill="#e3edff"/>
+<text x="505" y="126.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">监督微调</text>
+<rect x="31" y="187" width="142" height="44" rx="9" fill="#d5f4eb"/>
+<text x="102" y="215.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">偏好</text>
+<path d="M178 209 L201 209" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M201 209 L193.327 204.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M201 209 L193.327 213.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<text x="306" y="215.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">H6 优于 B7</text>
+<path d="M408 209 L431 209" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M431 209 L423.327 204.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M431 209 L423.327 213.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="438" y="187" width="134" height="44" rx="9" fill="#d5f4eb"/>
+<text x="505" y="215.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">偏好学习</text>
+<rect x="31" y="276" width="142" height="44" rx="9" fill="#ffedd5"/>
+<text x="102" y="304.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">轨迹</text>
+<path d="M178 298 L201 298" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M201 298 L193.327 293.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M201 298 L193.327 302.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<text x="306" y="304.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">B7 → F5 → 黑负</text>
+<path d="M408 298 L431 298" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M431 298 L423.327 293.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M431 298 L423.327 302.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="438" y="276" width="134" height="44" rx="9" fill="#ffedd5"/>
+<text x="505" y="304.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">验证结果</text>
+<path d="M22 355 L578 355" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="386.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">起点都是前 40 手。只走到 B7 时，裁判还不能给出终局奖励。</text>
+</svg>

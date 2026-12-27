@@ -42,7 +42,7 @@ pageClass: tinyzero-course
 
 ## 2. 让棋盘提供两张清单
 
-![防守题中黑棋应抢 F5，进攻题中黑棋走 E1 就能取胜。](/tinyzero/figures/players.svg)
+[![防守题中黑棋应抢 F5，进攻题中黑棋走 E1 就能取胜。](/tinyzero/figures/players.svg)](/tinyzero/figures/players.svg)
 
 注意右图两行的区别。黑棋占了 A1 到 D1，白棋占了 A2 到 D2。黑棋如果能把 E1 变成自己的棋子，对局就结束了。白棋在 E2 的机会随之消失。
 
@@ -64,6 +64,10 @@ pageClass: tinyzero-course
 ## 3. 把优先级写成循环顺序
 
 <<< @/public/tinyzero/tinyzero/players.py#rule
+
+[![规则玩家先查己方胜点，再查对方胜点，两份清单都空时才随机选点。](/tinyzero/figures/rule-choice.svg)](/tinyzero/figures/rule-choice.svg)
+
+先拿进攻题走一遍。第一行就能交出 E1，第二行的 E2 还有机会被选中吗？再让程序处理防守题，看它在哪一行返回。
 
 读这段代码时把 `return` 圈起来。只要当前清单非空，函数就交出动作，根本不会再检查下一张清单。遇到多个胜点时，从中随机挑一个。如果两张清单都空，才把选择交还给父类的随机玩家。
 

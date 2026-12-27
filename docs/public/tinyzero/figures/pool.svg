@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 332" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>样本池装满时，哪些记录会留下？</title>
+<rect x="0" y="0" width="600" height="332" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">样本池装满时，哪些记录会留下？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="38" y="98" width="267.655" height="46" rx="0" fill="#2159bd"/>
+<text x="171.827" y="127.3" font-size="18" text-anchor="middle" font-weight="650" fill="white">第一轮 142</text>
+<rect x="305.655" y="98" width="256.345" height="46" rx="0" fill="#0f766e"/>
+<text x="433.827" y="127.3" font-size="18" text-anchor="middle" font-weight="650" fill="white">第二轮新增 136</text>
+<path d="M79.4676 144 L79.4676 198" stroke="#475e74" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M305.655 144 L305.655 198" stroke="#475e74" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="38" y="204" width="41.4676" height="24" rx="0" fill="#a44a09"/>
+<rect x="79.4676" y="204" width="226.187" height="24" rx="0" fill="#2159bd"/>
+<rect x="305.655" y="204" width="256.345" height="24" rx="0" fill="#0f766e"/>
+<text x="58.7338" y="260.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">22</text>
+<text x="192.561" y="260.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">120</text>
+<text x="433.827" y="260.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">136</text>
+<path d="M22 280 L578 280" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="311.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">橙色从队首移出，余下 120 条旧记录和 136 条新记录。</text>
+</svg>

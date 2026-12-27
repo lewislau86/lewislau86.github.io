@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 435" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>更新一代后，从哪里重新开始？</title>
+<rect x="0" y="0" width="600" height="435" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">更新一代后，从哪里重新开始？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="166" y="82" width="268" height="68" rx="9" fill="#e3edff"/>
+<text x="300" y="109.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">第 0 代自弈</text>
+<text x="300" y="135.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">42 手，保存每手的票数</text>
+<path d="M300 154 L300 185" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M300 185 L304.704 177.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M300 185 L295.296 177.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="167" y="190" width="266" height="44" rx="9" fill="#d5f4eb"/>
+<text x="300" y="218.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">训练得到第 1 代</text>
+<path d="M235 237 L158 280" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M158 280 L166.993 280.366" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M158 280 L162.405 272.152" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="33" y="286" width="250" height="68" rx="9" fill="#e3edff"/>
+<text x="158" y="313.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">从空盘重下</text>
+<text x="158" y="339.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">新棋谱共 59 手</text>
+<path d="M365 237 L442 280" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M442 280 L437.595 272.152" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M442 280 L433.007 280.366" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="317" y="286" width="250" height="68" rx="9" fill="#ffedd5"/>
+<text x="442" y="313.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">回到旧盘第 41 手</text>
+<text x="442" y="339.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">只重算这一手的票数</text>
+<path d="M22 383 L578 383" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="414.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">左路生成新的对局，右路复用前缀，原来的胜负记录保留。</text>
+</svg>

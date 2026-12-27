@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 436" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一份权重复用 100 局，总耗时怎样累积？</title>
+<rect x="0" y="0" width="600" height="436" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">同一份权重复用 100 局，总耗时怎样累积？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<path d="M78 334 L485 334" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="63" y="339.6" font-size="16" text-anchor="end" font-weight="450" fill="#475e74">0</text>
+<text x="78" y="365.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">0</text>
+<path d="M78 283 L485 283" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="63" y="288.6" font-size="16" text-anchor="end" font-weight="450" fill="#475e74">0.5</text>
+<text x="179.75" y="365.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">25</text>
+<path d="M78 232 L485 232" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="63" y="237.6" font-size="16" text-anchor="end" font-weight="450" fill="#475e74">1</text>
+<text x="281.5" y="365.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">50</text>
+<path d="M78 181 L485 181" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="63" y="186.6" font-size="16" text-anchor="end" font-weight="450" fill="#475e74">1.5</text>
+<text x="383.25" y="365.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">75</text>
+<path d="M78 130 L485 130" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="63" y="135.6" font-size="16" text-anchor="end" font-weight="450" fill="#475e74">2</text>
+<text x="485" y="365.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">100</text>
+<text x="45" y="93.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">秒</text>
+<text x="530" y="365.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">局数</text>
+<path d="M78 328.917 L485 216.943" stroke="#2159bd" stroke-width="3" stroke-linecap="round"/>
+<circle cx="485" cy="216.943" r="4" fill="#2159bd" stroke="none" stroke-width="1"/>
+<text x="500" y="212.893" font-size="17" text-anchor="start" font-weight="650" fill="#2159bd">16 / 2</text>
+<path d="M78 328.917 L485 109.257" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/>
+<circle cx="485" cy="109.257" r="4" fill="#0f766e" stroke="none" stroke-width="1"/>
+<text x="500" y="115.207" font-size="17" text-anchor="start" font-weight="650" fill="#0f766e">16 / 12</text>
+<path d="M78 328.859 L485 230.544" stroke="#a44a09" stroke-width="3" stroke-linecap="round"/>
+<circle cx="485" cy="230.544" r="4" fill="#a44a09" stroke="none" stroke-width="1"/>
+<text x="500" y="246.494" font-size="17" text-anchor="start" font-weight="650" fill="#a44a09">64 / 2</text>
+<path d="M78 328.859 L485 170.917" stroke="#7046a6" stroke-width="3" stroke-linecap="round"/>
+<circle cx="485" cy="170.917" r="4" fill="#7046a6" stroke="none" stroke-width="1"/>
+<text x="500" y="176.867" font-size="17" text-anchor="start" font-weight="650" fill="#7046a6">64 / 12</text>
+<path d="M22 384 L578 384" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="415.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">标注为宽度 / 每手模拟次数。截距含造题和训练，斜率为每局耗时。</text>
+</svg>

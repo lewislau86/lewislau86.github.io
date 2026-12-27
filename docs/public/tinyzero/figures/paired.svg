@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 358" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>按开局配对，换色后仍从新版看</title>
+<rect x="0" y="0" width="600" height="358" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">按开局配对，换色后仍从新版看</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="182" y="99.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">A</text>
+<rect x="135" y="119" width="94" height="48" rx="6" fill="#ffedd5"/>
+<text x="182" y="149.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">负  0</text>
+<rect x="135" y="185" width="94" height="48" rx="6" fill="#d5f4eb"/>
+<text x="182" y="215.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">胜  1</text>
+<text x="182" y="278.3" font-size="18" text-anchor="middle" font-weight="650" fill="#2159bd">1 分</text>
+<text x="292" y="99.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">B</text>
+<rect x="245" y="119" width="94" height="48" rx="6" fill="#ffedd5"/>
+<text x="292" y="149.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">负  0</text>
+<rect x="245" y="185" width="94" height="48" rx="6" fill="#ffedd5"/>
+<text x="292" y="215.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">负  0</text>
+<text x="292" y="278.3" font-size="18" text-anchor="middle" font-weight="650" fill="#2159bd">0 分</text>
+<text x="402" y="99.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">C</text>
+<rect x="355" y="119" width="94" height="48" rx="6" fill="#ffedd5"/>
+<text x="402" y="149.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">负  0</text>
+<rect x="355" y="185" width="94" height="48" rx="6" fill="#ffedd5"/>
+<text x="402" y="215.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">负  0</text>
+<text x="402" y="278.3" font-size="18" text-anchor="middle" font-weight="650" fill="#2159bd">0 分</text>
+<text x="512" y="99.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">D</text>
+<rect x="465" y="119" width="94" height="48" rx="6" fill="#d5f4eb"/>
+<text x="512" y="149.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">胜  1</text>
+<rect x="465" y="185" width="94" height="48" rx="6" fill="#d5f4eb"/>
+<text x="512" y="215.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">胜  1</text>
+<text x="512" y="278.3" font-size="18" text-anchor="middle" font-weight="650" fill="#2159bd">2 分</text>
+<text x="70" y="149.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">新版执黑</text>
+<text x="70" y="214.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">新版执白</text>
+<text x="70" y="279.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">每对合计</text>
+<path d="M22 306 L578 306" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="337.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">种子 7，对初始网络。四对棋合计得分率 37.50%。</text>
+</svg>

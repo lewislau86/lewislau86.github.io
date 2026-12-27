@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 438" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>有两张清单时，先查哪一张？</title>
+<rect x="0" y="0" width="600" height="438" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">有两张清单时，先查哪一张？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="31" y="90" width="238" height="44" rx="9" fill="#e3edff"/>
+<text x="150" y="118.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">我方有胜点？</text>
+<path d="M272 112 L344 112" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M344 112 L336.327 107.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M344 112 L336.327 116.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="308" y="100.6" font-size="16" text-anchor="middle" font-weight="450" fill="#0f766e">有</text>
+<path d="M150 137 L150 194" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M150 194 L154.704 186.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M150 194 L145.296 186.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<text x="174" y="171.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">无</text>
+<rect x="350" y="78" width="220" height="68" rx="9" fill="#d5f4eb"/>
+<text x="460" y="105.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">直接取胜</text>
+<text x="460" y="131.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">进攻题选 E1</text>
+<rect x="31" y="200" width="238" height="44" rx="9" fill="#e3edff"/>
+<text x="150" y="228.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">对手有胜点？</text>
+<path d="M272 222 L344 222" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M344 222 L336.327 217.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M344 222 L336.327 226.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="308" y="210.6" font-size="16" text-anchor="middle" font-weight="450" fill="#0f766e">有</text>
+<path d="M150 247 L150 304" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M150 304 L154.704 296.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M150 304 L145.296 296.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<text x="174" y="281.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">无</text>
+<rect x="350" y="188" width="220" height="68" rx="9" fill="#d5f4eb"/>
+<text x="460" y="215.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">占住胜点</text>
+<text x="460" y="241.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">防守题选 F5</text>
+<rect x="31" y="310" width="238" height="44" rx="9" fill="#e3edff"/>
+<text x="150" y="338.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">两张清单都空</text>
+<path d="M272 332 L344 332" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M344 332 L336.327 327.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M344 332 L336.327 336.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="350" y="298" width="220" height="68" rx="9" fill="#d5f4eb"/>
+<text x="460" y="325.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">随机抽签</text>
+<text x="460" y="351.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">只从空位中选</text>
+<path d="M22 386 L578 386" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="417.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">一旦向右找到走法就返回，只有向下才检查下一项。</text>
+</svg>

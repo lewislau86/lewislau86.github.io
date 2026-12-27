@@ -51,7 +51,7 @@ tinyzero-model.json 参数 7922
 
 ## 2. 用标准库还原一次前向
 
-![网络的参数保存为 JSON，网页读取后在 D4 之后为白棋选择 C1。](/tinyzero/figures/export.svg)
+[![网络的参数保存为 JSON，网页读取后在 D4 之后为白棋选择 C1。](/tinyzero/figures/export.svg)](/tinyzero/figures/export.svg)
 
 看右边的白方选择。网页必须把白子放进前 81 个数，黑子放进后 81 个数。若颜色反了，同一份 JSON 也会算出另一组回答。
 
@@ -71,6 +71,10 @@ $$
 $$
 
 拿 1000 和 999 试一下。直接计算 $e^{1000}$ 会超出常用浮点数的范围。先做减法，两个分数变成 0 和 −1，第一项概率是 $1/(1+e^{-1})\approx0.7311$。实现时先减后取指数，避免在相除前就溢出。训练还要求对数，可以对照[交叉熵里的数值稳定性](../math-for-llms/cross-entropy.md#stable)。
+
+[![把 1000 和 999 同时减去 1000，指数权重变成 1 和约 0.368，较大项得到约 73.1%。](/tinyzero/figures/stable-softmax.svg)](/tinyzero/figures/stable-softmax.svg)
+
+先沿左列看最大值怎样变成 1，再沿右列找小数 0.3679。最后一步用两列之和作分母，概率大小仍由原来的一分之差决定。
 
 ## 3. 核对四个局面
 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 442" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>树往下试走，分数往上回传</title>
+<rect x="0" y="0" width="600" height="442" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">树往下试走，分数往上回传</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="61" y="75" width="234" height="68" rx="9" fill="#e3edff"/>
+<text x="178" y="102.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">第八手后</text>
+<text x="178" y="128.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">黑方视角</text>
+<path d="M300 109 L400 109" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="409" y="87" width="144" height="44" rx="9" fill="#d5f4eb"/>
+<text x="481" y="115.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">-1</text>
+<path d="M178 146 L178 181" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M178 181 L182.704 173.327" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M178 181 L173.296 173.327" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M481 194 L481 138" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M481 138 L476.296 145.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M481 138 L485.704 145.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="525" y="170.95" font-size="17" text-anchor="middle" font-weight="450" fill="#0f766e">取反</text>
+<rect x="61" y="186" width="234" height="68" rx="9" fill="#e3edff"/>
+<text x="178" y="213.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">黑下 D4</text>
+<text x="178" y="239.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">白方视角</text>
+<path d="M300 220 L400 220" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="409" y="198" width="144" height="44" rx="9" fill="#d5f4eb"/>
+<text x="481" y="226.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">+1</text>
+<path d="M178 257 L178 292" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M178 292 L182.704 284.327" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M178 292 L173.296 284.327" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M481 305 L481 249" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M481 249 L476.296 256.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M481 249 L485.704 256.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="525" y="281.95" font-size="17" text-anchor="middle" font-weight="450" fill="#0f766e">取反</text>
+<rect x="61" y="297" width="234" height="68" rx="9" fill="#e3edff"/>
+<text x="178" y="324.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">白下 F5</text>
+<text x="178" y="350.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">黑方视角</text>
+<path d="M300 331 L400 331" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5"/>
+<rect x="409" y="309" width="144" height="44" rx="9" fill="#d5f4eb"/>
+<text x="481" y="337.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">-1</text>
+<path d="M135 146 L53 206" stroke="#475e74" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M53 206 L61.97 205.266" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M53 206 L56.4142 197.673" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<text x="46" y="235.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">F5</text>
+<path d="M22 390 L578 390" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="421.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">实线只跟踪 D4 这条路径，旁支 F5 不参与本次回传。</text>
+</svg>

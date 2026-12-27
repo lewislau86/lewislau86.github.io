@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 463" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同样是一票，先试和先选有什么区别？</title>
+<rect x="0" y="0" width="600" height="463" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">同样是一票，先试和先选有什么区别？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="41.76" y="98.76" width="292.48" height="292.48" rx="6" fill="#f7e4c0"/>
+<path d="M60 117 L60 373" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M60 117 L316 117" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="60" y="91.01" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">A</text>
+<text x="27.76" y="122.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">1</text>
+<path d="M92 117 L92 373" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M60 149 L316 149" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="92" y="91.01" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">B</text>
+<text x="27.76" y="154.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">2</text>
+<path d="M124 117 L124 373" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M60 181 L316 181" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="124" y="91.01" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">C</text>
+<text x="27.76" y="186.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">3</text>
+<path d="M156 117 L156 373" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M60 213 L316 213" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="156" y="91.01" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">D</text>
+<text x="27.76" y="218.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">4</text>
+<path d="M188 117 L188 373" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M60 245 L316 245" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="188" y="91.01" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">E</text>
+<text x="27.76" y="250.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">5</text>
+<path d="M220 117 L220 373" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M60 277 L316 277" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="220" y="91.01" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">F</text>
+<text x="27.76" y="282.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">6</text>
+<path d="M252 117 L252 373" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M60 309 L316 309" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="252" y="91.01" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">G</text>
+<text x="27.76" y="314.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">7</text>
+<path d="M284 117 L284 373" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M60 341 L316 341" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="284" y="91.01" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">H</text>
+<text x="27.76" y="346.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">8</text>
+<path d="M316 117 L316 373" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M60 373 L316 373" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="316" y="91.01" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">I</text>
+<text x="27.76" y="378.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">9</text>
+<circle cx="124" cy="181" r="12.32" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="92" cy="245" r="12.32" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="188" cy="181" r="12.32" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="124" cy="245" r="12.32" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="252" cy="309" r="12.32" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="156" cy="245" r="12.32" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="60" cy="245" r="12.32" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="188" cy="245" r="12.32" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="252" cy="373" r="14.72" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="252" y="378.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">1</text>
+<circle cx="220" cy="341" r="14.72" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="220" y="346.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">2</text>
+<circle cx="284" cy="181" r="14.72" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="284" y="186.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">3</text>
+<circle cx="124" cy="117" r="14.72" fill="#a44a09" stroke="white" stroke-width="1.5"/>
+<text x="124" y="122.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">4</text>
+<circle cx="156" cy="373" r="14.72" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="156" y="378.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">5</text>
+<circle cx="316" cy="341" r="14.72" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="316" y="346.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">6</text>
+<circle cx="316" cy="149" r="14.72" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="316" y="154.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">7</text>
+<circle cx="156" cy="213" r="14.72" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="156" y="218.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">8</text>
+<circle cx="124" cy="341" r="14.72" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="124" y="346.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">9</text>
+<circle cx="124" cy="309" r="14.72" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="124" y="314.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">10</text>
+<circle cx="60" cy="181" r="14.72" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="60" y="186.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">11</text>
+<circle cx="220" cy="373" r="14.72" fill="#2159bd" stroke="white" stroke-width="1.5"/>
+<text x="220" y="378.25" font-size="15" text-anchor="middle" font-weight="650" fill="white">12</text>
+<rect x="349" y="113" width="220" height="68" rx="9" fill="#e3edff"/>
+<text x="459" y="140.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">G9   第 1 次试</text>
+<text x="459" y="166.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">先验最高</text>
+<rect x="349" y="222" width="220" height="68" rx="9" fill="#ffedd5"/>
+<text x="459" y="249.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">C1   第 4 次试</text>
+<text x="459" y="275.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">并列时编号最小</text>
+<text x="459" y="350.65" font-size="19" text-anchor="middle" font-weight="650" fill="#475e74">F5   0 票</text>
+<path d="M22 411 L578 411" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="442.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">训练后网络，种子 7。圆内是访问顺序，每个点只试了一次。</text>
+</svg>

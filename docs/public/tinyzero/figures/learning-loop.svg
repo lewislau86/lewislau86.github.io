@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>从下一手到下一代棋手</title>
+<rect x="0" y="0" width="600" height="500" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">从下一手到下一代棋手</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="33" y="92" width="162" height="68" rx="9" fill="#e3edff"/>
+<text x="114" y="119.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">当前网络</text>
+<text x="114" y="145.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">给落点和局面打分</text>
+<rect x="219" y="92" width="162" height="68" rx="9" fill="#e3edff"/>
+<text x="300" y="119.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">树搜索</text>
+<text x="300" y="145.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">试走，统计票数</text>
+<rect x="405" y="92" width="162" height="68" rx="9" fill="#e3edff"/>
+<text x="486" y="119.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">自我对弈</text>
+<text x="486" y="145.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">抽一手，继续下</text>
+<rect x="405" y="248" width="162" height="68" rx="9" fill="#d5f4eb"/>
+<text x="486" y="275.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">样本池</text>
+<text x="486" y="301.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">局面、票数、胜负</text>
+<rect x="219" y="248" width="162" height="68" rx="9" fill="#d5f4eb"/>
+<text x="300" y="275.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">批量训练</text>
+<text x="300" y="301.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">算梯度，更新权重</text>
+<rect x="33" y="248" width="162" height="68" rx="9" fill="#d5f4eb"/>
+<text x="114" y="275.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">新版网络</text>
+<text x="114" y="301.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">保存参数</text>
+<path d="M197 126 L216 126" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M216 126 L208.327 121.296" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M216 126 L208.327 130.704" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M216 282 L197 282" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M197 282 L204.673 286.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M197 282 L204.673 277.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M383 126 L402 126" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M402 126 L394.327 121.296" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M402 126 L394.327 130.704" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M402 282 L383 282" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M383 282 L390.673 286.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M383 282 L390.673 277.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M486 166 L486 241" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M486 241 L490.704 233.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M486 241 L481.296 233.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="464" y="208.95" font-size="17" text-anchor="end" font-weight="450" fill="#0f766e">终局后</text>
+<path d="M114 241 L114 166" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M114 166 L109.296 173.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M114 166 L118.704 173.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="136" y="208.95" font-size="17" text-anchor="start" font-weight="450" fill="#0f766e">下一轮</text>
+<path d="M114 320 L114 368" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+<path d="M114 368 L118.704 360.327" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M114 368 L109.296 360.327" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="33" y="376" width="162" height="44" rx="9" fill="#ffedd5"/>
+<text x="114" y="404.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">换色对赛</text>
+<text x="220" y="404.3" font-size="18" text-anchor="start" font-weight="450" fill="#a44a09">冻结对手和开局，单独检验棋力</text>
+<path d="M22 448 L578 448" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="479.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">蓝色阶段权重固定。参数在绿色阶段更新，比赛成绩另记。</text>
+</svg>

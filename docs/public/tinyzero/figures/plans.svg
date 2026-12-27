@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 384" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>四连奖如何让输棋也能拿高分？</title>
+<rect x="0" y="0" width="600" height="384" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">四连奖如何让输棋也能拿高分？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<circle cx="49" cy="135" r="22" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="49" y="140.95" font-size="17" text-anchor="middle" font-weight="650" fill="white">E1</text>
+<rect x="295" y="114" width="80" height="42" rx="6" fill="#d5f4eb"/>
+<text x="335" y="141.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">+1.0</text>
+<rect x="392" y="114" width="80" height="42" rx="6" fill="#d5f4eb"/>
+<text x="432" y="141.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">+1.0</text>
+<rect x="489" y="114" width="80" height="42" rx="6" fill="#d5f4eb"/>
+<text x="529" y="141.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">+0.9</text>
+<circle cx="49" cy="210" r="22" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="49" y="215.95" font-size="17" text-anchor="middle" font-weight="650" fill="white">D3</text>
+<circle cx="65" cy="194" r="8" fill="#a44a09" stroke="white" stroke-width="2"/>
+<path d="M71 210 L94 210" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M94 210 L86.3273 205.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M94 210 L86.3273 214.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="119" cy="210" r="22" fill="white" stroke="#475e74" stroke-width="1"/>
+<text x="119" y="215.95" font-size="17" text-anchor="middle" font-weight="650" fill="#172b42">D4</text>
+<path d="M141 210 L164 210" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M164 210 L156.327 205.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M164 210 L156.327 214.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="189" cy="210" r="22" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="189" y="215.95" font-size="17" text-anchor="middle" font-weight="650" fill="white">E1</text>
+<rect x="295" y="189" width="80" height="42" rx="6" fill="#d5f4eb"/>
+<text x="335" y="216.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">+1.0</text>
+<rect x="392" y="189" width="80" height="42" rx="6" fill="#d5f4eb"/>
+<text x="432" y="216.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">+2.2</text>
+<rect x="489" y="189" width="80" height="42" rx="6" fill="#d5f4eb"/>
+<text x="529" y="216.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">+0.9</text>
+<circle cx="49" cy="285" r="22" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="49" y="290.95" font-size="17" text-anchor="middle" font-weight="650" fill="white">D3</text>
+<circle cx="65" cy="269" r="8" fill="#a44a09" stroke="white" stroke-width="2"/>
+<path d="M71 285 L94 285" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M94 285 L86.3273 280.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M94 285 L86.3273 289.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="119" cy="285" r="22" fill="white" stroke="#475e74" stroke-width="1"/>
+<text x="119" y="290.95" font-size="17" text-anchor="middle" font-weight="650" fill="#172b42">D4</text>
+<path d="M141 285 L164 285" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M164 285 L156.327 280.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M164 285 L156.327 289.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="189" cy="285" r="22" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="189" y="290.95" font-size="17" text-anchor="middle" font-weight="650" fill="white">I2</text>
+<circle cx="205" cy="269" r="8" fill="#a44a09" stroke="white" stroke-width="2"/>
+<path d="M211 285 L234 285" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M234 285 L226.327 280.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M234 285 L226.327 289.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="259" cy="285" r="22" fill="white" stroke="#475e74" stroke-width="1"/>
+<text x="259" y="290.95" font-size="17" text-anchor="middle" font-weight="650" fill="#172b42">E4</text>
+<rect x="295" y="264" width="80" height="42" rx="6" fill="#ffedd5"/>
+<text x="335" y="291.3" font-size="18" text-anchor="middle" font-weight="650" fill="#a44a09">-1.0</text>
+<rect x="392" y="264" width="80" height="42" rx="6" fill="#d5f4eb"/>
+<text x="432" y="291.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">+1.4</text>
+<rect x="489" y="264" width="80" height="42" rx="6" fill="#ffedd5"/>
+<text x="529" y="291.3" font-size="18" text-anchor="middle" font-weight="650" fill="#a44a09">-1.1</text>
+<text x="156" y="92.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">计划</text>
+<text x="335" y="92.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">胜负</text>
+<text x="432" y="92.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">四连奖</text>
+<text x="529" y="92.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">势函数</text>
+<path d="M22 332 L578 332" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="363.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">每个橙点都能领一次奖励。最后一行在终局前领了两次。</text>
+</svg>

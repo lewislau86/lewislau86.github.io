@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 469" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 481" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
 <title>续练与回退 · 同一套开局上的四项指标</title>
-<rect x="0" y="0" width="660" height="469" rx="6" fill="#f8fafc"/>
+<rect x="0" y="0" width="660" height="481" rx="6" fill="#f8fafc"/>
 <text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">续练与回退 · 同一套开局上的四项指标</text>
 <text x="254" y="61" text-anchor="middle" font-size="16" fill="#2563eb" font-weight="650">续练</text>
 <text x="399" y="61" text-anchor="middle" font-size="16" fill="#b45309" font-weight="650">回退</text>
@@ -11,11 +11,11 @@
 <text x="58" y="174.0" text-anchor="end" font-size="13" fill="#64748b" font-weight="450">0.10</text>
 <rect x="65" y="114" width="234" height="1" rx="0" fill="#cbd5e1"/>
 <text x="58" y="118" text-anchor="end" font-size="13" fill="#64748b" font-weight="450">0.20</text>
-<text x="65" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">0 轮</text>
-<text x="123" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">1 轮</text>
-<text x="181" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">2 轮</text>
-<text x="239" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">3 轮</text>
-<text x="297" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">4 轮</text>
+<text x="65" y="253" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">0 轮</text>
+<text x="123" y="253" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">1 轮</text>
+<text x="181" y="253" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">2 轮</text>
+<text x="239" y="253" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">3 轮</text>
+<text x="297" y="253" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">4 轮</text>
 <polyline points="65,166.87781767050424 123,176.17793595790863 181,179.4994078675906 239,181.16014277935028 297,184.4816132982572" fill="none" stroke="#2563eb" stroke-width="2.5"/>
 <circle cx="65" cy="166.87781767050424" r="3.6" fill="#2563eb"/>
 <circle cx="123" cy="176.17793595790863" r="3.6" fill="#2563eb"/>
@@ -35,11 +35,11 @@
 <text x="374" y="174.0" text-anchor="end" font-size="13" fill="#64748b" font-weight="450">2.30</text>
 <rect x="381" y="114" width="234" height="1" rx="0" fill="#cbd5e1"/>
 <text x="374" y="118" text-anchor="end" font-size="13" fill="#64748b" font-weight="450">4.60</text>
-<text x="381" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">0 轮</text>
-<text x="439" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">1 轮</text>
-<text x="497" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">2 轮</text>
-<text x="555" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">3 轮</text>
-<text x="613" y="246" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">4 轮</text>
+<text x="381" y="253" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">0 轮</text>
+<text x="439" y="253" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">1 轮</text>
+<text x="497" y="253" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">2 轮</text>
+<text x="555" y="253" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">3 轮</text>
+<text x="613" y="253" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">4 轮</text>
 <polyline points="439,114.9075485109419 497,129.32378829518953 555,125.74684209063432 613,133.20648141604835" fill="none" stroke="#2563eb" stroke-width="2.5"/>
 <circle cx="439" cy="114.9075485109419" r="3.6" fill="#2563eb"/>
 <circle cx="497" cy="129.32378829518953" r="3.6" fill="#2563eb"/>
@@ -57,11 +57,11 @@
 <text x="58" y="371.0" text-anchor="end" font-size="13" fill="#64748b" font-weight="450">0.05</text>
 <rect x="65" y="311" width="234" height="1" rx="0" fill="#cbd5e1"/>
 <text x="58" y="315" text-anchor="end" font-size="13" fill="#64748b" font-weight="450">0.10</text>
-<text x="65" y="443" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">0 轮</text>
-<text x="123" y="443" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">1 轮</text>
-<text x="181" y="443" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">2 轮</text>
-<text x="239" y="443" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">3 轮</text>
-<text x="297" y="443" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">4 轮</text>
+<text x="65" y="450" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">0 轮</text>
+<text x="123" y="450" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">1 轮</text>
+<text x="181" y="450" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">2 轮</text>
+<text x="239" y="450" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">3 轮</text>
+<text x="297" y="450" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">4 轮</text>
 <polyline points="65,399.6666666666667 123,399.6666666666667 181,384.1111111111111 239,353.0 297,353.0" fill="none" stroke="#2563eb" stroke-width="2.5"/>
 <circle cx="65" cy="399.6666666666667" r="3.6" fill="#2563eb"/>
 <circle cx="123" cy="399.6666666666667" r="3.6" fill="#2563eb"/>
@@ -81,11 +81,11 @@
 <text x="374" y="371.0" text-anchor="end" font-size="13" fill="#64748b" font-weight="450">0.30</text>
 <rect x="381" y="311" width="234" height="1" rx="0" fill="#cbd5e1"/>
 <text x="374" y="315" text-anchor="end" font-size="13" fill="#64748b" font-weight="450">0.60</text>
-<text x="381" y="443" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">0 轮</text>
-<text x="439" y="443" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">1 轮</text>
-<text x="497" y="443" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">2 轮</text>
-<text x="555" y="443" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">3 轮</text>
-<text x="613" y="443" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">4 轮</text>
+<text x="381" y="450" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">0 轮</text>
+<text x="439" y="450" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">1 轮</text>
+<text x="497" y="450" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">2 轮</text>
+<text x="555" y="450" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">3 轮</text>
+<text x="613" y="450" text-anchor="middle" font-size="13" fill="#64748b" font-weight="450">4 轮</text>
 <polyline points="381,329.6666666666667 439,329.6666666666667 497,376.3333333333333 555,360.77777777777777 613,341.3333333333333" fill="none" stroke="#2563eb" stroke-width="2.5"/>
 <circle cx="381" cy="329.6666666666667" r="3.6" fill="#2563eb"/>
 <circle cx="439" cy="329.6666666666667" r="3.6" fill="#2563eb"/>

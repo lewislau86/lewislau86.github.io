@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 372" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>策略头和价值头怎样更新同一层？</title>
+<rect x="0" y="0" width="600" height="372" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">策略头和价值头怎样更新同一层？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<path d="M182 173 L241 115" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M241 115 L232.231 117.024" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M241 115 L238.826 123.734" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="246" y="93" width="128" height="44" rx="9" fill="#e3edff"/>
+<text x="310" y="121.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">策略头</text>
+<path d="M378 115 L424 115" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M424 115 L416.327 110.296" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M424 115 L416.327 119.704" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="428.5" y="93" width="145" height="44" rx="9" fill="#d5f4eb"/>
+<text x="501" y="121.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">落点交叉熵</text>
+<path d="M501 141 L501 168" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M501 168 L505.704 160.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M501 168 L496.296 160.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M501 168 L188 168" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M188 168 L195.673 172.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M188 168 L195.673 163.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M182 211 L241 269" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M241 269 L238.826 260.266" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M241 269 L232.231 266.976" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="246" y="247" width="128" height="44" rx="9" fill="#e3edff"/>
+<text x="310" y="275.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">价值头</text>
+<path d="M378 269 L424 269" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M424 269 L416.327 264.296" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M424 269 L416.327 273.704" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="428.5" y="247" width="145" height="44" rx="9" fill="#d5f4eb"/>
+<text x="501" y="275.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">胜负平方误差</text>
+<path d="M501 243 L501 216" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M501 216 L496.296 223.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M501 216 L505.704 223.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M501 216 L188 216" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M188 216 L195.673 220.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M188 216 L195.673 211.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="18.5" y="158" width="163" height="68" rx="9" fill="#d5f4eb"/>
+<text x="100" y="185.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">共享特征</text>
+<text x="100" y="211.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">两路梯度相加</text>
+<text x="332" y="197.95" font-size="17" text-anchor="middle" font-weight="650" fill="#0f766e">反向传播</text>
+<path d="M22 320 L578 320" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="351.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">蓝线跟着预测走，绿线从两项损失返回共享层。</text>
+</svg>

@@ -22,6 +22,10 @@ pageClass: tinyzero-course
 
 这回只看第五行。白棋已经占了 B5、C5、D5、E5，左边的 A5 是你的黑子。第九手下在哪里，才能让白棋没法接着连五？
 
+[![前八手按顺序标在棋盘上，第七手黑棋在 A5，白棋第八手落在 E5。](/tinyzero/figures/opening.svg)](/tinyzero/figures/opening.svg)
+
+先按右侧的顺序读一遍棋谱，再回到左图找出第 2、4、6、8 手。它们正好连成一排。
+
 <TinyZeroMap active="board" />
 
 ## 1. 在 Notebook 里重放第八手
@@ -64,6 +68,10 @@ TinyZero 从左上角 A1 开始，先向右，再换行。**第一个点编号�
 F5 的动作编号 41
 反查坐标 F5
 ```
+
+[![第五行从编号 36 的 A5 开始，向右五格到编号 41 的 F5。](/tinyzero/figures/action-index.svg)](/tinyzero/figures/action-index.svg)
+
+把两行对着读。E5 和 F5 只差一个编号，第五行的起点却比第一行多了整整 36。
 
 这一步值得来回算一次。以后即使一个程序说“我选 41”，另一个说“我选 F5”，你也能知道它们有没有下在同一个点上。
 

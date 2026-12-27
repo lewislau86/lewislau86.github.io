@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 440" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>交换黑白之后，样本仍跟着棋手走</title>
+<rect x="0" y="0" width="600" height="440" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">交换黑白之后，样本仍跟着棋手走</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="240" y="98.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">棋手甲</text>
+<text x="73" y="150.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">第一局</text>
+<rect x="151" y="121" width="178" height="46" rx="6" fill="#e3edff"/>
+<circle cx="190" cy="144" r="13" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="256" y="150.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">执黑先走</text>
+<text x="73" y="221.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">第二局</text>
+<rect x="151" y="192" width="178" height="46" rx="6" fill="#e3edff"/>
+<circle cx="190" cy="215" r="13" fill="white" stroke="#475e74" stroke-width="1"/>
+<text x="256" y="221.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">执白后走</text>
+<path d="M240 244 L240 284" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M240 284 L244.704 276.327" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M240 284 L235.296 276.327" stroke="#2159bd" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="145" y="290" width="190" height="68" rx="9" fill="#e3edff"/>
+<text x="240" y="317.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">甲池 · 17 条</text>
+<text x="240" y="343.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">只更新甲的权重</text>
+<text x="461" y="98.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">棋手乙</text>
+<rect x="372" y="121" width="178" height="46" rx="6" fill="#d5f4eb"/>
+<circle cx="411" cy="144" r="13" fill="white" stroke="#475e74" stroke-width="1"/>
+<text x="477" y="150.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">执白后走</text>
+<rect x="372" y="192" width="178" height="46" rx="6" fill="#d5f4eb"/>
+<circle cx="411" cy="215" r="13" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="477" y="221.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">执黑先走</text>
+<path d="M461 244 L461 284" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M461 284 L465.704 276.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M461 284 L456.296 276.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="366" y="290" width="190" height="68" rx="9" fill="#d5f4eb"/>
+<text x="461" y="317.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">乙池 · 16 条</text>
+<text x="461" y="343.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">只更新乙的权重</text>
+<path d="M22 388 L578 388" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="419.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">独立组，种子 7 第一轮。每人各更新八次，共享组统一更新十六次。</text>
+</svg>

@@ -38,7 +38,7 @@ pageClass: tinyzero-course
 轮 2 手数 [53, 40, 43] 池 256 末批损失 3.9363 0.0701
 ```
 
-![第一轮得到 142 条样本，第二轮新增 136 条，容量为 256 的样本池会淘汰最早的 22 条。](/tinyzero/figures/training.svg)
+[![第一轮得到 142 条样本，第二轮新增 136 条，容量为 256 的样本池会淘汰最早的 22 条。](/tinyzero/figures/training.svg)](/tinyzero/figures/training.svg)
 
 第一盘 42 手，正是上一章走过的棋谱。第一轮合计 42 + 49 + 51 = 142。第二轮又下了 136 手，合起来应该有 278 条，为什么池中只剩 256 条？打开实验包的 `tinyzero/training.py`，找带有 `maxlen` 的那一行。
 
@@ -49,6 +49,10 @@ pageClass: tinyzero-course
 <<< @/public/tinyzero/tinyzero/training.py#train
 
 把 `deque` 想成一叠按时间排好的棋谱卡。每加入一张，若已经放满，就从最早的一端拿走一张。第二轮结束后，第一盘前 22 手离开了队列，第一盘后 20 手还在。这样既能留下旧经验，也给新对局留位置。
+
+[![278 条样本中最早的 22 条出队，留下第一轮 120 条和第二轮 136 条。](/tinyzero/figures/pool.svg)](/tinyzero/figures/pool.svg)
+
+先找右边那条虚线，它把两轮样本分开。再看左边那条，只有它左侧的旧记录被挤出去。这两条线之间的 120 条记录来自第一轮。
 
 每轮训练要用 16 × 32 = 512 个样本位置，第一轮池中只有 142 条，所以这里有放回地抽。`plan` 在开局前就由独立的 `torch.Generator` 生成。例如抽到 0.5，池长 142 时取下标 71，池长 256 时取 128。固定的是抽样比例和顺序，不同模型自己走出来的棋谱仍可能不同。
 
@@ -80,6 +84,10 @@ $$
 ## 3. 留一份能带走的棋手
 
 <<< @/public/tinyzero/tinyzero/training.py#checkpoint
+
+[![一次训练先预测，随后清梯度、反向传播，最后由优化器写回参数。](/tinyzero/figures/optimizer.svg)](/tinyzero/figures/optimizer.svg)
+
+假如程序在 `backward()` 后中断，梯度已经算完，模型文件里能读到更新吗？顺着最右一列往下看，只有执行完 `step()`，再保存权重，下一局才能用上这次更新。
 
 每轮末尾都把 `state_dict` 写入一个内存文件，再新建一个网络读回。返回值赋给下一轮实际传入 `self_play` 的 `model`。逐参数相等是一道检查，换个角度，还可以问读回的模型“现在怎么看 F5”。
 

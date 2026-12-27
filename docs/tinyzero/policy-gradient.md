@@ -39,6 +39,10 @@ pageClass: tinyzero-course
 抽中 1 上升方向 [0.5, -0.5]
 ```
 
+[![在两个等概率动作中，抽到胜点和抽到败着都给出提高 H6、降低 B7 分数的方向。](/tinyzero/figures/gradient-sign.svg)](/tinyzero/figures/gradient-sign.svg)
+
+先比较中间一列。抽到不同落点，两个导数的符号对调。再看第二行，乘上负回报，方向又翻了一次。
+
 抽中 H6 得正分，抽中 B7 得负分。恰好在这个对称例子里，两次抽样都给出同样的上升方向。
 
 ## 2. 真正落子时不用知道全部答案
@@ -68,7 +72,7 @@ $$
 采样点概率 0.021418 → 0.016551
 ```
 
-![一次 REINFORCE · 所抽落点的概率](/tinyzero/figures/policy-gradient.svg)
+[![做一次 REINFORCE 更新后，抽中落点的概率从约 2.14% 降至 1.66%。](/tinyzero/figures/policy-gradient.svg)](/tinyzero/figures/policy-gradient.svg)
 
 优化器做下降，所以损失取 $-G\log p_\theta(a\mid s)$。回报为 −1 时，降低刚才那一手的对数概率就能减小损失。抽样只产生动作编号，反向传播计算梯度，最后 `step()` 写入参数。推理时少了最后两步，权重就保持原值。
 

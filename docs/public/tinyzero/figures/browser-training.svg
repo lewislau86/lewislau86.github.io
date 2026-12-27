@@ -1,7 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 135" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 157" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
 <title>第二盘结束后 · 经验池中保留的决策数</title>
-<rect x="0" y="0" width="660" height="135" rx="6" fill="#f8fafc"/>
+<rect x="0" y="0" width="660" height="157" rx="6" fill="#f8fafc"/>
 <text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">第二盘结束后 · 经验池中保留的决策数</text>
+<rect x="160" y="122" width="344" height="1" rx="0" fill="#94a3b8"/>
+<rect x="159.5" y="122" width="1" height="5" rx="0" fill="#64748b"/>
+<text x="160" y="144" text-anchor="middle" font-size="14" fill="#64748b" font-weight="450">0</text>
+<rect x="331.5" y="122" width="1" height="5" rx="0" fill="#64748b"/>
+<text x="332.0" y="144" text-anchor="middle" font-size="14" fill="#64748b" font-weight="450">48</text>
+<rect x="503.5" y="122" width="1" height="5" rx="0" fill="#64748b"/>
+<text x="504" y="144" text-anchor="middle" font-size="14" fill="#64748b" font-weight="450">96</text>
 <rect x="159" y="48" width="2" height="74" rx="0" fill="#64748b"/>
 <text x="141" y="71" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">完整恢复</text>
 <rect x="160" y="58" width="344.0" height="16" rx="3" fill="#2563eb"/>

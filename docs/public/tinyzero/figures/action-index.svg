@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 283" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>F5 怎样变成动作编号？</title>
+<rect x="0" y="0" width="600" height="283" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">F5 怎样变成动作编号？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="114" y="100.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">A5</text>
+<rect x="91" y="118" width="46" height="43" rx="6" fill="#e2e8f0"/>
+<text x="114" y="145.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">36</text>
+<text x="166" y="100.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">B5</text>
+<rect x="143" y="118" width="46" height="43" rx="6" fill="#e2e8f0"/>
+<text x="166" y="145.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">37</text>
+<text x="218" y="100.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">C5</text>
+<rect x="195" y="118" width="46" height="43" rx="6" fill="#e2e8f0"/>
+<text x="218" y="145.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">38</text>
+<text x="270" y="100.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">D5</text>
+<rect x="247" y="118" width="46" height="43" rx="6" fill="#e2e8f0"/>
+<text x="270" y="145.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">39</text>
+<text x="322" y="100.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">E5</text>
+<rect x="299" y="118" width="46" height="43" rx="6" fill="#e2e8f0"/>
+<text x="322" y="145.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">40</text>
+<text x="374" y="100.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">F5</text>
+<rect x="351" y="118" width="46" height="43" rx="6" fill="#0f766e"/>
+<text x="374" y="145.65" font-size="19" text-anchor="middle" font-weight="650" fill="white">41</text>
+<text x="426" y="100.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">G5</text>
+<rect x="403" y="118" width="46" height="43" rx="6" fill="#e2e8f0"/>
+<text x="426" y="145.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">42</text>
+<text x="478" y="100.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">H5</text>
+<rect x="455" y="118" width="46" height="43" rx="6" fill="#e2e8f0"/>
+<text x="478" y="145.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">43</text>
+<text x="530" y="100.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">I5</text>
+<rect x="507" y="118" width="46" height="43" rx="6" fill="#e2e8f0"/>
+<text x="530" y="145.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">44</text>
+<text x="48" y="99.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">坐标</text>
+<text x="48" y="144.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">编号</text>
+<path d="M114 179 L374 179" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M374 179 L366.327 174.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M374 179 L366.327 183.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="244" y="209.95" font-size="17" text-anchor="middle" font-weight="450" fill="#0f766e">从 A5 向右走 5 格</text>
+<path d="M22 231 L578 231" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="262.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">跳过 4 行，再向右移 5 格。编号为 4 × 9 + 5 = 41。</text>
+</svg>

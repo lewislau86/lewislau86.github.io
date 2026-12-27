@@ -66,7 +66,7 @@ pageClass: tinyzero-course
 已下 41 备选 9 实下 F5 标签 1
 ```
 
-![最后两手的黑方 B7 样本标签为负，白方 F5 样本标签为正。](/tinyzero/figures/self-play.svg)
+[![最后两手的黑方 B7 样本标签为负，白方 F5 样本标签为正。](/tinyzero/figures/self-play.svg)](/tinyzero/figures/self-play.svg)
 
 先看左端的“第几手前”。已有 40 颗棋子，轮到黑棋，价值目标是 +1 × −1 = −1。到了下一行，轮到白棋，目标是 −1 × −1 = +1。F5 在这盘棋里是白方最后一手，和本书的开场防守题是两份不同棋谱。
 
@@ -88,6 +88,10 @@ $$
 温度 1.0 最高票数 4 最高概率 0.3333
 温度 0.5 最高票数 4 最高概率 0.6667
 ```
+
+[![末手票数不变，降温后 F5 所占的抽签区间从三分之一扩大到三分之二。](/tinyzero/figures/temperature.svg)](/tinyzero/figures/temperature.svg)
+
+把两条横带都当作从 0 到 1 的数轴。假如这次抽到 0.5，降温前它落在灰色段，降温后就落进了 F5 的区间。这里为了读图把 F5 排在最前面。
 
 这里仅重算了抽签概率，原棋谱和训练标签都没动。想知道 `choices` 如何从一排权重抽出一个编号，可以把每一格的概率接成数轴上的区间，见[从均匀随机数出发](../math-for-llms/sampling-methods.md#cdf)。
 

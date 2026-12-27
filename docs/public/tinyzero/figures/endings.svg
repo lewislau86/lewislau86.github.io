@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 432" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同样的前 40 手，换一步就换了赢家</title>
+<rect x="0" y="0" width="600" height="432" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">同样的前 40 手，换一步就换了赢家</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="156" y="91.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">实战 · B7 后白下 F5</text>
+<rect x="41.75" y="131.75" width="228.5" height="228.5" rx="6" fill="#f7e4c0"/>
+<path d="M56 146 L56 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M56 146 L256 146" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="56" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">A</text>
+<text x="27.75" y="151.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">1</text>
+<path d="M81 146 L81 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M56 171 L256 171" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="81" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">B</text>
+<text x="27.75" y="176.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">2</text>
+<path d="M106 146 L106 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M56 196 L256 196" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="106" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">C</text>
+<text x="27.75" y="201.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">3</text>
+<path d="M131 146 L131 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M56 221 L256 221" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="131" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">D</text>
+<text x="27.75" y="226.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">4</text>
+<path d="M156 146 L156 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M56 246 L256 246" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="156" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">E</text>
+<text x="27.75" y="251.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">5</text>
+<path d="M181 146 L181 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M56 271 L256 271" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="181" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">F</text>
+<text x="27.75" y="276.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">6</text>
+<path d="M206 146 L206 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M56 296 L256 296" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="206" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">G</text>
+<text x="27.75" y="301.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">7</text>
+<path d="M231 146 L231 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M56 321 L256 321" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="231" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">H</text>
+<text x="27.75" y="326.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">8</text>
+<path d="M256 146 L256 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M56 346 L256 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="256" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">I</text>
+<text x="27.75" y="351.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">9</text>
+<path d="M156 221 L256 321" stroke="#2159bd" stroke-width="6" stroke-linecap="round"/>
+<circle cx="106" cy="246" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="231" cy="296" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="131" cy="296" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="156" cy="296" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="231" cy="196" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="156" cy="221" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="206" cy="246" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="206" cy="296" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="181" cy="221" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="206" cy="346" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="256" cy="271" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="106" cy="271" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="231" cy="246" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="131" cy="246" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="131" cy="346" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="131" cy="146" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="106" cy="221" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="56" cy="171" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="56" cy="346" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="131" cy="271" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="156" cy="196" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="256" cy="321" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="106" cy="296" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="81" cy="271" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="156" cy="321" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="206" cy="271" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="181" cy="196" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="106" cy="346" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="256" cy="246" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="56" cy="246" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="56" cy="196" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="256" cy="171" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="181" cy="321" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="156" cy="171" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="106" cy="321" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="56" cy="146" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="256" cy="296" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="231" cy="146" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="206" cy="146" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="231" cy="171" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="81" cy="296" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="181" cy="246" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<text x="444" y="91.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">复盘 · 黑直接走 H6</text>
+<rect x="329.75" y="131.75" width="228.5" height="228.5" rx="6" fill="#f7e4c0"/>
+<path d="M344 146 L344 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M344 146 L544 146" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="344" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">A</text>
+<text x="315.75" y="151.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">1</text>
+<path d="M369 146 L369 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M344 171 L544 171" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="369" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">B</text>
+<text x="315.75" y="176.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">2</text>
+<path d="M394 146 L394 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M344 196 L544 196" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="394" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">C</text>
+<text x="315.75" y="201.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">3</text>
+<path d="M419 146 L419 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M344 221 L544 221" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="419" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">D</text>
+<text x="315.75" y="226.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">4</text>
+<path d="M444 146 L444 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M344 246 L544 246" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="444" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">E</text>
+<text x="315.75" y="251.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">5</text>
+<path d="M469 146 L469 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M344 271 L544 271" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="469" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">F</text>
+<text x="315.75" y="276.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">6</text>
+<path d="M494 146 L494 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M344 296 L544 296" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="494" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">G</text>
+<text x="315.75" y="301.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">7</text>
+<path d="M519 146 L519 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M344 321 L544 321" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="519" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">H</text>
+<text x="315.75" y="326.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">8</text>
+<path d="M544 146 L544 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M344 346 L544 346" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<text x="544" y="124" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">I</text>
+<text x="315.75" y="351.25" font-size="15" text-anchor="middle" font-weight="450" fill="#475e74">9</text>
+<path d="M444 196 L544 296" stroke="#0f766e" stroke-width="6" stroke-linecap="round"/>
+<circle cx="394" cy="246" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="519" cy="296" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="419" cy="296" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="444" cy="296" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="519" cy="196" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="444" cy="221" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="494" cy="246" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="494" cy="296" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="469" cy="221" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="494" cy="346" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="544" cy="271" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="394" cy="271" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="519" cy="246" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="419" cy="246" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="419" cy="346" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="419" cy="146" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="394" cy="221" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="344" cy="171" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="344" cy="346" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="419" cy="271" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="444" cy="196" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="544" cy="321" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="394" cy="296" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="369" cy="271" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="444" cy="321" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="494" cy="271" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="469" cy="196" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="394" cy="346" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="544" cy="246" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="344" cy="246" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="344" cy="196" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="544" cy="171" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="469" cy="321" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="444" cy="171" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="394" cy="321" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="344" cy="146" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="544" cy="296" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="519" cy="146" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="494" cy="146" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="519" cy="171" r="9.625" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="519" cy="271" r="9.625" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<path d="M22 380 L578 380" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="411.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">左图看白棋的斜线，右图看 E3 到 I7 的黑棋。</text>
+</svg>

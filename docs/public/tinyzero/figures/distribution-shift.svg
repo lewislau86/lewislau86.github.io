@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 404" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>第二手选了不同落点，第三手还能照抄吗？</title>
+<rect x="0" y="0" width="600" height="404" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">第二手选了不同落点，第三手还能照抄吗？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="197" y="86" width="206" height="44" rx="9" fill="#e3edff"/>
+<text x="300" y="114.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">黑棋首手 E5</text>
+<path d="M234 135 L160 174" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M160 174 L168.981 174.584" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M160 174 L164.594 166.261" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="54.5" y="180" width="211" height="44" rx="9" fill="#d5f4eb"/>
+<text x="160" y="208.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">真人  F6</text>
+<path d="M160 230 L160 267" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M160 267 L164.704 259.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M160 267 L155.296 259.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="33" y="273" width="254" height="44" rx="9" fill="#d5f4eb"/>
+<text x="160" y="301.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">实战第三手 E6</text>
+<path d="M366 135 L440 174" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M440 174 L435.406 166.261" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M440 174 L431.019 174.584" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="334.5" y="180" width="211" height="44" rx="9" fill="#ffedd5"/>
+<text x="440" y="208.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">引擎建议  D4</text>
+<path d="M440 230 L440 267" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M440 267 L444.704 259.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M440 267 L435.296 259.327" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="313" y="273" width="254" height="44" rx="9" fill="#ffedd5"/>
+<text x="440" y="301.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">新局面，需重新评估</text>
+<path d="M22 352 L578 352" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="383.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">老师给右路的建议只针对第一手之后。原谱只走了左路。</text>
+</svg>

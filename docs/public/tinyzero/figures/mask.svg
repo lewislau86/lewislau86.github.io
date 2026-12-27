@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 367" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>掩码放在 softmax 之前</title>
+<rect x="0" y="0" width="600" height="367" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">掩码放在 softmax 之前</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="72" y="139.3" font-size="18" text-anchor="middle" font-weight="650" fill="#a44a09">改成零</text>
+<text x="190" y="92.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">空位</text>
+<rect x="126" y="110" width="128" height="76" rx="6" fill="#d5f4eb"/>
+<text x="190" y="139.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">0</text>
+<text x="190" y="170.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">33.3%</text>
+<text x="341" y="92.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">已有棋子</text>
+<rect x="277" y="110" width="128" height="76" rx="6" fill="#ffedd5"/>
+<text x="341" y="139.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">0</text>
+<text x="341" y="170.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">33.3%</text>
+<text x="492" y="92.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">空位</text>
+<rect x="428" y="110" width="128" height="76" rx="6" fill="#d5f4eb"/>
+<text x="492" y="139.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">0</text>
+<text x="492" y="170.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">33.3%</text>
+<text x="72" y="248.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">屏蔽</text>
+<rect x="126" y="219" width="128" height="76" rx="6" fill="#d5f4eb"/>
+<text x="190" y="248.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">0</text>
+<text x="190" y="279.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">50.0%</text>
+<rect x="277" y="219" width="128" height="76" rx="6" fill="#e9eff5"/>
+<text x="341" y="248.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">−∞</text>
+<text x="341" y="279.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">0.0%</text>
+<rect x="428" y="219" width="128" height="76" rx="6" fill="#d5f4eb"/>
+<text x="492" y="248.65" font-size="19" text-anchor="middle" font-weight="650" fill="#172b42">0</text>
+<text x="492" y="279.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">50.0%</text>
+<path d="M22 315 L578 315" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="346.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">每格上方是分数，下方是 softmax 分配的概率。</text>
+</svg>

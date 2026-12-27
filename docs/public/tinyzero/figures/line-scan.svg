@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 327" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>只查经过最后一手的四条线</title>
+<rect x="0" y="0" width="600" height="327" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">只查经过最后一手的四条线</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="21" y="92" width="126" height="126" rx="6" fill="#f7e4c0"/>
+<path d="M34 105 L134 105" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M34 105 L34 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M34 130 L134 130" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M59 105 L59 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M34 155 L134 155" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M84 105 L84 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M34 180 L134 180" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M109 105 L109 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M34 205 L134 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M134 105 L134 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M84 155 L34 155" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M34 155 L41.6727 159.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M34 155 L41.6727 150.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M84 155 L134 155" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M134 155 L126.327 150.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M134 155 L126.327 159.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="84" cy="155" r="10" fill="#172b42" stroke="none" stroke-width="1"/>
+<text x="84" y="252.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">横向</text>
+<rect x="165" y="92" width="126" height="126" rx="6" fill="#f7e4c0"/>
+<path d="M178 105 L278 105" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M178 105 L178 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M178 130 L278 130" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M203 105 L203 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M178 155 L278 155" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M228 105 L228 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M178 180 L278 180" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M253 105 L253 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M178 205 L278 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M278 105 L278 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M228 155 L228 105" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M228 105 L223.296 112.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M228 105 L232.704 112.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M228 155 L228 205" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M228 205 L232.704 197.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M228 205 L223.296 197.327" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="228" cy="155" r="10" fill="#172b42" stroke="none" stroke-width="1"/>
+<text x="228" y="252.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">纵向</text>
+<rect x="309" y="92" width="126" height="126" rx="6" fill="#f7e4c0"/>
+<path d="M322 105 L422 105" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M322 105 L322 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M322 130 L422 130" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M347 105 L347 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M322 155 L422 155" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M372 105 L372 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M322 180 L422 180" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M397 105 L397 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M322 205 L422 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M422 105 L422 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M372 155 L322 105" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M322 105 L324.099 113.752" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M322 105 L330.752 107.099" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M372 155 L422 205" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M422 205 L419.901 196.248" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M422 205 L413.248 202.901" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="372" cy="155" r="10" fill="#172b42" stroke="none" stroke-width="1"/>
+<text x="372" y="252.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">主斜线</text>
+<rect x="453" y="92" width="126" height="126" rx="6" fill="#f7e4c0"/>
+<path d="M466 105 L566 105" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M466 105 L466 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M466 130 L566 130" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M491 105 L491 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M466 155 L566 155" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M516 105 L516 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M466 180 L566 180" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M541 105 L541 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M466 205 L566 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M566 105 L566 205" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M516 155 L566 105" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M566 105 L557.248 107.099" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M566 105 L563.901 113.752" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M516 155 L466 205" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M466 205 L474.752 202.901" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M466 205 L468.099 196.248" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="516" cy="155" r="10" fill="#172b42" stroke="none" stroke-width="1"/>
+<text x="516" y="252.3" font-size="18" text-anchor="middle" font-weight="650" fill="#172b42">副斜线</text>
+<path d="M22 275 L578 275" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="306.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">每次沿一条线数两侧的同色子，中心这颗只算一次。</text>
+</svg>

@@ -35,6 +35,10 @@ pageClass: tinyzero-course
 
 <<< @/public/tinyzero/tinyzero/local.py#state
 
+[![导出文件保留前向参数，浏览器训练断点还保存优化器动量、经验池和轮次。](/tinyzero/figures/snapshot.svg)](/tinyzero/figures/snapshot.svg)
+
+试着用左列回答“上一次梯度往哪边推”和“下一批可以抽到哪些旧棋”。要复现这两件事，还得从右列找回动量和样本池。
+
 候选者、陪练、冠军都有独立的参数、动量和经验池。每盘随机数由累计局数和固定起点 3100 生成，局中不做断点。因此局间只需恢复轮号就能重建下一盘的随机流。
 
 ## 2. 为什么网页不用装 PyTorch？
@@ -79,7 +83,7 @@ pageClass: tinyzero-course
 候选池 96 仅权重池 55
 ```
 
-![第二盘结束后 · 经验池中保留的决策数](/tinyzero/figures/browser-training.svg)
+[![第二盘结束后，完整恢复的经验池里有 96 条决策，只加载权重的经验池里有 55 条。](/tinyzero/figures/browser-training.svg)](/tinyzero/figures/browser-training.svg)
 
 一条路线把完整状态序列化再读回，另一条只复制当前权重和轮号。它们的下一盘起点和抽签计划相同。旧经验池与动量改变了更新，第二盘结束的权重分开了。经验池最多保留最近 96 手。
 

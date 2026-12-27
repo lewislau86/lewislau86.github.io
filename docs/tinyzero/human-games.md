@@ -30,7 +30,7 @@ pageClass: tinyzero-course
 
 ## 1. 先看棋，还是先自己下？
 
-![第 001 盘第 25 手，黑走 C4 和 H4 都赢，实战只走了 C4](/tinyzero/figures/human-games.svg)
+[![第 001 盘第 25 手，黑走 C4 和 H4 都赢，实战只走了 C4](/tinyzero/figures/human-games.svg)](/tinyzero/figures/human-games.svg)
 
 左图的两个红圈都能让黑棋赢。右图只记录了 C4。用这盘棋出题，得先决定问的是“那位棋手走了哪里”，还是“走哪里能赢”。
 
@@ -55,6 +55,10 @@ pageClass: tinyzero-course
 按[平台的格式说明](https://gomokuparty.com/database/format.html)，每行存一盘。第一盘的 `SZ[15]` 表示每边 15 个交叉点。`XR[FREESTYLE]` 表示自由规则。`RE[B+]` 记黑胜。再往后找 `;B[hh];W[ii];B[hi];W[hj]`，这才是前四手。
 
 SGF 先写列再写行，左上角是 `aa`。本书的棋盘每边少六个点，我们把中央的 `dd` 对齐 A1，把 `ll` 对齐 I9。于是 `hi` 的列是 $7-3=4$，行是 $8-3=5$，动作编号 $5\times9+4=49$，对应 **E6**。只看第一手 `hh` 很难发现横纵写反，第三手就能查出来。
+
+[![原棋盘中央九行九列映射为新棋盘，第一盘第三手 hi 对应 E6。](/tinyzero/figures/sgf.svg)](/tinyzero/figures/sgf.svg)
+
+先找绿框正中心的第一颗黑子。第三手仍在同一列，向下走了一格，所以 `hh` 变成 `hi`，E5 变成 E6。
 
 下面的小函数只处理这批归档的单线落子节点。先用它检查第一盘和清洗后的记录能否对上。
 
@@ -150,6 +154,10 @@ $$
 
 第二手如果走了 D4，老师原来示范的第三手 E6 还适用吗？学生一旦自己选了一步，就可能走到训练时很少遇到的盘面。这叫**分布偏移**。可以把这个问题变成一个能数出来的量。
 
+[![首手同为 E5，真人第二手 F6 和引擎建议 D4 会让第三手面对不同局面。](/tinyzero/figures/distribution-shift.svg)](/tinyzero/figures/distribution-shift.svg)
+
+沿左路走，第三手的示范才有原来的上下文。若把第二手替换成引擎建议，第三手就得在右边的新棋盘上重新判断。
+
 在 Notebook 跑完四条路线后，查看「数一数自己走到了哪些新局面」。取种子 7 的真人模仿版，用[第 11 章的棋盘比较法](./arena.md)忽略旋转、镜像和同色落子的先后次序。
 
 <<< @/public/tinyzero/code/human-games.py#shift
@@ -180,6 +188,10 @@ shared 模仿后权重变化 True 自弈后权重变化 True
 policy 模仿后权重变化 True 自弈后权重变化 True
 value 模仿后权重变化 False 自弈后权重变化 True
 ```
+
+[![模仿时共享层和策略头改变，价值头矩阵保持原值，自弈时三块矩阵都改变。](/tinyzero/figures/weight-change.svg)](/tinyzero/figures/weight-change.svg)
+
+先找唯一的灰格，再向上看同一列的共享层。即使灰格中的数值保持不变，送进价值头的特征也可能已经变了。
 
 这里逐项比较种子 7 真人组的三块权重矩阵。模仿时只用落子标签，价值头没有自己的梯度。共享层动了，所以即使价值头的权重没变，同一盘面的价值预测也可能改变。自弈后，胜负误差也参与 `backward()`，随后 `opt.step()` 才写入新参数。
 

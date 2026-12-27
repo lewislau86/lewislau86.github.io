@@ -31,6 +31,10 @@ pageClass: tinyzero-course
 
 全连接层把两层棋盘展平成 162 个数。卷积在每个位置使用同一组局部权重。残差网络多一条捷径 $h'=h+f(h)$，原特征可以直接传给下一层。注意力网络把每格变成一个带位置向量的 token，让各点直接交换信息。
 
+[![单层局部卷积只读取中心附近九个位置，全局注意力允许中心位置直接读取全部格子。](/tinyzero/figures/receptive-field.svg)](/tinyzero/figures/receptive-field.svg)
+
+把黑点当作要计算特征的位置。左图叠几层卷积才能把远处的信息传到中心，右图一层就能建立联系。圆点只表示能连接，实际注意力权重还要由输入算出来。
+
 ::: details 展开代码 · 四个学生，共用一份答案
 
 <<< @/public/tinyzero/code/inductive-bias.py#step1
@@ -87,7 +91,7 @@ pageClass: tinyzero-course
 旋转 / 镜像 / 右移 / 加子 0.000 [0.000, 0.000] 0.000 [0.000, 0.000] 0.000 [0.000, 0.000] 0.050 [0.050, 0.050]
 ```
 
-![同批训练 · 斜线进攻题首选正确率](/tinyzero/figures/inductive-bias.svg)
+[![斜线进攻题上，全连接与注意力网络首选正确率均为 5%，卷积与残差网络都为零。](/tinyzero/figures/inductive-bias.svg)](/tinyzero/figures/inductive-bias.svg)
 
 卷积和残差组在部分棋盘上能让首选跟着变换，然而在原始 20 道斜线题上都没有命中。一个网络可以把错误答案转得很整齐。普通卷积共享平移方向的局部权重，也没有强制滤波器在所有朝向上相同。
 

@@ -1,7 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 357" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 379" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
 <title>自由续弈与强制第一手 · 黑方平均回报</title>
-<rect x="0" y="0" width="660" height="357" rx="6" fill="#f8fafc"/>
+<rect x="0" y="0" width="660" height="379" rx="6" fill="#f8fafc"/>
 <text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">自由续弈与强制第一手 · 黑方平均回报</text>
+<rect x="178" y="344" width="322" height="1" rx="0" fill="#94a3b8"/>
+<rect x="177.5" y="344" width="1" height="5" rx="0" fill="#64748b"/>
+<text x="178" y="366" text-anchor="middle" font-size="14" fill="#64748b" font-weight="450">-1</text>
+<rect x="338.5" y="344" width="1" height="5" rx="0" fill="#64748b"/>
+<text x="339" y="366" text-anchor="middle" font-size="14" fill="#64748b" font-weight="450">0</text>
+<rect x="499.5" y="344" width="1" height="5" rx="0" fill="#64748b"/>
+<text x="500" y="366" text-anchor="middle" font-size="14" fill="#64748b" font-weight="450">1</text>
 <rect x="338" y="48" width="2" height="296" rx="0" fill="#64748b"/>
 <text x="141" y="71" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">初始自由</text>
 <rect x="188.0625" y="58" width="150.9375" height="16" rx="3" fill="#b45309"/>

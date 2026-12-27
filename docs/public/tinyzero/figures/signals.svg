@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 399" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>三种反馈，分别把哪个分数往上推？</title>
+<rect x="0" y="0" width="600" height="399" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">三种反馈，分别把哪个分数往上推？</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="115" y="99.3" font-size="18" text-anchor="middle" font-weight="650" fill="#475e74">反馈来源</text>
+<text x="313" y="99.3" font-size="18" text-anchor="middle" font-weight="650" fill="#475e74">B7</text>
+<text x="488" y="99.3" font-size="18" text-anchor="middle" font-weight="650" fill="#475e74">H6</text>
+<text x="115" y="153.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">示范</text>
+<rect x="231" y="120" width="164" height="54" rx="6" fill="#ffedd5"/>
+<text x="299" y="153.3" font-size="18" text-anchor="middle" font-weight="650" fill="#a44a09">+0.02586</text>
+<path d="M371 136 L371 158" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M371 158 L375.704 150.327" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M371 158 L366.296 150.327" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="406" y="120" width="164" height="54" rx="6" fill="#d5f4eb"/>
+<text x="474" y="153.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">-0.97897</text>
+<path d="M546 158 L546 136" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M546 136 L541.296 143.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M546 136 L550.704 143.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="115" y="228.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">单次采样</text>
+<rect x="231" y="195" width="164" height="54" rx="6" fill="#d5f4eb"/>
+<text x="299" y="228.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">-0.02586</text>
+<path d="M371 233 L371 211" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M371 211 L366.296 218.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M371 211 L375.704 218.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="406" y="195" width="164" height="54" rx="6" fill="#d5f4eb"/>
+<text x="474" y="228.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">-0.02103</text>
+<path d="M546 233 L546 211" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M546 211 L541.296 218.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M546 211 L550.704 218.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="115" y="303.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">搜索</text>
+<rect x="231" y="270" width="164" height="54" rx="6" fill="#d5f4eb"/>
+<text x="299" y="303.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">-0.07149</text>
+<path d="M371 308 L371 286" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M371 286 L366.296 293.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M371 286 L375.704 293.673" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="406" y="270" width="164" height="54" rx="6" fill="#ffedd5"/>
+<text x="474" y="303.3" font-size="18" text-anchor="middle" font-weight="650" fill="#a44a09">+0.00964</text>
+<path d="M546 286 L546 308" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M546 308 L550.704 300.327" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M546 308 L541.296 300.327" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M22 347 L578 347" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="378.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">数字是损失对分数的偏导。箭头沿负梯度，仅看这个分数。</text>
+</svg>

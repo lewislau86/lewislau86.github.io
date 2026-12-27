@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 445" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>从 15 × 15 原谱取出中央九行九列</title>
+<rect x="0" y="0" width="600" height="445" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">从 15 × 15 原谱取出中央九行九列</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="32.74" y="90.74" width="272.52" height="272.52" rx="6" fill="#f7e4c0"/>
+<rect x="88" y="146" width="162" height="162" rx="0" fill="#c8ede2"/>
+<path d="M43 101 L43 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 101 L295 101" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M61 101 L61 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 119 L295 119" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M79 101 L79 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 137 L295 137" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M97 101 L97 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 155 L295 155" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M115 101 L115 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 173 L295 173" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M133 101 L133 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 191 L295 191" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M151 101 L151 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 209 L295 209" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M169 101 L169 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 227 L295 227" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M187 101 L187 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 245 L295 245" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M205 101 L205 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 263 L295 263" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M223 101 L223 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 281 L295 281" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M241 101 L241 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 299 L295 299" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M259 101 L259 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 317 L295 317" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M277 101 L277 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 335 L295 335" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M295 101 L295 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<path d="M43 353 L295 353" stroke="#b39871" stroke-width="1" stroke-linecap="round"/>
+<circle cx="169" cy="227" r="6.93" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="187" cy="245" r="6.93" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="169" cy="245" r="6.93" fill="#172b42" stroke="#596068" stroke-width="1"/>
+<circle cx="169" cy="263" r="6.93" fill="white" stroke="#596068" stroke-width="1"/>
+<circle cx="356" cy="139" r="11" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="414" y="146" font-size="20" text-anchor="middle" font-weight="450" fill="#172b42">hh</text>
+<path d="M449 139 L497 139" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M497 139 L489.327 134.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M497 139 L489.327 143.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="541" y="146" font-size="20" text-anchor="middle" font-weight="650" fill="#0f766e">E5</text>
+<circle cx="356" cy="193" r="11" fill="white" stroke="#475e74" stroke-width="1"/>
+<text x="414" y="200" font-size="20" text-anchor="middle" font-weight="450" fill="#172b42">ii</text>
+<path d="M449 193 L497 193" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M497 193 L489.327 188.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M497 193 L489.327 197.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="541" y="200" font-size="20" text-anchor="middle" font-weight="650" fill="#0f766e">F6</text>
+<circle cx="356" cy="247" r="11" fill="#172b42" stroke="#475e74" stroke-width="1"/>
+<text x="414" y="254" font-size="20" text-anchor="middle" font-weight="450" fill="#172b42">hi</text>
+<path d="M449 247 L497 247" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M497 247 L489.327 242.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M497 247 L489.327 251.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="541" y="254" font-size="20" text-anchor="middle" font-weight="650" fill="#0f766e">E6</text>
+<circle cx="356" cy="301" r="11" fill="white" stroke="#475e74" stroke-width="1"/>
+<text x="414" y="308" font-size="20" text-anchor="middle" font-weight="450" fill="#172b42">hj</text>
+<path d="M449 301 L497 301" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M497 301 L489.327 296.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M497 301 L489.327 305.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="541" y="308" font-size="20" text-anchor="middle" font-weight="650" fill="#0f766e">E7</text>
+<text x="414" y="97.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">SGF</text>
+<text x="538" y="97.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">新坐标</text>
+<text x="450" y="369.3" font-size="18" text-anchor="middle" font-weight="450" fill="#475e74">先读列，再读行</text>
+<path d="M22 393 L578 393" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="424.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">第 001 盘前四手。绿色区域左上角 dd 对齐 A1，右下角 ll 对齐 I9。</text>
+</svg>

@@ -31,6 +31,10 @@ pageClass: tinyzero-course
 
 在棋盘上给每位棋手出同样的题。开局偏好取空盘中央九格的总概率。漏胜看有胜点却没选的比例，漏防看自己无胜点且对方只有一个胜点时没有堵住的比例。双方都能赢的冲突题另算主动抢胜率。
 
+[![左盘黑棋必须挡 B5，右盘双方都有胜点，黑棋可以先下 I3。](/tinyzero/figures/opportunity.svg)](/tinyzero/figures/opportunity.svg)
+
+遮住右图第一眼最显眼的白棋四连，沿 I 列找黑棋的空位。黑棋能立即结束比赛，把这道题记进漏防统计会冤枉正确的进攻。
+
 ::: details 展开代码 · 先规定怎样观察棋风
 
 <<< @/public/tinyzero/code/playing-style.py#step1
@@ -68,7 +72,7 @@ pageClass: tinyzero-course
 陌生对手 0.708 [0.500, 1.000]
 ```
 
-![四种陪练 · 对陌生网络的换色得分率](/tinyzero/figures/playing-style.svg)
+[![对陌生网络换色评测，规则陪练组得分率为 75%，混合组约 71%，自己和历史组均低于 50%。](/tinyzero/figures/playing-style.svg)](/tinyzero/figures/playing-style.svg)
 
 用初始化种子 97 的冻结棋手做陌生对手，在四个新开局换色，双方关搜索。规则陪练组平均得分 0.750，历史陪练组 0.375。再看漏防一列，前者仍高达 0.986。它能赢过这个对手，并没有在战术题上表现出可靠防守。
 

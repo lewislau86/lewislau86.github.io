@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
-import { computed } from 'vue'
+import { computed, defineAsyncComponent } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
 import VisitCounter from './VisitCounter.vue'
 import WalineComments from './components/WalineComments.vue'
@@ -12,6 +12,7 @@ import BookSource from './components/BookSource.vue'
 import MoeHandbook from './moe/MoeHandbook.vue'
 import StrataBook from './strata/StrataBook.vue'
 
+const TinyZeroFigureViewer = defineAsyncComponent(() => import('./components/TinyZeroFigureViewer.vue'))
 const route = useRoute()
 const { frontmatter, page } = useData()
 const notebook = computed(() => /^([\w-]+)\/notebooks\/([\w-]+)\.md$/.exec(page.value.relativePath))
@@ -57,6 +58,7 @@ const showComments = computed(() =>
     <template #layout-bottom>
       <ClientOnly>
         <ReaderHighlighter v-if="showReader" />
+        <TinyZeroFigureViewer v-if="frontmatter.pageClass === 'tinyzero-course' && !notebook" :key="page.relativePath" />
         <MoeHandbook v-if="isMoeHandbook" />
         <StrataBook v-if="isStrata" />
       </ClientOnly>

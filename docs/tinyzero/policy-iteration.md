@@ -37,6 +37,10 @@ pageClass: tinyzero-course
 
 一轮近似策略迭代可以写成两步。先让搜索根据当前模型产生分布 $\pi_k=\mathrm{Search}(s,\theta_k)$，再拟合这些分布和终局结果，得到下一代 $\theta_{k+1}$。老师是当前网络配上搜索，学生是更新后的网络。有限搜索和有限拟合都可能出错。
 
+[![同一个新版网络可以重新自弈生成新棋谱，也可以回到旧局面重新搜索。](/tinyzero/figures/reanalyse.svg)](/tinyzero/figures/reanalyse.svg)
+
+如果要问“同一道题，新老师改答案了吗”，沿右路走。左边从空盘开局，连会遇到哪道题都可能改变。下面分别跑一遍。
+
 ## 2. 每代从空盘重下
 
 <<< @/public/tinyzero/code/policy-iteration.py#step2
@@ -61,7 +65,7 @@ pageClass: tinyzero-course
 2 H6 票数 0 距离 0.250
 ```
 
-![固定 40 手前缀 · 相对原搜索的总变差距离](/tinyzero/figures/policy-iteration.svg)
+[![固定前 40 手，三次搜索相对原搜索的总变差距离依次为 0、0.0833、0.25。](/tinyzero/figures/policy-iteration.svg)](/tinyzero/figures/policy-iteration.svg)
 
 重新分析（Reanalyse）时保留原来的前 40 手、随机数和搜索预算，只更换评估网络。用总变差距离衡量要挪动多少概率质量才能让两份分布一致。
 

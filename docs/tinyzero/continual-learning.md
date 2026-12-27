@@ -31,6 +31,10 @@ pageClass: tinyzero-course
 
 从零开始数行列，顺时针转一次是 $(r,c)\mapsto(c,8-r)$。F6 是 $(5,5)$，转后是 $(5,3)$，也就是 D6。再加一次左右镜像，正方形共有八种对称变换。
 
+[![原局面 F6 的纵向断点顺时针旋转后变成横向断点 D6。](/tinyzero/figures/rotation.svg)](/tinyzero/figures/rotation.svg)
+
+先找原图右上角的白子，转过来它应该到右下角。再把手指放在黑棋的缺口上。若右图还拿 F6 当答案，就会错过 D6 的缺口。
+
 ::: details 展开代码 · 旋转棋盘也要旋转标签
 
 <<< @/public/tinyzero/code/continual-learning.py#step1
@@ -70,7 +74,7 @@ pageClass: tinyzero-course
 防守 / 变换 / 斜线 0.833 [0.812, 0.875] 0.289 [0.268, 0.304] 0.000 [0.000, 0.000]
 ```
 
-![学完防守 · 旧进攻题首选正确率](/tinyzero/figures/continual-learning.svg)
+[![学完防守，单用增强组在旧进攻题上答对约 54%，其余三组均答对全部旧题。](/tinyzero/figures/continual-learning.svg)](/tinyzero/figures/continual-learning.svg)
 
 顺序组原题前后都能全对。这个小实验里，它没有出现原题遗忘。增强组的旧题均值从 0.688 降到 0.542，加入回放后上升到 1，而防守题表现有所下降。
 

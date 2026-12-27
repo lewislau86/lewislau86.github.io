@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 338" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一盘和棋，预期决定优势的符号</title>
+<rect x="0" y="0" width="600" height="338" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">同一盘和棋，预期决定优势的符号</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<path d="M60 114 L540 114" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+<path d="M156 114 L300 114" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M300 114 L292.327 109.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M300 114 L292.327 118.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="156" cy="114" r="6" fill="#172b42" stroke="none" stroke-width="1"/>
+<text x="156" y="95.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">预期 -0.6</text>
+<text x="444" y="97.3" font-size="18" text-anchor="middle" font-weight="650" fill="#0f766e">优势 +0.6</text>
+<path d="M60 214 L540 214" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+<path d="M444 214 L300 214" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M300 214 L307.673 218.704" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M300 214 L307.673 209.296" stroke="#a44a09" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="444" cy="214" r="6" fill="#172b42" stroke="none" stroke-width="1"/>
+<text x="444" y="195.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">预期 +0.6</text>
+<text x="156" y="197.3" font-size="18" text-anchor="middle" font-weight="650" fill="#a44a09">优势 -0.6</text>
+<path d="M300 79 L300 239" stroke="#475e74" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="60" y="259.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">负 −1</text>
+<text x="300" y="259.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">和 0</text>
+<text x="540" y="259.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">胜 +1</text>
+<path d="M22 286 L578 286" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="317.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">黑点标出落子前的估值，箭头从预期指向实际回报。</text>
+</svg>

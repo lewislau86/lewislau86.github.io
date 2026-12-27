@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 371" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一道题，六次采样</title>
+<rect x="0" y="0" width="600" height="371" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">同一道题，六次采样</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="64" y="155.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">回答</text>
+<text x="64" y="215.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">奖励</text>
+<text x="64" y="275.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">优势</text>
+<text x="339" y="102.7" font-size="22" text-anchor="middle" font-weight="650" fill="#172b42">17 + 25 = ?</text>
+<rect x="124.5" y="127" width="59" height="44" rx="9" fill="#e9eff5"/>
+<text x="154" y="155.65" font-size="19" text-anchor="middle" font-weight="650" fill="#475e74">42</text>
+<rect x="124.5" y="187" width="59" height="44" rx="9" fill="#d5f4eb"/>
+<text x="154" y="215.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">1</text>
+<rect x="124.5" y="247" width="59" height="44" rx="9" fill="#d5f4eb"/>
+<text x="154" y="275.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">+1</text>
+<rect x="198.5" y="127" width="59" height="44" rx="9" fill="#e9eff5"/>
+<text x="228" y="155.65" font-size="19" text-anchor="middle" font-weight="650" fill="#475e74">42</text>
+<rect x="198.5" y="187" width="59" height="44" rx="9" fill="#d5f4eb"/>
+<text x="228" y="215.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">1</text>
+<rect x="198.5" y="247" width="59" height="44" rx="9" fill="#d5f4eb"/>
+<text x="228" y="275.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">+1</text>
+<rect x="272.5" y="127" width="59" height="44" rx="9" fill="#e9eff5"/>
+<text x="302" y="155.65" font-size="19" text-anchor="middle" font-weight="650" fill="#475e74">41</text>
+<rect x="272.5" y="187" width="59" height="44" rx="9" fill="#ffedd5"/>
+<text x="302" y="215.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">0</text>
+<rect x="272.5" y="247" width="59" height="44" rx="9" fill="#ffedd5"/>
+<text x="302" y="275.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">-1</text>
+<rect x="346.5" y="127" width="59" height="44" rx="9" fill="#e9eff5"/>
+<text x="376" y="155.65" font-size="19" text-anchor="middle" font-weight="650" fill="#475e74">41</text>
+<rect x="346.5" y="187" width="59" height="44" rx="9" fill="#ffedd5"/>
+<text x="376" y="215.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">0</text>
+<rect x="346.5" y="247" width="59" height="44" rx="9" fill="#ffedd5"/>
+<text x="376" y="275.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">-1</text>
+<rect x="420.5" y="127" width="59" height="44" rx="9" fill="#e9eff5"/>
+<text x="450" y="155.65" font-size="19" text-anchor="middle" font-weight="650" fill="#475e74">42</text>
+<rect x="420.5" y="187" width="59" height="44" rx="9" fill="#d5f4eb"/>
+<text x="450" y="215.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">1</text>
+<rect x="420.5" y="247" width="59" height="44" rx="9" fill="#d5f4eb"/>
+<text x="450" y="275.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">+1</text>
+<rect x="494.5" y="127" width="59" height="44" rx="9" fill="#e9eff5"/>
+<text x="524" y="155.65" font-size="19" text-anchor="middle" font-weight="650" fill="#475e74">41</text>
+<rect x="494.5" y="187" width="59" height="44" rx="9" fill="#ffedd5"/>
+<text x="524" y="215.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">0</text>
+<rect x="494.5" y="247" width="59" height="44" rx="9" fill="#ffedd5"/>
+<text x="524" y="275.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">-1</text>
+<path d="M22 319 L578 319" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="350.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">本组奖励均值 0.5，标准差 0.5。每列先减均值，再除以标准差。</text>
+</svg>

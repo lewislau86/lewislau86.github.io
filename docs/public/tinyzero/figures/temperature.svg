@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 327" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>温度改变抽签权重，搜索票数不变</title>
+<rect x="0" y="0" width="600" height="327" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">温度改变抽签权重，搜索票数不变</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="35" y="110.3" font-size="18" text-anchor="start" font-weight="650" fill="#172b42">温度 1.0</text>
+<text x="565" y="110.3" font-size="18" text-anchor="end" font-weight="650" fill="#0f766e">F5   4 / 12 = 33.3%</text>
+<rect x="35" y="125" width="176.667" height="24" rx="0" fill="#0f766e"/>
+<rect x="211.667" y="125" width="353.333" height="24" rx="0" fill="#cbd5e1"/>
+<path d="M255.833 125 L255.833 149" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M300 125 L300 149" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M344.167 125 L344.167 149" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M388.333 125 L388.333 149" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M432.5 125 L432.5 149" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M476.667 125 L476.667 149" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M520.833 125 L520.833 149" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<text x="35" y="203.3" font-size="18" text-anchor="start" font-weight="650" fill="#172b42">温度 0.5</text>
+<text x="565" y="203.3" font-size="18" text-anchor="end" font-weight="650" fill="#0f766e">F5   16 / 24 = 66.7%</text>
+<rect x="35" y="218" width="353.333" height="24" rx="0" fill="#0f766e"/>
+<rect x="388.333" y="218" width="176.667" height="24" rx="0" fill="#cbd5e1"/>
+<path d="M410.417 218 L410.417 242" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M432.5 218 L432.5 242" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M454.583 218 L454.583 242" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M476.667 218 L476.667 242" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M498.75 218 L498.75 242" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M520.833 218 L520.833 242" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M542.917 218 L542.917 242" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<path d="M22 275 L578 275" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="306.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">第 42 手。绿色是最高票点，灰色各段是其余八个点。</text>
+</svg>

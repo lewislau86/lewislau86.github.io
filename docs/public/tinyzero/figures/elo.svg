@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 406" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同样的比赛，改变结算顺序</title>
+<rect x="0" y="0" width="600" height="406" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">同样的比赛，改变结算顺序</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="65" y="131.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">初始</text>
+<path d="M136 116 L209.162 116" stroke="#2159bd" stroke-width="4" stroke-linecap="round"/>
+<circle cx="209.162" cy="116" r="5" fill="#2159bd" stroke="none" stroke-width="1"/>
+<text x="522" y="116.95" font-size="17" text-anchor="middle" font-weight="650" fill="#2159bd">1443.8</text>
+<path d="M136 134 L238.52 134" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="238.52" cy="134" r="5" fill="#0f766e" stroke="none" stroke-width="1"/>
+<text x="522" y="144.95" font-size="17" text-anchor="middle" font-weight="650" fill="#0f766e">1481.4</text>
+<text x="65" y="194.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">一轮</text>
+<path d="M136 179 L175.565 179" stroke="#2159bd" stroke-width="4" stroke-linecap="round"/>
+<circle cx="175.565" cy="179" r="5" fill="#2159bd" stroke="none" stroke-width="1"/>
+<text x="522" y="179.95" font-size="17" text-anchor="middle" font-weight="650" fill="#2159bd">1400.7</text>
+<path d="M136 197 L166.083 197" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="166.083" cy="197" r="5" fill="#0f766e" stroke="none" stroke-width="1"/>
+<text x="522" y="207.95" font-size="17" text-anchor="middle" font-weight="650" fill="#0f766e">1388.6</text>
+<text x="65" y="257.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">两轮</text>
+<path d="M136 242 L202.516 242" stroke="#2159bd" stroke-width="4" stroke-linecap="round"/>
+<circle cx="202.516" cy="242" r="5" fill="#2159bd" stroke="none" stroke-width="1"/>
+<text x="522" y="242.95" font-size="17" text-anchor="middle" font-weight="650" fill="#2159bd">1435.3</text>
+<path d="M136 260 L182.031 260" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="182.031" cy="260" r="5" fill="#0f766e" stroke="none" stroke-width="1"/>
+<text x="522" y="270.95" font-size="17" text-anchor="middle" font-weight="650" fill="#0f766e">1409.0</text>
+<text x="65" y="320.3" font-size="18" text-anchor="middle" font-weight="450" fill="#172b42">规则</text>
+<path d="M136 305 L424.757 305" stroke="#2159bd" stroke-width="4" stroke-linecap="round"/>
+<circle cx="424.757" cy="305" r="5" fill="#2159bd" stroke="none" stroke-width="1"/>
+<text x="522" y="305.95" font-size="17" text-anchor="middle" font-weight="650" fill="#2159bd">1720.2</text>
+<path d="M136 323 L425.366 323" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="425.366" cy="323" r="5" fill="#0f766e" stroke="none" stroke-width="1"/>
+<text x="522" y="333.95" font-size="17" text-anchor="middle" font-weight="650" fill="#0f766e">1721.0</text>
+<path d="M136 103 L136 338" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="136" y="88.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">1350</text>
+<path d="M253 103 L253 338" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="253" y="88.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">1500</text>
+<path d="M370 103 L370 338" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round" stroke-dasharray="5 5"/>
+<text x="370" y="88.6" font-size="16" text-anchor="middle" font-weight="450" fill="#475e74">1650</text>
+<text x="522" y="88.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">平均 Elo</text>
+<path d="M22 354 L578 354" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="385.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">蓝线按正序结算，绿线按逆序结算。起评分均为 1500。</text>
+</svg>

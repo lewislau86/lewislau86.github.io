@@ -1,18 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 209" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 231" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
 <title>教师预算 / 学生预算 · 斜线题首选正确率</title>
-<rect x="0" y="0" width="660" height="209" rx="6" fill="#f8fafc"/>
+<rect x="0" y="0" width="660" height="231" rx="6" fill="#f8fafc"/>
 <text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">教师预算 / 学生预算 · 斜线题首选正确率</text>
+<rect x="160" y="196" width="344" height="1" rx="0" fill="#94a3b8"/>
+<rect x="159.5" y="196" width="1" height="5" rx="0" fill="#64748b"/>
+<text x="160" y="218" text-anchor="middle" font-size="14" fill="#64748b" font-weight="450">0</text>
+<rect x="331.5" y="196" width="1" height="5" rx="0" fill="#64748b"/>
+<text x="332.0" y="218" text-anchor="middle" font-size="14" fill="#64748b" font-weight="450">0.5</text>
+<rect x="503.5" y="196" width="1" height="5" rx="0" fill="#64748b"/>
+<text x="504" y="218" text-anchor="middle" font-size="14" fill="#64748b" font-weight="450">1</text>
 <rect x="159" y="48" width="2" height="148" rx="0" fill="#64748b"/>
 <text x="141" y="71" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">12 / 0</text>
-<rect x="160" y="58" width="76.44444444444444" height="16" rx="3" fill="#2563eb"/>
+<rect x="160" y="58" width="14.333333333333332" height="16" rx="3" fill="#2563eb"/>
 <text x="532" y="71" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.04167</text>
 <text x="141" y="108" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">12 / 12</text>
-<rect x="160" y="95" width="344.0" height="16" rx="3" fill="#0f766e"/>
+<rect x="160" y="95" width="64.5" height="16" rx="3" fill="#0f766e"/>
 <text x="532" y="108" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.1875</text>
 <text x="141" y="145" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">1024 / 0</text>
 <rect x="160" y="132" width="0.0" height="16" rx="3" fill="#2563eb"/>
 <text x="532" y="145" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0</text>
 <text x="141" y="182" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">1024 / 12</text>
-<rect x="160" y="169" width="191.11111111111111" height="16" rx="3" fill="#0f766e"/>
+<rect x="160" y="169" width="35.833333333333336" height="16" rx="3" fill="#0f766e"/>
 <text x="532" y="182" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.10417</text>
 </svg>

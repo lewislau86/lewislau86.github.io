@@ -66,9 +66,13 @@ C5 H7 D7 E7 H3 E4 G5 G7 F4 G9 I6 C6 H5 D5 D9 D1 C4 A2 A9 D6 E3 I8 C7 B6 E8 G6 F3
 种子 7 选中教师最高票错点 0
 ```
 
-![教师预算 / 学生预算 · 斜线题首选正确率](/tinyzero/figures/search-distillation.svg)
+[![四组斜线题首选正确率都低于 20%，教师搜索 1024 次而学生不搜索时为零。](/tinyzero/figures/search-distillation.svg)](/tinyzero/figures/search-distillation.svg)
 
 读图时先看斜杠左侧的教师预算，再看右侧学生答题时的预算。高预算组关掉搜索，训练题全对，斜线题全错。给回 12 次搜索，新题平均正确率约 10.4%。
+
+[![高预算教师组的学生关闭搜索后答对全部原题，未答对任何一道斜线留出题。](/tinyzero/figures/teacher-transfer.svg)](/tinyzero/figures/teacher-transfer.svg)
+
+沿右列从上看到底。老师全对，学生在原题上也全对，但换一个方向出题，结果降到了零。比较最后两行时，学生的权重和答题预算都没变。
 
 再看种子 7 的低预算组。代码只统计真正的胜点没有票、学生却选中教师最高票错点的情况，含并列。H6 那道题学生走了 H8。它确实复现了错误偏好，单次重合还不足以证明是哪次更新造成的。
 

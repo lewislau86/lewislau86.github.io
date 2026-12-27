@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 362" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>沿棋谱收奖励，沿反方向算回报</title>
+<rect x="0" y="0" width="600" height="362" rx="6" fill="#f8fafc"/>
+<rect x="22" y="21" width="5" height="23" rx="2" fill="#0f766e"/>
+<text x="40" y="40.7" font-size="22" text-anchor="start" font-weight="650" fill="#172b42">沿棋谱收奖励，沿反方向算回报</text>
+<path d="M22 60 L578 60" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<rect x="25" y="87" width="140" height="68" rx="9" fill="#e3edff"/>
+<text x="95" y="114.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">黑棋行棋前</text>
+<text x="95" y="140.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">已下 8 手</text>
+<rect x="230" y="87" width="140" height="68" rx="9" fill="#d5f4eb"/>
+<text x="300" y="114.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">白棋行棋前</text>
+<text x="300" y="140.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">已下 9 手</text>
+<rect x="435" y="87" width="140" height="68" rx="9" fill="#ffedd5"/>
+<text x="505" y="114.65" font-size="19" text-anchor="middle" font-weight="650" fill="#a44a09">白棋胜</text>
+<text x="505" y="140.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">终局</text>
+<path d="M170 121 L224 121" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M224 121 L216.327 116.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M224 121 L216.327 125.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<text x="197" y="104.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">D4</text>
+<path d="M375 121 L429 121" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M429 121 L421.327 116.296" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M429 121 L421.327 125.704" stroke="#475e74" stroke-width="2.5" stroke-linecap="round"/>
+<text x="402" y="104.95" font-size="17" text-anchor="middle" font-weight="450" fill="#172b42">F5</text>
+<text x="505" y="211.3" font-size="18" text-anchor="middle" font-weight="450" fill="#475e74">γ = 1.0</text>
+<text x="300" y="211.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">G₉ = -1</text>
+<path d="M245 205 L158 205" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M158 205 L165.673 209.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M158 205 L165.673 200.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="201" y="193.6" font-size="16" text-anchor="middle" font-weight="450" fill="#0f766e">× γ</text>
+<text x="95" y="211.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">G₈ = -1</text>
+<text x="505" y="281.3" font-size="18" text-anchor="middle" font-weight="450" fill="#475e74">γ = 0.9</text>
+<text x="300" y="281.65" font-size="19" text-anchor="middle" font-weight="650" fill="#0f766e">G₉ = -1</text>
+<path d="M245 275 L158 275" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M158 275 L165.673 279.704" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M158 275 L165.673 270.296" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
+<text x="201" y="263.6" font-size="16" text-anchor="middle" font-weight="450" fill="#0f766e">× γ</text>
+<text x="95" y="281.65" font-size="19" text-anchor="middle" font-weight="650" fill="#2159bd">G₈ = -0.9</text>
+<path d="M22 310 L578 310" stroke="#cbd5e1" stroke-width="1" stroke-linecap="round"/>
+<text x="300" y="341.95" font-size="17" text-anchor="middle" font-weight="450" fill="#475e74">全程从黑方看。D4 即时得 0，白方 F5 让黑方得 −1。</text>
+</svg>

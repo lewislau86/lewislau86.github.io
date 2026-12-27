@@ -33,6 +33,10 @@ pageClass: tinyzero-course
 
 读取第 8 章种子 7 的第 41 手。对局随机数同时用于搜索和落子，实验会重放前 40 次抽签，恢复该手的搜索种子 2135273622。记录 1,024 次模拟经过的第一条边，再截取前缀。并列时按动作编号取最小值。
 
+[![第 41 手的前 35 次模拟里，最后两次才连续进入 H6 分支。](/tinyzero/figures/search-trace.svg)](/tinyzero/figures/search-trace.svg)
+
+每一格都从同一个根局面出发。先遮住最后两个绿格，找一找 B7 在哪里。它早在第 9 次就被试到，当时 H6 还要再等 25 次。
+
 ::: details 展开代码 · 只搜一棵树
 
 <<< @/public/tinyzero/code/exploration.py#step1
@@ -50,7 +54,7 @@ pageClass: tinyzero-course
 1024 H6 991 首选 H6 抽中 0.968
 ```
 
-![同一棵树 · 按票数抽到 H6 的概率](/tinyzero/figures/exploration.svg)
+[![模拟 35 次时，H6 已经领先，按票抽到它的概率却只有 5.7%。模拟 1024 次后达到 96.8%。](/tinyzero/figures/exploration.svg)](/tinyzero/figures/exploration.svg)
 
 第一次试到 H6 是第 34 次，独占第一是第 35 次。此时确定性首选已经正确，按票抽签却只有 $2/35\approx5.7\%$ 的机会走对。多给一次模拟改变了排名，两种落子方式的实际行为仍然相差很远。
 

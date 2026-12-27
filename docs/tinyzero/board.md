@@ -57,11 +57,15 @@ $$
 
 ## 2. 裁判应该先看哪里
 
-![左图白棋只差 F5，右图白棋下在 F5 后从 B5 到 F5 连成五子。](/tinyzero/figures/board.svg)
+[![左图白棋只差 F5，右图白棋下在 F5 后从 B5 到 F5 连成五子。](/tinyzero/figures/board.svg)](/tinyzero/figures/board.svg)
 
 左图红圈内尚无棋子，右图标出了整条获胜连线。下 D4 之前没有人赢，黑棋下 D4 也没有赢。白棋下 F5 后，其他位置都没变，所以新出现的白棋连线必定经过 F5。
 
 把 F5 算作第一颗。沿水平方向向左看，遇到 E5、D5、C5、B5，再往左碰到黑子，停下。向右第一格 G5 就是空的。合计 1 + 4 + 0 = 5。把水平换成竖直和两条斜线，就得到了完整判胜。
+
+[![最后一手是四条线的共同起点，沿同一方向向两侧计数。](/tinyzero/figures/line-scan.svg)](/tinyzero/figures/line-scan.svg)
+
+用手指沿一对箭头走，遇到空位、异色子或边界就停。换到下一幅小图时，重新从中心这一颗数起。
 
 <<< @/public/tinyzero/tinyzero/board.py#line
 
