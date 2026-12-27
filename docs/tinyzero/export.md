@@ -2,7 +2,6 @@
 title: "第 12 章：把自己的 AI 放进浏览器"
 description: "把双头网络导出为 JSON，在浏览器里复现 PyTorch 前向计算，亲自和训练后的棋手对局。"
 pageClass: tinyzero-course
-next: false
 ---
 
 # 第 12 章：把自己的 AI 放进浏览器
@@ -104,7 +103,7 @@ $$
 这个版本在本地也只给 F5 约 1.42% 的概率。现在可以把问题定位到模型的决策。回到第 10 章，选走 G9 的是黑方，这里的 C1 是你走完 D4 后白方的回答，两次预测的输入不同。
 
 ::: warning 常见误区
-网页只接收第 12 章格式的 JSON，文件上限 512 KB，并检查各层维度和参数范围。`.pt` 请留在本地。切换对手只影响后续落子，想比较同一个局面要先悔棋或重新开始。当前页关闭后，自己的权重需要重新选择。
+网页只接收第 12 章格式的 JSON，文件上限 512 KB，并检查各层维度和参数范围。`.pt` 请留在本地。自由对局开始后锁定对手，请在下一盘开始前切换模型。手动载入的文件刷新后需要重新选择，个人训练场的进度另存于本机。
 :::
 
 ## 本章结论
@@ -145,4 +144,6 @@ $$
 - [Pyodide · 在 Web Worker 中运行 Python](https://pyodide.org/en/stable/usage/webworker.html)
 - [TinyZero 网页推理源码](https://github.com/lewislau86/lewislau86.github.io/blob/master/docs/public/tinyzero/engine.js)
 
-[回到全书目录](./index.md) · 把这次训练的棋手带上棋盘。 [和自己的模型对局 →](./play.md)
+载入模型后，对局期间参数保持固定。想让棋手从一局棋里继续学习，可以保存棋谱，试试[第 23 章](./online-learning.md)，或在[个人训练场](./play.md#studio)主动开始训练。
+
+[和自己的模型对局](./play.md) · [第 13 章 · 输棋该怪哪一步 →](./credit-assignment.md)

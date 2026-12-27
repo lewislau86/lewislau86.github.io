@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
 import { withBase } from 'vitepress'
+import TinyZeroTrainer from './TinyZeroTrainer.vue'
 import openings from '../../../../scripts/data/tinyzero-openings.json'
 
 const lessons = [
@@ -10,6 +11,7 @@ const lessons = [
 ]
 const columns = 'ABCDEFGHI'
 const coords = Array.from({ length: 81 }, (_, i) => columns[i % 9] + (Math.floor(i / 9) + 1))
+const boardPane = ref<HTMLElement>()
 const lesson = ref(0)
 const opponent = ref('rule')
 const modelText = ref('')
@@ -40,6 +42,15 @@ async function loadModel(event: Event) {
   } catch {
     modelMessage.value = '文件无效。请使用第 12 章导出的 JSON（最大 512 KB）。'
   }
+}
+function useCandidate(payload: string, name: string) {
+  if (busy.value) return
+  reset(2)
+  boardPane.value?.scrollIntoView({ block: "center" })
+  modelText.value = payload
+  modelName.value = name
+  opponent.value = 'custom'
+  modelMessage.value = '已开启新对局，本局使用' + name + '的固定副本。'
 }
 const moves = ref([...openings[0]])
 const cursor = ref(moves.value.length)
@@ -144,11 +155,12 @@ function download() {
       <nav>
         <a :href="withBase('/tinyzero/')">全书目录</a>
         <a :href="withBase('/tinyzero/setup.html')">环境准备</a>
+        <a href="#studio">个人训练场</a>
         <a :href="withBase('/tinyzero/tinyzero.zip')" download>下载实验包 ↓</a>
       </nav>
     </header>
     <div class="arena">
-      <section class="board-pane">
+      <section ref="boardPane" class="board-pane">
         <div class="board" aria-label="九路五子棋盘">
           <div class="grid">
             <span v-for="(letter,i) in columns" :key="letter" class="column" :style="{gridColumn:i+1}">{{ letter }}</span>
@@ -175,7 +187,7 @@ function download() {
         <h2>{{ lessons[lesson].question }}</h2>
         <p class="feedback" aria-live="polite">{{ feedback }}</p>
         <div class="sides"><span><i class="stone"></i>你 · 黑棋</span><span><i class="stone white"></i>白棋
-          <select v-model="opponent" aria-label="白棋对手" :disabled="busy">
+          <select v-model="opponent" aria-label="白棋对手" :disabled="busy || (lesson===2 && moves.length>0 && !finished)">
             <option value="rule">规则玩家</option><option value="random">随机玩家</option>
             <option value="initial">训练前</option><option value="trained">训练后</option>
             <option v-if="modelText" value="custom">我的模型</option>
@@ -198,12 +210,15 @@ function download() {
           <p v-if="opponent === 'rule'">规则玩家先赢，再挡，其他情况随机落子。</p>
           <p v-else-if="opponent === 'random'">随机玩家从所有空位中等概率选一个。</p>
           <p v-else>直接取网络概率最高的合法点，不加搜索和防守规则。{{ opponent === 'custom' ? modelName : '种子 7 · ' + (opponent === 'trained' ? '两轮自我对弈训练' : '初始权重') }}</p>
-          <label>载入自己的模型 <input type="file" accept=".json" :disabled="busy" @change="loadModel"></label>
+          <label>载入自己的模型 <input type="file" accept=".json" :disabled="busy || (lesson===2 && moves.length>0 && !finished)" @change="loadModel"></label>
           <p role="status">{{ modelMessage }}</p>
           <a :href="withBase('/tinyzero/export.html')">第 12 章 · 怎样导出模型</a>
         </div>
       </aside>
     </div>
+    <TinyZeroTrainer :record="lesson===2 && finished && !review ? moves.join(' ') : ''"
+      :blocked="busy || (moves.length>openings[lesson].length && !finished)"
+      @activate="useCandidate" />
   </div>
 </template>
 
@@ -214,7 +229,7 @@ header{padding-bottom:22px;border-bottom:1px solid var(--vp-c-divider);margin-bo
 h1{font-size:30px;letter-spacing:-1px;font-weight:750;line-height:1.4}
 h1 span{font-size:20px;letter-spacing:1px;margin-left:8px;font-weight:500}
 header{flex-wrap:wrap}
-header nav{display:flex;gap:16px}
+header nav{display:flex;flex-wrap:wrap;gap:8px 16px}
 header a{color:var(--vp-c-brand-1);font-size:14px;font-weight:600}
 .arena{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(350px,1fr);gap:clamp(24px,5vw,60px)}
 .board-pane{min-width:0}

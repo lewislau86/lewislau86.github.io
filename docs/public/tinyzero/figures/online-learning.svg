@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 172" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一盘示范 · 末手在更新后的概率</title>
+<rect x="0" y="0" width="660" height="172" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">同一盘示范 · 末手在更新后的概率</text>
+<rect x="159" y="48" width="2" height="111" rx="0" fill="#64748b"/>
+<text x="141" y="71" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">存档</text>
+<rect x="160" y="58" width="40.017323118267576" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="71" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.01321</text>
+<text x="141" y="108" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">模仿</text>
+<rect x="160" y="95" width="344.0" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="108" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.11356</text>
+<text x="141" y="145" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">重搜</text>
+<rect x="160" y="132" width="159.34604009831028" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="145" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.0526</text>
+</svg>

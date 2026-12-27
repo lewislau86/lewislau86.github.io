@@ -14,9 +14,22 @@ from pathlib import Path
 sys.path.insert(0, 'tinyzero')
 from tinyzero.match import browser_turn
 from tinyzero.board import Board
+from tinyzero.local import new_session, train_game, select_version, restore_champion
 from tinyzero.portable import portable_predict, read_model
 
-def respond(record, opponent, custom, inspect):
+def respond(record, opponent, custom, inspect, job):
+    if job:
+        state = json.loads(custom) if custom else new_session(
+            read_model(Path("tinyzero/models/initial.json").read_text()))
+        if job == "challenge":
+            select_version(state)
+        elif job == "restore":
+            restore_champion(state)
+        elif job in ("human", "self", "dual"):
+            train_game(state, job, record)
+        else:
+            raise ValueError("未知训练指令")
+        return json.dumps(state, allow_nan=False)
     params = None
     if opponent in ("trained", "initial"):
         params = read_model(Path("tinyzero/models", opponent + ".json").read_text())
@@ -37,7 +50,7 @@ self.onmessage = async ({ data }) => {
   try {
     ready ??= setup()
     const respond = await ready
-    self.postMessage(JSON.parse(respond(data.record, data.opponent, data.custom || '', !!data.inspect)))
+    self.postMessage(JSON.parse(respond(data.record, data.opponent, data.custom || '', !!data.inspect, data.job || '')))
   } catch (error) {
     console.error(error)
     self.postMessage({ error: true })

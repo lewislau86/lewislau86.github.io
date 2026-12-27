@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 172" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>两动作题 · 胜点分数的精确梯度方差</title>
+<rect x="0" y="0" width="660" height="172" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">两动作题 · 胜点分数的精确梯度方差</text>
+<rect x="159" y="48" width="2" height="111" rx="0" fill="#64748b"/>
+<text x="141" y="71" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">无基线</text>
+<rect x="160" y="58" width="86.0" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="71" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.04688</text>
+<text x="141" y="108" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">状态价值</text>
+<rect x="160" y="95" width="344.0" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="108" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.1875</text>
+<text x="141" y="145" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">常数 0.5</text>
+<rect x="160" y="132" width="0.0" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="145" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0</text>
+</svg>

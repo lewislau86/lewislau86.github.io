@@ -10,7 +10,7 @@
 
 | 课程 | 正文 | 下载与配图 | 侧栏 | 状态 |
 | --- | --- | --- | --- | --- |
-| TinyZero | `docs/tinyzero/` | `docs/public/tinyzero/` | `tinyzero-sidebar.json` | 第 0–12 章、Notebook 与五子棋实验室已成文 |
+| TinyZero | `docs/tinyzero/` | `docs/public/tinyzero/` | `tinyzero-sidebar.json` | 第 0–34 章、Notebook 与个人训练场已完成 |
 | TinyLLM | `docs/tinyllm/` | `docs/public/tinyllm/{notebooks,figures}/` | `tinyllm-sidebar.json` | 已按本规范迁移 |
 | Burn | `docs/burn/` | `docs/public/burn/` | `burn-sidebar.json` | 已符合 |
 | mini-redis | `docs/mini-redis/` | `docs/public/mini-redis/{source,mini-redis-study.zip}` | `mini-redis-sidebar.json`、`mini-redis-source-sidebar.json` | 已按本规范迁移 |
@@ -41,7 +41,7 @@
 
 中文实验以 `docs/public/math-for-llms/code/*.py` 为源码，`# %% 标题` 开始一个单元，紧随其后的 `# 导读：` 行作为实验说明。运行 `python scripts/build-math-for-llms.py` 执行实验并生成带输出的 Notebook、站内只读预览、SVG 和 `scripts/data/math-*.json`。讲义和目录链接到 `/math-for-llms/notebooks/<主题名>`，由预览页提供 .ipynb 下载。两个脚本都支持 `--check`，不提供 `--source` 时只核对站内产物。浏览器按需加载学习路线和实验播放器；新增章节分批构建，监测 Node 峰值内存。
 
-TinyZero 的实验来自 `docs/public/tinyzero/code/*.py` 和同级的 `tinyzero/` 库。用 Python 3.13.5、PyTorch 2.11.0（参考环境 macOS arm64）运行 `python scripts/package-tinyzero.py`，从代码生成独立脚本、Notebook、预览、网页权重、训练记录和实验包。再运行 `python scripts/generate-tinyzero-figures.py` 绘制配图。两者均支持 `--check`。不同硬件的浮点差异可能影响自我对弈棋谱。计时原始数据在 `scripts/data/tinyzero-timings.json`，另用 `python scripts/benchmark-tinyzero.py` 在本机测量。实验包根目录可用 `python -m pip install -e ".[train,test]"` 和 `python -m pytest -q` 复测。网页通过 Pyodide 使用同一份 zip，用户提供的模型仅接受第 12 章格式的数值 JSON。
+TinyZero 第 27 章先用 `python scripts/prepare-tinyzero-human-games.py --check` 离线核对 CC0 归档、筛选、缓存建议的合法性与内嵌数据。加 `--download` 重取固定月份，加 `--engine PATH` 用 Rapfi 250615 重新标注。TinyZero 的实验来自 `docs/public/tinyzero/code/*.py` 和同级的 `tinyzero/` 库。用 Python 3.13.5、PyTorch 2.11.0（参考环境 macOS arm64）运行 `python scripts/package-tinyzero.py`，从代码生成独立脚本、Notebook、预览、网页权重、训练记录和实验包。再运行 `python scripts/generate-tinyzero-figures.py` 绘制配图。两者均支持 `--check`。不同硬件的浮点差异可能影响自我对弈棋谱。计时原始数据在 `scripts/data/tinyzero-timings.json`，另用 `python scripts/benchmark-tinyzero.py` 在本机测量。实验包根目录可用 `python -m pip install -e ".[train,test]"` 和 `python -m pytest -q` 复测。网页通过 Pyodide 使用同一份 zip，用户提供的模型仅接受第 12 章格式的数值 JSON。第 13–34 章的新增配图由打包脚本记录 `scripts/data/tinyzero-advanced.json` 后统一绘制，参考耗时另存 `scripts/data/tinyzero-advanced-timings.json`。第 32、33 章和训练场共用 `tinyzero/local.py`，修改后同时复测 Python 断点恢复及浏览器 IndexedDB 持久化。
 
 ### 全站 Notebook 实验室
 

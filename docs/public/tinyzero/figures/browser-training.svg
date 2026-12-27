@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 135" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>第二盘结束后 · 经验池中保留的决策数</title>
+<rect x="0" y="0" width="660" height="135" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">第二盘结束后 · 经验池中保留的决策数</text>
+<rect x="159" y="48" width="2" height="74" rx="0" fill="#64748b"/>
+<text x="141" y="71" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">完整恢复</text>
+<rect x="160" y="58" width="344.0" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="71" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">96</text>
+<text x="141" y="108" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">只读权重</text>
+<rect x="160" y="95" width="197.08333333333331" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="108" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">55</text>
+</svg>

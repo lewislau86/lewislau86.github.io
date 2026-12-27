@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 172" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>三计划实验 · 放弃立即取胜的概率</title>
+<rect x="0" y="0" width="660" height="172" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">三计划实验 · 放弃立即取胜的概率</text>
+<rect x="159" y="48" width="2" height="111" rx="0" fill="#64748b"/>
+<text x="141" y="71" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">胜负</text>
+<rect x="160" y="58" width="227.2040344600044" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="71" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.65082</text>
+<text x="141" y="108" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">四连奖</text>
+<rect x="160" y="95" width="344.0" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="108" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.98538</text>
+<text x="141" y="145" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">势函数</text>
+<rect x="160" y="132" width="227.2040344600044" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="145" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.65082</text>
+</svg>

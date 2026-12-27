@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 357" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>同一棵树 · 按票数抽到 H6 的概率</title>
+<rect x="0" y="0" width="660" height="357" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">同一棵树 · 按票数抽到 H6 的概率</text>
+<rect x="159" y="48" width="2" height="296" rx="0" fill="#64748b"/>
+<text x="141" y="71" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">12</text>
+<rect x="160" y="58" width="0.0" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="71" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0</text>
+<text x="141" y="108" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">32</text>
+<rect x="160" y="95" width="0.0" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="108" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0</text>
+<text x="141" y="145" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">34</text>
+<rect x="160" y="132" width="10.454561643022496" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="145" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.02941</text>
+<text x="141" y="182" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">35</text>
+<rect x="160" y="169" width="20.311719763586563" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="182" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.05714</text>
+<text x="141" y="219" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">64</text>
+<rect x="160" y="206" width="172.17356205852673" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="219" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.48438</text>
+<text x="141" y="256" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">128</text>
+<rect x="160" y="243" width="263.8143289606458" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="256" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.74219</text>
+<text x="141" y="293" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">256</text>
+<rect x="160" y="280" width="309.6347124117053" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="293" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.87109</text>
+<text x="141" y="330" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">1024</text>
+<rect x="160" y="317" width="344.0" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="330" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.96777</text>
+</svg>

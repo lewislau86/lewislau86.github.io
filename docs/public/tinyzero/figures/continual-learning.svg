@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 209" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>学完防守 · 旧进攻题首选正确率</title>
+<rect x="0" y="0" width="660" height="209" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">学完防守 · 旧进攻题首选正确率</text>
+<rect x="159" y="48" width="2" height="148" rx="0" fill="#64748b"/>
+<text x="141" y="71" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">顺序</text>
+<rect x="160" y="58" width="344.0" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="71" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">1</text>
+<text x="141" y="108" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">回放</text>
+<rect x="160" y="95" width="344.0" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="108" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">1</text>
+<text x="141" y="145" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">增强</text>
+<rect x="160" y="132" width="186.33333333333331" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="145" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.54167</text>
+<text x="141" y="182" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">两者</text>
+<rect x="160" y="169" width="344.0" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="182" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">1</text>
+</svg>

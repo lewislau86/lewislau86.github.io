@@ -134,4 +134,4 @@ rule 平均 2.08% 范围 0.00%–6.25%
 - [Nagi-ovo · 对赛与模型选择](https://github.com/Nagi-ovo/alphazero-gomoku)
 - [AlphaZero 论文 · 训练和评测设置](https://arxiv.org/abs/1712.01815)
 
-两位棋手都保留。最后一章把它们装进网页，再把你自己训练的版本也带上。 [第 12 章 · 把自己的 AI 放进浏览器 →](./export.md)
+两位棋手都保留。下一章把它们装进网页，再把你自己训练的版本也带上。 [第 12 章 · 把自己的 AI 放进浏览器 →](./export.md)

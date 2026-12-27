@@ -15,6 +15,7 @@ sys.path.insert(0, str(PUBLIC))
 sys.dont_write_bytecode = True
 from tinyzero import Board, format_move, RulePlayer, parse_move
 from tinyzero.match import PUZZLE, RACE
+from tinyzero.human_data import GAMES
 from tinyzero.search import best, rollout, search, visits
 from tinyzero.network import encode, initialize
 from tinyzero.portable import read_model, portable_predict
@@ -158,3 +159,68 @@ b = Board.from_record(PUZZLE + ' D4')
 p, v = portable_predict(params, b)
 flow('export', '把训练后的权重带到网页棋盘', [[('PyTorch', '参数转成列表'), ('JSON', '只保存数值和格式'),
     ('浏览器 · 白走', f'{format_move(best(p))}   价值 {v:.4f}')]])
+final = Board.from_record(GAMES[0][1])
+prior = Board.from_record(final.record())
+played = prior.undo()
+boards('human-games', '真人棋谱 001 · 预测落点和找胜点是两道题', [
+    (f'第 {len(final.moves)} 手前 · 黑方胜点', prior, prior.winning_moves(prior.turn)),
+    ('实战 · 黑棋走 ' + format_move(played), final, final.winning_line)])
+
+
+def comparison(slug, title, rows):
+    """负数从同一零线向左，图例只写实验实际输出的量。"""
+    shapes = []
+    peak = max(abs(x) for _, x in rows) or 1
+    signed = any(x < 0 for _, x in rows)
+    zero, width = (339, 161) if signed else (160, 344)
+    shapes.append(box(zero-1, 48, 2, 37*len(rows), GREY, 0))
+    for i, (label, value) in enumerate(rows):
+        y = 66+37*i
+        size = abs(value)/peak*width
+        color = ORANGE if value < 0 else (TEAL if i % 2 else BLUE)
+        number = str(value) if isinstance(value, int) else f'{value:.5f}'.rstrip('0').rstrip('.')
+        shapes += [text(141, y+5, label, 16, DARK, True, 'end'),
+                   box(zero if value >= 0 else zero-size, y-8, size, 16, color, 3),
+                   text(532, y+5, number, 16, DARK, False, 'start')]
+    write(slug, title, 61+37*len(rows), shapes)
+
+
+def curves(slug, title, data):
+    shapes = []
+    for i, (name, color) in enumerate(zip(data, (BLUE, ORANGE))):
+        shapes.append(text(254+i*145, 61, name, 16, color, True))
+    for k, label in enumerate(('真人落点命中率', '自弈训练损失', '战术题正确率', '对固定基准的得分率')):
+        x, y = 65+316*(k % 2), 114+197*(k//2)
+        peak = max(row[k] or 0 for path in data.values() for row in path) or 1
+        peak = (int(peak*10)+1)/10
+        shapes.append(text(x+108, y-24, label, 16, DARK, True))
+        for v in (0, 0.5, 1):
+            ypos = y+112*(1-v)
+            shapes.extend([box(x, ypos, 234, 1, '#cbd5e1', 0),
+                           text(x-7, ypos+4, f'{peak*v:.2f}', 13, GREY, False, 'end')])
+        for j in range(len(next(iter(data.values())))):
+            shapes.append(text(x+58*j, y+132, f'{j} 轮', 13, GREY))
+        for path, color in zip(data.values(), (BLUE, ORANGE)):
+            points = [(x+j*58, y+112*(1-row[k]/peak)) for j, row in enumerate(path) if row[k] is not None]
+            coords = ' '.join(f'{a},{b}' for a, b in points)
+            shapes.append(f'<polyline points="{coords}" fill="none" stroke="{color}" stroke-width="2.5"/>')
+            for a, b in points:
+                shapes.append(f'<circle cx="{a}" cy="{b}" r="3.6" fill="{color}"/>')
+    write(slug, title, 469, shapes)
+
+
+def matrix(slug, title, rows):
+    shapes = []
+    for i, label in enumerate(('初始', '一轮', '两轮', '规则')):
+        shapes.extend([text(231+i*108, 69, label, 16, BLUE, True),
+                       text(118, 107+i*52, label, 16, TEAL, True)])
+        for j, rate in enumerate(rows[i]):
+            color = '#e2e8f0' if i == j else '#ccfbf1' if rate > .5 else '#ffedd5' if rate < .5 else 'white'
+            shapes.extend([box(179+j*108, 79+i*52, 104, 48, color, 5),
+                           text(231+j*108, 108+i*52, '—' if i == j else f'{rate:.1%}', 17)])
+    write(slug, title, 304, shapes)
+
+
+for slug, (title, values) in json.loads((ROOT/'scripts/data/tinyzero-advanced.json').read_text()).items():
+    draw = {'league': matrix, 'beyond-imitation': curves}.get(slug, comparison)
+    draw(slug, title, values)

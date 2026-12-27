@@ -95,6 +95,124 @@
     ]
   },
   {
+    "text": "第六部分 · 一盘败棋教会了模型什么",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 13 章 · 输棋该怪哪一步",
+        "link": "/tinyzero/credit-assignment"
+      },
+      {
+        "text": "第 14 章 · 明明能赢，为什么越练越悲观",
+        "link": "/tinyzero/policy-value"
+      },
+      {
+        "text": "第 15 章 · 没有标准答案，梯度从哪来",
+        "link": "/tinyzero/policy-gradient"
+      },
+      {
+        "text": "第 16 章 · 和棋也值得鼓励吗",
+        "link": "/tinyzero/advantage"
+      },
+      {
+        "text": "第 17 章 · 为什么搜索还在教它走 B7",
+        "link": "/tinyzero/learning-signals"
+      },
+      {
+        "text": "第 18 章 · 给四连加分会怎样",
+        "link": "/tinyzero/reward-shaping"
+      }
+    ]
+  },
+  {
+    "text": "第七部分 · 把搜索找到的好棋教给网络",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 19 章 · 多想几步能发现 H6 吗",
+        "link": "/tinyzero/exploration"
+      },
+      {
+        "text": "第 20 章 · 和自己下棋，谁在教谁",
+        "link": "/tinyzero/policy-iteration"
+      },
+      {
+        "text": "第 21 章 · 关掉搜索，还能下对吗",
+        "link": "/tinyzero/search-distillation"
+      },
+      {
+        "text": "第 22 章 · 时间花在训练还是落子上",
+        "link": "/tinyzero/compute-budget"
+      }
+    ]
+  },
+  {
+    "text": "第八部分 · 让棋手从下一盘继续学",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 23 章 · 跟你下一盘，学到哪一手",
+        "link": "/tinyzero/online-learning"
+      },
+      {
+        "text": "第 24 章 · 让 AI 给自己出题",
+        "link": "/tinyzero/curriculum"
+      },
+      {
+        "text": "第 25 章 · 换个方向还认得吗",
+        "link": "/tinyzero/continual-learning"
+      },
+      {
+        "text": "第 26 章 · 哪种网络更懂棋形",
+        "link": "/tinyzero/inductive-bias"
+      }
+    ]
+  },
+  {
+    "text": "第九部分 · 给自己的 AI 找对手",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 27 章 · 先向人类棋手学习",
+        "link": "/tinyzero/human-games"
+      },
+      {
+        "text": "第 28 章 · 从模仿人类到超越人类",
+        "link": "/tinyzero/beyond-imitation"
+      },
+      {
+        "text": "第 29 章 · 两个 AI 一起练",
+        "link": "/tinyzero/two-agents"
+      },
+      {
+        "text": "第 30 章 · 陪练能改变棋风吗",
+        "link": "/tinyzero/playing-style"
+      },
+      {
+        "text": "第 31 章 · 和过去的自己打一场联赛",
+        "link": "/tinyzero/league"
+      }
+    ]
+  },
+  {
+    "text": "第十部分 · 从个人训练场到大模型后训练",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "第 32 章 · 关掉网页，明天接着练",
+        "link": "/tinyzero/browser-training"
+      },
+      {
+        "text": "第 33 章 · 我的棋手真的变强了吗",
+        "link": "/tinyzero/training-lab"
+      },
+      {
+        "text": "第 34 章 · 从一手棋到下一个词",
+        "link": "/tinyzero/post-training"
+      }
+    ]
+  },
+  {
     "text": "配套 Notebook",
     "collapsed": true,
     "items": [
@@ -149,6 +267,94 @@
       {
         "text": "第 12 章 · 把自己的 AI 放进浏览器",
         "link": "/tinyzero/notebooks/export"
+      },
+      {
+        "text": "第 13 章 · 输棋该怪哪一步",
+        "link": "/tinyzero/notebooks/credit-assignment"
+      },
+      {
+        "text": "第 14 章 · 明明能赢，为什么越练越悲观",
+        "link": "/tinyzero/notebooks/policy-value"
+      },
+      {
+        "text": "第 15 章 · 没有标准答案，梯度从哪来",
+        "link": "/tinyzero/notebooks/policy-gradient"
+      },
+      {
+        "text": "第 16 章 · 和棋也值得鼓励吗",
+        "link": "/tinyzero/notebooks/advantage"
+      },
+      {
+        "text": "第 17 章 · 为什么搜索还在教它走 B7",
+        "link": "/tinyzero/notebooks/learning-signals"
+      },
+      {
+        "text": "第 18 章 · 给四连加分会怎样",
+        "link": "/tinyzero/notebooks/reward-shaping"
+      },
+      {
+        "text": "第 19 章 · 多想几步能发现 H6 吗",
+        "link": "/tinyzero/notebooks/exploration"
+      },
+      {
+        "text": "第 20 章 · 和自己下棋，谁在教谁",
+        "link": "/tinyzero/notebooks/policy-iteration"
+      },
+      {
+        "text": "第 21 章 · 关掉搜索，还能下对吗",
+        "link": "/tinyzero/notebooks/search-distillation"
+      },
+      {
+        "text": "第 22 章 · 时间花在训练还是落子上",
+        "link": "/tinyzero/notebooks/compute-budget"
+      },
+      {
+        "text": "第 23 章 · 跟你下一盘，学到哪一手",
+        "link": "/tinyzero/notebooks/online-learning"
+      },
+      {
+        "text": "第 24 章 · 让 AI 给自己出题",
+        "link": "/tinyzero/notebooks/curriculum"
+      },
+      {
+        "text": "第 25 章 · 换个方向还认得吗",
+        "link": "/tinyzero/notebooks/continual-learning"
+      },
+      {
+        "text": "第 26 章 · 哪种网络更懂棋形",
+        "link": "/tinyzero/notebooks/inductive-bias"
+      },
+      {
+        "text": "第 27 章 · 先向人类棋手学习",
+        "link": "/tinyzero/notebooks/human-games"
+      },
+      {
+        "text": "第 28 章 · 从模仿人类到超越人类",
+        "link": "/tinyzero/notebooks/beyond-imitation"
+      },
+      {
+        "text": "第 29 章 · 两个 AI 一起练",
+        "link": "/tinyzero/notebooks/two-agents"
+      },
+      {
+        "text": "第 30 章 · 陪练能改变棋风吗",
+        "link": "/tinyzero/notebooks/playing-style"
+      },
+      {
+        "text": "第 31 章 · 和过去的自己打一场联赛",
+        "link": "/tinyzero/notebooks/league"
+      },
+      {
+        "text": "第 32 章 · 关掉网页，明天接着练",
+        "link": "/tinyzero/notebooks/browser-training"
+      },
+      {
+        "text": "第 33 章 · 我的棋手真的变强了吗",
+        "link": "/tinyzero/notebooks/training-lab"
+      },
+      {
+        "text": "第 34 章 · 从一手棋到下一个词",
+        "link": "/tinyzero/notebooks/post-training"
       }
     ]
   }

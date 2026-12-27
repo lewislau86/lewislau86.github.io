@@ -1,0 +1,172 @@
+{
+    "months": [
+        {
+            "month": "2026-11",
+            "games": 415,
+            "candidateGames": 463,
+            "excludedGames": 48,
+            "exclusions": {
+                "aborted_or_empty": 24,
+                "fewer_than_five_moves": 24
+            },
+            "results": {
+                "DRAW": 11,
+                "TIMEOUT": 32,
+                "FIVE_IN_ROW": 318,
+                "RESIGNATION": 54
+            },
+            "file": "gomokuparty-games-2026-11-cb0ebc1b662df463.sgf.gz",
+            "sha256": "cb0ebc1b662df463652bf499fe63a284cc434afa2c4fad1b27b9af457d82aca3",
+            "bytes": 44453,
+            "uncompressedBytes": 236081,
+            "publishedAt": "2026-12-01T02:29:13.377258957Z",
+            "profile": "gomoku-party-sgf-2",
+            "rulesets": {
+                "CARO": 4,
+                "SWAP2": 267,
+                "FREESTYLE": 144
+            },
+            "modes": {
+                "PARTY": 13,
+                "RANKED": 47,
+                "REMATCH": 234,
+                "CHALLENGE": 118,
+                "TOURNAMENT": 3
+            },
+            "ratedGames": 232,
+            "humanOnly": true,
+            "checksumUrl": "/api/v1/database/archives/gomokuparty-games-2026-11-cb0ebc1b662df463.sgf.gz.sha256",
+            "downloadUrl": "/api/v1/database/archives/gomokuparty-games-2026-11-cb0ebc1b662df463.sgf.gz"
+        },
+        {
+            "month": "2026-10",
+            "games": 916,
+            "candidateGames": 1107,
+            "excludedGames": 191,
+            "exclusions": {
+                "aborted_or_empty": 163,
+                "fewer_than_five_moves": 28
+            },
+            "results": {
+                "DRAW": 10,
+                "TIMEOUT": 58,
+                "FIVE_IN_ROW": 776,
+                "RESIGNATION": 72
+            },
+            "file": "gomokuparty-games-2026-10-25580455a306a6d7.sgf.gz",
+            "sha256": "25580455a306a6d77e185bf3392a0a8c67b3a4027fc010a0cc789017b2a8dd5e",
+            "bytes": 100646,
+            "uncompressedBytes": 532520,
+            "publishedAt": "2026-11-01T05:19:35.629182744Z",
+            "profile": "gomoku-party-sgf-2",
+            "rulesets": {
+                "CARO": 3,
+                "PENTE": 9,
+                "RENJU": 13,
+                "SWAP2": 621,
+                "FREESTYLE": 265,
+                "TARAGUCHI_10": 5
+            },
+            "modes": {
+                "PARTY": 61,
+                "RANKED": 76,
+                "REMATCH": 576,
+                "CHALLENGE": 135,
+                "TOURNAMENT": 68
+            },
+            "ratedGames": 590,
+            "humanOnly": true,
+            "checksumUrl": "/api/v1/database/archives/gomokuparty-games-2026-10-25580455a306a6d7.sgf.gz.sha256",
+            "downloadUrl": "/api/v1/database/archives/gomokuparty-games-2026-10-25580455a306a6d7.sgf.gz"
+        },
+        {
+            "month": "2026-09",
+            "games": 621,
+            "candidateGames": 723,
+            "excludedGames": 102,
+            "exclusions": {
+                "aborted_or_empty": 71,
+                "fewer_than_five_moves": 31
+            },
+            "results": {
+                "TIMEOUT": 24,
+                "FIVE_IN_ROW": 539,
+                "RESIGNATION": 58
+            },
+            "file": "gomokuparty-games-2026-09-ff1b4e5256799065.sgf.gz",
+            "sha256": "ff1b4e52567990651530fbe43aabf092b7149cf8da34b2e078a2042bbb44e61d",
+            "bytes": 66321,
+            "uncompressedBytes": 360715,
+            "publishedAt": "2026-10-01T09:34:27.154474Z",
+            "profile": "gomoku-party-sgf-2",
+            "rulesets": {
+                "CARO": 4,
+                "RENJU": 4,
+                "SWAP2": 320,
+                "FREESTYLE": 292,
+                "NINUKI_RENJU": 1
+            },
+            "modes": {
+                "PARTY": 95,
+                "RANKED": 52,
+                "REMATCH": 388,
+                "CHALLENGE": 70,
+                "TOURNAMENT": 16
+            },
+            "ratedGames": 393,
+            "humanOnly": true,
+            "checksumUrl": "/api/v1/database/archives/gomokuparty-games-2026-09-ff1b4e5256799065.sgf.gz.sha256",
+            "downloadUrl": "/api/v1/database/archives/gomokuparty-games-2026-09-ff1b4e5256799065.sgf.gz"
+        },
+        {
+            "month": "2026-08",
+            "games": 11,
+            "candidateGames": 14,
+            "excludedGames": 3,
+            "exclusions": {
+                "fewer_than_five_moves": 3
+            },
+            "results": {
+                "FIVE_IN_ROW": 10,
+                "RESIGNATION": 1
+            },
+            "file": "gomokuparty-games-2026-08-a8bae64137a70f3a.sgf.gz",
+            "sha256": "a8bae64137a70f3ad1ce7dfa532fbd9f96efb644d655e9f7c3e7942bfc644302",
+            "bytes": 1497,
+            "uncompressedBytes": 6256,
+            "publishedAt": "2026-10-01T09:34:21.703394Z",
+            "profile": "gomoku-party-sgf-2",
+            "rulesets": {
+                "FREESTYLE": 11
+            },
+            "modes": {
+                "RANKED": 2,
+                "REMATCH": 9
+            },
+            "ratedGames": 2,
+            "humanOnly": true,
+            "checksumUrl": "/api/v1/database/archives/gomokuparty-games-2026-08-a8bae64137a70f3a.sgf.gz.sha256",
+            "downloadUrl": "/api/v1/database/archives/gomokuparty-games-2026-08-a8bae64137a70f3a.sgf.gz"
+        }
+    ],
+    "license": "CC0-1.0",
+    "profile": "gomoku-party-sgf-2",
+    "schemaVersion": 1,
+    "scope": {
+        "status": "FINISHED",
+        "modes": "ALL",
+        "rated": "ALL",
+        "rulesets": "ALL",
+        "minimumMoves": 5,
+        "excludedEndReasons": [
+            "ABORTED"
+        ],
+        "players": "HUMAN_ONLY",
+        "excludedPlayers": [
+            "RAPFI"
+        ],
+        "monthBasis": "endedAt",
+        "timezone": "UTC"
+    },
+    "totalGames": 1963
+}

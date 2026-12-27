@@ -12,7 +12,7 @@
 
 ## 运行实验
 
-- `standalone/` 中的第 1–12 章单文件包含依赖的项目源码。第 0 章直接运行 `python3 code/setup.py`。前五章只用标准库，第 5 章起需要 PyTorch。
+- `standalone/` 中的第 1–34 章单文件包含依赖的项目源码。第 0 章直接运行 `python3 code/setup.py`。前五章只用标准库，第 5 章起需要 PyTorch。
 - `notebooks/` 提供相同实验的 Jupyter 文件，包含保存的输出。从头运行全部单元，也可上传到 Colab。
 - 想改项目，在当前目录使用下面的安装命令和 `code/`。共享库只改 `tinyzero/` 即可，独立版和 Notebook 是打包时的快照。
 
@@ -25,9 +25,18 @@ python3 -m venv .venv
 .venv/bin/python code/training.py
 .venv/bin/python code/arena.py
 .venv/bin/python code/export.py
+.venv/bin/python code/human-games.py
 ```
 
 Windows PowerShell 将 .venv/bin/python 换成 .\.venv\Scripts\python.exe。只做前五章可以仅安装 ".[test]"。第 9 章写入 tinyzero-7.pt，第 12 章默认从头训练，改 checkpoint 路径可加载自己的权重。导出的 tinyzero-model.json 可以在网页「载入自己的模型」中使用。再次运行会更新工作目录中的同名输出。
+
+第 27 章自带 [Gomoku Party](https://gomokuparty.com/database/) 的 CC0 真人棋谱和 Rapfi 250615 的逐手建议，运行时无需联网或安装引擎。解压 `data/human-games.zip` 可查看原始 SGF、筛选结果与回放文件。运行后生成的 `tinyzero-human.json` 对应种子 7 真人模仿后自弈三盘的模型，可载入网页。
+
+## 进阶实验
+
+读过第 8 章后，运行 `python code/credit-assignment.py` 复盘 B7。用 `python code/beyond-imitation.py` 比较四轮训练，用 `python code/league.py` 查看换色联赛。第 19、22、26 章将 `show_time` 改成 True 可读本机时间。
+
+第 23 章会写入或覆盖 `tinyzero-review.json`，可修改脚本中的 path 读入自由对局导出的文件。第 32、33 章的纯 Python 训练器与[浏览器个人训练场](https://lewislau86.github.io/tinyzero/play.html#studio)共用代码。网页需要主动开始训练，断点保存在站点的 IndexedDB，导出 JSON 只保留推理参数。
 
 ## 复核
 

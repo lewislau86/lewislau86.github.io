@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 209" font-family="Inter,PingFang SC,Microsoft YaHei,sans-serif" role="img">
+<title>相同起点 · H6 合法概率的变化量</title>
+<rect x="0" y="0" width="660" height="209" rx="6" fill="#f8fafc"/>
+<text x="330" y="32" text-anchor="middle" font-size="20" fill="#1e293b" font-weight="650">相同起点 · H6 合法概率的变化量</text>
+<rect x="159" y="48" width="2" height="148" rx="0" fill="#64748b"/>
+<text x="141" y="71" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">示范</text>
+<rect x="160" y="58" width="344.0" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="71" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.00304</text>
+<text x="141" y="108" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">单次采样</text>
+<rect x="160" y="95" width="108.294932026027" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="108" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.00096</text>
+<text x="141" y="145" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">批量采样</text>
+<rect x="160" y="132" width="17.561385839336914" height="16" rx="3" fill="#2563eb"/>
+<text x="532" y="145" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.00016</text>
+<text x="141" y="182" text-anchor="end" font-size="16" fill="#1e293b" font-weight="650">搜索</text>
+<rect x="160" y="169" width="4.411395201131737" height="16" rx="3" fill="#0f766e"/>
+<text x="532" y="182" text-anchor="start" font-size="16" fill="#1e293b" font-weight="450">0.00004</text>
+</svg>

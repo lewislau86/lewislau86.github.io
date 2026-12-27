@@ -35,6 +35,28 @@ MODULES = {
     "diagnosis": "board match players search network training arena",
     "arena": "board players search network training arena",
     "export": "board match search network training portable",
+    "credit-assignment": "board players search network training arena metrics review",
+    "policy-value": "board players search network training arena metrics review",
+    "policy-gradient": "board players search network training arena metrics review",
+    "advantage": "metrics",
+    "learning-signals": "board players search network training arena metrics review",
+    "reward-shaping": "board metrics",
+    "exploration": "board players search network training arena metrics review tactics",
+    "policy-iteration": "board players search network training arena metrics review practice",
+    "search-distillation": "board players search network training arena metrics review tactics practice",
+    "compute-budget": "board players search network training arena metrics tactics practice",
+    "online-learning": "board players search network training arena metrics practice",
+    "curriculum": "board players search network training arena metrics tactics practice",
+    "continual-learning": "board players search network training arena metrics tactics practice",
+    "inductive-bias": "board players search network training arena metrics tactics practice",
+    "human-games": "board players search network training arena human_data",
+    "beyond-imitation": "board players search network training arena metrics human_data tactics practice contest imitation",
+    "two-agents": "board players search network training arena metrics human_data practice contest imitation",
+    "playing-style": "board players search network training arena metrics tactics practice contest",
+    "league": "board players search network training arena metrics practice contest",
+    "browser-training": "board players search network training arena metrics portable local",
+    "training-lab": "board players search network training arena metrics portable local",
+    "post-training": "board players search network training arena metrics review",
 }
 
 
@@ -120,7 +142,18 @@ next: false
     generated[PUBLIC / f"notebooks/{slug}.ipynb"] = dumps(dict(nbformat=4, nbformat_minor=5, metadata=meta, cells=cells))
     generated[DOCS / f"notebooks/{slug}.md"] = ("\n\n".join(parts) + "\n").encode()
     chapter = DOCS / f"{slug}.md"
-    for block in re.findall(r"^```text\n(.*?)^```", chapter.read_text("utf8"), re.M | re.S):
+    body = chapter.read_text("utf8")
+    if slug == "human-games":
+        # 表格按阶段合并了相邻两行输出。逐行核对三列均值及区间。
+        pairs = re.findall(r"^(\S+ 自弈[前后]) 猜中 (.+)\n\1 对真人模仿版 (.+)$", "".join(outputs), re.M)
+        assert len(pairs) == len(env["routes"]) * 2
+        for label, first, second in pairs:
+            metrics = re.findall(r"(\d+\.\d+%) \[(\d+\.\d+%), (\d+\.\d+%)\]", first + second)
+            assert len(metrics) == 3
+            row = label.split() + [f"{avg}（{low}–{high}）" for avg, low, high in metrics]
+            if "| " + " | ".join(row) + " |" not in body:
+                raise ValueError(f"{slug} 对照表与 Notebook 输出不符：{label}")
+    for block in re.findall(r"^```text\n(.*?)^```", body, re.M | re.S):
         if block not in "".join(outputs):
             raise ValueError(f"{slug} 正文与 Notebook 输出不符：{block}")
     return env
@@ -128,7 +161,7 @@ next: false
 
 def bundle(generated):
     files = [PUBLIC / name for name in ("README.md", "pyproject.toml", "compare.py", "__main__.py", "play.command")]
-    for pattern in ("tinyzero/*.py", "tests/test_*.py", "code/*.py"):
+    for pattern in ("tinyzero/*.py", "tests/test_*.py", "code/*.py", "data/human-games.zip"):
         files.extend(PUBLIC.glob(pattern))
     files.extend(p for p in generated if p.is_relative_to(PUBLIC))
     data = io.BytesIO()
@@ -146,9 +179,11 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     sidebar = json.loads((ROOT / "docs/.vitepress/tinyzero-sidebar.json").read_text("utf8"))
-    chapters = [item for group in sidebar[1:-1] for item in group["items"]]
+    # 只打包已有正文链接的章节。排除总览、棋盘、Notebook 和无链接的规划条目。
+    chapters = [item for group in sidebar[1:] for item in group["items"]
+                if re.fullmatch(r"/tinyzero/[^/]+", item.get("link", ""))]
     assert [item["link"].split("/")[-1] for item in chapters] == list(MODULES)
-    generated = {}
+    generated, charts = {}, {}
     models = PUBLIC / "models"
     with tempfile.TemporaryDirectory() as work:
         cwd = Path.cwd()
@@ -158,6 +193,8 @@ def main():
                 slug = item["link"].split("/")[-1]
                 print(slug, flush=True)
                 env = lesson(slug, "TinyZero " + item["text"], generated)
+                if "chart" in env:
+                    charts[slug] = env["chart"]
                 if slug == "training":
                     saved = env["after"]
                 if slug == "export":
@@ -165,12 +202,15 @@ def main():
                     generated[models / "trained.json"] = env["target"].read_bytes()
                     weights = {k: v.tolist() for k, v in initialize().state_dict().items()}
                     generated[models / "initial.json"] = dumps({"format": "tinyzero-1", "weights": weights})
+                if slug == "human-games":
+                    generated[models / "tinyzero-human.json"] = env["target"].read_bytes()
                 if slug == "arena":
                     generated[models / "history.json"] = dumps({
                         "round_fields": ["records", "pool_size", "last_policy_loss", "last_value_loss"],
                         "training": env["logs"], "evaluation": env["matches"]})
         finally:
             os.chdir(cwd)
+    generated[ROOT / "scripts/data/tinyzero-advanced.json"] = dumps(charts)
     generated[PUBLIC / "tinyzero.zip"] = bundle(generated)
     openings = [Board.from_record(r).record().split() for r in (PUZZLE, RACE, "")]
     generated[ROOT / "scripts/data/tinyzero-openings.json"] = (json.dumps(openings) + "\n").encode()
