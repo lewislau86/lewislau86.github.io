@@ -6,15 +6,18 @@
     "docs:dev": "vitepress dev docs",
     "docs:check-snippets": "node scripts/check-doc-snippets.mjs",
     "predocs:build": "npm run docs:check-snippets",
-    "docs:build": "node --max-old-space-size=12288 node_modules/vitepress/bin/vitepress.js build docs",
+    "docs:build": "node --max-old-space-size=8192 node_modules/vitepress/bin/vitepress.js build docs",
+    "postdocs:build": "node scripts/check-doc-build.mjs",
     "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "markdown-it-mathjax3": "^4.3.2",
     "vitepress": "1.6.4"
   },
   "overrides": {
-    "vite": "6.4.4"
+    "vite": "8.4.6",
+    "@vitejs/plugin-vue": "6.1.2"
   },
   "dependencies": {
     "@codemirror/lang-python": "6.2.1",

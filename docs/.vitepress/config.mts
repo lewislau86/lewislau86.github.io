@@ -1,28 +1,29 @@
 import { defineConfig } from 'vitepress'
 import * as sfc from 'vue/compiler-sfc'
-import { servePython, copyPython } from './notebook-runtime'
-import postSidebar from './post-training-sidebar.json'
-import tinyZeroSidebar from './tinyzero-sidebar.json'
-import deepRlSidebar from './deep-rl-sidebar.json'
-import datawhaleSidebar from './post-training-datawhale-sidebar.json'
-import rlhfSidebar from './post-training-rlhf-sidebar.json'
-import alignmentSidebar from './post-training-alignment-sidebar.json'
-import mathSidebar from './math-for-llms-sidebar.json'
-import guardSidebar from './qwen3guard-sidebar.json'
-import tinyllmSidebar from './tinyllm-sidebar.json'
-import miniRedisSidebar from './mini-redis-sidebar.json'
-import miniRedisSourceSidebar from './mini-redis-source-sidebar.json'
-import burnSidebar from './burn-sidebar.json'
-import learnAgentRustSidebar from './learn-agent-rust-sidebar.json'
-import opencodeSourceSidebar from './opencode-source-sidebar.json'
-import thinkingAndActingSidebar from './thinking-and-acting-sidebar.json'
-import nautilusTraderSidebar from './nautilus-trader-sidebar.json'
-import representationLearningSidebar from './representation-learning-sidebar.json'
-import understandingDeepLearningSidebar from './understanding-deep-learning-sidebar.json'
-import moeHandbookSidebar from './moe-handbook-sidebar.json'
-import ontologySidebar from './ontology-sidebar.json'
-import ggufSidebar from './gguf-quant-internals-sidebar.json'
-import strataInferenceSidebar from './strata-inference-sidebar.json'
+import { servePython, copyPython } from './notebook-runtime.ts'
+import { leanChunks } from './lean-chunks.ts'
+import postSidebar from './post-training-sidebar.json' with { type: 'json' }
+import tinyZeroSidebar from './tinyzero-sidebar.json' with { type: 'json' }
+import deepRlSidebar from './deep-rl-sidebar.json' with { type: 'json' }
+import datawhaleSidebar from './post-training-datawhale-sidebar.json' with { type: 'json' }
+import rlhfSidebar from './post-training-rlhf-sidebar.json' with { type: 'json' }
+import alignmentSidebar from './post-training-alignment-sidebar.json' with { type: 'json' }
+import mathSidebar from './math-for-llms-sidebar.json' with { type: 'json' }
+import guardSidebar from './qwen3guard-sidebar.json' with { type: 'json' }
+import tinyllmSidebar from './tinyllm-sidebar.json' with { type: 'json' }
+import miniRedisSidebar from './mini-redis-sidebar.json' with { type: 'json' }
+import miniRedisSourceSidebar from './mini-redis-source-sidebar.json' with { type: 'json' }
+import burnSidebar from './burn-sidebar.json' with { type: 'json' }
+import learnAgentRustSidebar from './learn-agent-rust-sidebar.json' with { type: 'json' }
+import opencodeSourceSidebar from './opencode-source-sidebar.json' with { type: 'json' }
+import thinkingAndActingSidebar from './thinking-and-acting-sidebar.json' with { type: 'json' }
+import nautilusTraderSidebar from './nautilus-trader-sidebar.json' with { type: 'json' }
+import representationLearningSidebar from './representation-learning-sidebar.json' with { type: 'json' }
+import understandingDeepLearningSidebar from './understanding-deep-learning-sidebar.json' with { type: 'json' }
+import moeHandbookSidebar from './moe-handbook-sidebar.json' with { type: 'json' }
+import ontologySidebar from './ontology-sidebar.json' with { type: 'json' }
+import ggufSidebar from './gguf-quant-internals-sidebar.json' with { type: 'json' }
+import strataInferenceSidebar from './strata-inference-sidebar.json' with { type: 'json' }
 
 // plugin-vue 会为热更新保留每个页面的描述符。生产构建只需在当前
 // Markdown 页编译期间保留模板语法树，下一轮 SSR 会重新解析页面。
@@ -47,8 +48,13 @@ export default defineConfig({
     },
   } : undefined,
   vite: {
+    build: {
+      // 保留升级前 Vite 6 的浏览器编译目标。
+      target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
+    },
     plugins: [
       servePython,
+      leanChunks(),
       {
         name: 'release-compiled-pages',
         apply: 'build',
@@ -68,7 +74,7 @@ export default defineConfig({
           sequential: true,
           handler(_, bundle) {
             // VitePress 在渲染 HTML 时仍持有两份打包结果。写盘后释放
-            // Rollup 的模块源码 getter，保留路由预加载所需的 moduleIds 和 imports。
+            // 打包器的模块源码 getter，保留路由预加载所需的 moduleIds 和 imports。
             for (const chunk of Object.values(bundle)) {
               if (chunk.type === 'chunk') chunk.modules = {}
             }

@@ -19,10 +19,13 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run docs:build
+      - name: Build documentation with memory statistics
+        run: |
+          ulimit -c 0
+          /usr/bin/time -v npm run docs:build
         env:
           VITE_WALINE_SERVER_URL: ${{ vars.WALINE_SERVER_URL }}
       - uses: actions/upload-pages-artifact@v3

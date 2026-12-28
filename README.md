@@ -6,7 +6,8 @@
 
 ## 本地开发
 
-建议使用 Node.js 24。
+使用 `.nvmrc` 固定的 Node.js 24.24.0，与部署 CI 保持一致。
+安装了 nvm 时，先运行 `nvm use`；其他安装方式用 `node --version` 核对版本。
 
 ```sh
 npm ci
@@ -38,8 +39,14 @@ GitHub Pages 的部署来源设置为 **GitHub Actions**。推送到 `master` �
 
 ## 依赖说明
 
-VitePress 固定使用稳定版 1.6.4；通过 npm overrides 将 Vite 固定为 6.4.4，
-避开旧版开发服务器的已知漏洞。升级 VitePress 后应重新评估此覆盖配置。
+VitePress 固定使用 1.6.4；通过 npm overrides 固定 Vite 8.4.6 与
+`@vitejs/plugin-vue` 6.1.2，使用 Rolldown 降低全站打包的内存占用。
+显式安装 esbuild 0.28.2，供 VitePress 的内联脚本转换使用。
+浏览器编译目标保留升级前 Vite 6 的设置。`docs/.vitepress/lean-chunks.ts` 适配
+VitePress 1.6.4 的 lean 脚本输出，构建后自动检查页面引用的脚本与样式是否存在。
+升级 VitePress 后应重新评估覆盖配置、兼容层与缓存释放插件。
+VitePress v1 开发模式仍会给出 Rolldown 兼容性提示；本站验证范围和限制见
+[构建内存排查记录](reviews/build-memory/README.md)。
 
 ## 编写 Burn 教程
 
