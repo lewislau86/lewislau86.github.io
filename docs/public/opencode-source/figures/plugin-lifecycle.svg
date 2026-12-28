@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 548" role="img" aria-labelledby="title desc" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">插件贡献怎样加入，又怎样退出？</title><desc id="desc">同步能力变换与运行时拦截共用 Scope 生命周期</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<text x="30" y="40" text-anchor="start" font-size="25" fill="#0f172a">插件贡献怎样加入，又怎样退出？</text>
+<text x="30" y="70" text-anchor="start" font-size="15" fill="#64748b">同步能力变换与运行时拦截共用 Scope 生命周期</text>
+<rect x="45" y="112" width="330" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="210.0" y="139" text-anchor="middle" font-size="19" fill="#2563eb">加载插件 generation</text>
+<text x="210.0" y="162" text-anchor="middle" font-size="15" fill="#334155">Promise setup / Effect effect</text>
+<rect x="465" y="112" width="330" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="630.0" y="139" text-anchor="middle" font-size="19" fill="#2563eb">建立插件 Scope</text>
+<text x="630.0" y="162" text-anchor="middle" font-size="15" fill="#334155">注册与资源的所有者</text>
+<polyline points="381,144 459,144" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="45" y="252" width="330" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="210.0" y="279" text-anchor="middle" font-size="19" fill="#0f766e">Transform</text>
+<text x="210.0" y="302" text-anchor="middle" font-size="15" fill="#334155">同步重建能力注册状态</text>
+<rect x="465" y="252" width="330" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="630.0" y="279" text-anchor="middle" font-size="19" fill="#0f766e">Runtime hook</text>
+<text x="630.0" y="302" text-anchor="middle" font-size="15" fill="#334155">介入请求、工具与运行</text>
+<polyline points="574,182 574,218 210,218 210,246" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="630,182 630,246" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="255" y="392" width="330" height="64" rx="10" fill="white" stroke="#b45309" stroke-width="1.5"/>
+<text x="420.0" y="419" text-anchor="middle" font-size="19" fill="#b45309">替换、卸载或失败清理</text>
+<text x="420.0" y="442" text-anchor="middle" font-size="15" fill="#334155">移除贡献，等待资源释放</text>
+<polyline points="210,322 210,356 365,356 365,386" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="630,322 630,356 475,356 475,386" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="30" y="518" text-anchor="start" font-size="15" fill="#64748b">Scope 清理注册与资源，不自动撤销已经发生的外部副作用。</text>
+</svg>

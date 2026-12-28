@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 779" role="img" aria-labelledby="title desc" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">一次输入怎样成为可恢复的会话执行？</title><desc id="desc">Inbox → Execution → Runner → Model Request → Step → 事件与历史</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<text x="30" y="40" text-anchor="start" font-size="25" fill="#0f172a">一次输入怎样成为可恢复的会话执行？</text>
+<text x="30" y="70" text-anchor="start" font-size="15" fill="#64748b">Inbox → Execution → Runner → Model Request → Step → 事件与历史</text>
+<rect x="32" y="110" width="230" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="147.0" y="137" text-anchor="middle" font-size="19" fill="#2563eb">输入准备</text>
+<text x="147.0" y="160" text-anchor="middle" font-size="15" fill="#334155">Prompt / 附件 / Skill</text>
+<rect x="305" y="110" width="230" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420.0" y="137" text-anchor="middle" font-size="19" fill="#2563eb">持久 Inbox</text>
+<text x="420.0" y="160" text-anchor="middle" font-size="15" fill="#334155">接纳输入与控制工作</text>
+<rect x="578" y="110" width="230" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="693.0" y="137" text-anchor="middle" font-size="19" fill="#2563eb">Execution</text>
+<text x="693.0" y="160" text-anchor="middle" font-size="15" fill="#334155">doorbell / 执行占有</text>
+<polyline points="268,142 299,142" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="541,142 572,142" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="305" y="242" width="230" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="420.0" y="269" text-anchor="middle" font-size="19" fill="#0f766e">Runner / Context</text>
+<text x="420.0" y="292" text-anchor="middle" font-size="15" fill="#334155">按边界取工作，选择历史</text>
+<polyline points="693,180 693,215 420,215 420,236" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="305" y="362" width="230" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="420.0" y="389" text-anchor="middle" font-size="19" fill="#0f766e">Model Request / AI</text>
+<text x="420.0" y="412" text-anchor="middle" font-size="15" fill="#334155">请求钩子、协议与流</text>
+<polyline points="420,312 420,356" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="305" y="482" width="230" height="64" rx="10" fill="white" stroke="#b45309" stroke-width="1.5"/>
+<text x="420.0" y="509" text-anchor="middle" font-size="19" fill="#b45309">Step / Tool</text>
+<text x="420.0" y="532" text-anchor="middle" font-size="15" fill="#334155">消费事件，受控执行</text>
+<polyline points="420,432 420,476" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="578" y="482" width="230" height="64" rx="10" fill="white" stroke="#b45309" stroke-width="1.5"/>
+<text x="693.0" y="509" text-anchor="middle" font-size="19" fill="#b45309">执行前权限检查</text>
+<text x="693.0" y="532" text-anchor="middle" font-size="15" fill="#334155">具体工具检查实际资源</text>
+<polyline points="541,514 572,514" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="32" y="482" width="230" height="64" rx="10" fill="white" stroke="#64748b" stroke-width="1.5"/>
+<text x="147.0" y="509" text-anchor="middle" font-size="19" fill="#64748b">结束 / 恢复分支</text>
+<text x="147.0" y="532" text-anchor="middle" font-size="15" fill="#334155">完成、中断、重试或压缩</text>
+<polyline points="299,514 268,514" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="305" y="612" width="230" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420.0" y="639" text-anchor="middle" font-size="19" fill="#2563eb">Bus / Projector</text>
+<text x="420.0" y="662" text-anchor="middle" font-size="15" fill="#334155">持久事实更新消息与状态</text>
+<polyline points="420,552 420,606" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="299,644 284,644 284,274 299,274" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="30" y="720" text-anchor="start" font-size="15" fill="#64748b">左侧回路：更新后的历史供下一步使用；Runner 决定是否继续。</text>
+<text x="30" y="747" text-anchor="start" font-size="15" fill="#64748b">简化主线，不列全部重启、交互与后台任务分支。</text>
+</svg>

@@ -1,0 +1,2721 @@
+{
+  "repository": "https://github.com/anomalyco/opencode",
+  "revision": "657986ab28c2a3155d851cc989a58fa7706734d7",
+  "branch": "dev",
+  "checked_on": "2026-12-28",
+  "committed_at": "2026-12-28T03:46:54Z",
+  "latest_release": {
+    "tag": "v2.6.7",
+    "published_at": "2026-12-22T10:06:34Z"
+  },
+  "original": {
+    "repository": "https://github.com/Ubik42/OpencodeSrcChineseDoc",
+    "revision": "33c65dbaeb347bf53054d1358ff86cfd0cc34d52",
+    "source_snapshot": "2026-01, as stated by original author; official SHA unspecified"
+  },
+  "validation": "Static source review and document checks; upstream tests and live providers not executed.",
+  "source_files": {
+    "package.json": {
+      "sha256": "b8c4ef74fb242b7f9db8f45fd4c1b7bc512161d55b34b5a2e5a5c400e667bb14",
+      "lines": 174
+    },
+    "packages/ai-rs/Cargo.toml": {
+      "sha256": "dd88ce96ecbb0ea2cb6436f291871087fb5643ad486a6ac6e515a1a431b04229",
+      "lines": 60
+    },
+    "packages/ai-rs/crates/opencode-ai/src/lib.rs": {
+      "sha256": "aaaf6097903549098400caa12199c4cc9bce8281a2624c468802fd4951e04385",
+      "lines": 332
+    },
+    "packages/ai/src/ai-service.ts": {
+      "sha256": "135286b3e23ed92aa3155bebbb0fb98f49697abd234656886697c784c2ac6241",
+      "lines": 21
+    },
+    "packages/ai/src/ai.ts": {
+      "sha256": "6ac7cdcd2ea5663816d4d9a304a2b6da77c078ef9e4b98682fdaf56c021ae8bc",
+      "lines": 114
+    },
+    "packages/ai/src/route/executor.ts": {
+      "sha256": "a747da8900f73e47c89d1133a95f6a2a7a76ccfd9e1501e3495953afc04106d3",
+      "lines": 426
+    },
+    "packages/cli/src/acp/agent.ts": {
+      "sha256": "b7601f49766074a4541d6c0edcbc2d17eca9c8c2e046e00f8bc2d89022bebd92",
+      "lines": 150
+    },
+    "packages/cli/src/acp/capabilities.ts": {
+      "sha256": "bb4849e6ba46203f397d6a3086bc784172fb5f86056e9b41e7e18d282137d35e",
+      "lines": 17
+    },
+    "packages/cli/src/acp/permission.ts": {
+      "sha256": "9667b7fa59811c60248752c29e1559ddcb54bfea5acba6a0b176ae131472e708",
+      "lines": 210
+    },
+    "packages/cli/src/acp/turn.ts": {
+      "sha256": "b8ed115604ec4c0f55a5814b843ba01136f069d19d9c7d84e4c1d3cb8346ff6a",
+      "lines": 669
+    },
+    "packages/cli/src/commands/commands.ts": {
+      "sha256": "37d72c043c909449cff054e56f43ad7250ecaf61c7ec38e75dfe6705f149f8b4",
+      "lines": 654
+    },
+    "packages/cli/src/commands/handlers/acp.ts": {
+      "sha256": "f9eac6c0a4e1e1be57c1a4c0cd693ce8c2ec57a716dfa26d099e3826569f3535",
+      "lines": 59
+    },
+    "packages/cli/src/commands/handlers/debug/paths.ts": {
+      "sha256": "ae389b26f2366136e21d68669fb94e31dff3ae9e7ef04d84167fa6867870c6c0",
+      "lines": 23
+    },
+    "packages/cli/src/commands/handlers/default.ts": {
+      "sha256": "07dd67c34f4a57cc9d87c39b8a060a893101fa4d3334931cd8dc79b61219f28a",
+      "lines": 178
+    },
+    "packages/cli/src/commands/handlers/session/export.ts": {
+      "sha256": "2089d07f1e476919c95c81070d698cef53a20d70ae3152e3236f0d12b4b2db02",
+      "lines": 84
+    },
+    "packages/cli/src/commands/handlers/upgrade.ts": {
+      "sha256": "c7fd85499d5cc8903663d8e93d31ab3cb2a5be12a448c05380d6d815aa34209a",
+      "lines": 82
+    },
+    "packages/cli/src/database-path.ts": {
+      "sha256": "921368eee69db647d2973d7dc529e86a8942027ee0032d3acb112d6a55e6b9d7",
+      "lines": 13
+    },
+    "packages/cli/src/index.ts": {
+      "sha256": "bbe66cba25696f47e2b4595341ae99b895d566b245616cb35cc0d250e2fc94c5",
+      "lines": 213
+    },
+    "packages/cli/src/services/server-connection.ts": {
+      "sha256": "d1105b55ea65328d8e4c9b6fa1b8cdaa6e4aaf31cb6547a0ccb229802e85c7f7",
+      "lines": 118
+    },
+    "packages/cli/src/services/updater.ts": {
+      "sha256": "bcf488db2fe7dda2725aa92493744c392a157f264348732e2f029e3d05443841",
+      "lines": 714
+    },
+    "packages/cli/src/version.ts": {
+      "sha256": "035ff5714f07e40ffc9011d5929bb3cd41fd892e471cfb64c3aa9b590efffc19",
+      "lines": 28
+    },
+    "packages/client/package.json": {
+      "sha256": "4f8cb00403384d6c24165138476719d568c968b0e828c48d43e7dcb987b0bb54",
+      "lines": 64
+    },
+    "packages/core/package.json": {
+      "sha256": "f7bb61cb45aa06b1ada0f7bb947c5dfd98943b73212f02b66fbc5458f66791d1",
+      "lines": 182
+    },
+    "packages/core/src/agent.ts": {
+      "sha256": "cae29f26087f32183b9a7bc62b7738daf8f48df36703ec60064c3bd7a0968024",
+      "lines": 115
+    },
+    "packages/core/src/aisdk-native.ts": {
+      "sha256": "779f2b347522cc64ca41002b2832e57c0157ce1d9264c3f6d2b638203900424d",
+      "lines": 512
+    },
+    "packages/core/src/automation.ts": {
+      "sha256": "b9cda6a5b142267d4accc93f50f2ddafc04ed34a5d1a71d4639d6a7a9251e9a1",
+      "lines": 1805
+    },
+    "packages/core/src/bus.ts": {
+      "sha256": "e1e54fdf97f0837cf03e5bb9d2a974b936ef7c4390804c9454b7ebf14ec05572",
+      "lines": 890
+    },
+    "packages/core/src/codemode/bun.ts": {
+      "sha256": "e80b679d80baa7a745975589e8c5e51615295b1a1098c8037f3d1cc900162be3",
+      "lines": 630
+    },
+    "packages/core/src/codemode/snapshots.ts": {
+      "sha256": "b042217d6b95530fa0e7569e4c84b83bfe3253b31ba92a906e07564067076900",
+      "lines": 78
+    },
+    "packages/core/src/codemode/tool.ts": {
+      "sha256": "29c9329d821e26f5695b73cead5b61e6820270d00df03229adf97ec489fd544e",
+      "lines": 1644
+    },
+    "packages/core/src/command.ts": {
+      "sha256": "291d854cbe17ac2203f9f1b8806373d9264af7fd6f32ebc53b5d5003628bf6e7",
+      "lines": 120
+    },
+    "packages/core/src/config.ts": {
+      "sha256": "670447d94f5a72c2651975336500eb1c7750e726d1bfe4d18890271dc8596353",
+      "lines": 769
+    },
+    "packages/core/src/config/discovery.ts": {
+      "sha256": "9724f4fb681c0ad65d412cb80e43e14cc550001975beb17fdf43e49fa0e97fb6",
+      "lines": 193
+    },
+    "packages/core/src/config/normalize.ts": {
+      "sha256": "01f036ed3ac54fad227933bdbd52ab311ed721915dde390f2f610b980f302400",
+      "lines": 892
+    },
+    "packages/core/src/config/plugin/command.ts": {
+      "sha256": "f615fa33843d45e12d1485f2821bf0b99135f359752ebaead038f2175d8d32d8",
+      "lines": 232
+    },
+    "packages/core/src/config/plugin/formatter.ts": {
+      "sha256": "22ace0bf5a50047c493d034290024fb3f835f467d27add130c31f601bf991996",
+      "lines": 77
+    },
+    "packages/core/src/config/plugin/mcp.ts": {
+      "sha256": "a9b60f33781578931f8a09bd5d86d4d2540f0250e9243ce1d4bdddb99862aa4d",
+      "lines": 61
+    },
+    "packages/core/src/config/plugin/provider.ts": {
+      "sha256": "4434f7208b02d7142eaf6224ebd02dcc98f4dd41a28f5db84f9de1476b9bf6fd",
+      "lines": 371
+    },
+    "packages/core/src/config/variable.ts": {
+      "sha256": "cdcaceca98163c00107368a4e0b5fae222b3d794a7803084f12a0249acef6878",
+      "lines": 111
+    },
+    "packages/core/src/credential.ts": {
+      "sha256": "6d097d2a42af3e14eada4787bce78d789bd23fbd5af5e8f0c4364f0fbfcae7eb",
+      "lines": 379
+    },
+    "packages/core/src/database/database.ts": {
+      "sha256": "2a9ace0b357bbafec67cbbc804b419d98e4378196eb5c2edf890e57366a54375",
+      "lines": 123
+    },
+    "packages/core/src/env-secret/sql.ts": {
+      "sha256": "8380ceacfd69f70ca0ebb5204b0e1bffb5e569a6492c27bd246e02a19795d967",
+      "lines": 21
+    },
+    "packages/core/src/environment/index.ts": {
+      "sha256": "346d209da2f90b7ce2efb4ff14bfb5f851cddc7f81d41485ade7287942f0aab4",
+      "lines": 188
+    },
+    "packages/core/src/file-access.ts": {
+      "sha256": "79aef41630358f122461cdfea681d60db9804407a8432267bce2fd95ef3317fd",
+      "lines": 463
+    },
+    "packages/core/src/file-mutation.ts": {
+      "sha256": "f3597561bd944e67cff58f4837f81e9e4b6025dc68addb8b04e68bc3e5a4ea0a",
+      "lines": 194
+    },
+    "packages/core/src/file-write.ts": {
+      "sha256": "c1de5bbc645ebbb9ddf6b529cba49cac681c6e3e231e9240e7500fcacff2576d",
+      "lines": 137
+    },
+    "packages/core/src/filesystem.ts": {
+      "sha256": "93e30ca0ddeb8d439bbd131a8e64e707be792ce6ce46f657e465dcf6ea518c89",
+      "lines": 232
+    },
+    "packages/core/src/flag.ts": {
+      "sha256": "f1f55f452b3fd8975da765b05aa2ae253676d39c9dffeb84ef8b1465467540ed",
+      "lines": 87
+    },
+    "packages/core/src/flag/resolve.ts": {
+      "sha256": "9c960d9930e663721c10044a2c5836df8e874ca41ed0dfa3fae7eefeca63bd46",
+      "lines": 64
+    },
+    "packages/core/src/form.ts": {
+      "sha256": "f7934ea2a9e3700c1cfea60905df27a000098fb4ba0a23d995cc3c875c5cd43b",
+      "lines": 379
+    },
+    "packages/core/src/formatter.ts": {
+      "sha256": "d77279dcf04a1341c9a23a8388da7471625c9b2212712eccece3ac7cad28e53c",
+      "lines": 108
+    },
+    "packages/core/src/formatter/builtins.ts": {
+      "sha256": "40e0797d29d86025f2d347ad1cb9703256c864e1b50a5ed5b30454fd988e2bc7",
+      "lines": 270
+    },
+    "packages/core/src/integration.ts": {
+      "sha256": "0198bf856adbc1149e83e299b6f36ec04520244c5b4edec18ed5cb8f9f2a2a6f",
+      "lines": 1002
+    },
+    "packages/core/src/job.ts": {
+      "sha256": "0c92cd72eb315c686a8a5e4b8c99e9db7e8d4e57ccf8d0d3309a2a4f54aff618",
+      "lines": 1019
+    },
+    "packages/core/src/kv.ts": {
+      "sha256": "2bc4202cda4e0ffcb4a8922f9d67f32fd0556c82ee23a8deed68b8a1190a3c26",
+      "lines": 120
+    },
+    "packages/core/src/location.ts": {
+      "sha256": "b4d436783c50e6d5533ee7f27729b3cb7124ff0e5c2aded857a259795f655743",
+      "lines": 50
+    },
+    "packages/core/src/managed-policy.ts": {
+      "sha256": "b2c030f44e42fb9c6679e64e971b3e70a1f99fd76abd33808736f684163ad4c6",
+      "lines": 144
+    },
+    "packages/core/src/mcp/client.ts": {
+      "sha256": "1476b6bf7c1e7d67cbd28e3e878d5a7563af68cae75af14d47e5d243b0b58078",
+      "lines": 1488
+    },
+    "packages/core/src/mcp/index.ts": {
+      "sha256": "7a65d045e2f5d7dbe6797d9f196ad5a18bef76fb56ae869559f558bf9c38bef0",
+      "lines": 1721
+    },
+    "packages/core/src/permission.ts": {
+      "sha256": "6b6a2750fa013e94b71726417a9ac80571bbc5e7f5813c4a7e064a67ad675e66",
+      "lines": 596
+    },
+    "packages/core/src/permission/policy.ts": {
+      "sha256": "9e8a386fa0d07aa86e95ac90203df812bb789ace70b9253646f0398369e809d2",
+      "lines": 278
+    },
+    "packages/core/src/persistent-pty.ts": {
+      "sha256": "deb1f6e1d7df29f013131dec5ed66fc36ec21c0a444b926a7db135914b370b79",
+      "lines": 1
+    },
+    "packages/core/src/plugin/agent.ts": {
+      "sha256": "047c392fa81f9c8849599845f6f86a53b7de78d013909064d1f1ad3c05c4ab04",
+      "lines": 127
+    },
+    "packages/core/src/plugin/hooks.ts": {
+      "sha256": "156b2a40404491a0a2ddb23c9171485aae1238e48e20f9dd8143836b8662891d",
+      "lines": 120
+    },
+    "packages/core/src/plugin/internal.ts": {
+      "sha256": "b46e2941d1d26b863ed638acc0ec3a542cb5b1ef512a50bb6db68b2471d71bc2",
+      "lines": 335
+    },
+    "packages/core/src/plugin/service.ts": {
+      "sha256": "b9fde4aef14fda739acfba7eb493601c95eb66921725b6fd4fec8c8b6769412b",
+      "lines": 45
+    },
+    "packages/core/src/project.ts": {
+      "sha256": "f9cc4e1acc249cfdc4d57f5f785fb2f312fb99b33983e77a848f44c7ca5e0277",
+      "lines": 934
+    },
+    "packages/core/src/provider.ts": {
+      "sha256": "9f789b60cd6f3340bdbeda45c8092d925430537aefc125019a740a281f0c2e29",
+      "lines": 438
+    },
+    "packages/core/src/pty.ts": {
+      "sha256": "cc5bd4b38f7694d2ea80ace4c499dde0cf30d7f6ee499082dfb08b2539d12058",
+      "lines": 324
+    },
+    "packages/core/src/session.ts": {
+      "sha256": "0e5395f2e797a35b1d92bbfcb65ed273afecac1ef880348292e9d8e421e73391",
+      "lines": 653
+    },
+    "packages/core/src/session/command.ts": {
+      "sha256": "9fb3dee14007b324c4b4f8c8968b503da8b2caecc40881808715d210ae6aa41c",
+      "lines": 38
+    },
+    "packages/core/src/session/context.ts": {
+      "sha256": "5a4ae88f45e343594a5450ab214b3d9b3dbb91c4f6a5381c0dfdc36c39a9e51a",
+      "lines": 379
+    },
+    "packages/core/src/session/environment.ts": {
+      "sha256": "bda52369e6c6e1cb0d6f23d28bf5519aaf76bf5759494e3d57584d68aec74d6a",
+      "lines": 33
+    },
+    "packages/core/src/session/execution.ts": {
+      "sha256": "fe4b3125bf9355eff8efc75831c29859304e560fa55ceb1d1775dacad191e6b9",
+      "lines": 445
+    },
+    "packages/core/src/session/instructions.ts": {
+      "sha256": "774d2a8f54c101fde4715fd64ffa8b8ef59afe15769c79f40f060700f1d1f5c8",
+      "lines": 279
+    },
+    "packages/core/src/session/interaction-settlement.ts": {
+      "sha256": "8f9ba578b501e39183715fa240e41d052bbebc926f4ddd0615fa9f42b1248a4b",
+      "lines": 32
+    },
+    "packages/core/src/session/model-request.ts": {
+      "sha256": "c213dfcbda3fa64ecfe886c5af93020ccdd14b01edd2bc9835d0e0c112f49dc8",
+      "lines": 731
+    },
+    "packages/core/src/session/projector.ts": {
+      "sha256": "85c8a6cf8fc6350063a68c19b11d78b4b04219393d31dc563db419942ce48dff",
+      "lines": 1293
+    },
+    "packages/core/src/session/prompt.ts": {
+      "sha256": "d0bf7443269008866733ff8fb316e37479df72b344d62f60bcf8e604b4dc3d32",
+      "lines": 292
+    },
+    "packages/core/src/session/revert.ts": {
+      "sha256": "7d724d9738e5ac8a7012a8e975fd76fff8c1fd1c323c3e1f9a4d0d4f9ccf36c3",
+      "lines": 127
+    },
+    "packages/core/src/session/runner/index.ts": {
+      "sha256": "7b7bf06e236a9eaffa5a1da657178a4dd2ec9e4504d1f43b8625d4134ba18c2c",
+      "lines": 63
+    },
+    "packages/core/src/session/runner/llm.ts": {
+      "sha256": "accaf29247f8149c77f72ffd6ca7b654c416f8fb88e44edd4074ff7d4d842ec1",
+      "lines": 662
+    },
+    "packages/core/src/session/runner/step.ts": {
+      "sha256": "fedd1c94c4f27506cc017fc29a20d8169ff933e3e342887ac34788a6be57bbff",
+      "lines": 535
+    },
+    "packages/core/src/session/runner/to-llm-message.ts": {
+      "sha256": "0a5dbf5d452edd84de7a68b71b886ba263f3b352b24f3c727ade3605d31bb422",
+      "lines": 466
+    },
+    "packages/core/src/session/sql.ts": {
+      "sha256": "f458665e795744f7b28b649595ed8d29a732bb8cdaf5052e5294a36b0377c7cb",
+      "lines": 305
+    },
+    "packages/core/src/session/subagent-job.ts": {
+      "sha256": "2b1f1b2dc697996218aa1a63acc9f4d30f5638b507d8d1966b000a3c8d749f7f",
+      "lines": 149
+    },
+    "packages/core/src/session/transfer.ts": {
+      "sha256": "0e8a0b66cc964a52b58bd8ee450eb9989305ceba195443fbd4185b51a4db14c4",
+      "lines": 400
+    },
+    "packages/core/src/shell.ts": {
+      "sha256": "25a2173e0dba976b2ff2a09e996865b018d223c54c9937ff28ba52570a2dc537",
+      "lines": 1250
+    },
+    "packages/core/src/shell/permissions.ts": {
+      "sha256": "36e6489332aa9794110c5ae1a6c40070f75beb0ba900d6ff0c88504c17818a9d",
+      "lines": 63
+    },
+    "packages/core/src/skill.ts": {
+      "sha256": "7adc8ac0673a6b3deec72876dc528d2b9f2bf381c62948f955b1820961869d68",
+      "lines": 350
+    },
+    "packages/core/src/skill/discovery.ts": {
+      "sha256": "af2ab2812dcefa131d3d6986d17a3e302892792d1d9a979578eaf72f31e1d115",
+      "lines": 205
+    },
+    "packages/core/src/snapshot.ts": {
+      "sha256": "d81214b62a9ef5e19c4121e297dbded1658137f811dd81b5b47ab6f3148b3379",
+      "lines": 269
+    },
+    "packages/core/src/state.ts": {
+      "sha256": "4bf6907bc7ee9869e2d8c8aa5a5a29a62fd1e0bc9be1f2c75743069425f1161d",
+      "lines": 271
+    },
+    "packages/core/src/tool.ts": {
+      "sha256": "17ce3d4e5667b2e26112b5235f9167efc7973e72e2c198fa3a95e010d3438f16",
+      "lines": 1023
+    },
+    "packages/core/src/tool/mcp.ts": {
+      "sha256": "60817899ced2d26ed036d2f9d7bfd7a733dcd749b5c038f52f9f47da337ca675",
+      "lines": 317
+    },
+    "packages/core/src/tool/model-policy.ts": {
+      "sha256": "c466edcc432f8acce44fab03d68a9527547db7a94555c8fbf2c5ee018fc5cd1c",
+      "lines": 38
+    },
+    "packages/core/src/tool/plugin/edit.ts": {
+      "sha256": "df992245567a4a7d48cd2844c57caee0c8e79cd86884951848de84e12c469b8d",
+      "lines": 402
+    },
+    "packages/core/src/tool/plugin/patch.ts": {
+      "sha256": "2408a05367bb43a01cf487c5af85ebd0bb86adcd0664e2d27a1eee71240fb49c",
+      "lines": 364
+    },
+    "packages/core/src/tool/plugin/question.ts": {
+      "sha256": "dd14bd3564a6961d82f9c9b0f2707bcc89e3787d2aa1f2ca3b8c32ca2989545c",
+      "lines": 132
+    },
+    "packages/core/src/tool/plugin/read.ts": {
+      "sha256": "1f6433f89786672754ade86fa5060ee4acf3aca6db00cdaf0976fbd1c0c45e13",
+      "lines": 443
+    },
+    "packages/core/src/tool/plugin/shell.ts": {
+      "sha256": "2d2f72c8be55f8ddc258ce19d978cef62bc3ad1d517b424086e20a02a309fee8",
+      "lines": 926
+    },
+    "packages/core/src/tool/plugin/skill.ts": {
+      "sha256": "24e21b17972fd3dc20b037844caa6ff5aaef092102650a5909ad72aaa179830a",
+      "lines": 73
+    },
+    "packages/core/src/tool/plugin/subagent.ts": {
+      "sha256": "0fb3f7ce6bed6e0912d6d3e5d6ed7493fa681eaac013ac098335608c6370e452",
+      "lines": 273
+    },
+    "packages/core/src/tool/plugin/write.ts": {
+      "sha256": "fe76dfcb387a3612488d35924f85ed86758f8c7b217ca3616fa95255147e8640",
+      "lines": 69
+    },
+    "packages/core/src/tool/runtime.ts": {
+      "sha256": "ea0553fed8cb60827c5771853a7dc69ef519b692dcee841171dbd40796c6aed6",
+      "lines": 474
+    },
+    "packages/core/src/util/wildcard.ts": {
+      "sha256": "6360c790f52d025a061ebf0cdca5c4bc380b1b1f07cbab768998e36ca5171ad7",
+      "lines": 15
+    },
+    "packages/core/src/workspace.ts": {
+      "sha256": "20b2247401c53e7fd3415ea545a932a18a95acc7201fa32209d0b257c990e29e",
+      "lines": 825
+    },
+    "packages/core/src/worktree.ts": {
+      "sha256": "59f6280d0d33585350aaad477430f136524ebd788c7397c2bd1c833bb3b1a280",
+      "lines": 395
+    },
+    "packages/core/src/worktree/git.ts": {
+      "sha256": "2637708270ed1ff589f254b0b76c0249f4216fb959fe593e3c663a0fe417d1b3",
+      "lines": 39
+    },
+    "packages/core/src/worktree/strategies.ts": {
+      "sha256": "55b5ad3c06939566417b44ec0c0fbadda8313f2aa44ae01967ff841dcbae3cee",
+      "lines": 74
+    },
+    "packages/core/test/durable-tool-restart.test.ts": {
+      "sha256": "885ebbdb010f12ff79ee74a13a867a4e7060ee576774e5b244ddc2d45e4e8bde",
+      "lines": 1688
+    },
+    "packages/core/test/permission.test.ts": {
+      "sha256": "987de369fe21b7aaa2e6dc05cb205135832cb136ed5812cd397f6d5627a50ee2",
+      "lines": 1843
+    },
+    "packages/core/test/session-execution.test.ts": {
+      "sha256": "bb602db56959c3a1fc702274a5ee1d5d2d3b27da838c44a7afae08ccd051b7e6",
+      "lines": 3062
+    },
+    "packages/core/test/tool-patch-target-environment.test.ts": {
+      "sha256": "fe4f0bb328ee3c5309ae2f227f29014322a759c421580bfcd6e177521981429e",
+      "lines": 239
+    },
+    "packages/plugin/src/README.md": {
+      "sha256": "935c5e016e4844ba3b18145351dcb874c8edaa19547ce885316d1ffae51728dd",
+      "lines": 199
+    },
+    "packages/plugin/src/effect/README.md": {
+      "sha256": "45d1bd0e2a5182595eec7dd4b4b92563c3c8ec846cde09077294a150dcc115f9",
+      "lines": 190
+    },
+    "packages/protocol/src/api.ts": {
+      "sha256": "083a9893ec89a3f34ed82f03b345b6a5da9b56f9ce5ccc47db653601b9be067d",
+      "lines": 267
+    },
+    "packages/protocol/src/groups/event.ts": {
+      "sha256": "2be20530f55bae0df51b9a1b89a30c86e96ddfff63d6ce6cbfcbdaa48840d286",
+      "lines": 94
+    },
+    "packages/protocol/src/groups/form.ts": {
+      "sha256": "03ce26f5e479927e1f8a71875ee2a73cfbfd7cabe85ac7d14bfbb48cb4bf350e",
+      "lines": 26
+    },
+    "packages/protocol/src/groups/pty.ts": {
+      "sha256": "a05d622a7917b618ee7be8d1b93475a4b795fb38fad564dac99c83a9680c9e58",
+      "lines": 154
+    },
+    "packages/schema/src/config.ts": {
+      "sha256": "537d411b52e324e84c8acf60f424ea827f55ac2ad1cf5472ca44ea14f0522074",
+      "lines": 162
+    },
+    "packages/schema/src/config/flag.ts": {
+      "sha256": "351560a40dd213777afabb4921061d8422084d629246751d10248eb4b876a4d0",
+      "lines": 55
+    },
+    "packages/schema/src/config/lsp.ts": {
+      "sha256": "7a8945f6ff088f80ff50f3e0d7b78307059c52fb25c79d94643b2e4b09db3386",
+      "lines": 19
+    },
+    "packages/schema/src/config/provider.ts": {
+      "sha256": "a1b2e7b7967a0d076daf590d3c332b6a5988e6bd70a9dfcae9571650d6122c33",
+      "lines": 145
+    },
+    "packages/schema/src/identifier.ts": {
+      "sha256": "d2455572edb15349177fee9d789cf7338f375215b75d835c854798c8de949569",
+      "lines": 40
+    },
+    "packages/schema/src/session-id.ts": {
+      "sha256": "b3f8541654aa07812f956155df045373302a1870027dac9466167ac01b0ffba8",
+      "lines": 12
+    },
+    "packages/sdk/package.json": {
+      "sha256": "ba9275d718fbb2d4085e83990808de1931f2b5bc9f31b7dd7da1abe59c76c0da",
+      "lines": 51
+    },
+    "packages/sdk/src/effect/opencode.ts": {
+      "sha256": "2bf9a079236b473c66ec6608c841d5053ac48433b79e313a01e52b867bd07a2c",
+      "lines": 62
+    },
+    "packages/sdk/src/opencode.ts": {
+      "sha256": "002ca66952c072c5fcf704c14c95270f66d2cdf04807ca1ee1cbc1957d0718c3",
+      "lines": 42
+    },
+    "packages/server/src/api.ts": {
+      "sha256": "b1ae04bbfbc750aea032b31f8c92acc70505a8642ea9766e1fc971ef2a6b5aba",
+      "lines": 12
+    },
+    "packages/server/src/auth.ts": {
+      "sha256": "00cc0de5448ef9674118bb3106dfa9f8793c2c9ae0cfc32a0b691f52c52660e6",
+      "lines": 104
+    },
+    "packages/server/src/event-feed.ts": {
+      "sha256": "df2f8d5f8f6bcd0e2983f9a91a2be921e07351fb61c80531e7efb2470ed4cf08",
+      "lines": 151
+    },
+    "packages/server/src/handlers/session.ts": {
+      "sha256": "3a6db14a2a0add38b3f53d22d6ca1260fd34a68a4d79ce83c4363d90941b8eb4",
+      "lines": 814
+    },
+    "packages/server/src/middleware/authorization.ts": {
+      "sha256": "fdf975d6c1734149f4d05964ed06678a85843ce9c2ac007810f748a5ddd3c4b7",
+      "lines": 148
+    },
+    "packages/server/src/routes.ts": {
+      "sha256": "ba1e1adefc95b25bda8d353372fa4ad015e3b044263ca490e3fa4c5bef6bda71",
+      "lines": 328
+    },
+    "packages/util/src/effect/app-node.ts": {
+      "sha256": "b2ce88e97ca1a7c31888f2722cacc082ea65994aab7d3d890232742284928972",
+      "lines": 14
+    },
+    "packages/util/src/effect/layer-node.ts": {
+      "sha256": "310d3c9c28907a534db5f106fc35b971c2bac47a9927dfab98e9480956f5d129",
+      "lines": 556
+    },
+    "packages/util/src/global-roots.ts": {
+      "sha256": "6cdc234ac155e308dadeb62682c687468ba656fd463482d00fce025c9dc819b6",
+      "lines": 19
+    },
+    "packages/util/src/global-roots.workerd.ts": {
+      "sha256": "cfdbaee87055a97a12e1683922b6d2dd7a08393963300d7573f4e9101e055387",
+      "lines": 16
+    },
+    "packages/util/src/global.ts": {
+      "sha256": "56929986af9096e499e028d4f9090341ddbfb3e3b28e4d6039787f5f685fab15",
+      "lines": 86
+    },
+    "packages/util/src/npm.ts": {
+      "sha256": "092317d4f404cf6f1561944077c9e03382d7f9d225fb5d5f6787247fe474922f",
+      "lines": 602
+    },
+    "packages/util/src/observability.ts": {
+      "sha256": "c415087014f8df0f1cffe7c57c1b90f542f2e893c9e0275649e713306ed1dfbb",
+      "lines": 57
+    },
+    "packages/util/src/patch.ts": {
+      "sha256": "74c7444c12efcb372acd2e99139eb3c084645b367fcfae74f6d32dd7377bc836",
+      "lines": 384
+    },
+    "packages/util/src/path.ts": {
+      "sha256": "56fdd091c532c62133f176f67c6f35e857ea40a5165eb846c70142acd702f80b",
+      "lines": 190
+    },
+    "packages/util/src/process.ts": {
+      "sha256": "74d57034dcea4ac1a85da3687aebe35f3b1ccceb5001962df36a528cef46d75f",
+      "lines": 270
+    },
+    "packages/util/src/runtime-import.ts": {
+      "sha256": "29d056a3de766cae1c3c0a7a103187acd467fbd9be2af232112315b6f70c779a",
+      "lines": 1
+    },
+    "sdks/vscode/src/extension.ts": {
+      "sha256": "3a47eba2cb3a596beca960ed97534090b768bb73dc915e354339af1d1f3f3890",
+      "lines": 102
+    }
+  },
+  "pages": [
+    {
+      "route": "/opencode-source/version-guide",
+      "slug": "version-guide"
+    },
+    {
+      "route": "/opencode-source/architecture",
+      "slug": "architecture"
+    },
+    {
+      "route": "/opencode-source/prompt-assembly",
+      "slug": "prompt-assembly"
+    },
+    {
+      "route": "/opencode-source/effect-runtime",
+      "slug": "effect-runtime"
+    },
+    {
+      "route": "/opencode-source/session",
+      "slug": "session"
+    },
+    {
+      "route": "/opencode-source/tool",
+      "slug": "tool"
+    },
+    {
+      "route": "/opencode-source/codemode",
+      "slug": "codemode"
+    },
+    {
+      "route": "/opencode-source/provider",
+      "slug": "provider"
+    },
+    {
+      "route": "/opencode-source/ai-runtime",
+      "slug": "ai-runtime"
+    },
+    {
+      "route": "/opencode-source/agent",
+      "slug": "agent"
+    },
+    {
+      "route": "/opencode-source/permission",
+      "slug": "permission"
+    },
+    {
+      "route": "/opencode-source/question",
+      "slug": "question"
+    },
+    {
+      "route": "/opencode-source/skill",
+      "slug": "skill"
+    },
+    {
+      "route": "/opencode-source/command",
+      "slug": "command"
+    },
+    {
+      "route": "/opencode-source/scheduler",
+      "slug": "scheduler"
+    },
+    {
+      "route": "/opencode-source/cli",
+      "slug": "cli"
+    },
+    {
+      "route": "/opencode-source/server",
+      "slug": "server"
+    },
+    {
+      "route": "/opencode-source/acp",
+      "slug": "acp"
+    },
+    {
+      "route": "/opencode-source/ide",
+      "slug": "ide"
+    },
+    {
+      "route": "/opencode-source/pty",
+      "slug": "pty"
+    },
+    {
+      "route": "/opencode-source/shell",
+      "slug": "shell"
+    },
+    {
+      "route": "/opencode-source/share",
+      "slug": "share"
+    },
+    {
+      "route": "/opencode-source/project",
+      "slug": "project"
+    },
+    {
+      "route": "/opencode-source/file",
+      "slug": "file"
+    },
+    {
+      "route": "/opencode-source/storage",
+      "slug": "storage"
+    },
+    {
+      "route": "/opencode-source/snapshot",
+      "slug": "snapshot"
+    },
+    {
+      "route": "/opencode-source/patch",
+      "slug": "patch"
+    },
+    {
+      "route": "/opencode-source/worktree",
+      "slug": "worktree"
+    },
+    {
+      "route": "/opencode-source/auth",
+      "slug": "auth"
+    },
+    {
+      "route": "/opencode-source/mcp",
+      "slug": "mcp"
+    },
+    {
+      "route": "/opencode-source/plugin",
+      "slug": "plugin"
+    },
+    {
+      "route": "/opencode-source/lsp",
+      "slug": "lsp"
+    },
+    {
+      "route": "/opencode-source/format",
+      "slug": "format"
+    },
+    {
+      "route": "/opencode-source/provider-sdk",
+      "slug": "provider-sdk"
+    },
+    {
+      "route": "/opencode-source/config",
+      "slug": "config"
+    },
+    {
+      "route": "/opencode-source/bus",
+      "slug": "bus"
+    },
+    {
+      "route": "/opencode-source/env",
+      "slug": "env"
+    },
+    {
+      "route": "/opencode-source/flag",
+      "slug": "flag"
+    },
+    {
+      "route": "/opencode-source/global",
+      "slug": "global"
+    },
+    {
+      "route": "/opencode-source/installation",
+      "slug": "installation"
+    },
+    {
+      "route": "/opencode-source/bun",
+      "slug": "bun"
+    },
+    {
+      "route": "/opencode-source/id",
+      "slug": "id"
+    },
+    {
+      "route": "/opencode-source/util",
+      "slug": "util"
+    },
+    {
+      "route": "/opencode-source/source-index",
+      "slug": "source-index"
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "architecture",
+      "title": "架构总览：从单包到服务与运行时分层",
+      "original": "README.md",
+      "references": [
+        {
+          "path": "packages/protocol/src/api.ts",
+          "start": 147,
+          "end": 212,
+          "label": "协议组合与中间件"
+        },
+        {
+          "path": "packages/server/src/handlers/session.ts",
+          "start": 52,
+          "end": 117,
+          "label": "会话 HTTP 实现"
+        },
+        {
+          "path": "packages/core/src/session/execution.ts",
+          "start": 24,
+          "end": 89,
+          "label": "执行职责"
+        },
+        {
+          "path": "packages/core/src/session/runner/llm.ts",
+          "start": 100,
+          "end": 165,
+          "label": "Runner 主循环"
+        },
+        {
+          "path": "packages/core/src/session/projector.ts",
+          "start": 46,
+          "end": 111,
+          "label": "事件投影"
+        }
+      ]
+    },
+    {
+      "slug": "prompt-assembly",
+      "title": "Prompt：历史、指令、工具与请求钩子",
+      "original": "PromptContent.md",
+      "references": [
+        {
+          "path": "packages/core/src/session/model-request.ts",
+          "start": 144,
+          "end": 209,
+          "label": "基础 system 与历史"
+        },
+        {
+          "path": "packages/core/src/session/model-request.ts",
+          "start": 500,
+          "end": 565,
+          "label": "工具定义拷贝与映射"
+        },
+        {
+          "path": "packages/core/src/session/model-request.ts",
+          "start": 648,
+          "end": 713,
+          "label": "模型请求与 HTTP 钩子"
+        },
+        {
+          "path": "packages/core/src/session/context.ts",
+          "start": 52,
+          "end": 117,
+          "label": "上下文服务"
+        },
+        {
+          "path": "packages/core/src/session/instructions.ts",
+          "start": 23,
+          "end": 88,
+          "label": "目录指令读取边界"
+        },
+        {
+          "path": "packages/core/src/session/runner/to-llm-message.ts",
+          "start": 89,
+          "end": 154,
+          "label": "存储消息到模型消息"
+        }
+      ]
+    },
+    {
+      "slug": "effect-runtime",
+      "title": "Effect 与 Scope：读懂新版服务组装",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/util/src/effect/app-node.ts",
+          "start": 3,
+          "end": 14,
+          "label": "服务层级"
+        },
+        {
+          "path": "packages/util/src/effect/layer-node.ts",
+          "start": 286,
+          "end": 351,
+          "label": "服务图构造"
+        },
+        {
+          "path": "packages/core/src/state.ts",
+          "start": 179,
+          "end": 244,
+          "label": "同步注册状态"
+        },
+        {
+          "path": "packages/core/src/session/execution.ts",
+          "start": 88,
+          "end": 153,
+          "label": "执行终态"
+        }
+      ]
+    },
+    {
+      "slug": "session",
+      "title": "Session：输入队列、执行协调与模型步骤",
+      "original": "session/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/session.ts",
+          "start": 138,
+          "end": 203,
+          "label": "Session 对外接口"
+        },
+        {
+          "path": "packages/core/src/session/prompt.ts",
+          "start": 34,
+          "end": 99,
+          "label": "输入整理与默认 delivery"
+        },
+        {
+          "path": "packages/core/src/session/runner/index.ts",
+          "start": 42,
+          "end": 63,
+          "label": "Inbox 接纳边界"
+        },
+        {
+          "path": "packages/core/src/session/execution.ts",
+          "start": 24,
+          "end": 89,
+          "label": "唤醒与中断语义"
+        },
+        {
+          "path": "packages/core/src/session/runner/llm.ts",
+          "start": 311,
+          "end": 376,
+          "label": "上下文、压缩与步骤循环"
+        },
+        {
+          "path": "packages/core/src/session/runner/step.ts",
+          "start": 81,
+          "end": 146,
+          "label": "单次尝试"
+        },
+        {
+          "path": "packages/core/test/session-execution.test.ts",
+          "start": 90,
+          "end": 155,
+          "label": "上游执行测试，供对照阅读"
+        }
+      ]
+    },
+    {
+      "slug": "tool",
+      "title": "Tool：注册、请求快照与副作用执行",
+      "original": "tool/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/tool.ts",
+          "start": 72,
+          "end": 137,
+          "label": "注册编辑器"
+        },
+        {
+          "path": "packages/core/src/tool.ts",
+          "start": 101,
+          "end": 166,
+          "label": "本轮工具执行接口"
+        },
+        {
+          "path": "packages/core/src/tool/runtime.ts",
+          "start": 16,
+          "end": 81,
+          "label": "解码、执行与结果规范化"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/write.ts",
+          "start": 33,
+          "end": 69,
+          "label": "写入工具"
+        },
+        {
+          "path": "packages/core/src/tool/model-policy.ts",
+          "start": 5,
+          "end": 38,
+          "label": "模型工具策略"
+        },
+        {
+          "path": "packages/core/test/durable-tool-restart.test.ts",
+          "start": 391,
+          "end": 456,
+          "label": "上游可恢复工具测试"
+        }
+      ]
+    },
+    {
+      "slug": "codemode",
+      "title": "Code Mode：把工具组合成一次受控执行",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/tool.ts",
+          "start": 101,
+          "end": 166,
+          "label": "工具快照与 mode"
+        },
+        {
+          "path": "packages/core/src/codemode/tool.ts",
+          "start": 91,
+          "end": 156,
+          "label": "内部工具运行契约"
+        },
+        {
+          "path": "packages/core/src/permission.ts",
+          "start": 203,
+          "end": 268,
+          "label": "嵌套批准关联"
+        },
+        {
+          "path": "packages/core/src/session/model-request.ts",
+          "start": 471,
+          "end": 536,
+          "label": "提示词适配"
+        },
+        {
+          "path": "packages/core/src/codemode/snapshots.ts",
+          "start": 46,
+          "end": 78,
+          "label": "脚本运行快照"
+        }
+      ]
+    },
+    {
+      "slug": "provider",
+      "title": "Provider：模型目录、连接与原生协议包",
+      "original": "provider/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/provider.ts",
+          "start": 46,
+          "end": 111,
+          "label": "模型执行包接口"
+        },
+        {
+          "path": "packages/core/src/provider.ts",
+          "start": 53,
+          "end": 118,
+          "label": "包加载"
+        },
+        {
+          "path": "packages/core/src/provider.ts",
+          "start": 126,
+          "end": 191,
+          "label": "请求超时口径"
+        },
+        {
+          "path": "packages/core/src/aisdk-native.ts",
+          "start": 7,
+          "end": 72,
+          "label": "兼容桥接标记"
+        },
+        {
+          "path": "packages/core/src/config/plugin/provider.ts",
+          "start": 17,
+          "end": 82,
+          "label": "配置贡献"
+        },
+        {
+          "path": "packages/schema/src/config/provider.ts",
+          "start": 22,
+          "end": 87,
+          "label": "规范 provider 配置"
+        }
+      ]
+    },
+    {
+      "slug": "ai-runtime",
+      "title": "AI 运行时：原生协议、传输与 Rust 工程",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/session/runner/step.ts",
+          "start": 83,
+          "end": 148,
+          "label": "Core 使用的 AI 服务"
+        },
+        {
+          "path": "packages/ai/src/ai-service.ts",
+          "start": 12,
+          "end": 21,
+          "label": "AI 操作接口"
+        },
+        {
+          "path": "packages/ai/src/ai.ts",
+          "start": 24,
+          "end": 89,
+          "label": "AI 服务组装"
+        },
+        {
+          "path": "packages/ai/src/route/executor.ts",
+          "start": 243,
+          "end": 308,
+          "label": "请求执行"
+        },
+        {
+          "path": "packages/ai-rs/Cargo.toml",
+          "start": 1,
+          "end": 60,
+          "label": "Rust 工作区"
+        },
+        {
+          "path": "packages/ai-rs/crates/opencode-ai/src/lib.rs",
+          "start": 1,
+          "end": 66,
+          "label": "Rust 库入口"
+        }
+      ]
+    },
+    {
+      "slug": "agent",
+      "title": "Agent：行为配置与插件贡献的角色",
+      "original": "agent/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/agent.ts",
+          "start": 53,
+          "end": 115,
+          "label": "默认角色选择"
+        },
+        {
+          "path": "packages/core/src/plugin/agent.ts",
+          "start": 53,
+          "end": 118,
+          "label": "内置角色注册"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/subagent.ts",
+          "start": 60,
+          "end": 125,
+          "label": "子 Agent 工具"
+        },
+        {
+          "path": "packages/core/src/session/subagent-job.ts",
+          "start": 16,
+          "end": 81,
+          "label": "子 Agent Job"
+        }
+      ]
+    },
+    {
+      "slug": "permission",
+      "title": "Permission：规则覆盖、保存授权与组织策略",
+      "original": "permission/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/permission/policy.ts",
+          "start": 92,
+          "end": 157,
+          "label": "override 与 fallback"
+        },
+        {
+          "path": "packages/core/src/permission/policy.ts",
+          "start": 166,
+          "end": 231,
+          "label": "多资源汇总"
+        },
+        {
+          "path": "packages/core/src/permission.ts",
+          "start": 178,
+          "end": 243,
+          "label": "权限服务 API"
+        },
+        {
+          "path": "packages/core/src/permission.ts",
+          "start": 81,
+          "end": 146,
+          "label": "无人值守规则"
+        },
+        {
+          "path": "packages/core/src/managed-policy.ts",
+          "start": 71,
+          "end": 136,
+          "label": "组织工具策略"
+        },
+        {
+          "path": "packages/core/test/permission.test.ts",
+          "start": 138,
+          "end": 203,
+          "label": "上游权限测试"
+        },
+        {
+          "path": "packages/core/src/permission.ts",
+          "start": 295,
+          "end": 360,
+          "label": "实际检查顺序、保存授权与无人值守结算"
+        }
+      ]
+    },
+    {
+      "slug": "question",
+      "title": "Question 与 Form：等待答复也是执行状态",
+      "original": "question/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/tool/plugin/question.ts",
+          "start": 49,
+          "end": 114,
+          "label": "提问工具与权限检查"
+        },
+        {
+          "path": "packages/core/src/form.ts",
+          "start": 87,
+          "end": 152,
+          "label": "表单接口"
+        },
+        {
+          "path": "packages/protocol/src/groups/form.ts",
+          "start": 7,
+          "end": 26,
+          "label": "表单协议"
+        },
+        {
+          "path": "packages/core/src/session/interaction-settlement.ts",
+          "start": 13,
+          "end": 32,
+          "label": "交互结算"
+        }
+      ]
+    },
+    {
+      "slug": "skill",
+      "title": "Skill：本地目录、虚拟资源与按需读取",
+      "original": "skill/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/skill.ts",
+          "start": 75,
+          "end": 140,
+          "label": "懒加载内容"
+        },
+        {
+          "path": "packages/core/src/skill.ts",
+          "start": 117,
+          "end": 182,
+          "label": "技能 URI"
+        },
+        {
+          "path": "packages/core/src/skill/discovery.ts",
+          "start": 27,
+          "end": 92,
+          "label": "发现路径检查"
+        },
+        {
+          "path": "packages/core/src/session/prompt.ts",
+          "start": 68,
+          "end": 133,
+          "label": "提及技能的物化"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/skill.ts",
+          "start": 31,
+          "end": 73,
+          "label": "技能工具"
+        }
+      ]
+    },
+    {
+      "slug": "command",
+      "title": "Command：终端命令与会话命令是两个入口",
+      "original": "command/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/command.ts",
+          "start": 22,
+          "end": 87,
+          "label": "命令定义"
+        },
+        {
+          "path": "packages/core/src/command.ts",
+          "start": 107,
+          "end": 120,
+          "label": "参数解析"
+        },
+        {
+          "path": "packages/core/src/session/command.ts",
+          "start": 11,
+          "end": 38,
+          "label": "会话衔接"
+        },
+        {
+          "path": "packages/core/src/config/plugin/command.ts",
+          "start": 24,
+          "end": 89,
+          "label": "配置命令"
+        },
+        {
+          "path": "packages/cli/src/commands/commands.ts",
+          "start": 654,
+          "end": 654,
+          "label": "CLI 命令树"
+        }
+      ]
+    },
+    {
+      "slug": "scheduler",
+      "title": "从 Scheduler 到 Automation、Job 与执行协调",
+      "original": "scheduler/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/automation.ts",
+          "start": 111,
+          "end": 176,
+          "label": "自动化生命周期"
+        },
+        {
+          "path": "packages/core/src/job.ts",
+          "start": 195,
+          "end": 260,
+          "label": "后台任务接口"
+        },
+        {
+          "path": "packages/core/src/session/execution.ts",
+          "start": 24,
+          "end": 89,
+          "label": "会话执行协调"
+        },
+        {
+          "path": "packages/core/src/permission.ts",
+          "start": 81,
+          "end": 146,
+          "label": "无人值守权限"
+        }
+      ]
+    },
+    {
+      "slug": "cli",
+      "title": "CLI：命令树、延迟 Handler 与服务连接",
+      "original": "cli/README.md",
+      "references": [
+        {
+          "path": "packages/cli/src/index.ts",
+          "start": 67,
+          "end": 132,
+          "label": "启动与延迟处理器"
+        },
+        {
+          "path": "packages/cli/src/commands/commands.ts",
+          "start": 654,
+          "end": 654,
+          "label": "命令规格"
+        },
+        {
+          "path": "packages/cli/src/services/server-connection.ts",
+          "start": 27,
+          "end": 92,
+          "label": "服务连接"
+        },
+        {
+          "path": "package.json",
+          "start": 8,
+          "end": 73,
+          "label": "仓库运行条件"
+        }
+      ]
+    },
+    {
+      "slug": "server",
+      "title": "Server：类型化协议与领域服务之间的适配层",
+      "original": "server/README.md",
+      "references": [
+        {
+          "path": "packages/protocol/src/api.ts",
+          "start": 147,
+          "end": 212,
+          "label": "协议与中间件组合"
+        },
+        {
+          "path": "packages/server/src/api.ts",
+          "start": 6,
+          "end": 12,
+          "label": "服务端绑定"
+        },
+        {
+          "path": "packages/server/src/handlers/session.ts",
+          "start": 52,
+          "end": 117,
+          "label": "Session handler"
+        },
+        {
+          "path": "packages/server/src/middleware/authorization.ts",
+          "start": 20,
+          "end": 85,
+          "label": "连接授权"
+        },
+        {
+          "path": "packages/server/src/event-feed.ts",
+          "start": 23,
+          "end": 88,
+          "label": "事件输出"
+        }
+      ]
+    },
+    {
+      "slug": "acp",
+      "title": "ACP：客户端协议到会话服务的翻译层",
+      "original": "acp/README.md",
+      "references": [
+        {
+          "path": "packages/cli/src/commands/handlers/acp.ts",
+          "start": 13,
+          "end": 59,
+          "label": "ACP 启动"
+        },
+        {
+          "path": "packages/cli/src/acp/agent.ts",
+          "start": 26,
+          "end": 91,
+          "label": "协议 Agent"
+        },
+        {
+          "path": "packages/cli/src/acp/capabilities.ts",
+          "start": 7,
+          "end": 17,
+          "label": "能力协商"
+        },
+        {
+          "path": "packages/cli/src/acp/permission.ts",
+          "start": 47,
+          "end": 112,
+          "label": "权限转换"
+        },
+        {
+          "path": "packages/cli/src/acp/turn.ts",
+          "start": 38,
+          "end": 103,
+          "label": "轮次管理"
+        }
+      ]
+    },
+    {
+      "slug": "ide",
+      "title": "IDE：编辑器扩展、终端与 ACP 的不同接法",
+      "original": "ide/README.md",
+      "references": [
+        {
+          "path": "sdks/vscode/src/extension.ts",
+          "start": 8,
+          "end": 73,
+          "label": "命令注册与终端"
+        },
+        {
+          "path": "sdks/vscode/src/extension.ts",
+          "start": 64,
+          "end": 102,
+          "label": "文件选区引用"
+        },
+        {
+          "path": "packages/cli/src/commands/handlers/default.ts",
+          "start": 20,
+          "end": 85,
+          "label": "默认 CLI 入口"
+        },
+        {
+          "path": "packages/cli/src/acp/agent.ts",
+          "start": 26,
+          "end": 91,
+          "label": "另一种客户端接法"
+        }
+      ]
+    },
+    {
+      "slug": "pty",
+      "title": "PTY：交互终端、输出游标与连接票据",
+      "original": "pty/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/pty.ts",
+          "start": 64,
+          "end": 129,
+          "label": "重放与激活契约"
+        },
+        {
+          "path": "packages/core/src/pty.ts",
+          "start": 88,
+          "end": 153,
+          "label": "PTY 接口"
+        },
+        {
+          "path": "packages/protocol/src/groups/pty.ts",
+          "start": 12,
+          "end": 77,
+          "label": "连接契约"
+        },
+        {
+          "path": "packages/core/src/persistent-pty.ts",
+          "start": 1,
+          "end": 1,
+          "label": "持久终端入口"
+        }
+      ]
+    },
+    {
+      "slug": "shell",
+      "title": "Shell：目标环境、命令扫描与取消",
+      "original": "shell/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/tool/plugin/shell.ts",
+          "start": 394,
+          "end": 459,
+          "label": "Shell 工具"
+        },
+        {
+          "path": "packages/core/src/shell/permissions.ts",
+          "start": 17,
+          "end": 63,
+          "label": "扫描到权限请求"
+        },
+        {
+          "path": "packages/core/src/shell.ts",
+          "start": 177,
+          "end": 242,
+          "label": "Shell 运行服务"
+        },
+        {
+          "path": "packages/core/src/session/environment.ts",
+          "start": 9,
+          "end": 33,
+          "label": "会话临时变量"
+        }
+      ]
+    },
+    {
+      "slug": "share",
+      "title": "Share：保留字段、历史服务与当前导出路径",
+      "original": "share/README.md",
+      "references": [
+        {
+          "path": "packages/schema/src/config.ts",
+          "start": 43,
+          "end": 108,
+          "label": "分享配置字段"
+        },
+        {
+          "path": "packages/core/src/session/sql.ts",
+          "start": 56,
+          "end": 121,
+          "label": "兼容存储列"
+        },
+        {
+          "path": "packages/cli/src/commands/handlers/session/export.ts",
+          "start": 71,
+          "end": 84,
+          "label": "当前导出入口"
+        },
+        {
+          "path": "packages/core/src/session/transfer.ts",
+          "start": 42,
+          "end": 107,
+          "label": "传输与脱敏实现"
+        },
+        {
+          "path": "packages/protocol/src/api.ts",
+          "start": 147,
+          "end": 212,
+          "label": "当前协议组合"
+        }
+      ]
+    },
+    {
+      "slug": "project",
+      "title": "Project、Location 与 Environment：三个不同坐标",
+      "original": "project/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/project.ts",
+          "start": 46,
+          "end": 111,
+          "label": "项目解析结果"
+        },
+        {
+          "path": "packages/core/src/project.ts",
+          "start": 162,
+          "end": 227,
+          "label": "项目服务"
+        },
+        {
+          "path": "packages/core/src/location.ts",
+          "start": 13,
+          "end": 50,
+          "label": "Location 定义"
+        },
+        {
+          "path": "packages/core/src/environment/index.ts",
+          "start": 65,
+          "end": 130,
+          "label": "执行环境属性"
+        }
+      ]
+    },
+    {
+      "slug": "file",
+      "title": "File：目标解析、访问授权与文件变更",
+      "original": "file/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/file-access.ts",
+          "start": 103,
+          "end": 168,
+          "label": "目标与权限"
+        },
+        {
+          "path": "packages/core/src/filesystem.ts",
+          "start": 99,
+          "end": 164,
+          "label": "文件浏览服务"
+        },
+        {
+          "path": "packages/core/src/file-write.ts",
+          "start": 25,
+          "end": 90,
+          "label": "写入公共路径"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/read.ts",
+          "start": 45,
+          "end": 110,
+          "label": "读取工具与指令发现"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/edit.ts",
+          "start": 282,
+          "end": 347,
+          "label": "定点修改"
+        }
+      ]
+    },
+    {
+      "slug": "storage",
+      "title": "Storage：SQLite、事件日志与消息投影",
+      "original": "storage/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/database/database.ts",
+          "start": 35,
+          "end": 100,
+          "label": "初始化、pragma 与迁移"
+        },
+        {
+          "path": "packages/core/src/session/sql.ts",
+          "start": 39,
+          "end": 104,
+          "label": "当前会话表"
+        },
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 182,
+          "end": 247,
+          "label": "事件服务契约"
+        },
+        {
+          "path": "packages/core/src/session/projector.ts",
+          "start": 46,
+          "end": 111,
+          "label": "会话投影"
+        },
+        {
+          "path": "packages/core/src/kv.ts",
+          "start": 27,
+          "end": 92,
+          "label": "SQLite KV"
+        },
+        {
+          "path": "packages/cli/src/database-path.ts",
+          "start": 4,
+          "end": 13,
+          "label": "CLI 数据库选择"
+        },
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 226,
+          "end": 266,
+          "label": "日志载荷持久化默认值"
+        },
+        {
+          "path": "packages/server/src/routes.ts",
+          "start": 208,
+          "end": 248,
+          "label": "宿主传入日志保留选项"
+        }
+      ]
+    },
+    {
+      "slug": "snapshot",
+      "title": "Snapshot：文件树、步骤边界与选择性恢复",
+      "original": "snapshot/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/snapshot.ts",
+          "start": 44,
+          "end": 109,
+          "label": "快照接口与可空捕获"
+        },
+        {
+          "path": "packages/core/src/snapshot.ts",
+          "start": 86,
+          "end": 151,
+          "label": "非本地边界"
+        },
+        {
+          "path": "packages/core/src/session/runner/step.ts",
+          "start": 90,
+          "end": 155,
+          "label": "步骤起始快照"
+        },
+        {
+          "path": "packages/core/src/session/revert.ts",
+          "start": 23,
+          "end": 88,
+          "label": "撤销实现"
+        }
+      ]
+    },
+    {
+      "slug": "patch",
+      "title": "Patch：解析补丁与受控文件变更",
+      "original": "patch/README.md",
+      "references": [
+        {
+          "path": "packages/util/src/patch.ts",
+          "start": 6,
+          "end": 71,
+          "label": "补丁辅助逻辑"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/patch.ts",
+          "start": 53,
+          "end": 118,
+          "label": "模型补丁工具"
+        },
+        {
+          "path": "packages/core/src/file-mutation.ts",
+          "start": 37,
+          "end": 102,
+          "label": "文件变更服务"
+        },
+        {
+          "path": "packages/core/test/tool-patch-target-environment.test.ts",
+          "start": 95,
+          "end": 160,
+          "label": "上游环境目标测试"
+        }
+      ]
+    },
+    {
+      "slug": "worktree",
+      "title": "Worktree：策略化代码副本与 Workspace 的边界",
+      "original": "worktree/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/worktree.ts",
+          "start": 94,
+          "end": 159,
+          "label": "工作树服务"
+        },
+        {
+          "path": "packages/core/src/worktree/strategies.ts",
+          "start": 31,
+          "end": 74,
+          "label": "策略注册"
+        },
+        {
+          "path": "packages/core/src/worktree/git.ts",
+          "start": 10,
+          "end": 39,
+          "label": "Git 策略"
+        },
+        {
+          "path": "packages/core/src/workspace.ts",
+          "start": 112,
+          "end": 177,
+          "label": "Workspace 层"
+        }
+      ]
+    },
+    {
+      "slug": "auth",
+      "title": "Auth：凭证、集成连接与服务认证",
+      "original": "auth/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/credential.ts",
+          "start": 40,
+          "end": 105,
+          "label": "刷新失败后的状态"
+        },
+        {
+          "path": "packages/core/src/credential.ts",
+          "start": 58,
+          "end": 123,
+          "label": "凭证管理接口"
+        },
+        {
+          "path": "packages/core/src/integration.ts",
+          "start": 195,
+          "end": 260,
+          "label": "接入与连接"
+        },
+        {
+          "path": "packages/core/src/database/database.ts",
+          "start": 33,
+          "end": 98,
+          "label": "旧凭证导入范围"
+        },
+        {
+          "path": "packages/server/src/auth.ts",
+          "start": 11,
+          "end": 76,
+          "label": "服务认证配置"
+        }
+      ]
+    },
+    {
+      "slug": "mcp",
+      "title": "MCP：连接生命周期、工具、资源与能力协商",
+      "original": "mcp/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/mcp/index.ts",
+          "start": 212,
+          "end": 277,
+          "label": "MCP 服务"
+        },
+        {
+          "path": "packages/core/src/mcp/client.ts",
+          "start": 306,
+          "end": 371,
+          "label": "连接能力与协商"
+        },
+        {
+          "path": "packages/core/src/mcp/client.ts",
+          "start": 419,
+          "end": 484,
+          "label": "环境与连接生命周期"
+        },
+        {
+          "path": "packages/core/src/tool/mcp.ts",
+          "start": 37,
+          "end": 102,
+          "label": "工具封装"
+        },
+        {
+          "path": "packages/core/src/config/plugin/mcp.ts",
+          "start": 42,
+          "end": 61,
+          "label": "配置注册"
+        }
+      ]
+    },
+    {
+      "slug": "plugin",
+      "title": "Plugin：Transform、Runtime Hook 与 Scope",
+      "original": "plugin/README.md",
+      "references": [
+        {
+          "path": "packages/plugin/src/README.md",
+          "start": 12,
+          "end": 77,
+          "label": "Promise API"
+        },
+        {
+          "path": "packages/plugin/src/effect/README.md",
+          "start": 32,
+          "end": 97,
+          "label": "Effect API 与同步变换"
+        },
+        {
+          "path": "packages/core/src/state.ts",
+          "start": 179,
+          "end": 244,
+          "label": "注册状态重建"
+        },
+        {
+          "path": "packages/core/src/plugin/hooks.ts",
+          "start": 48,
+          "end": 113,
+          "label": "运行时钩子"
+        },
+        {
+          "path": "packages/core/src/plugin/service.ts",
+          "start": 9,
+          "end": 45,
+          "label": "激活与关闭"
+        }
+      ]
+    },
+    {
+      "slug": "lsp",
+      "title": "LSP：兼容配置与当前实现的核对边界",
+      "original": "lsp/README.md",
+      "references": [
+        {
+          "path": "packages/schema/src/config/lsp.ts",
+          "start": 6,
+          "end": 19,
+          "label": "保留的配置 Schema"
+        },
+        {
+          "path": "packages/core/src/config/normalize.ts",
+          "start": 221,
+          "end": 286,
+          "label": "配置归一化"
+        },
+        {
+          "path": "packages/core/src/plugin/internal.ts",
+          "start": 220,
+          "end": 285,
+          "label": "当前内置能力组合"
+        },
+        {
+          "path": "packages/protocol/src/api.ts",
+          "start": 147,
+          "end": 212,
+          "label": "当前协议组合"
+        }
+      ]
+    },
+    {
+      "slug": "format",
+      "title": "Formatter：写后格式处理与运行环境限制",
+      "original": "format/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/formatter.ts",
+          "start": 57,
+          "end": 108,
+          "label": "匹配与本地限制"
+        },
+        {
+          "path": "packages/core/src/formatter/builtins.ts",
+          "start": 46,
+          "end": 111,
+          "label": "内置定义"
+        },
+        {
+          "path": "packages/core/src/config/plugin/formatter.ts",
+          "start": 17,
+          "end": 77,
+          "label": "配置贡献"
+        }
+      ]
+    },
+    {
+      "slug": "provider-sdk",
+      "title": "Client、SDK 与 Provider SDK：三个不同的 SDK",
+      "original": "provider/sdk/openai-compatible/src/README.md",
+      "references": [
+        {
+          "path": "packages/client/package.json",
+          "start": 18,
+          "end": 64,
+          "label": "Client 公开入口"
+        },
+        {
+          "path": "packages/sdk/package.json",
+          "start": 18,
+          "end": 51,
+          "label": "SDK 公开入口"
+        },
+        {
+          "path": "packages/sdk/src/opencode.ts",
+          "start": 11,
+          "end": 42,
+          "label": "Promise 宿主封装"
+        },
+        {
+          "path": "packages/sdk/src/effect/opencode.ts",
+          "start": 46,
+          "end": 62,
+          "label": "Effect 宿主封装"
+        },
+        {
+          "path": "packages/core/src/aisdk-native.ts",
+          "start": 7,
+          "end": 72,
+          "label": "Provider 兼容桥接"
+        }
+      ]
+    },
+    {
+      "slug": "config",
+      "title": "Config：多来源加载、迁移与组织策略",
+      "original": "config/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/config.ts",
+          "start": 344,
+          "end": 409,
+          "label": "配置加载与顺序"
+        },
+        {
+          "path": "packages/core/src/config/discovery.ts",
+          "start": 31,
+          "end": 96,
+          "label": "系统受管来源"
+        },
+        {
+          "path": "packages/core/src/config/normalize.ts",
+          "start": 31,
+          "end": 96,
+          "label": "规范化与迁移"
+        },
+        {
+          "path": "packages/core/src/config/variable.ts",
+          "start": 44,
+          "end": 109,
+          "label": "变量与文件引用"
+        },
+        {
+          "path": "packages/core/src/managed-policy.ts",
+          "start": 11,
+          "end": 76,
+          "label": "策略排序"
+        },
+        {
+          "path": "packages/core/src/config/plugin/provider.ts",
+          "start": 17,
+          "end": 82,
+          "label": "配置到领域贡献"
+        }
+      ]
+    },
+    {
+      "slug": "bus",
+      "title": "Bus：瞬时通知、持久事件与重放",
+      "original": "bus/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 121,
+          "end": 186,
+          "label": "原子 commit 契约"
+        },
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 34,
+          "end": 99,
+          "label": "序号计算"
+        },
+        {
+          "path": "packages/core/src/session/projector.ts",
+          "start": 46,
+          "end": 111,
+          "label": "会话事件投影"
+        },
+        {
+          "path": "packages/server/src/event-feed.ts",
+          "start": 23,
+          "end": 88,
+          "label": "对外事件流"
+        },
+        {
+          "path": "packages/protocol/src/groups/event.ts",
+          "start": 85,
+          "end": 94,
+          "label": "事件协议"
+        },
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 226,
+          "end": 266,
+          "label": "日志载荷持久化默认值"
+        },
+        {
+          "path": "packages/server/src/routes.ts",
+          "start": 208,
+          "end": 248,
+          "label": "宿主传入日志保留选项"
+        }
+      ]
+    },
+    {
+      "slug": "env",
+      "title": "Env：进程变量、会话变量与执行环境",
+      "original": "env/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/session/environment.ts",
+          "start": 18,
+          "end": 33,
+          "label": "临时变量 Map"
+        },
+        {
+          "path": "packages/core/src/environment/index.ts",
+          "start": 65,
+          "end": 130,
+          "label": "执行环境"
+        },
+        {
+          "path": "packages/core/src/config/variable.ts",
+          "start": 34,
+          "end": 99,
+          "label": "配置变量替换"
+        },
+        {
+          "path": "packages/core/src/env-secret/sql.ts",
+          "start": 6,
+          "end": 21,
+          "label": "已移除实验的兼容表"
+        }
+      ]
+    },
+    {
+      "slug": "flag",
+      "title": "Flag：按通道、配置与环境解析实验能力",
+      "original": "flag/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/flag.ts",
+          "start": 16,
+          "end": 81,
+          "label": "开关查询接口"
+        },
+        {
+          "path": "packages/core/src/flag/resolve.ts",
+          "start": 33,
+          "end": 64,
+          "label": "解析顺序与例外"
+        },
+        {
+          "path": "packages/schema/src/config/flag.ts",
+          "start": 4,
+          "end": 55,
+          "label": "开关注册与分类"
+        },
+        {
+          "path": "packages/core/src/plugin/agent.ts",
+          "start": 57,
+          "end": 122,
+          "label": "插件响应开关变化"
+        }
+      ]
+    },
+    {
+      "slug": "global",
+      "title": "Global：路径解析、服务注入与运行时差异",
+      "original": "global/README.md",
+      "references": [
+        {
+          "path": "packages/util/src/global.ts",
+          "start": 15,
+          "end": 80,
+          "label": "默认路径与服务"
+        },
+        {
+          "path": "packages/util/src/global.ts",
+          "start": 63,
+          "end": 86,
+          "label": "创建与 tmp 规范化"
+        },
+        {
+          "path": "packages/util/src/global-roots.ts",
+          "start": 11,
+          "end": 19,
+          "label": "XDG 根"
+        },
+        {
+          "path": "packages/util/src/global-roots.workerd.ts",
+          "start": 7,
+          "end": 16,
+          "label": "workerd 根"
+        },
+        {
+          "path": "packages/cli/src/commands/handlers/debug/paths.ts",
+          "start": 8,
+          "end": 23,
+          "label": "CLI 路径入口"
+        }
+      ]
+    },
+    {
+      "slug": "installation",
+      "title": "Installation：版本、通道与更新流程",
+      "original": "installation/README.md",
+      "references": [
+        {
+          "path": "packages/cli/src/version.ts",
+          "start": 8,
+          "end": 28,
+          "label": "构建版本与通道"
+        },
+        {
+          "path": "packages/cli/src/commands/handlers/upgrade.ts",
+          "start": 10,
+          "end": 75,
+          "label": "升级入口"
+        },
+        {
+          "path": "packages/cli/src/services/updater.ts",
+          "start": 111,
+          "end": 176,
+          "label": "更新服务"
+        },
+        {
+          "path": "package.json",
+          "start": 5,
+          "end": 70,
+          "label": "根包版本"
+        }
+      ]
+    },
+    {
+      "slug": "bun",
+      "title": "Bun 与平台适配：从封装函数到条件导入",
+      "original": "bun/README.md",
+      "references": [
+        {
+          "path": "packages/core/package.json",
+          "start": 36,
+          "end": 101,
+          "label": "运行时条件导入"
+        },
+        {
+          "path": "packages/util/src/runtime-import.ts",
+          "start": 1,
+          "end": 1,
+          "label": "模块加载适配"
+        },
+        {
+          "path": "packages/util/src/npm.ts",
+          "start": 35,
+          "end": 100,
+          "label": "依赖安装服务"
+        },
+        {
+          "path": "packages/core/src/codemode/bun.ts",
+          "start": 262,
+          "end": 327,
+          "label": "Code Mode 受控 API"
+        }
+      ]
+    },
+    {
+      "slug": "id",
+      "title": "ID：有序标识、Schema 类型与用途边界",
+      "original": "id/README.md",
+      "references": [
+        {
+          "path": "packages/schema/src/identifier.ts",
+          "start": 19,
+          "end": 40,
+          "label": "当前生成器"
+        },
+        {
+          "path": "packages/schema/src/session-id.ts",
+          "start": 5,
+          "end": 12,
+          "label": "会话 ID 类型"
+        },
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 34,
+          "end": 99,
+          "label": "事件顺序"
+        }
+      ]
+    },
+    {
+      "slug": "util",
+      "title": "Util：共享能力、平台服务与纯函数",
+      "original": "util/README.md",
+      "references": [
+        {
+          "path": "packages/util/src/path.ts",
+          "start": 1,
+          "end": 66,
+          "label": "路径契约"
+        },
+        {
+          "path": "packages/util/src/process.ts",
+          "start": 57,
+          "end": 122,
+          "label": "进程能力"
+        },
+        {
+          "path": "packages/util/src/effect/app-node.ts",
+          "start": 3,
+          "end": 14,
+          "label": "服务层级"
+        },
+        {
+          "path": "packages/util/src/observability.ts",
+          "start": 20,
+          "end": 57,
+          "label": "观察性入口"
+        },
+        {
+          "path": "packages/core/src/util/wildcard.ts",
+          "start": 4,
+          "end": 15,
+          "label": "领域匹配辅助"
+        }
+      ]
+    }
+  ],
+  "original_files": {
+    "LICENSE": "70879b3537d1d8e79a757ef15ac9f6376d47a40e16325a8cdcfb6b8abb3419ad",
+    "LICENSE-opencode": "625f0f619133f89bbbb2abe37369613dfa1885eba1e50d02170deb62bb42cb6b",
+    "PromptContent.md": "06606f70125b2dd80483f4043a9aef5785d98cd54c6cf567b457951bb5a2c47c",
+    "README.md": "46e4e22d70fd5b0d81626ba2182e0a68c3662e7335a730485c756733bf8f279d",
+    "acp/README.md": "14d8bbfc20ef94b982448525486a38d24b43630ac4e379aca32bcedf7243402f",
+    "acp/agent.ts": "7032c74f315051e807c0343c0b19e96b2d1ab479afb70b63c2595a179dece659",
+    "acp/session.ts": "bd0f1501e85b6f74ca73482ee151a2729d12d3026210921c159574feefab8424",
+    "acp/types.ts": "2aace925e9825a0f87b4d05c4da8a93af3b19f23b324692a02d9e7b0c5bf3568",
+    "agent/README.md": "68988f4f6efafb157e8ff3bae15ccc589795c8d47862f049224ce46eadfdf687",
+    "agent/agent.ts": "2de14265567c20421502270a98812f8ba07e23d413b32e5dc6a016a02f55a61b",
+    "agent/generate.txt": "52e34e03857e80356f8e1c282a22d83223fa259f50cbb6c0746901afec50e328",
+    "agent/prompt/compaction.txt": "05e124ae0fa247670bcb000ad9b0c6d8392f3ac1416c475693107cd08d39316b",
+    "agent/prompt/explore.txt": "97c4780dea390f347fed0879fb30aaa08c0fc65c8cad0f6c1aec02ca6fd91e13",
+    "agent/prompt/summary.txt": "307314eb41cc38a90881ae9f26e0402ceeed04e71046014486a9908ad4520233",
+    "agent/prompt/title.txt": "e7a6848eba328f28c7e870874cf0591e4edbaf90d7602ad8fdfe90601c6e656f",
+    "auth/README.md": "25cf45fea417b170db2b08b84f854ba4a54c093e10c5c80511cd438b45c1bae2",
+    "auth/index.ts": "fcadf9f13a8adc830de6e2551a522d18c1fa7b9f67fbd398c6431a36a5acaf01",
+    "bun/README.md": "e771e64853f569afaca5ebd050720aa5f20fbed47219d1b374da4369858a5cbf",
+    "bun/index.ts": "0de589cd13018d89cf222d5ea04e2cdb4edeba45127a359588ffcc4620892717",
+    "bus/README.md": "08334c192f986cb8c90d43412a7e2858a2a7582f0564f20602c3efa430510c8d",
+    "bus/bus-event.ts": "bade1eb8d67e93cc9c1433af9f834cc510f53eec4173f683f4dace2ce39ea1b9",
+    "bus/global.ts": "97be14727e95f5505d00e96b2ca883b406bd6a77ad00e1f14be81117d4322343",
+    "bus/index.ts": "b4114d2c5a44a0bcf0caca4cacdd47b3fe3b98af8a75a6e71e2d408ec635046d",
+    "cli/README.md": "61ce9f92d50e8d98d298ef379cc384321e18f84bed21078baed86c5427178fed",
+    "cli/bootstrap.ts": "331226ace0bed5f175d74f162b43715390c5ac9aff9e4cbb036c1228ef7f99c1",
+    "cli/cmd/acp.ts": "85d77e9e9de33dda5a05298bd88f5b953005147e61588eae738dd7f1f38d2f5a",
+    "cli/cmd/agent.ts": "c2e8adb7abb002e0d91814335b199262058251fe55d0e73139f529787d73becf",
+    "cli/cmd/auth.ts": "f9e8dd5880dbf6f60de095915c71eaf45e7900c1fd886ebd5b99161353050a72",
+    "cli/cmd/cmd.ts": "ab4840972b0babf50035a62fd466ae32bc04ac8eda7f1bf191f2759aadd49f3b",
+    "cli/cmd/debug/agent.ts": "65ed637d5ece89fc59b046429702dbd9b9849e408774b33c89ae5c47a67359e9",
+    "cli/cmd/debug/config.ts": "42dadf97a0824174021b67c601c96b0b0daa8187af705f022aa789a726d5791d",
+    "cli/cmd/debug/file.ts": "f75e294b27eab14f3bd8e03e48d0460a4194257e3f69ce761517027b881f730e",
+    "cli/cmd/debug/index.ts": "cf06f00b8691ed740ccb6c8cca8e6f66d82bfd94e3d724c38b1be24bfc076063",
+    "cli/cmd/debug/lsp.ts": "55ef34b51d8e889285266661a49d97699c72edd53d67813ca821d5ec19128a66",
+    "cli/cmd/debug/ripgrep.ts": "5da89216f4cdea901385beaef0b7acc5c0cc11a93ac2ccf693fe8efcaec72ea1",
+    "cli/cmd/debug/scrap.ts": "ab7101888efecaab18db16d546af586514dd67b454264f302ae381fdec3034dc",
+    "cli/cmd/debug/skill.ts": "7b52ccce6ebccf2b4fe94a0c5b577349af90925fa8038c94f59569ce3ea39d5d",
+    "cli/cmd/debug/snapshot.ts": "96bfe62cb6bd33450e1a12c335ee8d78ed2aaca508209ae94c721bb0ccc6ebff",
+    "cli/cmd/export.ts": "323c71d4d48a762dc0a28dec57590ed2b0bfc466c6ad70c56142a84879334817",
+    "cli/cmd/generate.ts": "b5c44a74da2283d0d3d45443dde5a586d53959c536d6450a66290fe632116894",
+    "cli/cmd/github.ts": "6df83d3ed724530a93ca164eb4bbb76f8e866517a9788b456251c2e13b95ef5c",
+    "cli/cmd/import.ts": "4ec50bc3818f07dd25e8700f96d71bba128d22cffd6014574a6da9dc236655e4",
+    "cli/cmd/mcp.ts": "ecb51c481826cc579d62a59bef9cae3c68076889f7e504ddc7fb7b789049bd2a",
+    "cli/cmd/models.ts": "4e63f01a7f0a4564c9b730a76256413a5d8f5d6eac292d78d0565371fc605e0b",
+    "cli/cmd/pr.ts": "8264be2b5e4d74266e52dee5d3fd89aabe6da1828984aad14cd0d18a673d503e",
+    "cli/cmd/run.ts": "92af6c7f4914748bc579ea7606eee831106d486b63b0a74b98b77a49d2a63126",
+    "cli/cmd/serve.ts": "6241b257eac8ea52b774acb5460a599bd9b1a6f2c721083f6992f70ea70c4168",
+    "cli/cmd/session.ts": "848a1c713db066bc0b20e09ab0e6aa4fab79e9f46601107fcf70f7cf8c455bbb",
+    "cli/cmd/stats.ts": "8fae0dfd99e2063006cca984606092b03b4444be42ce8bb02eca63fd63502b92",
+    "cli/cmd/tui/app.tsx": "d66cdcbf52d72541c2d50fc30cc749f48493299bee4a5b7231bebcaffb1bba03",
+    "cli/cmd/tui/attach.ts": "3cc0c5eddc995b07b6b2bb0aa3b50c952fca7e9c4d791178bfefe47b87161415",
+    "cli/cmd/tui/component/border.tsx": "8a2867b9548186004305e4947dcdaa006cdc1d8d808a9bc2c55678a043c937ed",
+    "cli/cmd/tui/component/dialog-agent.tsx": "f3fb17c09365bac484f155dbb6e58da3879e8d76c78899bbdeaa59c50e0cb3af",
+    "cli/cmd/tui/component/dialog-command.tsx": "315837f4b6e117a6f3b7ba9d28d43de1cfe2937c1f80b2b53e2beae60023345c",
+    "cli/cmd/tui/component/dialog-mcp.tsx": "34873a54548626eb240dc99cd8c6b74605eeb3d673142f42fbc8e89de9a2a64b",
+    "cli/cmd/tui/component/dialog-model.tsx": "dd54a9471a19fb704c252e6a3332ef9c60eb087966749d62e67bc76aa5c88720",
+    "cli/cmd/tui/component/dialog-provider.tsx": "bd85d3968488b1d8e8915490f143eb47492e3be41d9dc159d81459af7517824a",
+    "cli/cmd/tui/component/dialog-session-list.tsx": "ddd83ff266c3e1ef749d22cb9ef918e1379544a9ecafda8043f91a9ad201640c",
+    "cli/cmd/tui/component/dialog-session-rename.tsx": "0d585f2c4835f89a598b223417acc5785b326e3c1fbdff0a3ec91dc6bf4f7cce",
+    "cli/cmd/tui/component/dialog-stash.tsx": "d68a132ac23c8179ee6b5ea1ef2e21ec226d38d0bce47584fce75f8ee27aff3f",
+    "cli/cmd/tui/component/dialog-status.tsx": "745aff41a21418a192b997a552c65aa86b9d961b730dc635efdf6ff9c91125ad",
+    "cli/cmd/tui/component/dialog-tag.tsx": "40e39dd00e9b0d0085166ee3f1075ed9044234a1f1c61c9a1fd19e9900c11966",
+    "cli/cmd/tui/component/dialog-theme-list.tsx": "9965f6c91074cdf6b57067db75d18c5b9be72101ae38c56a7bb216c510b84567",
+    "cli/cmd/tui/component/logo.tsx": "7d6174c022c3ec86929eb394c386b3db3e5994fa1e24213abbfcbb45ead41116",
+    "cli/cmd/tui/component/prompt/autocomplete.tsx": "6cb229b4cbc1a0ffb284b074bebe72cc0db738157c66599090c025df63699dd1",
+    "cli/cmd/tui/component/prompt/frecency.tsx": "44e0d6eed667d291a6eef8d20f8670e65a14b459e6bd9eebeaae14381cc66cbe",
+    "cli/cmd/tui/component/prompt/history.tsx": "89a4d55cba34961195c30411fe9b6a2c37df13fe0cb2c416e4562bf4209f1080",
+    "cli/cmd/tui/component/prompt/index.tsx": "1c11789c7266aef18a2065cb3b04fae158386d4e8783d02d7595a2f40e93b105",
+    "cli/cmd/tui/component/prompt/stash.tsx": "5de2f8739d5c4162470ef48ccbf57d0ca11b5bb3c7b3d2f3044a9234abf53d64",
+    "cli/cmd/tui/component/textarea-keybindings.ts": "6f7650737d38e4852876f35d967e0967c1d77d4a0a7d57514cce93be1d1edd66",
+    "cli/cmd/tui/component/tips.tsx": "083af673895df8d560c4e9ea4afef71e5c060a3e99c944dd2383732f7268feb8",
+    "cli/cmd/tui/component/todo-item.tsx": "44544d5af1e4cd7debfd1e2ffdab1af284a85a8a5babbfb3cfc6e81fe0f91550",
+    "cli/cmd/tui/context/args.tsx": "ce882a3970f8ecf31731e4fb9a27c3c4e8e9d9232b4c79509766353835210dc4",
+    "cli/cmd/tui/context/directory.ts": "5ba698728357d1cc51a83baea5a683fa3800c59ffed22e46a97431c7e3346345",
+    "cli/cmd/tui/context/exit.tsx": "80d8bb0440e65804f0dc9b6cadb52df72004f1bf7d3f7f6f8f33b078550b7af1",
+    "cli/cmd/tui/context/helper.tsx": "b70a82520c9304fe03d4a1ef01b186a2fcabccd2544427e936a6731547bd950c",
+    "cli/cmd/tui/context/keybind.tsx": "7a72b7c6ebf5d2be34f30eab541d226e97488f2f3474df464822d8a2af2079c2",
+    "cli/cmd/tui/context/kv.tsx": "3905d6a31396de4913326a967e7ec1f029e64aa88f926556aabbdabe32c7bada",
+    "cli/cmd/tui/context/local.tsx": "15b835e26261f364fcb442c4e8a22248ad5ddce8eab65d4da352cf3e47b9fc4d",
+    "cli/cmd/tui/context/prompt.tsx": "ba66f137263b0987c70e644aa50be3ca89cd91295f223cca751b72ddffcb417c",
+    "cli/cmd/tui/context/route.tsx": "bc365a95014b52fd6bb96eb986938395c64e8c44814d89aedefcb2f58da3db52",
+    "cli/cmd/tui/context/sdk.tsx": "5571745dd4bc7da03d789e3ae155fcb52fd6f79fab396296154fea1233051c30",
+    "cli/cmd/tui/context/sync.tsx": "b4fa1ae292c8dbe7dd2dda8c0709cd8115b83dc9e801e5aa1de614c53c571696",
+    "cli/cmd/tui/context/theme.tsx": "d3772f3c5b4d87e7273ea2e351e92cc1f07647ab24d450b765ea07ed5b136deb",
+    "cli/cmd/tui/context/theme/aura.json": "221775b93f0b35215ae1a14b6a232251df948a2670009316eec7c2d7a28988da",
+    "cli/cmd/tui/context/theme/ayu.json": "888f9efa0227c82a8e6fcad1b7931a79254799ef0f5fda1ef7aa6a75bcfa0ce5",
+    "cli/cmd/tui/context/theme/carbonfox.json": "055079fc015b9b5e420c40f18101a5dc66160261d6f8325bba8d649b57054277",
+    "cli/cmd/tui/context/theme/catppuccin-frappe.json": "a1f4e72fb258dc6f8e5a5de746234420c26d38fe3a811cb83796a7bb77212574",
+    "cli/cmd/tui/context/theme/catppuccin-macchiato.json": "47ce8d77d0943781a19e2c6a8897b606747e6e65c1d1c8e508071d33b361b6c2",
+    "cli/cmd/tui/context/theme/catppuccin.json": "4a6a1f8f518a6f176a7f56a2d95f44b469c4bfc9607ae3ab40001e4aa133a4a2",
+    "cli/cmd/tui/context/theme/cobalt2.json": "2d6cf6a44fd7a632e677656e522464971821ae0f8d369a82fd4498358a40d84d",
+    "cli/cmd/tui/context/theme/cursor.json": "02aa27c087813abbcda9207be13a90f76d393b86e8d48b784be1310188606195",
+    "cli/cmd/tui/context/theme/dracula.json": "979164ac686712dac86a2ca26afb5bd6398987f0878bd18a36468e63093f4ed6",
+    "cli/cmd/tui/context/theme/everforest.json": "b9eff20c98308b2bccdabed2aeaf6c937a1ab8a82b5cb5bc086db728c4c450ba",
+    "cli/cmd/tui/context/theme/flexoki.json": "fff8189414391f1c54ad09049abbd2cfc96ff2b33eb7223c7d5c41cf3c89f14b",
+    "cli/cmd/tui/context/theme/github.json": "79a8d3c828d6910e6111372300fca1090b7036efec5f1be327707061914ee7ff",
+    "cli/cmd/tui/context/theme/gruvbox.json": "2142aa8c9aec45a9b5987c2398b1670f854d013004171f51fef88d8e7ba268cc",
+    "cli/cmd/tui/context/theme/kanagawa.json": "e063e1560a0ba6ef16559c8bcf481828ff7152e2c26da0b03668d1f6821eae26",
+    "cli/cmd/tui/context/theme/lucent-orng.json": "013e03478864a5821a842c7ce90bd3a7b44ed68d6185775e7ab24f68b53f61ae",
+    "cli/cmd/tui/context/theme/material.json": "afeaf44298fcf0f1cc9a736fc970380a677d8a80ba5c3541e44bd8b45fa9dc70",
+    "cli/cmd/tui/context/theme/matrix.json": "79dfd139f12f5ff225f1fa789d577be9e8b3f6dc9391e3200cd7f31339d96e36",
+    "cli/cmd/tui/context/theme/mercury.json": "cfa03a5f745636085d5b98e4d212efe31a4b3245c7b2236ee2463ffd180ee4a5",
+    "cli/cmd/tui/context/theme/monokai.json": "bc73f9d83bff8627ffeb835da6750d0342eab3a1b10bbf0db5f71dce2c1fd60e",
+    "cli/cmd/tui/context/theme/nightowl.json": "72dc979ea56a823cb3e0eb33b892f898e7fc67dc8eae3e192feebc221fb532a0",
+    "cli/cmd/tui/context/theme/nord.json": "f516a250b65ae857a372da4b298db99c015223908fb46495ced19dae8cb4bcf6",
+    "cli/cmd/tui/context/theme/one-dark.json": "5953e7011b70728382605dd1f70186e246e8abbc944781b92c10c330422f1003",
+    "cli/cmd/tui/context/theme/opencode.json": "10f0abf65cbee58205c24e09feb90ff8a999fe7dc245db3ab6840ee802ce7041",
+    "cli/cmd/tui/context/theme/orng.json": "4df779bcb6b416808ecddf1cea059082ad651abe7e9ecf5bc2ee5f32e81c3339",
+    "cli/cmd/tui/context/theme/osaka-jade.json": "9d5d75dafdec40ab4bae00b4310cf8484559f7b7f0c936ba30fbe38e85490fda",
+    "cli/cmd/tui/context/theme/palenight.json": "0abb07b04247893eae7f3dee884a7157a9d5c84792e4eae54370e3155705dd37",
+    "cli/cmd/tui/context/theme/rosepine.json": "4428060518b8bc42f020840d2c6b808550fa3100a0fc642c5b46918b0eb744a6",
+    "cli/cmd/tui/context/theme/solarized.json": "ad726d1bbf0e5bb58f031c7a563cbd7b4fb1ab98c860521c80bcd5ebeb774dc2",
+    "cli/cmd/tui/context/theme/synthwave84.json": "9382831b34be014a83d7cdb1b1035c85aab356937bc3cfbee9d0466bf1750c9f",
+    "cli/cmd/tui/context/theme/tokyonight.json": "8fb118d00f4cee764431b3de7cfba89df47d53b6913ab33b0daeeb9232e91740",
+    "cli/cmd/tui/context/theme/vercel.json": "f6187368270aac43013c37be914f54c2cec9ec70a82beb35d8e5f2cc6b37fabf",
+    "cli/cmd/tui/context/theme/vesper.json": "fb0509a2b3ddb5e2ccb1981a879dc58a1e0c80a4836477897c57d08852dfa5f1",
+    "cli/cmd/tui/context/theme/zenburn.json": "cc5991cee16829470f8db1bde85fa1ff8945dea3651db97d8a8789575a9a1928",
+    "cli/cmd/tui/event.ts": "64e4a17a70f92f2c7c83aabfe65db522feec88fefae468c0a895c61b1aaa606f",
+    "cli/cmd/tui/routes/home.tsx": "ec0b09a4ddfbeeec49b52342e4fc6f1744d311b35b8ab5b3bb058cd4d49dca84",
+    "cli/cmd/tui/routes/session/dialog-fork-from-timeline.tsx": "14fed3dbc1316e65853163dfa40d408e0abb3a0256f837deafd7050ec32dc2bb",
+    "cli/cmd/tui/routes/session/dialog-message.tsx": "61df7612f08b63004de02b07d02c7d0cb1768dd105e28452262aa35ca74eaebc",
+    "cli/cmd/tui/routes/session/dialog-subagent.tsx": "a6c01d87e6ba5eeb45b9ea3ac879b952b468788f30df2817384e3db162dc4248",
+    "cli/cmd/tui/routes/session/dialog-timeline.tsx": "d9183ad659d0f8671ce25ddf5331e3c58806467369b9d0bad131908254381d7f",
+    "cli/cmd/tui/routes/session/footer.tsx": "0f5e2fb3820e2fcb117e409762d18da77cbada50579784bb0c34705ad6431eae",
+    "cli/cmd/tui/routes/session/header.tsx": "aafb32518bf6ee27c019f407607ef4425cf63029d15ef3520fc4300736c7c99a",
+    "cli/cmd/tui/routes/session/index.tsx": "17e30a90d43b9f39b4f0b2d3d2b55915cc8c56a63ee629a127c9992d6cff4325",
+    "cli/cmd/tui/routes/session/permission.tsx": "1f1c074dc4d034ebc5a3e045999fd2c776a319a2f76ed7945f2a451a8f2a05ae",
+    "cli/cmd/tui/routes/session/question.tsx": "497ce10d6ddd316ea25262a301a7357d9f8fd3d6c51ef59f7bda0fde8cfa2e7a",
+    "cli/cmd/tui/routes/session/sidebar.tsx": "69be394e9e6cb92f59c7735db712d787f0dfdd7eeb6aebc7b80912465c8afa70",
+    "cli/cmd/tui/thread.ts": "9751e119fb9bffcaee2047db67a8671fbfed56e301ffad6910a3d622e9e02556",
+    "cli/cmd/tui/ui/dialog-alert.tsx": "229f8f1aa6d4bb4eb58a6ed8984013ce7a7ac3270174e16df185e2ec419b2d44",
+    "cli/cmd/tui/ui/dialog-confirm.tsx": "697b6df33aef34c62dd84a940b7feca62db26020e2f4b3b5622258646927aa63",
+    "cli/cmd/tui/ui/dialog-export-options.tsx": "4c6e670539641607beef749d0a34fffbb69bb9c2e82817b9cf9107fb61ceaed5",
+    "cli/cmd/tui/ui/dialog-help.tsx": "e2210c0c0c4cfead04eb510eb046f3f2b1b8f2af6cf62fdbc56b2a85ee954d89",
+    "cli/cmd/tui/ui/dialog-prompt.tsx": "dbc10501542c4592ada918b9f08c9a6aacbf19ef27316a1fa30467412ea05890",
+    "cli/cmd/tui/ui/dialog-select.tsx": "e2580d0485ae66114848a8f7a2f7e02a9b1e2cb2dc08902c5e2ea3525bd697af",
+    "cli/cmd/tui/ui/dialog.tsx": "929078f85d52410d1bd7ead05a18a3eaf56fd09f215cb4eaa42899d13cdbb8e3",
+    "cli/cmd/tui/ui/link.tsx": "d07aaf51192b33fad15f129baed39889edfa969ed0bfd15d2028b2014035964c",
+    "cli/cmd/tui/ui/spinner.ts": "fc38b4ea7cfc4c38fe338a2aac9e4a8bae49f4c41335fca1b5298953f4d66992",
+    "cli/cmd/tui/ui/toast.tsx": "b1c3efab4b684a10e2702f8383208e697db0b6eaed863e39f4389c8d4495af75",
+    "cli/cmd/tui/util/clipboard.ts": "a03dce05034e4e5abc2392bb46cad7e53fa60441a7919f30981f55f301ccced0",
+    "cli/cmd/tui/util/editor.ts": "6bf720a3d4be585045559bd3f7e7a18c409b579c23928cff8605d8cfbbd03352",
+    "cli/cmd/tui/util/signal.ts": "7cfb6ca73dc42a3e6b107ab148b4f08bf6061bd2c685ece8f4f5653373e65862",
+    "cli/cmd/tui/util/terminal.ts": "7fb69c60e6f62d5126b1c8af2ebd435bdbd99a24c426c6edf7fdce9f1e1d9eb4",
+    "cli/cmd/tui/util/transcript.ts": "93afcea8a06588709d65c2fc70804d76ab60ca5073607d79c28154fdaaeb25bf",
+    "cli/cmd/tui/worker.ts": "eebd4345523617fb63495316132e0a0f52026a6518fc2514b822922190dac92d",
+    "cli/cmd/uninstall.ts": "95cb3e087523b99930cb820ddbeb18d0b3a4d9ded957e4b2654ebb1d0f365f13",
+    "cli/cmd/upgrade.ts": "65cb19d4ef05039c56dd7527525f480b2e40f29c8216f338d7d0e5015bc0d13b",
+    "cli/cmd/web.ts": "c1214c50d26be52b3fbd7e80843bd69fda9270f157183a65ce2ade1473df5e87",
+    "cli/error.ts": "e609a56455080e4d1fea934774cf00c40eeee70f6690ae4878b3c8e49e830f1d",
+    "cli/network.ts": "b08cc33a0010ed60a7d1b244a076bef0867ca28b159d96426115d0bec5806115",
+    "cli/ui.ts": "1f1efee92f529104f0b6857ed412398494d51f3bc24e6e87eda2caee8b4d2b72",
+    "cli/upgrade.ts": "e723e462381301504b04563abd87556c4837261f877064de1bdcff22b383e8d5",
+    "command/README.md": "5c21bb5972c2df54f9e455fd4afa01ee4dc04e38247271161ab4f51513f49334",
+    "command/index.ts": "e86831d357726220c5cb6d3246b668ca4183c009cb554338de803b8d70ea09c0",
+    "command/template/initialize.txt": "04e2678802fdc4b172f919d0e97e0b10d12e18da0e9f860e779885ffcaf96b9c",
+    "command/template/review.txt": "f79733e7de0008fc99f7228a3b71b95ebe3256922383d3210a8100be5d3f5edb",
+    "config/README.md": "d410a16c5c59e7a2249575608cc8a14706faabd8305e8c2b000ea9ac7a3d1696",
+    "config/config.ts": "05739afae4e474a3c6671ac966385dbc87bdbc3bccff0128f3c2d44a2a14931d",
+    "config/markdown.ts": "83c8f7ecbd0cc42c628bb1dbb3c20c42f1f4242cb5ad7ccdad13619cdd69ae0c",
+    "env/README.md": "1670872b8847acf5ea1b9687161e0d69437b2d2d1c572087111a0a7952006a3b",
+    "env/index.ts": "87c35385b727630778ada45b86e07901fb0a7f159d0ba81e4a5e070babfd6fe9",
+    "file/README.md": "b8349ca898e2ee23c088a040ab51b9f7c6477277967759f530e6467d2ad7fa14",
+    "file/ignore.ts": "7eb34ce3fd401e02f7c6d163769a6010b3979d5e440127fa95215c519c4768fc",
+    "file/index.ts": "377bef5ba64927eaca01bdafed8b56398f1c73e59b1e586a236f79a183fd9d29",
+    "file/ripgrep.ts": "0b0f561b51059920302381fe0c7725e95b1dfc0e6952748c51e75c957354790e",
+    "file/time.ts": "34ab2b87b3f3771c3aebc6b7f2afbeebdbca7b26282b492324a44d4deb6ff821",
+    "file/watcher.ts": "f717182834d5e205c7a964edd07102c5c2d623faad55a15d67eb004f0402a960",
+    "flag/README.md": "4a5e3056414118d60290e349bea3cba9b529f4e96aa3ca3b14b415952c945be4",
+    "flag/flag.ts": "937601e1ceb270e5615ca90bd405112e05df52862b0a017bce3309278ea72898",
+    "format/README.md": "1833f765eba7791dbf00b9442f909be169be627086503388b287113d26b4009f",
+    "format/formatter.ts": "23ae5daaad287f0439ece57ce0f34223bddeed230c8f28721b8cd7dcb29989b2",
+    "format/index.ts": "aa5bdf6bbef6d0885e284ac5c655437b3d64116f8a390b7d2ab3a33d88e5876a",
+    "global/README.md": "b92dc258e559bc92a927e9931382bb3c1621483eb9c854be0b01d87ce3bcc712",
+    "global/index.ts": "c5d7496a3c9c70ad6d50fb6c6e00f0c3f3a99229536bcb5872ec2237e6248013",
+    "id/README.md": "c538d268e2bfcb1983d38d5e42c2edad48a86853ab6eb7431b97662a617e9838",
+    "id/id.ts": "234fe26bc9a0a3e7463b5d3551579a8197b7ad94a0b34d7c2c1a042d93642015",
+    "ide/README.md": "d70ce28df30c177238b789261ea965ab2c605f5a71762167a976cf060e3741da",
+    "ide/index.ts": "dd952dd9f8a98590b20a59ac97169cbdf46d0ed3afdab536bae7a7beb97359d4",
+    "index.ts": "f6cbb538e29458ae1aca8003baf955ac45dd0a4609850e8551259896f909c803",
+    "installation/README.md": "6c79edd0a2da95d46d62906cd61602ef87bac8871a71efc69a5097cc4672f36a",
+    "installation/index.ts": "c75b72d2c2853e4c6a8ccb719df57fbedc1152a647a898bab60a75e680a13448",
+    "lsp/README.md": "e8b0b95f97246d224a9b3b25d578728268ba3a641dfaa16b4cad87b2c41ea73e",
+    "lsp/client.ts": "52d3e093f71918a3eea2aa84e65e874e7fc334f34f8cafb0c4dc72897fdff9f1",
+    "lsp/index.ts": "26c3c03f976ec4073037ec56aaa0a9941257037312c7bc967f722e3d5a77e35a",
+    "lsp/language.ts": "a6c64d8697bb45bd292c2152d2103025577a617ba10e4152d835cf9018016d8e",
+    "lsp/server.ts": "9eccba988490551e109c355aed5a3cbe27bb9126f944f006a2d47cb7c1937d69",
+    "mcp/README.md": "330ff65c92537f9d3bab908423acd49191431e2084f7e1eaa850c1b56b68ed19",
+    "mcp/auth.ts": "27325fea4b8da3b7d257e5295719bf54f096856390948e4140297fb5ac3ec718",
+    "mcp/index.ts": "5dbc1a147d2c6c2fb75b9e3d8fe499410b2ed4d7546b858fda6964f5ccaa640f",
+    "mcp/oauth-callback.ts": "7c1726182acdb4e8f3329f7e1431453c74971e5737da6ec0dc0943dc2c04d4ab",
+    "mcp/oauth-provider.ts": "ded61189e3f0061e04388c75fa4bd8b9045b7a3993ca1326946808504a0d26b1",
+    "patch/README.md": "8eae934c3a7773d659182c908f1f7174a464d43e1d9a6b0165c29075c24c4c49",
+    "patch/index.ts": "a3ed0a1de76f10289a3be52b2f0164305ed21fdd91330d6523b01ffae4650a93",
+    "permission/README.md": "d5be6c57187e09c6732498fb5bf43b73e32711e783006e76412a2c3896425064",
+    "permission/arity.ts": "50e0d37cad2143ab0418530c34f9c422d5e2cee80f6f6e1a341e06e3bd5926d2",
+    "permission/index.ts": "db629ccb22df6391628cdd895f5f2c8fead7bcefe30844acaec98f1f633f893c",
+    "permission/next.ts": "b85fe4047812976b8eba8f964813168f7ec967dad91ec3cc41a3d49479def2ec",
+    "plugin/README.md": "e168d72f6bba41d434bd5c8f4b84bf9fe51e6a7c27074dbf4bcb341e3ff53096",
+    "plugin/codex.ts": "d89cff187996279e7287f0c7d55246468be7fd05f7fdb18b51f50a94ac0af00b",
+    "plugin/copilot.ts": "9e53bfb86abbc000339335b29f981b07247fb2b52c1fc158cef8a6eda58688b7",
+    "plugin/index.ts": "715f3090ce765c7d66dfb0dd2d495f412c854af1794e7da716d489536d2e1311",
+    "project/README.md": "d9635ba2aa2805c84a2c95c71a4e55b87c4e951d81c95929aed47e006d21633a",
+    "project/bootstrap.ts": "5e4b1cdd5bf68d1ca333fb010ccf3313f5efd6a41fee469c272e75c5a7ba746e",
+    "project/instance.ts": "1ac68a3c902b439caaa1fc3f0b1108625923dcc900b38b457951d919518e2633",
+    "project/project.ts": "fd2fd0517009908cc23cb3113df539979f4eaa30e6638d203e911575b706ee19",
+    "project/state.ts": "00cdf7c09128d535a5280dcb0983f3e2e73fd2a3637b98cf1053d0aecfb38ef8",
+    "project/vcs.ts": "015dd702f4eb7d180483df1f0c6b47a673ff7dd67f34e452468759fbdef62e96",
+    "provider/README.md": "964a7c228fef2be491645d4489e5a92d3dc1cedec7b7fb96182155102dcabfbb",
+    "provider/auth.ts": "8667a7fbc2ed4a8f7a1a98630b541118a4dd67578db0824b81f947b8f7ba42c5",
+    "provider/models.ts": "b658833a69479eacf1f3cd03c2540025303dde5fab2564de4464910120a3eb09",
+    "provider/provider.ts": "2f41342ee0a841cc2540c440d6d8458d891ae7b59d51d1f7f349d3debdeb97fb",
+    "provider/sdk/openai-compatible/src/README.md": "8cab8b89b345c8c3aad9d9248c34bc4186d40e706d23d83fa717d793f49b3464",
+    "provider/sdk/openai-compatible/src/index.ts": "35371ef7e1bc7b2730240b38f938b306d899a1fd729757f2cd0933a14edd4042",
+    "provider/sdk/openai-compatible/src/openai-compatible-provider.ts": "e553ae1e70f3086d0176bf5ee2cf0fe779fc2c9d46b71c8e07946067a79cd390",
+    "provider/sdk/openai-compatible/src/responses/convert-to-openai-responses-input.ts": "34e21c609524433b63890aad14da4732776e2b7f016e71e8fae418012066178b",
+    "provider/sdk/openai-compatible/src/responses/map-openai-responses-finish-reason.ts": "e6b60089109fb081c70f24b59a9df2a4ecccc7356207720a75b45fdf30f3e8cf",
+    "provider/sdk/openai-compatible/src/responses/openai-config.ts": "506ac5c4aad1bee0f6a1c2899fced72608b5564658bfcb01899012c51de23468",
+    "provider/sdk/openai-compatible/src/responses/openai-error.ts": "a2f66636d4e6ad066910c560337df0b0edb13158b09d48cdba537c44389a6a8b",
+    "provider/sdk/openai-compatible/src/responses/openai-responses-api-types.ts": "dcb750ad4871ac7d4847f84aedfca0728f10c0fc4ca5205a1169ef69d5ec336d",
+    "provider/sdk/openai-compatible/src/responses/openai-responses-language-model.ts": "ef9b1abae903bb9f917d9a6f35f5ea4830957251139d371b019703dcc4ade4f9",
+    "provider/sdk/openai-compatible/src/responses/openai-responses-prepare-tools.ts": "7696bab406ea9a9de91967eb12e13c3f9a1da31152248e8795accc6927e13c09",
+    "provider/sdk/openai-compatible/src/responses/openai-responses-settings.ts": "aded196f697fad49dc0e892cee615b17cd7277f8a120dcacd85e3ae37230eabd",
+    "provider/sdk/openai-compatible/src/responses/tool/code-interpreter.ts": "fa15513918d754322c35b0662375ee8e86f7ef9b58b40ea909f0b13fd5f432c5",
+    "provider/sdk/openai-compatible/src/responses/tool/file-search.ts": "4857c813d56f0b3a7283b3454d3119b8edd0d79c36001fa490f57f3320a51080",
+    "provider/sdk/openai-compatible/src/responses/tool/image-generation.ts": "5bb8a36c5b02306120be1ef2913e0e0b0fae7fd151f0eb644e754210eb1d9db2",
+    "provider/sdk/openai-compatible/src/responses/tool/local-shell.ts": "7fb8c166bed05093a1ded49680bff8560e3eae493bc2f62c4c41cbb9f38e1e16",
+    "provider/sdk/openai-compatible/src/responses/tool/web-search-preview.ts": "676c9ee68d34c27c8ca2b27f01be68467dd0f22d46675a043a10c323de9ea72a",
+    "provider/sdk/openai-compatible/src/responses/tool/web-search.ts": "a531167e91199d42ee9797ef90b99bea4a41ed27c43aeb366ac835b0147d506d",
+    "provider/transform.ts": "c539aa2397141e82643028a7409b3d0f596917815295f0c53c8f90aa728724b0",
+    "pty/README.md": "f81d4ed29e33921f807db2d9b93b3a915ccdf1004012beccef6c82a9404bd053",
+    "pty/index.ts": "f380add3e01f39c962b01af143f9e35b74ef0570bb10a3c47fc90c1b3412b61d",
+    "question/README.md": "560fe829cf32cb173d321adceb1162527caf313c3faf16f2320f13f2dc424a73",
+    "question/index.ts": "4715572e29db80359ea271f5215fde0be05b5d423e4f253a8ef199ee56d1ee68",
+    "scheduler/README.md": "968878ebca98311f86ea85d582e36c31a9472f83f96f6385a50770c3b178a7c9",
+    "scheduler/index.ts": "892440ccd67b3ce959c7f8f03c595aea334555c5f9557bf1dbded8a3173a2ad2",
+    "server/README.md": "670805be37b703d3f05e7de3527c6227e1a1e1636df9afed8f26fb98ff1bb3d2",
+    "server/error.ts": "65ad39b4487f067781e45a6fa942db847c00601c3ab1a06f40d1a71837063889",
+    "server/event.ts": "2d34fda4e7cd7fcef4fceb9421062d7e5ad4451df36b3d24667466f9385f65e3",
+    "server/mdns.ts": "48d044ffc558291e9e70838859a127a1d4303543126e19f4d86a3f84d6154b59",
+    "server/routes/config.ts": "1559c140fd302a408081d89328f6b3592e3ecb5fc969799f37298d884954467e",
+    "server/routes/experimental.ts": "2093600bb153ae590bec098e82937860b04d4fbf92e83b9ac3c861635079acc7",
+    "server/routes/file.ts": "c2c50ec64e397e0084e34a397bbb94afa8c3e8a3944c8059bd66988605548d22",
+    "server/routes/global.ts": "cc7ef1c6d8520c37221d15b11b70b416ddbbf02747f35e504e6f52cd0ccd3a22",
+    "server/routes/mcp.ts": "0802f48b42ef3da66b605cc084a6d78f16bdcebe0f63665a6699b3a22124719e",
+    "server/routes/permission.ts": "fa7fb438529543c1af1a7ef0d761e16cace4f41bebbf1dd78203f4381e451f62",
+    "server/routes/project.ts": "76961c4033dbb1c0efba8b93055c1aadce223883911e71f26f3e5682339dcb81",
+    "server/routes/provider.ts": "83fd4dc4adc9e47d3c2dd78ae7863ce10cc24f69245c77937d53892fca19027c",
+    "server/routes/pty.ts": "c6720f822ff5a04f70bf1a0d35c28edd9b3a0ac59b490e3f235fea1f0f9cd335",
+    "server/routes/question.ts": "af4674ac18a9e5acf2a5093d74be9ad0931171b7f4f410e1771968a7b7b55e18",
+    "server/routes/session.ts": "fc6926119842e0d181ccbffa71f0a033ce88e6bc9e8baf158841647e0eeda3c8",
+    "server/routes/tui.ts": "5bfee84887d5293d864f12a935fb3fe4a4e44a8b43bda0c60e1a4f5e800cbe19",
+    "server/server.ts": "9e1ca4239317e607cf2566a71821553a1cccc4b416a839cf89a4538a120756fe",
+    "session/README.md": "c6b8b7c72134f6a852a02d4aabf6b6471d3bedac3977ad2057fc38e928be7666",
+    "session/compaction.ts": "b933f5ebd4fc37bcf5808ef3b4d7573ef076e9d67db6bc66179c50ef6de46e0f",
+    "session/index.ts": "fc7c0012ebbcbfd4bb9c6409758fa1ac63d27ba0321a2112fe86bd93f612ee93",
+    "session/instruction.ts": "8828dccb5e2cc52e6d14721ef983d16231b85b5c059f43b1c30f68767ce076f2",
+    "session/llm.ts": "34a1209fbb1a9d1b4766c5882cf5c4215474539e71f211ed2ad48d4e646856d7",
+    "session/message-v2.ts": "cd062df087b140e0d6eb07f29a189f6d3a6ab6a02993b64e7dcb460fb2cdb034",
+    "session/message.ts": "c1932d309d054cc470325c6bac04754775990dc876fda1c7dc59c45e0790969e",
+    "session/processor.ts": "39b940a0a691ea84c806691f394d9ea1f656d355a80182d9c333e1e3d68760fd",
+    "session/prompt.ts": "6fc17ea6adc513f82dc95fee66aeeb6205eb39211c4aa7382c2843b76f8d7e37",
+    "session/prompt/anthropic-20250930.txt": "118effd99a2e36518af61337c5b31d20570c8816d65d9b04562d905ee186ada8",
+    "session/prompt/anthropic.txt": "ea3a641c302a840fb8eb70485c420300ad2d1b24d03867131a9141b723875f91",
+    "session/prompt/beast.txt": "f375b4c013cdd8e549591cb7a935b9dd06c835148acfb05fbf463552802bfa3f",
+    "session/prompt/build-switch.txt": "5e3db616a685a3dfaaf95fb86ae6e2acfbdf520bda60f7b27f727d2a88ba8a25",
+    "session/prompt/codex_header.txt": "51b6909180296e7bff40be6d41e567c247b6f1cf43997d6c3b96f4351ab6f62c",
+    "session/prompt/copilot-gpt-5.txt": "61352b83ce47d5c35efe0db9902e218f4f2c8310b1957d7e9291135ae7df38cb",
+    "session/prompt/gemini.txt": "921750803b0314b88b8adc996e2afcf1a61fd7d9dd6dfcf812baeadac1468cf3",
+    "session/prompt/max-steps.txt": "a22542c356f74bfe3f8edc3f2251f6d5b3ee2e21746040eb602fa57283397404",
+    "session/prompt/plan-reminder-anthropic.txt": "8c4517ba847f753b2e25f7056ddc393f6728074fa6444d4070d121e75b1f91b5",
+    "session/prompt/plan.txt": "455db97e0d21e8097c2afb539d167b4b2483e99b585dbc4fff23cafd4a3029b8",
+    "session/prompt/qwen.txt": "dba14c96ffc6a7d4c69b0b17b5d1fe0237973cc2f346c507cbb25939f80106cc",
+    "session/retry.ts": "4610ff378841409b6c5c87d717e7c0a6e9559ceff17456f64217ba5cc1559e4c",
+    "session/revert.ts": "bc5982d06422f493f3cfea799161db593ac7682d4b68e2c7e6b376c72ce0fe44",
+    "session/status.ts": "aeeda54c0133469c8b7ab42c541798e0d871714e38b6d4af8ec83ccaab26de12",
+    "session/summary.ts": "43958339067b3c6007c302020d275709468bc7f051ea55b416e7c844eee71714",
+    "session/system.ts": "d5b1ac2e14e4085c4cbc93c5d2c186335f40fc93a6e94ac7662d0888cdeb9125",
+    "session/todo.ts": "0f1973c48d4525887b5abc6b086128b89c142cac3ad91b66b4e4151acb031b8c",
+    "share/README.md": "2dff3b35030a3839e18df3f0af504d83ca996015b47a281913e9790eef2d24e0",
+    "share/share-next.ts": "56206f3390c3dfd90976b648d2d5c8364c849c7c9db8300f38dfe51594e32013",
+    "share/share.ts": "1bafaca616c578dfc28cf6a71f35df4f60518b198cd3afee5c5ceb474f725916",
+    "shell/README.md": "bb027cc3cebcf0dcb576a2e80b179625883cf76b6d8e4aecd78e0382026b1835",
+    "shell/shell.ts": "e02a82303503462607830a2f00b6bdd0f1284dac7caa0c46f1da78b990b8b51f",
+    "skill/README.md": "3204b590412b65e043cdd8839a68b5cdec57a39e85de5aa96922e4f6674f5d1b",
+    "skill/index.ts": "e64c2941ec4f68321f5fc6ef1bde24122940b356f909a7ea9edadce466794df7",
+    "skill/skill.ts": "b6431ab0c66821b626599cde03be5ae4a42fd1251b17acd079e8b44fc641d362",
+    "snapshot/README.md": "0942e6147506c6bc3f8e1e84f87f7fbabfdec05f04ad301a8e7439deeaeca154",
+    "snapshot/index.ts": "d9cebeb274ea1011f5065b1dd4c378decb75dd3f1239cef6b7a2b65fff0783ff",
+    "storage/README.md": "56e1185491296dfb017c4c4869c4186b61496001289fd798b2ec17c50790f302",
+    "storage/storage.ts": "6f52c0fa14996a27f706a9871a44d820b93fc6fe644c455ddd210ac6011665ba",
+    "tool/README.md": "02eb80325c9361df851e4b0cddd7748934fcb5e8fd14d17c1ff9a962758abbfb",
+    "tool/apply_patch.ts": "f1a553e0084e9b054575a8f8917625b9c9a8735a3b915b2729f2df04c0fae475",
+    "tool/apply_patch.txt": "2e88f3a8fb30723c4fd6a084ef20716dec6b6ea66aa943dde675e81c5cb1cc4e",
+    "tool/bash.ts": "c34fcf1da331261b5bedd67ef32e62876cea3cabd7773282962a9970cf3efaeb",
+    "tool/bash.txt": "b3275a9c8f6d3a96ab825d6d1d531ebaf12914cce016dbecb669d4652ec60268",
+    "tool/batch.ts": "9e3d24438383a145def2c15f1036a22cb7d12cb2341de0bbffb9e2ec72651e11",
+    "tool/batch.txt": "983f4cb2cfb7e29492fbaf0b83191b717a49b23ae4adf3e71f6414f8383379c1",
+    "tool/codesearch.ts": "b87fe0b3c34e401d8b5b835e3e1b3fca452255165a750a1a6b1778c0950473f7",
+    "tool/codesearch.txt": "6a8285645a7f974fcc258778c189e216112fda83f22532ac79d5a4a4c5a9b163",
+    "tool/edit.ts": "55ed954ccc83e40ab5974dd2f9320eb5d826905eba93852973c7da65b00bc396",
+    "tool/edit.txt": "5b07bdfe2838ef94c8c91be6419f2d9d3feb8395b5ae5bd87ed45076ce0aa27a",
+    "tool/external-directory.ts": "f4ea534d7319968f1998823adb42a242ef3463737af4e1f1e38e40ff236977a7",
+    "tool/glob.ts": "bf313771b7687d048a4f302388a42556f02769a0e9c6205be305208628020432",
+    "tool/glob.txt": "fa00d49dc2641cc519062c126f535d24a8b97afbe1c4226337da5d113df4314e",
+    "tool/grep.ts": "63efde9b7cef11b7dfe59eb7dd819d02c559d28dd2bc3eced00501cb4b30f7fd",
+    "tool/grep.txt": "624ded5743a8bef8305305e70abfaf8922abb182676a23937ff906b712f98694",
+    "tool/invalid.ts": "240420596dd0dc2394716b345ff7a3247ae26d47ee802e0a62024501f82f78c6",
+    "tool/ls.ts": "fa02de91f4b6988c8ee535b24b5e01dacf590055890d1bf6288fe0725a65f5bf",
+    "tool/ls.txt": "fd238764e383e913ab42a35ce3443662330344447626f29ad14c792da11cf20b",
+    "tool/lsp.ts": "9d6fa96e9b8fb6e3fb9c1e0e961a9665529893ce0a78423b0bdbc9e25351ebcf",
+    "tool/lsp.txt": "16e26dade37bfd45ec840c10028d9cb22de94a698a92ba8e6273c26fca8c6e7d",
+    "tool/multiedit.ts": "d4344c6289e930bc67af1b0432e95818a8201c3ae5a9338e25f1a914b7355510",
+    "tool/multiedit.txt": "496bd25dab5fb510f7fbbe51e7ac8317514d4c22363495787037722107ed2a16",
+    "tool/plan-enter.txt": "c03e1829d0e049c3c02ea4a04b9cad414194d75953dce9dc2167e3f2afc1abcb",
+    "tool/plan-exit.txt": "00dba1a429590e46c1975bade1963eac331b5edd3610b680edd15ef124ff2c43",
+    "tool/plan.ts": "a7d22ce354a3cc76daa8488960c81952f8d8c386b81c650e3dbbe97fb5fdaa1c",
+    "tool/question.ts": "ec27f50d2e17b38d8c8b593ec1d919386776506e8cf9929062de570915520f5b",
+    "tool/question.txt": "c0a5776acd585b62292c16839a5486b8b69e176b2d7da0cf206c82fcbd929584",
+    "tool/read.ts": "4a3cc7611c470cde5fecba7c0dde3d69f5a36ba9bd86214e53a25c38bf612936",
+    "tool/read.txt": "60606f7974607682df34295661b55a51da2c079f13972db4d301b260ea15d0da",
+    "tool/registry.ts": "f68f0a63b4d9cd65b5ee9549fdd06aa28a3f2f78c85c83b27f32bb17eb0c14e6",
+    "tool/skill.ts": "30ef5baa29c39e549176df16899f8281663fc030da709f78993c0237e49656d5",
+    "tool/task.ts": "483141ba24d60d6d1813028662729258e57797f74b1d753f3cafaf0b55d2e0d7",
+    "tool/task.txt": "e368d71ae4d60fe920907a049cfe6ba1aea659d50dd751faee1d72f78077f2bf",
+    "tool/todo.ts": "81cae911c82eef2bf3de46c5967532ad7a7f10df8bdc3e0d6b5c644d097d409f",
+    "tool/todoread.txt": "4b14b33cfe94de77a505ddb374a17f9bf4fd6ad1ef14c2b88118f7c910f6927a",
+    "tool/todowrite.txt": "b9b120a1a2f41dc74865d696619100e52e1540c3fcd8241e6cc128ecff1ab127",
+    "tool/tool.ts": "1d13accaf24a92c0d5d0fe7767414d608aa78006d4f49774e4c03cc8a69f6177",
+    "tool/truncation.ts": "853755c6a87d8b04d8c2e83d3d5cf120ca3ec987e7211d465af16db2f596fc4e",
+    "tool/webfetch.ts": "5d4e6e2392f9e0decd22c135cd05fa4bdec23c2e176534a858fb569e60b11a5d",
+    "tool/webfetch.txt": "0da3ec7c3f6bc47706553c1c522dacb2042d66a4c2bf09368e43ce4a72f3b7dc",
+    "tool/websearch.ts": "b5bd4402d67bfcff1c490701e692625349555d9776bf9a47c2e96fd365380c1e",
+    "tool/websearch.txt": "7ed7633bfd8e2a95e8eee41f52e2a8f1e66b1dfc5d109839f7b7bf7331ee529c",
+    "tool/write.ts": "4f9d59cdee64ad1a90edeef2f17f389b21245f186f9e0a7da4b59ef14154cc70",
+    "tool/write.txt": "8b7197b6e3a8ec1d129eeb6b82608e4cab759bfcc60ba890ecf36322a6e45180",
+    "util/README.md": "e571c841c5f29c4420fe116438c139e757f81b767dd2cfea6cf1d2c8446fa22f",
+    "util/archive.ts": "d54d3d4d1d5f04fe227501a0319b1f889fc581e84bf514d1cf563b90f12a0655",
+    "util/color.ts": "006579dc84502165e8ca9b0ba784dd3729eb269343621c2195dcecbeec497054",
+    "util/context.ts": "a3158f4cc2573234277aab0d3bea8a137381743f373572ca7887c6b2372e2a04",
+    "util/defer.ts": "b6d6bf11dc6527b075d56b93a5304b99a1f5bebd08bb35ff380f2058155c409e",
+    "util/eventloop.ts": "413b22c78fe9d69dcb7f39df236748bc80048ee22487a4412c6aedf7a02d6ef5",
+    "util/filesystem.ts": "294738bb282a658acb8737db7c1393f078cb8ca709095b2e89a88c3e3c800192",
+    "util/fn.ts": "b444becd1c4d6bbd6ee9a105cc421f4d28038b6bb95625e926f5c95945e741d1",
+    "util/format.ts": "58171f5b38b1f3e53690386e1a1a202a09d759bff1bea0527788afe16b69cd77",
+    "util/iife.ts": "213cf282a7b20659d8e5f789feca71a0d0ac94d05426d4651d201a052552bbbc",
+    "util/keybind.ts": "b66cd21e7835635aba1ae40cc80917e7d1b6a2c7a50b2d7b590de43d1eadb9b8",
+    "util/lazy.ts": "0cd32e537e46608ce14e71ef89fc39339b5d5cce3107302e42360708f730ef9a",
+    "util/locale.ts": "3aa7acf028d5dde9766cebb271d912b382650c8e00f1098f701306cc33b507ae",
+    "util/lock.ts": "8e17f8dfa756b17677e0a40f22e09709d3e11d2bf93218c006e71821fd0557b5",
+    "util/log.ts": "20d2f8fa3280590cd9b314fae3fce2ad0a1704814f9c16fa68bd16bfead511e4",
+    "util/queue.ts": "a8502d0cadc4baf3e09dcc0bd9e8dc8ee16ef17c700e780b36fe80c010457a67",
+    "util/rpc.ts": "37a604124065fb3f69dced82b090ed3f19f0ecf0d6082d6082b1581220d8b8b9",
+    "util/scrap.ts": "3c49526d7e91289216150b5bf5ee261918026db3c787f0b3113dda8f4ba6ccf2",
+    "util/signal.ts": "0810fa544f4191a6a08b600dfdf1d4366f0f0eb45e84d44e56728faf80e36f0b",
+    "util/timeout.ts": "1b12f872cb24c5c42d68051deb9f581464e216ca9d980cbf470c5a5472e2de9b",
+    "util/token.ts": "6754dc54833532266da6159e2f639c81df2bf4b6bd1336c6ffc514b191b383fc",
+    "util/wildcard.ts": "fea125181f332d0983ea91fc31c1e0b44c496a89ff0825316da7e636b2b2170f",
+    "worktree/README.md": "ee7abd7bbb81c6ea4a56142133e3ff646939a3e73c0a9c4f85d4a162a00fd316",
+    "worktree/index.ts": "b7e8341a472f6602184298843afd6e30d003a4353b468295d4c75d583bb0d95c"
+  },
+  "archive_sha256": "2ae5f573ee2766b9edece48b3736e1f820382f1d4fb345d48b880380bbacfd5f",
+  "editorial_files": {
+    "docs/opencode-source/acp.md": "cc0eea5d9abd98fe47ab283081d63dfd59ae4f5de3ed1dd89318b3e7f15d19fc",
+    "docs/opencode-source/agent.md": "675ef54175d48846db178606160be164d49f69cecfc155c67963d35fe5efb5e9",
+    "docs/opencode-source/ai-runtime.md": "9830d92b04484e26ab9facce6a56e25eaebfdad5c13ad6cc022537a45ba828a9",
+    "docs/opencode-source/architecture.md": "4767c6b83076d53499e49852b7d470a095583f07c01ebc2a794210b9266419c6",
+    "docs/opencode-source/auth.md": "ddf2fc1b2e8697be30511314f4f7b243abd2ee5f7b2d1bcf1ba8c252583adbe8",
+    "docs/opencode-source/bun.md": "c7bae2f8c128e52a86561d12d6b1bcc1a8e85d2faa6d172b9de75792d2120664",
+    "docs/opencode-source/bus.md": "97292b5e301a24044921c39da540027cb4be49a028f8f11feefd78e3316a69bd",
+    "docs/opencode-source/cli.md": "477a077da4dd79b40bb457161fc58b23ff60b26dee71b2609db80c8c65c80416",
+    "docs/opencode-source/codemode.md": "f282c35d167988404600fdb20bd4df23059730518bc2d94c2df2d7f5a2bb49dc",
+    "docs/opencode-source/command.md": "b08dba5d9b62fe4e3fb57b2db87b1fc5dd21378776ee88b7c780b2a0d376bab3",
+    "docs/opencode-source/config.md": "18a7f1b37f82f2e300a0916cdd38b3a954f01fa054454f2520a7cacfd2a8a0ef",
+    "docs/opencode-source/effect-runtime.md": "1425d845c16cde6044fa9dd0d3f8732598b918c2ba38872bcbccef9b91f3bd3f",
+    "docs/opencode-source/env.md": "991058956f97d4d143323a4d5629b2f4eb82450f2e9b6729c0bfe1985a092214",
+    "docs/opencode-source/file.md": "fc1c3bb7fb36e672e125fcfe72b6fb8e8c20e3910116a4c5bdd2cc1bccf1d85a",
+    "docs/opencode-source/flag.md": "b4799774d42d6b32514b13a3e91adb1a3510450040e583c18b551fc23dbba507",
+    "docs/opencode-source/format.md": "54bee2f4b2cdaf2194e41e80d828213324d97aa59b4a1f5e40ec573396ad77a6",
+    "docs/opencode-source/global.md": "fe243e2e06d380cdfe681cbbdec6f2f2575e07ff9053900aefa40994b1079510",
+    "docs/opencode-source/id.md": "cf22cb39aaa6a89729f038291b0d9907065400831617094a46e2c97a15379c32",
+    "docs/opencode-source/ide.md": "4b52de34f9bc2a501cf9f17e42f1ae6a85bec3c5c44068a03b259cc814c01423",
+    "docs/opencode-source/installation.md": "dab112da79e054764c53e40be02f61ce26dc03af48ce2867181ddd9c0fd20168",
+    "docs/opencode-source/lsp.md": "e6a16159deaaeba0038e37a3d66d70ae4cc5560a872eda6178750e2eaea42e03",
+    "docs/opencode-source/mcp.md": "596f2bcfaa602deabf4a82dfb3bb1437dc4e3694d93492a8b76dca2acee5fd0e",
+    "docs/opencode-source/patch.md": "faf52270e2197478e10e37ee84d5c763425525a4585661042092905a932de8ac",
+    "docs/opencode-source/permission.md": "224be8542e260395cdf862ee14c9ce978f141bb1034f7810f119665a22878c42",
+    "docs/opencode-source/plugin.md": "def29daf695a2cb3a4d8be918a6849537e7658422c91c67ee9cd233509265ca3",
+    "docs/opencode-source/project.md": "589731977210e13a812c3f2534971de6430fbe66715fa33658986e70c4f94d13",
+    "docs/opencode-source/prompt-assembly.md": "cb152fe83b78dad5a0665a26450840a2f47de55ea92cc845611e43b2996570b3",
+    "docs/opencode-source/provider.md": "d6fd839ed0a2add45ceaaa9814e641a1ee792a0d6b4972ecd785d4d79c9f276e",
+    "docs/opencode-source/provider-sdk.md": "0b720666389c188b3abe2563c1e82e5e321b1ddc27cc8c3827830470109ad542",
+    "docs/opencode-source/pty.md": "d24a5006519ca38ce686fadb59b2d1e2b3999522cda51c0f122df4919dccb762",
+    "docs/opencode-source/question.md": "bb14d030220f94eea72e7fedfd643ce8791aedc397565626348ede978904548d",
+    "docs/opencode-source/scheduler.md": "2b91512dd8a15c8c727b873fa4b484533add492b7bd961dbe93721c736ee7ec6",
+    "docs/opencode-source/server.md": "2d15c16741354707ab67802738017d10ce89ca5ff55aa53787e72a7e7f870318",
+    "docs/opencode-source/session.md": "bf3aa1cb66c87473620a5ec67ec7ac4c4b54168757d205c0b84f8dc1bde5c4c7",
+    "docs/opencode-source/share.md": "7c57df5ed2f2406fbf5d1b03f58569db90c0e5bddf0c2f1f5ed85ff8e6729e0e",
+    "docs/opencode-source/shell.md": "59ec84281ccfa04a75bc9c4dff6c5cfe0cb9faf516f708a7531609106786e992",
+    "docs/opencode-source/skill.md": "650a7a402181f039bb23624228416831817a39e10f01621eb4202cd0acf92552",
+    "docs/opencode-source/snapshot.md": "548cc105d991c5434467cc1b7d6f3836b9d0235a2bf77237cc52859e4112c33e",
+    "docs/opencode-source/storage.md": "a8b99845c4afd1d6aac1f4476f3f1335406c77a1accbf536e5932092338742a0",
+    "docs/opencode-source/tool.md": "68b58f5e4b7373da9614ce08ce8a24d73d2e2243c3a3a909293b73a1ce8804e5",
+    "docs/opencode-source/util.md": "e021f61206221c0087fa666fe6d146c774d3bf83b66ea095b604453caa00cf04",
+    "docs/opencode-source/version-guide.md": "00f5d4a95ef4c449eb0e7b05db332a3fc97cb5313cf7741eb25494d7cac28128",
+    "docs/opencode-source/worktree.md": "9cfcdfbb28420dde620368d84b9e428a02a0aebde37929cbac2ff548e18a0985"
+  },
+  "lock_sha256": "13ef8d3e6de25ea85d21eb7bb09858c90436ee42d2ac73677d000d4673e514c6",
+  "generated_files": {
+    "docs/.vitepress/opencode-source-sidebar.json": "7997d64d95c6794ede2080f351d970af31e2c95b1431841c70c78a4bcbf975dc",
+    "docs/opencode-source/index.md": "beb633ea810594706e7b6f6acf35c7ecfb70bdb2e7cf2ada42e8d16112296d50",
+    "docs/opencode-source/source-index.md": "70ff04fd8723b11069e24e2b7015ffe888f356c22860e5e390ced763d0252551",
+    "docs/public/opencode-source/NOTICE.txt": "5c011827330d7ed019662dac74a0aa6d3f75af614629d0db370fb9423cf99c93",
+    "docs/public/opencode-source/figures/architecture.svg": "f85d4bdf2ed64eed50f83eeef156e6255736661c343eaf3be21b45fd1b1229b2",
+    "docs/public/opencode-source/figures/event-storage.svg": "63496a29915eb23343b4647d8cd781ec33970e0e91ec4bb48a31e7c6087bb494",
+    "docs/public/opencode-source/figures/permission-policy.svg": "262c3f0ffb13365c982c53e3f0bfcf517a3c1dffa4b5a459f47ea68a4597ea0d",
+    "docs/public/opencode-source/figures/plugin-lifecycle.svg": "0a2ae1bb492ab99c2148382504bd53f1b1e16994fcb965ecb72f56de9d2b403a",
+    "docs/public/opencode-source/figures/prompt-assembly.svg": "9ccf90f6cf0d163591cbf4b053dd556be653ec4b80fdcd63d32b642f9b851c55",
+    "docs/public/opencode-source/figures/service-boundary.svg": "0ab231a44ba8d0d3c0b6c6d4a992a6157baed8eb26522b4c7b25e9b1ba6d00d8",
+    "docs/public/opencode-source/figures/tool-loop.svg": "a3468f7cfb94ad5dd8eb07ea68475dc20bd72f6ece137b8c82f7a2efa878bd0e"
+  }
+}

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 626" role="img" aria-labelledby="title desc" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">新版 OpenCode 的包与职责</title><desc id="desc">官方 dev 657986a · TypeScript 阅读主线</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<text x="30" y="40" text-anchor="start" font-size="25" fill="#0f172a">新版 OpenCode 的包与职责</text>
+<text x="30" y="70" text-anchor="start" font-size="15" fill="#64748b">官方 dev 657986a · TypeScript 阅读主线</text>
+<text x="28" y="134" text-anchor="start" font-size="16" fill="#2563eb">使用与接入</text>
+<rect x="143" y="108" width="208" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="247.0" y="135" text-anchor="middle" font-size="19" fill="#2563eb">CLI / ACP</text>
+<text x="247.0" y="158" text-anchor="middle" font-size="15" fill="#334155">命令、终端、协议</text>
+<rect x="369" y="108" width="208" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="473.0" y="135" text-anchor="middle" font-size="19" fill="#2563eb">Client / SDK</text>
+<text x="473.0" y="158" text-anchor="middle" font-size="15" fill="#334155">远程调用、进程内宿主</text>
+<rect x="595" y="108" width="208" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="699.0" y="135" text-anchor="middle" font-size="19" fill="#2563eb">桌面与 UI</text>
+<text x="699.0" y="158" text-anchor="middle" font-size="15" fill="#334155">独立产品入口</text>
+<text x="28" y="261" text-anchor="start" font-size="16" fill="#0f766e">HTTP 边界</text>
+<rect x="143" y="235" width="208" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="247.0" y="262" text-anchor="middle" font-size="19" fill="#0f766e">Protocol</text>
+<text x="247.0" y="285" text-anchor="middle" font-size="15" fill="#334155">契约与 Schema</text>
+<rect x="369" y="235" width="208" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="473.0" y="262" text-anchor="middle" font-size="19" fill="#0f766e">Server</text>
+<text x="473.0" y="285" text-anchor="middle" font-size="15" fill="#334155">Handler 与中间件</text>
+<rect x="595" y="235" width="208" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="699.0" y="262" text-anchor="middle" font-size="19" fill="#0f766e">Location</text>
+<text x="699.0" y="285" text-anchor="middle" font-size="15" fill="#334155">作用域与环境选择</text>
+<text x="28" y="388" text-anchor="start" font-size="16" fill="#b45309">领域核心</text>
+<rect x="143" y="362" width="208" height="64" rx="10" fill="white" stroke="#b45309" stroke-width="1.5"/>
+<text x="247.0" y="389" text-anchor="middle" font-size="19" fill="#b45309">Session</text>
+<text x="247.0" y="412" text-anchor="middle" font-size="15" fill="#334155">Inbox / Runner / Step</text>
+<rect x="369" y="362" width="208" height="64" rx="10" fill="white" stroke="#b45309" stroke-width="1.5"/>
+<text x="473.0" y="389" text-anchor="middle" font-size="19" fill="#b45309">Tool / Permission</text>
+<text x="473.0" y="412" text-anchor="middle" font-size="15" fill="#334155">能力与副作用控制</text>
+<rect x="595" y="362" width="208" height="64" rx="10" fill="white" stroke="#b45309" stroke-width="1.5"/>
+<text x="699.0" y="389" text-anchor="middle" font-size="19" fill="#b45309">Config / Plugin</text>
+<text x="699.0" y="412" text-anchor="middle" font-size="15" fill="#334155">配置贡献与生命周期</text>
+<text x="28" y="515" text-anchor="start" font-size="16" fill="#64748b">执行与状态</text>
+<rect x="143" y="489" width="208" height="64" rx="10" fill="white" stroke="#64748b" stroke-width="1.5"/>
+<text x="247.0" y="516" text-anchor="middle" font-size="19" fill="#64748b">AI / Provider</text>
+<text x="247.0" y="539" text-anchor="middle" font-size="15" fill="#334155">协议、流与模型路由</text>
+<rect x="369" y="489" width="208" height="64" rx="10" fill="white" stroke="#64748b" stroke-width="1.5"/>
+<text x="473.0" y="516" text-anchor="middle" font-size="19" fill="#64748b">Environment</text>
+<text x="473.0" y="539" text-anchor="middle" font-size="15" fill="#334155">文件、进程与目标机器</text>
+<rect x="595" y="489" width="208" height="64" rx="10" fill="white" stroke="#64748b" stroke-width="1.5"/>
+<text x="699.0" y="516" text-anchor="middle" font-size="19" fill="#64748b">SQLite / Bus</text>
+<text x="699.0" y="539" text-anchor="middle" font-size="15" fill="#334155">事件日志与状态投影</text>
+<polyline points="474,178 474,227" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="474,305 474,354" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="474,432 474,481" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="30" y="598" text-anchor="start" font-size="15" fill="#64748b">职责地图：进程内 SDK 可直接组装服务；Rust 工程是另一条实现入口。</text>
+</svg>

@@ -1,0 +1,17 @@
+OpenCode 源码中文详解 · 本站校订说明
+原作：Ubik42 / OpencodeSrcChineseDoc（原作者说明中文讲解由 Claude Opus 4.5 生成）。
+原书固定提交：33c65dbaeb347bf53054d1358ff86cfd0cc34d52。
+原书源码：作者注明 2026 年 1 月快照，未给出对应官方 SHA。
+本站当前分析：https://github.com/anomalyco/opencode / dev / 657986ab28c2a3155d851cc989a58fa7706734d7。
+源码提交时间：2026-12-28T03:46:54Z；核对日期：2026-12-28（Asia/Shanghai）。
+核对当日 latest release：v2.6.7（区别于开发分支）。
+原文版权：Copyright (c) 2026 Ubik42，MIT，见 LICENSE.txt。
+源码版权：Copyright (c) 2025 opencode，MIT，见 LICENSE-opencode.txt。
+改编：保留原书 39 个主题地址，依据当前官方固定源码重写正文；
+新增 Effect、AI 运行时、Code Mode、版本说明与源码索引；七张脚本生成的职责/流程图；
+统一网站导航、课程地图、阅读工具与主题。兼容字段与当前运行能力分别说明。
+原书原文件完整保留在 opencode-source-snapshot.zip，未将旧示例作为新版 API。
+当前正文在 docs/opencode-source/ 维护；import-opencode-book.py 仅维护原书归档。
+验证范围：静态源码研读、引用与产物一致性、站点构建和页面检查。
+未安装上游全套依赖，未运行其全套测试、真实模型或跨平台服务。
+非 OpenCode 官方文档；代码链接用于研读，不构成生产可用性承诺。

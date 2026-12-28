@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 700" role="img" aria-labelledby="title desc" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">允许一次工具操作，需要经过哪些判断？</title><desc id="desc">组织约束、普通覆盖、保存授权与交互具有不同语义</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<text x="30" y="40" text-anchor="start" font-size="25" fill="#0f172a">允许一次工具操作，需要经过哪些判断？</text>
+<text x="30" y="70" text-anchor="start" font-size="15" fill="#64748b">组织约束、普通覆盖、保存授权与交互具有不同语义</text>
+<rect x="42" y="112" width="335" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="209.5" y="139" text-anchor="middle" font-size="19" fill="#2563eb">具体操作</text>
+<text x="209.5" y="162" text-anchor="middle" font-size="15" fill="#334155">action + resources + 调用来源</text>
+<rect x="463" y="112" width="335" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="630.5" y="139" text-anchor="middle" font-size="19" fill="#0f766e">常规 Policy</text>
+<text x="630.5" y="162" text-anchor="middle" font-size="15" fill="#334155">先检查基线是否已 deny</text>
+<polyline points="383,144 457,144" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="463" y="242" width="335" height="64" rx="10" fill="white" stroke="#b45309" stroke-width="1.5"/>
+<text x="630.5" y="269" text-anchor="middle" font-size="19" fill="#b45309">ManagedPolicy</text>
+<text x="630.5" y="292" text-anchor="middle" font-size="15" fill="#334155">组织拒绝与强制询问约束</text>
+<polyline points="630,182 630,236" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="42" y="242" width="335" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="209.5" y="269" text-anchor="middle" font-size="19" fill="#0f766e">保存授权 / 后备规则</text>
+<text x="209.5" y="292" text-anchor="middle" font-size="15" fill="#334155">fallback：只结算未决 ask</text>
+<polyline points="457,274 383,274" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="255" y="372" width="330" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420.0" y="399" text-anchor="middle" font-size="19" fill="#2563eb">permission.evaluate hook</text>
+<text x="420.0" y="422" text-anchor="middle" font-size="15" fill="#334155">再结算强制询问和无人值守</text>
+<polyline points="210,312 210,345 420,345 420,366" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="42" y="512" width="220" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="152.0" y="539" text-anchor="middle" font-size="19" fill="#0f766e">allow</text>
+<text x="152.0" y="562" text-anchor="middle" font-size="15" fill="#334155">可以进入执行</text>
+<rect x="310" y="512" width="220" height="64" rx="10" fill="white" stroke="#b45309" stroke-width="1.5"/>
+<text x="420.0" y="539" text-anchor="middle" font-size="19" fill="#b45309">ask</text>
+<text x="420.0" y="562" text-anchor="middle" font-size="15" fill="#334155">等待用户答复</text>
+<rect x="578" y="512" width="220" height="64" rx="10" fill="white" stroke="#b91c1c" stroke-width="1.5"/>
+<text x="688.0" y="539" text-anchor="middle" font-size="19" fill="#b91c1c">deny</text>
+<text x="688.0" y="562" text-anchor="middle" font-size="15" fill="#334155">拒绝操作</text>
+<polyline points="350,442 350,473 152,473 152,506" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="420,442 420,506" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="490,442 490,473 688,473 688,506" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="690,182 817,182 817,484 736,484 736,506" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="804,274 817,274" fill="none" stroke="#b91c1c" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="30" y="640" text-anchor="start" font-size="15" fill="#64748b">普通基线 deny 不被保存授权放开；多资源按 deny &gt; ask &gt; allow 汇总。</text>
+<text x="30" y="670" text-anchor="start" font-size="15" fill="#64748b">图省略路径别名与交互取消细节；按 permission.ts 的 evaluateInput 追踪。</text>
+</svg>

@@ -6,6 +6,7 @@ import { useRoute } from 'vitepress'
 const route = useRoute()
 const book = computed(() => {
   if (route.path.startsWith('/math-for-llms/')) return 'math'
+  if (route.path.startsWith('/opencode-source/')) return 'opencode'
   if (route.path.startsWith('/understanding-deep-learning/book/')) return 'udl'
   if (route.path.startsWith('/moe-handbook-zh/')) return 'moe'
   if (route.path.startsWith('/strata-inference/')) return 'strata'
@@ -20,7 +21,18 @@ const book = computed(() => {
 </script>
 
 <template>
-  <aside v-if="book === 'math'" class="book-source reader-ignore">
+  <aside v-if="book === 'opencode'" class="book-source reader-ignore">
+    本书基于 Ubik42 的
+    <a href="https://github.com/Ubik42/OpencodeSrcChineseDoc/tree/33c65dbaeb347bf53054d1358ff86cfd0cc34d52" target="_blank" rel="noopener">《OpenCode 源码中文详解》</a>
+    （原作者说明文档由 Claude Opus 4.5 生成），原书讲解对象为 2026 年 1 月源码快照。
+    本站按官方 <a href="https://github.com/anomalyco/opencode/tree/657986ab28c2a3155d851cc989a58fa7706734d7" target="_blank" rel="noopener">2026 年 12 月 28 日 dev 提交 657986a</a>
+    重新校订正文，补充 Effect、AI 运行时、Code Mode 与配图，原书保留为下载归档。
+    中文原文按 <a href="/opencode-source/LICENSE.txt">MIT 许可</a>改编；源码版权归 OpenCode 作者，
+    <a href="/opencode-source/LICENSE-opencode.txt">原许可证</a>随书保留。
+    <a href="/opencode-source/NOTICE.txt">改动说明</a> · <a href="/opencode-source/version-guide">版本与验证范围</a>。
+    非 OpenCode 官方文档；本次为静态源码研读，未运行上游全套测试或真实模型。
+  </aside>
+  <aside v-else-if="book === 'math'" class="book-source reader-ignore">
     译编自 RiazML 的
     <a href="https://github.com/RiazML/math-for-llms/tree/1fd3d13a099df97532bcfcb356535c1cc57afdba" target="_blank" rel="noopener">Math for LLMs</a>
     （Copyright © 2025 RiazML，<a href="/math-for-llms/LICENSE.txt">MIT 许可证全文</a>）。

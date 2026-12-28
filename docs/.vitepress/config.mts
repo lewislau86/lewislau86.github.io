@@ -14,6 +14,7 @@ import miniRedisSidebar from './mini-redis-sidebar.json'
 import miniRedisSourceSidebar from './mini-redis-source-sidebar.json'
 import burnSidebar from './burn-sidebar.json'
 import learnAgentRustSidebar from './learn-agent-rust-sidebar.json'
+import opencodeSourceSidebar from './opencode-source-sidebar.json'
 import thinkingAndActingSidebar from './thinking-and-acting-sidebar.json'
 import nautilusTraderSidebar from './nautilus-trader-sidebar.json'
 import representationLearningSidebar from './representation-learning-sidebar.json'
@@ -108,9 +109,10 @@ export default defineConfig({
       },
       {
         text: 'Agent',
-        activeMatch: '^/(learn-agent-rust|qwen3guard)/',
+        activeMatch: '^/(learn-agent-rust|opencode-source|qwen3guard)/',
         items: [
           { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' },
+          { text: 'OpenCode 源码中文详解', link: '/opencode-source/' },
           { text: '智能体内容安全审核技术研究', link: '/qwen3guard/' }
         ]
       },
@@ -149,6 +151,7 @@ export default defineConfig({
       '/nautilus-trader/': nautilusTraderSidebar,
       '/qwen3guard/': guardSidebar,
       '/learn-agent-rust/': learnAgentRustSidebar,
+      '/opencode-source/': opencodeSourceSidebar,
       '/burn/': burnSidebar,
       '/tinyllm/': tinyllmSidebar,
       '/mini-redis/source/': miniRedisSourceSidebar,
@@ -186,6 +189,7 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: 'Learn Agent by Rust', link: '/learn-agent-rust/' },
+          { text: 'OpenCode 源码中文详解', link: '/opencode-source/' },
           { text: '智能体内容安全审核技术研究', link: '/qwen3guard/' }
         ]
       },

@@ -1,0 +1,229 @@
+[
+  {
+    "text": "OpenCode 源码中文详解",
+    "items": [
+      {
+        "text": "全书总览与阅读路线",
+        "link": "/opencode-source/"
+      }
+    ]
+  },
+  {
+    "text": "开篇 · 建立整体印象",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "版本基线与新旧结构",
+        "link": "/opencode-source/version-guide"
+      },
+      {
+        "text": "架构总览与调用链",
+        "link": "/opencode-source/architecture"
+      },
+      {
+        "text": "Prompt · 完整组装流程",
+        "link": "/opencode-source/prompt-assembly"
+      },
+      {
+        "text": "Effect · 服务与生命周期",
+        "link": "/opencode-source/effect-runtime"
+      }
+    ]
+  },
+  {
+    "text": "第一部分 · 会话与执行核心",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Session · 会话",
+        "link": "/opencode-source/session"
+      },
+      {
+        "text": "Tool · 工具",
+        "link": "/opencode-source/tool"
+      },
+      {
+        "text": "Code Mode · 工具编排",
+        "link": "/opencode-source/codemode"
+      },
+      {
+        "text": "Provider · 模型连接",
+        "link": "/opencode-source/provider"
+      },
+      {
+        "text": "AI · 协议与传输",
+        "link": "/opencode-source/ai-runtime"
+      },
+      {
+        "text": "Agent · 行为配置",
+        "link": "/opencode-source/agent"
+      },
+      {
+        "text": "Permission · 权限",
+        "link": "/opencode-source/permission"
+      },
+      {
+        "text": "Question / Form · 用户交互",
+        "link": "/opencode-source/question"
+      },
+      {
+        "text": "Skill · 技能",
+        "link": "/opencode-source/skill"
+      },
+      {
+        "text": "Command · 内置命令",
+        "link": "/opencode-source/command"
+      },
+      {
+        "text": "Automation / Job · 调度与后台任务",
+        "link": "/opencode-source/scheduler"
+      }
+    ]
+  },
+  {
+    "text": "第二部分 · 用户入口与交互",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "CLI · 命令行",
+        "link": "/opencode-source/cli"
+      },
+      {
+        "text": "Server · HTTP 服务",
+        "link": "/opencode-source/server"
+      },
+      {
+        "text": "ACP · 客户端协议",
+        "link": "/opencode-source/acp"
+      },
+      {
+        "text": "IDE · 编辑器集成",
+        "link": "/opencode-source/ide"
+      },
+      {
+        "text": "PTY · 伪终端",
+        "link": "/opencode-source/pty"
+      },
+      {
+        "text": "Shell · 命令执行",
+        "link": "/opencode-source/shell"
+      },
+      {
+        "text": "Share · 兼容字段与会话导出",
+        "link": "/opencode-source/share"
+      }
+    ]
+  },
+  {
+    "text": "第三部分 · 项目、文件与持久化",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Project · 项目识别",
+        "link": "/opencode-source/project"
+      },
+      {
+        "text": "File · 文件操作",
+        "link": "/opencode-source/file"
+      },
+      {
+        "text": "Storage · SQLite 与事件投影",
+        "link": "/opencode-source/storage"
+      },
+      {
+        "text": "Snapshot · 文件快照",
+        "link": "/opencode-source/snapshot"
+      },
+      {
+        "text": "Patch · 补丁",
+        "link": "/opencode-source/patch"
+      },
+      {
+        "text": "Worktree · 工作区隔离",
+        "link": "/opencode-source/worktree"
+      }
+    ]
+  },
+  {
+    "text": "第四部分 · 外部服务与扩展",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Auth · 凭证与服务认证",
+        "link": "/opencode-source/auth"
+      },
+      {
+        "text": "MCP · 外部工具协议",
+        "link": "/opencode-source/mcp"
+      },
+      {
+        "text": "Plugin · 插件",
+        "link": "/opencode-source/plugin"
+      },
+      {
+        "text": "LSP · 当前实现边界",
+        "link": "/opencode-source/lsp"
+      },
+      {
+        "text": "Format · 代码格式化",
+        "link": "/opencode-source/format"
+      },
+      {
+        "text": "Client / SDK · 接入边界",
+        "link": "/opencode-source/provider-sdk"
+      }
+    ]
+  },
+  {
+    "text": "第五部分 · 配置与基础设施",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "Config · 配置加载",
+        "link": "/opencode-source/config"
+      },
+      {
+        "text": "Bus · 事件总线",
+        "link": "/opencode-source/bus"
+      },
+      {
+        "text": "Env · 环境变量",
+        "link": "/opencode-source/env"
+      },
+      {
+        "text": "Flag · 功能开关",
+        "link": "/opencode-source/flag"
+      },
+      {
+        "text": "Global · 全局路径",
+        "link": "/opencode-source/global"
+      },
+      {
+        "text": "Installation · 安装信息",
+        "link": "/opencode-source/installation"
+      },
+      {
+        "text": "Bun · 运行时封装",
+        "link": "/opencode-source/bun"
+      },
+      {
+        "text": "ID · 标识符",
+        "link": "/opencode-source/id"
+      },
+      {
+        "text": "Util · 通用工具",
+        "link": "/opencode-source/util"
+      }
+    ]
+  },
+  {
+    "text": "附录 · 源码与维护",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "逐章源码核对索引",
+        "link": "/opencode-source/source-index"
+      }
+    ]
+  }
+]

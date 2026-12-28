@@ -1,0 +1,1744 @@
+{
+  "repository": "https://github.com/anomalyco/opencode",
+  "branch": "dev",
+  "revision": "657986ab28c2a3155d851cc989a58fa7706734d7",
+  "committed_at": "2026-12-28T03:46:54Z",
+  "checked_on": "2026-12-28",
+  "timezone": "Asia/Shanghai",
+  "latest_release": {
+    "tag": "v2.6.7",
+    "published_at": "2026-12-22T10:06:34Z"
+  },
+  "original": {
+    "repository": "https://github.com/Ubik42/OpencodeSrcChineseDoc",
+    "revision": "33c65dbaeb347bf53054d1358ff86cfd0cc34d52",
+    "source_snapshot": "2026-01, as stated by original author; official SHA unspecified"
+  },
+  "groups": [
+    {
+      "title": "开篇 · 建立整体印象",
+      "pages": [
+        {
+          "slug": "version-guide",
+          "label": "版本基线与新旧结构"
+        },
+        {
+          "slug": "architecture",
+          "label": "架构总览与调用链"
+        },
+        {
+          "slug": "prompt-assembly",
+          "label": "Prompt · 完整组装流程"
+        },
+        {
+          "slug": "effect-runtime",
+          "label": "Effect · 服务与生命周期"
+        }
+      ]
+    },
+    {
+      "title": "第一部分 · 会话与执行核心",
+      "pages": [
+        {
+          "slug": "session",
+          "label": "Session · 会话"
+        },
+        {
+          "slug": "tool",
+          "label": "Tool · 工具"
+        },
+        {
+          "slug": "codemode",
+          "label": "Code Mode · 工具编排"
+        },
+        {
+          "slug": "provider",
+          "label": "Provider · 模型连接"
+        },
+        {
+          "slug": "ai-runtime",
+          "label": "AI · 协议与传输"
+        },
+        {
+          "slug": "agent",
+          "label": "Agent · 行为配置"
+        },
+        {
+          "slug": "permission",
+          "label": "Permission · 权限"
+        },
+        {
+          "slug": "question",
+          "label": "Question / Form · 用户交互"
+        },
+        {
+          "slug": "skill",
+          "label": "Skill · 技能"
+        },
+        {
+          "slug": "command",
+          "label": "Command · 内置命令"
+        },
+        {
+          "slug": "scheduler",
+          "label": "Automation / Job · 调度与后台任务"
+        }
+      ]
+    },
+    {
+      "title": "第二部分 · 用户入口与交互",
+      "pages": [
+        {
+          "slug": "cli",
+          "label": "CLI · 命令行"
+        },
+        {
+          "slug": "server",
+          "label": "Server · HTTP 服务"
+        },
+        {
+          "slug": "acp",
+          "label": "ACP · 客户端协议"
+        },
+        {
+          "slug": "ide",
+          "label": "IDE · 编辑器集成"
+        },
+        {
+          "slug": "pty",
+          "label": "PTY · 伪终端"
+        },
+        {
+          "slug": "shell",
+          "label": "Shell · 命令执行"
+        },
+        {
+          "slug": "share",
+          "label": "Share · 兼容字段与会话导出"
+        }
+      ]
+    },
+    {
+      "title": "第三部分 · 项目、文件与持久化",
+      "pages": [
+        {
+          "slug": "project",
+          "label": "Project · 项目识别"
+        },
+        {
+          "slug": "file",
+          "label": "File · 文件操作"
+        },
+        {
+          "slug": "storage",
+          "label": "Storage · SQLite 与事件投影"
+        },
+        {
+          "slug": "snapshot",
+          "label": "Snapshot · 文件快照"
+        },
+        {
+          "slug": "patch",
+          "label": "Patch · 补丁"
+        },
+        {
+          "slug": "worktree",
+          "label": "Worktree · 工作区隔离"
+        }
+      ]
+    },
+    {
+      "title": "第四部分 · 外部服务与扩展",
+      "pages": [
+        {
+          "slug": "auth",
+          "label": "Auth · 凭证与服务认证"
+        },
+        {
+          "slug": "mcp",
+          "label": "MCP · 外部工具协议"
+        },
+        {
+          "slug": "plugin",
+          "label": "Plugin · 插件"
+        },
+        {
+          "slug": "lsp",
+          "label": "LSP · 当前实现边界"
+        },
+        {
+          "slug": "format",
+          "label": "Format · 代码格式化"
+        },
+        {
+          "slug": "provider-sdk",
+          "label": "Client / SDK · 接入边界"
+        }
+      ]
+    },
+    {
+      "title": "第五部分 · 配置与基础设施",
+      "pages": [
+        {
+          "slug": "config",
+          "label": "Config · 配置加载"
+        },
+        {
+          "slug": "bus",
+          "label": "Bus · 事件总线"
+        },
+        {
+          "slug": "env",
+          "label": "Env · 环境变量"
+        },
+        {
+          "slug": "flag",
+          "label": "Flag · 功能开关"
+        },
+        {
+          "slug": "global",
+          "label": "Global · 全局路径"
+        },
+        {
+          "slug": "installation",
+          "label": "Installation · 安装信息"
+        },
+        {
+          "slug": "bun",
+          "label": "Bun · 运行时封装"
+        },
+        {
+          "slug": "id",
+          "label": "ID · 标识符"
+        },
+        {
+          "slug": "util",
+          "label": "Util · 通用工具"
+        }
+      ]
+    },
+    {
+      "title": "附录 · 源码与维护",
+      "pages": [
+        {
+          "slug": "source-index",
+          "label": "逐章源码核对索引"
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "slug": "architecture",
+      "title": "架构总览：从单包到服务与运行时分层",
+      "original": "README.md",
+      "references": [
+        {
+          "path": "packages/protocol/src/api.ts",
+          "start": 147,
+          "end": 212,
+          "label": "协议组合与中间件"
+        },
+        {
+          "path": "packages/server/src/handlers/session.ts",
+          "start": 52,
+          "end": 117,
+          "label": "会话 HTTP 实现"
+        },
+        {
+          "path": "packages/core/src/session/execution.ts",
+          "start": 24,
+          "end": 89,
+          "label": "执行职责"
+        },
+        {
+          "path": "packages/core/src/session/runner/llm.ts",
+          "start": 100,
+          "end": 165,
+          "label": "Runner 主循环"
+        },
+        {
+          "path": "packages/core/src/session/projector.ts",
+          "start": 46,
+          "end": 111,
+          "label": "事件投影"
+        }
+      ]
+    },
+    {
+      "slug": "prompt-assembly",
+      "title": "Prompt：历史、指令、工具与请求钩子",
+      "original": "PromptContent.md",
+      "references": [
+        {
+          "path": "packages/core/src/session/model-request.ts",
+          "start": 144,
+          "end": 209,
+          "label": "基础 system 与历史"
+        },
+        {
+          "path": "packages/core/src/session/model-request.ts",
+          "start": 500,
+          "end": 565,
+          "label": "工具定义拷贝与映射"
+        },
+        {
+          "path": "packages/core/src/session/model-request.ts",
+          "start": 648,
+          "end": 713,
+          "label": "模型请求与 HTTP 钩子"
+        },
+        {
+          "path": "packages/core/src/session/context.ts",
+          "start": 52,
+          "end": 117,
+          "label": "上下文服务"
+        },
+        {
+          "path": "packages/core/src/session/instructions.ts",
+          "start": 23,
+          "end": 88,
+          "label": "目录指令读取边界"
+        },
+        {
+          "path": "packages/core/src/session/runner/to-llm-message.ts",
+          "start": 89,
+          "end": 154,
+          "label": "存储消息到模型消息"
+        }
+      ]
+    },
+    {
+      "slug": "effect-runtime",
+      "title": "Effect 与 Scope：读懂新版服务组装",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/util/src/effect/app-node.ts",
+          "start": 3,
+          "end": 14,
+          "label": "服务层级"
+        },
+        {
+          "path": "packages/util/src/effect/layer-node.ts",
+          "start": 286,
+          "end": 351,
+          "label": "服务图构造"
+        },
+        {
+          "path": "packages/core/src/state.ts",
+          "start": 179,
+          "end": 244,
+          "label": "同步注册状态"
+        },
+        {
+          "path": "packages/core/src/session/execution.ts",
+          "start": 88,
+          "end": 153,
+          "label": "执行终态"
+        }
+      ]
+    },
+    {
+      "slug": "session",
+      "title": "Session：输入队列、执行协调与模型步骤",
+      "original": "session/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/session.ts",
+          "start": 138,
+          "end": 203,
+          "label": "Session 对外接口"
+        },
+        {
+          "path": "packages/core/src/session/prompt.ts",
+          "start": 34,
+          "end": 99,
+          "label": "输入整理与默认 delivery"
+        },
+        {
+          "path": "packages/core/src/session/runner/index.ts",
+          "start": 42,
+          "end": 63,
+          "label": "Inbox 接纳边界"
+        },
+        {
+          "path": "packages/core/src/session/execution.ts",
+          "start": 24,
+          "end": 89,
+          "label": "唤醒与中断语义"
+        },
+        {
+          "path": "packages/core/src/session/runner/llm.ts",
+          "start": 311,
+          "end": 376,
+          "label": "上下文、压缩与步骤循环"
+        },
+        {
+          "path": "packages/core/src/session/runner/step.ts",
+          "start": 81,
+          "end": 146,
+          "label": "单次尝试"
+        },
+        {
+          "path": "packages/core/test/session-execution.test.ts",
+          "start": 90,
+          "end": 155,
+          "label": "上游执行测试，供对照阅读"
+        }
+      ]
+    },
+    {
+      "slug": "tool",
+      "title": "Tool：注册、请求快照与副作用执行",
+      "original": "tool/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/tool.ts",
+          "start": 72,
+          "end": 137,
+          "label": "注册编辑器"
+        },
+        {
+          "path": "packages/core/src/tool.ts",
+          "start": 101,
+          "end": 166,
+          "label": "本轮工具执行接口"
+        },
+        {
+          "path": "packages/core/src/tool/runtime.ts",
+          "start": 16,
+          "end": 81,
+          "label": "解码、执行与结果规范化"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/write.ts",
+          "start": 33,
+          "end": 69,
+          "label": "写入工具"
+        },
+        {
+          "path": "packages/core/src/tool/model-policy.ts",
+          "start": 5,
+          "end": 38,
+          "label": "模型工具策略"
+        },
+        {
+          "path": "packages/core/test/durable-tool-restart.test.ts",
+          "start": 391,
+          "end": 456,
+          "label": "上游可恢复工具测试"
+        }
+      ]
+    },
+    {
+      "slug": "codemode",
+      "title": "Code Mode：把工具组合成一次受控执行",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/tool.ts",
+          "start": 101,
+          "end": 166,
+          "label": "工具快照与 mode"
+        },
+        {
+          "path": "packages/core/src/codemode/tool.ts",
+          "start": 91,
+          "end": 156,
+          "label": "内部工具运行契约"
+        },
+        {
+          "path": "packages/core/src/permission.ts",
+          "start": 203,
+          "end": 268,
+          "label": "嵌套批准关联"
+        },
+        {
+          "path": "packages/core/src/session/model-request.ts",
+          "start": 471,
+          "end": 536,
+          "label": "提示词适配"
+        },
+        {
+          "path": "packages/core/src/codemode/snapshots.ts",
+          "start": 46,
+          "end": 78,
+          "label": "脚本运行快照"
+        }
+      ]
+    },
+    {
+      "slug": "provider",
+      "title": "Provider：模型目录、连接与原生协议包",
+      "original": "provider/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/provider.ts",
+          "start": 46,
+          "end": 111,
+          "label": "模型执行包接口"
+        },
+        {
+          "path": "packages/core/src/provider.ts",
+          "start": 53,
+          "end": 118,
+          "label": "包加载"
+        },
+        {
+          "path": "packages/core/src/provider.ts",
+          "start": 126,
+          "end": 191,
+          "label": "请求超时口径"
+        },
+        {
+          "path": "packages/core/src/aisdk-native.ts",
+          "start": 7,
+          "end": 72,
+          "label": "兼容桥接标记"
+        },
+        {
+          "path": "packages/core/src/config/plugin/provider.ts",
+          "start": 17,
+          "end": 82,
+          "label": "配置贡献"
+        },
+        {
+          "path": "packages/schema/src/config/provider.ts",
+          "start": 22,
+          "end": 87,
+          "label": "规范 provider 配置"
+        }
+      ]
+    },
+    {
+      "slug": "ai-runtime",
+      "title": "AI 运行时：原生协议、传输与 Rust 工程",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/session/runner/step.ts",
+          "start": 83,
+          "end": 148,
+          "label": "Core 使用的 AI 服务"
+        },
+        {
+          "path": "packages/ai/src/ai-service.ts",
+          "start": 12,
+          "end": 21,
+          "label": "AI 操作接口"
+        },
+        {
+          "path": "packages/ai/src/ai.ts",
+          "start": 24,
+          "end": 89,
+          "label": "AI 服务组装"
+        },
+        {
+          "path": "packages/ai/src/route/executor.ts",
+          "start": 243,
+          "end": 308,
+          "label": "请求执行"
+        },
+        {
+          "path": "packages/ai-rs/Cargo.toml",
+          "start": 1,
+          "end": 60,
+          "label": "Rust 工作区"
+        },
+        {
+          "path": "packages/ai-rs/crates/opencode-ai/src/lib.rs",
+          "start": 1,
+          "end": 66,
+          "label": "Rust 库入口"
+        }
+      ]
+    },
+    {
+      "slug": "agent",
+      "title": "Agent：行为配置与插件贡献的角色",
+      "original": "agent/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/agent.ts",
+          "start": 53,
+          "end": 115,
+          "label": "默认角色选择"
+        },
+        {
+          "path": "packages/core/src/plugin/agent.ts",
+          "start": 53,
+          "end": 118,
+          "label": "内置角色注册"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/subagent.ts",
+          "start": 60,
+          "end": 125,
+          "label": "子 Agent 工具"
+        },
+        {
+          "path": "packages/core/src/session/subagent-job.ts",
+          "start": 16,
+          "end": 81,
+          "label": "子 Agent Job"
+        }
+      ]
+    },
+    {
+      "slug": "permission",
+      "title": "Permission：规则覆盖、保存授权与组织策略",
+      "original": "permission/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/permission/policy.ts",
+          "start": 92,
+          "end": 157,
+          "label": "override 与 fallback"
+        },
+        {
+          "path": "packages/core/src/permission/policy.ts",
+          "start": 166,
+          "end": 231,
+          "label": "多资源汇总"
+        },
+        {
+          "path": "packages/core/src/permission.ts",
+          "start": 178,
+          "end": 243,
+          "label": "权限服务 API"
+        },
+        {
+          "path": "packages/core/src/permission.ts",
+          "start": 81,
+          "end": 146,
+          "label": "无人值守规则"
+        },
+        {
+          "path": "packages/core/src/managed-policy.ts",
+          "start": 71,
+          "end": 136,
+          "label": "组织工具策略"
+        },
+        {
+          "path": "packages/core/test/permission.test.ts",
+          "start": 138,
+          "end": 203,
+          "label": "上游权限测试"
+        },
+        {
+          "path": "packages/core/src/permission.ts",
+          "start": 295,
+          "end": 360,
+          "label": "实际检查顺序、保存授权与无人值守结算"
+        }
+      ]
+    },
+    {
+      "slug": "question",
+      "title": "Question 与 Form：等待答复也是执行状态",
+      "original": "question/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/tool/plugin/question.ts",
+          "start": 49,
+          "end": 114,
+          "label": "提问工具与权限检查"
+        },
+        {
+          "path": "packages/core/src/form.ts",
+          "start": 87,
+          "end": 152,
+          "label": "表单接口"
+        },
+        {
+          "path": "packages/protocol/src/groups/form.ts",
+          "start": 7,
+          "end": 26,
+          "label": "表单协议"
+        },
+        {
+          "path": "packages/core/src/session/interaction-settlement.ts",
+          "start": 13,
+          "end": 32,
+          "label": "交互结算"
+        }
+      ]
+    },
+    {
+      "slug": "skill",
+      "title": "Skill：本地目录、虚拟资源与按需读取",
+      "original": "skill/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/skill.ts",
+          "start": 75,
+          "end": 140,
+          "label": "懒加载内容"
+        },
+        {
+          "path": "packages/core/src/skill.ts",
+          "start": 117,
+          "end": 182,
+          "label": "技能 URI"
+        },
+        {
+          "path": "packages/core/src/skill/discovery.ts",
+          "start": 27,
+          "end": 92,
+          "label": "发现路径检查"
+        },
+        {
+          "path": "packages/core/src/session/prompt.ts",
+          "start": 68,
+          "end": 133,
+          "label": "提及技能的物化"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/skill.ts",
+          "start": 31,
+          "end": 73,
+          "label": "技能工具"
+        }
+      ]
+    },
+    {
+      "slug": "command",
+      "title": "Command：终端命令与会话命令是两个入口",
+      "original": "command/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/command.ts",
+          "start": 22,
+          "end": 87,
+          "label": "命令定义"
+        },
+        {
+          "path": "packages/core/src/command.ts",
+          "start": 107,
+          "end": 120,
+          "label": "参数解析"
+        },
+        {
+          "path": "packages/core/src/session/command.ts",
+          "start": 11,
+          "end": 38,
+          "label": "会话衔接"
+        },
+        {
+          "path": "packages/core/src/config/plugin/command.ts",
+          "start": 24,
+          "end": 89,
+          "label": "配置命令"
+        },
+        {
+          "path": "packages/cli/src/commands/commands.ts",
+          "start": 654,
+          "end": 654,
+          "label": "CLI 命令树"
+        }
+      ]
+    },
+    {
+      "slug": "scheduler",
+      "title": "从 Scheduler 到 Automation、Job 与执行协调",
+      "original": "scheduler/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/automation.ts",
+          "start": 111,
+          "end": 176,
+          "label": "自动化生命周期"
+        },
+        {
+          "path": "packages/core/src/job.ts",
+          "start": 195,
+          "end": 260,
+          "label": "后台任务接口"
+        },
+        {
+          "path": "packages/core/src/session/execution.ts",
+          "start": 24,
+          "end": 89,
+          "label": "会话执行协调"
+        },
+        {
+          "path": "packages/core/src/permission.ts",
+          "start": 81,
+          "end": 146,
+          "label": "无人值守权限"
+        }
+      ]
+    },
+    {
+      "slug": "cli",
+      "title": "CLI：命令树、延迟 Handler 与服务连接",
+      "original": "cli/README.md",
+      "references": [
+        {
+          "path": "packages/cli/src/index.ts",
+          "start": 67,
+          "end": 132,
+          "label": "启动与延迟处理器"
+        },
+        {
+          "path": "packages/cli/src/commands/commands.ts",
+          "start": 654,
+          "end": 654,
+          "label": "命令规格"
+        },
+        {
+          "path": "packages/cli/src/services/server-connection.ts",
+          "start": 27,
+          "end": 92,
+          "label": "服务连接"
+        },
+        {
+          "path": "package.json",
+          "start": 8,
+          "end": 73,
+          "label": "仓库运行条件"
+        }
+      ]
+    },
+    {
+      "slug": "server",
+      "title": "Server：类型化协议与领域服务之间的适配层",
+      "original": "server/README.md",
+      "references": [
+        {
+          "path": "packages/protocol/src/api.ts",
+          "start": 147,
+          "end": 212,
+          "label": "协议与中间件组合"
+        },
+        {
+          "path": "packages/server/src/api.ts",
+          "start": 6,
+          "end": 12,
+          "label": "服务端绑定"
+        },
+        {
+          "path": "packages/server/src/handlers/session.ts",
+          "start": 52,
+          "end": 117,
+          "label": "Session handler"
+        },
+        {
+          "path": "packages/server/src/middleware/authorization.ts",
+          "start": 20,
+          "end": 85,
+          "label": "连接授权"
+        },
+        {
+          "path": "packages/server/src/event-feed.ts",
+          "start": 23,
+          "end": 88,
+          "label": "事件输出"
+        }
+      ]
+    },
+    {
+      "slug": "acp",
+      "title": "ACP：客户端协议到会话服务的翻译层",
+      "original": "acp/README.md",
+      "references": [
+        {
+          "path": "packages/cli/src/commands/handlers/acp.ts",
+          "start": 13,
+          "end": 59,
+          "label": "ACP 启动"
+        },
+        {
+          "path": "packages/cli/src/acp/agent.ts",
+          "start": 26,
+          "end": 91,
+          "label": "协议 Agent"
+        },
+        {
+          "path": "packages/cli/src/acp/capabilities.ts",
+          "start": 7,
+          "end": 17,
+          "label": "能力协商"
+        },
+        {
+          "path": "packages/cli/src/acp/permission.ts",
+          "start": 47,
+          "end": 112,
+          "label": "权限转换"
+        },
+        {
+          "path": "packages/cli/src/acp/turn.ts",
+          "start": 38,
+          "end": 103,
+          "label": "轮次管理"
+        }
+      ]
+    },
+    {
+      "slug": "ide",
+      "title": "IDE：编辑器扩展、终端与 ACP 的不同接法",
+      "original": "ide/README.md",
+      "references": [
+        {
+          "path": "sdks/vscode/src/extension.ts",
+          "start": 8,
+          "end": 73,
+          "label": "命令注册与终端"
+        },
+        {
+          "path": "sdks/vscode/src/extension.ts",
+          "start": 64,
+          "end": 102,
+          "label": "文件选区引用"
+        },
+        {
+          "path": "packages/cli/src/commands/handlers/default.ts",
+          "start": 20,
+          "end": 85,
+          "label": "默认 CLI 入口"
+        },
+        {
+          "path": "packages/cli/src/acp/agent.ts",
+          "start": 26,
+          "end": 91,
+          "label": "另一种客户端接法"
+        }
+      ]
+    },
+    {
+      "slug": "pty",
+      "title": "PTY：交互终端、输出游标与连接票据",
+      "original": "pty/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/pty.ts",
+          "start": 64,
+          "end": 129,
+          "label": "重放与激活契约"
+        },
+        {
+          "path": "packages/core/src/pty.ts",
+          "start": 88,
+          "end": 153,
+          "label": "PTY 接口"
+        },
+        {
+          "path": "packages/protocol/src/groups/pty.ts",
+          "start": 12,
+          "end": 77,
+          "label": "连接契约"
+        },
+        {
+          "path": "packages/core/src/persistent-pty.ts",
+          "start": 1,
+          "end": 1,
+          "label": "持久终端入口"
+        }
+      ]
+    },
+    {
+      "slug": "shell",
+      "title": "Shell：目标环境、命令扫描与取消",
+      "original": "shell/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/tool/plugin/shell.ts",
+          "start": 394,
+          "end": 459,
+          "label": "Shell 工具"
+        },
+        {
+          "path": "packages/core/src/shell/permissions.ts",
+          "start": 17,
+          "end": 63,
+          "label": "扫描到权限请求"
+        },
+        {
+          "path": "packages/core/src/shell.ts",
+          "start": 177,
+          "end": 242,
+          "label": "Shell 运行服务"
+        },
+        {
+          "path": "packages/core/src/session/environment.ts",
+          "start": 9,
+          "end": 33,
+          "label": "会话临时变量"
+        }
+      ]
+    },
+    {
+      "slug": "share",
+      "title": "Share：保留字段、历史服务与当前导出路径",
+      "original": "share/README.md",
+      "references": [
+        {
+          "path": "packages/schema/src/config.ts",
+          "start": 43,
+          "end": 108,
+          "label": "分享配置字段"
+        },
+        {
+          "path": "packages/core/src/session/sql.ts",
+          "start": 56,
+          "end": 121,
+          "label": "兼容存储列"
+        },
+        {
+          "path": "packages/cli/src/commands/handlers/session/export.ts",
+          "start": 71,
+          "end": 84,
+          "label": "当前导出入口"
+        },
+        {
+          "path": "packages/core/src/session/transfer.ts",
+          "start": 42,
+          "end": 107,
+          "label": "传输与脱敏实现"
+        },
+        {
+          "path": "packages/protocol/src/api.ts",
+          "start": 147,
+          "end": 212,
+          "label": "当前协议组合"
+        }
+      ]
+    },
+    {
+      "slug": "project",
+      "title": "Project、Location 与 Environment：三个不同坐标",
+      "original": "project/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/project.ts",
+          "start": 46,
+          "end": 111,
+          "label": "项目解析结果"
+        },
+        {
+          "path": "packages/core/src/project.ts",
+          "start": 162,
+          "end": 227,
+          "label": "项目服务"
+        },
+        {
+          "path": "packages/core/src/location.ts",
+          "start": 13,
+          "end": 50,
+          "label": "Location 定义"
+        },
+        {
+          "path": "packages/core/src/environment/index.ts",
+          "start": 65,
+          "end": 130,
+          "label": "执行环境属性"
+        }
+      ]
+    },
+    {
+      "slug": "file",
+      "title": "File：目标解析、访问授权与文件变更",
+      "original": "file/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/file-access.ts",
+          "start": 103,
+          "end": 168,
+          "label": "目标与权限"
+        },
+        {
+          "path": "packages/core/src/filesystem.ts",
+          "start": 99,
+          "end": 164,
+          "label": "文件浏览服务"
+        },
+        {
+          "path": "packages/core/src/file-write.ts",
+          "start": 25,
+          "end": 90,
+          "label": "写入公共路径"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/read.ts",
+          "start": 45,
+          "end": 110,
+          "label": "读取工具与指令发现"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/edit.ts",
+          "start": 282,
+          "end": 347,
+          "label": "定点修改"
+        }
+      ]
+    },
+    {
+      "slug": "storage",
+      "title": "Storage：SQLite、事件日志与消息投影",
+      "original": "storage/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/database/database.ts",
+          "start": 35,
+          "end": 100,
+          "label": "初始化、pragma 与迁移"
+        },
+        {
+          "path": "packages/core/src/session/sql.ts",
+          "start": 39,
+          "end": 104,
+          "label": "当前会话表"
+        },
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 182,
+          "end": 247,
+          "label": "事件服务契约"
+        },
+        {
+          "path": "packages/core/src/session/projector.ts",
+          "start": 46,
+          "end": 111,
+          "label": "会话投影"
+        },
+        {
+          "path": "packages/core/src/kv.ts",
+          "start": 27,
+          "end": 92,
+          "label": "SQLite KV"
+        },
+        {
+          "path": "packages/cli/src/database-path.ts",
+          "start": 4,
+          "end": 13,
+          "label": "CLI 数据库选择"
+        },
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 226,
+          "end": 266,
+          "label": "日志载荷持久化默认值"
+        },
+        {
+          "path": "packages/server/src/routes.ts",
+          "start": 208,
+          "end": 248,
+          "label": "宿主传入日志保留选项"
+        }
+      ]
+    },
+    {
+      "slug": "snapshot",
+      "title": "Snapshot：文件树、步骤边界与选择性恢复",
+      "original": "snapshot/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/snapshot.ts",
+          "start": 44,
+          "end": 109,
+          "label": "快照接口与可空捕获"
+        },
+        {
+          "path": "packages/core/src/snapshot.ts",
+          "start": 86,
+          "end": 151,
+          "label": "非本地边界"
+        },
+        {
+          "path": "packages/core/src/session/runner/step.ts",
+          "start": 90,
+          "end": 155,
+          "label": "步骤起始快照"
+        },
+        {
+          "path": "packages/core/src/session/revert.ts",
+          "start": 23,
+          "end": 88,
+          "label": "撤销实现"
+        }
+      ]
+    },
+    {
+      "slug": "patch",
+      "title": "Patch：解析补丁与受控文件变更",
+      "original": "patch/README.md",
+      "references": [
+        {
+          "path": "packages/util/src/patch.ts",
+          "start": 6,
+          "end": 71,
+          "label": "补丁辅助逻辑"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/patch.ts",
+          "start": 53,
+          "end": 118,
+          "label": "模型补丁工具"
+        },
+        {
+          "path": "packages/core/src/file-mutation.ts",
+          "start": 37,
+          "end": 102,
+          "label": "文件变更服务"
+        },
+        {
+          "path": "packages/core/test/tool-patch-target-environment.test.ts",
+          "start": 95,
+          "end": 160,
+          "label": "上游环境目标测试"
+        }
+      ]
+    },
+    {
+      "slug": "worktree",
+      "title": "Worktree：策略化代码副本与 Workspace 的边界",
+      "original": "worktree/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/worktree.ts",
+          "start": 94,
+          "end": 159,
+          "label": "工作树服务"
+        },
+        {
+          "path": "packages/core/src/worktree/strategies.ts",
+          "start": 31,
+          "end": 74,
+          "label": "策略注册"
+        },
+        {
+          "path": "packages/core/src/worktree/git.ts",
+          "start": 10,
+          "end": 39,
+          "label": "Git 策略"
+        },
+        {
+          "path": "packages/core/src/workspace.ts",
+          "start": 112,
+          "end": 177,
+          "label": "Workspace 层"
+        }
+      ]
+    },
+    {
+      "slug": "auth",
+      "title": "Auth：凭证、集成连接与服务认证",
+      "original": "auth/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/credential.ts",
+          "start": 40,
+          "end": 105,
+          "label": "刷新失败后的状态"
+        },
+        {
+          "path": "packages/core/src/credential.ts",
+          "start": 58,
+          "end": 123,
+          "label": "凭证管理接口"
+        },
+        {
+          "path": "packages/core/src/integration.ts",
+          "start": 195,
+          "end": 260,
+          "label": "接入与连接"
+        },
+        {
+          "path": "packages/core/src/database/database.ts",
+          "start": 33,
+          "end": 98,
+          "label": "旧凭证导入范围"
+        },
+        {
+          "path": "packages/server/src/auth.ts",
+          "start": 11,
+          "end": 76,
+          "label": "服务认证配置"
+        }
+      ]
+    },
+    {
+      "slug": "mcp",
+      "title": "MCP：连接生命周期、工具、资源与能力协商",
+      "original": "mcp/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/mcp/index.ts",
+          "start": 212,
+          "end": 277,
+          "label": "MCP 服务"
+        },
+        {
+          "path": "packages/core/src/mcp/client.ts",
+          "start": 306,
+          "end": 371,
+          "label": "连接能力与协商"
+        },
+        {
+          "path": "packages/core/src/mcp/client.ts",
+          "start": 419,
+          "end": 484,
+          "label": "环境与连接生命周期"
+        },
+        {
+          "path": "packages/core/src/tool/mcp.ts",
+          "start": 37,
+          "end": 102,
+          "label": "工具封装"
+        },
+        {
+          "path": "packages/core/src/config/plugin/mcp.ts",
+          "start": 42,
+          "end": 61,
+          "label": "配置注册"
+        }
+      ]
+    },
+    {
+      "slug": "plugin",
+      "title": "Plugin：Transform、Runtime Hook 与 Scope",
+      "original": "plugin/README.md",
+      "references": [
+        {
+          "path": "packages/plugin/src/README.md",
+          "start": 12,
+          "end": 77,
+          "label": "Promise API"
+        },
+        {
+          "path": "packages/plugin/src/effect/README.md",
+          "start": 32,
+          "end": 97,
+          "label": "Effect API 与同步变换"
+        },
+        {
+          "path": "packages/core/src/state.ts",
+          "start": 179,
+          "end": 244,
+          "label": "注册状态重建"
+        },
+        {
+          "path": "packages/core/src/plugin/hooks.ts",
+          "start": 48,
+          "end": 113,
+          "label": "运行时钩子"
+        },
+        {
+          "path": "packages/core/src/plugin/service.ts",
+          "start": 9,
+          "end": 45,
+          "label": "激活与关闭"
+        }
+      ]
+    },
+    {
+      "slug": "lsp",
+      "title": "LSP：兼容配置与当前实现的核对边界",
+      "original": "lsp/README.md",
+      "references": [
+        {
+          "path": "packages/schema/src/config/lsp.ts",
+          "start": 6,
+          "end": 19,
+          "label": "保留的配置 Schema"
+        },
+        {
+          "path": "packages/core/src/config/normalize.ts",
+          "start": 221,
+          "end": 286,
+          "label": "配置归一化"
+        },
+        {
+          "path": "packages/core/src/plugin/internal.ts",
+          "start": 220,
+          "end": 285,
+          "label": "当前内置能力组合"
+        },
+        {
+          "path": "packages/protocol/src/api.ts",
+          "start": 147,
+          "end": 212,
+          "label": "当前协议组合"
+        }
+      ]
+    },
+    {
+      "slug": "format",
+      "title": "Formatter：写后格式处理与运行环境限制",
+      "original": "format/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/formatter.ts",
+          "start": 57,
+          "end": 108,
+          "label": "匹配与本地限制"
+        },
+        {
+          "path": "packages/core/src/formatter/builtins.ts",
+          "start": 46,
+          "end": 111,
+          "label": "内置定义"
+        },
+        {
+          "path": "packages/core/src/config/plugin/formatter.ts",
+          "start": 17,
+          "end": 77,
+          "label": "配置贡献"
+        }
+      ]
+    },
+    {
+      "slug": "provider-sdk",
+      "title": "Client、SDK 与 Provider SDK：三个不同的 SDK",
+      "original": "provider/sdk/openai-compatible/src/README.md",
+      "references": [
+        {
+          "path": "packages/client/package.json",
+          "start": 18,
+          "end": 64,
+          "label": "Client 公开入口"
+        },
+        {
+          "path": "packages/sdk/package.json",
+          "start": 18,
+          "end": 51,
+          "label": "SDK 公开入口"
+        },
+        {
+          "path": "packages/sdk/src/opencode.ts",
+          "start": 11,
+          "end": 42,
+          "label": "Promise 宿主封装"
+        },
+        {
+          "path": "packages/sdk/src/effect/opencode.ts",
+          "start": 46,
+          "end": 62,
+          "label": "Effect 宿主封装"
+        },
+        {
+          "path": "packages/core/src/aisdk-native.ts",
+          "start": 7,
+          "end": 72,
+          "label": "Provider 兼容桥接"
+        }
+      ]
+    },
+    {
+      "slug": "config",
+      "title": "Config：多来源加载、迁移与组织策略",
+      "original": "config/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/config.ts",
+          "start": 344,
+          "end": 409,
+          "label": "配置加载与顺序"
+        },
+        {
+          "path": "packages/core/src/config/discovery.ts",
+          "start": 31,
+          "end": 96,
+          "label": "系统受管来源"
+        },
+        {
+          "path": "packages/core/src/config/normalize.ts",
+          "start": 31,
+          "end": 96,
+          "label": "规范化与迁移"
+        },
+        {
+          "path": "packages/core/src/config/variable.ts",
+          "start": 44,
+          "end": 109,
+          "label": "变量与文件引用"
+        },
+        {
+          "path": "packages/core/src/managed-policy.ts",
+          "start": 11,
+          "end": 76,
+          "label": "策略排序"
+        },
+        {
+          "path": "packages/core/src/config/plugin/provider.ts",
+          "start": 17,
+          "end": 82,
+          "label": "配置到领域贡献"
+        }
+      ]
+    },
+    {
+      "slug": "bus",
+      "title": "Bus：瞬时通知、持久事件与重放",
+      "original": "bus/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 121,
+          "end": 186,
+          "label": "原子 commit 契约"
+        },
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 34,
+          "end": 99,
+          "label": "序号计算"
+        },
+        {
+          "path": "packages/core/src/session/projector.ts",
+          "start": 46,
+          "end": 111,
+          "label": "会话事件投影"
+        },
+        {
+          "path": "packages/server/src/event-feed.ts",
+          "start": 23,
+          "end": 88,
+          "label": "对外事件流"
+        },
+        {
+          "path": "packages/protocol/src/groups/event.ts",
+          "start": 85,
+          "end": 94,
+          "label": "事件协议"
+        },
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 226,
+          "end": 266,
+          "label": "日志载荷持久化默认值"
+        },
+        {
+          "path": "packages/server/src/routes.ts",
+          "start": 208,
+          "end": 248,
+          "label": "宿主传入日志保留选项"
+        }
+      ]
+    },
+    {
+      "slug": "env",
+      "title": "Env：进程变量、会话变量与执行环境",
+      "original": "env/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/session/environment.ts",
+          "start": 18,
+          "end": 33,
+          "label": "临时变量 Map"
+        },
+        {
+          "path": "packages/core/src/environment/index.ts",
+          "start": 65,
+          "end": 130,
+          "label": "执行环境"
+        },
+        {
+          "path": "packages/core/src/config/variable.ts",
+          "start": 34,
+          "end": 99,
+          "label": "配置变量替换"
+        },
+        {
+          "path": "packages/core/src/env-secret/sql.ts",
+          "start": 6,
+          "end": 21,
+          "label": "已移除实验的兼容表"
+        }
+      ]
+    },
+    {
+      "slug": "flag",
+      "title": "Flag：按通道、配置与环境解析实验能力",
+      "original": "flag/README.md",
+      "references": [
+        {
+          "path": "packages/core/src/flag.ts",
+          "start": 16,
+          "end": 81,
+          "label": "开关查询接口"
+        },
+        {
+          "path": "packages/core/src/flag/resolve.ts",
+          "start": 33,
+          "end": 64,
+          "label": "解析顺序与例外"
+        },
+        {
+          "path": "packages/schema/src/config/flag.ts",
+          "start": 4,
+          "end": 55,
+          "label": "开关注册与分类"
+        },
+        {
+          "path": "packages/core/src/plugin/agent.ts",
+          "start": 57,
+          "end": 122,
+          "label": "插件响应开关变化"
+        }
+      ]
+    },
+    {
+      "slug": "global",
+      "title": "Global：路径解析、服务注入与运行时差异",
+      "original": "global/README.md",
+      "references": [
+        {
+          "path": "packages/util/src/global.ts",
+          "start": 15,
+          "end": 80,
+          "label": "默认路径与服务"
+        },
+        {
+          "path": "packages/util/src/global.ts",
+          "start": 63,
+          "end": 86,
+          "label": "创建与 tmp 规范化"
+        },
+        {
+          "path": "packages/util/src/global-roots.ts",
+          "start": 11,
+          "end": 19,
+          "label": "XDG 根"
+        },
+        {
+          "path": "packages/util/src/global-roots.workerd.ts",
+          "start": 7,
+          "end": 16,
+          "label": "workerd 根"
+        },
+        {
+          "path": "packages/cli/src/commands/handlers/debug/paths.ts",
+          "start": 8,
+          "end": 23,
+          "label": "CLI 路径入口"
+        }
+      ]
+    },
+    {
+      "slug": "installation",
+      "title": "Installation：版本、通道与更新流程",
+      "original": "installation/README.md",
+      "references": [
+        {
+          "path": "packages/cli/src/version.ts",
+          "start": 8,
+          "end": 28,
+          "label": "构建版本与通道"
+        },
+        {
+          "path": "packages/cli/src/commands/handlers/upgrade.ts",
+          "start": 10,
+          "end": 75,
+          "label": "升级入口"
+        },
+        {
+          "path": "packages/cli/src/services/updater.ts",
+          "start": 111,
+          "end": 176,
+          "label": "更新服务"
+        },
+        {
+          "path": "package.json",
+          "start": 5,
+          "end": 70,
+          "label": "根包版本"
+        }
+      ]
+    },
+    {
+      "slug": "bun",
+      "title": "Bun 与平台适配：从封装函数到条件导入",
+      "original": "bun/README.md",
+      "references": [
+        {
+          "path": "packages/core/package.json",
+          "start": 36,
+          "end": 101,
+          "label": "运行时条件导入"
+        },
+        {
+          "path": "packages/util/src/runtime-import.ts",
+          "start": 1,
+          "end": 1,
+          "label": "模块加载适配"
+        },
+        {
+          "path": "packages/util/src/npm.ts",
+          "start": 35,
+          "end": 100,
+          "label": "依赖安装服务"
+        },
+        {
+          "path": "packages/core/src/codemode/bun.ts",
+          "start": 262,
+          "end": 327,
+          "label": "Code Mode 受控 API"
+        }
+      ]
+    },
+    {
+      "slug": "id",
+      "title": "ID：有序标识、Schema 类型与用途边界",
+      "original": "id/README.md",
+      "references": [
+        {
+          "path": "packages/schema/src/identifier.ts",
+          "start": 19,
+          "end": 40,
+          "label": "当前生成器"
+        },
+        {
+          "path": "packages/schema/src/session-id.ts",
+          "start": 5,
+          "end": 12,
+          "label": "会话 ID 类型"
+        },
+        {
+          "path": "packages/core/src/bus.ts",
+          "start": 34,
+          "end": 99,
+          "label": "事件顺序"
+        }
+      ]
+    },
+    {
+      "slug": "util",
+      "title": "Util：共享能力、平台服务与纯函数",
+      "original": "util/README.md",
+      "references": [
+        {
+          "path": "packages/util/src/path.ts",
+          "start": 1,
+          "end": 66,
+          "label": "路径契约"
+        },
+        {
+          "path": "packages/util/src/process.ts",
+          "start": 57,
+          "end": 122,
+          "label": "进程能力"
+        },
+        {
+          "path": "packages/util/src/effect/app-node.ts",
+          "start": 3,
+          "end": 14,
+          "label": "服务层级"
+        },
+        {
+          "path": "packages/util/src/observability.ts",
+          "start": 20,
+          "end": 57,
+          "label": "观察性入口"
+        },
+        {
+          "path": "packages/core/src/util/wildcard.ts",
+          "start": 4,
+          "end": 15,
+          "label": "领域匹配辅助"
+        }
+      ]
+    }
+  ]
+}

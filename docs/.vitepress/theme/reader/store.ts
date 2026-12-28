@@ -35,6 +35,7 @@ export const BOOKS: [string, string][] = [
   ['/tinyllm/', 'TinyLLM 教程'],
   ['/thinking-and-acting/', '思考与行动之间'],
   ['/learn-agent-rust/', 'Learn Agent by Rust'],
+  ['/opencode-source/', 'OpenCode 源码中文详解'],
   ['/representation-learning/', '表征学习'],
   ['/understanding-deep-learning/', '理解深度学习'],
   ['/moe-handbook-zh/', '终极 MoE 训练手册'],

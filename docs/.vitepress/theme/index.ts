@@ -39,6 +39,7 @@ export default {
     app.component('PostTrainingMap', PostTrainingMap)
     app.component('PostTrainingReader', PostTrainingReader)
     app.component('GgufMap', GgufMap)
+    app.component('OpenCodeMap', defineAsyncComponent(() => import('./components/OpenCodeMap.vue')))
     app.component('MathMap', defineAsyncComponent(() => import('./components/MathMap.vue')))
     app.component('MathExperiment', defineAsyncComponent(() => import('./components/MathExperiment.vue')))
     app.component('MathLens', defineAsyncComponent(() => import('./components/MathLens.vue')))

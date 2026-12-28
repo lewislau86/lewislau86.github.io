@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 642" role="img" aria-labelledby="title desc" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">模型请求在哪里汇合？</title><desc id="desc">历史、指令与工具不是同一段字符串</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<text x="30" y="40" text-anchor="start" font-size="25" fill="#0f172a">模型请求在哪里汇合？</text>
+<text x="30" y="70" text-anchor="start" font-size="15" fill="#64748b">历史、指令与工具不是同一段字符串</text>
+<rect x="45" y="112" width="330" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="210.0" y="139" text-anchor="middle" font-size="19" fill="#2563eb">SessionContext</text>
+<text x="210.0" y="162" text-anchor="middle" font-size="15" fill="#334155">Agent、模型、历史与工具快照</text>
+<rect x="465" y="112" width="330" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="630.0" y="139" text-anchor="middle" font-size="19" fill="#2563eb">Instructions / 附件</text>
+<text x="630.0" y="162" text-anchor="middle" font-size="15" fill="#334155">初始指令、局部规则、媒体</text>
+<rect x="45" y="242" width="330" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="210.0" y="269" text-anchor="middle" font-size="19" fill="#0f766e">baseTranscript / replay</text>
+<text x="210.0" y="292" text-anchor="middle" font-size="15" fill="#334155">system 与模型消息转换</text>
+<rect x="465" y="242" width="330" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="630.0" y="269" text-anchor="middle" font-size="19" fill="#0f766e">Tool definitions</text>
+<text x="630.0" y="292" text-anchor="middle" font-size="15" fill="#334155">模型可见定义与执行映射</text>
+<polyline points="210,182 210,236" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="630,182 630,216 240,216 240,236" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="255" y="370" width="330" height="64" rx="10" fill="white" stroke="#b45309" stroke-width="1.5"/>
+<text x="420.0" y="397" text-anchor="middle" font-size="19" fill="#b45309">Session context hook</text>
+<text x="420.0" y="420" text-anchor="middle" font-size="15" fill="#334155">深拷贝定义，处理改名与删除</text>
+<polyline points="210,312 210,342 365,342 365,364" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="630,312 630,342 475,342 475,364" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="255" y="500" width="330" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420.0" y="527" text-anchor="middle" font-size="19" fill="#2563eb">model.request / HTTP</text>
+<text x="420.0" y="550" text-anchor="middle" font-size="15" fill="#334155">路由、传输钩子与最终请求</text>
+<polyline points="420,440 420,494" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="30" y="614" text-anchor="start" font-size="15" fill="#64748b">基础 system 不是网络最终内容；标题、压缩和生成有各自的请求钩子。</text>
+</svg>
