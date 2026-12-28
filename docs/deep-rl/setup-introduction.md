@@ -9,7 +9,7 @@ editLink: false
 
 # 课程与环境 · 欢迎来到课程 🤗
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-1) · [下一篇](./setup.md)
+[全书目录](./index.md#part-1) · [下一篇](./setup.md)
 
 ::: info 版本提示
 这是 2023 年的社区译稿。原课排行榜和第 7 单元在线对战已停用，实验依赖、报名和证书信息请核对[原课维护说明](https://github.com/huggingface/deep-rl-class#course-maintenance-notice-)和当前课程页面。

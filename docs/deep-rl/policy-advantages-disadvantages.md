@@ -9,7 +9,7 @@ editLink: false
 
 # 策略梯度 · 策略梯度方法的优缺点
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-8) · [上一篇](./policy-what-are-policy-based-methods.md) · [下一篇](./policy-policy-gradient.md)
+[全书目录](./index.md#part-8) · [上一篇](./policy-what-are-policy-based-methods.md) · [下一篇](./policy-policy-gradient.md)
 
 关于这点，你或许会问，“深度 Q-learning 已经棒极了！为什么还使用策略梯度理论？”。为了回答这个问题，让我们先学习一下<strong>策略梯度理论的优缺点</strong>。
 

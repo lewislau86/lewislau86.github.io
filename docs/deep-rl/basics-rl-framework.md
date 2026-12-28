@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习入门 · 强化学习框架
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-2) · [上一篇](./basics-what-is-rl.md) · [下一篇](./basics-tasks.md)
+[全书目录](./index.md#part-2) · [上一篇](./basics-what-is-rl.md) · [下一篇](./basics-tasks.md)
 
 ## RL 过程
 

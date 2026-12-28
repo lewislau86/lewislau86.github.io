@@ -9,7 +9,7 @@ editLink: false
 
 # 近端策略优化 · 可视化裁剪代理目标函数
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-12) · [上一篇](./ppo-clipped-surrogate-objective.md) · [下一篇](./ppo-hands-on-cleanrl.md)
+[全书目录](./index.md#part-12) · [上一篇](./ppo-clipped-surrogate-objective.md) · [下一篇](./ppo-hands-on-cleanrl.md)
 
 别担心，<strong>如果现在这个概念对你来说还有些难以理解是很正常的</strong>。接下来，我们将看一下这个裁剪替代目标函数的真实面目，这将有助于更好地理解其作用。
 

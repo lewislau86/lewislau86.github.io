@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 术语表
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-q-learning-recap.md) · [下一篇](./tabular-hands-on.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-q-learning-recap.md) · [下一篇](./tabular-hands-on.md)
 
 这是一个由社区创建的词汇表，欢迎投稿！
 

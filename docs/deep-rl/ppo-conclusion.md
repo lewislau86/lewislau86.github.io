@@ -9,7 +9,7 @@ editLink: false
 
 # 近端策略优化 · 结论
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-12) · [上一篇](./ppo-hands-on-cleanrl.md) · [下一篇](./ppo-additional-readings.md)
+[全书目录](./index.md#part-12) · [上一篇](./ppo-hands-on-cleanrl.md) · [下一篇](./ppo-additional-readings.md)
 
 今天的内容到这里就结束了。祝贺你完成了本单元和教程！
 

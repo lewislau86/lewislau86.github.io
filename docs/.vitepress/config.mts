@@ -166,7 +166,6 @@ export default defineConfig({
       {
         text: '知识库',
         items: [
-          { text: '文档首页', link: '/' },
           { text: '我的笔记', link: '/notes' },
           { text: '关于', link: '/about' }
         ]
@@ -243,8 +242,8 @@ export default defineConfig({
     notFound: {
       title: '文档未找到',
       quote: '这篇文档可能已移动或尚未创建，请返回首页查找。',
-      linkLabel: '返回文档首页',
-      linkText: '返回文档首页'
+      linkLabel: '返回知识库首页',
+      linkText: '返回知识库首页'
     },
     outline: { level: [2, 3], label: '本页目录' },
     docFooter: { prev: '上一篇', next: '下一篇' },

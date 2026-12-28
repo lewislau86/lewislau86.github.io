@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · Q 学习测验
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-hands-on.md) · [下一篇](./tabular-conclusion.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-hands-on.md) · [下一篇](./tabular-conclusion.md)
 
 想要获得最佳的学习效果并[避免产生自以为是的幻觉](https://www.coursera.org/lecture/learning-how-to-learn/illusions-of-competence-BuFzf)，<strong>对自己进行测试</strong>是非常重要的。这会帮助你找到<strong>需要加强知识的领域</strong>。
 

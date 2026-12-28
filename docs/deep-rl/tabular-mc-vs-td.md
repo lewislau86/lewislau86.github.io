@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 蒙特卡洛与时序差分学习
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-bellman-equation.md) · [下一篇](./tabular-mid-way-recap.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-bellman-equation.md) · [下一篇](./tabular-mid-way-recap.md)
 
 在深入学习Q-learning算法之前，我们需要先了解一下两种学习策略。
 

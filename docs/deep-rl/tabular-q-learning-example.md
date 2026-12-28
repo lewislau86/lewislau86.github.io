@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 一个 Q 学习示例
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-q-learning.md) · [下一篇](./tabular-q-learning-recap.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-q-learning.md) · [下一篇](./tabular-q-learning-recap.md)
 
 为了更好的理解 Q-learning 算法，我们举一个简单的例子：
 

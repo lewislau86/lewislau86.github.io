@@ -9,7 +9,7 @@ editLink: false
 
 # 近端策略优化 · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-12) · [上一篇](./marl-additional-readings.md) · [下一篇](./ppo-intuition-behind-ppo.md)
+[全书目录](./index.md#part-12) · [上一篇](./marl-additional-readings.md) · [下一篇](./ppo-intuition-behind-ppo.md)
 
 ::: tip 本单元学习目标
 从新旧策略的概率比出发，判断裁剪在哪一侧起作用。

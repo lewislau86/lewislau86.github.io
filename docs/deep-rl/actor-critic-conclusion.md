@@ -9,7 +9,7 @@ editLink: false
 
 # Actor-Critic · 结论
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-10) · [上一篇](./actor-critic-hands-on.md) · [下一篇](./actor-critic-additional-readings.md)
+[全书目录](./index.md#part-10) · [上一篇](./actor-critic-hands-on.md) · [下一篇](./actor-critic-additional-readings.md)
 
 祝贺你完成了本单元和教程。 你刚刚训练了你的第一个虚拟智能机器人🥳。
 

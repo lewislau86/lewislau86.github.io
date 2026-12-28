@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 结论
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-quiz.md) · [下一篇](./tabular-additional-readings.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-quiz.md) · [下一篇](./tabular-additional-readings.md)
 
 恭喜你完成了本章！这里包含了大量的信息，同时恭喜你完成了整个教程，你刚刚从零开始实现了你的第一个强化学习智能体，并在 Hub 上分享了它🥳。
 

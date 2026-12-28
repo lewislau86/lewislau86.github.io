@@ -9,7 +9,7 @@ editLink: false
 
 # 机器狗 Huggy · 与 Huggy 一起玩耍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-3) · [上一篇](./huggy-train.md) · [下一篇](./huggy-conclusion.md)
+[全书目录](./index.md#part-3) · [上一篇](./huggy-train.md) · [下一篇](./huggy-conclusion.md)
 
 现在你已经训练了 Huggy 并将其推送到仓库。 <strong>你将可以和他一起玩❤️</strong>
 

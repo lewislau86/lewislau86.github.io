@@ -9,7 +9,7 @@ editLink: false
 
 # 多智能体 · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-11) · [上一篇](./actor-critic-additional-readings.md) · [下一篇](./marl-introduction-to-marl.md)
+[全书目录](./index.md#part-11) · [上一篇](./actor-critic-additional-readings.md) · [下一篇](./marl-introduction-to-marl.md)
 
 ::: tip 本单元学习目标
 跟着两支球队理解多智能体训练，分清合作、竞争与自我对弈。

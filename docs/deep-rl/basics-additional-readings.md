@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习入门 · 补充阅读
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-2) · [上一篇](./basics-conclusion.md) · [下一篇](./huggy-introduction.md)
+[全书目录](./index.md#part-2) · [上一篇](./basics-conclusion.md) · [下一篇](./huggy-introduction.md)
 
 如果你想深入了解，请参考以下<strong>可选阅读材料</strong>。
 

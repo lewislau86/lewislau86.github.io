@@ -6,7 +6,7 @@ pageClass: tinyzero-course
 
 # TinyZero：从零训练一个会下五子棋的 AI
 
-[知识库首页](../index.md) · [全书目录](#全书目录) · [第 0 章 · 环境准备](./setup.md) · [先下一手](./play.md) · [打开 Notebook](./notebooks/setup.md)
+[全书目录](#全书目录) · [第 0 章 · 环境准备](./setup.md) · [先下一手](./play.md) · [打开 Notebook](./notebooks/setup.md)
 
 白棋刚下完第八手。你执黑，桌上有 73 个空位，只有一个能让你撑过下一轮。先去[五子棋实验室](./play.md)落一子。输了就悔棋，再试一次。
 

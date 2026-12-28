@@ -9,7 +9,7 @@ editLink: false
 
 # PPO 与 Doom · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-13) · [上一篇](./ppo-additional-readings.md) · [下一篇](./doom-hands-on-sf.md)
+[全书目录](./index.md#part-13) · [上一篇](./ppo-additional-readings.md) · [下一篇](./doom-hands-on-sf.md)
 
 ::: tip 本单元学习目标
 跟着 Sample Factory 在 Doom 中采样，区分训练速度与策略表现。

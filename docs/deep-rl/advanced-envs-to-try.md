@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习前沿 · 值得尝试的有趣环境
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-14) · [上一篇](./advanced-curriculum-learning.md) · [下一篇](./advanced-godotrl.md)
+[全书目录](./index.md#part-14) · [上一篇](./advanced-curriculum-learning.md) · [下一篇](./advanced-godotrl.md)
 
 我们在这里提供了一些有趣的环境，你可以尝试在这些环境中训练你的智能体：
 

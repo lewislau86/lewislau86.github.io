@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习入门 · 什么是强化学习？
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-2) · [上一篇](./basics-introduction.md) · [下一篇](./basics-rl-framework.md)
+[全书目录](./index.md#part-2) · [上一篇](./basics-introduction.md) · [下一篇](./basics-rl-framework.md)
 
 要了解强化学习，让我们从宏观角度开始。
 

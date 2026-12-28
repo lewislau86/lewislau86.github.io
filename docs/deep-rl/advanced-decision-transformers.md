@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习前沿 · 决策 Transformer 与离线强化学习
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-14) · [上一篇](./advanced-rlhf.md) · [下一篇](./advanced-language-models.md)
+[全书目录](./index.md#part-14) · [上一篇](./advanced-rlhf.md) · [下一篇](./advanced-language-models.md)
 
 决策 Transformer 模型是由[Chen L.等人在 "Decision Transformer: Reinforcement Learning via Sequence Modeling" 中提出的](https://arxiv.org/abs/2106.01345)。它将强化学习抽象为一个条件序列建模问题。
 

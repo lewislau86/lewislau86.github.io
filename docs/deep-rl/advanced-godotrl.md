@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习前沿 · Godot RL 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-14) · [上一篇](./advanced-envs-to-try.md) · [下一篇](./advanced-rl-documentation.md)
+[全书目录](./index.md#part-14) · [上一篇](./advanced-envs-to-try.md) · [下一篇](./advanced-rl-documentation.md)
 
 [Godot RL 智能体](https://github.com/edbeeching/godot_rl_agents)是一个开源软件包，为视频游戏开发者、人工智能研究人员和爱好者提供了学习其非玩家角色（NPC）或智能体的复杂行为的机会。
 

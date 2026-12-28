@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习入门 · 深度强化学习中的 "Deep"
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-2) · [上一篇](./basics-two-methods.md) · [下一篇](./basics-summary.md)
+[全书目录](./index.md#part-2) · [上一篇](./basics-two-methods.md) · [下一篇](./basics-summary.md)
 
 ::: tip
 

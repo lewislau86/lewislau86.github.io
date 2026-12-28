@@ -9,7 +9,7 @@ editLink: false
 
 # Unity ML-Agents · SnowballTarget 环境
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-9) · [上一篇](./unity-how-mlagents-works.md) · [下一篇](./unity-pyramids.md)
+[全书目录](./index.md#part-9) · [上一篇](./unity-how-mlagents-works.md) · [下一篇](./unity-pyramids.md)
 
 <img loading="lazy" src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit7/snowballtarget.gif" alt="SnowballTarget" />
 

@@ -9,7 +9,7 @@ editLink: false
 
 # Actor-Critic · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-10) · [上一篇](./unity-conclusion.md) · [下一篇](./actor-critic-variance-problem.md)
+[全书目录](./index.md#part-10) · [上一篇](./unity-conclusion.md) · [下一篇](./actor-critic-variance-problem.md)
 
 ::: tip 本单元学习目标
 分清负责选动作的策略和负责估值的评论员，理解优势的符号。

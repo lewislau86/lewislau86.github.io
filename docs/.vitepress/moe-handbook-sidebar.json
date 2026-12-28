@@ -3,10 +3,6 @@
     "text": "终极 MoE 训练手册",
     "items": [
       {
-        "text": "返回知识库",
-        "link": "/"
-      },
-      {
         "text": "封面与目录",
         "link": "/moe-handbook-zh/"
       }

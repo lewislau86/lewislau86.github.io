@@ -9,7 +9,7 @@ editLink: false
 
 # 深度 Q 学习 · 深度 Q 算法
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-6) · [上一篇](./dqn-deep-q-network.md) · [下一篇](./dqn-glossary.md)
+[全书目录](./index.md#part-6) · [上一篇](./dqn-deep-q-network.md) · [下一篇](./dqn-glossary.md)
 
 我们了解到深度 Q-learning <strong>使用深度神经网络来近似每个状态下可能动作的不同 Q 值</strong> (价值函数估计)。
 

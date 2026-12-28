@@ -9,7 +9,7 @@ editLink: false
 
 # 策略梯度 · 深入理解策略梯度
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-8) · [上一篇](./policy-advantages-disadvantages.md) · [下一篇](./policy-pg-theorem.md)
+[全书目录](./index.md#part-8) · [上一篇](./policy-advantages-disadvantages.md) · [下一篇](./policy-pg-theorem.md)
 
 ## 了解全局
 

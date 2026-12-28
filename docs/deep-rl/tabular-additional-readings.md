@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 补充阅读
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-conclusion.md) · [下一篇](./dqn-introduction.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-conclusion.md) · [下一篇](./dqn-introduction.md)
 
 如果你想更深入地学习，这些是可供选择的阅读材料。
 

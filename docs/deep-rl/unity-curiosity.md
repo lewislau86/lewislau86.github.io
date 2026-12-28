@@ -9,7 +9,7 @@ editLink: false
 
 # Unity ML-Agents · （可选）深度强化学习中的好奇心是什么？
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-9) · [上一篇](./unity-pyramids.md) · [下一篇](./unity-hands-on.md)
+[全书目录](./index.md#part-9) · [上一篇](./unity-pyramids.md) · [下一篇](./unity-hands-on.md)
 
 这是关于好奇心机制的介绍(选修)，如果你想要了解更多，你可以阅读下面两篇补充文章，这里面会探讨其中的数学细节：
 

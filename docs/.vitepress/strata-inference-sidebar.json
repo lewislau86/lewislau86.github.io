@@ -3,10 +3,6 @@
     "text": "从 Strata 学推理系统",
     "items": [
       {
-        "text": "返回知识库",
-        "link": "/"
-      },
-      {
         "text": "封面与目录",
         "link": "/strata-inference/"
       }

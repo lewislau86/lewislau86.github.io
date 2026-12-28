@@ -9,7 +9,7 @@ editLink: false
 
 # 近端策略优化 · PPO 的直觉
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-12) · [上一篇](./ppo-introduction.md) · [下一篇](./ppo-clipped-surrogate-objective.md)
+[全书目录](./index.md#part-12) · [上一篇](./ppo-introduction.md) · [下一篇](./ppo-clipped-surrogate-objective.md)
 
 近端策略优化(PPO)的理念是通过限制你每一个训练时期你对于策略的改变来提升训练策略的稳定性：<strong>我们想要避免过大的策略更新。</strong>
 

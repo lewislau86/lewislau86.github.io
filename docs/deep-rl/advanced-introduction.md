@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习前沿 · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-14) · [上一篇](./doom-conclusion-sf.md) · [下一篇](./advanced-model-based.md)
+[全书目录](./index.md#part-14) · [上一篇](./doom-conclusion-sf.md) · [下一篇](./advanced-model-based.md)
 
 ::: tip 本单元学习目标
 沿着反馈来源区分离线训练、在线交互与人类偏好学习。

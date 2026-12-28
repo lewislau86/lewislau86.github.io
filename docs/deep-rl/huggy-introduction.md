@@ -9,7 +9,7 @@ editLink: false
 
 # 机器狗 Huggy · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-3) · [上一篇](./basics-additional-readings.md) · [下一篇](./huggy-how-huggy-works.md)
+[全书目录](./index.md#part-3) · [上一篇](./basics-additional-readings.md) · [下一篇](./huggy-how-huggy-works.md)
 
 ::: tip 本单元学习目标
 找出机器狗能看到哪些信息、能控制哪些关节，以及哪些行为会得到奖励。

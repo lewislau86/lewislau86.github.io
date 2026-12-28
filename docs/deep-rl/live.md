@@ -9,7 +9,7 @@ editLink: false
 
 # 课程答疑 · 课程答疑与 Huggy 演示
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-4) · [上一篇](./huggy-conclusion.md) · [下一篇](./tabular-introduction.md)
+[全书目录](./index.md#part-4) · [上一篇](./huggy-conclusion.md) · [下一篇](./tabular-introduction.md)
 
 在第一场直播中，我们解释了课程的运作方式（范围、单元、挑战等）并回答了您的问题。
 

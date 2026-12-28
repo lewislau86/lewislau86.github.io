@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 用 Q 表走冰湖和开出租车
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-glossary.md) · [下一篇](./tabular-quiz.md) · [实验 Notebook](./notebooks/tabular-hands-on.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-glossary.md) · [下一篇](./tabular-quiz.md) · [实验 Notebook](./notebooks/tabular-hands-on.md)
 
 ::: info 版本提示
 这是 2023 年的社区译稿。原课排行榜和第 7 单元在线对战已停用，实验依赖、报名和证书信息请核对[原课维护说明](https://github.com/huggingface/deep-rl-class#course-maintenance-notice-)和当前课程页面。

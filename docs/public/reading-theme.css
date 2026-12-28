@@ -26,7 +26,8 @@
 }
 
 /* Navigation links shared by the book directory and reader. */
-.reading-link {
+.reading-link,
+.NotFound .action .link {
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
@@ -44,12 +45,14 @@
   text-decoration: none;
 }
 
-.reading-link:hover {
+.reading-link:hover,
+.NotFound .action .link:hover {
   border-color: var(--vp-c-brand-1);
   background: var(--vp-c-bg-soft);
 }
 
-.reading-link:focus-visible {
+.reading-link:focus-visible,
+.NotFound .action .link:focus-visible {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 3px;
 }
@@ -59,3 +62,17 @@
   width: 100%;
   margin: 0.75rem 0 1rem;
 }
+
+.doc-home-link { margin-bottom: 1rem; }
+
+.page-home-nav {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 1.25rem 28px 0;
+}
+
+@media (max-width: 760px) {
+  .page-home-nav { max-width: 560px; padding-inline: 16px; }
+}
+
+.NotFound .action .link::before { content: '←'; }

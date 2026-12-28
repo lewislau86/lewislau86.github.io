@@ -9,7 +9,7 @@ editLink: false
 
 # Unity ML-Agents · ML-Agents 的工作原理？
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-9) · [上一篇](./unity-introduction.md) · [下一篇](./unity-snowball-target.md)
+[全书目录](./index.md#part-9) · [上一篇](./unity-introduction.md) · [下一篇](./unity-snowball-target.md)
 
 在训练我们的智能体前 ，我们需要理解 <strong>什么是 ML-Agents 并且他是怎么工作的</strong>。
 

@@ -128,7 +128,6 @@ def render_timeline(course):
 
 def sidebar(course):
     output = [{"text": course["title"], "items": [
-        {"text": "返回知识库", "link": "/"},
         {"text": "课程总览", "link": "/learn-agent-rust/"},
         {"text": "概念导读 · Skills、MCP、RAG 与 Memory", "link": "/learn-agent-rust/knowledge-and-capabilities"},
         {"text": "图编排导读 · LangGraph 与 adk-graph", "link": "/learn-agent-rust/graph-orchestration"},

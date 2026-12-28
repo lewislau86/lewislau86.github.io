@@ -9,7 +9,7 @@ editLink: false
 
 # 机器狗 Huggy · 结论
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-3) · [上一篇](./huggy-play.md) · [下一篇](./live.md)
+[全书目录](./index.md#part-3) · [上一篇](./huggy-play.md) · [下一篇](./live.md)
 
 恭喜你完成了这个奖励单元！
 

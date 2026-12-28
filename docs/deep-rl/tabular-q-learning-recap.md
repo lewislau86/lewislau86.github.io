@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · Q 学习回顾
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-q-learning-example.md) · [下一篇](./tabular-glossary.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-q-learning-example.md) · [下一篇](./tabular-glossary.md)
 
 Q-learning 算法是<strong>一种强化学习算法</strong>，具有以下主要特点：
 

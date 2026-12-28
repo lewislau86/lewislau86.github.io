@@ -9,7 +9,7 @@ editLink: false
 
 # 策略梯度 · （可选）策略梯度定理
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-8) · [上一篇](./policy-policy-gradient.md) · [下一篇](./policy-hands-on.md)
+[全书目录](./index.md#part-8) · [上一篇](./policy-policy-gradient.md) · [下一篇](./policy-hands-on.md)
 
 在这个选修部分中，我们将<strong>研究如何我们将对用于近似策略梯度的目标函数进行微分。</strong>
 

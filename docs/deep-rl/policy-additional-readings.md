@@ -9,7 +9,7 @@ editLink: false
 
 # 策略梯度 · 补充阅读
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-8) · [上一篇](./policy-conclusion.md) · [下一篇](./unity-introduction.md)
+[全书目录](./index.md#part-8) · [上一篇](./policy-conclusion.md) · [下一篇](./unity-introduction.md)
 
 如果你想深入了解，请参考以下<strong>可选阅读材料</strong>。
 

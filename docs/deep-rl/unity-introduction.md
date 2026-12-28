@@ -9,7 +9,7 @@ editLink: false
 
 # Unity ML-Agents · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-9) · [上一篇](./policy-additional-readings.md) · [下一篇](./unity-how-mlagents-works.md)
+[全书目录](./index.md#part-9) · [上一篇](./policy-additional-readings.md) · [下一篇](./unity-how-mlagents-works.md)
 
 ::: tip 本单元学习目标
 在 Unity 场景中定位观测、动作和奖励，比较外部任务奖励与好奇心奖励。

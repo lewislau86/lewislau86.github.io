@@ -3,10 +3,6 @@
     "text": "mini-redis 源码分析",
     "items": [
       {
-        "text": "返回知识库",
-        "link": "/"
-      },
-      {
         "text": "课程总览与下载",
         "link": "/mini-redis/"
       },

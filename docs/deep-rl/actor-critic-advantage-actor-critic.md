@@ -9,7 +9,7 @@ editLink: false
 
 # Actor-Critic · 优势演员-评论员算法（A2C）
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-10) · [上一篇](./actor-critic-variance-problem.md) · [下一篇](./actor-critic-hands-on.md)
+[全书目录](./index.md#part-10) · [上一篇](./actor-critic-variance-problem.md) · [下一篇](./actor-critic-hands-on.md)
 
 ## 使用演员--评论员方法减少方差
 

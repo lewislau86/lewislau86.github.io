@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 什么是强化学习？简要回顾
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-introduction.md) · [下一篇](./tabular-two-types-value-based-methods.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-introduction.md) · [下一篇](./tabular-two-types-value-based-methods.md)
 
 在强化学习中，我们构建一个能<strong>做智能决策</strong>的智能体。例如，一个<strong>学习玩电子游戏</strong>的智能体，或一个能够通过决定<strong>商品的购入种类和售出时间</strong>从而<strong>最大化收益</strong>的交易智能体。
 

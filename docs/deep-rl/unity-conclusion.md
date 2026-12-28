@@ -9,7 +9,7 @@ editLink: false
 
 # Unity ML-Agents · 结论
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-9) · [上一篇](./unity-bonus.md) · [下一篇](./actor-critic-introduction.md)
+[全书目录](./index.md#part-9) · [上一篇](./unity-bonus.md) · [下一篇](./actor-critic-introduction.md)
 
 恭喜完成本单元！你刚刚训练了你的第一个 ML-Agents 并将其分享到了  Hub 🥳。
 

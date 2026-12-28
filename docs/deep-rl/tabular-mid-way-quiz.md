@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 中途测验
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-mid-way-recap.md) · [下一篇](./tabular-q-learning.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-mid-way-recap.md) · [下一篇](./tabular-q-learning.md)
 
 最好的学习方法是<strong>对自己进行测试</strong>。这能[避免过度自信](https://www.coursera.org/lecture/learning-how-to-learn/illusions-of-competence-BuFzf)并帮助我们找到需要加强的方面。
 

@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习前沿 · （自动）课程学习在强化学习中的应用
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-14) · [上一篇](./advanced-language-models.md) · [下一篇](./advanced-envs-to-try.md)
+[全书目录](./index.md#part-14) · [上一篇](./advanced-language-models.md) · [下一篇](./advanced-envs-to-try.md)
 
 虽然本课程中介绍的大部分强化学习方法在实践中表现良好，但在某些情况下，仅使用这些方法可能会失败。例如，在以下情况下可能会出现这种情况：
 

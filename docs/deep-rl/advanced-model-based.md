@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习前沿 · 基于模型的强化学习
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-14) · [上一篇](./advanced-introduction.md) · [下一篇](./advanced-offline-online.md)
+[全书目录](./index.md#part-14) · [上一篇](./advanced-introduction.md) · [下一篇](./advanced-offline-online.md)
 
 基于模型的强化学习（Model-based reinforcement learning）与无模型的强化学习方法在学习上的区别在于学习一个*动力学模型*，但这对于决策过程产生了重要的影响。
 

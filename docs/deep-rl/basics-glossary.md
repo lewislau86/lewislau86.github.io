@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习入门 · 术语表
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-2) · [上一篇](./basics-summary.md) · [下一篇](./basics-hands-on.md)
+[全书目录](./index.md#part-2) · [上一篇](./basics-summary.md) · [下一篇](./basics-hands-on.md)
 
 这是一个社区创建的词汇表。欢迎投稿！
 

@@ -6,7 +6,7 @@ pageClass: deep-rl-book
 
 # Hugging Face 深度强化学习
 
-[知识库首页](../index.md) · [从课程介绍开始 →](./setup-introduction.md) · [直接读强化学习入门](./basics-what-is-rl.md)
+[从课程介绍开始 →](./setup-introduction.md) · [直接读强化学习入门](./basics-what-is-rl.md)
 
 小老鼠在迷宫里走了五步，最后一步才吃到奶酪。下次回到起点，它凭什么知道第一步该往哪走？
 

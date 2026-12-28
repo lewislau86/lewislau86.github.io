@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 引入 Q 学习
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-mid-way-quiz.md) · [下一篇](./tabular-q-learning-example.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-mid-way-quiz.md) · [下一篇](./tabular-q-learning-example.md)
 
 ## 什么是Q-Learning？
 

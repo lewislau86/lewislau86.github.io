@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import DefaultTheme from 'vitepress/theme'
+import DefaultTheme, { useSidebar } from 'vitepress/theme'
 import { computed, defineAsyncComponent } from 'vue'
-import { useData, useRoute, withBase } from 'vitepress'
+import { useData, useRoute } from 'vitepress'
 import VisitCounter from './VisitCounter.vue'
 import WalineComments from './components/WalineComments.vue'
 import ReaderBar from './reader/ReaderBar.vue'
@@ -9,6 +9,7 @@ import NotebookLauncher from './notebook/NotebookLauncher.vue'
 import ReaderHighlighter from './reader/ReaderHighlighter.vue'
 import ChapterNote from './reader/ChapterNote.vue'
 import BookSource from './components/BookSource.vue'
+import KnowledgeHomeButton from './components/KnowledgeHomeButton.vue'
 import MoeHandbook from './moe/MoeHandbook.vue'
 import StrataBook from './strata/StrataBook.vue'
 
@@ -16,7 +17,8 @@ const TinyZeroFigureViewer = defineAsyncComponent(() => import('./components/Tin
 const route = useRoute()
 const { frontmatter, page } = useData()
 const notebook = computed(() => /^([\w-]+)\/notebooks\/([\w-]+)\.md$/.exec(page.value.relativePath))
-const showBookHomeLink = computed(() => /^\/(tinyzero|deep-rl|post-training|representation-learning|ontology|gguf-quant-internals|math-for-llms)\//.test(route.path))
+const { hasSidebar } = useSidebar()
+const showHomeButton = computed(() => !page.value.isNotFound && page.value.relativePath !== 'index.md')
 const isMoeHandbook = computed(() => route.path.startsWith('/moe-handbook-zh/'))
 const isStrata = computed(() => route.path.startsWith('/strata-inference/'))
 // 阅读工具（书签、高亮批注、本章笔记）：文档页默认开启；站点首页、关于、讨论和 frontmatter 写了 readerTools: false 的页面（如“我的笔记”）关闭
@@ -36,11 +38,15 @@ const showComments = computed(() =>
 <template>
   <DefaultTheme.Layout>
     <template #sidebar-nav-before>
-      <a v-if="showBookHomeLink" class="reading-link sidebar-home-link" :href="withBase('/')">
-        <span aria-hidden="true">←</span> 返回知识库首页
-      </a>
+      <KnowledgeHomeButton v-if="showHomeButton" class="sidebar-home-link" />
+    </template>
+    <template #page-top>
+      <div v-if="showHomeButton && !hasSidebar" class="page-home-nav">
+        <KnowledgeHomeButton />
+      </div>
     </template>
     <template #doc-before>
+      <KnowledgeHomeButton v-if="showHomeButton && !hasSidebar" class="doc-home-link" />
       <ClientOnly>
         <ReaderBar v-if="showReader" :key="route.path" />
         <NotebookLauncher v-if="notebook" :key="page.relativePath" :course="notebook[1]" :slug="notebook[2]" />

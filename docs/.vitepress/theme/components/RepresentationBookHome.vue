@@ -15,7 +15,6 @@ const chapterHref = (slug: string) => withBase(`/representation-learning/${slug}
 <template>
   <div class="representation-book-home">
     <header class="book-hero">
-      <a class="book-back-link" :href="withBase('/')"><span aria-hidden="true">←</span> 返回知识库</a>
       <div class="book-eyebrow">表征学习 · PyTorch · 工程实践</div>
       <h1>{{ course.title }}<span>{{ course.subtitle }}</span></h1>
       <p class="book-deck">从一份原始数据出发，理解模型保留了什么、怎样学到它，以及如何用实验判断它是否有用。</p>
@@ -73,8 +72,6 @@ const chapterHref = (slug: string) => withBase(`/representation-learning/${slug}
 <style scoped>
 .representation-book-home { --book-accent: var(--vp-c-brand-1); }
 .book-hero { padding: 2rem 0 2.5rem; }
-.book-back-link { display: inline-flex; align-items: center; gap: .4rem; margin-bottom: 1.5rem; padding: .45rem .8rem; border: 1px solid var(--vp-c-divider); border-radius: 6px; font-size: .85rem; font-weight: 550; color: var(--vp-c-text-2); text-decoration: none; }
-.book-back-link:hover { color: var(--book-accent); border-color: var(--book-accent); background: var(--vp-c-bg-soft); }
 .book-eyebrow { font-size: .75rem; font-weight: 650; letter-spacing: .14em; color: var(--book-accent); }
 .book-hero h1 { max-width: 20em; margin: 1.2rem 0; font-size: clamp(1.85rem, 3.2vw, 2.75rem); line-height: 1.35; letter-spacing: -.035em; font-weight: 750; text-wrap: balance; }
 .book-hero h1 span { display: block; margin-top: .6rem; font-size: .61em; font-weight: 450; letter-spacing: .01em; color: var(--vp-c-text-2); }

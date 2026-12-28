@@ -9,7 +9,7 @@ editLink: false
 
 # Actor-Critic · 补充阅读
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-10) · [上一篇](./actor-critic-conclusion.md) · [下一篇](./marl-introduction.md)
+[全书目录](./index.md#part-10) · [上一篇](./actor-critic-conclusion.md) · [下一篇](./marl-introduction.md)
 
 ## 强化学习中的偏差--方差权衡
 

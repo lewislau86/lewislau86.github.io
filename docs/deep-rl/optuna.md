@@ -9,7 +9,7 @@ editLink: false
 
 # 超参数调优 · Optuna
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-7) · [上一篇](./optuna-introduction.md) · [下一篇](./optuna-hands-on.md)
+[全书目录](./index.md#part-7) · [上一篇](./optuna-introduction.md) · [下一篇](./optuna-hands-on.md)
 
 以下内容来自 [Antonin 的 Raffin ICRA 2022 演讲](https://araffin.github.io/tools-for-robotic-rl-icra2022/)，他是 Stable-Baselines 和 RL-Baselines3-Zoo 的创始人之一。
 

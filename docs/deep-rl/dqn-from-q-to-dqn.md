@@ -9,7 +9,7 @@ editLink: false
 
 # 深度 Q 学习 · 从 Q 学习到深度 Q 学习
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-6) · [上一篇](./dqn-introduction.md) · [下一篇](./dqn-deep-q-network.md)
+[全书目录](./index.md#part-6) · [上一篇](./dqn-introduction.md) · [下一篇](./dqn-deep-q-network.md)
 
 我们已知 Q-learning 是我们用来训练我们的 Q 函数（一个决定在特定状态并在该状态采取特定动作的<strong>动作价值函数</strong>）的一种算法。
 

@@ -9,7 +9,7 @@ editLink: false
 
 # 深度 Q 学习 · 术语表
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-6) · [上一篇](./dqn-deep-q-algorithm.md) · [下一篇](./dqn-hands-on.md)
+[全书目录](./index.md#part-6) · [上一篇](./dqn-deep-q-algorithm.md) · [下一篇](./dqn-hands-on.md)
 
 这是一个社区创建的词汇表。欢迎投稿！
 

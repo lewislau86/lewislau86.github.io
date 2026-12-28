@@ -268,7 +268,7 @@ def generate(root):
         for unit in range(9):
             target = pages[f'unit{unit}/introduction'][0]
             content = re.sub(r'(?<=\]\()https://huggingface.co/(?:learn/)?deep-rl-course/(?:en/)?unit'+str(unit)+r'/introduction(?:\?fw=pt)?', './'+target+'.md', content)
-        links = ['[知识库首页](../index.md)', f'[全书目录](./index.md#part-{i})']
+        links = [f'[全书目录](./index.md#part-{i})']
         if n:
             links.append(f'[上一篇](./{slugs[n-1]}.md)')
         if n+1 < len(slugs):

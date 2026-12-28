@@ -9,7 +9,7 @@ editLink: false
 
 # 策略梯度 · 结论
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-8) · [上一篇](./policy-quiz.md) · [下一篇](./policy-additional-readings.md)
+[全书目录](./index.md#part-8) · [上一篇](./policy-quiz.md) · [下一篇](./policy-additional-readings.md)
 
 <strong>恭喜你完成了本单元的学习</strong>！这是非常多信息的一个单元。祝贺您成功地使用 PyTorch 从头开始编写了你的第一个深度强化学习智能体，并分享到了 Hub 🥳。
 

@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 中途回顾
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-mc-vs-td.md) · [下一篇](./tabular-mid-way-quiz.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-mc-vs-td.md) · [下一篇](./tabular-mid-way-quiz.md)
 
 在我们深入学习 Q-learning 算法前，先总结一下我们之前都学了什么。
 

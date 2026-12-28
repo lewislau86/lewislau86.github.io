@@ -9,7 +9,7 @@ editLink: false
 
 # 近端策略优化 · 补充阅读
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-12) · [上一篇](./ppo-conclusion.md) · [下一篇](./doom-introduction-sf.md)
+[全书目录](./index.md#part-12) · [上一篇](./ppo-conclusion.md) · [下一篇](./doom-introduction-sf.md)
 
 如果你想更深入了解的话，这里有一些<strong>可选读物</strong>。
 

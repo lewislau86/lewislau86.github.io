@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习前沿 · 强化学习中的语言模型
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-14) · [上一篇](./advanced-decision-transformers.md) · [下一篇](./advanced-curriculum-learning.md)
+[全书目录](./index.md#part-14) · [上一篇](./advanced-decision-transformers.md) · [下一篇](./advanced-curriculum-learning.md)
 
 ## 语言模型为智能体编码有用的知识
 

@@ -9,7 +9,7 @@ editLink: false
 
 # 深度 Q 学习 · 深度 Q 网络（DQN）
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-6) · [上一篇](./dqn-from-q-to-dqn.md) · [下一篇](./dqn-deep-q-algorithm.md)
+[全书目录](./index.md#part-6) · [上一篇](./dqn-from-q-to-dqn.md) · [下一篇](./dqn-deep-q-algorithm.md)
 
 这是我们深度 Q-learning 网络的结构：
 

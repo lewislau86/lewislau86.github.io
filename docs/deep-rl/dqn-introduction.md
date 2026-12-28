@@ -9,7 +9,7 @@ editLink: false
 
 # 深度 Q 学习 · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-6) · [上一篇](./tabular-additional-readings.md) · [下一篇](./dqn-from-q-to-dqn.md)
+[全书目录](./index.md#part-6) · [上一篇](./tabular-additional-readings.md) · [下一篇](./dqn-from-q-to-dqn.md)
 
 ::: tip 本单元学习目标
 看懂网络怎样用游戏画面估计动作价值，解释经验回放的作用。

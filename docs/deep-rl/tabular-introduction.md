@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./live.md) · [下一篇](./tabular-what-is-rl.md)
+[全书目录](./index.md#part-5) · [上一篇](./live.md) · [下一篇](./tabular-what-is-rl.md)
 
 ::: tip 本单元学习目标
 在迷宫里手算一次 Q 表更新，找出即时奖励和下一状态的估计各占哪一项。

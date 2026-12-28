@@ -9,7 +9,7 @@ editLink: false
 
 # 策略梯度 · 什么是基于策略的方法？
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-8) · [上一篇](./policy-introduction.md) · [下一篇](./policy-advantages-disadvantages.md)
+[全书目录](./index.md#part-8) · [上一篇](./policy-introduction.md) · [下一篇](./policy-advantages-disadvantages.md)
 
 强化学习的主要目标是<strong>找到最优策略 $\pi^{*}$ 可以最大化累积奖励期望。</strong> 因为强化学习是基于<strong>奖励假设</strong>：<strong>所有目标可以被描述为累计奖励期望的最大化。</strong>
 

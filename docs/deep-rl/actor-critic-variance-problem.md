@@ -9,7 +9,7 @@ editLink: false
 
 # Actor-Critic · Reinforce 中的方差问题
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-10) · [上一篇](./actor-critic-introduction.md) · [下一篇](./actor-critic-advantage-actor-critic.md)
+[全书目录](./index.md#part-10) · [上一篇](./actor-critic-introduction.md) · [下一篇](./actor-critic-advantage-actor-critic.md)
 
 在 Reinforce 中，我们想要<strong>根据回报的高低来成比例地增加轨迹中动作的概率</strong>。
 

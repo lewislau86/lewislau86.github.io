@@ -9,7 +9,7 @@ editLink: false
 
 # 深度 Q 学习 · 测验
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-6) · [上一篇](./dqn-hands-on.md) · [下一篇](./dqn-conclusion.md)
+[全书目录](./index.md#part-6) · [上一篇](./dqn-hands-on.md) · [下一篇](./dqn-conclusion.md)
 
 学习和[避免自以为是](https://www.coursera.org/lecture/learning-how-to-learn/illusions-of-competence-BuFzf)<strong>的最好方法是对自己进行测试。</strong>这将帮助您找到需要<strong>加强知识的地方</strong>。
 

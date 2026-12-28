@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习入门 · 总结
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-2) · [上一篇](./basics-deep-rl.md) · [下一篇](./basics-glossary.md)
+[全书目录](./index.md#part-2) · [上一篇](./basics-deep-rl.md) · [下一篇](./basics-glossary.md)
 
 这里有很多信息！让我们总结一下：
 

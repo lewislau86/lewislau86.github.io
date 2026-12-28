@@ -9,7 +9,7 @@ editLink: false
 
 # 近端策略优化 · 裁剪代理目标函数
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-12) · [上一篇](./ppo-intuition-behind-ppo.md) · [下一篇](./ppo-visualize.md)
+[全书目录](./index.md#part-12) · [上一篇](./ppo-intuition-behind-ppo.md) · [下一篇](./ppo-visualize.md)
 
 ## 回顾：策略目标函数
 

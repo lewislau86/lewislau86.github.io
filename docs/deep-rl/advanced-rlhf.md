@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习前沿 · 基于人类反馈的强化学习（RLHF）
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-14) · [上一篇](./advanced-offline-online.md) · [下一篇](./advanced-decision-transformers.md)
+[全书目录](./index.md#part-14) · [上一篇](./advanced-offline-online.md) · [下一篇](./advanced-decision-transformers.md)
 
 基于人类反馈的强化学习(Reinforcement Learning from Human Feedback，RLHF)是一种<strong>将人类数据标签融入基于强化学习的优化过程的方法论</strong>。它的动机来自于<strong>对建模人类偏好的挑战</strong>。
 

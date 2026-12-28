@@ -9,7 +9,7 @@ editLink: false
 
 # Unity ML-Agents · Pyramids 环境
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-9) · [上一篇](./unity-snowball-target.md) · [下一篇](./unity-curiosity.md)
+[全书目录](./index.md#part-9) · [上一篇](./unity-snowball-target.md) · [下一篇](./unity-curiosity.md)
 
 在这种环境下我们的目标是训练我们的智能体<strong>获得金字塔顶端的金砖。为此，它需要按下一个按钮来生成金字塔，导航到金字塔，将其推倒，然后移动到顶部的金砖。</strong>
 

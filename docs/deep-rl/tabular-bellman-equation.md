@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 贝尔曼方程，简化我们的值估计
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-two-types-value-based-methods.md) · [下一篇](./tabular-mc-vs-td.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-two-types-value-based-methods.md) · [下一篇](./tabular-mc-vs-td.md)
 
 贝尔曼方程<strong>简化了状态价值或状态-动作价值的计算。</strong>
 

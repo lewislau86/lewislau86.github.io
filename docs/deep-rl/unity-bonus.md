@@ -9,7 +9,7 @@ editLink: false
 
 # Unity ML-Agents · 在 Unity 中创建自己的环境
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-9) · [上一篇](./unity-hands-on.md) · [下一篇](./unity-conclusion.md)
+[全书目录](./index.md#part-9) · [上一篇](./unity-hands-on.md) · [下一篇](./unity-conclusion.md)
 
 <strong>你可以使用 Unity 和 MLAgents 创建自己的强化学习环境</strong>。但是，使用 Unity 等游戏引擎一开始可能会让人望而生畏，但你可以按照以下步骤顺利学习
 

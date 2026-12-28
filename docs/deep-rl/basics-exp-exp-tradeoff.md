@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习入门 · 探索与利用的权衡
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-2) · [上一篇](./basics-tasks.md) · [下一篇](./basics-two-methods.md)
+[全书目录](./index.md#part-2) · [上一篇](./basics-tasks.md) · [下一篇](./basics-two-methods.md)
 
 最后，在研究解决强化学习问题的不同方法之前，我们必须讨论一个更重要的主题：*探索/利用*
 

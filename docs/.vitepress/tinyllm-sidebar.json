@@ -3,10 +3,6 @@
     "text": "TinyLLM 教程",
     "items": [
       {
-        "text": "返回知识库",
-        "link": "/"
-      },
-      {
         "text": "课程总览",
         "link": "/tinyllm/"
       }

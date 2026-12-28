@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习入门 · 解决强化学习问题的两种主要方法
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-2) · [上一篇](./basics-exp-exp-tradeoff.md) · [下一篇](./basics-deep-rl.md)
+[全书目录](./index.md#part-2) · [上一篇](./basics-exp-exp-tradeoff.md) · [下一篇](./basics-deep-rl.md)
 
 ::: tip
 

@@ -9,7 +9,7 @@ editLink: false
 
 # 超参数调优 · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-7) · [上一篇](./dqn-additional-readings.md) · [下一篇](./optuna.md)
+[全书目录](./index.md#part-7) · [上一篇](./dqn-additional-readings.md) · [下一篇](./optuna.md)
 
 ::: tip 本单元学习目标
 区分一次训练和一次超参数搜索，读懂 Optuna 用什么指标挑选配置。

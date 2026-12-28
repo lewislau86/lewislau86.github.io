@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习前沿 · 强化学习文档的简要介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-14) · [上一篇](./advanced-godotrl.md) · [下一篇](./closing-conclusion.md)
+[全书目录](./index.md#part-14) · [上一篇](./advanced-godotrl.md) · [下一篇](./closing-conclusion.md)
 
 在这个高级主题中，我们讨论一个问题：<strong>我们应该如何监控和跟踪我们在现实世界中训练并与人类交互的强化学习智能体？</strong>
 

@@ -9,7 +9,7 @@ editLink: false
 
 # Q 学习 · 两种基于值的方法
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-5) · [上一篇](./tabular-what-is-rl.md) · [下一篇](./tabular-bellman-equation.md)
+[全书目录](./index.md#part-5) · [上一篇](./tabular-what-is-rl.md) · [下一篇](./tabular-bellman-equation.md)
 
 在基于价值的方法中，<strong>我们将学习一个价值函数</strong>，该价值函数可以估算在某个状态下所能获得的预期回报，即它<strong>将一个状态映射到处于该状态的期望值</strong>。
 

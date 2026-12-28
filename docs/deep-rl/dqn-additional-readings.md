@@ -9,7 +9,7 @@ editLink: false
 
 # 深度 Q 学习 · 补充阅读
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-6) · [上一篇](./dqn-conclusion.md) · [下一篇](./optuna-introduction.md)
+[全书目录](./index.md#part-6) · [上一篇](./dqn-conclusion.md) · [下一篇](./optuna-introduction.md)
 
 如果你想深入了解，请参考以下<strong>可选阅读材料</strong>。
 

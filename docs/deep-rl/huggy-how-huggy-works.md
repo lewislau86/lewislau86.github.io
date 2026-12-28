@@ -9,7 +9,7 @@ editLink: false
 
 # 机器狗 Huggy · Huggy 是如何工作的？
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-3) · [上一篇](./huggy-introduction.md) · [下一篇](./huggy-train.md)
+[全书目录](./index.md#part-3) · [上一篇](./huggy-introduction.md) · [下一篇](./huggy-train.md)
 
 Huggy 是由 Hugging Face 制作的深度强化学习环境，基于 [Unity MLAgents 团队的项目 Puppo the Corgi](https://blog.unity.com/technology/puppo-the-corgi-cuteness-overload-with-the-unity-ml-agents-toolkit）。
 此环境是使用 [Unity 游戏引擎](https://unity.com/) 和 [MLAgents](https://github.com/Unity-Technologies/ml-agents) 创建的。 ML-Agents 是 Unity 游戏引擎的工具包，它允许我们<strong>使用 Unity 创建环境或使用预制环境来训练我们的智能体</strong>。

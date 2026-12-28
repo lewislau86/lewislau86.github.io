@@ -9,7 +9,7 @@ editLink: false
 
 # 深度 Q 学习 · 结论
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-6) · [上一篇](./dqn-quiz.md) · [下一篇](./dqn-additional-readings.md)
+[全书目录](./index.md#part-6) · [上一篇](./dqn-quiz.md) · [下一篇](./dqn-additional-readings.md)
 
 恭喜完成本单元！ <strong>这是重要的一步</strong>。祝贺你完成了本教程。你刚刚训练了你的第一个深度 Q-learning 智能体并在社区分享了它！ 🥳
 

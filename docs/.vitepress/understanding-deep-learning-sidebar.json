@@ -3,10 +3,6 @@
     "text": "理解深度学习",
     "items": [
       {
-        "text": "返回知识库",
-        "link": "/"
-      },
-      {
         "text": "全书目录",
         "link": "/understanding-deep-learning/"
       }

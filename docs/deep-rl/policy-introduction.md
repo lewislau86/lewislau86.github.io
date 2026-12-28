@@ -9,7 +9,7 @@ editLink: false
 
 # 策略梯度 · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-8) · [上一篇](./optuna-hands-on.md) · [下一篇](./policy-what-are-policy-based-methods.md)
+[全书目录](./index.md#part-8) · [上一篇](./optuna-hands-on.md) · [下一篇](./policy-what-are-policy-based-methods.md)
 
 ::: tip 本单元学习目标
 从一次采样读懂 REINFORCE 怎样改变动作的概率。

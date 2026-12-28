@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习前沿 · 离线与在线强化学习
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-14) · [上一篇](./advanced-model-based.md) · [下一篇](./advanced-rlhf.md)
+[全书目录](./index.md#part-14) · [上一篇](./advanced-model-based.md) · [下一篇](./advanced-rlhf.md)
 
 深度强化学习是一个<strong>构建决策智能体的框架</strong>。这些智能体旨在通过与环境的互动和接收奖励作为唯一的反馈，<strong>通过试错来学习最佳行为（策略）</strong>。
 

@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习入门 · 介绍
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-2) · [上一篇](./setup-discord.md) · [下一篇](./basics-what-is-rl.md)
+[全书目录](./index.md#part-2) · [上一篇](./setup-discord.md) · [下一篇](./basics-what-is-rl.md)
 
 ::: tip 本单元学习目标
 跟着月球着陆器走一步，分清观测、动作、奖励和回报。

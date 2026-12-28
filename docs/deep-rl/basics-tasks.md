@@ -9,7 +9,7 @@ editLink: false
 
 # 强化学习入门 · 任务类型
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-2) · [上一篇](./basics-rl-framework.md) · [下一篇](./basics-exp-exp-tradeoff.md)
+[全书目录](./index.md#part-2) · [上一篇](./basics-rl-framework.md) · [下一篇](./basics-exp-exp-tradeoff.md)
 
 一个任务是一个强化学习问题的<strong>实例</strong>。我们可以有两种类型的任务：<strong>偶发性</strong>和<strong>持续性</strong>。
 

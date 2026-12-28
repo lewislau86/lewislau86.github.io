@@ -9,7 +9,7 @@ editLink: false
 
 # PPO 与 Doom · 结论
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-13) · [上一篇](./doom-hands-on-sf.md) · [下一篇](./advanced-introduction.md)
+[全书目录](./index.md#part-13) · [上一篇](./doom-hands-on-sf.md) · [下一篇](./advanced-introduction.md)
 
 很好，恭喜你完成了本次单元和教程！ ⭐️
 

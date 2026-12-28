@@ -9,7 +9,7 @@ editLink: false
 
 # 超参数调优 · 动手实践
 
-[知识库首页](../index.md) · [全书目录](./index.md#part-7) · [上一篇](./optuna.md) · [下一篇](./policy-introduction.md)
+[全书目录](./index.md#part-7) · [上一篇](./optuna.md) · [下一篇](./policy-introduction.md)
 
 现在你已经学习了如何使用 Optuna，我们会提供一些想法来应用你所学的：
 

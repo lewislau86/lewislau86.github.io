@@ -421,7 +421,6 @@ class Book:
 
     def sidebar(self) -> list:
         sb = [{'text': '从 Strata 学推理系统', 'items': [
-            {'text': '返回知识库', 'link': '/'},
             {'text': '封面与目录', 'link': f'{BASE}/'},
         ]}]
         parts: dict[str, list] = {}
