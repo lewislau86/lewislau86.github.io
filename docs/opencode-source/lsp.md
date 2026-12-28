@@ -58,7 +58,7 @@ Schema 中存在 lsp 不能证明语言服务已运行；格式化成功也不�
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [保留的配置 Schema](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/schema/src/config/lsp.ts#L6-L19) · `packages/schema/src/config/lsp.ts`
 - [配置归一化](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/config/normalize.ts#L221-L286) · `packages/core/src/config/normalize.ts`

@@ -31,7 +31,7 @@ pageClass: opencode-book
 
 原书的架构、Prompt、36 个模块与 SDK 附录共 39 篇，均保留站内主题地址并重新核对。本站不在过时正文前简单叠加“新版提示”，而是按当前实现重写其主线；SDK 附录改为中文的 Client / SDK / Provider 边界说明。
 
-另外补充 Effect 生命周期、AI 运行时、Code Mode 三章，以及本页和逐章源码索引。全书现在有 **42 篇主题讲解、2 篇版本与核对附录，加总览共 45 页**。原书全部文件仍在归档包中，便于比较。
+另外补充 Effect 生命周期、AI 运行时、Code Mode 三章、记忆与上下文五章，以及本页和逐章源码索引。全书现在有 **47 篇主题讲解、2 篇版本与核对附录，加总览共 50 页**。原书全部文件仍在归档包中，便于比较。
 
 ## 最重要的结构变化
 
@@ -56,7 +56,33 @@ pageClass: opencode-book
 
 本书的源码证据来自固定 Git 对象。维护脚本检查引用文件存在、行号有效、摘要匹配、39 个原书主题都有去向，并检查目录、配图与来源清单一致。构建检查负责 Markdown、组件与站内链接；浏览器检查负责页面、图表和阅读入口。
 
-这些检查验证的是文档与来源一致性。本次没有安装上游全部依赖、运行全套 Bun/Rust 测试或调用真实模型，没有将静态研读称为运行验收。正文引用的上游 test 文件只是可继续追踪的验证入口。
+文档检查与运行测试分别记录。此次补充了记忆专题的离线机制测试；未运行上游全套 Bun/Rust 测试、真实模型或跨平台服务，不将专题结果推广到全书所有模块。
+
+### 记忆专题的离线运行 {#memory-validation}
+
+在固定源码 `657986a`、Bun **1.4.4**、macOS arm64 上，使用官方 `packages/core/script/test.ts` 运行测试。官方 runner 隔离 HOME、XDG、配置与临时目录，测试使用本地数据库和合成材料。依赖按固定 `bun.lock` 安装，禁用安装脚本；没有改动站点依赖。
+
+| 范围 | 实际结果 | 覆盖与限制 |
+| --- | --- | --- |
+| 上游 Home Memory | 6 通过、0 失败 | 跨项目共享、关闭开关、裁剪、维护标签、pending 重试、水位、冷 Home 激活 |
+| 本书补充维护分支 | 3 通过、0 失败 | 用 TestClock 调用真实 runMaintenance：首次初始化、未满 24h、到期无材料 |
+| 上游历史检索 | 37 通过、0 失败 | 索引、回填、查询、范围、锚点读取及工具/配置接入；不是实际中文检索质量基准 |
+| 上游上下文压缩 | 70 通过、0 失败 | 压缩、原生路径、传输与配置；使用替身响应，不能证明真实摘要语义无遗漏 |
+| 真实模型效果 | 未运行 | 未评测偏好提炼、项目范围复用或技能质量，不产生该类效果结论 |
+
+合计 **116 项通过、0 失败**，其中 113 项来自上游已有测试，3 项为本站补充的边界 fixture。没有声明跨进程互斥、全平台兼容或全套测试通过。
+
+[机器可读运行记录](/opencode-source/outputs/memory/report.json)保存源码 SHA、Bun/SQLite 版本、平台、命令、测试数和输出校验值。原始输出：[Home Memory](/opencode-source/outputs/memory/home-memory.txt)、[补充分支](/opencode-source/outputs/memory/maintenance-branches.txt)、[历史检索](/opencode-source/outputs/memory/session-search.txt)、[上下文压缩](/opencode-source/outputs/memory/context-compaction.txt)。
+
+补充分支的[完整 fixture](/opencode-source/code/memory-maintenance-fixture.test.ts)由本站验证器临时放入上游测试目录，运行后移除；它调用固定版本的真实函数，没有用 Python 重写算法。贯穿正文的 npm/pnpm 笔记仍是人工教学示意，不能作为模型成功提炼记忆的证据。
+
+维护者可复核：
+
+```sh
+python3 scripts/verify-opencode-memory.py --source /path/to/pinned-opencode --bun /path/to/bun
+```
+
+此命令要求源码无已跟踪修改、运行时与 packageManager 一致，并准备好锁定依赖；它运行真实上游测试并刷新记录，不调用付费模型。
 
 ## 原书与许可
 

@@ -218,6 +218,31 @@
       ]
     },
     {
+      "title": "第六部分 · 记忆与上下文",
+      "pages": [
+        {
+          "slug": "memory-overview",
+          "label": "记忆全景：保存、找回与本轮使用"
+        },
+        {
+          "slug": "home-memory",
+          "label": "Home Memory：共享工作区与按需读取"
+        },
+        {
+          "slug": "memory-maintenance",
+          "label": "后台整理：材料、水位与技能维护"
+        },
+        {
+          "slug": "session-search",
+          "label": "历史检索：从关键词命中到原始证据"
+        },
+        {
+          "slug": "context-compaction",
+          "label": "上下文压缩：保留、摘要与后台预计算"
+        }
+      ]
+    },
+    {
       "title": "附录 · 源码与维护",
       "pages": [
         {
@@ -1737,6 +1762,293 @@
           "start": 4,
           "end": 15,
           "label": "领域匹配辅助"
+        }
+      ]
+    },
+    {
+      "slug": "memory-overview",
+      "title": "记忆全景：保存、找回与本轮使用",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 42,
+          "end": 103,
+          "label": "共享工作区说明与注册"
+        },
+        {
+          "path": "packages/core/src/reference/instructions.ts",
+          "start": 8,
+          "end": 30,
+          "label": "Reference 公告内容"
+        },
+        {
+          "path": "packages/core/src/session/store.ts",
+          "start": 240,
+          "end": 253,
+          "label": "活动上下文的加载入口"
+        },
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "start": 10,
+          "end": 46,
+          "label": "全文索引覆盖范围"
+        },
+        {
+          "path": "packages/core/src/skill.ts",
+          "start": 75,
+          "end": 140,
+          "label": "技能内容与按需加载"
+        },
+        {
+          "path": "packages/core/src/session/history.ts",
+          "start": 280,
+          "end": 307,
+          "label": "压缩边界后的活动历史"
+        }
+      ]
+    },
+    {
+      "slug": "home-memory",
+      "title": "Home Memory：共享工作区与按需读取",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 42,
+          "end": 103,
+          "label": "目录、说明与环境门控"
+        },
+        {
+          "path": "packages/core/src/plugin/internal.ts",
+          "start": 225,
+          "end": 242,
+          "label": "内置插件注册"
+        },
+        {
+          "path": "packages/core/src/reference/instructions.ts",
+          "start": 49,
+          "end": 82,
+          "label": "Reference 清单与变更指令"
+        },
+        {
+          "path": "packages/core/src/session/context.ts",
+          "start": 240,
+          "end": 264,
+          "label": "上下文加载 Reference 指令"
+        },
+        {
+          "path": "packages/schema/src/config/flag.ts",
+          "start": 1,
+          "end": 45,
+          "label": "实验开关登记与渠道说明"
+        },
+        {
+          "path": "packages/core/src/flag/resolve.ts",
+          "start": 20,
+          "end": 64,
+          "label": "覆盖顺序与默认渠道"
+        }
+      ]
+    },
+    {
+      "slug": "memory-maintenance",
+      "title": "后台整理：材料、水位与技能维护",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 15,
+          "end": 69,
+          "label": "限制、状态与维护目标"
+        },
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 105,
+          "end": 133,
+          "label": "活动周期和文本提取"
+        },
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 139,
+          "end": 184,
+          "label": "pending 准备与会话收集"
+        },
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 188,
+          "end": 220,
+          "label": "接纳水位与裁剪"
+        },
+        {
+          "path": "packages/core/src/session/store.ts",
+          "start": 240,
+          "end": 253,
+          "label": "context 的实际加载边界"
+        },
+        {
+          "path": "packages/core/src/session/history.ts",
+          "start": 280,
+          "end": 307,
+          "label": "活动历史重建"
+        },
+        {
+          "path": "packages/core/test/plugin/home-memory.test.ts",
+          "start": 1,
+          "end": 80,
+          "label": "上游维护测试入口"
+        }
+      ]
+    },
+    {
+      "slug": "session-search",
+      "title": "历史检索：从关键词命中到原始证据",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "start": 10,
+          "end": 46,
+          "label": "FTS 布局与索引类型"
+        },
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "start": 65,
+          "end": 130,
+          "label": "版本、对象检查与重建"
+        },
+        {
+          "path": "packages/core/src/session/search-build.ts",
+          "start": 10,
+          "end": 35,
+          "label": "后台构建启动与重试口径"
+        },
+        {
+          "path": "packages/core/src/session/search-build.ts",
+          "start": 45,
+          "end": 116,
+          "label": "分块回填与失败恢复"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/session-search.ts",
+          "start": 11,
+          "end": 101,
+          "label": "工具参数与项目包装层"
+        },
+        {
+          "path": "packages/core/src/session/search.ts",
+          "start": 216,
+          "end": 269,
+          "label": "范围、partial 与 BM25"
+        },
+        {
+          "path": "packages/core/src/session/search.ts",
+          "start": 349,
+          "end": 431,
+          "label": "锚点验证与翻页"
+        },
+        {
+          "path": "packages/schema/src/config/flag.ts",
+          "start": 31,
+          "end": 45,
+          "label": "工具关闭与触发器更新的区别"
+        },
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "start": 208,
+          "end": 238,
+          "label": "Tokenizer 与字符归一化"
+        },
+        {
+          "path": "packages/core/src/config/plugin/session-search.ts",
+          "start": 8,
+          "end": 22,
+          "label": "按 location 开关启动全局回填"
+        }
+      ]
+    },
+    {
+      "slug": "context-compaction",
+      "title": "上下文压缩：保留、摘要与后台预计算",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 271,
+          "end": 345,
+          "label": "默认设置与压缩入口"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 359,
+          "end": 437,
+          "label": "后台摘要与锚点"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 439,
+          "end": 490,
+          "label": "取消、复用与失效处理"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 965,
+          "end": 1008,
+          "label": "落地时收集任务元数据"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 1270,
+          "end": 1308,
+          "label": "窗口与预留阈值"
+        },
+        {
+          "path": "packages/core/src/session/history.ts",
+          "start": 280,
+          "end": 307,
+          "label": "活动历史的压缩边界"
+        },
+        {
+          "path": "packages/core/src/session/history.ts",
+          "start": 330,
+          "end": 397,
+          "label": "保留消息的重建"
+        },
+        {
+          "path": "packages/core/src/session/compaction-background.ts",
+          "start": 10,
+          "end": 50,
+          "label": "后台工作检查点"
+        },
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 52,
+          "end": 69,
+          "label": "技能维护目标及其范围"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 125,
+          "end": 145,
+          "label": "默认预留比例与最小值"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 501,
+          "end": 532,
+          "label": "摘要与保留区的表示"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 603,
+          "end": 620,
+          "label": "原生压缩替换窗口"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 1090,
+          "end": 1130,
+          "label": "keep 预算与消息选择"
         }
       ]
     }

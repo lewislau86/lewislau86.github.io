@@ -63,7 +63,7 @@ Automation 描述何时、为何触发；Job 描述已经运行的工作及其�
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [自动化生命周期](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/automation.ts#L111-L176) · `packages/core/src/automation.ts`
 - [后台任务接口](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/job.ts#L195-L260) · `packages/core/src/job.ts`

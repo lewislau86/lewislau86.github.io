@@ -60,6 +60,10 @@ Inbox 区分排队输入、引导当前执行的输入和压缩、移动等控�
 
 压缩另由 `session/compaction.ts` 管理，包括估算、自动与手动压缩、后台预计算等。正文不沿用旧快照的固定 token 常量；当前阈值还受模型能力与配置影响。继续阅读 [Storage](./storage.md) 与 [Prompt](./prompt-assembly.md) 可分别看到持久与请求两侧。
 
+## 历史留存、回读与活动上下文
+
+会话持久化不代表全部消息每次都进入模型。压缩后活动历史按边界重建；需要原始证据时可用 search 定位、read 展开压缩前的消息。先读[记忆全景](./memory-overview.md)，再对照[历史检索](./session-search.md)和[上下文压缩](./context-compaction.md)。
+
 ::: warning 常见误区
 事件重放、工具恢复和重新调用模型是不同过程。不要把可重启执行解释为每个工具都可安全重复执行。
 :::
@@ -80,7 +84,7 @@ interrupt 只保证停止请求被接纳；工具取消、事件结算和资源�
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [Session 对外接口](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/session.ts#L138-L203) · `packages/core/src/session.ts`
 - [输入整理与默认 delivery](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/session/prompt.ts#L34-L99) · `packages/core/src/session/prompt.ts`

@@ -58,7 +58,7 @@ pageClass: opencode-book
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [启动与延迟处理器](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/cli/src/index.ts#L67-L132) · `packages/cli/src/index.ts`
 - [命令规格](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/cli/src/commands/commands.ts#L654-L654) · `packages/cli/src/commands/commands.ts`

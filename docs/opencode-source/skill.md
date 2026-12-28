@@ -43,6 +43,14 @@ pageClass: opencode-book
 
 `Skill.available` 按策略过滤目录可见性，`approval` 生成实际权限资源。加载成功、对模型可见和允许执行配套操作是不同阶段。技能里的文字仍属于上下文，执行文件或脚本要经过相应工具。
 
+## 经验怎样变成可复用流程
+
+Home Memory 的维护提示允许修复已有技能，并将重复工作沉淀为 Skill。事实偏好适合放在记忆笔记，验证步骤适合写成技能；读取说明仍不会自动授予执行权限。见[后台整理](./memory-maintenance.md)与[经验复用和 RSI 的边界](./context-compaction.md#rsi-boundary)。
+
+[![对话经验被整理为笔记与技能，后续任务按需读取；固定评测、晋升与回退是另外需要设计的环节。](/opencode-source/figures/memory-skill-feedback.svg)](/opencode-source/figures/memory-skill-feedback.svg)
+
+图的蓝绿部分对应当前组织与复用路径，橙色部分是工程扩展，不能当作内置完整 RSI。[打开原图](/opencode-source/figures/memory-skill-feedback.svg)。
+
 ::: warning 常见误区
 skill:// 是虚拟资源地址，不能当作磁盘路径；读取技能说明不会自动授权其附带的命令。
 :::
@@ -63,7 +71,7 @@ skill:// 是虚拟资源地址，不能当作磁盘路径；读取技能说明�
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [懒加载内容](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/skill.ts#L75-L140) · `packages/core/src/skill.ts`
 - [技能 URI](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/skill.ts#L117-L182) · `packages/core/src/skill.ts`

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 676" role="img" aria-labelledby="title desc" font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">
+<title id="title">怎样从关键词走回原始证据？</title><desc id="desc">索引负责定位，read 负责恢复上下文</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<rect width="100%" height="100%" rx="16" fill="#f8fafc"/>
+<text x="30" y="40" text-anchor="start" font-size="25" fill="#0f172a">怎样从关键词走回原始证据？</text>
+<text x="30" y="70" text-anchor="start" font-size="15" fill="#64748b">索引负责定位，read 负责恢复上下文</text>
+<rect x="40" y="110" width="330" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="205.0" y="137" text-anchor="middle" font-size="19" fill="#2563eb">原始消息与标题</text>
+<text x="205.0" y="160" text-anchor="middle" font-size="15" fill="#334155">原始证据保留在消息表</text>
+<rect x="470" y="110" width="330" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="635.0" y="137" text-anchor="middle" font-size="19" fill="#2563eb">后台回填 + SQLite 触发器</text>
+<text x="635.0" y="160" text-anchor="middle" font-size="15" fill="#334155">初始化与后续更新</text>
+<polyline points="376,142 464,142" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="470" y="248" width="330" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="635.0" y="275" text-anchor="middle" font-size="19" fill="#0f766e">FTS5 索引</text>
+<text x="635.0" y="298" text-anchor="middle" font-size="15" fill="#334155">词法匹配 / BM25 排序</text>
+<polyline points="635,180 635,242" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="248" width="330" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="205.0" y="275" text-anchor="middle" font-size="19" fill="#2563eb">范围与查询</text>
+<text x="205.0" y="298" text-anchor="middle" font-size="15" fill="#334155">all / project / directory / session</text>
+<polyline points="376,280 464,280" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="470" y="388" width="330" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="635.0" y="415" text-anchor="middle" font-size="19" fill="#2563eb">session.search</text>
+<text x="635.0" y="438" text-anchor="middle" font-size="15" fill="#334155">片段 + sessionID / messageID</text>
+<polyline points="635,318 635,382" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="388" width="330" height="64" rx="10" fill="white" stroke="#0f766e" stroke-width="1.5"/>
+<text x="205.0" y="415" text-anchor="middle" font-size="19" fill="#0f766e">session.read</text>
+<text x="205.0" y="438" text-anchor="middle" font-size="15" fill="#334155">锚点窗口；可读压缩前历史</text>
+<polyline points="464,420 376,420" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="40,144 20,144 20,420 34,420" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="40" y="528" width="330" height="64" rx="10" fill="white" stroke="#2563eb" stroke-width="1.5"/>
+<text x="205.0" y="555" text-anchor="middle" font-size="19" fill="#2563eb">前后翻页与核对来源</text>
+<text x="205.0" y="578" text-anchor="middle" font-size="15" fill="#334155">older / newer；单侧排除锚点</text>
+<rect x="470" y="528" width="330" height="64" rx="10" fill="white" stroke="#b45309" stroke-width="1.5"/>
+<text x="635.0" y="555" text-anchor="middle" font-size="19" fill="#b45309">本轮使用必要证据</text>
+<text x="635.0" y="578" text-anchor="middle" font-size="15" fill="#334155">核对项目、时间与更正范围</text>
+<polyline points="205,458 205,522" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<polyline points="376,560 464,560" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="30" y="642" text-anchor="start" font-size="15" fill="#64748b">索引未完成时 partial 为真；未命中不证明不存在。范围过滤不是权限隔离。</text>
+</svg>

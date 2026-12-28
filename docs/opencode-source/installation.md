@@ -58,7 +58,7 @@ dev HEAD 的 package.json 仍可能与 latest release 同号，必须用固定�
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [构建版本与通道](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/cli/src/version.ts#L8-L28) · `packages/cli/src/version.ts`
 - [升级入口](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/cli/src/commands/handlers/upgrade.ts#L10-L75) · `packages/cli/src/commands/handlers/upgrade.ts`

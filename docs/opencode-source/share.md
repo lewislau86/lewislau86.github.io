@@ -58,7 +58,7 @@ CLI 的 `commands/handlers/session/export.ts` 调用 `client.experimental.sessio
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [分享配置字段](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/schema/src/config.ts#L43-L108) · `packages/schema/src/config.ts`
 - [兼容存储列](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/session/sql.ts#L56-L121) · `packages/core/src/session/sql.ts`

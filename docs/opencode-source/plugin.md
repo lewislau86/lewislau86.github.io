@@ -44,6 +44,10 @@ Session 的 context、prompt、model.request、http.request 等钩子介入不�
 
 插件运行在宿主进程内。使用 Tool/Permission 能约束规范调用路径，却不能把任意第三方 JavaScript 插件理解为天然沙箱。安装来源与宿主权限仍属于独立边界。
 
+## Home Memory：生命周期中的实际例子
+
+内置 Home Memory 插件在实验开关及本地环境满足条件时注册 files Reference，并在 Scope 内运行维护循环。location 卸载会影响循环的存续，不能把它理解为系统级 cron。具体目录见[Home Memory](./home-memory.md)，接纳水位与进程内锁见[后台整理](./memory-maintenance.md)。
+
 ::: warning 常见误区
 Transform 回调必须同步，异步准备放在注册之前；插件 Scope 清理也不等于任意外部副作用已撤销。
 :::
@@ -64,7 +68,7 @@ Transform 回调必须同步，异步准备放在注册之前；插件 Scope 清
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [Promise API](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/plugin/src/README.md#L12-L77) · `packages/plugin/src/README.md`
 - [Effect API 与同步变换](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/plugin/src/effect/README.md#L32-L97) · `packages/plugin/src/effect/README.md`

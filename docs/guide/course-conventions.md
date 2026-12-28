@@ -32,7 +32,7 @@
 
 上游更新后重新运行导入脚本，用 `git diff` 检查改动，再本地构建一次。
 
-《OpenCode 源码中文详解》以 Ubik42 的 MIT 原书为基础，当前正文按官方 `dev` 的 `657986a`（2026-12-28）重新校订，直接在本站维护，不得用原书覆盖。原书 39 个主题均保留地址，新增 Effect、AI 运行时、Code Mode 与版本、索引；学习目标、课程地图、自测等采用本站规范。`scripts/data/opencode-source-lock.json` 登记版本、目录、原书对应与固定源码行号，`sync-opencode-source.py` 从固定 Git 对象核对来源并生成目录、源码索引、七张 SVG 和 manifest，不改各章正文。换版本必须逐章复核，不能仅替换 SHA。`scripts/import-opencode-book.py` 现在只维护原书完整归档与两份许可；可加 `--check` 比对，不再生成正文。原作者注明其源码为 2026 年 1 月快照且未提供对应官方 SHA；不要把文档日期当源码日期。静态源码与文档检查不代表上游测试或真实 provider 已运行。
+《OpenCode 源码中文详解》以 Ubik42 的 MIT 原书为基础，当前正文按官方 `dev` 的 `657986a`（2026-12-28）重新校订，直接在本站维护，不得用原书覆盖。原书 39 个主题均保留地址，新增 Effect、AI 运行时、Code Mode、记忆与上下文五章及版本、索引；学习目标、课程地图、自测等采用本站规范。`scripts/data/opencode-source-lock.json` 登记版本、目录、原书对应与固定源码行号，`sync-opencode-source.py` 从固定 Git 对象核对来源并生成目录、源码索引、十三张 SVG 和 manifest，不改各章正文。换版本必须逐章复核，不能仅替换 SHA。`scripts/import-opencode-book.py` 现在只维护原书完整归档与两份许可；可加 `--check` 比对，不再生成正文。原作者注明其源码为 2026 年 1 月快照且未提供对应官方 SHA；不要把文档日期当源码日期。静态源码与文档检查不代表上游测试或真实 provider 已运行。记忆专题可用 `scripts/verify-opencode-memory.py --source <固定源码目录> --bun <Bun 路径>` 运行官方隔离测试与补充分支 fixture；输出在 `docs/public/opencode-source/outputs/memory/`，实际范围见版本页，不推广到全仓和真实模型。
 
 《Hugging Face 深度强化学习》使用 [huggingface-cn 中文社区版](https://github.com/huggingface-cn/deep-rl-class-zh-CN)，按脚本的 `REV` 检出，使用 Python 3.10 以上运行。脚本校验上游内容摘要，按中文目录生成 101 个阅读页（两份直播译稿合在一页），将原课测验转为折叠答案，生成 9 份英文 Notebook 预览并保留原文件、依赖清单与许可。插图引用原站。手写首页导读保留至 `<!-- toc -->`，单元目标和自测在脚本的 `GUIDES` 中维护。使用 `--check` 比对全部产物，包括目录、配套下载和旧网址跳转页。
 

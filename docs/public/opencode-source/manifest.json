@@ -13,7 +13,121 @@
     "revision": "33c65dbaeb347bf53054d1358ff86cfd0cc34d52",
     "source_snapshot": "2026-01, as stated by original author; official SHA unspecified"
   },
-  "validation": "Static source review and document checks; upstream tests and live providers not executed.",
+  "validation": "Static source review and document checks; live models and full upstream suite not executed. Selected offline test evidence: outputs/memory/report.json (see each group status).",
+  "memory_evidence": {
+    "revision": "657986ab28c2a3155d851cc989a58fa7706734d7",
+    "runtime": {
+      "name": "bun",
+      "version": "1.4.4",
+      "sqlite": "3.54.0"
+    },
+    "dependency_lock_sha256": "28311f44ea142aeac1dfb9f5b464d0ffd94a09bfb002bb50512074765f92a484",
+    "platform": "Darwin arm64",
+    "checked_at": "2026-12-28T05:18:44.012974+00:00",
+    "scope": "Pinned upstream offline mechanism tests with synthetic fixtures. No live model quality evaluation.",
+    "isolation": "Official packages/core/script/test.ts temp HOME/XDG, credential filtering and test preload.",
+    "tests": [
+      {
+        "group": "home-memory",
+        "cwd": "packages/core",
+        "command": [
+          "bun",
+          "script/test.ts",
+          "test/plugin/home-memory.test.ts"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "counts": {
+          "pass": 6,
+          "fail": 0,
+          "skip": null
+        },
+        "output": "home-memory.txt",
+        "sha256": "8366b64a72418b0add8a26df351880aeabe4f1d2ac8c518b49903e8382e4e6bf"
+      },
+      {
+        "group": "maintenance-branches",
+        "cwd": "packages/core",
+        "command": [
+          "bun",
+          "script/test.ts",
+          "test/book-memory-maintenance.test.ts"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "counts": {
+          "pass": 3,
+          "fail": 0,
+          "skip": null
+        },
+        "output": "maintenance-branches.txt",
+        "sha256": "43aec9ce4904ef791eb79926fa38629806c1e9f2b13dd4beaa38f44ede1b666c"
+      },
+      {
+        "group": "session-search",
+        "cwd": "packages/core",
+        "command": [
+          "bun",
+          "script/test.ts",
+          "test/session-search-index.test.ts",
+          "test/session-search-build.test.ts",
+          "test/session-search.test.ts",
+          "test/tool-session-search.test.ts",
+          "test/config/session-search.test.ts"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "counts": {
+          "pass": 37,
+          "fail": 0,
+          "skip": null
+        },
+        "output": "session-search.txt",
+        "sha256": "dd6164efb98902a18e5e31a510897178b22950a651678f31690ce633c06256cb"
+      },
+      {
+        "group": "context-compaction",
+        "cwd": "packages/core",
+        "command": [
+          "bun",
+          "script/test.ts",
+          "test/session-compaction.test.ts",
+          "test/session-native-compaction.test.ts",
+          "test/session-compaction-transport.test.ts",
+          "test/config/compaction.test.ts"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "counts": {
+          "pass": 70,
+          "fail": 0,
+          "skip": null
+        },
+        "output": "context-compaction.txt",
+        "sha256": "b18f4b8a0cd8264609ed84892c1f3280e702981aa1f6d8706e5e7926d3475737"
+      }
+    ],
+    "live_model": "not_run",
+    "fixture": {
+      "source": "docs/public/opencode-source/code/memory-maintenance-fixture.test.ts",
+      "sha256": "87955768efe9740f0ab25fcdb06595aa95c30889c4ae4f43c4ed96fa1b014bf5",
+      "installation": "Temporary test file, removed after its group"
+    },
+    "evidence_sha256": {
+      "packages/core/script/test.ts": "eaae8805407db4854c00aa5d218c9f7c5ede6a2bcc12eb423f8bd53a271a481f",
+      "packages/core/test/preload.ts": "3216b90799a68199fb93edfbedb8f342b552520d3a256e92d04459943605a228",
+      "packages/core/test/plugin/home-memory.test.ts": "a3e5e2b8a9d13ba515f6a3044148d3e62b1e5453f5e91e365e3764aeb1abeeb3",
+      "packages/core/test/session-search-index.test.ts": "2f5aabc47332a5d64c9a12e4fbc795ec858545e3428b820c35dae6f235383d05",
+      "packages/core/test/session-search-build.test.ts": "037c5c78de97fbe9bc42fc8e9b45f792ee6fa2282cae8d63642eeff8ff8b8577",
+      "packages/core/test/session-search.test.ts": "8f6c638f15efb9432e91234ebd4622e652734f2b5407fb0a1f0a896029d29006",
+      "packages/core/test/tool-session-search.test.ts": "9e00b49ba9d6d10782c4f1b4d12f923d4633cb8eec732b2bdb7f0dacd6493fa1",
+      "packages/core/test/config/session-search.test.ts": "f7328059a621159b89284cf995a8ae401f1b23a89b53dc4fd420dabaad6c3901",
+      "packages/core/test/session-compaction.test.ts": "fdfe2781cac1b3308173748a3263df86997ec45d7ab0688396e96f1d6a9f3806",
+      "packages/core/test/session-native-compaction.test.ts": "2647eb363a2fd424c3608cb89d851e745c119003025267805eb8b916f82476ae",
+      "packages/core/test/session-compaction-transport.test.ts": "8bccffb2d06867b1ca92c2e939d56885264158be70b255b93e95e1ad8a0027ff",
+      "packages/core/test/config/compaction.test.ts": "b03fa901420ac660161f6fb206ea8b40c2af73a262b1c26a098db28a8d6a8a17"
+    }
+  },
   "source_files": {
     "package.json": {
       "sha256": "b8c4ef74fb242b7f9db8f45fd4c1b7bc512161d55b34b5a2e5a5c400e667bb14",
@@ -167,6 +281,10 @@
       "sha256": "4434f7208b02d7142eaf6224ebd02dcc98f4dd41a28f5db84f9de1476b9bf6fd",
       "lines": 371
     },
+    "packages/core/src/config/plugin/session-search.ts": {
+      "sha256": "050aec2ba2e381685b79b9be143f749fdf8b9eabe72357f40bb822bd182b9032",
+      "lines": 22
+    },
     "packages/core/src/config/variable.ts": {
       "sha256": "cdcaceca98163c00107368a4e0b5fae222b3d794a7803084f12a0249acef6878",
       "lines": 111
@@ -267,6 +385,10 @@
       "sha256": "047c392fa81f9c8849599845f6f86a53b7de78d013909064d1f1ad3c05c4ab04",
       "lines": 127
     },
+    "packages/core/src/plugin/home-memory.ts": {
+      "sha256": "a3adf07bfc5c3b134e3d8cd3fc1cbc8369da125546af32be2739d51f4ac07946",
+      "lines": 220
+    },
     "packages/core/src/plugin/hooks.ts": {
       "sha256": "156b2a40404491a0a2ddb23c9171485aae1238e48e20f9dd8143836b8662891d",
       "lines": 120
@@ -291,6 +413,10 @@
       "sha256": "cc5bd4b38f7694d2ea80ace4c499dde0cf30d7f6ee499082dfb08b2539d12058",
       "lines": 324
     },
+    "packages/core/src/reference/instructions.ts": {
+      "sha256": "7a3ace1ad26c0a860b049cb5d7133ac155fedf862c57e942ebeb78bdf0f937f2",
+      "lines": 82
+    },
     "packages/core/src/session.ts": {
       "sha256": "0e5395f2e797a35b1d92bbfcb65ed273afecac1ef880348292e9d8e421e73391",
       "lines": 653
@@ -298,6 +424,14 @@
     "packages/core/src/session/command.ts": {
       "sha256": "9fb3dee14007b324c4b4f8c8968b503da8b2caecc40881808715d210ae6aa41c",
       "lines": 38
+    },
+    "packages/core/src/session/compaction-background.ts": {
+      "sha256": "571889645708e09f0e51d93411582c3b8e49d085b95199350a6ff830a8d6b6d7",
+      "lines": 55
+    },
+    "packages/core/src/session/compaction.ts": {
+      "sha256": "22682f30b62daefda9a914109e680dacdaf222b9606a2d39718815b778b49682",
+      "lines": 1394
     },
     "packages/core/src/session/context.ts": {
       "sha256": "5a4ae88f45e343594a5450ab214b3d9b3dbb91c4f6a5381c0dfdc36c39a9e51a",
@@ -310,6 +444,10 @@
     "packages/core/src/session/execution.ts": {
       "sha256": "fe4b3125bf9355eff8efc75831c29859304e560fa55ceb1d1775dacad191e6b9",
       "lines": 445
+    },
+    "packages/core/src/session/history.ts": {
+      "sha256": "74be200b2fa1aa08d4a7bff1448ffff797c2cdf032e60a5c884d5a7eb27389c1",
+      "lines": 1023
     },
     "packages/core/src/session/instructions.ts": {
       "sha256": "774d2a8f54c101fde4715fd64ffa8b8ef59afe15769c79f40f060700f1d1f5c8",
@@ -351,9 +489,25 @@
       "sha256": "0a5dbf5d452edd84de7a68b71b886ba263f3b352b24f3c727ade3605d31bb422",
       "lines": 466
     },
+    "packages/core/src/session/search-build.ts": {
+      "sha256": "81fd7cd0fcf6ae0d40300e465036af31af5f0b7f1043e31b310c28b98f4bf240",
+      "lines": 116
+    },
+    "packages/core/src/session/search-index.ts": {
+      "sha256": "4949dca0d8d99b8ea40577f9dea92d8c2cd7a9da7efef011a4ba3ac720b6dc38",
+      "lines": 547
+    },
+    "packages/core/src/session/search.ts": {
+      "sha256": "227788cf580f686dec5b4261b1ec3cc21d0550109b9869d304f8bd70bb613aa1",
+      "lines": 817
+    },
     "packages/core/src/session/sql.ts": {
       "sha256": "f458665e795744f7b28b649595ed8d29a732bb8cdaf5052e5294a36b0377c7cb",
       "lines": 305
+    },
+    "packages/core/src/session/store.ts": {
+      "sha256": "9b7a65434470b98c29c4222475f9f68ec960d64c984bb195dafde5e7206e499a",
+      "lines": 450
     },
     "packages/core/src/session/subagent-job.ts": {
       "sha256": "2b1f1b2dc697996218aa1a63acc9f4d30f5638b507d8d1966b000a3c8d749f7f",
@@ -415,6 +569,10 @@
       "sha256": "1f6433f89786672754ade86fa5060ee4acf3aca6db00cdaf0976fbd1c0c45e13",
       "lines": 443
     },
+    "packages/core/src/tool/plugin/session-search.ts": {
+      "sha256": "5c8f433998f4674409d2d863fb9a9339a79c26baa161bdf9ec79ff8b54aef2a5",
+      "lines": 103
+    },
     "packages/core/src/tool/plugin/shell.ts": {
       "sha256": "2d2f72c8be55f8ddc258ce19d978cef62bc3ad1d517b424086e20a02a309fee8",
       "lines": 926
@@ -462,6 +620,10 @@
     "packages/core/test/permission.test.ts": {
       "sha256": "987de369fe21b7aaa2e6dc05cb205135832cb136ed5812cd397f6d5627a50ee2",
       "lines": 1843
+    },
+    "packages/core/test/plugin/home-memory.test.ts": {
+      "sha256": "a3e5e2b8a9d13ba515f6a3044148d3e62b1e5453f5e91e365e3764aeb1abeeb3",
+      "lines": 347
     },
     "packages/core/test/session-execution.test.ts": {
       "sha256": "bb602db56959c3a1fc702274a5ee1d5d2d3b27da838c44a7afae08ccd051b7e6",
@@ -776,6 +938,26 @@
     {
       "route": "/opencode-source/util",
       "slug": "util"
+    },
+    {
+      "route": "/opencode-source/memory-overview",
+      "slug": "memory-overview"
+    },
+    {
+      "route": "/opencode-source/home-memory",
+      "slug": "home-memory"
+    },
+    {
+      "route": "/opencode-source/memory-maintenance",
+      "slug": "memory-maintenance"
+    },
+    {
+      "route": "/opencode-source/session-search",
+      "slug": "session-search"
+    },
+    {
+      "route": "/opencode-source/context-compaction",
+      "slug": "context-compaction"
     },
     {
       "route": "/opencode-source/source-index",
@@ -2294,6 +2476,293 @@
           "label": "领域匹配辅助"
         }
       ]
+    },
+    {
+      "slug": "memory-overview",
+      "title": "记忆全景：保存、找回与本轮使用",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 42,
+          "end": 103,
+          "label": "共享工作区说明与注册"
+        },
+        {
+          "path": "packages/core/src/reference/instructions.ts",
+          "start": 8,
+          "end": 30,
+          "label": "Reference 公告内容"
+        },
+        {
+          "path": "packages/core/src/session/store.ts",
+          "start": 240,
+          "end": 253,
+          "label": "活动上下文的加载入口"
+        },
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "start": 10,
+          "end": 46,
+          "label": "全文索引覆盖范围"
+        },
+        {
+          "path": "packages/core/src/skill.ts",
+          "start": 75,
+          "end": 140,
+          "label": "技能内容与按需加载"
+        },
+        {
+          "path": "packages/core/src/session/history.ts",
+          "start": 280,
+          "end": 307,
+          "label": "压缩边界后的活动历史"
+        }
+      ]
+    },
+    {
+      "slug": "home-memory",
+      "title": "Home Memory：共享工作区与按需读取",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 42,
+          "end": 103,
+          "label": "目录、说明与环境门控"
+        },
+        {
+          "path": "packages/core/src/plugin/internal.ts",
+          "start": 225,
+          "end": 242,
+          "label": "内置插件注册"
+        },
+        {
+          "path": "packages/core/src/reference/instructions.ts",
+          "start": 49,
+          "end": 82,
+          "label": "Reference 清单与变更指令"
+        },
+        {
+          "path": "packages/core/src/session/context.ts",
+          "start": 240,
+          "end": 264,
+          "label": "上下文加载 Reference 指令"
+        },
+        {
+          "path": "packages/schema/src/config/flag.ts",
+          "start": 1,
+          "end": 45,
+          "label": "实验开关登记与渠道说明"
+        },
+        {
+          "path": "packages/core/src/flag/resolve.ts",
+          "start": 20,
+          "end": 64,
+          "label": "覆盖顺序与默认渠道"
+        }
+      ]
+    },
+    {
+      "slug": "memory-maintenance",
+      "title": "后台整理：材料、水位与技能维护",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 15,
+          "end": 69,
+          "label": "限制、状态与维护目标"
+        },
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 105,
+          "end": 133,
+          "label": "活动周期和文本提取"
+        },
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 139,
+          "end": 184,
+          "label": "pending 准备与会话收集"
+        },
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 188,
+          "end": 220,
+          "label": "接纳水位与裁剪"
+        },
+        {
+          "path": "packages/core/src/session/store.ts",
+          "start": 240,
+          "end": 253,
+          "label": "context 的实际加载边界"
+        },
+        {
+          "path": "packages/core/src/session/history.ts",
+          "start": 280,
+          "end": 307,
+          "label": "活动历史重建"
+        },
+        {
+          "path": "packages/core/test/plugin/home-memory.test.ts",
+          "start": 1,
+          "end": 80,
+          "label": "上游维护测试入口"
+        }
+      ]
+    },
+    {
+      "slug": "session-search",
+      "title": "历史检索：从关键词命中到原始证据",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "start": 10,
+          "end": 46,
+          "label": "FTS 布局与索引类型"
+        },
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "start": 65,
+          "end": 130,
+          "label": "版本、对象检查与重建"
+        },
+        {
+          "path": "packages/core/src/session/search-build.ts",
+          "start": 10,
+          "end": 35,
+          "label": "后台构建启动与重试口径"
+        },
+        {
+          "path": "packages/core/src/session/search-build.ts",
+          "start": 45,
+          "end": 116,
+          "label": "分块回填与失败恢复"
+        },
+        {
+          "path": "packages/core/src/tool/plugin/session-search.ts",
+          "start": 11,
+          "end": 101,
+          "label": "工具参数与项目包装层"
+        },
+        {
+          "path": "packages/core/src/session/search.ts",
+          "start": 216,
+          "end": 269,
+          "label": "范围、partial 与 BM25"
+        },
+        {
+          "path": "packages/core/src/session/search.ts",
+          "start": 349,
+          "end": 431,
+          "label": "锚点验证与翻页"
+        },
+        {
+          "path": "packages/schema/src/config/flag.ts",
+          "start": 31,
+          "end": 45,
+          "label": "工具关闭与触发器更新的区别"
+        },
+        {
+          "path": "packages/core/src/session/search-index.ts",
+          "start": 208,
+          "end": 238,
+          "label": "Tokenizer 与字符归一化"
+        },
+        {
+          "path": "packages/core/src/config/plugin/session-search.ts",
+          "start": 8,
+          "end": 22,
+          "label": "按 location 开关启动全局回填"
+        }
+      ]
+    },
+    {
+      "slug": "context-compaction",
+      "title": "上下文压缩：保留、摘要与后台预计算",
+      "original": null,
+      "references": [
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 271,
+          "end": 345,
+          "label": "默认设置与压缩入口"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 359,
+          "end": 437,
+          "label": "后台摘要与锚点"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 439,
+          "end": 490,
+          "label": "取消、复用与失效处理"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 965,
+          "end": 1008,
+          "label": "落地时收集任务元数据"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 1270,
+          "end": 1308,
+          "label": "窗口与预留阈值"
+        },
+        {
+          "path": "packages/core/src/session/history.ts",
+          "start": 280,
+          "end": 307,
+          "label": "活动历史的压缩边界"
+        },
+        {
+          "path": "packages/core/src/session/history.ts",
+          "start": 330,
+          "end": 397,
+          "label": "保留消息的重建"
+        },
+        {
+          "path": "packages/core/src/session/compaction-background.ts",
+          "start": 10,
+          "end": 50,
+          "label": "后台工作检查点"
+        },
+        {
+          "path": "packages/core/src/plugin/home-memory.ts",
+          "start": 52,
+          "end": 69,
+          "label": "技能维护目标及其范围"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 125,
+          "end": 145,
+          "label": "默认预留比例与最小值"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 501,
+          "end": 532,
+          "label": "摘要与保留区的表示"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 603,
+          "end": 620,
+          "label": "原生压缩替换窗口"
+        },
+        {
+          "path": "packages/core/src/session/compaction.ts",
+          "start": 1090,
+          "end": 1130,
+          "label": "keep 预算与消息选择"
+        }
+      ]
     }
   ],
   "original_files": {
@@ -2660,58 +3129,69 @@
   },
   "archive_sha256": "2ae5f573ee2766b9edece48b3736e1f820382f1d4fb345d48b880380bbacfd5f",
   "editorial_files": {
-    "docs/opencode-source/acp.md": "cc0eea5d9abd98fe47ab283081d63dfd59ae4f5de3ed1dd89318b3e7f15d19fc",
-    "docs/opencode-source/agent.md": "675ef54175d48846db178606160be164d49f69cecfc155c67963d35fe5efb5e9",
-    "docs/opencode-source/ai-runtime.md": "9830d92b04484e26ab9facce6a56e25eaebfdad5c13ad6cc022537a45ba828a9",
-    "docs/opencode-source/architecture.md": "4767c6b83076d53499e49852b7d470a095583f07c01ebc2a794210b9266419c6",
-    "docs/opencode-source/auth.md": "ddf2fc1b2e8697be30511314f4f7b243abd2ee5f7b2d1bcf1ba8c252583adbe8",
-    "docs/opencode-source/bun.md": "c7bae2f8c128e52a86561d12d6b1bcc1a8e85d2faa6d172b9de75792d2120664",
-    "docs/opencode-source/bus.md": "97292b5e301a24044921c39da540027cb4be49a028f8f11feefd78e3316a69bd",
-    "docs/opencode-source/cli.md": "477a077da4dd79b40bb457161fc58b23ff60b26dee71b2609db80c8c65c80416",
-    "docs/opencode-source/codemode.md": "f282c35d167988404600fdb20bd4df23059730518bc2d94c2df2d7f5a2bb49dc",
-    "docs/opencode-source/command.md": "b08dba5d9b62fe4e3fb57b2db87b1fc5dd21378776ee88b7c780b2a0d376bab3",
-    "docs/opencode-source/config.md": "18a7f1b37f82f2e300a0916cdd38b3a954f01fa054454f2520a7cacfd2a8a0ef",
-    "docs/opencode-source/effect-runtime.md": "1425d845c16cde6044fa9dd0d3f8732598b918c2ba38872bcbccef9b91f3bd3f",
-    "docs/opencode-source/env.md": "991058956f97d4d143323a4d5629b2f4eb82450f2e9b6729c0bfe1985a092214",
-    "docs/opencode-source/file.md": "fc1c3bb7fb36e672e125fcfe72b6fb8e8c20e3910116a4c5bdd2cc1bccf1d85a",
-    "docs/opencode-source/flag.md": "b4799774d42d6b32514b13a3e91adb1a3510450040e583c18b551fc23dbba507",
-    "docs/opencode-source/format.md": "54bee2f4b2cdaf2194e41e80d828213324d97aa59b4a1f5e40ec573396ad77a6",
-    "docs/opencode-source/global.md": "fe243e2e06d380cdfe681cbbdec6f2f2575e07ff9053900aefa40994b1079510",
-    "docs/opencode-source/id.md": "cf22cb39aaa6a89729f038291b0d9907065400831617094a46e2c97a15379c32",
-    "docs/opencode-source/ide.md": "4b52de34f9bc2a501cf9f17e42f1ae6a85bec3c5c44068a03b259cc814c01423",
-    "docs/opencode-source/installation.md": "dab112da79e054764c53e40be02f61ce26dc03af48ce2867181ddd9c0fd20168",
-    "docs/opencode-source/lsp.md": "e6a16159deaaeba0038e37a3d66d70ae4cc5560a872eda6178750e2eaea42e03",
-    "docs/opencode-source/mcp.md": "596f2bcfaa602deabf4a82dfb3bb1437dc4e3694d93492a8b76dca2acee5fd0e",
-    "docs/opencode-source/patch.md": "faf52270e2197478e10e37ee84d5c763425525a4585661042092905a932de8ac",
-    "docs/opencode-source/permission.md": "224be8542e260395cdf862ee14c9ce978f141bb1034f7810f119665a22878c42",
-    "docs/opencode-source/plugin.md": "def29daf695a2cb3a4d8be918a6849537e7658422c91c67ee9cd233509265ca3",
-    "docs/opencode-source/project.md": "589731977210e13a812c3f2534971de6430fbe66715fa33658986e70c4f94d13",
-    "docs/opencode-source/prompt-assembly.md": "cb152fe83b78dad5a0665a26450840a2f47de55ea92cc845611e43b2996570b3",
-    "docs/opencode-source/provider.md": "d6fd839ed0a2add45ceaaa9814e641a1ee792a0d6b4972ecd785d4d79c9f276e",
-    "docs/opencode-source/provider-sdk.md": "0b720666389c188b3abe2563c1e82e5e321b1ddc27cc8c3827830470109ad542",
-    "docs/opencode-source/pty.md": "d24a5006519ca38ce686fadb59b2d1e2b3999522cda51c0f122df4919dccb762",
-    "docs/opencode-source/question.md": "bb14d030220f94eea72e7fedfd643ce8791aedc397565626348ede978904548d",
-    "docs/opencode-source/scheduler.md": "2b91512dd8a15c8c727b873fa4b484533add492b7bd961dbe93721c736ee7ec6",
-    "docs/opencode-source/server.md": "2d15c16741354707ab67802738017d10ce89ca5ff55aa53787e72a7e7f870318",
-    "docs/opencode-source/session.md": "bf3aa1cb66c87473620a5ec67ec7ac4c4b54168757d205c0b84f8dc1bde5c4c7",
-    "docs/opencode-source/share.md": "7c57df5ed2f2406fbf5d1b03f58569db90c0e5bddf0c2f1f5ed85ff8e6729e0e",
-    "docs/opencode-source/shell.md": "59ec84281ccfa04a75bc9c4dff6c5cfe0cb9faf516f708a7531609106786e992",
-    "docs/opencode-source/skill.md": "650a7a402181f039bb23624228416831817a39e10f01621eb4202cd0acf92552",
-    "docs/opencode-source/snapshot.md": "548cc105d991c5434467cc1b7d6f3836b9d0235a2bf77237cc52859e4112c33e",
-    "docs/opencode-source/storage.md": "a8b99845c4afd1d6aac1f4476f3f1335406c77a1accbf536e5932092338742a0",
-    "docs/opencode-source/tool.md": "68b58f5e4b7373da9614ce08ce8a24d73d2e2243c3a3a909293b73a1ce8804e5",
-    "docs/opencode-source/util.md": "e021f61206221c0087fa666fe6d146c774d3bf83b66ea095b604453caa00cf04",
-    "docs/opencode-source/version-guide.md": "00f5d4a95ef4c449eb0e7b05db332a3fc97cb5313cf7741eb25494d7cac28128",
-    "docs/opencode-source/worktree.md": "9cfcdfbb28420dde620368d84b9e428a02a0aebde37929cbac2ff548e18a0985"
+    "docs/opencode-source/acp.md": "1934f19ed3b2373ae7d2a6d357755ab04ff3dec072f7affa5dcf5c6480333aab",
+    "docs/opencode-source/agent.md": "ebb90e76f6ca128730ac6b477d3238ceef592b793d5af15a4d39138ca0637048",
+    "docs/opencode-source/ai-runtime.md": "cebae2e190c707d5b9e4fbebdc360a32471097ffe46aae2b0c211c86694681fb",
+    "docs/opencode-source/architecture.md": "9a0cb1a6735ed4a37964483c05857a7d544a30ea83b1d52e7b8e02b43ad4bc87",
+    "docs/opencode-source/auth.md": "ffd2da6555afd96806bedb5788b71c523197a6960d6166f520b560b2b2413e81",
+    "docs/opencode-source/bun.md": "a6cc0ea61dc8c81ef1158adee640237580acb6da72c1142c3a1ca5ef54651e9f",
+    "docs/opencode-source/bus.md": "39eef1b5171eec641233313b90eb29bae57470b286071b161dacbc68913c12bc",
+    "docs/opencode-source/cli.md": "61f9295a399f0dd2b67aabc09f0735b9d2ff54f1f769e48b8ab59f1cf56f606d",
+    "docs/opencode-source/codemode.md": "d5b4f78fdedea8a885c59c5fc1c2d5a712a0dedd775365b23fae0b93d9b4f231",
+    "docs/opencode-source/command.md": "8834620abd2cff086ced7798a2dad6b717fcd5457b55e24c091d9dcc3f8e2312",
+    "docs/opencode-source/config.md": "8bd1c5dfc737985df4b2158ed83d05fe96d10c130d43ed2d2623112a918385f9",
+    "docs/opencode-source/context-compaction.md": "429c5bfea01e8fff2ea353e39ccac797d75ba8099c5ac8197ba4be6fdcef8d03",
+    "docs/opencode-source/effect-runtime.md": "be2f93257143ef5cbfd2941537e49215f2fe26a97023b327941deedb4a329d57",
+    "docs/opencode-source/env.md": "8caf2474d58927da03961e946a0aab4f5a83340ac788f54daed83cd6fb432d3e",
+    "docs/opencode-source/file.md": "f67509f269cf48cfb8df328ea066d2d7c8c8eb6995e84488ab1e7ef883cd3a05",
+    "docs/opencode-source/flag.md": "d26964296f26702bc7c0354364cc468eab6011b232f6543f6f69f2f4bceb72ea",
+    "docs/opencode-source/format.md": "fe9df411eb35fd5687c5e08ecf15d48c0f44b133f5161e28fe5819eacf653262",
+    "docs/opencode-source/global.md": "aee1ff74c333f8f17545c95701b7b326fb49a43d353062c51bc1dfa6dea5b520",
+    "docs/opencode-source/home-memory.md": "770a2745408a5c4aa7761c941e367405476c9af18da332013e109dedcb0dbac8",
+    "docs/opencode-source/id.md": "82419e3ec9bfa4c4f61cd1b9640e597e24c578e060234de962d5418395e0c2ba",
+    "docs/opencode-source/ide.md": "760d77660342b6938e63714d4dfa0c834bb1c6f1a21735b5d11068ab4ba123bd",
+    "docs/opencode-source/installation.md": "95a8e1de9c2e26586e75d66818917329098d343d62c1de7adbb7aa22ba7fd7e8",
+    "docs/opencode-source/lsp.md": "523e92c6be69d9f560181c7fe5422ef9aa9253da0aae0ee5561b3b012dbfc19a",
+    "docs/opencode-source/mcp.md": "fbbbf50ba95093c328ba072effb0615c55c057f2548e6e9646eb558dac3f3842",
+    "docs/opencode-source/memory-maintenance.md": "57711c69cab1cb486a390d72c1c2be53c9616b328a703fe90e1c0ccf482b3d82",
+    "docs/opencode-source/memory-overview.md": "ab9b2b7d23a7f7eb41b2145a9380b1849c1a17ecc310bb3b62fa13c254be1f7f",
+    "docs/opencode-source/patch.md": "ad81d00f7a67236778d1467be6504de5d37cf096bc10332a7f12d8f1444b7e8b",
+    "docs/opencode-source/permission.md": "cf3baed86cf313666b17a55211c0a3f2f9ede059e16bb4d64c75be507674e7cc",
+    "docs/opencode-source/plugin.md": "24d7c28551f94d51990aa9b46f5097bc300806fb5e0e82091bc96cca9294d970",
+    "docs/opencode-source/project.md": "ed447bde22d1cc61d29832e0396dd20ffc3deb02d1f94d6d6355253e7c8b55a7",
+    "docs/opencode-source/prompt-assembly.md": "ee0982ae3908aebe9e8eb3e1457c7154d8ad40f33ed29ec218bae2475395ac01",
+    "docs/opencode-source/provider.md": "1a7578ebfc18d330787c1159f5fcc3c9bf935018d83bee20f962120289bc87f5",
+    "docs/opencode-source/provider-sdk.md": "98eaaa764ddbdd9591bb2a6db5461c74f42714a354bed4110c2b38470cf60409",
+    "docs/opencode-source/pty.md": "997f81e4ad4a72b04d0e3c5bd1bf26873790ab0f2435309b5bca3e26737bb1dc",
+    "docs/opencode-source/question.md": "e112d67ae0b543d0e17d6c0ce13a0b76bcabc36bfd94b3ade7864ee77eda28ac",
+    "docs/opencode-source/scheduler.md": "9a9c3f5d746b314ba0d9751f082e8aaa3d51ab76a6ec92c3d1a8368bb3cc97b4",
+    "docs/opencode-source/server.md": "1af77f6a6832b9aa20fcb6446f19772b05743cc71193beec6b1de3cb3f396575",
+    "docs/opencode-source/session.md": "ded707546ae6896fb8022abe8dbbad9c53d1c2701aa75be05ab0ba90263adfe2",
+    "docs/opencode-source/session-search.md": "c63a836efeda696d81e62657813b06b338db9cd574d86a11d6dadecbdb40f65e",
+    "docs/opencode-source/share.md": "ab96810d656475b0d1b599efba9019b8a3baff6cd73bd74db1eec47d6e95a70c",
+    "docs/opencode-source/shell.md": "75efa5ec18acb2121f53f2c7f27ca4e28a0bfc620c96a21dbb09af92c143da94",
+    "docs/opencode-source/skill.md": "3cde9efd23d14d9d5f2e7e829084563b86f3339ba7633ff72be5a68a787a4864",
+    "docs/opencode-source/snapshot.md": "211b6d176059d75db827e55abccb8e2cf2eb4033cb342e4240fabba7f73340af",
+    "docs/opencode-source/storage.md": "06d39b35918cd7c33d382c930cd838bdeb8e07889a589974719d18172fd7f54d",
+    "docs/opencode-source/tool.md": "f22bee527ebfdc03721706e8491eb4750b62c717907fd3373b1810833d0d79b0",
+    "docs/opencode-source/util.md": "9b0e7ca35862ce1eb53d19c9d68d4aa8842d8f55e8471323110d955a76ecf86d",
+    "docs/opencode-source/version-guide.md": "5fedb8dd6eb4141fe8d2c257601a475876132a11336a8fc69dcbf19ee9eda3e0",
+    "docs/opencode-source/worktree.md": "8aeadc70f1cb8ae4a3f14a6fb09868f8918a0b3cb8daad8049a550f8814effdc"
   },
-  "lock_sha256": "13ef8d3e6de25ea85d21eb7bb09858c90436ee42d2ac73677d000d4673e514c6",
+  "lock_sha256": "4949110973f07800af8765261d8c0ac85c478db8acd646f54182a23c126712b1",
   "generated_files": {
-    "docs/.vitepress/opencode-source-sidebar.json": "7997d64d95c6794ede2080f351d970af31e2c95b1431841c70c78a4bcbf975dc",
-    "docs/opencode-source/index.md": "beb633ea810594706e7b6f6acf35c7ecfb70bdb2e7cf2ada42e8d16112296d50",
-    "docs/opencode-source/source-index.md": "70ff04fd8723b11069e24e2b7015ffe888f356c22860e5e390ced763d0252551",
-    "docs/public/opencode-source/NOTICE.txt": "5c011827330d7ed019662dac74a0aa6d3f75af614629d0db370fb9423cf99c93",
+    "docs/.vitepress/opencode-source-sidebar.json": "4673d8668fb305bad5123b0eb31d8a7b49af8d0f9007ced9df1042032e7d1c7b",
+    "docs/opencode-source/index.md": "16e3236825dfa141a2cf068c48999ae2369365665bc552744efb4bfe13317c7a",
+    "docs/opencode-source/source-index.md": "6b13114047d35a6f3fb085f9255531adae9884688cfa5bf3b4e69448d0f25fb6",
+    "docs/public/opencode-source/NOTICE.txt": "488d7c81d98cc64b9820bd60a9b247178c2c3d8681bd8fe917b3e869edf6b229",
     "docs/public/opencode-source/figures/architecture.svg": "f85d4bdf2ed64eed50f83eeef156e6255736661c343eaf3be21b45fd1b1229b2",
+    "docs/public/opencode-source/figures/context-compaction.svg": "8563929557d8e2ceeb64a8da1740cd22a0dd5d2ab892058fd60a318d6366fa95",
     "docs/public/opencode-source/figures/event-storage.svg": "63496a29915eb23343b4647d8cd781ec33970e0e91ec4bb48a31e7c6087bb494",
+    "docs/public/opencode-source/figures/memory-layers.svg": "e13530ba6bd9c37372e42a081f6de6e6fe9e0bc12405d4f4972da1f31dd22e09",
+    "docs/public/opencode-source/figures/memory-maintenance.svg": "89f3d4ff9fcb18ee7ea239dc63b41861e99b98188dba8967bc8da64ece5660c2",
+    "docs/public/opencode-source/figures/memory-retrieval.svg": "0d10527284eec695babe99daaa3b8b69931cd17843327b4ec681c6c78581f5db",
+    "docs/public/opencode-source/figures/memory-skill-feedback.svg": "43f5213de3f4ba526fa021840e067149d9eb40243a09f315f191589dd3d998c1",
+    "docs/public/opencode-source/figures/memory-workspace.svg": "5ef206a9103b77f7ac52b8e3a47f789c91ae268ec7684d9e4ef023f9c9818c5c",
     "docs/public/opencode-source/figures/permission-policy.svg": "262c3f0ffb13365c982c53e3f0bfcf517a3c1dffa4b5a459f47ea68a4597ea0d",
     "docs/public/opencode-source/figures/plugin-lifecycle.svg": "0a2ae1bb492ab99c2148382504bd53f1b1e16994fcb965ecb72f56de9d2b403a",
     "docs/public/opencode-source/figures/prompt-assembly.svg": "9ccf90f6cf0d163591cbf4b053dd556be653ec4b80fdcd63d32b642f9b851c55",

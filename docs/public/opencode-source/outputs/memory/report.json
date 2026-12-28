@@ -1,0 +1,114 @@
+{
+  "revision": "657986ab28c2a3155d851cc989a58fa7706734d7",
+  "runtime": {
+    "name": "bun",
+    "version": "1.4.4",
+    "sqlite": "3.54.0"
+  },
+  "dependency_lock_sha256": "28311f44ea142aeac1dfb9f5b464d0ffd94a09bfb002bb50512074765f92a484",
+  "platform": "Darwin arm64",
+  "checked_at": "2026-12-28T05:18:44.012974+00:00",
+  "scope": "Pinned upstream offline mechanism tests with synthetic fixtures. No live model quality evaluation.",
+  "isolation": "Official packages/core/script/test.ts temp HOME/XDG, credential filtering and test preload.",
+  "tests": [
+    {
+      "group": "home-memory",
+      "cwd": "packages/core",
+      "command": [
+        "bun",
+        "script/test.ts",
+        "test/plugin/home-memory.test.ts"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "counts": {
+        "pass": 6,
+        "fail": 0,
+        "skip": null
+      },
+      "output": "home-memory.txt",
+      "sha256": "8366b64a72418b0add8a26df351880aeabe4f1d2ac8c518b49903e8382e4e6bf"
+    },
+    {
+      "group": "maintenance-branches",
+      "cwd": "packages/core",
+      "command": [
+        "bun",
+        "script/test.ts",
+        "test/book-memory-maintenance.test.ts"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "counts": {
+        "pass": 3,
+        "fail": 0,
+        "skip": null
+      },
+      "output": "maintenance-branches.txt",
+      "sha256": "43aec9ce4904ef791eb79926fa38629806c1e9f2b13dd4beaa38f44ede1b666c"
+    },
+    {
+      "group": "session-search",
+      "cwd": "packages/core",
+      "command": [
+        "bun",
+        "script/test.ts",
+        "test/session-search-index.test.ts",
+        "test/session-search-build.test.ts",
+        "test/session-search.test.ts",
+        "test/tool-session-search.test.ts",
+        "test/config/session-search.test.ts"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "counts": {
+        "pass": 37,
+        "fail": 0,
+        "skip": null
+      },
+      "output": "session-search.txt",
+      "sha256": "dd6164efb98902a18e5e31a510897178b22950a651678f31690ce633c06256cb"
+    },
+    {
+      "group": "context-compaction",
+      "cwd": "packages/core",
+      "command": [
+        "bun",
+        "script/test.ts",
+        "test/session-compaction.test.ts",
+        "test/session-native-compaction.test.ts",
+        "test/session-compaction-transport.test.ts",
+        "test/config/compaction.test.ts"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "counts": {
+        "pass": 70,
+        "fail": 0,
+        "skip": null
+      },
+      "output": "context-compaction.txt",
+      "sha256": "b18f4b8a0cd8264609ed84892c1f3280e702981aa1f6d8706e5e7926d3475737"
+    }
+  ],
+  "live_model": "not_run",
+  "fixture": {
+    "source": "docs/public/opencode-source/code/memory-maintenance-fixture.test.ts",
+    "sha256": "87955768efe9740f0ab25fcdb06595aa95c30889c4ae4f43c4ed96fa1b014bf5",
+    "installation": "Temporary test file, removed after its group"
+  },
+  "evidence_sha256": {
+    "packages/core/script/test.ts": "eaae8805407db4854c00aa5d218c9f7c5ede6a2bcc12eb423f8bd53a271a481f",
+    "packages/core/test/preload.ts": "3216b90799a68199fb93edfbedb8f342b552520d3a256e92d04459943605a228",
+    "packages/core/test/plugin/home-memory.test.ts": "a3e5e2b8a9d13ba515f6a3044148d3e62b1e5453f5e91e365e3764aeb1abeeb3",
+    "packages/core/test/session-search-index.test.ts": "2f5aabc47332a5d64c9a12e4fbc795ec858545e3428b820c35dae6f235383d05",
+    "packages/core/test/session-search-build.test.ts": "037c5c78de97fbe9bc42fc8e9b45f792ee6fa2282cae8d63642eeff8ff8b8577",
+    "packages/core/test/session-search.test.ts": "8f6c638f15efb9432e91234ebd4622e652734f2b5407fb0a1f0a896029d29006",
+    "packages/core/test/tool-session-search.test.ts": "9e00b49ba9d6d10782c4f1b4d12f923d4633cb8eec732b2bdb7f0dacd6493fa1",
+    "packages/core/test/config/session-search.test.ts": "f7328059a621159b89284cf995a8ae401f1b23a89b53dc4fd420dabaad6c3901",
+    "packages/core/test/session-compaction.test.ts": "fdfe2781cac1b3308173748a3263df86997ec45d7ab0688396e96f1d6a9f3806",
+    "packages/core/test/session-native-compaction.test.ts": "2647eb363a2fd424c3608cb89d851e745c119003025267805eb8b916f82476ae",
+    "packages/core/test/session-compaction-transport.test.ts": "8bccffb2d06867b1ca92c2e939d56885264158be70b255b93e95e1ad8a0027ff",
+    "packages/core/test/config/compaction.test.ts": "b03fa901420ac660161f6fb206ea8b40c2af73a262b1c26a098db28a8d6a8a17"
+  }
+}

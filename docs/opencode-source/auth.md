@@ -58,7 +58,7 @@ OAuth 刷新被拒绝后，为何不直接使用另一个已有账户？
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [刷新失败后的状态](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/credential.ts#L40-L105) · `packages/core/src/credential.ts`
 - [凭证管理接口](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/credential.ts#L58-L123) · `packages/core/src/credential.ts`

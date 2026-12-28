@@ -58,7 +58,7 @@ Edit、Write、Patch 各有输入与匹配语义，最终通过文件服务完�
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [目标与权限](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/file-access.ts#L103-L168) · `packages/core/src/file-access.ts`
 - [文件浏览服务](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/filesystem.ts#L99-L164) · `packages/core/src/filesystem.ts`

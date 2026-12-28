@@ -58,7 +58,7 @@ Global.data 为常见本地数据提供根，具体数据库文件由宿主选�
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [默认路径与服务](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/util/src/global.ts#L15-L80) · `packages/util/src/global.ts`
 - [创建与 tmp 规范化](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/util/src/global.ts#L63-L86) · `packages/util/src/global.ts`

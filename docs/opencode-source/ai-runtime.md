@@ -48,7 +48,7 @@ AI 层把 provider 输出转换成统一事件；SessionStep 消费它们，发�
 
 ## 本次验证到哪里
 
-已经核对接口、调用者和对应源码文件；没有安装上游依赖、运行全套 TypeScript/Rust 测试或调用真实模型。模型连接、跨平台二进制与吞吐不属于这次静态校订的通过项。
+本章已静态核对接口、调用者和对应源码文件；记忆专题另有局部离线测试，未运行全套 TypeScript/Rust 测试或真实模型。模型连接、跨平台二进制与吞吐不属于本章已验证范围。
 
 ::: warning 常见误区
 AI 层有相似接口不代表不同协议功能完全一致；仓库同时有 Rust 实现也不等于当前 Core 自动选择 Rust。
@@ -70,7 +70,7 @@ AI 层有相似接口不代表不同协议功能完全一致；仓库同时有 R
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [Core 使用的 AI 服务](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/session/runner/step.ts#L83-L148) · `packages/core/src/session/runner/step.ts`
 - [AI 操作接口](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/ai/src/ai-service.ts#L12-L21) · `packages/ai/src/ai-service.ts`

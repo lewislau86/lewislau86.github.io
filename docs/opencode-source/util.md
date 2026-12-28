@@ -8,7 +8,7 @@ pageClass: opencode-book
 
 # Util：共享能力、平台服务与纯函数
 
-[全书总览](./index.md) · [上一篇](./id.md) · [下一篇](./source-index.md)
+[全书总览](./index.md) · [上一篇](./id.md) · [下一篇](./memory-overview.md)
 
 ::: tip 本章学习目标
 按职责阅读新版工具库，避免把所有辅助逻辑都当作无状态函数。
@@ -62,7 +62,7 @@ Util 的不少纯函数有同目录测试。阅读时先看一个目标行为及
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [路径契约](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/util/src/path.ts#L1-L66) · `packages/util/src/path.ts`
 - [进程能力](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/util/src/process.ts#L57-L122) · `packages/util/src/process.ts`
@@ -72,4 +72,4 @@ Util 的不少纯函数有同目录测试。阅读时先看一个目标行为及
 
 [查看逐章源码核对索引](./source-index.md)
 
-[下一篇：逐章源码核对索引 →](./source-index.md)
+[下一篇：记忆全景 →](./memory-overview.md)

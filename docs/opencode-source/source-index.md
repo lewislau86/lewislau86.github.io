@@ -18,7 +18,7 @@ pageClass: opencode-book
 
 所有链接固定到官方 `657986a`。以下索引核对文件存在、行号范围和内容摘要；它不能自动证明正文语义正确，也不等于运行了这些模块。
 
-共 42 篇主题、203 处登记引用、147 个不同源码文件。39 个原书主题均有迁移记录，新增 3 篇主线专题。
+共 47 篇主题、245 处登记引用、159 个不同源码文件。39 个原书主题均有迁移记录，新增 8 篇主线专题。
 
 ## 逐章对应
 
@@ -66,6 +66,11 @@ pageClass: opencode-book
 | [Bun 与平台适配：从封装函数到条件导入](./bun.md) | `bun/README.md` | [packages/core/package.json](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/package.json#L36-L101) |
 | [ID：有序标识、Schema 类型与用途边界](./id.md) | `id/README.md` | [packages/schema/src/identifier.ts](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/schema/src/identifier.ts#L19-L40) |
 | [Util：共享能力、平台服务与纯函数](./util.md) | `util/README.md` | [packages/util/src/path.ts](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/util/src/path.ts#L1-L66) |
+| [记忆全景：保存、找回与本轮使用](./memory-overview.md) | 本站新增 | [packages/core/src/plugin/home-memory.ts](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/plugin/home-memory.ts#L42-L103) |
+| [Home Memory：共享工作区与按需读取](./home-memory.md) | 本站新增 | [packages/core/src/plugin/home-memory.ts](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/plugin/home-memory.ts#L42-L103) |
+| [后台整理：材料、水位与技能维护](./memory-maintenance.md) | 本站新增 | [packages/core/src/plugin/home-memory.ts](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/plugin/home-memory.ts#L15-L69) |
+| [历史检索：从关键词命中到原始证据](./session-search.md) | 本站新增 | [packages/core/src/session/search-index.ts](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/session/search-index.ts#L10-L46) |
+| [上下文压缩：保留、摘要与后台预计算](./context-compaction.md) | 本站新增 | [packages/core/src/session/compaction.ts](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/session/compaction.ts#L271-L345) |
 
 ## 核对方法与维护
 
@@ -80,7 +85,7 @@ npm run docs:build
 这两条 Python 命令属于本站维护命令，不会启动 OpenCode 或调用模型。原书导入器现在只生成归档和许可，不再覆盖正文。更新到另一个 SHA 时必须重新审阅正文、行号与来源文件，不能只修改版本字符串。
 
 ::: warning 常见误区
-源码引用校验不是自动语义审稿。上游 test 文件存在不代表本次已运行，本书没有声称全仓或真实模型测试通过。
+源码引用校验不是自动语义审稿。上游 test 文件存在不代表本次已运行；专题内实际离线测试见版本页，本书没有声称全仓或真实模型测试通过。
 :::
 
 ## 本章结论

@@ -130,4 +130,5 @@ def figures():
            ('event-storage.svg','领域事实怎样变成可查询的会话状态？','事件日志保留事实，投影表服务当前状态',535,storage),
            ('service-boundary.svg','Client、SDK 与 Provider package 面向哪一侧？','入口不同，服务契约与资源生命周期也不同',654,services),
            ('plugin-lifecycle.svg','插件贡献怎样加入，又怎样退出？','同步能力变换与运行时拦截共用 Scope 生命周期',548,plugins)]
-    return {name:diagram(title,desc,height,draw) for name,title,desc,height,draw in specs}
+    from opencode_memory_figures import memory_figures
+    return {**{name:diagram(title,desc,height,draw) for name,title,desc,height,draw in specs}, **memory_figures(diagram)}

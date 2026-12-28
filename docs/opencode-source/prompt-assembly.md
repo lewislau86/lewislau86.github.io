@@ -56,6 +56,10 @@ pageClass: opencode-book
 
 调试应分别记录“选择的历史”“上下文钩子后的结构”“实际传输请求”，并在本地处理凭证与私人文件内容。本章没有提供旧书那种假定固定参数形状的全量日志补丁。
 
+## 记忆怎样成为本轮材料
+
+Home Memory 先通过 Reference 公告路径与用途，正文仍需按需读取。Prompt 使用的是选定的活动历史、指令和读取结果，数据库中有记录并不等于模型已看到。[记忆全景](./memory-overview.md)区分材料来源，[上下文压缩](./context-compaction.md)解释活动历史的替换。
+
 ::: warning 常见误区
 项目指令进入模型上下文不代表获得操作系统权限。工具权限必须在执行路径继续检查；system 指令也会被后续钩子改变。
 :::
@@ -76,7 +80,7 @@ pageClass: opencode-book
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [基础 system 与历史](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/session/model-request.ts#L144-L209) · `packages/core/src/session/model-request.ts`
 - [工具定义拷贝与映射](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/session/model-request.ts#L500-L565) · `packages/core/src/session/model-request.ts`

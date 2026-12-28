@@ -56,7 +56,7 @@ restore 的输入是“相对项目路径 → 树 ID”的映射；只处理列�
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [快照接口与可空捕获](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/snapshot.ts#L44-L109) · `packages/core/src/snapshot.ts`
 - [非本地边界](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/snapshot.ts#L86-L151) · `packages/core/src/snapshot.ts`

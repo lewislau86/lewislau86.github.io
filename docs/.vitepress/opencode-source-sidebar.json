@@ -217,6 +217,32 @@
     ]
   },
   {
+    "text": "第六部分 · 记忆与上下文",
+    "collapsed": false,
+    "items": [
+      {
+        "text": "记忆全景：保存、找回与本轮使用",
+        "link": "/opencode-source/memory-overview"
+      },
+      {
+        "text": "Home Memory：共享工作区与按需读取",
+        "link": "/opencode-source/home-memory"
+      },
+      {
+        "text": "后台整理：材料、水位与技能维护",
+        "link": "/opencode-source/memory-maintenance"
+      },
+      {
+        "text": "历史检索：从关键词命中到原始证据",
+        "link": "/opencode-source/session-search"
+      },
+      {
+        "text": "上下文压缩：保留、摘要与后台预计算",
+        "link": "/opencode-source/context-compaction"
+      }
+    ]
+  },
+  {
     "text": "附录 · 源码与维护",
     "collapsed": false,
     "items": [

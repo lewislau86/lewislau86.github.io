@@ -46,6 +46,10 @@ KV 提供 get、set、remove、scan，保存在 SQLite 表中。大文件、附�
 
 不要把删除数据库当作通用修复操作。学习迁移时阅读 `database/migration.ts` 与 v1-migration，实现与旧 JSON 结构对照即可。
 
+## 原始历史与派生索引
+
+历史全文索引是由源表、视图、触发器及后台回填维护的派生结构；关闭工具开关不等于删除已建立的索引。Home Memory 文件工作区又是另一条存储路径。参见[历史检索](./session-search.md)与[共享工作区](./home-memory.md)。
+
 ::: warning 常见误区
 事件日志与当前消息表承担不同职责；本机 CLI 默认路径也不是所有 SDK 和云运行时的默认值。
 :::
@@ -66,7 +70,7 @@ KV 提供 get、set、remove、scan，保存在 SQLite 表中。大文件、附�
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [初始化、pragma 与迁移](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/database/database.ts#L35-L100) · `packages/core/src/database/database.ts`
 - [当前会话表](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/session/sql.ts#L39-L104) · `packages/core/src/session/sql.ts`

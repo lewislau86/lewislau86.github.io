@@ -29,6 +29,20 @@ def main():
     args = parser.parse_args()
     lock = json.loads(LOCK.read_text())
     rev = lock['revision']
+    figure_set = figures()
+    evidence_path = PUBLIC / 'outputs/memory/report.json'
+    evidence = json.loads(evidence_path.read_text()) if evidence_path.exists() else None
+    validation = 'Static source review and document checks; live models and full upstream suite not executed.'
+    if evidence:
+        if evidence['revision'] != rev: raise SystemExit('Memory evidence uses a different source revision')
+        for test in evidence['tests']:
+            output = evidence_path.parent / test['output']
+            if sha256(output.read_bytes()).hexdigest() != test['sha256']:
+                raise SystemExit(f'Memory test output changed: {output}')
+        fixture = evidence.get('fixture')
+        if fixture and sha256((ROOT / fixture['source']).read_bytes()).hexdigest() != fixture['sha256']:
+            raise SystemExit('Memory fixture differs from executed evidence')
+        validation += ' Selected offline test evidence: outputs/memory/report.json (see each group status).'
     def git(*cmd):
         return subprocess.check_output(['git', '-C', str(args.source), *cmd])
     if git('rev-parse', 'HEAD').decode().strip() != rev:
@@ -81,7 +95,7 @@ def main():
             '# 逐章源码核对索引', '', '[全书总览](./index.md) · [版本基线](./version-guide.md)', '',
             '::: tip 本章学习目标', '从主题找到固定源码，并区分原书目录、当前实现与验证范围。', ':::', '', '<OpenCodeMap active="source-index" />', '',
             f"所有链接固定到官方 `{rev[:7]}`。以下索引核对文件存在、行号范围和内容摘要；它不能自动证明正文语义正确，也不等于运行了这些模块。", '',
-            f"共 {len(lock['chapters'])} 篇主题、{sum(len(r['references']) for r in lock['chapters'])} 处登记引用、{len(sources)} 个不同源码文件。39 个原书主题均有迁移记录，新增 3 篇主线专题。", '',
+            f"共 {len(lock['chapters'])} 篇主题、{sum(len(r['references']) for r in lock['chapters'])} 处登记引用、{len(sources)} 个不同源码文件。39 个原书主题均有迁移记录，新增 {sum(not r['original'] for r in lock['chapters'])} 篇主线专题。", '',
             '## 逐章对应', '', '| 当前章节 | 原书文件 | 当前源码入口 |', '| --- | --- | --- |']
     for row in lock['chapters']:
         first = row['references'][0]
@@ -91,13 +105,13 @@ def main():
     rows += ['', '## 核对方法与维护', '', '当前正文直接维护在 `docs/opencode-source/`。修改后运行以下命令刷新索引、配图与摘要；`--check` 只比对，不改文件。源码 checkout 必须处于锁定提交，脚本读取 Git 对象，忽略上游未提交文件。', '',
              '```sh', 'python3 scripts/sync-opencode-source.py --source /path/to/opencode', 'python3 scripts/sync-opencode-source.py --source /path/to/opencode --check', 'npm run docs:build', '```', '',
              '这两条 Python 命令属于本站维护命令，不会启动 OpenCode 或调用模型。原书导入器现在只生成归档和许可，不再覆盖正文。更新到另一个 SHA 时必须重新审阅正文、行号与来源文件，不能只修改版本字符串。', '',
-             '::: warning 常见误区', '源码引用校验不是自动语义审稿。上游 test 文件存在不代表本次已运行，本书没有声称全仓或真实模型测试通过。', ':::', '',
+             '::: warning 常见误区', '源码引用校验不是自动语义审稿。上游 test 文件存在不代表本次已运行；专题内实际离线测试见版本页，本书没有声称全仓或真实模型测试通过。', ':::', '',
              '## 本章结论', '', '以固定源码查事实，以正文解释职责，以实际运行验收功能。三个证据范围分别记录。', '',
              '## 检查理解', '', '索引全部通过后，是否就能声称所有 provider 已可用？', '', '<details><summary>参考答案</summary>', '',
              '不能。索引只确认源码与文档引用一致，provider 可用性仍需凭证、连接、协议与真实调用验证。', '', '</details>', '',
              '## 参考资料', '', '[机器可读清单](/opencode-source/manifest.json) · [版本与许可](./version-guide.md) · [返回全书总览](./index.md)', '']
     put('docs/opencode-source/source-index.md', '\n'.join(rows))
-    for name, svg in figures().items():
+    for name, svg in figure_set.items():
         put('docs/public/opencode-source/figures/' + name, svg)
     notice = f'''OpenCode 源码中文详解 · 本站校订说明
 原作：Ubik42 / OpencodeSrcChineseDoc（原作者说明中文讲解由 Claude Opus 4.5 生成）。
@@ -109,12 +123,13 @@ def main():
 原文版权：Copyright (c) 2026 Ubik42，MIT，见 LICENSE.txt。
 源码版权：Copyright (c) 2025 opencode，MIT，见 LICENSE-opencode.txt。
 改编：保留原书 39 个主题地址，依据当前官方固定源码重写正文；
-新增 Effect、AI 运行时、Code Mode、版本说明与源码索引；七张脚本生成的职责/流程图；
+新增 Effect、AI 运行时、Code Mode、记忆与上下文五章、版本说明与源码索引；
+共 {len(figure_set)} 张脚本生成的职责/流程图；
 统一网站导航、课程地图、阅读工具与主题。兼容字段与当前运行能力分别说明。
 原书原文件完整保留在 opencode-source-snapshot.zip，未将旧示例作为新版 API。
 当前正文在 docs/opencode-source/ 维护；import-opencode-book.py 仅维护原书归档。
 验证范围：静态源码研读、引用与产物一致性、站点构建和页面检查。
-未安装上游全套依赖，未运行其全套测试、真实模型或跨平台服务。
+未运行上游全套测试、真实模型或跨平台服务；专题离线验证见 outputs/memory/report.json。
 非 OpenCode 官方文档；代码链接用于研读，不构成生产可用性承诺。
 '''
     put('docs/public/opencode-source/NOTICE.txt', notice)
@@ -126,7 +141,8 @@ def main():
     manifest = {
         'repository': lock['repository'], 'revision': rev, 'branch': lock['branch'],
         'checked_on': lock['checked_on'], 'committed_at': lock['committed_at'], 'latest_release': lock['latest_release'],
-        'original': lock['original'], 'validation': 'Static source review and document checks; upstream tests and live providers not executed.',
+        'original': lock['original'], 'validation': validation,
+        'memory_evidence': evidence,
         'source_files': {p: {'sha256': sha256(data).hexdigest(), 'lines': len(data.decode().splitlines())} for p, data in sorted(sources.items())},
         'pages': [{'route': '/opencode-source/' + name, 'slug': name} for name in slugs],
         'chapters': lock['chapters'], 'original_files': original_files,
@@ -144,7 +160,7 @@ def main():
         for p, data in outputs.items():
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(data)
-    print(f"OpenCode {rev[:7]}: {len(expected_pages)} pages, {len(originals)} original mappings, {len(sources)} source files, 7 figures verified.")
+    print(f"OpenCode {rev[:7]}: {len(expected_pages)} pages, {len(originals)} original mappings, {len(sources)} source files, {len(figure_set)} figures verified.")
 
 
 if __name__ == '__main__':

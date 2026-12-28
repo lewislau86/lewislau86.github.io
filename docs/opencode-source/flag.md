@@ -36,6 +36,10 @@ Flag 服务订阅 Config 更新，重新解析并发布变化集合。内置插�
 
 本书介绍 Code Mode、MCP 扩展等能力时都以固定提交的实现为依据，并保留实验标记；没有用 dev 分支默认值替发布版做承诺。
 
+## 记忆与全文检索的开关
+
+`home_memory` 和 `sqlite_fts` 是当前固定 dev 源码的实验功能。普通开关在 local/dev 默认开启、发布渠道默认关闭；显式环境与配置可覆盖。前者还有本地 Environment 门控，后者关闭工具贡献后，已有 SQLite 触发器仍可更新索引。分别见[共享记忆门控](./home-memory.md)和[索引生命期](./session-search.md)。
+
 ::: warning 常见误区
 开关定义存在不等于功能默认启用；all 仍受 opt-in-only 和 local-only 约束。
 :::
@@ -56,7 +60,7 @@ Flag 服务订阅 Config 更新，重新解析并发布变化集合。内置插�
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [开关查询接口](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/flag.ts#L16-L81) · `packages/core/src/flag.ts`
 - [解析顺序与例外](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/flag/resolve.ts#L33-L64) · `packages/core/src/flag/resolve.ts`

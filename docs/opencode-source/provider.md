@@ -74,7 +74,7 @@ providers 中出现了模型，为什么模型选择器仍可能看不到它？
 
 ## 参考资料
 
-以下链接全部固定到本书源码基线；测试链接用于说明上游的验证意图，本次未运行上游测试。
+以下链接全部固定到本书源码基线。测试链接用于说明上游验证意图；本次仅运行[专题范围内的离线机制测试](./version-guide.md#memory-validation)，不代表本章所有模块已运行验收。
 
 - [模型执行包接口](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/provider.ts#L46-L111) · `packages/core/src/provider.ts`
 - [包加载](https://github.com/anomalyco/opencode/blob/657986ab28c2a3155d851cc989a58fa7706734d7/packages/core/src/provider.ts#L53-L118) · `packages/core/src/provider.ts`
