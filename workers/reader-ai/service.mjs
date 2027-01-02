@@ -1,6 +1,7 @@
 import { loadChapter, loadSources, validIds } from './sources.mjs'
 import { gradingMessages, gradingOptions, modelGrade, validSubmission } from './grading.mjs'
 import { validTutor, tutorPolicy, tutorMaterial } from './tutor.mjs'
+import { validQuantBody, quantMessages, quantOptions, quantResult } from './quant.mjs'
 
 const MODEL = '@cf/google/gemma-4-26b-a4b-it'
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
@@ -103,7 +104,8 @@ async function verify(secret, token, ip, host) {
 export async function handle(request, env) {
   const url = new URL(request.url)
   const grading = url.pathname === '/grade'
-  if (!grading && url.pathname !== '/ask') return new Response(null, { status: 404 })
+  const quant = url.pathname === '/quant'
+  if (!grading && !quant && url.pathname !== '/ask') return new Response(null, { status: 404 })
   const origin = request.headers.get('Origin')
   if (!origin || origin !== env.SITE_ORIGIN) return new Response(null, { status: 403 })
   const headers = new Headers({
@@ -122,7 +124,9 @@ export async function handle(request, env) {
   if (!ip || !env.TURNSTILE_SECRET || !env.AI || !env.QUOTA) return fail(503, '助教尚未配置完成。')
   const body = await readBody(request).catch(() => null)
   const lookup = body?.sourceIds !== undefined
-  if (grading) {
+  if (quant) {
+    if (!validQuantBody(body)) return fail(400, '请检查教学任务格式和授权材料。')
+  } else if (grading) {
     if (!validSubmission(body)) return fail(400, '请检查题目和作答长度，再试一次。')
   } else if (!validBody(body) || !field(body.token, 2048, true)) {
     return fail(400, '请缩短选文或问题，再试一次。')
@@ -133,7 +137,10 @@ export async function handle(request, env) {
     }
     let messages
     try {
-      if (grading) {
+      if (quant) {
+        messages = quantMessages(body.task)
+        if (!messages) return fail(400, '教学任务无效。')
+      } else if (grading) {
         const chapter = await loadChapter(env.SITE_ORIGIN, body.hash, AbortSignal.timeout(8000))
         messages = gradingMessages(chapter, body)
         if (!messages) return fail(400, '未找到可评分的开放题，请刷新页面。')
@@ -158,10 +165,15 @@ export async function handle(request, env) {
     }
     headers.set('X-Questions-Remaining', String(quota.remaining))
     const result = await env.AI.run(MODEL, {
-      messages, max_tokens: MAX_TOKENS, ...(grading ? gradingOptions : { stream: true }),
-      ...(!grading && body.tutorMode === 'exam' && body.history.length ? { temperature: 0 } : {}),
+      messages, max_tokens: MAX_TOKENS, ...(quant ? quantOptions(body.task) : grading ? gradingOptions : { stream: true }),
+      ...(!grading && !quant && body.tutorMode === 'exam' && body.history.length ? { temperature: 0 } : {}),
       chat_template_kwargs: { enable_thinking: false },
     })
+    if (quant) {
+      const answer = quantResult(body.task, result)
+      if (!answer) return fail(502, 'AI 没有给出完整有效的教学结果，请稍后重试。')
+      return Response.json(answer, { headers })
+    }
     if (grading) {
       const grade = modelGrade(result)
       if (!grade) return fail(502, 'AI 没有给出完整有效的评分，请稍后重试。')

@@ -99,3 +99,16 @@ NODE_PATH="$PWD/.cache/learning-browser/node_modules" node scripts/check-nautilu
 `npm run docs:check-reader` 含研究、组合、模拟账本与课程回归测试。在装有 Chrome 和 playwright-core 的环境运行 `BASE=http://127.0.0.1:4173 node scripts/check-quant-studio.mjs`，可指定 `TRIAL_REPORT` 导入带评语的公开 ETH 研究报告。加 `LIVE_PRICES=1` 可选测只读实时行情，需要外网。默认不连接市场、不发送模型请求。
 
 专属邮箱登录与 Whitzard 的独立部署见[专属阅读助教](../reader-private/README.md)。
+
+### 量化研究规划与导师论证评阅
+
+`POST /quant` 使用同一个固定 Gemma 模型、来源限制、`reader_ask` Turnstile 验证、IP 日配额与全站预算。非流式 JSON 请求为 `{token, task}`，直接返回教学结果 JSON。服务端不接收客户端系统提示词、工具定义、任意工具参数、源码、行情行或报告附言；所有对象均核对允许字段，额外字段直接拒绝。模型仅提出下一步实验，执行仍由网页既定实验工具承担。
+
+- `research-plan` 的 task 为 `{kind:'research-plan',version:1,focus,strategy,stats,tested}`。focus 只能是 `auto/fee/slip/risk/stability`；strategy 只能是 `ma/hold/breakout/momentum/reversion/bollinger/roc/combined`。stats 恰好包含 `net,worst,benchmark,gapPP,fills,fee,slip,exposure,fast,slow,days,interval`，均为有限数值，days 在 0–100000；不按收益大小推测或改写极值，组合的 fast/slow/interval 可以是 0。收益、回撤和 gapPP 使用百分数数字，费用和滑点使用 bp。tested 只接受不重复的上述四个实验名。返回 `{version:1,action,hypothesis,reason}`，两段说明各 1–180 字且包含中文。action 必须尚未测试，明确 focus 时必须匹配它；无剩余实验或明确 focus 已测时拒绝请求。
+- `argument-review` 的 task 恰好包含 `{kind:'argument-review',version:1,student,report,rubric}`。student 为不超过 600 字的 `hypothesis,risk,plan`；report 只包含 `label,strategy,net,walkMean,benchmark,wins,rounds,fee,slip,exposure`。net、walkMean、benchmark 为百分数数字，wins/rounds 为非负整数且 wins 不超过 rounds。rubric 固定为 `{hypothesis:5,evidence:10,validation:5}`。客户端应先让使用者预览这三段作答和摘要，明确授权后点击发送；修改或撤销授权后使旧结果失效。
+- 论证模型生成 13 个扁平字段：三个前缀 `hypothesis/evidence/validation` 各带 `Score,Quote,Field,Reason`，再加 `followup`。服务端检查 5/10/5 整数上限，Quote 分别逐字来自 hypothesis/risk/plan，Field 来自报告字段白名单。依据数值直接从本次输入复制，Reason 最多 120 字，followup 最多 100 字且恰有一个问号。随后重建 `{version:1,criteria:[{id,score,max,quote,evidence:[{field,value}],reason}],followup}`，不返回模型原始文本、元数据或额外字段。
+- `quantMessages(task)` 与 `quantOptions(task)` 对无效任务返回 null，分别提供固定服务端消息和非流式结构化输出设置。`quantResult(task,providerResult)` 支持 AI Binding 的 choices 或 response 结果，拒绝截断、格式错误、越界分数、伪造引文及不允许的动作，失败返回 null；路由对应返回 502，并保持前端「未评」状态。验证通过只代表结构和证据引用一致，不能证明模型的教学判断正确。
+
+`node --test workers/reader-ai/*.test.mjs` 含两种任务、额外字段拒绝、公开极值、原句/报告匹配、固定提示词、来源/Turnstile/配额与故障回归，均为离线替身测试。真实模型质量与线上访问验证需要单独实测；本地测试不会部署 Worker。
+
+从 `lab.html?desk=advisor` 进入研究室。可选的 chart 只包含当前日序号 bar、回撤百分数 drawdown、是否持仓 holding、开盘事件 event、收盘信号 signal 和末根标记 last。研究规划拒绝私有快照，毕业评阅单独预览上传范围。部署前用 `BASE=http://127.0.0.1:4173 node scripts/check-quant-advisor.mjs` 检查公开案例、复算导入、撤销存储及本机测试模型路径。生产站测试不模拟验证或模型调用。

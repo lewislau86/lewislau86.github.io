@@ -6,7 +6,13 @@ import { download } from './review'
 import { pct } from './engine'
 import { usePython } from './runtime'
 import PythonEditor from './PythonEditor.vue'
-const props = defineProps<{ evidence: Evidence }>()
+import MentorPractice from './MentorPractice.vue'
+import MentorReview from './MentorReview.vue'
+import { parseHistory, type Attempt } from './mentor'
+const history = ref<Attempt[]>([])
+const historyKey = 'nautilus-mentor-v1'
+const mentorRemember = ref(false)
+const props = defineProps<{ evidence: Evidence; active: boolean }>()
 const emit = defineEmits<{ go: [string]; ask: [string, string] }>()
 const index = ref(0),
   scores = ref<number[]>(lessons.map(() => 0)),
@@ -39,15 +45,27 @@ const needs = computed(() => {
   return ''
 })
 function save() {
-  if (!remember.value) return
+  if (!remember.value && !mentorRemember.value) return
   try {
-    localStorage.setItem(key, JSON.stringify(scores.value))
-    notice.value = '只保存本机关卡分数。'
+    if (remember.value) localStorage.setItem(key, JSON.stringify(scores.value))
+    if (mentorRemember.value) {
+      localStorage.setItem(historyKey, JSON.stringify(history.value))
+      localStorage.setItem(historyKey + '-consent', 'yes')
+    }
+    notice.value = '已按你的选择保存本机成绩或不含原始作答的错因记录。'
   } catch {
     notice.value = '浏览器不允许保存，进度仅在本页有效。'
   }
 }
 onMounted(() => {
+  try {
+    if (localStorage.getItem(historyKey + '-consent') === 'yes') {
+      history.value = parseHistory(JSON.parse(localStorage.getItem(historyKey) || 'null'))
+      mentorRemember.value = true
+    }
+  } catch {
+    history.value = []
+  }
   try {
     const previous = JSON.parse(localStorage.getItem(key) || 'null')
     if (
@@ -73,6 +91,31 @@ function toggle() {
       notice.value = '无法移除浏览器存储，请检查权限。'
     }
 }
+function toggleMentor() {
+  if (mentorRemember.value) save()
+  else {
+    try {
+      localStorage.removeItem(historyKey)
+      localStorage.removeItem(historyKey + '-consent')
+      notice.value = '已撤销导师记录持久化并删除本机记录，本页可继续练习。'
+    } catch {
+      notice.value = '无法移除本机导师记录，请检查浏览器权限。'
+    }
+  }
+}
+function record(attempt: Attempt) {
+  history.value = [...history.value, attempt].slice(-500)
+  save()
+}
+function clearHistory() {
+  history.value = []
+  try {
+    localStorage.removeItem(historyKey)
+    notice.value = '已清除错因与练习记录，七关成绩保留。'
+  } catch {
+    notice.value = '本页记录已清空，浏览器存储删除失败。'
+  }
+}
 function open(i: number) {
   stop()
   project.value = false
@@ -83,6 +126,9 @@ function open(i: number) {
   submitted.value = false
 }
 function score(pass: boolean[], notes: string[]) {
+  pass.forEach((correct, item) =>
+    record({ lesson: index.value, item, correct, source: 'course', at: Date.now() }),
+  )
   submitted.value = true
   feedback.value = notes.map((s, i) => (pass[i] ? '✓ 第 ' + (i + 1) + ' 项正确' : '再试一次 · ' + s))
   const total = pass.filter(Boolean).length * 50
@@ -126,6 +172,23 @@ function tutor() {
     x.chapter,
   )
 }
+const reviewInput = computed(() => ({
+  student: { hypothesis: hypothesis.value.trim(), risk: explain.value.trim(), plan: next.value.trim() },
+  report: report.value
+    ? {
+        label: report.value.job.label,
+        strategy: report.value.job.settings.strategy,
+        net: Number((report.value.metrics.net * 100).toFixed(2)),
+        walkMean: Number((report.value.walk.mean * 100).toFixed(2)),
+        benchmark: Number((report.value.walk.benchmark * 100).toFixed(2)),
+        wins: report.value.walk.wins,
+        rounds: report.value.walk.rounds.length,
+        fee: report.value.job.settings.fee,
+        slip: report.value.job.settings.slip,
+        exposure: report.value.job.settings.exposure,
+      }
+    : ({} as Record<string, string | number>),
+}))
 const questions = computed(() => (report.value ? projectQuestions(report.value) : []))
 const projectText = computed(() => [hypothesis.value, explain.value, next.value].map((x) => x.trim()))
 watch(
@@ -221,6 +284,11 @@ function deliver() {
         毕业项目<small>{{ progress === 7 ? '已解锁' : '查看要求' }}</small>
       </button>
       <label><input type="checkbox" v-model="remember" @change="toggle" /> 在本机保存成绩</label>
+      <label
+        ><input type="checkbox" v-model="mentorRemember" @change="toggleMentor" />
+        在本机保存导师错因与练习记录（单独选择）</label
+      >
+      <button class="ql-text" @click="clearHistory">清除导师学习记录</button>
       <small>{{ notice || '默认只在本次页面保留。不会自动提交代码、答案或成绩。' }}</small>
     </aside>
     <div class="nq-stack" v-if="!project">
@@ -267,6 +335,12 @@ function deliver() {
           {{ index === 6 ? '开始毕业项目' : '下一关 →' }}
         </button>
       </section>
+      <MentorPractice
+        :lesson="index"
+        :history="history"
+        @record="record"
+        @ask="emit('ask', $event, lesson.chapter)"
+      />
     </div>
     <section v-else class="ql-box nq-panel">
       <h2>毕业项目 · 策略经得起成本变化吗？</h2>
@@ -307,6 +381,8 @@ function deliver() {
         </fieldset>
         <div v-if="projectScore !== undefined">
           <h3>项目得分 {{ projectScore }} / 100</h3>
+          <p>读数与结构合计 {{ projectScore }} / 100（文字仅检查完整性）。</p>
+          <MentorReview :input="reviewInput" :disabled="progress !== 7 || projectScore !== 100 || !active" />
           <p v-for="t in comments" :key="t">{{ t }}</p>
           <div class="ql-inline" v-if="projectScore === 100">
             <button class="ql-secondary" @click="deliver">下载毕业作业</button>

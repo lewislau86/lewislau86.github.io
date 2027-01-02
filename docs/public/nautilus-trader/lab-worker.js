@@ -8,7 +8,7 @@ self.onmessage = async ({ data }) => {
   try {
     const py = await ready
     if (!loaded) {
-      for (const name of ['quant_lab', 'research', 'lab', 'performance', 'study', 'allocation', 'paper']) {
+      for (const name of ['quant_lab', 'research', 'lab', 'performance', 'study', 'allocation', 'paper', 'advisor']) {
         py.FS.writeFile(name + '.py', data.modules[name])
       }
       py.FS.mkdirTree('/home/assets')
@@ -16,11 +16,23 @@ self.onmessage = async ({ data }) => {
         py.FS.writeFile('/home/assets/' + key + '.py', source)
       }
       py.runPython(`
-import json, lab, study, allocation, paper
+import json, lab, study, allocation, paper, advisor
 # Resolve bundled templates independently of the virtual working directory.
 study.ROOT=allocation.ROOT=lab.Path("/home")
 def request(text):
     x = json.loads(text)
+    if x["op"] == "advisor":
+        evidence=advisor.run(x["job"], x["action"], x.get("code", ""))
+        # Preserve Python numeric types when exporting a cross-runtime bundle.
+        return json.dumps(json.dumps(evidence, ensure_ascii=False, allow_nan=False))
+    if x["op"] == "audit-bundle":
+        data=json.loads(x["raw"])
+        team=data.get("schema")=="advisor-team/1"
+        bundle=data["bundle"] if team else data
+        evidence=advisor.verify(bundle, x.get("code", ""))
+        rows=evidence if isinstance(evidence, list) else [evidence]
+        records=advisor.check_team(rows,data["records"]) if team else []
+        return json.dumps(dict(lines=[json.dumps(e, ensure_ascii=False, allow_nan=False) for e in rows],records=records))
     if x["op"] == "challenge":
         import research
         return json.dumps(research.challenge(x["code"]))

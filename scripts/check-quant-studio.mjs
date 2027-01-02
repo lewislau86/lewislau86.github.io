@@ -59,7 +59,9 @@ await page.route('**/*', async (route) => {
   return route.abort()
 })
 try {
-  await page.goto(host + '/nautilus-trader/?v=' + (process.env.REV || 'dev'), { waitUntil: 'domcontentloaded' })
+  await page.goto(host + '/nautilus-trader/?v=' + (process.env.REV || 'dev'), {
+    waitUntil: 'domcontentloaded',
+  })
   for (const desk of ['course', 'study', 'portfolio', 'paper']) {
     assert.equal(await loc('.vp-doc a[href$="lab.html?desk=' + desk + '"]').count(), 1)
   }
@@ -242,6 +244,42 @@ try {
   await click('提交毕业项目')
   await body('项目得分 100')
   assert.match(await save('下载毕业作业'), /复核计划/)
+  if (!live) {
+    // Exercise the browser consent and evidence checks with an offline grading fixture.
+    await page.route('https://challenges.cloudflare.com/turnstile/**', (route) =>
+      route.fulfill({
+        contentType: 'application/javascript',
+        body: "window.turnstile={render(el,o){setTimeout(()=>o.callback('test'),20);return 'test'},remove(){}}",
+      }),
+    )
+    await page.route('https://*.workers.dev/quant', (route) => {
+      const { task } = route.request().postDataJSON()
+      assert.equal(task.kind, 'argument-review')
+      assert.equal(task.report.rounds, ref.walk.rounds.length)
+      assert(!('bars' in task.report))
+      return route.fulfill({
+        json: {
+          version: 1,
+          criteria: ['hypothesis', 'evidence', 'validation'].map((id, i) => ({
+            id,
+            score: [4, 6, 3][i],
+            max: [5, 10, 5][i],
+            quote: task.student[['hypothesis', 'risk', 'plan'][i]].slice(0, 7),
+            evidence: [{ field: 'rounds', value: task.report.rounds }],
+            reason: '练习需要更多样本。',
+          })),
+          followup: '你会怎样选择独立样本？',
+        },
+      })
+    })
+    const consent = page.getByLabel(/我授权本次发送上方三段作答/)
+    await consent.check()
+    await click('发送并评阅论证')
+    await body('论证得分 13 / 20')
+    await consent.uncheck()
+    assert.equal(await page.getByText('论证得分 13 / 20').count(), 0)
+    console.log('PASS local argument review fixture and consent withdrawal')
+  }
   await click('AI 答辩 ↗')
   assert.doesNotMatch(await label('向 AI 助教提问').inputValue(), /手续费加到|BTC|2025-/)
   await click('关闭 AI 助教')

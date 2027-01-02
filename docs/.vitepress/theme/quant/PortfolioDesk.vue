@@ -4,9 +4,14 @@ import { loadMarket, readInput, names, type Preset, type Market } from './catalo
 import { usePython } from './runtime'
 import { money, pct, readBars, capital, type Bar } from './engine'
 import { download } from './review'
+import { copyExperiment, type AdvisorJob, type Experiment } from './experiment'
 import type { Allocation, Evidence } from './models'
 import SeriesChart from './SeriesChart.vue'
-const emit = defineEmits<{ ask: [string]; result: [Evidence['portfolio']] }>()
+const emit = defineEmits<{
+  ask: [string]
+  result: [Evidence['portfolio']]
+  advisor: [Experiment | undefined]
+}>()
 type Leg = { asset: Market | 'csv'; weight: number; strategy: Preset; bars?: Bar[] }
 const legs = reactive<Leg[]>([
   { asset: 'eth', weight: 60, strategy: 'hold' },
@@ -17,10 +22,13 @@ const total = computed(() => legs.reduce((sum, l) => sum + Number(l.weight), 0))
 const label = (i: number) => (legs[i].asset === 'csv' ? 'CSV ' + (i + 1) : legs[i].asset.toUpperCase())
 const { request, busy, stop } = usePython()
 const result = shallowRef<Allocation>()
+const advisorInput = shallowRef<Experiment>()
 const error = ref(''),
   loading = ref(false)
 let seq = 0
 function reset() {
+  advisorInput.value = undefined
+  emit('advisor', undefined)
   seq++
   stop()
   loading.value = false
@@ -50,7 +58,7 @@ async function run() {
         return {
           strategy: l.strategy,
           weight: l.weight,
-          bars: l.asset === 'csv' ? l.bars : await loadMarket(l.asset),
+          bars: l.asset === 'csv' ? l.bars! : await loadMarket(l.asset),
         }
       }),
     )
@@ -58,6 +66,33 @@ async function run() {
     const out = await request<Allocation>({ op: 'portfolio', args: { legs: choices, ...cfg } })
     if (seq !== id) return
     result.value = out
+    const job: AdvisorJob = { kind: 'portfolio', args: { legs: choices, ...cfg } }
+    advisorInput.value = copyExperiment({
+      from: 'portfolio',
+      owner: 'portfolio',
+      job,
+      code: '',
+      snapshot: {
+        source: legs.some((l) => l.asset === 'csv') ? 'private' : 'combined',
+        symbol: 'portfolio',
+        strategy: 'combined',
+        params: { ...cfg, exposure: total.value, count: choices.length, days: out.dates.length },
+      },
+      context: {
+        net: out.run.net,
+        worst: out.run.worst,
+        benchmark: out.base.net,
+        fills: out.run.orders.length,
+        positions: legs.map((l, i) => ({
+          label: label(i),
+          qty: out.run.positions[i] / 1e6,
+          value: out.run.values[i],
+          contribution: out.run.contribution[i],
+        })),
+        explanation:
+          '完整组合使用共同日期、百万分之一单位份额和次日开盘调仓；单策略整数单位模型不能直接按权重拼接。研究室会重算组合及同权重静态持有基准。',
+      },
+    })
     emit('result', { net: out.run.net, worst: out.run.worst, size: legs.length })
   } catch (e) {
     if (seq === id) error.value = (e as Error).message
@@ -152,6 +187,13 @@ const normalize = (v: number) => v / capital - 1
       <div class="ql-inline">
         <button v-if="loading || busy" class="ql-secondary" @click="reset">计算中 · 停止</button
         ><button v-else class="ql-primary" @click="run">运行组合回测</button>
+        <button
+          v-if="advisorInput && result"
+          class="ql-secondary"
+          @click="emit('advisor', copyExperiment(advisorInput))"
+        >
+          把组合结果传入 AI 研究室 →
+        </button>
         <button v-if="result" class="ql-text" @click="csv">下载调仓明细</button>
         <button
           class="ql-text"
@@ -178,8 +220,7 @@ const normalize = (v: number) => v / capital - 1
           ]"
           :key="k"
         >
-          <small>{{ k }}</small
-          ><b>{{ v }}</b>
+          <small>{{ k }}</small><b>{{ v }}</b>
         </div>
       </div>
       <SeriesChart

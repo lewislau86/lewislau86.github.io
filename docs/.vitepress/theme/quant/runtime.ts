@@ -7,6 +7,7 @@ import lab from '../../../../skills/nautilus-lab/scripts/lab.py?raw'
 import performance from '../../../../skills/nautilus-lab/scripts/performance.py?raw'
 import study from '../../../../skills/nautilus-lab/scripts/study.py?raw'
 import paper from '../../../../skills/nautilus-lab/scripts/paper.py?raw'
+import advisor from '../../../../skills/nautilus-lab/scripts/advisor.py?raw'
 import allocation from '../../../../skills/nautilus-lab/scripts/allocation.py?raw'
 import { templates } from './catalog'
 
@@ -38,8 +39,8 @@ export function usePython() {
     if (busy.value) throw Error('请等待当前任务结束。')
     const modules = worker
       ? undefined
-      : { quant_lab, research, lab, study, performance, allocation, paper, templates }
-    const w = (worker ??= new Worker('/nautilus-trader/lab-worker.js?v=3', { type: 'module' }))
+      : { quant_lab, research, lab, study, performance, allocation, paper, advisor, templates }
+    const w = (worker ??= new Worker('/nautilus-trader/lab-worker.js?v=4', { type: 'module' }))
     busy.value = true
     return new Promise<T>((resolve, reject) => {
       const timer = setTimeout(stop, 90000)

@@ -35,7 +35,8 @@ def package():
     entries = ["SKILL.md", "agents/openai.yaml", "assets/eth-usdt.json", "assets/momentum.py",
                "assets/reversion.py", "scripts/quant_lab.py", "scripts/lab.py", "scripts/research.py", "scripts/native.py"]
     entries += ["assets/btc-usdt.json", "assets/roc.py", "assets/bollinger.py",
-                "scripts/performance.py", "scripts/study.py", "scripts/allocation.py", "scripts/paper.py"]
+                "scripts/performance.py", "scripts/study.py", "scripts/allocation.py", "scripts/paper.py",
+                "scripts/advisor.py", "references/advisor.md"]
     with zipfile.ZipFile(dest / "nautilus-lab.zip", "w") as archive:
         for path in entries:
             meta = zipfile.ZipInfo("nautilus-lab/" + path, (2026, 1, 1, 0, 0, 0))

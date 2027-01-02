@@ -27,12 +27,13 @@ description: 从源码读开源量化交易平台 NautilusTrader：先从零编�
 
 | 想回答的问题 | 在实验室怎么做 | 对应章节 |
 | --- | --- | --- |
+| 调仓少赚的钱主要花在手续费上了吗？ | 在[AI 研究室](./lab.md?desk=advisor)同时免掉策略和基准的手续费，检查能追回多少差距 | [费用归因实验](./reports-and-statistics.md#cost-attribution) |
 | 收益靠少数几笔交易撑起来吗？ | 打开[策略体检](./lab.md?desk=study)，查看已平仓盈亏和利润集中度 | [回撤与统计](./reports-and-statistics.md#walk-forward) |
 | 在前段选出来的参数，换一段行情还行吗？ | 先看训练热力图，锁定后逐轮比较同期基准 | [滚动验证](./reports-and-statistics.md#walk-forward) |
 | 同时持有 ETH 与 BTC，是否降低了风险？ | 在[组合回测](./lab.md?desk=portfolio)里改变调仓间隔，比较最大回撤、相关系数和净贡献 | [组合账本](./reports-and-statistics.md#portfolio) |
 | 为什么挂了单，持仓却没有变化？ | 进入[模拟交易](./lab.md?desk=paper)，下单、推进一天，再按日期复盘 | [订单与持仓](./positions.md#paper-review) |
 
-毕业项目用一份亲自计算或[从本地导回的研究报告](./python-backtest.md#research-report)。网页逐项核对四个读数，再检查假设、反例和复核计划是否齐全。把作业与报告交给本地 AI，可以继续追问论证是否成立。七关分数只在勾选后保存到当前浏览器，实验数据和作业要单独下载。
+毕业项目用一份亲自计算或[从本地导回的研究报告](./python-backtest.md#research-report)。网页逐项核对四个读数，再检查假设、反例和复核计划是否齐全。读数和结构满分后，可以预览三段作答与报告摘要，授权 AI 引用你的原句，按假设、证据与复核计划另评 20 分。导师每次只追问一步，答错后用一组新数字再练。七关成绩、导师练习和研究记忆各自选择是否在浏览器保存。
 
 ## 先回放一张订单
 

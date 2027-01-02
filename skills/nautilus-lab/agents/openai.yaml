@@ -1,4 +1,4 @@
 interface:
   display_name: "NautilusTrader 量化实验室"
-  short_description: "本地研究日线策略、滚动验证和组合，生成报告并复盘模拟账户"
-  default_prompt: "用 $nautilus-lab 研究 ETH 双均线的成本风险和滚动表现，生成带评语的可导入报告。"
+  short_description: "用本地证据研究日线策略与组合，复核成本归因、回撤和稳定性"
+  default_prompt: "用 $nautilus-lab 对当前研究快照运行成本、回撤与分段体检，独立复核并生成证据和报告。"

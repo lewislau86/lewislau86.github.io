@@ -29,10 +29,28 @@ import { usePython } from '../quant/runtime'
 import { download, diagnosis } from '../quant/review'
 import { templates, loadMarket, rules, names, type Preset } from '../quant/catalog'
 import type { Evidence } from '../quant/models'
+import {
+  copyExperiment,
+  boardContext,
+  singleJob,
+  singleSnapshot,
+  sourceFingerprint,
+  type Experiment,
+} from '../quant/experiment'
+import { templateName } from '../quant/catalog'
 import '../quant/lab.css'
 import '../quant/studio.css'
 import { lessonLinks } from '../quant/course'
 const { momentum, reversion } = templates
+const AdvisorDesk = defineAsyncComponent(() => import('../quant/AdvisorDesk.vue'))
+const experiment = shallowRef<Experiment>()
+function receiveExperiment(owner: 'study' | 'portfolio', input?: Experiment) {
+  if (input) {
+    experiment.value = copyExperiment(input)
+    go('advisor')
+  } else if (experiment.value?.owner === owner || experiment.value?.from === owner)
+    experiment.value = undefined
+}
 const StudyDesk = defineAsyncComponent(() => import('../quant/StudyDesk.vue'))
 const CourseDesk = defineAsyncComponent(() => import('../quant/CourseDesk.vue'))
 const courseLesson = ref('')
@@ -44,6 +62,7 @@ const PaperDesk = defineAsyncComponent(() => import('../quant/PaperDesk.vue'))
 const PortfolioDesk = defineAsyncComponent(() => import('../quant/PortfolioDesk.vue'))
 const panels = {
   lab: '单策略',
+  advisor: 'AI 研究室',
   study: '策略体检',
   portfolio: '组合回测',
   paper: '模拟交易',
@@ -354,6 +373,57 @@ async function jump(index: number) {
   await nextTick()
   plotCard.value?.scrollIntoView({ block: 'center' })
 }
+let advisorGeneration = 0
+function clearBoardExperiment() {
+  advisorGeneration++
+  if (experiment.value?.from === 'lab') experiment.value = undefined
+}
+watch([code, draft, bars, result, pinned], clearBoardExperiment, { deep: true, flush: 'sync' })
+watch(
+  cursor,
+  () => {
+    if (experiment.value?.from === 'lab' && !dirty.value)
+      experiment.value = {
+        ...experiment.value,
+        context: boardContext(
+          bars.value,
+          result.value,
+          cursor.value,
+          pinned.value ? undefined : reference.value.net,
+        ),
+      }
+  },
+  { flush: 'sync' },
+)
+async function researchBoard() {
+  if (dirty.value || busy.value || loading.value || invalid.value) return
+  const generation = ++advisorGeneration
+  const settings = { ...result.value.settings }
+  const preset = settings.strategy === 'python' ? templateName(ranCode.value) : settings.strategy
+  const custom = preset === 'python'
+  const selectedCode = custom ? ranCode.value : ''
+  const job = singleJob(
+    bars.value,
+    { ...settings, strategy: preset },
+    activeMarket.value,
+    await sourceFingerprint(selectedCode),
+  )
+  if (generation !== advisorGeneration || dirty.value || job.kind !== 'single') return
+  experiment.value = copyExperiment({
+    from: 'lab',
+    owner: 'lab',
+    job,
+    code: selectedCode,
+    snapshot: singleSnapshot(job.args, imported.value),
+    context: boardContext(
+      bars.value,
+      result.value,
+      cursor.value,
+      pinned.value ? undefined : reference.value.net,
+    ),
+  })
+  go('advisor')
+}
 const color = (v: number) => (v > 0 ? 'rise' : v < 0 ? 'fall' : '')
 const side = (s: 'buy' | 'sell') => (s === 'buy' ? '买入' : '卖出')
 const guide = [
@@ -397,6 +467,13 @@ const guide = [
         {{ title }}
       </button>
     </nav>
+    <AdvisorDesk
+      v-if="visited.has('advisor')"
+      v-show="panel === 'advisor'"
+      :input="experiment"
+      :active="panel === 'advisor'"
+      @go="go"
+    />
     <StudyDesk
       v-if="visited.has('study')"
       v-show="panel === 'study'"
@@ -406,6 +483,7 @@ const guide = [
       :bars="bars"
       :active-run="inheritRun"
       @result="evidence.research = $event"
+      @advisor="receiveExperiment('study', $event)"
       @go="go"
       @ask="ask('study', $event)"
     />
@@ -413,6 +491,7 @@ const guide = [
       v-if="visited.has('portfolio')"
       v-show="panel === 'portfolio'"
       @result="evidence.portfolio = $event"
+      @advisor="receiveExperiment('portfolio', $event)"
       @ask="ask('portfolio', $event)"
     />
     <PaperDesk
@@ -426,6 +505,7 @@ const guide = [
       v-if="visited.has('course')"
       v-show="panel === 'course'"
       :evidence="evidence"
+      :active="panel === 'course'"
       @go="go"
       @ask="teach"
     />
@@ -796,6 +876,13 @@ const guide = [
       </div>
       <section class="ql-box ql-orders" :inert="!ready || undefined">
         <div class="ql-row">
+          <button
+            class="ql-secondary"
+            :disabled="dirty || busy || loading || !!invalid"
+            @click="researchBoard"
+          >
+            把当前结果与图表光标传入 AI 研究室 →
+          </button>
           <h2>成交明细 <small>点击成交日定位图表</small></h2>
           <button
             class="ql-text"

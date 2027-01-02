@@ -5,6 +5,7 @@ import { loadMarket, names, rules, templateName, readInput, type Preset } from '
 import samples from '../../../../scripts/data/nautilus-quotes.json'
 import { usePython } from './runtime'
 import { download } from './review'
+import { copyExperiment, singleSnapshot, type Experiment } from './experiment'
 import type { StudyJob, Training, StudyResult, StudyReport } from './models'
 import HeatGrid from './HeatGrid.vue'
 import StudyReportView from './StudyReport.vue'
@@ -15,7 +16,12 @@ const props = defineProps<{
   market: string
   activeRun: boolean
 }>()
-const emit = defineEmits<{ ask: [string]; result: [StudyReport | undefined]; go: [string] }>()
+const emit = defineEmits<{
+  ask: [string]
+  result: [StudyReport | undefined]
+  go: [string]
+  advisor: [Experiment | undefined]
+}>()
 const { busy, request, stop } = usePython()
 const config = reactive({ ...defaults, strategy: 'ma' as Preset | 'python' })
 const source = ref<'eth' | 'btc' | 'active'>('eth')
@@ -31,9 +37,12 @@ const err = ref(''),
   verified = ref(false),
   seen = ref(false)
 const importCode = ref('')
+const advisorCode = ref('')
+const importedReport = ref(false)
 const running = computed(() => busy.value || pending.value)
 let gen = 0
 function clear() {
+  emit('advisor', undefined)
   gen++
   stop()
   pending.value = false
@@ -74,6 +83,7 @@ function windows(s: string) {
 }
 async function run(mode: 'preview' | 'study' | 'verify', event?: Event) {
   const id = ++gen
+  emit('advisor', undefined)
   err.value = ''
   pending.value = true
   out.value = undefined
@@ -126,6 +136,13 @@ async function run(mode: 'preview' | 'study' | 'verify', event?: Event) {
     if (id !== gen) return
     seen.value = true
     out.value = answer
+    advisorCode.value =
+      answer.report.job.settings.strategy === 'python'
+        ? mode === 'verify'
+          ? importCode.value || props.code
+          : props.code
+        : ''
+    importedReport.value = mode === 'verify'
     first.value = undefined
     emit('result', answer.report)
   } catch (e) {
@@ -133,6 +150,27 @@ async function run(mode: 'preview' | 'study' | 'verify', event?: Event) {
   } finally {
     if (id === gen) pending.value = false
   }
+}
+function researchStudy() {
+  if (!out.value || running.value || first.value) return
+  const report = out.value.report
+  emit(
+    'advisor',
+    copyExperiment({
+      from: importedReport.value ? 'import' : 'study',
+      owner: 'study',
+      job: { kind: 'single', args: { ...report.job, schema: 'study-job/1' } },
+      code: advisorCode.value,
+      snapshot: singleSnapshot(report.job, importedReport.value || local.value),
+      context: {
+        net: report.metrics.net,
+        worst: report.metrics.worst,
+        fills: report.metrics.fills,
+        explanation:
+          '已揭盲的完整体检结果。研究室将重新运行固定参数全段回测；滚动验证和训练选参不能作为未来泛化保证。',
+      },
+    }),
+  )
 }
 async function attach(e: Event) {
   importCode.value = ''
@@ -217,6 +255,9 @@ async function attach(e: Event) {
             <button class="ql-secondary" @click="download('report.md', out.markdown)">下载 Markdown</button>
             <button class="ql-secondary" @click="download('report.json', JSON.stringify(out.report))">
               下载报告 JSON
+            </button>
+            <button class="ql-secondary" :disabled="running" @click="researchStudy">
+              把已揭盲结果传入 AI 研究室 →
             </button>
             <button class="ql-text" @click="emit('go', 'course')">带入毕业项目 →</button>
           </template>

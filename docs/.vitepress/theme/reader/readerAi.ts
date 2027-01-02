@@ -79,6 +79,20 @@ export async function verify(target: HTMLElement, signal: AbortSignal) {
   }
 }
 
+// A fixed task, independent of chat history, private providers and retrieved text.
+export async function quantTask(prompt: string, target: HTMLElement, signal: AbortSignal) {
+  const task = JSON.parse(prompt)
+  const token = await verify(target, signal)
+  signal.throwIfAborted()
+  const response = await fetch(endpoint + '/quant', {
+    method: 'POST', signal, credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, task }),
+  })
+  const data = await response.json().catch(() => null)
+  if (!response.ok || !data) throw Error(data?.error || '模型暂时不可用，仍可在本机研究。')
+  return { raw: JSON.stringify(data), remaining: response.headers.get('X-Questions-Remaining') }
+}
+
 // Separate from chat: no selection, learning profile, conversation, or private provider.
 export async function gradeAnswer(hash: string, cardId: string, draft: string, token: string, signal: AbortSignal) {
   const answer = draft.trim()
