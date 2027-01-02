@@ -52,8 +52,10 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 
 - 已收录的章节在上方工具栏提供「本章导学」。可以查看前置、下一章、整本书的路线和进度，选择自测、原文回忆或手动复述。原有章节和阅读导航不依赖 AI。
 - 首页、数学底座的[注意力机制](https://lewislau86.github.io/math-for-llms/attention.html)和 TinyLLM 的[自注意力](https://lewislau86.github.io/tinyllm/self-attention.html)提供「Attention 专题」。进入后可先做十题测评，也可点图谱中的任一知识点，按需打开两本教材、练习与实验。知识点按前置关系排序，到期和上次做错的题优先复习。
+- [深入理解 NautilusTrader](https://lewislau86.github.io/nautilus-trader/) 有独立的「订单回放专题」，包括十个知识点和十个实验，结课题可用 `python3 docs/public/learning/order_replay.py` 自测。两个专题的掌握度与结课状态分别保存。
+- [量化实验室](https://lewislau86.github.io/nautilus-trader/lab.html) 用独立的教学模拟器按日线回测，不调用 NautilusTrader 原生引擎或接入交易账户。内置行情用 `python3 docs/public/nautilus-trader/code/quant_lab.py --write scripts/data/nautilus-quotes.json` 生成。导入 CSV 后，导师只预填教材中的公开问题，不会附带文件名、行情或回测结果。选择合成行情时可预览实验摘要，确认发送后才调用免费模型。
 - L1、L2 用客观题检查概念，L3 本地核对数值，L4、L5 给出实现任务和迁移问题的自评标准。错题可降级、换题或回到前置知识。每个知识点的实验都能调整参数、核对结果并挑战变式。缩放实验里的熵用自然对数，梯度是 Softmax 对输入分数的对角导数均值。小实验使用合成输入，无法推断实际模型的训练收益或硬件速度。
-- 结课项目只用 Python 标准库，复用现有 Pyodide Worker，点击运行才载入，单次上限 90 秒。只运行可信代码。六组样例和参考实现均在 `docs/public/learning/attention.py`，本地可执行 `python3 docs/public/learning/attention.py`。样例用于自检，无法证明任意输入都正确。
+- 结课项目只用 Python 标准库，复用现有 Pyodide Worker，点击运行才载入，单次上限 90 秒。只运行可信代码。Attention 的六组样例和参考实现均在 `docs/public/learning/attention.py`，本地可执行 `python3 docs/public/learning/attention.py`。样例用于自检，无法证明任意输入都正确。
 - 普通阅读不加载题库、图谱或 Python。单次专题练习默认在面板内暂存，启用「本机记录」后，浏览器将保留当前学习结果。每个知识点最多记录最近 200 次题号、等级、时间、对错、提示和自评标志，以及实验和项目通过时间。合并导入时专题按记录去重，项目保留较新的通过时间。已读、提示和自评均不能产生独立答题证据。掌握需独立通过 L1–L3、完成实验挑战且独立证据至少相隔 24 小时。使用提示后 24 小时内同级重答不计独立证据。
 - 导师支持讲解、导学、引导、考官、实验五种模式，使用原免费 Worker。预设问题只填入草稿，原文搜索不调用 AI，模式切换后对话相互隔离。教学入口不提供付费登录。学习摘要要另行勾选，随本次提问提交。Notebook 的代码与输出各自默认关闭，可单独选择最后一次运行的文本摘录，每项最多 240 字。预览后仍需主动发送。发出的问题和答案可作为本模式最近四轮上下文，关闭后清除会话。
 
@@ -69,7 +71,7 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 
 `npm run docs:rag && npm run docs:check-reader` 在本地运行检索样例、题库、学习记录、引用校验和模拟 Worker 测试。全站构建还会逐条核实章节内容摘要和 HTML 锚点。测试不访问外部模型，不证明线上推理或 Turnstile 成功。线上检查时从 TinyLLM 自注意力一章提问「根号 d 是干嘛的」，核对数学底座的缩放原文，随后由真实读者完成人机验证、追问、保存和自测。
 
-可选的浏览器验收使用独立的 Chrome 临时环境。在仓库根目录执行以下命令，另一个终端运行最后一行。脚本逐门检查课程入口，实际运行 Python 和 Notebook，核对手机暗色布局与导入、撤销授权。浏览器只允许访问本站资源，断言没有尝试调用验证服务或模型。截图放在 `.cache/learning-browser/`。
+可选的浏览器验收使用独立的 Chrome 临时环境。在仓库根目录执行以下命令，另一个终端依次运行浏览器脚本。脚本逐门检查课程入口，实际运行 Python 和 Notebook，核对手机暗色布局与导入、撤销授权。浏览器只允许访问本站资源，断言没有尝试调用验证服务或模型。截图放在 `.cache/learning-browser/`。
 
 ```sh
 npm install --prefix .cache/learning-browser --no-save playwright-core@1.66.1
@@ -77,10 +79,13 @@ npm run docs:preview -- --host 127.0.0.1 --port 4173
 NODE_PATH="$PWD/.cache/learning-browser/node_modules" node scripts/check-learning-browser.mjs
 NODE_PATH="$PWD/.cache/learning-browser/node_modules" node workers/reader-ai/check-grading-browser.mjs
 NODE_PATH="$PWD/.cache/learning-browser/node_modules" node scripts/check-course-overview.mjs
+NODE_PATH="$PWD/.cache/learning-browser/node_modules" node scripts/check-nautilus-lab.mjs
 ```
 
 第二个浏览器脚本只接受本机预览地址，用模拟的验证组件与评分响应检查主动发送、改答、取消、切题、额度耗尽及手机暗色布局。它不会向外发送测试答案。真实评分需在发布站点完成访问验证后核对分项、评语和教材原文。
 
 第三个脚本逐个打开总览，对照目录和题目数量，模拟两本书的学习记录，检查课程隔离、章节搜索、继续学习及 TinyLLM 实验环境的四道题。
+
+第四个脚本从 NautilusTrader 总览进入量化实验室，检查策略、A/B 对照、成交定位、导入导出与提问预览，再完成专题练习、十个实验、Python 结课测试和跨专题记录隔离。
 
 专属邮箱登录与 Whitzard 的独立部署见[专属阅读助教](../reader-private/README.md)。

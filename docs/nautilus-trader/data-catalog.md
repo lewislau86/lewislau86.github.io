@@ -13,6 +13,8 @@ description: ParquetDataCatalog 的目录布局与文件命名；写入一批报
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。目录在 `crates/persistence/src/backend/parquet/catalog/`（`write.rs`、`query.rs`、`store.rs`），路径规则在 `backend/parquet/paths.rs` 和 `common/paths.rs`，SQL 生成在 `common/datafusion.rs`，Arrow 编码在 `crates/serialization/src/arrow/`（`mod.rs`、`quote.rs`、`legacy.rs`），数据类型到目录名的对应在 `crates/model/src/data/mod.rs` 的 `for_each_data_type!`。
 
 **对应官方文档：** [Data Catalog](https://nautilustrader.io/docs/latest/concepts/data/catalog/)
+
+**前置：** [第 4 章 · 行情数据与订单簿](./market-data.md)、[第 24 章 · BacktestEngine 与 BacktestNode](./backtest-engine.md)。
 :::
 
 第 24 章的 `BacktestNode` 从数据目录读数据。数据目录是 NautilusTrader 自己的历史数据仓库：一个根目录下按数据类型和品种分好的 Parquet 文件，不需要单独的数据库服务。回测、研究和实盘的历史请求（第 18 章）都可以从这里读。
@@ -157,7 +159,15 @@ let quotes: Vec<QuoteTick> = catalog.query(
 
 ## 检查理解
 
-1. 目录里 `data/trades/ETHUSDT.BINANCE/` 下有三个文件，分别覆盖 1 月 1 日、1 月 2 日、1 月 3 日全天。查询 1 月 2 日 10:00 到 11:00 的成交，会读哪些文件？
+1. 把两个不同品种的成交混在同一批写入一个品种的数据文件，会通过单一标识检查吗？
+
+   <details><summary>参考答案</summary>
+
+   不会。应先按品种拆成两批，再分别检查各批的时间顺序。
+
+   </details>
+
+2. 目录里 `data/trades/ETHUSDT.BINANCE/` 下有三个文件，分别覆盖 1 月 1 日、1 月 2 日、1 月 3 日全天。查询 1 月 2 日 10:00 到 11:00 的成交，会读哪些文件？
 
    <details><summary>参考答案</summary>
 
@@ -165,7 +175,7 @@ let quotes: Vec<QuoteTick> = catalog.query(
 
    </details>
 
-2. 你每天收盘后把当天的报价追加进目录。某天脚本出错，把当天的数据写了两遍。会发生什么？第二天发现后，想重写这一天的数据，应该怎样做？
+3. 你每天收盘后把当天的报价追加进目录。某天脚本出错，把当天的数据写了两遍。会发生什么？第二天发现后，想重写这一天的数据，应该怎样做？
 
    <details><summary>参考答案</summary>
 
@@ -173,7 +183,7 @@ let quotes: Vec<QuoteTick> = catalog.query(
 
    </details>
 
-3. 一份用 Python wheel（高精度模式）写出的目录，能不能被一个默认特性（标准模式）构建的 Rust 回测读取？
+4. 一份用 Python wheel（高精度模式）写出的目录，能不能被一个默认特性（标准模式）构建的 Rust 回测读取？
 
    <details><summary>参考答案</summary>
 

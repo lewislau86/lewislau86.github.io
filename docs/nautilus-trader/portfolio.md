@@ -13,6 +13,8 @@ description: Portfolio 订阅哪些行情和事件、为什么优先级是 10；
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。Portfolio 在 `crates/portfolio/src/portfolio.rs`，账户管理器在 `manager.rs`，配置在 `config.rs`，策略侧的查询接口 `PortfolioApi` 在 `crates/trading/src/strategy/api.rs`。
 
 **对应官方文档：** [Portfolio](https://nautilustrader.io/docs/latest/concepts/portfolio/) · [Accounting](https://nautilustrader.io/docs/latest/concepts/accounting/)
+
+**前置：** [第 6 章 · 成交、仓位与盈亏](./positions.md)、[第 20 章 · ExecutionEngine：路由命令、处理订单事件与成交](./execution-engine.md)。
 :::
 
 第 7 章讲了账户本身：余额的三个数、现金账户和保证金账户的冻结与保证金怎样算。那一章把“谁来调用这些计算”留到了这里。Portfolio 是这个调用者：它订阅行情、订单事件和仓位事件，调用 `AccountsManager` 重算账户，维护净头寸和盈亏，并回答策略的查询。
@@ -156,7 +158,15 @@ Portfolio 在内核构造时创建，以优先级 10 订阅报价、K 线、标�
 
 ## 检查理解
 
-1. 一个实盘现金账户的 `calculate_account_state = false`。策略挂出一张限价买单后立即在 `on_order_accepted` 里查询这个账户的冻结额，看到的是什么？
+1. 同一品种下两个策略分别持有多 5 手和空 2 手，净头寸为多少手？
+
+   <details><summary>参考答案</summary>
+
+   净多 3 手。按方向给仓位数量加符号，再计算 `5 − 2`。
+
+   </details>
+
+2. 一个实盘现金账户的 `calculate_account_state = false`。策略挂出一张限价买单后立即在 `on_order_accepted` 里查询这个账户的冻结额，看到的是什么？
 
    <details><summary>参考答案</summary>
 
@@ -164,7 +174,7 @@ Portfolio 在内核构造时创建，以优先级 10 订阅报价、K 线、标�
 
    </details>
 
-2. 回测里策略持有多 1 ETH，但数据里只有成交（TradeTick），没有报价，也没有 K 线。`unrealized_pnl` 会用什么价格？
+3. 回测里策略持有多 1 ETH，但数据里只有成交（TradeTick），没有报价，也没有 K 线。`unrealized_pnl` 会用什么价格？
 
    <details><summary>参考答案</summary>
 
@@ -172,7 +182,7 @@ Portfolio 在内核构造时创建，以优先级 10 订阅报价、K 线、标�
 
    </details>
 
-3. 两个策略各自在 NETTING 下交易同一个品种，A 持有多 2 ETH，B 持有空 0.5 ETH。`net_position`、`is_net_long` 分别返回什么？B 怎样知道自己的仓位？
+4. 两个策略各自在 NETTING 下交易同一个品种，A 持有多 2 ETH，B 持有空 0.5 ETH。`net_position`、`is_net_long` 分别返回什么？B 怎样知道自己的仓位？
 
    <details><summary>参考答案</summary>
 

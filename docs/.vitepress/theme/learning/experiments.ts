@@ -1,7 +1,7 @@
 // Deterministic teaching examples, calculated locally. The same inputs are
 // reused for each paired comparison. These are not model benchmarks.
-import type { CONCEPT_IDS } from './mastery.ts'
-type Id = (typeof CONCEPT_IDS)[number]
+import type { ATTENTION_IDS } from './mastery.ts'
+type Id = (typeof ATTENTION_IDS)[number]
 export interface Experiment {
   parameter: string
   values: number[]

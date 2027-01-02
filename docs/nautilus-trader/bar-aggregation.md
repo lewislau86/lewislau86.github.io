@@ -13,6 +13,8 @@ description: NautilusTrader 怎样把逐笔成交、报价合成 K 线：BarType
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。聚合器在 `crates/data/src/aggregation.rs`，接线在 `crates/data/src/engine/bar.rs` 和 `engine/handlers.rs`，配置在 `engine/config.rs`。官方说明在 `docs/concepts/data/index.md` 的 “Bars and aggregation” 一节。
 
 **对应官方文档：** [Data](https://nautilustrader.io/docs/latest/concepts/data/) 的 Bars and aggregation 一节
+
+**前置：** [第 4 章 · 行情数据与订单簿](./market-data.md)、[第 10 章 · 回调：一条消息怎样变成 on_xxx](./callbacks.md)。
 :::
 
 K 线和指标是策略最常用的两样输入。先回答一个常见的问题：它们是不是在 Rust 里算好、Python 直接调用？前半句对，后半句要改一下。v2 里 K 线完全在 Rust 的 `DataEngine` 里合成，但 Python 并不“调用”聚合器，Python 层甚至没有任何聚合器类（`_libnautilus` 的存根里找不到 `BarAggregator` 或 `BarBuilder`）。不管策略用 Rust 还是 Python 写，你只做一件事：用一个 `BarType` 订阅 K 线。引擎替你建聚合器、订源数据、逐笔累计，合成好的 K 线经消息总线回到你的 `on_bar`。Python 策略只在最后一步拿 GIL 被回调。
@@ -375,7 +377,15 @@ K 线在 Rust 的 `DataEngine` 里合成，策略只用一个 `BarType` 声明�
 
 ## 检查理解
 
-1. 两个策略都订阅了 `ETHUSDT.BINANCE-1-MINUTE-LAST-INTERNAL`，引擎里有几个聚合器？其中一个策略退订后呢？
+1. 从空状态开始，每 3 笔成交合成一根 K 线。连续收到 8 笔成交，已经关闭几根？
+
+   <details><summary>参考答案</summary>
+
+   2 根。前 6 笔组成两根完整的 K 线，余下 2 笔还在聚合。
+
+   </details>
+
+2. 两个策略都订阅了 `ETHUSDT.BINANCE-1-MINUTE-LAST-INTERNAL`，引擎里有几个聚合器？其中一个策略退订后呢？
 
    <details><summary>参考答案</summary>
 
@@ -383,7 +393,7 @@ K 线在 Rust 的 `DataEngine` 里合成，策略只用一个 `BarType` 声明�
 
    </details>
 
-2. 一笔 350 ETH 的成交进入 `100-VOLUME` 聚合器，此前当前 K 线已累计 30 ETH，会生成几根 K 线？累加器里还剩多少？
+3. 一笔 350 ETH 的成交进入 `100-VOLUME` 聚合器，此前当前 K 线已累计 30 ETH，会生成几根 K 线？累加器里还剩多少？
 
    <details><summary>参考答案</summary>
 
@@ -391,7 +401,7 @@ K 线在 Rust 的 `DataEngine` 里合成，策略只用一个 `BarType` 声明�
 
    </details>
 
-3. 订阅 `…-5-MINUTE-LAST-INTERNAL@1-MINUTE-INTERNAL` 时，10:05 这一刻 1 分钟和 5 分钟的定时器同时到点，引擎怎样保证 5 分钟 K 线包含 10:04–10:05 那根 1 分钟 K 线？
+4. 订阅 `…-5-MINUTE-LAST-INTERNAL@1-MINUTE-INTERNAL` 时，10:05 这一刻 1 分钟和 5 分钟的定时器同时到点，引擎怎样保证 5 分钟 K 线包含 10:04–10:05 那根 1 分钟 K 线？
 
    <details><summary>参考答案</summary>
 

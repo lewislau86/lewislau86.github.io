@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
+import { replayLabs } from './replayLabs'
 import { labs, runLab, fmt, checkNumber, type Observation } from './experiments'
 const props = defineProps<{ id: string; name: string; done: boolean }>()
 const emit = defineEmits<{ pass: []; tutor: [prompt: string] }>()
 const id = props.id as keyof typeof labs
-const lab = labs[id]
+const replay = replayLabs[props.id]
+const lab = replay ?? labs[id]
 const parameter = ref(lab.values[Math.floor(lab.values.length / 2)])
 const mode = ref(1)
 const prediction = ref('')
@@ -23,7 +25,7 @@ function setMode(index: number) {
 }
 function run() {
   reset()
-  observation.value = runLab(id, parameter.value, mode.value)
+  observation.value = replay ? replay.run(parameter.value) : runLab(id, parameter.value, mode.value)
 }
 function grade() {
   if (!observation.value || !answer.value.trim()) return
@@ -89,10 +91,11 @@ function ask() {
     </div>
     <div class="learn-actions">
       <button class="solid" @click="run">运行实验</button>
-      <a :href="'/' + lab.notebook + '.html'" target="_blank" rel="noopener">完整 Notebook ↗</a>
+      <a v-if="replay" href="/nautilus-trader/lab.html" target="_blank" rel="noopener">量化实验室 ↗</a>
+      <a v-else :href="'/' + labs[id].notebook + '.html'" target="_blank" rel="noopener">完整 Notebook ↗</a>
     </div>
     <p class="subtle">
-      {{ lab.notebook.startsWith('tinyllm') ? '完整实验需在 Colab 或本地运行。' : '完整实验也可在站内运行。'
+      {{ replay ? '本地合成数据，只演示题设中的规则。' : labs[id].notebook.startsWith('tinyllm') ? '完整实验需在 Colab 或本地运行。' : '完整实验也可在站内运行。'
       }}{{ done ? ' 本知识点挑战已通过。' : '' }}
     </p>
     <div v-if="observation" aria-live="polite">

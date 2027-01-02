@@ -1,4 +1,5 @@
-export const CONCEPT_IDS = [
+import { replayConcepts } from './tracks.ts'
+export const ATTENTION_IDS = [
   'dot-product',
   'matrix-multiply',
   'variance',
@@ -10,6 +11,7 @@ export const CONCEPT_IDS = [
   'kv-cache',
   'flash-attention',
 ] as const
+export const CONCEPT_IDS = [...ATTENTION_IDS, ...replayConcepts.map(c => c.id)]
 export interface Attempt {
   conceptId: string
   questionId: string

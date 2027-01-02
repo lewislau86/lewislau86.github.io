@@ -13,6 +13,8 @@ description: RiskEngine 在提交和改单路径上做哪些检查、按什么�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。风控引擎在 `crates/risk/src/engine/mod.rs`，配置在 `engine/config.rs`，头寸规模计算在 `crates/risk/src/sizing.rs`，限流器在 `crates/common/src/throttler.rs`。
 
 **对应官方文档：** [Execution](https://nautilustrader.io/docs/latest/concepts/execution/)（Risk engine、Order denied reasons 两节）
+
+**前置：** [第 7 章 · 账户与保证金](./accounts.md)、[第 5 章 · 订单：类型、有效期、状态机与条件单](./orders.md)。
 :::
 
 第 3 章说过，风控不检查价格是否对齐最小变动价位；第 5 章说过，本地仿真单在释放前不经过风控；第 15 章说过，策略下单先发到 `RiskEngine.queue_execute`。这一章把这些零散的说法合在一起，看风控引擎到底检查什么、按什么顺序、通过之后把命令交给谁。
@@ -127,7 +129,15 @@ let failure_handler = Box::new(move |command: TradingCommand| {
 
 ## 检查理解
 
-1. 账户余额 1,000 USDT，策略在同一时刻提交 `BUY 1 @ 423.50` 和 `BUY 1 @ 423.50`，两张单都会通过吗？第三张 `BUY 1 @ 423.50` 呢？
+1. 现金账户可用额 1000，已有 600 的预留尚未反映到账户。不计费用，第二张金额为 500 的买单能通过余额检查吗？
+
+   <details><summary>参考答案</summary>
+
+   不能。扣除预留只剩 400，小于新单所需的 500。
+
+   </details>
+
+2. 账户余额 1,000 USDT，策略在同一时刻提交 `BUY 1 @ 423.50` 和 `BUY 1 @ 423.50`，两张单都会通过吗？第三张 `BUY 1 @ 423.50` 呢？
 
    <details><summary>参考答案</summary>
 
@@ -135,7 +145,7 @@ let failure_handler = Box::new(move |command: TradingCommand| {
 
    </details>
 
-2. 交易状态是 `REDUCING`，策略持有多 2 ETH 的仓位 `P-1`，下了一张 `SELL 3 ETH`、`reduce_only=true`、指定 `P-1` 的单，会怎样？
+3. 交易状态是 `REDUCING`，策略持有多 2 ETH 的仓位 `P-1`，下了一张 `SELL 3 ETH`、`reduce_only=true`、指定 `P-1` 的单，会怎样？
 
    <details><summary>参考答案</summary>
 
@@ -143,7 +153,7 @@ let failure_handler = Box::new(move |command: TradingCommand| {
 
    </details>
 
-3. 一个做市策略每次报价更新都撤掉旧单、挂新单，高峰时每秒要提交 150 张单。在默认配置下会发生什么？应当怎样处理？
+4. 一个做市策略每次报价更新都撤掉旧单、挂新单，高峰时每秒要提交 150 张单。在默认配置下会发生什么？应当怎样处理？
 
    <details><summary>参考答案</summary>
 

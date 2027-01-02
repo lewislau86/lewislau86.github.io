@@ -13,6 +13,8 @@ description: NautilusTrader 的内置行情类型有哪些、各带什么字段�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。行情类型在 `crates/model/src/data/`，订单簿在 `crates/model/src/orderbook/`，相关枚举在 `crates/model/src/enums.rs`，数据引擎的配置在 `crates/data/src/engine/config.rs`。
 
 **对应官方文档：** [Data](https://nautilustrader.io/docs/latest/concepts/data/) · [Order Book](https://nautilustrader.io/docs/latest/concepts/order_book/) · [Custom Data](https://nautilustrader.io/docs/latest/concepts/custom_data/)
+
+**前置：** [第 2 章 · 数值类型、标识符与时间戳](./value-types.md)。
 :::
 
 前两章讲了“值”和“品种”，这一章看市场实际发来了什么。报价和成交都是一条一条的独立事实，最简单；订单簿不一样，交易所发来的是一串“改动”，本地要把它们按顺序应用到一本簿上，才能知道此刻的盘口。改动的顺序、边界和缺失，都会影响你看到的价格。
@@ -177,7 +179,15 @@ if order.size.is_positive() {
 
 ## 检查理解
 
-1. 一本 `L2_MBP` 簿当前最优卖价 423.80 × 2.0。收到 `UPDATE SELL 423.80 × 0`，再收到 `DELETE SELL 423.80`，簿会怎样？会报错吗？
+1. 二档卖盘只有 100 和 101 两档。删除 100 这一档后，最优卖价是多少？
+
+   <details><summary>参考答案</summary>
+
+   101。最优卖价取剩余卖盘中最低的价格。
+
+   </details>
+
+2. 一本 `L2_MBP` 簿当前最优卖价 423.80 × 2.0。收到 `UPDATE SELL 423.80 × 0`，再收到 `DELETE SELL 423.80`，簿会怎样？会报错吗？
 
    <details><summary>参考答案</summary>
 
@@ -185,7 +195,7 @@ if order.size.is_positive() {
 
    </details>
 
-2. 适配器把交易所的一次快照拆成 1 条 `Clear` 和 20 条 `Add`，全部带了 `F_SNAPSHOT`，但忘了给最后一条加 `F_LAST`。在 `buffer_deltas=True` 的配置下，策略会看到什么？
+3. 适配器把交易所的一次快照拆成 1 条 `Clear` 和 20 条 `Add`，全部带了 `F_SNAPSHOT`，但忘了给最后一条加 `F_LAST`。在 `buffer_deltas=True` 的配置下，策略会看到什么？
 
    <details><summary>参考答案</summary>
 
@@ -193,7 +203,7 @@ if order.size.is_positive() {
 
    </details>
 
-3. 做市策略在 423.70 挂了 3 ETH 的买单，公开簿显示 423.70 这一档共 5 ETH。怎样得到“扣掉自己之后”的买一数量？需要打开什么配置？
+4. 做市策略在 423.70 挂了 3 ETH 的买单，公开簿显示 423.70 这一档共 5 ETH。怎样得到“扣掉自己之后”的买一数量？需要打开什么配置？
 
    <details><summary>参考答案</summary>
 

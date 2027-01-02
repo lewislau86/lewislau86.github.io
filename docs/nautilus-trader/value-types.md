@@ -13,6 +13,8 @@ description: 一行成交记录在 NautilusTrader 里变成了哪些值：Price�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。数值类型在 `crates/model/src/types/`，标识符在 `crates/model/src/identifiers/`，ID 生成器在 `crates/common/src/generators/`，时间与 UUID 在 `crates/core/src/{nanos,uuid,datetime}.rs`。
 
 **对应官方文档：** [Value Types](https://nautilustrader.io/docs/latest/concepts/value_types/) · [Overview](https://nautilustrader.io/docs/latest/concepts/overview/)（Timestamps、UUIDs、Value types 三节）· [Data](https://nautilustrader.io/docs/latest/concepts/data/)（Timestamps 一节）
+
+**前置：** [第 1 章 · 运行全景](./architecture.md)。
 :::
 
 第 0 章第 5 节用几行代码列过 `Price`、`Quantity`、`Money` 和标识符的结构，第 1 章第 8 节给过一张标识符速查表。这一章把它们当成整本书的词汇表，认真读一遍：后面的品种、订单、仓位、账户，全都由这几种值拼成，它们的规则（什么时候舍入、什么时候 panic、两个值什么时候相等）会一路影响到盈亏和对账。
@@ -232,7 +234,15 @@ NautilusTrader 的价格、数量、金额都是“全局倍数放大的整数�
 
 ## 检查理解
 
-1. 在高精度模式下，`Price::from("0.5")` 和 `Price::new(0.5, 3)` 的 `raw` 各是多少？两者相等吗？`Price::from("0.5") + Price::new(0.25, 3)` 的精度是多少？
+1. 一笔成交在交易所发生于 100 ns，本地在 108 ns 构造行情对象。`ts_init` 填哪个数？
+
+   <details><summary>参考答案</summary>
+
+   填 108 ns。100 ns 是事件发生时间 `ts_event`。
+
+   </details>
+
+2. 在高精度模式下，`Price::from("0.5")` 和 `Price::new(0.5, 3)` 的 `raw` 各是多少？两者相等吗？`Price::from("0.5") + Price::new(0.25, 3)` 的精度是多少？
 
    <details><summary>参考答案</summary>
 
@@ -240,7 +250,7 @@ NautilusTrader 的价格、数量、金额都是“全局倍数放大的整数�
 
    </details>
 
-2. 一个策略的 `StrategyId` 是 `EMACross-001`，节点的 `TraderId` 是 `BACKTESTER-001`，回测时钟是 2020-08-14 10:00:00 UTC，它生成的第一个订单号是什么？如果把 `StrategyId` 写成 `EMACross001` 会怎样？
+3. 一个策略的 `StrategyId` 是 `EMACross-001`，节点的 `TraderId` 是 `BACKTESTER-001`，回测时钟是 2020-08-14 10:00:00 UTC，它生成的第一个订单号是什么？如果把 `StrategyId` 写成 `EMACross001` 会怎样？
 
    <details><summary>参考答案</summary>
 
@@ -248,7 +258,7 @@ NautilusTrader 的价格、数量、金额都是“全局倍数放大的整数�
 
    </details>
 
-3. 一笔成交的 `ts_event` 是 `2020-08-14T10:00:00.223Z`，`ts_init` 是 `2020-08-14T10:00:00.221Z`，比 `ts_event` 还早。这说明数据有问题吗？在回测里它会排在哪个时间点？
+4. 一笔成交的 `ts_event` 是 `2020-08-14T10:00:00.223Z`，`ts_init` 是 `2020-08-14T10:00:00.221Z`，比 `ts_event` 还早。这说明数据有问题吗？在回测里它会排在哪个时间点？
 
    <details><summary>参考答案</summary>
 

@@ -19,6 +19,8 @@ description: 严格按 NautilusTrader 官方《Adapters》开发指南的章节�
 **富途文档：** OpenAPI v10.12。文中的 `futu-opend`、`crates/adapters/futu` 及其文件和类型名都是本书的设计建议，仓库里还没有。
 
 **对应官方文档：** [Adapters（概念）](https://nautilustrader.io/docs/latest/concepts/adapters/)；开发指南 Adapters 即本章正文
+
+**前置：** [第 33 章 · 网络层：HTTP、WebSocket 与 Socket 客户端](./networking.md)、[第 34 章 · ExecutionManager：实盘执行管理与对账](./reconciliation.md)、[第 35 章 · 订单簿同步与恢复](./book-sync.md)。
 :::
 
 ## 结论先行 {#futu-summary}
@@ -2403,7 +2405,15 @@ builder = builder.add_data_client("FUTU", FutuPyDataClientFactory, DataClientCon
 
 ## 检查理解 {#futu-check}
 
-1. 富途下单请求返回 `retType = -100`（超时）。执行客户端应该发出什么事件？之后谁来确定这张单的结局？
+1. 在本章富途适配器设计中，下单请求超时，能仅凭超时把订单标记为交易所拒绝吗？
+
+   <details><summary>参考答案</summary>
+
+   不能。超时只说明没有及时收到确认，需通过后续报告核对最终状态。
+
+   </details>
+
+2. 富途下单请求返回 `retType = -100`（超时）。执行客户端应该发出什么事件？之后谁来确定这张单的结局？
 
    <details><summary>参考答案</summary>
 
@@ -2411,7 +2421,7 @@ builder = builder.add_data_client("FUTU", FutuPyDataClientFactory, DataClientCon
 
    </details>
 
-2. 为什么富途适配器不能直接用 `nautilus_network::socket::SocketClient`，但连接仍然要经 `nautilus_network::net` 建立？
+3. 为什么富途适配器不能直接用 `nautilus_network::socket::SocketClient`，但连接仍然要经 `nautilus_network::net` 建立？
 
    <details><summary>参考答案</summary>
 
@@ -2419,7 +2429,7 @@ builder = builder.add_data_client("FUTU", FutuPyDataClientFactory, DataClientCon
 
    </details>
 
-3. 你只想先在富途模拟盘上验证“行情能进来、单能下出去”，应该选哪条路线？代价是什么？
+4. 你只想先在富途模拟盘上验证“行情能进来、单能下出去”，应该选哪条路线？代价是什么？
 
    <details><summary>参考答案</summary>
 

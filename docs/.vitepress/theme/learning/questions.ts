@@ -1,4 +1,5 @@
-import { CONCEPT_IDS } from './mastery.ts'
+import { replayQuestions } from './replayQuestions.ts'
+import { ATTENTION_IDS } from './mastery.ts'
 import { concepts } from './concepts.ts'
 export interface Question {
   id: string
@@ -382,7 +383,7 @@ const calculations: Record<string, [string, number, string][]> = {
     ['密集注意力长度从 2000 增加到 6000，完整分数矩阵元素数变成原来的多少倍？', 9, '(6000/2000)²=9。'],
   ],
 }
-const authoredQuestions: Question[] = CONCEPT_IDS.flatMap((id) => {
+const authoredQuestions: Question[] = ATTENTION_IDS.flatMap((id) => {
   const b = bank[id]
   const objective = b.items.flatMap((item, i) =>
     [0, 1].map((variant) => {
@@ -454,7 +455,7 @@ const authoredQuestions: Question[] = CONCEPT_IDS.flatMap((id) => {
     })),
   ]
 })
-export const questions: Question[] = authoredQuestions.map((question) => {
+const attentionQuestions: Question[] = authoredQuestions.map((question) => {
   const prerequisites = concepts.find((concept) => concept.id === question.conceptId)?.prerequisites || []
   const hints = learningHints[question.conceptId]
   return {
@@ -464,6 +465,7 @@ export const questions: Question[] = authoredQuestions.map((question) => {
     hints,
   }
 })
+export const questions = [...attentionQuestions,...replayQuestions]
 export function questionFor(conceptId: string, level: number, variant = 0): Question | undefined {
   return questions.find(
     (q) => q.conceptId === conceptId && q.level === level && q.variant === (level <= 3 ? variant % 2 : 0),

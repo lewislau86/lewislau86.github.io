@@ -13,11 +13,17 @@ description: 四类行为模型各回答什么问题、在撮合流程的哪一�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。成交、手续费、延迟模型在 `crates/execution/src/models/`（`fill.rs`、`fee.rs`、`latency.rs`），佣金计算在 `crates/model/src/fees.rs`，保证金模型在 `crates/model/src/accounts/margin_model.rs`，模拟模块在 `crates/backtest/src/modules/`，撮合引擎里的调用点在 `crates/execution/src/matching_engine/mod.rs`。
 
 **对应官方文档：** [Behavioral Models](https://nautilustrader.io/docs/latest/concepts/behavioral_models/) · [Fill Models](https://nautilustrader.io/docs/latest/concepts/backtesting/fill-models/) · [Simulation Modules](https://nautilustrader.io/docs/latest/concepts/backtesting/simulation-modules/)
+
+**前置：** [第 26 章 · 模拟交易所与撮合引擎](./simulated-exchange.md)。
 :::
 
 第 26 章的撮合规则是确定的：同样的数据、同样的订单，结果总是一样。但历史数据回答不了一些问题：你的挂单排在队列第几位？下单后过多久交易所才收到？交易所收多少手续费？行为模型把这些假设变成可以替换的插件，不用改引擎，也不用改策略。
 
 主线例子接着第 26 章：场所 `SIM`、L1 订单簿、`AUD/USD.SIM`。我们给场所配上四个模型：成交模型 `DefaultFillModel(prob_fill_on_limit = 0.5, prob_slippage = 0.2, 随机种子 42)`，手续费模型 `MakerTakerFeeModel(挂单 0.00002, 吃单 0.00002)`，延迟模型 `StaticLatencyModel`（基础 1 毫秒），保证金模型用默认值。
+
+::: tip 动手验证
+在[量化实验室](./lab.md)选择「区间震荡」，把手续费和滑点都设为 0，运行后固定为 A 组。只把单边手续费调到 20 bp，重新运行。两组的期末权益差等于 B 组的手续费总和吗？先对照第一笔买单的成交数量。
+:::
 
 ## 1. 四类模型 {#families}
 
@@ -192,7 +198,15 @@ Python 里可以继承 `FillModel`、`FeeModel`、`LatencyModel`、`MarginModel`
 
 ## 检查理解
 
-1. L1 场所，`DefaultFillModel(prob_fill_on_limit = 0.3, prob_slippage = 0)`，同时有报价和成交数据。你挂了一张买入限价 1.1000。先来了一笔恰好在 1.1000 的卖方主动成交，之后一条报价的卖价是 1.0998。这张单分别会怎样？
+1. 线性现货买单的成交额为 2000 元，按成交额的 0.1% 收费。本次手续费是多少元？
+
+   <details><summary>参考答案</summary>
+
+   2 元。费率 0.1% 等于 0.001，乘以成交额即可。
+
+   </details>
+
+2. L1 场所，`DefaultFillModel(prob_fill_on_limit = 0.3, prob_slippage = 0)`，同时有报价和成交数据。你挂了一张买入限价 1.1000。先来了一笔恰好在 1.1000 的卖方主动成交，之后一条报价的卖价是 1.0998。这张单分别会怎样？
 
    <details><summary>参考答案</summary>
 
@@ -200,7 +214,7 @@ Python 里可以继承 `FillModel`、`FeeModel`、`LatencyModel`、`MarginModel`
 
    </details>
 
-2. `MakerTakerFeeModel` 挂单费率 -0.0001、吃单费率 0.0004，`ETHUSDT` 现货。一张买入限价单 2 ETH @ 3,000 挂在盘口，后来被行情穿过成交。佣金是多少？如果这张单到达时就能立即成交呢？
+3. `MakerTakerFeeModel` 挂单费率 -0.0001、吃单费率 0.0004，`ETHUSDT` 现货。一张买入限价单 2 ETH @ 3,000 挂在盘口，后来被行情穿过成交。佣金是多少？如果这张单到达时就能立即成交呢？
 
    <details><summary>参考答案</summary>
 
@@ -208,7 +222,7 @@ Python 里可以继承 `FillModel`、`FeeModel`、`LatencyModel`、`MarginModel`
 
    </details>
 
-3. 只用 1 小时 K 线回测，配置了 `StaticLatencyModel`，基础延迟 50 毫秒。策略在 `on_bar` 里提交市价单。这张单按什么价格成交？和不加延迟相比有什么不同？
+4. 只用 1 小时 K 线回测，配置了 `StaticLatencyModel`，基础延迟 50 毫秒。策略在 `on_bar` 里提交市价单。这张单按什么价格成交？和不加延迟相比有什么不同？
 
    <details><summary>参考答案</summary>
 

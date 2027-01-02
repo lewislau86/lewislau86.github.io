@@ -13,6 +13,8 @@ description: NautilusTrader 的技术指标在哪里、长什么样、怎样被�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。指标在 `crates/indicators/`，注册表在 `crates/common/src/actor/indicators.rs`，Python 一侧的包装在 `crates/common/src/python/indicators.rs`。
 
 **对应官方文档：** [Strategies](https://nautilustrader.io/docs/latest/concepts/strategies/) · [Data](https://nautilustrader.io/docs/latest/concepts/data/) 的 Register indicators before requesting data 一节
+
+**前置：** [第 11 章 · K 线聚合器](./bar-aggregation.md)。
 :::
 
 上一章讲了 K 线怎样在 Rust 里合成。指标是 K 线之后的下一站：均线、RSI、布林带这些都在 Rust 里实现，Python 拿到的是同一批 Rust 结构体。和 K 线不同的是，指标不在引擎里，而是挂在你的策略上，由框架在调用 `on_bar` 之前替你更新。这一章先看指标本身，再看框架怎样更新它，最后看 Python 注册的指标怎样穿过语言边界。
@@ -584,7 +586,15 @@ OK
 
 ## 检查理解
 
-1. `EMA(5)` 收到前 4 根 K 线后，`value` 和 `initialized` 分别是什么？第 5 根之后呢？
+1. 没有历史预热的 `EMA(5)` 已经收到 4 根有效 K 线，还差几根才初始化？
+
+   <details><summary>参考答案</summary>
+
+   还差 1 根。第 5 根到来时，用前 5 个输入的简单平均值初始化。
+
+   </details>
+
+2. `EMA(5)` 收到前 4 根 K 线后，`value` 和 `initialized` 分别是什么？第 5 根之后呢？
 
    <details><summary>参考答案</summary>
 
@@ -592,7 +602,7 @@ OK
 
    </details>
 
-2. 一个 Python 策略给同一种 1 分钟 K 线注册了 3 个内置指标，每根 K 线到达时，框架要创建几个 Python `Bar` 对象？为什么？
+3. 一个 Python 策略给同一种 1 分钟 K 线注册了 3 个内置指标，每根 K 线到达时，框架要创建几个 Python `Bar` 对象？为什么？
 
    <details><summary>参考答案</summary>
 
@@ -600,7 +610,7 @@ OK
 
    </details>
 
-3. 策略订阅了 `…-5-MINUTE-LAST-INTERNAL`，启动时用 `request_trades` 加 `bar_types` 参数合成了过去两小时的 5 分钟 K 线，注册在这种 K 线上的 EMA 为什么还是没初始化？怎么办？
+4. 策略订阅了 `…-5-MINUTE-LAST-INTERNAL`，启动时用 `request_trades` 加 `bar_types` 参数合成了过去两小时的 5 分钟 K 线，注册在这种 K 线上的 EMA 为什么还是没初始化？怎么办？
 
    <details><summary>参考答案</summary>
 
@@ -608,7 +618,7 @@ OK
 
    </details>
 
-4. 第 8 节的回测里，如果把读值和喂数据的顺序弄反（例如不注册，在 `on_bar` 末尾才手动调用 `handle_bar`，却在开头读 `value`），对账会出现什么现象？为什么单元测试发现不了？
+5. 在 `on_bar` 开头读指标值，末尾才手动喂入当前 K 线，且没注册自动更新。与逐根先更新再读取的基准相比，读数会滞后几根？
 
    <details><summary>参考答案</summary>
 

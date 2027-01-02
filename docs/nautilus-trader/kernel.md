@@ -13,6 +13,8 @@ description: NautilusKernel 怎样按依赖顺序构造时钟、事件存储、�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。内核在 `crates/system/src/kernel.rs`，内核配置在 `config.rs`，建造者在 `builder.rs`，时钟工厂在 `clock_factory.rs`，`Trader` 在 `trader.rs`；实盘节点的启动顺序在 `crates/live/src/node/mod.rs`。
 
 **对应官方文档：** [Architecture](https://nautilustrader.io/docs/latest/concepts/architecture/) · [Live Trading](https://nautilustrader.io/docs/latest/concepts/live/)
+
+**前置：** [第 1 章 · 运行全景](./architecture.md)、[第 9 章 · Rust 策略的框架与运行机制](./rust-strategy.md)。
 :::
 
 第三部分逐个拆开内核里的组件，第一个就是内核本身。第 1 章第 3 节已经给过 `NautilusKernel` 的字段和一个七步的构造顺序，这一章把它展开：每一步为什么在那里，启动和关闭各分几步，哪些步骤失败时会怎样收尾。读完这一章，第 15～23 章讲的每个组件，你都知道它是在什么时候被创建、什么时候开始工作的。
@@ -162,7 +164,15 @@ for (strategy_id, callbacks) in strategy_callbacks {
 
 ## 检查理解
 
-1. 一个策略在 `on_start` 里调用 `cache.instrument(...)`，回测里总能取到，实盘里偶尔是 `None`。在分两步启动的设计下，这可能是什么原因？
+1. 实盘启动时，应该在启动策略之前还是之后完成启动对账？
+
+   <details><summary>参考答案</summary>
+
+   之前。先恢复订单和仓位，再启动 Trader，让策略从核对后的状态开始工作。
+
+   </details>
+
+2. 一个策略在 `on_start` 里调用 `cache.instrument(...)`，回测里总能取到，实盘里偶尔是 `None`。在分两步启动的设计下，这可能是什么原因？
 
    <details><summary>参考答案</summary>
 
@@ -170,7 +180,7 @@ for (strategy_id, callbacks) in strategy_callbacks {
 
    </details>
 
-2. `finalize_stop` 为什么先保存状态，再停止引擎和封存事件存储？
+3. `finalize_stop` 为什么先保存状态，再停止引擎和封存事件存储？
 
    <details><summary>参考答案</summary>
 
@@ -178,7 +188,7 @@ for (strategy_id, callbacks) in strategy_callbacks {
 
    </details>
 
-3. 配置了 `shutdown_on_error = true`，策略在 `on_bar` 里记了一条 `log::error!`，接下来会发生什么？
+4. 配置了 `shutdown_on_error = true`，策略在 `on_bar` 里记了一条 `log::error!`，接下来会发生什么？
 
    <details><summary>参考答案</summary>
 

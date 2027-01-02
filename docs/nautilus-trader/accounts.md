@@ -13,6 +13,8 @@ description: NautilusTrader 的四类账户、余额的 total / locked / free �
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。账户在 `crates/model/src/accounts/`，余额类型在 `crates/model/src/types/balance.rs`，账户事件在 `crates/model/src/events/account/state.rs`，冻结和保证金的计算调度在 `crates/portfolio/src/manager.rs`（`AccountsManager`）。
 
 **对应官方文档：** [Accounting](https://nautilustrader.io/docs/latest/concepts/accounting/) · [Portfolio](https://nautilustrader.io/docs/latest/concepts/portfolio/)
+
+**前置：** [第 6 章 · 成交、仓位与盈亏](./positions.md)。
 :::
 
 上一章的仓位回答“持有什么、赚了多少”，账户回答另一个问题：“现在还能花多少”。风控在下单前要问这个问题（余额够不够、保证金够不够），组合在报告盈亏时也要问。这一章的主线例子沿用第 11 章实验里的回测交易所设置：币安现货，现金账户，初始余额 1,000,000 USDT 和 10 ETH，手续费 0.1%。
@@ -169,15 +171,23 @@ pub struct AccountState {
 
 ## 检查理解
 
-1. 主线例子的第 3.3 步之后，那张卖单以 430.00 成交了 2 ETH（手续费 0.86 USDT）。USDT 和 ETH 的总额、冻结、可用各是多少？
+1. 某币种总额为 1000，挂单冻结 320。还有多少可用余额？
 
    <details><summary>参考答案</summary>
 
-   成交让 ETH 减少 2、USDT 增加 `2 × 430 = 860`，再扣手续费 0.86。USDT 总额 `999,576.0765 + 860 - 0.86 = 1,000,435.2165`，冻结 0，可用同总额。ETH 总额 `11 - 2 = 9`；卖单还剩 3 ETH 挂着，按剩余数量冻结 3，可用 6。
+   680。对同一币种，可用额等于总额减去冻结额。
 
    </details>
 
-2. 同一笔 `BUY 1 @ 423.50`，在保证金账户、杠杆 5 倍、`margin_init = 0.10` 的品种上，两种模型的初始保证金各是多少？
+2. 账户有 11 ETH，其中挂卖单冻结 5 ETH。该单成交 2 ETH，剩余部分继续挂单，手续费另以 USDT 支付。现在有多少 ETH 可用？
+
+   <details><summary>参考答案</summary>
+
+   可用 6 ETH。总额降至 9 ETH，剩余卖单冻结 3 ETH，所以可用额是 `9 − 3 = 6`。
+
+   </details>
+
+3. `BUY 1 @ 423.50`，在保证金账户、杠杆 5 倍、`margin_init = 0.10` 的品种上，两种模型的初始保证金各是多少？
 
    <details><summary>参考答案</summary>
 
@@ -185,7 +195,7 @@ pub struct AccountState {
 
    </details>
 
-3. 一个全仓保证金交易所每次只推送“发生变化的币种”的保证金。适配器直接把推送翻译成 `AccountState` 交给内核，会出现什么问题？怎么改？
+4. 一个全仓保证金交易所每次只推送“发生变化的币种”的保证金。适配器直接把推送翻译成 `AccountState` 交给内核，会出现什么问题？怎么改？
 
    <details><summary>参考答案</summary>
 

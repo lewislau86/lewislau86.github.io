@@ -13,6 +13,8 @@ description: 增量订单簿为什么会失步；适配器怎样用交易所的�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。共享的同步与恢复机制在 `crates/live/src/book/`（`sync.rs`、`recovery.rs`、`snapshot.rs`、`mod.rs`，输出契约检查在 `conformance.rs`），OKX 的序号规则在 `crates/adapters/okx/src/book/sync.rs`，订单簿完整性检查在 `crates/model/src/orderbook/analysis.rs`。
 
 **对应官方文档：** [Adapters 开发指南](https://nautilustrader.io/docs/latest/developer_guide/adapters/)（Order book recovery ownership 一节） · [Data](https://nautilustrader.io/docs/latest/concepts/data/)（Delta flags and event boundaries 一节）
+
+**前置：** [第 4 章 · 行情数据与订单簿](./market-data.md)、[第 33 章 · 网络层：HTTP、WebSocket 与 Socket 客户端](./networking.md)。
 :::
 
 第 4 章讲过订单簿的数据：交易所先推一份快照，之后只推增量（某个价位的数量变成多少）。本地订单簿 = 快照 + 之后所有增量按顺序应用。这个方式很省带宽，但有一个致命的弱点：**只要丢了一条增量，本地订单簿就错了，而且之后每一条增量都会在错误的基础上继续应用**。它不会报错，只会悄悄地和交易所不一样。策略看到的买一卖一可能根本不存在。
@@ -183,7 +185,15 @@ delta                (610, 611) -> linked, emit delta                           
 
 ## 检查理解
 
-1. OKX 推来的三批数据依次是：快照（-1，500）、增量（500，501）、增量（501，502）、增量（504，505）。每一批的验证结果是什么？之后发生什么？
+1. OKX 本地订单簿的序号是 101，新增量声明 `prevSeqId = 103`。可以直接应用吗？
+
+   <details><summary>参考答案</summary>
+
+   不可以。前序号接不上，要暂停输出并恢复订单簿。
+
+   </details>
+
+2. OKX 推来的三批数据依次是：快照（-1，500）、增量（500，501）、增量（501，502）、增量（504，505）。每一批的验证结果是什么？之后发生什么？
 
    <details><summary>参考答案</summary>
 
@@ -191,7 +201,7 @@ delta                (610, 611) -> linked, emit delta                           
 
    </details>
 
-2. 恢复正在进行，网络层这时重连了。重连之后，恢复的 8 次重试预算会被重置吗？
+3. 恢复正在进行，网络层这时重连了。重连之后，恢复的 8 次重试预算会被重置吗？
 
    <details><summary>参考答案</summary>
 
@@ -199,7 +209,7 @@ delta                (610, 611) -> linked, emit delta                           
 
    </details>
 
-3. 策略订阅了订单簿，突然连续 30 秒没有收到任何更新。可能是什么原因？怎样区分？
+4. 策略订阅了订单簿，突然连续 30 秒没有收到任何更新。可能是什么原因？怎样区分？
 
    <details><summary>参考答案</summary>
 

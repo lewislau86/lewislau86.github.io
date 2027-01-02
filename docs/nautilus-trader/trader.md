@@ -13,6 +13,8 @@ description: 组件生命周期的十四个状态和触发器；Trader 持有什
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。Trader 在 `crates/system/src/trader.rs`，Controller 在 `crates/system/src/controller.rs`，控制命令在 `crates/system/src/messages/controller.rs`，生命周期状态机在 `crates/common/src/component.rs` 和 `crates/common/src/enums.rs`。
 
 **对应官方文档：** [Architecture](https://nautilustrader.io/docs/latest/concepts/architecture/)（Component state management 一节） · [Strategies](https://nautilustrader.io/docs/latest/concepts/strategies/)
+
+**前置：** [第 14 章 · NautilusKernel：组装、启动与关闭](./kernel.md)、[第 13 章 · Actor、执行算法与配置](./actors-and-config.md)。
 :::
 
 前面几章分别讲了组件本身：第 9 章的策略、第 13 章的 Actor 和执行算法；第 14 章讲了内核怎样在启动和关闭时调用 Trader。这一章看 Trader 自己：它怎样登记组件、按什么顺序启停它们，以及运行中怎样增删组件。
@@ -166,7 +168,15 @@ Controller::send(&ControllerCommand::StopStrategy(cmd))?;
 
 ## 检查理解
 
-1. 一个策略的 `on_start` 里订阅了一个不存在的品种并返回错误。节点会怎样？这个策略处于什么状态？
+1. 同时注册普通 Actor 和策略，Trader 在启动时先启动哪一类？
+
+   <details><summary>参考答案</summary>
+
+   先启动普通 Actor，再启动策略。一次性的启动信号可能早于策略订阅。
+
+   </details>
+
+2. 一个策略的 `on_start` 里订阅了一个不存在的品种并返回错误。节点会怎样？这个策略处于什么状态？
 
    <details><summary>参考答案</summary>
 
@@ -174,7 +184,7 @@ Controller::send(&ControllerCommand::StopStrategy(cmd))?;
 
    </details>
 
-2. 回测跑完一轮后，想用同一个引擎和同一组策略再跑一轮。组件的状态要怎样变化？
+3. 回测跑完一轮后，想用同一个引擎和同一组策略再跑一轮。组件的状态要怎样变化？
 
    <details><summary>参考答案</summary>
 
@@ -182,7 +192,7 @@ Controller::send(&ControllerCommand::StopStrategy(cmd))?;
 
    </details>
 
-3. 运行中想把一个策略换成参数不同的新版本，两者 ID 相同。应该怎样做？
+4. 运行中想把一个策略换成参数不同的新版本，两者 ID 相同。应该怎样做？
 
    <details><summary>参考答案</summary>
 

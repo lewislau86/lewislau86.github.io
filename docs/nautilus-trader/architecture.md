@@ -13,6 +13,8 @@ description: NautilusTrader 的 Rust 核心怎样组织：设计理念、crate �
 **源码版本：** `develop` 分支，2026-11-14 核对。文中的路径都相对仓库根目录。
 
 **对应官方文档：** [Architecture](https://nautilustrader.io/docs/latest/concepts/architecture/) · [Message Bus](https://nautilustrader.io/docs/latest/concepts/message_bus/) · [Live Trading](https://nautilustrader.io/docs/latest/concepts/live/)
+
+**前置：** [第 0 章 · NautilusTrader 架构](./nautilus-architecture.md)。
 :::
 
 ## 1. 它要解决什么问题
@@ -227,7 +229,15 @@ Strategy.submit_order
 
 ## 检查理解
 
-1. 为什么核心代码里用的是 `Rc<RefCell<…>>` 而不是 `Arc<Mutex<…>>`？这个选择对适配器有什么要求？
+1. 报价已经进入内核，两个策略都订阅了它。它们的行情回调会在两个核心线程上并行执行吗？
+
+   <details><summary>参考答案</summary>
+
+   不会。内核在同一个核心线程上依次派发，先执行的回调会影响后续处理的时机。
+
+   </details>
+
+2. 为什么核心代码里用的是 `Rc<RefCell<…>>` 而不是 `Arc<Mutex<…>>`？这个选择对适配器有什么要求？
 
    <details><summary>参考答案</summary>
 
@@ -235,7 +245,7 @@ Strategy.submit_order
 
    </details>
 
-2. 策略在 `on_quote` 回调里调用 `submit_order`，命令为什么不立刻发到交易所，而是先进 `RiskEngine.queue_execute`？
+3. 策略在 `on_quote` 回调里调用 `submit_order`，命令为什么不立刻发到交易所，而是先进 `RiskEngine.queue_execute`？
 
    <details><summary>参考答案</summary>
 
@@ -243,7 +253,7 @@ Strategy.submit_order
 
    </details>
 
-3. 同一个 EMA 交叉策略，从回测切到实盘，需要改哪些代码？
+4. 同一个 EMA 交叉策略，从回测切到实盘，需要改哪些代码？
 
    <details><summary>参考答案</summary>
 

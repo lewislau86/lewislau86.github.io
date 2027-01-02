@@ -13,6 +13,8 @@ description: Python 层的边界：生成的类型存根才是公开接口，存
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。存根由 `python/generate_stubs.py` 调用 `python-stub-gen` 生成，放在 `python/nautilus_trader/` 下各个模块的 `__init__.pyi`；迁移指南是仓库根目录的 `MIGRATION_V2.md`。
 
 **对应官方文档：** [Python](https://nautilustrader.io/docs/latest/concepts/python/)（Public API contract、Support boundaries、Choosing Python or Rust 三节） · [Value Types](https://nautilustrader.io/docs/latest/concepts/value_types/) · [Installation](https://nautilustrader.io/docs/latest/getting_started/installation/)（Precision mode 一节） · [Migrate From v1 to v2](https://github.com/nautechsystems/nautilus_trader/blob/develop/MIGRATION_V2.md)
+
+**前置：** [第 39 章 · Python 策略：Rust 策略框架的绑定](./python-strategy.md)、[第 40 章 · Python 的其他组件：DataActor、ExecutionAlgorithm 与 Controller](./python-components.md)。
 :::
 
 第 39～43 章分别看了 Python 层的几个部分：策略、其他组件、回测、实盘、适配器。每一章都碰到过同一类问题：Python 对象背后是 Rust 的状态，跨过这条边界时，有些东西会被拷贝、转换或拒绝。这一章把这些规则放在一起，再看两个实际问题：手上有 v1 的代码，怎样迁移；新写的代码，什么时候该用 Rust。
@@ -204,7 +206,15 @@ Python 层的公开接口以生成的类型存根为准，存根里没有的运�
 
 ## 检查理解
 
-1. 迁移后的策略跑回测，没有任何报错，但一笔交易都没有。日志里能看到订阅成功。最先该检查什么？
+1. v2 的 Python 对象上有一个运行时属性，但生成的类型存根没有列出它。能把它当稳定公开接口吗？
+
+   <details><summary>参考答案</summary>
+
+   不能。公开接口以生成的类型存根为准。
+
+   </details>
+
+2. 迁移后的策略跑回测，没有任何报错，但一笔交易都没有。日志里能看到订阅成功。最先该检查什么？
 
    <details><summary>参考答案</summary>
 
@@ -212,7 +222,7 @@ Python 层的公开接口以生成的类型存根为准，存根里没有的运�
 
    </details>
 
-2. 一段 v1 代码写的是 `if order.avg_px == target_px: ...`，`target_px` 是 `float`。迁到 v2 后这个分支再也不进。为什么？怎样改？
+3. 一段 v1 代码写的是 `if order.avg_px == target_px: ...`，`target_px` 是 `float`。迁到 v2 后这个分支再也不进。为什么？怎样改？
 
    <details><summary>参考答案</summary>
 
@@ -220,7 +230,7 @@ Python 层的公开接口以生成的类型存根为准，存根里没有的运�
 
    </details>
 
-3. 一个策略在逐笔成交上计算一个自定义指标，回测时 Python 回调占了大部分时间；另一个策略只在 1 分钟 K 线上做决策。你会怎样分配 Python 和 Rust？
+4. 一个策略在逐笔成交上计算一个自定义指标，回测时 Python 回调占了大部分时间；另一个策略只在 1 分钟 K 线上做决策。你会怎样分配 Python 和 Rust？
 
    <details><summary>参考答案</summary>
 

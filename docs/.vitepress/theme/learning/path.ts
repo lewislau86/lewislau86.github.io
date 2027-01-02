@@ -1,4 +1,4 @@
-import { concepts } from './concepts.ts'
+import { concepts as defaults } from './concepts.ts'
 import { stateOf, isDue, dueAt, levelOf, hasLab, type Progress } from './mastery.ts'
 export const names = { new: '未开始', learning: '学习中', weak: '待巩固', mastered: '已掌握' }
 export type Activity = 'lesson' | 'quiz' | 'lab'
@@ -7,7 +7,7 @@ export interface Step {
   action: Activity
   reason: string
 }
-export function plan(p: Progress, now = Date.now()): Step[] {
+export function plan(p: Progress, now = Date.now(), concepts = defaults): Step[] {
   const actions: Step[] = []
   function add(id: string, action: Activity, reason: string) {
     if (!actions.some((s) => s.id === id)) actions.push({ id, action, reason })
@@ -29,7 +29,7 @@ export function plan(p: Progress, now = Date.now()): Step[] {
   for (const c of concepts) if (stateOf(p, c.id) === 'new') add(c.id, 'lesson', '按前置关系学习')
   return actions
 }
-export function stats(p: Progress, now = Date.now()) {
+export function stats(p: Progress, now = Date.now(), concepts = defaults) {
   const count = (f: (id: string) => boolean) => concepts.filter((c) => f(c.id)).length
   return {
     mastered: count((id) => stateOf(p, id) === 'mastered'),

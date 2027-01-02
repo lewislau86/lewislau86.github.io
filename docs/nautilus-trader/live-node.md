@@ -13,6 +13,8 @@ description: 实盘节点怎样把异步 I/O 的消息送回核心线程：7 对
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。节点在 `crates/live/src/node/mod.rs`（模块文档、`run_with_mode`、`initiate_shutdown`、`finalize_stop`），配置在 `node/config.rs`，节点状态在 `node/state.rs`，`AsyncRunner` 和派发函数在 `crates/live/src/runner.rs`，线程局部的发送端在 `crates/common/src/runner.rs` 和 `crates/common/src/live/runner.rs`。
 
 **对应官方文档：** [Live Trading](https://nautilustrader.io/docs/latest/concepts/live/) · [Architecture](https://nautilustrader.io/docs/latest/concepts/architecture/)
+
+**前置：** [第 29 章 · 全局 Tokio 运行时](./tokio-runtime.md)、[第 23 章 · Trader：组件的生命周期与动态管理](./trader.md)。
 :::
 
 第 29 章说，节点的引擎和策略跑在一个核心线程上，适配器的 I/O 跑在 Tokio 工作线程上，两边用 channel 通信。这一章看核心线程上的那个事件循环：它从哪些 channel 取消息、按什么顺序取、启动和停止时做什么。第 14 章讲过内核的 `start` 和 `start_trader` 分两步，那一章留下的“实盘节点在两步之间做什么”，答案也在这里。
@@ -182,7 +184,15 @@ delay_post_stop = 10s
 
 ## 检查理解
 
-1. 策略在 `on_order_filled` 里立即提交一张止损单。从交易所的成交回报到止损单发出，这条消息在 channel 之间走了几次？
+1. 实盘节点启动时，先连接数据客户端还是执行客户端？
+
+   <details><summary>参考答案</summary>
+
+   先连接数据客户端，再连接执行客户端，随后做启动对账。
+
+   </details>
+
+2. 策略在 `on_order_filled` 里立即提交一张止损单。从交易所的成交回报到止损单发出，这条消息在 channel 之间走了几次？
 
    <details><summary>参考答案</summary>
 
@@ -190,7 +200,7 @@ delay_post_stop = 10s
 
    </details>
 
-2. 一个数据客户端连接时推送了 3,000 个品种定义，同时策略的 `on_start` 订阅了其中一个品种的报价。为什么不会出现“订阅时品种还不在缓存里”的错误？
+3. 一个数据客户端连接时推送了 3,000 个品种定义，同时策略的 `on_start` 订阅了其中一个品种的报价。为什么不会出现“订阅时品种还不在缓存里”的错误？
 
    <details><summary>参考答案</summary>
 
@@ -198,7 +208,7 @@ delay_post_stop = 10s
 
    </details>
 
-3. 节点收到 `SIGTERM`，策略在 `on_stop` 里撤掉了 20 张挂单，但交易所 15 秒后才把撤单确认全部推回来。会发生什么？
+4. 节点收到 `SIGTERM`，策略在 `on_stop` 里撤掉了 20 张挂单，但交易所 15 秒后才把撤单确认全部推回来。会发生什么？
 
    <details><summary>参考答案</summary>
 

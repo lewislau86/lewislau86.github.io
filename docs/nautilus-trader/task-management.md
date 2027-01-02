@@ -13,6 +13,8 @@ description: 适配器为什么不能随手 spawn 后台任务；TaskGroup 怎�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。任务组在 `crates/live/src/task.rs`，更底层的句柄容器 `TaskHandles` 在 `crates/common/src/live/task.rs`，OKX 适配器的用法在 `crates/adapters/okx/src/common/task.rs` 和 `websocket/client.rs`。
 
 **对应官方文档：** [Adapters 开发指南](https://nautilustrader.io/docs/latest/developer_guide/adapters/)（Task management 一节，中文译文见第 38 章）
+
+**前置：** [第 29 章 · 全局 Tokio 运行时](./tokio-runtime.md)。
 :::
 
 第 29 章说适配器要用 `get_runtime().spawn`，不要用 `tokio::spawn`。但这只是第一步。一个 WebSocket 客户端连接后会 spawn 好几个后台任务：读消息、发心跳、处理重连、执行下单请求。断开时，这些任务必须全部停下来，而且要在有限的时间内停下来，否则节点关不掉，或者下次连接时新旧任务同时在跑。这一章看 NautilusTrader 怎样管理这些任务。
@@ -200,7 +202,15 @@ same slot, asked again -> Completed(0)
 
 ## 检查理解
 
-1. 一个任务在 `begin_shutdown` 之后、`finish_shutdown` 之前调用了 `TaskSpawner::spawn`。会发生什么？如果它在 `start_generation` 之后用的还是旧的 `TaskSpawner` 呢？
+1. 连接切换到新一代后，上一代的 `TaskSpawner` 还能给新连接创建任务吗？
+
+   <details><summary>参考答案</summary>
+
+   不能。旧的派生器绑定旧代，代号检查会拒绝它。
+
+   </details>
+
+2. 一个任务在 `begin_shutdown` 之后、`finish_shutdown` 之前调用了 `TaskSpawner::spawn`。会发生什么？如果它在 `start_generation` 之后用的还是旧的 `TaskSpawner` 呢？
 
    <details><summary>参考答案</summary>
 
@@ -208,7 +218,7 @@ same slot, asked again -> Completed(0)
 
    </details>
 
-2. 一个 WebSocket 读任务里有一行同步的 `std::thread::sleep(Duration::from_secs(30))`。用 `finish_shutdown(1 秒, 2 秒)` 关闭时会怎样？
+3. 一个 WebSocket 读任务里有一行同步的 `std::thread::sleep(Duration::from_secs(30))`。用 `finish_shutdown(1 秒, 2 秒)` 关闭时会怎样？
 
    <details><summary>参考答案</summary>
 
@@ -216,7 +226,7 @@ same slot, asked again -> Completed(0)
 
    </details>
 
-3. 一个下单任务返回交易所给的场所订单 ID，客户端需要在断开前确认它是否成功。应该用什么来管理这个任务？
+4. 一个下单任务返回交易所给的场所订单 ID，客户端需要在断开前确认它是否成功。应该用什么来管理这个任务？
 
    <details><summary>参考答案</summary>
 

@@ -13,6 +13,8 @@ description: NautilusTrader 里策略和 actor 的回调从哪里来：订阅时
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。读完[第 1 章](./architecture.md)就可以读本章；策略框架本身（怎样写、怎样注册、下单 API）见[第 9 章](./rust-strategy.md)。
 
 **对应官方文档：** [Actors](https://nautilustrader.io/docs/latest/concepts/actors/) · [Events](https://nautilustrader.io/docs/latest/concepts/events/) · [Message Bus](https://nautilustrader.io/docs/latest/concepts/message_bus/)
+
+**前置：** [第 9 章 · Rust 策略的框架与运行机制](./rust-strategy.md)、[第 8 章 · 事件与事件溯源](./events.md)。
 :::
 
 第 0 章第 3.4 节说，Python 代码在 v2 里只出现在三处，第一处就是用户组件的回调。回调是你写的代码和框架之间唯一的接口：框架在 Rust 里处理行情、订单和仓位，到了需要你做决定的时候，就调用一个 `on_xxx` 方法。所以弄清回调的来龙去脉，等于弄清你的代码在什么时机、看到什么状态。
@@ -169,7 +171,15 @@ on_position_event(event)
 
 ## 检查理解
 
-1. 在 `on_quote` 里读 `self.portfolio.unrealized_pnl(instrument_id)`，得到的是用这条报价算的，还是上一条报价算的？
+1. 一条新报价到达，DataEngine 写缓存和策略运行 `on_quote` 哪个在先？
+
+   <details><summary>参考答案</summary>
+
+   先写缓存。数据引擎更新缓存后再发布报价，订阅者随后收到回调。
+
+   </details>
+
+2. 在 `on_quote` 里读 `self.portfolio.unrealized_pnl(instrument_id)`，得到的是用这条报价算的，还是上一条报价算的？
 
    <details><summary>参考答案</summary>
 
@@ -177,7 +187,7 @@ on_position_event(event)
 
    </details>
 
-2. 一个策略在 `on_start` 之前，构造完就收到了一条报价吗？
+3. 一个策略在 `on_start` 之前，构造完就收到了一条报价吗？
 
    <details><summary>参考答案</summary>
 
@@ -185,7 +195,7 @@ on_position_event(event)
 
    </details>
 
-3. Python 策略的 `on_order_filled` 抛了 `KeyError`，接下来会发生什么？
+4. Python 策略的 `on_order_filled` 抛了 `KeyError`，接下来会发生什么？
 
    <details><summary>参考答案</summary>
 

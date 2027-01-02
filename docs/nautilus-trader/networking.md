@@ -13,6 +13,8 @@ description: nautilus-network 提供的三种客户端各适合什么；GCRA 限
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。网络层在 `crates/network/src/`：HTTP 在 `http/client.rs`，限流在 `ratelimiter/`（`gcra.rs`、`quota.rs`、`mod.rs`），WebSocket 在 `websocket/client.rs` 和 `websocket/config.rs`，退避在 `backoff.rs`，TCP 在 `socket/client.rs`。套接字状态和重连命令在 `crates/common/src/messages/system/socket.rs`、`crates/live/src/socket.rs` 和 `crates/live/src/node/mod.rs`。OKX 的用法在 `crates/adapters/okx/src/http/client.rs` 和 `websocket/client.rs`。
 
 **对应官方文档：** [Networking](https://nautilustrader.io/docs/latest/concepts/networking/)
+
+**前置：** [第 31 章 · 任务管理：TaskGroup 与有界关闭](./task-management.md)。
 :::
 
 适配器要和交易所通信，绝大多数交易所提供两种接口：下单、查询用 HTTP 请求，行情和订单推送用 WebSocket 长连接。少数券商（比如第 38 章的富途 OpenD）用自定义的 TCP 协议。`nautilus-network` 这个 crate 为这三种情况各提供一个客户端，在底层库之上加了交易系统需要的策略：限流、连接复用、存活检测、重连控制和有界读取。适配器只负责把交易所的消息翻译成 NautilusTrader 的数据和事件（第 38 章）。
@@ -279,7 +281,15 @@ default per_second(2): key a allowed [true, true, false], key b allowed [true, t
 
 ## 检查理解
 
-1. 额度是 `Quota::per_second(5)`。时刻 0 一次来了 8 个请求，各在什么时候被放行？
+1. 一个限流器初始额度为 5，每秒补充 5 个。时刻 0 同时到达 8 个请求，有几个要等？
+
+   <details><summary>参考答案</summary>
+
+   3 个。最初的 5 个可以直接放行，其余要等额度恢复。
+
+   </details>
+
+2. 额度是 `Quota::per_second(5)`。时刻 0 一次来了 8 个请求，各在什么时候被放行？
 
    <details><summary>参考答案</summary>
 
@@ -287,7 +297,7 @@ default per_second(2): key a allowed [true, true, false], key b allowed [true, t
 
    </details>
 
-2. OKX 的行情连接在 10:00:00 断开，之后前四次重连都失败，第五次成功。默认配置下，大约在什么时候连上？如果连上 5 秒后又断了呢？
+3. OKX 的行情连接在 10:00:00 断开，之后前四次重连都失败，第五次成功。默认配置下，大约在什么时候连上？如果连上 5 秒后又断了呢？
 
    <details><summary>参考答案</summary>
 
@@ -295,7 +305,7 @@ default per_second(2): key a allowed [true, true, false], key b allowed [true, t
 
    </details>
 
-3. 一个策略希望行情连接断开时立即撤掉所有挂单，恢复后再重新报价。应该订阅什么？
+4. 一个策略希望行情连接断开时立即撤掉所有挂单，恢复后再重新报价。应该订阅什么？
 
    <details><summary>参考答案</summary>
 

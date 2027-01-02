@@ -13,6 +13,8 @@ description: 异步代码的竞态为什么难以复现；DST 怎样用一个种
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。运行时门面在 `crates/common/src/live/dst.rs`，网络层的模拟在 `crates/network/src/dst.rs`、`dst/stream.rs` 和 `http/simulation.rs`，墙上时间的接缝在 `crates/core/src/time.rs`，静态检查在 `.pre-commit-hooks/check_dst_conventions.sh` 和 `clippy.toml`，测试入口在 `Makefile` 的 `cargo-test-sim`。
 
 **对应官方文档：** [DST](https://nautilustrader.io/docs/latest/concepts/dst/)
+
+**前置：** [第 31 章 · 任务管理：TaskGroup 与有界关闭](./task-management.md)、[第 32 章 · LiveClock 与实时计时器](./live-clock.md)。
 :::
 
 第五部分的前八章讲的都是并发：事件循环同时等着 7 个 channel（第 30 章），任务组在两个期限内收尾（第 31 章），计时器在工作线程上到点（第 32 章），WebSocket 断线重连（第 33 章），对账请求和行情推送交错到达（第 34 章），订单簿恢复和重连同时发生（第 35 章）。这些代码最容易出的问题是**竞态**：某个顺序下才会出现的错误。比如关闭时，如果某个任务恰好在另一个任务之前被唤醒，一条消息就会丢失。
@@ -218,7 +220,15 @@ DST 把异步系统里所有不确定的来源换成一个种子：第一层由 
 
 ## 检查理解
 
-1. 你给一个适配器加了一个后台任务，里面用 `tokio::time::sleep(Duration::from_secs(5))` 做轮询，用 `std::collections::HashMap` 记录订阅。在 DST 下会有什么问题？提交前钩子会发现哪些？
+1. 已知一次确定性仿真的失败种子为 42，要重放它应设置哪个环境变量？
+
+   <details><summary>参考答案</summary>
+
+   设置 `MADSIM_TEST_SEED=42`。还要保持测试代码、输入和仿真条件一致。
+
+   </details>
+
+2. 你给一个适配器加了一个后台任务，里面用 `tokio::time::sleep(Duration::from_secs(5))` 做轮询，用 `std::collections::HashMap` 记录订阅。在 DST 下会有什么问题？提交前钩子会发现哪些？
 
    <details><summary>参考答案</summary>
 
@@ -226,7 +236,7 @@ DST 把异步系统里所有不确定的来源换成一个种子：第一层由 
 
    </details>
 
-2. 为什么第 30 章的事件循环、第 31 章的任务包装里，每个 `select!` 都以 `biased;` 开头？去掉会怎样？
+3. 为什么第 30 章的事件循环、第 31 章的任务包装里，每个 `select!` 都以 `biased;` 开头？去掉会怎样？
 
    <details><summary>参考答案</summary>
 
@@ -234,7 +244,7 @@ DST 把异步系统里所有不确定的来源换成一个种子：第一层由 
 
    </details>
 
-3. 一个用 Python 写的策略在实盘里偶尔出错，你想用 DST 重放。可行吗？
+4. 一个用 Python 写的策略在实盘里偶尔出错，你想用 DST 重放。可行吗？
 
    <details><summary>参考答案</summary>
 

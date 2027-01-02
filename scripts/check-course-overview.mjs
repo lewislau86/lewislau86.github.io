@@ -83,7 +83,8 @@ try {
     await page.evaluate(() => document.documentElement.classList.add('dark'))
     const course = entries.filter(e => e.slug.startsWith(path.slice(1)))
     assert.equal(await heading.innerText(), name)
-    assert.equal(await loc('.topic-link').count(), 0)
+    assert.equal(await loc('.topic-link').count(), path === '/nautilus-trader/' ? 1 : 0)
+    if (path === '/nautilus-trader/') assert.equal(await loc('.topic-link strong').innerText(), '订单回放专题')
     assert.deepEqual(await loc('.course-lesson a').evaluateAll(list => list.map(a => a.getAttribute('href'))),
       course.map(e => '/' + e.slug + '.html'))
     assert.equal(await loc('.course-lesson button').count(), course.filter(e => e.cardIds.length).length)

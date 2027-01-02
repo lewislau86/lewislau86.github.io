@@ -13,6 +13,8 @@ description: NautilusTrader 的 Cache 存了哪些东西、为什么分成 35 �
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。缓存在 `crates/common/src/cache/`：`mod.rs`（结构与读写）、`index.rs`（索引）、`api.rs`（面向用户的读接口）、`view.rs`（面向适配器的只读视图）、`refs.rs`（带生命周期的借用）、`database.rs`（数据库适配器 trait）、`config.rs`、`bounded.rs`。
 
 **对应官方文档：** [Cache](https://nautilustrader.io/docs/latest/concepts/cache/)
+
+**前置：** [第 5 章 · 订单：类型、有效期、状态机与条件单](./orders.md)、[第 8 章 · 事件与事件溯源](./events.md)。
 :::
 
 前面很多章都在说“写进缓存”“从缓存读”：数据引擎先写缓存再发布行情（第 4、11 章），执行引擎先更新缓存里的订单和仓位再发布事件（第 6、8 章），策略在回调里读缓存拿最新状态（第 10 章）。这一章看缓存本身：它的结构为什么是这个样子，读和写的权限怎样分开，以及它和数据库之间的关系。
@@ -123,7 +125,15 @@ pub fn update_order(&mut self, event: &OrderEventAny) -> anyhow::Result<OrderAny
 
 ## 检查理解
 
-1. 交易所的成交回报里只有交易所订单号 `V-778`，没有本地订单号。执行引擎怎样在缓存里找到这张单？如果这张单在接受时没有记下交易所订单号，会怎样？
+1. 一张已挂出的限价单全部成交后，仍应出现在未结订单索引中吗？
+
+   <details><summary>参考答案</summary>
+
+   不应出现。订单已结束，缓存仍能通过订单 ID 查到它。
+
+   </details>
+
+2. 交易所的成交回报里只有交易所订单号 `V-778`，没有本地订单号。执行引擎怎样在缓存里找到这张单？如果这张单在接受时没有记下交易所订单号，会怎样？
 
    <details><summary>参考答案</summary>
 
@@ -131,7 +141,7 @@ pub fn update_order(&mut self, event: &OrderEventAny) -> anyhow::Result<OrderAny
 
    </details>
 
-2. 一个 `OrderCanceled` 事件到达时，订单在缓存里是 `FILLED`。缓存里的订单会怎样？
+3. 一个 `OrderCanceled` 事件到达时，订单在缓存里是 `FILLED`。缓存里的订单会怎样？
 
    <details><summary>参考答案</summary>
 
@@ -139,7 +149,7 @@ pub fn update_order(&mut self, event: &OrderEventAny) -> anyhow::Result<OrderAny
 
    </details>
 
-3. 节点每天运行 20 小时，订单量很大，内存一直上涨。应当打开哪些配置？清理会不会影响当天的盈亏统计？
+4. 节点每天运行 20 小时，订单量很大，内存一直上涨。应当打开哪些配置？清理会不会影响当天的盈亏统计？
 
    <details><summary>参考答案</summary>
 

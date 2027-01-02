@@ -13,6 +13,8 @@ description: SimulatedExchange 持有什么、命令怎样进入它；每个品�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。模拟交易所在 `crates/backtest/src/exchange.rs`，回测执行客户端在 `crates/backtest/src/execution_client.rs`，撮合引擎在 `crates/execution/src/matching_engine/`（`mod.rs`、`ids_generator.rs`、`config.rs`），撮合核心在 `crates/execution/src/matching.rs`，场所配置在 `crates/backtest/src/config.rs`。
 
 **对应官方文档：** [Backtesting](https://nautilustrader.io/docs/latest/concepts/backtesting/)（Data and Venues、Fill Prices and Matching、Bar-Based Execution、Trade-Based Execution 几页）
+
+**前置：** [第 4 章 · 行情数据与订单簿](./market-data.md)、[第 24 章 · BacktestEngine 与 BacktestNode](./backtest-engine.md)。
 :::
 
 第 24 章说过，主循环每处理一条数据，先交给模拟交易所，再交给策略；策略的命令在第三阶段到达交易所。这一章打开模拟交易所，看它怎样接收命令、怎样用历史数据撮合，以及成交价是怎样定出来的。
@@ -176,7 +178,15 @@ K 线的时间戳有一个约定：`ts_init` 必须是 K 线结束的时间。�
 
 ## 检查理解
 
-1. L1 场所，报价买 1.1000（20 万）/ 卖 1.1002（5 万），最小变动 0.0001。一张买入市价单 12 万会怎样成交？如果配置了 `price_protection_points = 0` 呢？
+1. L2 卖盘只有 100 元 2 手、101 元 3 手。限价 100 元的买单一次最多能成交几手？
+
+   <details><summary>参考答案</summary>
+
+   2 手。第一档价格符合限价，第二档价格高于买入上限。
+
+   </details>
+
+2. L1 场所，报价买 1.1000（20 万）/ 卖 1.1002（5 万），最小变动 0.0001。一张买入市价单 12 万会怎样成交？如果配置了 `price_protection_points = 0` 呢？
 
    <details><summary>参考答案</summary>
 
@@ -184,7 +194,7 @@ K 线的时间戳有一个约定：`ts_init` 必须是 K 线结束的时间。�
 
    </details>
 
-2. 只用 1 分钟 K 线回测，持有多头，挂着止盈（卖出限价 101）和止损（卖出止损 98），两者是 OUO 联动。下一根 K 线开 100、高 101.5、低 97.5、收 99。默认设置下哪张单先成交？打开 `bar_adaptive_high_low_ordering` 呢？
+3. 只用 1 分钟 K 线回测，持有多头，挂着止盈（卖出限价 101）和止损（卖出止损 98），两者是 OUO 联动。下一根 K 线开 100、高 101.5、低 97.5、收 99。默认设置下哪张单先成交？打开 `bar_adaptive_high_low_ordering` 呢？
 
    <details><summary>参考答案</summary>
 
@@ -192,7 +202,7 @@ K 线的时间戳有一个约定：`ts_init` 必须是 K 线结束的时间。�
 
    </details>
 
-3. 你用报价数据做回测，场所配置成 `L2_MBP`，因为“深度更真实”。会发生什么？
+4. 你用报价数据做回测，场所配置成 `L2_MBP`，因为“深度更真实”。会发生什么？
 
    <details><summary>参考答案</summary>
 

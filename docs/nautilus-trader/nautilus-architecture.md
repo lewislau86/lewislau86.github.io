@@ -904,7 +904,15 @@ NautilusTrader v2 是“一个 Rust 内核，两种外壳，一层 Python 外观
 
 ## 检查理解
 
-1. 在 `python/nautilus_trader/` 里找不到 `ExecutionEngine` 的实现，它在哪里？Python 是怎样拿到这个类的？
+1. 在 Python 里读到缓存返回的订单快照后，Rust 又处理了一笔成交。手里的快照会自动更新吗？
+
+   <details><summary>参考答案</summary>
+
+   不会。快照保留读取时的状态，要看新成交需重新查询缓存。
+
+   </details>
+
+2. 在 `python/nautilus_trader/` 里找不到 `ExecutionEngine` 的实现，它在哪里？Python 是怎样拿到这个类的？
 
    <details><summary>参考答案</summary>
 
@@ -912,7 +920,7 @@ NautilusTrader v2 是“一个 Rust 内核，两种外壳，一层 Python 外观
 
    </details>
 
-2. Python 策略在 `on_start` 里保存了 `self.order = self.order_factory.limit(...)`，提交后在 `on_order_filled` 里检查 `self.order.status`，发现还是 `INITIALIZED`。为什么？应该怎么写？
+3. Python 策略在 `on_start` 里保存了 `self.order = self.order_factory.limit(...)`，提交后在 `on_order_filled` 里检查 `self.order.status`，发现还是 `INITIALIZED`。为什么？应该怎么写？
 
    <details><summary>参考答案</summary>
 
@@ -920,7 +928,7 @@ NautilusTrader v2 是“一个 Rust 内核，两种外壳，一层 Python 外观
 
    </details>
 
-3. `Data` 枚举里为什么 `Quote(QuoteTick)` 不装箱，而 `BookDepth(Box<OrderBookDepth>)` 装箱？
+4. `Data` 枚举里为什么 `Quote(QuoteTick)` 不装箱，而 `BookDepth(Box<OrderBookDepth>)` 装箱？
 
    <details><summary>参考答案</summary>
 
@@ -928,7 +936,7 @@ NautilusTrader v2 是“一个 Rust 内核，两种外壳，一层 Python 外观
 
    </details>
 
-4. `CacheIndex` 里为什么要同时有 `venue_order_ids` 和 `client_order_ids` 两张表？适配器什么时候会用到前者？
+5. `CacheIndex` 里为什么要同时有 `venue_order_ids` 和 `client_order_ids` 两张表？适配器什么时候会用到前者？
 
    <details><summary>参考答案</summary>
 

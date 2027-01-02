@@ -13,6 +13,8 @@ description: 执行引擎的两个方向：命令怎样校验、怎样选出执�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。执行引擎在 `crates/execution/src/engine/mod.rs`，配置在 `engine/config.rs`，仓位 ID 生成器在 `crates/common/src/generators/position_id.rs`，主题名在 `crates/common/src/msgbus/switchboard.rs`。
 
 **对应官方文档：** [Execution](https://nautilustrader.io/docs/latest/concepts/execution/)（Execution flow、OMS、Cancel-all routing、Own order books、Overfills 几节）
+
+**前置：** [第 8 章 · 事件与事件溯源](./events.md)、[第 19 章 · RiskEngine：下单前检查与限流](./risk-engine.md)。
 :::
 
 上一章结束时，通过风控的命令被送到 `ExecEngine.queue_execute`。执行引擎是命令离开系统前的最后一站，也是订单事件回到系统的第一站：它把命令交给对应的执行客户端，又把客户端回报的事件写进缓存、换算成仓位，再发布给策略。
@@ -174,7 +176,15 @@ NETTING 下“平仓后又开仓”（不是翻转，而是先平再买）也走
 
 ## 检查理解
 
-1. 节点登记了 `BINANCE` 和 `BYBIT` 两个执行客户端，`BYBIT` 是默认客户端，场所路由只登记了 `BINANCE`。策略提交一张 `ETHUSDT.OKX` 的单，没有指定 `client_id`，会发给谁？
+1. 一笔成交的编号、方向、价格和数量完全相同，重复送达一次。第二次会增加仓位吗？
+
+   <details><summary>参考答案</summary>
+
+   不会。执行引擎识别重复成交并跳过，仓位只更新一次。
+
+   </details>
+
+2. 节点登记了 `BINANCE` 和 `BYBIT` 两个执行客户端，`BYBIT` 是默认客户端，场所路由只登记了 `BINANCE`。策略提交一张 `ETHUSDT.OKX` 的单，没有指定 `client_id`，会发给谁？
 
    <details><summary>参考答案</summary>
 
@@ -182,7 +192,7 @@ NETTING 下“平仓后又开仓”（不是翻转，而是先平再买）也走
 
    </details>
 
-2. NETTING 下，策略持有多 1 ETH，又收到一笔卖出 1.5 ETH 的成交。仓位缓存和仓位事件会怎样变化？
+3. NETTING 下，策略持有多 1 ETH，又收到一笔卖出 1.5 ETH 的成交。仓位缓存和仓位事件会怎样变化？
 
    <details><summary>参考答案</summary>
 
@@ -190,7 +200,7 @@ NETTING 下“平仓后又开仓”（不是翻转，而是先平再买）也走
 
    </details>
 
-3. 一个实盘适配器同时从 WebSocket 和定期查询两个渠道拿到同一笔成交，两次的 `trade_id` 相同。第二次到达时会发生什么？如果交易所第二次换了 `trade_id` 呢？
+4. 一个实盘适配器同时从 WebSocket 和定期查询两个渠道拿到同一笔成交，两次的 `trade_id` 相同。第二次到达时会发生什么？如果交易所第二次换了 `trade_id` 呢？
 
    <details><summary>参考答案</summary>
 

@@ -5,6 +5,7 @@ import { conceptLevels } from './graph'
 import { names } from './path'
 
 const props = defineProps<{
+  area: string
   concepts: Concept[]
   active: string
   states: Record<string, keyof typeof names>
@@ -98,7 +99,7 @@ function move(event: KeyboardEvent, id: string) {
 }
 </script>
 <template>
-  <section class="learning-graph" aria-label="Attention 知识依赖图">
+  <section class="learning-graph" :aria-label="area + ' 知识依赖图'">
     <div class="graph-tools">
       <span>沿箭头向下学习，点击进入知识点</span>
       <div role="group" aria-label="图谱缩放">

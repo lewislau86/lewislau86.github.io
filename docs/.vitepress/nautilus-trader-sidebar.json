@@ -5,6 +5,10 @@
       {
         "text": "全书目录",
         "link": "/nautilus-trader/"
+      },
+      {
+        "text": "量化实验室 · 策略回测",
+        "link": "/nautilus-trader/lab"
       }
     ]
   },

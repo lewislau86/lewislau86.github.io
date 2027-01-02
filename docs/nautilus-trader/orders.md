@@ -13,6 +13,8 @@ description: NautilusTrader 的九种订单类型各需要哪些价格字段，�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。订单在 `crates/model/src/orders/`（状态机在 `mod.rs`），订单事件在 `crates/model/src/events/order/`，枚举在 `crates/model/src/enums.rs`，下单工厂在 `crates/common/src/factories/order.rs`。
 
 **对应官方文档：** [Orders](https://nautilustrader.io/docs/latest/concepts/orders/)（含 Advanced orders、Emulated orders 两页）
+
+**前置：** [第 4 章 · 行情数据与订单簿](./market-data.md)。
 :::
 
 第 9 章从写策略的角度讲过下单 API：`order_factory().limit(...)`、`submit_order(...)`。这一章看那个被提交的东西本身：一个订单由哪些字段组成，交易所和内核回来的每个事件怎样改变它，什么时候它算“结束了”。附录第 3 节用十几行带过的订单状态机，这里把它完整读一遍。
@@ -166,7 +168,15 @@ OTO 关系决定两张出场单什么时候放出去：回测交易所默认在�
 
 ## 检查理解
 
-1. 一张限价单处于 `PENDING_CANCEL`，这时交易所先推来一笔部分成交，随后又推来 `CancelRejected`。订单最后是什么状态？
+1. 一张已接受的 5 手限价单首次成交 2 手，余量继续挂单。当前订单状态是什么？
+
+   <details><summary>参考答案</summary>
+
+   `PARTIALLY_FILLED`。累计成交量是 2 手，还有 3 手未成交。
+
+   </details>
+
+2. 一张限价单处于 `PENDING_CANCEL`，这时交易所先推来一笔部分成交，随后又推来 `CancelRejected`。订单最后是什么状态？
 
    <details><summary>参考答案</summary>
 
@@ -174,7 +184,7 @@ OTO 关系决定两张出场单什么时候放出去：回测交易所默认在�
 
    </details>
 
-2. 适配器重连后把最近 10 笔成交回报全部重发了一遍，其中一笔的价格还被交易所更正过。订单的已成交数量会翻倍吗？
+3. 适配器重连后把最近 10 笔成交回报全部重发了一遍，其中一笔的价格还被交易所更正过。订单的已成交数量会翻倍吗？
 
    <details><summary>参考答案</summary>
 
@@ -182,7 +192,7 @@ OTO 关系决定两张出场单什么时候放出去：回测交易所默认在�
 
    </details>
 
-3. 一张带 `emulation_trigger` 的止损单持有了三天，期间账户余额被其他订单用光了。止损触发时会发生什么？
+4. 一张带 `emulation_trigger` 的止损单持有了三天，期间账户余额被其他订单用光了。止损触发时会发生什么？
 
    <details><summary>参考答案</summary>
 

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
-import { concepts } from './concepts'
+import type { Track } from './tracks'
 import {
   hasLab,
   recordAttempt,
@@ -18,15 +18,18 @@ import './learning.css'
 const KnowledgeGraph = defineAsyncComponent(() => import('./KnowledgeGraph.vue'))
 const ConceptQuiz = defineAsyncComponent(() => import('./ConceptQuiz.vue'))
 const ExperimentGuide = defineAsyncComponent(() => import('./ExperimentGuide.vue'))
-const AttentionProject = defineAsyncComponent(() => import('./AttentionProject.vue'))
+const CodeProject = defineAsyncComponent(() => import('./CodeProject.vue'))
 const ReaderAssistant = defineAsyncComponent(() => import('../reader/ReaderAssistant.vue'))
 type View = Activity | 'path' | 'graph' | 'project' | 'pretest' | 'report'
-const props = defineProps<{ progress: Progress; saved: boolean; completed: boolean; start: string }>()
+const props = defineProps<{ track: Track; progress: Progress; saved: boolean; completed: boolean; start: string }>()
+const { track } = props
+const { concepts } = track
+const replay = track.projectKey === 'replayAt'
+const started = computed(() => concepts.some(c => props.progress.concepts[c.id]))
 const emit = defineEmits<{ update: [p: Progress]; project: []; privacy: []; top: [] }>()
 const now = ref(Date.now())
-const steps = computed(() => plan(props.progress, now.value))
-const counts = computed(() => stats(props.progress, now.value))
-const records = computed(() => props.progress.concepts)
+const steps = computed(() => plan(props.progress, now.value, concepts))
+const counts = computed(() => stats(props.progress, now.value, concepts))
 const states = computed<Record<string, keyof typeof names>>(() =>
   Object.fromEntries(concepts.map((c) => [c.id, stateOf(props.progress, c.id)] as const)),
 )
@@ -100,7 +103,7 @@ function ask(mode: TutorMode, prompt?: string) {
     mode,
     prompt:
       prompt ||
-      '我在学习注意力机制中的' +
+      '我在学习' + track.area + '中的' +
         current.value.name +
         '。请结合教材，' +
         (mode === 'exam'
@@ -119,7 +122,7 @@ watch(
 
 <template>
   <div class="learning reader-ignore">
-    <nav class="learn-tabs" aria-label="Attention 专题导航">
+    <nav class="learn-tabs" :aria-label="track.title + '导航'">
       <button v-for="[view, label] in tabs" :key="view" :aria-pressed="active === view" @click="show(view)">
         {{ label }}
       </button>
@@ -127,17 +130,18 @@ watch(
     </nav>
     <template v-if="active === 'path'">
       <div class="learn-cover">
-        <span class="eyebrow">数学底座　×　TinyLLM</span>
-        <h3>从点积到手写 Attention</h3>
-        <p>用小矩阵理解注意力，最后独立实现带因果掩码的单头注意力。</p>
+        <span class="eyebrow">{{ track.source }}</span>
+        <h3>{{ track.heading }}</h3>
+        <p>{{ track.intro }}</p>
         <div class="learn-actions">
           <button v-if="steps[0]" class="solid" @click="select(steps[0].id, steps[0].action)">
-            {{ Object.keys(records).length ? '继续学习' : '开始学习' }} · {{ label(steps[0].id) }} →
+            {{ started ? '继续学习' : '开始学习' }} · {{ label(steps[0].id) }} →
           </button>
-          <button v-else class="solid" @click="show('project')">挑战单头注意力 →</button>
-          <button @click="pretest">学前测评 · 10 题</button>
+          <button v-else class="solid" @click="show('project')">去结课挑战 →</button>
+          <button @click="pretest">学前测评 · {{ concepts.length }} 题</button>
         </div>
       </div>
+      <div v-if="replay" class="learn-read"><a href="/nautilus-trader/lab.html" target="_blank" rel="noopener">量化实验室 · 比较同一段行情的两组回测 <span>↗</span></a></div>
       <section class="learn-metrics" aria-label="知识点档案">
         <div>
           <b>{{ counts.mastered }} / {{ concepts.length }}</b
@@ -163,7 +167,7 @@ watch(
             : '临时练习，关闭学习中心后清除。开启本机记录可保留本次进度。'
         }}
       </p>
-      <section v-if="steps.length && Object.keys(records).length" class="learn-suggest">
+      <section v-if="steps.length && started" class="learn-suggest">
         <h4>今天先学什么</h4>
         <button v-for="step in steps.slice(0, 3)" :key="step.id" @click="select(step.id, step.action)">
           {{ label(step.id) }} <span>{{ step.reason }} →</span>
@@ -185,11 +189,12 @@ watch(
         <span aria-hidden="true">›</span>
       </button>
       <div class="learn-actions">
-        <button @click="show('project')">{{ completed ? '✓ 已通过' : '结课挑战' }} · 手写单头注意力 →</button>
+        <button @click="show('project')">{{ completed ? '✓ 已通过' : '结课挑战' }} · {{ track.task }} →</button>
       </div>
     </template>
     <KnowledgeGraph
       v-else-if="active === 'graph'"
+      :area="replay ? track.area : 'Attention'"
       :concepts="concepts"
       :active="selected"
       :states="states"
@@ -237,7 +242,7 @@ watch(
             </ul>
             <div class="learn-actions">
               <button class="solid" @click="ask('guide')">AI 导学</button>
-              <button @click="ask('socratic')">引导我推导</button>
+              <button @click="ask('socratic')">{{ replay ? '引导我分析' : '引导我推导' }}</button>
               <button @click="ask('exam')">请 AI 出题</button>
             </div>
           </div>
@@ -290,9 +295,10 @@ watch(
         </div>
       </template>
     </section>
-    <AttentionProject
+    <CodeProject
       v-if="openProject"
       v-show="active === 'project'"
+      :replay="replay"
       :completed="completed"
       @pass="emit('project')"
       @tutor="ask('lab', $event)"
@@ -305,15 +311,15 @@ watch(
         :initial-mode="tutor.mode"
         :initial-question="tutor.prompt"
         :selection="{
-          title: 'Attention 专题',
-          book: '大模型的数学底座',
-          quote: active === 'project' ? '单头注意力与因果掩码' : current.name + ' · ' + current.summary,
+          title: track.title,
+          book: track.book,
+          quote: active === 'project' ? track.quote : current.name + ' · ' + current.summary,
           before: '',
           after: '',
         }"
         :lessons="
           active === 'project'
-            ? ['/math-for-llms/attention.html', '/tinyllm/self-attention.html']
+            ? track.lessons
             : current.lessons.map((l) => l.url)
         "
         :learning-hint="active === 'project' ? undefined : hint"

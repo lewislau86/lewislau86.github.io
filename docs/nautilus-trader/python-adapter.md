@@ -13,6 +13,8 @@ description: 用 nautilus_trader.live.clients 的基类写自己的数据和执�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。基类在 `python/nautilus_trader/live/clients.py`，品种提供者在 `python/nautilus_trader/live/providers.py`，桥接在 `crates/live/src/python/` 下；模板适配器在 `examples/live/_template/`。
 
 **对应官方文档：** [Python Adapter Interface](https://nautilustrader.io/docs/latest/developer_guide/python_adapters/) · [Adapters](https://nautilustrader.io/docs/latest/concepts/adapters/)
+
+**前置：** [第 38 章 · 增加一个券商：以富途为例](./futu-adapter.md)、[第 42 章 · 在 Python 里跑实盘：run() 与 run_async()](./python-live.md)。
 :::
 
 第 38 章用富途做例子，从 Rust 讲了一个适配器要做的事，附录 C 列了三条 Python 路线，其中路线 B 是纯 Python 适配器，建议先用它跑通。这一章把路线 B 落到代码上：基类有哪些钩子，运行时给它们什么保证，又要求它们遵守什么约定。
@@ -194,7 +196,15 @@ Python 适配器继承 `nautilus_trader.live.clients` 的 `DataClient` 或 `Exec
 
 ## 检查理解
 
-1. 你在富途执行客户端的 `__init__` 里写了 `self._session = aiohttp.ClientSession()`，启动时报错或行为异常。为什么？应该怎样改？
+1. 自定义 Python 客户端要创建依赖事件循环的 HTTP 会话，放在 `__init__` 还是 `_connect`？
+
+   <details><summary>参考答案</summary>
+
+   放在 `_connect`。运行时会在调用它之前绑定实际的事件循环。
+
+   </details>
+
+2. 你在富途执行客户端的 `__init__` 里写了 `self._session = aiohttp.ClientSession()`，启动时报错或行为异常。为什么？应该怎样改？
 
    <details><summary>参考答案</summary>
 
@@ -202,7 +212,7 @@ Python 适配器继承 `nautilus_trader.live.clients` 的 `DataClient` 或 `Exec
 
    </details>
 
-2. 策略在同一个毫秒里先下单、再撤掉另一张单。你的 `_submit_order` 里 `await` 了交易所的下单回包，平均 300 毫秒。撤单会发生什么？怎样改？
+3. 策略在同一个毫秒里先下单、再撤掉另一张单。你的 `_submit_order` 里 `await` 了交易所的下单回包，平均 300 毫秒。撤单会发生什么？怎样改？
 
    <details><summary>参考答案</summary>
 
@@ -210,7 +220,7 @@ Python 适配器继承 `nautilus_trader.live.clients` 的 `DataClient` 或 `Exec
 
    </details>
 
-3. 下单请求超时了，你的适配器调用了 `generate_order_rejected`。之后交易所推来了这张单的成交。会出现什么问题？正确做法是什么？
+4. 下单请求超时了，你的适配器调用了 `generate_order_rejected`。之后交易所推来了这张单的成交。会出现什么问题？正确做法是什么？
 
    <details><summary>参考答案</summary>
 

@@ -13,6 +13,8 @@ description: DataEngine 在数据客户端和其余组件之间做什么：订�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。数据引擎在 `crates/data/src/engine/`：`mod.rs`（结构、命令执行、响应处理）、`dispatch.rs`（行情处理）、`registry.rs`（客户端注册与路由）、`book.rs`（订单簿）、`bar.rs`（K 线聚合接线，第 11 章）、`requests.rs`、`synthetic.rs`、`futures.rs`、`option_chain.rs`；客户端适配器和订阅计数在 `crates/data/src/client.rs`、`subscription.rs`。
 
 **对应官方文档：** [Data](https://nautilustrader.io/docs/latest/concepts/data/) · [Architecture](https://nautilustrader.io/docs/latest/concepts/architecture/)（Data flow 一节）
+
+**前置：** [第 15 章 · MessageBus：端点、主题与类型化路由](./message-bus.md)、[第 16 章 · Cache：状态、索引与持久化接口](./cache.md)。
 :::
 
 数据引擎是第 4、11 章反复出场的“幕后角色”：K 线聚合器是它建的，合成品种的价格是它算的，订单簿是它维护的，历史请求是它分派的。`engine/mod.rs` 的模块注释给它的定位是“整个数据栈的中心”：一边是若干个数据客户端（适配器），一边是平台的其余部分，它用一个扇入扇出的模式执行数据命令、处理数据响应和行情对象。
@@ -152,7 +154,15 @@ pub(super) fn handle_quote(&self, quote: QuoteTick) {
 
 ## 检查理解
 
-1. 策略 A 订阅了 `ETHUSDT.BINANCE-1-MINUTE-LAST-INTERNAL`，策略 B 订阅了 ETHUSDT 的成交。适配器会收到几次成交订阅？A 退订 K 线以后，B 还能收到成交吗？
+1. 两个策略共享同一客户端的同一报价订阅。第一个策略退出后，是否立即向上游退订？
+
+   <details><summary>参考答案</summary>
+
+   不会。还有一个持有者，最后一个持有者离开时才需要向上游退订。
+
+   </details>
+
+2. 策略 A 订阅了 `ETHUSDT.BINANCE-1-MINUTE-LAST-INTERNAL`，策略 B 订阅了 ETHUSDT 的成交。适配器会收到几次成交订阅？A 退订 K 线以后，B 还能收到成交吗？
 
    <details><summary>参考答案</summary>
 
@@ -160,7 +170,7 @@ pub(super) fn handle_quote(&self, quote: QuoteTick) {
 
    </details>
 
-2. 实盘里富途数据客户端注册时没有给任何交易所路由，也没注册成默认客户端。策略 `subscribe_quotes(InstrumentId::from("00700.XHKG"))` 会怎样？
+3. 实盘里富途数据客户端注册时没有给任何交易所路由，也没注册成默认客户端。策略 `subscribe_quotes(InstrumentId::from("00700.XHKG"))` 会怎样？
 
    <details><summary>参考答案</summary>
 
@@ -168,7 +178,7 @@ pub(super) fn handle_quote(&self, quote: QuoteTick) {
 
    </details>
 
-3. 策略在 `on_quote` 里调用 `cache.quote(&instrument_id)`，拿到的是触发这次回调的报价，还是上一条？为什么？
+4. 策略在 `on_quote` 里调用 `cache.quote(&instrument_id)`，拿到的是触发这次回调的报价，还是上一条？为什么？
 
    <details><summary>参考答案</summary>
 

@@ -13,6 +13,8 @@ description: 从 Python 运行实盘节点：用 LiveNode.builder 加官方适�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。Python 版节点在 `crates/live/src/python/node.rs`（构建器、`run`、`run_async`、内置组件的注册表），运行时的桥接在 `crates/live/src/python/runtime.rs`。
 
 **对应官方文档：** [Live Trading](https://nautilustrader.io/docs/latest/concepts/live/)（Live node lifecycle、Hosted event loops 两节） · [Python](https://nautilustrader.io/docs/latest/concepts/python/)（Async execution 一节）
+
+**前置：** [第 30 章 · LiveNode 与 AsyncRunner：核心线程上的事件循环](./live-node.md)、[第 39 章 · Python 策略：Rust 策略框架的绑定](./python-strategy.md)。
 :::
 
 第 30 章从 Rust 讲了实盘节点：核心线程上的事件循环、启动和停止的顺序。第 29 章讲了 Python 节点的线程：`run()` 先释放 GIL，再在调用它的线程上驱动节点。这一章看 Python 用户直接面对的部分：节点怎样组装，两种运行方式的区别，以及几条只有在 Python 里才会遇到的生命周期规则。
@@ -165,7 +167,15 @@ Python 里的实盘节点用构建器组装：官方适配器以 Rust 工厂和�
 
 ## 检查理解
 
-1. 一个 Python 脚本用 `node.run()` 运行节点，部署在 systemd 下。`systemctl stop` 发送 `SIGTERM`，策略需要在退出前撤掉所有挂单。应该把撤单写在哪里？会被执行吗？
+1. 宿主已经运行 asyncio 事件循环，需要在其中等待节点结束。应选 `run()` 还是 `run_async()`？
+
+   <details><summary>参考答案</summary>
+
+   使用 `await node.run_async()`，让节点使用已有的事件循环。
+
+   </details>
+
+2. 一个 Python 脚本用 `node.run()` 运行节点，部署在 systemd 下。`systemctl stop` 发送 `SIGTERM`，策略需要在退出前撤掉所有挂单。应该把撤单写在哪里？会被执行吗？
 
    <details><summary>参考答案</summary>
 
@@ -173,7 +183,7 @@ Python 里的实盘节点用构建器组装：官方适配器以 Rust 工厂和�
 
    </details>
 
-2. 你用 FastAPI 托管节点，在一个 HTTP 接口里写了 `return node.portfolio.net_position(...)`。为什么会报错？怎样改？
+3. 你用 FastAPI 托管节点，在一个 HTTP 接口里写了 `return node.portfolio.net_position(...)`。为什么会报错？怎样改？
 
    <details><summary>参考答案</summary>
 
@@ -181,7 +191,7 @@ Python 里的实盘节点用构建器组装：官方适配器以 Rust 工厂和�
 
    </details>
 
-3. 一个 Jupyter 笔记本里，你运行了一个节点，停下后修改配置，再执行 `node = build_node(new_config)`，报错说节点已经存在。为什么？怎样改？
+4. 一个 Jupyter 笔记本里，你运行了一个节点，停下后修改配置，再执行 `node = build_node(new_config)`，报错说节点已经存在。为什么？怎样改？
 
    <details><summary>参考答案</summary>
 

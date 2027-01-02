@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { concepts } from '../docs/.vitepress/theme/learning/concepts.ts'
+import { allConcepts } from '../docs/.vitepress/theme/learning/tracks.ts'
 import { conceptLevels } from '../docs/.vitepress/theme/learning/graph.ts'
 import { learningEntries, buildLearningData, validateConceptLinks, validatePrerequisiteCycles } from './build-learning-data.mjs'
 
@@ -52,7 +53,7 @@ test('preset tutor grounds each concept in its reviewed sections before lexical 
   const dir = new URL('../docs/public/reader-rag/', import.meta.url)
   const read = name => JSON.parse(readFileSync(new URL(name + '.json',dir),'utf8'))
   const manifest = read('manifest')
-  for (const c of concepts) {
+  for (const c of allConcepts) {
     const query = {question:'请指导我学习' + c.name, quote:c.summary,path:'/',lessons:c.lessons.map(l=>l.url)}
     const chapters = candidates(manifest,query).map(e=>({...read(e.hash),hash:e.hash}))
     const ids = lessonSources(chapters,query)

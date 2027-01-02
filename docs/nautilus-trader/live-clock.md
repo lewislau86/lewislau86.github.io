@@ -13,6 +13,8 @@ description: 实盘的“现在”从哪里来、AtomicTime 怎样用比较交�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。实盘时钟在 `crates/common/src/live/clock.rs`，实时计时器在 `crates/common/src/live/timer.rs`，计时器间隔类型在 `crates/common/src/timer.rs`，原子时钟在 `crates/core/src/time.rs`，时间事件的派发在 `crates/live/src/runner.rs`。
 
 **对应官方文档：** [Live Trading](https://nautilustrader.io/docs/latest/concepts/live/) · [Architecture](https://nautilustrader.io/docs/latest/concepts/architecture/)
+
+**前置：** [第 17 章 · Clock 与计时器：时间从哪里来](./clock.md)、[第 29 章 · 全局 Tokio 运行时](./tokio-runtime.md)。
 :::
 
 第 17 章讲了 `Clock` 这个 trait 和回测用的 `VirtualClock`，最后一节简单提到实盘用 `LiveClock`，计时器由 Tokio 调度。这一章把实盘这一侧展开。
@@ -214,7 +216,15 @@ F. cancel after one fire: dispatched 1 queued event(s), 0 afterwards
 
 ## 检查理解
 
-1. 两个工作线程在同一纳秒里都调用了 `get_time_ns()`，系统时间都是 T。它们分别得到什么？
+1. 连续两次读取同一个严格单调时钟，系统时间没有前进。第二次读数能与第一次相等吗？
+
+   <details><summary>参考答案</summary>
+
+   不能。严格单调的实现会让新读数至少比上一次大 1 纳秒。
+
+   </details>
+
+2. 两个工作线程在同一纳秒里都调用了 `get_time_ns()`，系统时间都是 T。它们分别得到什么？
 
    <details><summary>参考答案</summary>
 
@@ -222,7 +232,7 @@ F. cancel after one fire: dispatched 1 queued event(s), 0 afterwards
 
    </details>
 
-2. 一个每秒触发一次的固定间隔计时器，回调里做了一次耗时 5 秒的同步计算。之后会发生什么？
+3. 一个每秒触发一次的固定间隔计时器，回调里做了一次耗时 5 秒的同步计算。之后会发生什么？
 
    <details><summary>参考答案</summary>
 
@@ -230,7 +240,7 @@ F. cancel after one fire: dispatched 1 queued event(s), 0 afterwards
 
    </details>
 
-3. 策略在 09:59:55 设了一个 10:00:00 的提醒，然后在 09:59:58 又用同样的名字设了一个 10:00:05 的提醒。10:00:00 会触发吗？
+4. 策略在 09:59:55 设了一个 10:00:00 的提醒，然后在 09:59:58 又用同样的名字设了一个 10:00:05 的提醒。10:00:00 会触发吗？
 
    <details><summary>参考答案</summary>
 

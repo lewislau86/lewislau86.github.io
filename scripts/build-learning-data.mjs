@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { concepts } from '../docs/.vitepress/theme/learning/concepts.ts'
+import { allConcepts as concepts } from '../docs/.vitepress/theme/learning/tracks.ts'
 import { conceptLevels } from '../docs/.vitepress/theme/learning/graph.ts'
 
 const root = fileURLToPath(new URL('../', import.meta.url))

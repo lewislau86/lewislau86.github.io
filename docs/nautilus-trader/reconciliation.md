@@ -13,6 +13,8 @@ description: 为什么实盘需要对账；谁负责什么：LiveNode、Executio
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。执行管理器在 `crates/live/src/execution/manager.rs`，对账的共享类型和决策在 `execution/reconciliation.rs`，节点侧的周期任务在 `crates/live/src/node/reconciliation.rs`，配置在 `crates/live/src/node/config.rs`（`LiveExecEngineConfig`），报告到事件的转换在 `crates/execution/src/reconciliation/`。
 
 **对应官方文档：** [Execution Reconciliation](https://nautilustrader.io/docs/latest/concepts/execution/reconciliation/) · [Execution Policies](https://nautilustrader.io/docs/latest/concepts/execution/policies/)
+
+**前置：** [第 20 章 · ExecutionEngine：路由命令、处理订单事件与成交](./execution-engine.md)、[第 30 章 · LiveNode 与 AsyncRunner：核心线程上的事件循环](./live-node.md)。
 :::
 
 回测里，本地状态就是全部真相：模拟交易所和执行引擎在同一个进程里，不会丢消息。实盘不一样：节点可能在挂单期间崩溃重启，WebSocket 可能在一笔成交推送到一半时断开（第 33 章），下单请求可能超时而交易所其实已经收到，用户也可能在交易所的网页上手动下单。这些都会让本地缓存里的订单和仓位，和交易所的真实状态不一致。**对账**就是定期拿交易所的报告和本地状态比对、补齐差异的过程。
@@ -220,7 +222,15 @@ run() -> Ok
 
 ## 检查理解
 
-1. 一个节点没有数据库后端，重启后缓存是空的。交易所上有一个多 2 ETH 的仓位和一张挂着的止盈卖单。策略没有设置 `external_order_instrument_ids`。启动后会是什么状态？
+1. 本地还有多仓，交易所这次没有返回该品种的仓位报告。仅凭缺少报告能判定已平仓吗？
+
+   <details><summary>参考答案</summary>
+
+   不能。报告可能不完整，需要先确认覆盖范围和场所的空仓语义。
+
+   </details>
+
+2. 一个节点没有数据库后端，重启后缓存是空的。交易所上有一个多 2 ETH 的仓位和一张挂着的止盈卖单。策略没有设置 `external_order_instrument_ids`。启动后会是什么状态？
 
    <details><summary>参考答案</summary>
 
@@ -228,7 +238,7 @@ run() -> Ok
 
    </details>
 
-2. 默认配置下，策略在 10:00:00 提交了一张单，交易所一直没有任何回音。之后会发生什么？如果把策略改成 `ResolveLocally` 呢？
+3. 默认配置下，策略在 10:00:00 提交了一张单，交易所一直没有任何回音。之后会发生什么？如果把策略改成 `ResolveLocally` 呢？
 
    <details><summary>参考答案</summary>
 
@@ -236,7 +246,7 @@ run() -> Ok
 
    </details>
 
-3. 为什么默认的“只看未结订单”模式下，“本地有、交易所未结列表里没有”不会直接把订单判为不存在？
+4. 为什么默认的“只看未结订单”模式下，“本地有、交易所未结列表里没有”不会直接把订单判为不存在？
 
    <details><summary>参考答案</summary>
 

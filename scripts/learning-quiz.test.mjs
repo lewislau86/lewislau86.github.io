@@ -23,7 +23,7 @@ const attempt = (level, extra = {}) => ({
   hinted: false,
   ...extra,
 })
-test('all ten concepts have five levels, objective retries and explicit open rubrics', () => {
+test('all reviewed concepts have five levels, objective retries and explicit open rubrics', () => {
   for (const id of m.CONCEPT_IDS)
     for (let l = 1; l <= 5; l++) {
       const x = q.questionFor(id, l)
@@ -109,7 +109,7 @@ test('adaptive entry reviews objective evidence and alternates content from hist
   assert.equal(m.practiceStart(p, id, true).level, 2)
 })
 test('hints do not reveal worked answers and prerequisite recommendations match graph', async () => {
-  const { concepts } = await load('concepts.ts')
+  const { allConcepts: concepts } = await load('tracks.ts')
   for (const question of q.questions) {
     const prerequisites = concepts.find((c) => c.id === question.conceptId).prerequisites
     assert.equal(question.prerequisite, prerequisites[0] || question.conceptId)

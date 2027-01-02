@@ -13,6 +13,8 @@ description: 除了策略，Python 里还能写三种组件：只收数据的 Da
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。`DataActor` 的绑定在 `crates/common/src/python/actor.rs`，执行算法在 `crates/trading/src/python/algorithm.rs`，`Controller` 在 `crates/system/src/python/controller.rs`，注册在 `crates/system/src/python/registration.rs`，Python 自定义数据的装饰器在 `python/nautilus_trader/model/custom.py`。
 
 **对应官方文档：** [Python](https://nautilustrader.io/docs/latest/concepts/python/) · [Actors](https://nautilustrader.io/docs/latest/concepts/actors/) · [Execution](https://nautilustrader.io/docs/latest/concepts/execution/)（Execution algorithms 一节） · [Custom Data](https://nautilustrader.io/docs/latest/concepts/custom_data/)
+
+**前置：** [第 13 章 · Actor、执行算法与配置](./actors-and-config.md)、[第 39 章 · Python 策略：Rust 策略框架的绑定](./python-strategy.md)。
 :::
 
 第 13 章从 Rust 的角度讲过三种组件：只收数据、不下单的 Actor，拆单的执行算法，以及它们共用的配置和日志。第 39 章讲了 Python 策略的包装方式。这一章把两者合起来，看另外三种 Python 组件：它们是第 39 章那套包装在不同组件上的复用，但各有几处不一样的规则，其中有几条只有跑一遍才会发现。
@@ -225,7 +227,15 @@ Linux（aarch64，4 核）上的 Python 3.14，nautilus_trader 2.0 的扩展模�
 
 ## 检查理解
 
-1. 一个 Actor 在 `on_start` 里 `publish_signal("regime", "risk_off")`，一个策略在 `on_start` 里订阅了 `regime`。策略能收到这个信号吗？要让它收到，可以怎么改？
+1. Python Actor 发布信号，另一个组件稍后才订阅。消息总线会自动补发之前的信号吗？
+
+   <details><summary>参考答案</summary>
+
+   不会。要接收这条信号，需要先建立订阅，再发布。
+
+   </details>
+
+2. 一个 Actor 在 `on_start` 里 `publish_signal("regime", "risk_off")`，一个策略在 `on_start` 里订阅了 `regime`。策略能收到这个信号吗？要让它收到，可以怎么改？
 
    <details><summary>参考答案</summary>
 
@@ -233,7 +243,7 @@ Linux（aarch64，4 核）上的 Python 3.14，nautilus_trader 2.0 的扩展模�
 
    </details>
 
-2. 你用信号传一个浮点数阈值 `0.25`，接收方写 `if signal.value > 0.2:`。会发生什么？
+3. 你用信号传一个浮点数阈值 `0.25`，接收方写 `if signal.value > 0.2:`。会发生什么？
 
    <details><summary>参考答案</summary>
 
@@ -241,7 +251,7 @@ Linux（aarch64，4 核）上的 Python 3.14，nautilus_trader 2.0 的扩展模�
 
    </details>
 
-3. 一个 Python 执行算法在 `on_order` 里先 `spawn_market(order, qty)` 两次，然后根据 `order.quantity` 计算最后一份的大小再派生第三张子单。为什么结果会超出主单的数量？
+4. 一个 Python 执行算法在 `on_order` 里先 `spawn_market(order, qty)` 两次，然后根据 `order.quantity` 计算最后一份的大小再派生第三张子单。为什么结果会超出主单的数量？
 
    <details><summary>参考答案</summary>
 

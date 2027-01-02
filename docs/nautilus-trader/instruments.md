@@ -13,6 +13,8 @@ description: NautilusTrader 的品种定义了什么：InstrumentAny 的 18 种�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。品种在 `crates/model/src/instruments/`，价位表在同目录的 `tick_scheme.rs`，合成品种的计算在 `crates/data/src/engine/synthetic.rs`，连续期货在 `crates/data/src/engine/futures.rs`，下单前的检查在 `crates/risk/src/engine/mod.rs`。
 
 **对应官方文档：** [Instruments](https://nautilustrader.io/docs/latest/concepts/instruments/) · [Synthetics](https://nautilustrader.io/docs/latest/concepts/synthetics/) · [Continuous Futures](https://nautilustrader.io/docs/latest/concepts/continuous_futures/)
+
+**前置：** [第 2 章 · 数值类型、标识符与时间戳](./value-types.md)。
 :::
 
 上一章的 `Price` 和 `Quantity` 只知道自己有几位小数，不知道在某个交易所里什么样的价格是合法的。这件事由品种决定：ETHUSDT 在币安现货的价格精确到 0.01、数量精确到 0.00001，最小下单金额 10 USDT；腾讯控股在港交所每手 100 股，价位随股价分段变化。品种定义写错了，后果不是报错，而是悄悄地按错误的精度截断价格、用错误的币种算名义金额，或者让回测接受实盘会拒绝的价格（官方文档在 Symbology 一节专门用红框警告过这一点）。
@@ -219,7 +221,15 @@ params = {
 
 ## 检查理解
 
-1. ETHUSDT 的定义里 `min_notional = 10 USDT`。策略在价格 423.76 时下了一个 0.02 ETH 的限价买单，会被哪里拒绝？
+1. 最小变动价位为 0.05。价格 10.03 虽然只有两位小数，是否落在合法价位上？
+
+   <details><summary>参考答案</summary>
+
+   没有。把单位换成分，1003 除以 5 有余数。小数位数正确仍可能没有对齐价位。
+
+   </details>
+
+2. ETHUSDT 的定义里 `min_notional = 10 USDT`。策略在价格 423.76 时下了一个 0.02 ETH 的限价买单，会被哪里拒绝？
 
    <details><summary>参考答案</summary>
 
@@ -227,7 +237,7 @@ params = {
 
    </details>
 
-2. 一个期权的 `price_increment` 是 `0.05`、精度 2。策略对 `1.03` 分别调用 `make_price`、`next_bid_price(1.03, 0)`、`next_ask_price(1.03, 0)`，各得到什么？
+3. 一个期权的 `price_increment` 是 `0.05`、精度 2。策略对 `1.03` 分别调用 `make_price`、`next_bid_price(1.03, 0)`、`next_ask_price(1.03, 0)`，各得到什么？
 
    <details><summary>参考答案</summary>
 
@@ -235,7 +245,7 @@ params = {
 
    </details>
 
-3. 合成品种 `BTC-ETH:BINANCE.SYNTH` 的公式是 `BTCUSDT.BINANCE - ETHUSDT.BINANCE`。启动后先收到了 100 条 ETHUSDT 报价，还没有任何 BTCUSDT 报价，合成品种发布了几条报价？
+4. 合成品种 `BTC-ETH:BINANCE.SYNTH` 的公式是 `BTCUSDT.BINANCE - ETHUSDT.BINANCE`。启动后先收到了 100 条 ETHUSDT 报价，还没有任何 BTCUSDT 报价，合成品种发布了几条报价？
 
    <details><summary>参考答案</summary>
 

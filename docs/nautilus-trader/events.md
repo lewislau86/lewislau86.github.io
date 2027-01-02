@@ -13,6 +13,8 @@ description: NautilusTrader 的四类事件（订单、仓位、账户、时间�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。事件类型在 `crates/model/src/events/`，时间事件在 `crates/common/src/timer.rs`，主题名在 `crates/common/src/msgbus/switchboard.rs`，事件存储在 `crates/event_store/`，内核接入在 `crates/system/src/event_store.rs`。
 
 **对应官方文档：** [Events](https://nautilustrader.io/docs/latest/concepts/events/) · [Event Sourcing](https://nautilustrader.io/docs/latest/concepts/event_sourcing/)
+
+**前置：** [第 5 章 · 订单：类型、有效期、状态机与条件单](./orders.md)、[第 6 章 · 成交、仓位与盈亏](./positions.md)。
 :::
 
 第 5～7 章分别讲了订单、仓位、账户，每一章都在说“它随事件变化”。这一章把事件本身放到台前：一共有哪些事件，一笔成交之后它们按什么顺序出现，以及 NautilusTrader 怎样把这些事件记下来，在需要时重建状态。第 10 章讲的是事件怎样送到策略的回调，这里讲事件是什么、从哪里来、到哪里去。
@@ -174,7 +176,15 @@ NautilusTrader 的状态变化都表现为四类事件：19 种订单事件、4 
 
 ## 检查理解
 
-1. 主线例子里，如果平仓单一次成交 1.6 ETH（原仓位多 1），会发布哪些仓位事件？
+1. 一张已接受的订单刚刚成交。要重建它的累计成交量，应读取 `OrderAccepted` 还是 `OrderFilled`？
+
+   <details><summary>参考答案</summary>
+
+   读取 `OrderFilled`。接受事件表示订单获接受，实际成交量来自成交事件。
+
+   </details>
+
+2. NETTING 下原仓位多 1 ETH，一次卖出成交 1.6 ETH。按顺序会发布哪些仓位事件？
 
    <details><summary>参考答案</summary>
 
@@ -182,7 +192,7 @@ NautilusTrader 的状态变化都表现为四类事件：19 种订单事件、4 
 
    </details>
 
-2. 事件存储的写入线程因为磁盘满而提交失败。交易会怎样？下次启动时这个运行文件会被怎样处理？
+3. 事件存储的写入线程因为磁盘满而提交失败。交易会怎样？下次启动时这个运行文件会被怎样处理？
 
    <details><summary>参考答案</summary>
 
@@ -190,7 +200,7 @@ NautilusTrader 的状态变化都表现为四类事件：19 种订单事件、4 
 
    </details>
 
-3. 为什么事件存储要对抓到的消息去重？去重的依据是什么？
+4. 为什么事件存储要对抓到的消息去重？去重的依据是什么？
 
    <details><summary>参考答案</summary>
 

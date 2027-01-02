@@ -13,6 +13,8 @@ description: NautilusTrader v2 的 Python 策略是什么：nautilus_trader.trad
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。Python 策略的绑定在 `crates/trading/src/python/strategy.rs`，注册在 `crates/system/src/python/registration.rs`，Python 对象的强引用表在 `crates/common/src/python/wrappers.rs`，回测引擎的 `add_strategy` 在 `crates/backtest/src/python/engine.rs`，Python 包 `python/nautilus_trader/trading/__init__.py` 只是 `_libnautilus.trading` 的转出。
 
 **对应官方文档：** [Python](https://nautilustrader.io/docs/latest/concepts/python/) · [Strategies](https://nautilustrader.io/docs/latest/concepts/strategies/)
+
+**前置：** [第 9 章 · Rust 策略的框架与运行机制](./rust-strategy.md)、[第 10 章 · 回调：一条消息怎样变成 on_xxx](./callbacks.md)。
 :::
 
 第七部分讲 Python 层。第 0 章第 4 节从整体上讲过 PyO3 绑定：Python 包里的类绝大多数就是 Rust 结构体本身。这一章只看最常用的一个：策略。v1 的 Python 策略是 Cython 写的，v2 里它变成了第 9 章那套 Rust 策略框架的一个 Python 外壳。你写的 `on_bar` 是 Python 函数，但订阅、指标更新、下单、风控、缓存，全部仍然在 Rust 里。
@@ -300,7 +302,15 @@ v2 的 Python 策略是第 9 章 Rust 策略框架的一个绑定：`Strategy` �
 
 ## 检查理解
 
-1. 一个 Python 策略订阅了 BTCUSDT 的逐笔成交，但只覆盖了 `on_bar`，`on_trade` 没写。每笔成交会进入 Python 吗？为什么？
+1. 本书 v2 的 Python 策略想接收逐笔成交，应该实现 `on_trade` 还是 `on_trade_tick`？
+
+   <details><summary>参考答案</summary>
+
+   实现 `on_trade`。旧回调名 `on_trade_tick` 不会收到 v2 的逐笔成交。
+
+   </details>
+
+2. 一个 Python 策略订阅了 BTCUSDT 的逐笔成交，但只覆盖了 `on_bar`，`on_trade` 没写。每笔成交会进入 Python 吗？为什么？
 
    <details><summary>参考答案</summary>
 
@@ -308,7 +318,7 @@ v2 的 Python 策略是第 9 章 Rust 策略框架的一个绑定：`Strategy` �
 
    </details>
 
-2. 策略在 `on_bar` 里提交了一张限价单并把 `order` 存在 `self.pending` 里，几秒后在另一个 `on_bar` 里判断 `self.pending.status == OrderStatus.ACCEPTED`。这个判断会成立吗？应该怎样写？
+3. 策略在 `on_bar` 里提交了一张限价单并把 `order` 存在 `self.pending` 里，几秒后在另一个 `on_bar` 里判断 `self.pending.status == OrderStatus.ACCEPTED`。这个判断会成立吗？应该怎样写？
 
    <details><summary>参考答案</summary>
 
@@ -316,7 +326,7 @@ v2 的 Python 策略是第 9 章 Rust 策略框架的一个绑定：`Strategy` �
 
    </details>
 
-3. 实盘节点运行时，你在策略的 `on_start` 里起了一个 Python 线程定期做模型推理。这个线程能跑起来吗？推理结果应该怎样交回策略？
+4. 实盘节点运行时，你在策略的 `on_start` 里起了一个 Python 线程定期做模型推理。这个线程能跑起来吗？推理结果应该怎样交回策略？
 
    <details><summary>参考答案</summary>
 

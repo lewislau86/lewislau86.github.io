@@ -1,0 +1,470 @@
+.ql {
+  --curve: var(--vp-c-brand-1);
+  --rise: #b84b37;
+  --fall: #138263;
+  --ref-line: #bb7418;
+  --violet: #7c59c2;
+  max-width: 1210px;
+  margin: 0 auto;
+  padding: 20px 32px 80px;
+  color: var(--vp-c-text-1);
+  font-size: 14px;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+.dark .ql {
+  --rise: #ff907d;
+  --fall: #54dcb2;
+  --ref-line: #efb66a;
+  --violet: #baa2fa;
+}
+.ql .rise {
+  color: var(--rise);
+}
+.ql .fall {
+  color: var(--fall);
+}
+.ql :is(a, .ql-text) {
+  color: var(--vp-c-brand-1);
+  font-weight: 550;
+  cursor: pointer;
+}
+.ql :is(a, .ql-text):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ql :is(h1, h2, b, strong) {
+  font-weight: 650;
+}
+.ql h1 {
+  font-size: clamp(27px, 3.5vw, 36px);
+  letter-spacing: -0.04em;
+  line-height: 1.35;
+  margin-top: 6px;
+}
+.ql h2 {
+  font-size: 17px;
+  margin: 22px 0 12px;
+}
+.ql small,
+.ql p,
+.ql-intro,
+.ql summary,
+.ql-row > span,
+.ql-legend,
+.ql-detail span,
+.ql-compare,
+.ql-kpi span {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+.ql p {
+  margin: 8px 0;
+}
+.ql summary {
+  cursor: pointer;
+}
+.ql .ql-warn {
+  color: var(--vp-c-danger-1);
+}
+.ql-head,
+.ql-row,
+.ql-field,
+.ql-detail > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ql-head {
+  margin: 0 0 22px;
+  align-items: flex-end;
+}
+.ql-intro {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+}
+.ql-intro b {
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+}
+.ql-work {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.ql-box {
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 15px;
+  min-width: 0;
+  padding: 18px 20px;
+}
+.ql-box h2 {
+  margin: 0;
+}
+.ql-box h2 small {
+  margin-left: 8px;
+  font-weight: 400;
+}
+.ql .controls {
+  background: var(--vp-c-bg-soft);
+  padding: 20px;
+}
+.ql-inline,
+.ql-datasets,
+.ql-switch,
+.ql-legend,
+.ql-scrub {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ql-inline {
+  gap: 12px;
+}
+.ql-inline,
+.ql details,
+.ql-datasets {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.ql .file {
+  position: relative;
+  overflow: hidden;
+}
+.ql .file:focus-within {
+  outline: 2px solid var(--curve);
+}
+.ql .file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.ql .controls form {
+  border-top: 1px solid var(--vp-c-divider);
+  margin-top: 17px;
+  padding-top: 16px;
+}
+.ql-datasets button,
+.ql-secondary,
+.ql-inline button:not(.ql-text),
+.ql-scrub button,
+.ql-field select,
+.ql-field span {
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.ql-datasets {
+  gap: 5px;
+}
+.ql-datasets button {
+  padding: 6px 9px;
+}
+.ql button {
+  line-height: 1.55;
+}
+.ql button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.ql button:not(:disabled):hover {
+  color: var(--curve);
+  border-color: var(--curve);
+}
+.ql button[aria-pressed='true'] {
+  color: var(--curve);
+  background: var(--vp-c-brand-soft);
+  border-color: var(--curve);
+  font-weight: 600;
+}
+.ql .ql-inline .ql-primary {
+  flex: 1;
+  background: var(--vp-button-brand-bg);
+  border: none;
+  color: var(--vp-button-brand-text);
+  padding: 10px 16px;
+  font-weight: 600;
+}
+.ql .ql-inline .ql-primary:hover {
+  background: var(--vp-button-brand-hover-bg);
+  color: var(--vp-button-brand-text);
+}
+.ql-field {
+  margin: 12px 0;
+  font-size: 14px;
+}
+.ql-field select,
+.ql-field span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 117px;
+  line-height: 1.5;
+}
+.ql-field select {
+  appearance: auto;
+  cursor: pointer;
+}
+.ql-field option {
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+}
+.ql-field span {
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  justify-content: space-between;
+}
+.ql-field input {
+  font-size: 15px;
+  width: 70px;
+  line-height: 1.5;
+  color: var(--vp-c-text-1);
+}
+.ql-field span:focus-within {
+  border-color: var(--curve);
+}
+.ql-kpi,
+.ql-guides {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.ql-kpi .ql-box {
+  padding: 14px 15px;
+}
+.ql-kpi small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.ql-kpi strong {
+  display: block;
+  font-size: clamp(18px, 2vw, 25px);
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+.ql-switch {
+  gap: 3px;
+  background: var(--vp-c-bg-soft);
+  border-radius: 10px;
+  padding: 3px;
+}
+.ql-switch button {
+  padding: 5px 15px;
+  border-radius: 8px;
+}
+.ql-secondary {
+  font-size: 13px;
+}
+.ql-legend {
+  margin: 14px 0 4px;
+  gap: 3px 16px;
+}
+.ql-legend i {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 7px;
+  width: 15px;
+  border-top: 2px solid var(--curve);
+}
+.ql-legend i.ref-line {
+  border-color: var(--ref-line);
+}
+.ql-legend i.lower {
+  border-color: var(--violet);
+}
+.ql-scrub {
+  margin: 0 0 10px;
+}
+.ql-scrub button {
+  font-size: 20px;
+  padding: 0 12px;
+}
+.ql-scrub input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--curve);
+  cursor: pointer;
+}
+.ql-detail {
+  background: var(--vp-c-bg-soft);
+  padding: 11px 14px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.ql-detail > div {
+  gap: 0 6px;
+}
+.ql-detail .ql-trace {
+  color: var(--curve);
+}
+.ql-compare {
+  margin: 12px 0 4px;
+}
+.ql-compare b {
+  color: var(--vp-c-text-1);
+}
+.ql-orders {
+  margin: 18px 0;
+}
+.ql-table {
+  overflow: auto;
+}
+.ql table {
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+  margin-top: 12px;
+  border-collapse: collapse;
+}
+.ql :is(td, th) {
+  text-align: right;
+  padding: 8px 12px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+.ql :is(td, th):first-child,
+.ql :is(td, th):last-child {
+  text-align: left;
+  padding-left: 6px;
+}
+.ql th {
+  font-weight: 500;
+  color: var(--vp-c-text-2);
+}
+.ql tbody tr {
+  cursor: pointer;
+}
+.ql tbody tr:hover,
+.ql .picked {
+  background: var(--vp-c-brand-soft);
+}
+.ql-pager {
+  justify-content: flex-end;
+}
+.ql-guides {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ql-guides article {
+  display: flex;
+  flex-direction: column;
+}
+.ql-guides a {
+  margin-top: auto;
+  font-size: 13px;
+}
+.ql-notes {
+  border-top: 1px solid var(--vp-c-divider);
+  margin-top: 22px;
+}
+.ql-notes code {
+  display: block;
+  padding: 12px;
+  background: var(--vp-c-bg-soft);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+@media (max-width: 1020px) {
+  .ql {
+    padding: 14px 20px 60px;
+  }
+  .ql-work {
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .ql-box,
+  .ql .controls {
+    padding: 14px;
+  }
+  .ql-kpi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .ql-kpi .ql-box {
+    padding: 8px 12px;
+  }
+  .ql-kpi strong {
+    font-size: 20px;
+  }
+  .ql-field span,
+  .ql-field select {
+    width: 106px;
+  }
+}
+@media (max-width: 760px) {
+  .ql-work,
+  .ql-guides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ql-intro {
+    text-align: left;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    align-items: baseline;
+  }
+  .ql-head {
+    margin-bottom: 14px;
+  }
+  .ql .controls form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .ql form :is(h2, p, .ql-inline) {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .ql-field {
+    display: block;
+    font-size: 13px;
+    margin: 0;
+  }
+  .ql-field :is(span, select) {
+    width: 100%;
+    margin-top: 3px;
+    font-size: 14px;
+  }
+  .ql-field input {
+    font-size: 16px;
+    width: 75%;
+  }
+  .ql-field select {
+    height: 38px;
+  }
+  .ql-switch button {
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+  .ql-secondary {
+    padding: 6px 8px;
+  }
+  .ql .ql-row {
+    gap: 5px;
+  }
+}
+@media (max-width: 440px) {
+  .ql {
+    padding: 14px 12px 50px;
+  }
+  .ql-box {
+    padding: 12px;
+  }
+  .ql .controls {
+    padding: 14px;
+  }
+  .ql .ql-legend {
+    font-size: 12px;
+  }
+}

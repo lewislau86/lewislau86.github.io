@@ -13,11 +13,17 @@ description: 回测结束后 BacktestResult 里有什么；Portfolio 的统计�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。分析器和统计在 `crates/analysis/src/`（`analyzer.rs`、`statistic.rs`、`statistics/`），回测结果在 `crates/backtest/src/result.rs` 和 `engine.rs`（`get_result`、`log_post_run`），仓位收益在 `crates/model/src/position.rs`，报表和业绩报告在 `python/nautilus_trader/analysis/`（`reporter.py`、`tearsheet.py`）。
 
 **对应官方文档：** [Reports](https://nautilustrader.io/docs/latest/concepts/reports/) · [Portfolio](https://nautilustrader.io/docs/latest/concepts/portfolio/)（Portfolio statistics、Returns 两节） · [Visualization](https://nautilustrader.io/docs/latest/concepts/visualization/)
+
+**前置：** [第 22 章 · Portfolio：净头寸、盈亏与账户状态](./portfolio.md)、[第 24 章 · BacktestEngine 与 BacktestNode](./backtest-engine.md)。
 :::
 
 第 24 章的回测跑完后，`get_result()` 返回一个 `BacktestResult`，日志里还会打印一段“PORTFOLIO PERFORMANCE”。这一章看这些数字是怎样算出来的，以及怎样把它们变成表格和图。
 
 主线例子用两组小数字，方便手算：一个 10 万美元的账户先后平掉了四个仓位，已实现盈亏依次是 +120、-50、+80、-30 美元；另有三天的组合日收益 +1%、-0.5%、+0.2%。
+
+::: tip 动手验证
+在[量化实验室](./lab.md)固定双均线结果，再用通道突破跑一组。切换「权益」和「回撤」，找出权益距此前峰值跌幅最大的一天。它一定是权益最低的一天吗？
+:::
 
 ## 1. 跑完以后有什么 {#outputs}
 
@@ -171,7 +177,15 @@ create_tearsheet(engine=engine, output_path="backtest_results.html")
 
 ## 检查理解
 
-1. 一个只跑了一个交易日（UTC 同一天）的回测，平了 30 个仓位。夏普比率是多少？为什么？
+1. 已平仓交易中有 6 笔盈利、4 笔亏损，没有持平交易。胜率是多少？
+
+   <details><summary>参考答案</summary>
+
+   60%。盈利笔数除以已平仓总笔数，即 6 ÷ 10。
+
+   </details>
+
+2. 一个只跑了一个交易日（UTC 同一天）的回测，平了 30 个仓位。夏普比率是多少？为什么？
 
    <details><summary>参考答案</summary>
 
@@ -179,7 +193,7 @@ create_tearsheet(engine=engine, output_path="backtest_results.html")
 
    </details>
 
-2. 已实现盈亏是 +300、+300、-100、0。胜率、期望值、合计盈亏各是多少？
+3. 已实现盈亏是 +300、+300、-100、0。胜率、期望值、合计盈亏各是多少？
 
    <details><summary>参考答案</summary>
 
@@ -187,7 +201,7 @@ create_tearsheet(engine=engine, output_path="backtest_results.html")
 
    </details>
 
-3. 你想在回测结果里看到最大回撤和一个“按盈亏算的传统盈亏比”。应该怎样做？
+4. 你想在回测结果里看到最大回撤和一个“按盈亏算的传统盈亏比”。应该怎样做？
 
    <details><summary>参考答案</summary>
 

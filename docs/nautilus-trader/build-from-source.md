@@ -522,7 +522,15 @@ CARGO_BUILD_JOBS=2 make build-debug
 
 ## 检查理解
 
-1. 为什么 Rust 部分可以完全不装 Python，而 `make build-debug` 必须先 `make sync`？
+1. 只想编译并运行 Rust 的 `engine-ema-cross` 示例，需要先构建 Python 扩展吗？
+
+   <details><summary>参考答案</summary>
+
+   不需要。这个示例直接用 Cargo 构建，只有从 Python 调用 Rust 时才需要扩展模块。
+
+   </details>
+
+2. 为什么 Rust 部分可以完全不装 Python，而 `make build-debug` 必须先 `make sync`？
 
    <details><summary>参考答案</summary>
 
@@ -530,7 +538,7 @@ CARGO_BUILD_JOBS=2 make build-debug
 
    </details>
 
-2. 同样一份源码，`cargo run --example engine-ema-cross --features examples` 编出来的程序，和 Python 包里的 `Price` 精度一样吗？
+3. 同样一份源码，`cargo run --example engine-ema-cross --features examples` 编出来的程序，和 Python 包里的 `Price` 精度一样吗？
 
    <details><summary>参考答案</summary>
 
@@ -538,7 +546,7 @@ CARGO_BUILD_JOBS=2 make build-debug
 
    </details>
 
-3. `make build-debug` 里的 “debug” 和 `cargo build` 默认的 dev profile 是一回事吗？
+4. `make build-debug` 里的 “debug” 和 `cargo build` 默认的 dev profile 是一回事吗？
 
    <details><summary>参考答案</summary>
 

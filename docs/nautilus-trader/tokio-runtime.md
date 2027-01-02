@@ -13,6 +13,8 @@ description: 同步内核和异步 I/O 怎样分工；为什么全进程只有�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。运行时在 `crates/common/src/live/runtime.rs`，Python 退出钩子在 `crates/pyo3/src/lib.rs`，Python 节点的运行入口在 `crates/live/src/python/node.rs`，日志线程在 `crates/common/src/logging/logger.rs`，Tokio 用法检查在 `.pre-commit-hooks/check_tokio_usage.sh`，`LocalSet` 禁用规则在 `clippy.toml`。
 
 **对应官方文档：** [Rust 开发指南 · Async code](https://nautilustrader.io/docs/latest/developer_guide/rust/) · [Live Trading](https://nautilustrader.io/docs/latest/concepts/live/)
+
+**前置：** [第 1 章 · 运行全景](./architecture.md)、[第 14 章 · NautilusKernel：组装、启动与关闭](./kernel.md)。
 :::
 
 第四部分的回测是一个纯同步的循环：数据一条条播放，没有网络，没有等待。实盘不一样：行情从 WebSocket 推过来，下单要发 HTTP 请求，计时器要在真实时间到点。这些都是异步 I/O，NautilusTrader 用 Tokio 处理。第五部分讲实盘这一层，从最底下的 Tokio 运行时开始。
@@ -181,7 +183,15 @@ NautilusTrader 把代码分成同步内核和异步 I/O 两边，13 个核心 cr
 
 ## 检查理解
 
-1. 一台 4 核机器上跑一个 Python 实盘节点，没有设置任何环境变量。进程里大约有哪些线程？想把 Tokio 工作线程限制为 2 个，怎样做？
+1. 在 4 核机器上，启动前设置 `NAUTILUS_WORKER_THREADS=2`。首次创建默认全局运行时时会开几个工作线程？
+
+   <details><summary>参考答案</summary>
+
+   2 个。这个环境变量控制工作线程的数量，核心线程另计。
+
+   </details>
+
+2. 一台 4 核机器上跑一个 Python 实盘节点，没有设置任何环境变量。进程里大约有哪些线程？想把 Tokio 工作线程限制为 2 个，怎样做？
 
    <details><summary>参考答案</summary>
 
@@ -189,7 +199,7 @@ NautilusTrader 把代码分成同步内核和异步 I/O 两边，13 个核心 cr
 
    </details>
 
-2. 你在一个适配器的异步任务里，需要调用一个只有同步接口的函数，而那个函数内部又会 `get_runtime().block_on(...)`。会发生什么？怎样改？
+3. 你在一个适配器的异步任务里，需要调用一个只有同步接口的函数，而那个函数内部又会 `get_runtime().block_on(...)`。会发生什么？怎样改？
 
    <details><summary>参考答案</summary>
 
@@ -197,7 +207,7 @@ NautilusTrader 把代码分成同步内核和异步 I/O 两边，13 个核心 cr
 
    </details>
 
-3. 一个 Rust 程序用 `#[tokio::main]` 运行节点，同时在 `main` 里自己 `tokio::spawn` 了一个监控任务，监控任务里调用了适配器的 HTTP 客户端。这个进程里有几个 Tokio 运行时？监控任务和 HTTP 请求各在哪个运行时上？
+4. 一个 Rust 程序用 `#[tokio::main]` 运行节点，同时在 `main` 里自己 `tokio::spawn` 了一个监控任务，监控任务里调用了适配器的 HTTP 客户端。这个进程里有几个 Tokio 运行时？监控任务和 HTTP 请求各在哪个运行时上？
 
    <details><summary>参考答案</summary>
 

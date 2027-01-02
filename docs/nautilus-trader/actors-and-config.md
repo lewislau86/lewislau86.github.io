@@ -13,6 +13,8 @@ description: 策略之外的两种用户组件：只收数据、不下单的 Dat
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。Actor 在 `crates/common/src/actor/`（宏在 `crates/common/src/macros.rs`），信号在 `crates/common/src/signal.rs`，执行算法在 `crates/trading/src/algorithm/`，日志在 `crates/common/src/logging/`。
 
 **对应官方文档：** [Actors](https://nautilustrader.io/docs/latest/concepts/actors/) · [Execution](https://nautilustrader.io/docs/latest/concepts/execution/)（执行算法一节）· [Configuration](https://nautilustrader.io/docs/latest/concepts/configuration/) · [Logging](https://nautilustrader.io/docs/latest/concepts/logging/)
+
+**前置：** [第 9 章 · Rust 策略的框架与运行机制](./rust-strategy.md)、[第 10 章 · 回调：一条消息怎样变成 on_xxx](./callbacks.md)。
 :::
 
 第 9～12 章都围绕策略展开。但一个交易系统里不只有策略：有的组件只负责看行情、算信号（比如一个监控价差的模块），有的组件只负责把策略的大单拆小、慢慢执行。NautilusTrader 把它们做成另外两种组件：`DataActor` 和 `ExecutionAlgorithm`。这一章看这两种组件，以及所有组件都要用到的配置和日志。
@@ -191,7 +193,15 @@ export NAUTILUS_LOG="stdout=Info;fileout=Debug;RiskEngine=Error;is_colored"
 
 ## 检查理解
 
-1. 价差监控用 `publish_signal("spread", "0.12".to_string(), UnixNanos::default())` 发了一个信号，策略那边应该订阅什么、在哪个回调里收？收到的信号 `ts_event` 是多少？
+1. 只监听两路报价并发布价差信号，无需下单。用 `DataActor` 还是 `ExecutionAlgorithm` 更合适？
+
+   <details><summary>参考答案</summary>
+
+   用 `DataActor`。行情订阅和信号发布都属于它的职责。
+
+   </details>
+
+2. 价差监控用 `publish_signal("spread", "0.12".to_string(), UnixNanos::default())` 发了一个信号，策略那边应该订阅什么、在哪个回调里收？收到的信号 `ts_event` 是多少？
 
    <details><summary>参考答案</summary>
 
@@ -199,7 +209,7 @@ export NAUTILUS_LOG="stdout=Info;fileout=Debug;RiskEngine=Error;is_colored"
 
    </details>
 
-2. 主线例子里如果主单是 `0.00004 ETH`、间隔数仍是 6，TWAP 会怎样？
+3. TWAP 要把 `0.00004 ETH` 均分为 6 份，数量增量为 `0.00001 ETH`，保留 5 位小数并向零截断。会拆单还是整单提交？
 
    <details><summary>参考答案</summary>
 
@@ -207,7 +217,7 @@ export NAUTILUS_LOG="stdout=Info;fileout=Debug;RiskEngine=Error;is_colored"
 
    </details>
 
-3. TWAP 的第三份子单被风控拒绝，策略会在哪个回调里知道？这张被拒的子单叫什么？
+4. TWAP 的第三份子单被风控拒绝，策略会在哪个回调里知道？这张被拒的子单叫什么？
 
    <details><summary>参考答案</summary>
 

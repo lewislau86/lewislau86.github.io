@@ -13,6 +13,8 @@ description: 仿真单怎样被持有、按什么行情条件触发、释放时�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。仿真器在 `crates/execution/src/order_emulator/emulator.rs`，订单管理器在 `crates/execution/src/order_manager/manager.rs`，本地撮合核心在 `crates/execution/src/matching.rs`，追踪止损计算在 `crates/execution/src/trailing.rs`，括号单工厂在 `crates/common/src/factories/order.rs`。
 
 **对应官方文档：** [Emulated orders](https://nautilustrader.io/docs/latest/concepts/orders/emulated/) · [Advanced orders](https://nautilustrader.io/docs/latest/concepts/orders/advanced/)（Contingency types、Bracket orders 两节）
+
+**前置：** [第 5 章 · 订单：类型、有效期、状态机与条件单](./orders.md)、[第 19 章 · RiskEngine：下单前检查与限流](./risk-engine.md)。
 :::
 
 第 5 章介绍过仿真单：给订单设置 `emulation_trigger`，系统就在本地盯着行情，条件满足时才把订单发出去，用来在不支持某种订单类型的场所上使用这种订单。第 19 章说过持有中的仿真单不经过风控。这一章看仿真器内部怎么做，以及和它配合的订单管理器怎样处理订单之间的联动。
@@ -149,7 +151,15 @@ OTO 子单的数量有两个修正：子单是只减仓单时，数量不超过�
 
 ## 检查理解
 
-1. 一张仿真的 `BUY STOP_MARKET`，触发价 430.00，`emulation_trigger = BID_ASK`。提交时缓存里的最新报价是 bid 430.10 / ask 430.20。会发生什么？
+1. 本地买入止损单按 `BID_ASK` 触发，触发价为 105。这时买一为 104，卖一为 106，是否满足触发条件？
+
+   <details><summary>参考答案</summary>
+
+   满足。买入止损看卖一，106 已达到触发价 105。
+
+   </details>
+
+2. 一张仿真的 `BUY STOP_MARKET`，触发价 430.00，`emulation_trigger = BID_ASK`。提交时缓存里的最新报价是 bid 430.10 / ask 430.20。会发生什么？
 
    <details><summary>参考答案</summary>
 
@@ -157,7 +167,7 @@ OTO 子单的数量有两个修正：子单是只减仓单时，数量不超过�
 
    </details>
 
-2. 交易状态是 `HALTED`，主线例子里的止损被触发了，会怎样？止盈会怎样？
+3. 一对 OUO 联动单中，本地仿真止损在 `HALTED` 下触发并被风控拒绝。另一张本地止盈单会怎样？
 
    <details><summary>参考答案</summary>
 
@@ -165,7 +175,7 @@ OTO 子单的数量有两个修正：子单是只减仓单时，数量不超过�
 
    </details>
 
-3. 场所不支持括号单，策略没有设置 `emulation_trigger`，但打开了 `manage_contingent_orders`。入场单成交后，止损和止盈会被发到场所吗？
+4. 场所不支持括号单，策略没有设置 `emulation_trigger`，但打开了 `manage_contingent_orders`。入场单成交后，止损和止盈会被发到场所吗？
 
    <details><summary>参考答案</summary>
 

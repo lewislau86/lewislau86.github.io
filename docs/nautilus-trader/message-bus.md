@@ -13,6 +13,8 @@ description: NautilusTrader 的消息总线怎样实现点对点、发布订阅�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。总线在 `crates/common/src/msgbus/`：`core.rs`（结构与设计说明）、`api.rs`（对外函数）、`typed_router.rs`（类型化发布订阅）、`matching.rs`（通配符匹配）、`switchboard.rs`（主题与端点名）、`mstr.rs`（带类型标记的字符串）。
 
 **对应官方文档：** [Message Bus](https://nautilustrader.io/docs/latest/concepts/message_bus/)
+
+**前置：** [第 1 章 · 运行全景](./architecture.md)、[第 10 章 · 回调：一条消息怎样变成 on_xxx](./callbacks.md)。
 :::
 
 第 14 章说过，内核的部件之间不互相持有引用，全靠消息总线通信。第 0 章第 5.10 节列过 `MessageBus` 的字段，第 10 章从回调的角度走过一遍派发。这一章打开总线本身：它提供哪几种通信方式，一条消息在里面怎样找到它的处理器，以及几个看起来细小、实际决定了系统能不能正确运行的设计（匹配缓存、可重入派发、排队执行）。
@@ -178,7 +180,15 @@ msgbus::register_trading_command_endpoint(
 
 ## 检查理解
 
-1. 一个 Actor 用模式 `data.quotes.BINANCE.*` 以默认优先级订阅了报价，主线例子里的三个订阅者不变。一条 ETHUSDT 报价发布时，四个处理器的调用顺序是什么？
+1. 同一报价主题有两个订阅者，优先级分别为 0 和 10。哪个先收到消息？
+
+   <details><summary>参考答案</summary>
+
+   优先级 10 的先收到。总线按优先级从高到低派发。
+
+   </details>
+
+2. 组合、聚合器和策略以优先级 10、5、0 订阅 `data.quotes.BINANCE.ETHUSDT`。Actor 以优先级 0 订阅 `data.quotes.BINANCE.*`。收到该报价时，四者的调用顺序是什么？
 
    <details><summary>参考答案</summary>
 
@@ -186,7 +196,7 @@ msgbus::register_trading_command_endpoint(
 
    </details>
 
-2. 策略在 `on_quote` 里订阅了另一个品种的报价，并且立刻发布了一条同主题的报价（假设是测试场景）。新订阅会收到哪一条？会 panic 吗？
+3. 策略在 `on_quote` 里订阅了另一个品种的报价，并且立刻发布了一条同主题的报价（假设是测试场景）。新订阅会收到哪一条？会 panic 吗？
 
    <details><summary>参考答案</summary>
 
@@ -194,7 +204,7 @@ msgbus::register_trading_command_endpoint(
 
    </details>
 
-3. 为什么策略在 `on_order_filled` 里下的单，在回测和实盘里被风控处理的时机不同？
+4. 为什么策略在 `on_order_filled` 里下的单，在回测和实盘里被风控处理的时机不同？
 
    <details><summary>参考答案</summary>
 

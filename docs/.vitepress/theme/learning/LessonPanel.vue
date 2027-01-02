@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from 'vue'
-import { concepts, type LearningEntry } from './concepts'
+import { trackFor } from './tracks'
+import { type LearningEntry } from './concepts'
 import type { Study } from '../reader/study'
 import type { TutorMode } from '../reader/readerAi'
 
@@ -15,7 +16,8 @@ const index = computed(() => lessons.value.findIndex((c) => c.slug === current.v
 const done = computed(() => lessons.value.filter((c) => props.study?.read[c.slug]).length)
 const required = computed(() => lessons.value.filter((c) => current.value.prerequisites.includes(c.slug)))
 const next = computed(() => lessons.value.find((c) => c.slug === current.value.next))
-const reviewed = computed(() => concepts.filter((c) => current.value.conceptIds?.includes(c.id)))
+const track = computed(() => trackFor(current.value.slug))
+const reviewed = computed(() => track.value.concepts.filter((c) => current.value.conceptIds?.includes(c.id)))
 const linkOnly = computed(() => current.value.slug.startsWith('understanding-deep-learning/'))
 const count = (c: Chapter) => c.cardIds.filter((card) => props.study?.reviews[c.slug + ':' + card]).length
 const hint = computed(() => {
@@ -76,7 +78,7 @@ const prompt = computed(() => {
       </a>
     </template>
     <template v-if="reviewed.length">
-      <h4>相关知识点 · Attention 专题</h4>
+      <h4>相关知识点 · {{ track.title }}</h4>
       <div class="ai-actions">
         <button v-for="c in reviewed" :key="c.id" @click="emit('select', c.id)">{{ c.name }}</button>
       </div>

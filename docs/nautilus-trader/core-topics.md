@@ -13,6 +13,8 @@ description: 读 NautilusTrader Rust 核心时绕不开的十个主题：定点�
 **源码版本：** `develop` 分支，2026-11-14 核对。
 
 **对应官方文档：** [Value Types](https://nautilustrader.io/docs/latest/concepts/value_types/) · [Orders](https://nautilustrader.io/docs/latest/concepts/orders/) · [Cache](https://nautilustrader.io/docs/latest/concepts/cache/) · [Execution](https://nautilustrader.io/docs/latest/concepts/execution/) · [DST](https://nautilustrader.io/docs/latest/concepts/dst/)
+
+**前置：** [第 1 章 · 运行全景](./architecture.md)、[第 8 章 · 事件与事件溯源](./events.md)。
 :::
 
 ::: info 本页的去向

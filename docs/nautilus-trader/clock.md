@@ -13,6 +13,8 @@ description: NautilusTrader 的 Clock trait 提供什么；回测用的 VirtualC
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。`Clock` trait 在 `crates/common/src/clock/mod.rs`，`VirtualClock` 在 `clock/virtual.rs`，时间事件与回调在 `crates/common/src/timer.rs`，实盘时钟在 `crates/common/src/live/clock.rs`，原子时钟在 `crates/core/src/time.rs`，回测引擎推进时间的逻辑在 `crates/backtest/src/engine.rs`。
 
 **对应官方文档：** [Actors](https://nautilustrader.io/docs/latest/concepts/actors/)（Timers and alerts 一节）· [Architecture](https://nautilustrader.io/docs/latest/concepts/architecture/) · [Backtesting](https://nautilustrader.io/docs/latest/concepts/backtesting/)
+
+**前置：** [第 2 章 · 数值类型、标识符与时间戳](./value-types.md)。
 :::
 
 第 2 章说过，NautilusTrader 的时间一律是 `u64` 纳秒；第 11 章的时间 K 线靠一个计时器驱动；第 14 章说内核构造时第二步就是选时钟。这一章回答两个问题：组件说“现在几点”时，答案从哪里来；组件说“10 秒后叫我”时，这件事在回测和实盘里分别怎样实现。回测和实盘的策略代码一模一样，差别全在时钟里，所以时钟是“回测实盘同构”最关键的一环。
@@ -150,7 +152,15 @@ pub struct LiveClock {
 
 ## 检查理解
 
-1. 回测数据的时间戳依次是 10:00:00、10:00:20、10:00:45，策略在 10:00:00 设了一个间隔 10 秒、`fire_immediately=false` 的计时器。在处理 10:00:45 这条数据之前，计时器触发了几次，各在什么时刻？
+1. 回测里一条行情和一个计时器都在时刻 T 到达，谁先处理？
+
+   <details><summary>参考答案</summary>
+
+   先处理时刻 T 的行情。该时刻的最后一条数据处理完，再执行恰好在 T 的计时器。
+
+   </details>
+
+2. 回测数据的时间戳依次是 10:00:00、10:00:20、10:00:45，策略在 10:00:00 设了一个间隔 10 秒、`fire_immediately=false` 的计时器。在处理 10:00:45 这条数据之前，计时器触发了几次，各在什么时刻？
 
    <details><summary>参考答案</summary>
 
@@ -158,7 +168,7 @@ pub struct LiveClock {
 
    </details>
 
-2. 策略在计时器回调里调用 `self.clock().timestamp_ns()`，回测里读到的是计时器到点的时间，还是触发它的那条数据的时间？
+3. 策略在计时器回调里调用 `self.clock().timestamp_ns()`，回测里读到的是计时器到点的时间，还是触发它的那条数据的时间？
 
    <details><summary>参考答案</summary>
 
@@ -166,7 +176,7 @@ pub struct LiveClock {
 
    </details>
 
-3. 实盘里两个线程几乎同时读时间，读到的值可能相同吗？为什么要这样保证？
+4. 实盘里两个线程几乎同时读时间，读到的值可能相同吗？为什么要这样保证？
 
    <details><summary>参考答案</summary>
 

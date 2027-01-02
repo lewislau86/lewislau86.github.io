@@ -130,8 +130,7 @@ function askTutor() {
     >
     <div v-else>
       <p>
-        在对应课程 Notebook
-        中完成实验，或自行写下论证。下面是自评标准；勾选仅表示你已检查，不等同于系统自动验证。
+        先用小例子验证，或写下论证。逐项勾选表示已自查，系统不会自动验证开放题。
       </p>
       <label v-for="(item, i) in question.rubric" :key="i" class="quiz-option"
         ><input type="checkbox" v-model="rubricChecks" :value="i" :disabled="submitted" />{{ item }}</label

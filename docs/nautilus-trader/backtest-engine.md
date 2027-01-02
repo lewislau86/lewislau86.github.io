@@ -13,11 +13,17 @@ description: 回测引擎由什么组成；加入交易所、品种、策略和�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。回测引擎在 `crates/backtest/src/engine.rs`，节点在 `node.rs`，配置在 `config.rs`，结果在 `result.rs`，数据迭代器在 `data_iterator.rs` 和 `crates/data/src/replay/iterator.rs`，同步命令队列在 `crates/common/src/runner.rs`。示例是 `crates/backtest/examples/engine_ema_cross.rs` 和 `node_ema_cross.rs`。
 
 **对应官方文档：** [Backtesting](https://nautilustrader.io/docs/latest/concepts/backtesting/)（APIs and Repeated Runs、Execution Flow 两页）
+
+**前置：** [第 14 章 · NautilusKernel：组装、启动与关闭](./kernel.md)、[第 17 章 · Clock 与计时器：时间从哪里来](./clock.md)。
 :::
 
 第三部分拆开了内核的每个组件。回测就是把这些组件放进一个由数据驱动的循环里：数据按时间顺序一条条播放，时钟跟着数据走，交易所由本地的模拟交易所代替。这一章看这个循环本身，下一章看数据从哪里来，第 26、27 章看模拟交易所怎样撮合。
 
 主线例子是官方的 `engine_ema_cross` 示例，也是“动手准备”里跑通的那个：一个名为 `SIM` 的模拟交易所（HEDGING、保证金账户、L1 订单簿、初始资金 100 万美元），品种 `AUD/USD.SIM`，第 1 章那个 EMA 交叉策略（快线 10、慢线 20、每次 10 万），745 条每秒一条的报价。
+
+::: tip 动手验证
+在[量化实验室](./lab.md)选择「跳空与修复」，在成交明细里点一个日期。前一日收盘时能知道次日开盘价吗？这里规定收盘后发出的信号等到下一根日线开盘才执行。这条约定仅用于日线实验，下面再看引擎如何处理同一时刻的多条事件。
+:::
 
 ## 1. 引擎由什么组成 {#structure}
 
@@ -184,7 +190,15 @@ node.run()?;
 
 ## 检查理解
 
-1. 时间戳 `T` 有一条报价。策略在 `on_quote` 里提交一张买入市价单，成交后又在 `on_order_filled` 里提交一张止损单。这两张单分别在什么时候到达交易所？止损单会不会等到下一条报价？
+1. 先加入报价流，再加入成交流。两条流各有一条 `ts_init` 相同的记录，先播放哪条？
+
+   <details><summary>参考答案</summary>
+
+   先播放报价。时间相同时，先加入的流优先。
+
+   </details>
+
+2. 时间戳 `T` 有一条报价。策略在 `on_quote` 里提交一张买入市价单，成交后又在 `on_order_filled` 里提交一张止损单。这两张单分别在什么时候到达交易所？止损单会不会等到下一条报价？
 
    <details><summary>参考答案</summary>
 
@@ -192,7 +206,7 @@ node.run()?;
 
    </details>
 
-2. 你有分钟 K 线和同一时刻发布的自定义资金流数据，策略在 `on_bar` 里要用这一分钟的资金流。应该怎样加入数据？
+3. 你有分钟 K 线和同一时刻发布的自定义资金流数据，策略在 `on_bar` 里要用这一分钟的资金流。应该怎样加入数据？
 
    <details><summary>参考答案</summary>
 
@@ -200,7 +214,7 @@ node.run()?;
 
    </details>
 
-3. 用同一份数据扫 50 组参数，用 `BacktestEngine` 的 `reset()` 和每组新建一个 `BacktestNode` 各有什么利弊？
+4. 用同一份数据扫 50 组参数，用 `BacktestEngine` 的 `reset()` 和每组新建一个 `BacktestNode` 各有什么利弊？
 
    <details><summary>参考答案</summary>
 

@@ -13,6 +13,8 @@ description: 缓存的数据库后端怎样在不阻塞核心线程的前提下�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。Redis 缓存在 `crates/infrastructure/src/redis/cache.rs`（键和写入）与 `queries.rs`（读取），Redis 消息总线在 `redis/msgbus.rs`，PostgreSQL 在 `crates/infrastructure/src/sql/`，外部消息的编码和再发布在 `crates/common/src/msgbus/external/`，入站监听在 `crates/common/src/live/listener.rs`。
 
 **对应官方文档：** [Cache](https://nautilustrader.io/docs/latest/concepts/cache/)（Database configuration 一节） · [Message Bus](https://nautilustrader.io/docs/latest/concepts/message_bus/)（External egress and ingress、External streams 两节）
+
+**前置：** [第 16 章 · Cache：状态、索引与持久化接口](./cache.md)、[第 15 章 · MessageBus：端点、主题与类型化路由](./message-bus.md)。
 :::
 
 到目前为止，节点的一切都在进程的内存里：缓存是内存里的数据结构（第 16 章），消息总线只在进程内分发（第 15 章）。这一章看两种“外部后端”：一是给缓存接一个数据库，让订单、仓位、账户在重启后还能找回来；二是让消息总线把消息写到 Redis 流里，供别的进程或别的节点使用。两者都由 `nautilus-infrastructure` 这个 crate 提供，核心 crate 只定义接口，不依赖 Redis 或 PostgreSQL。
@@ -209,7 +211,15 @@ first entry: topic=data.quotes.BINANCE.ETHUSDT-PERP, type=QuoteTick, payload=<16
 
 ## 检查理解
 
-1. `buffer_interval_ms = 100`。策略在某一刻提交了一张单，随即进程被 `kill -9`。重启后缓存里有这张单吗？
+1. 事件刚进入后台写入队列，还没提交数据库，进程就被强制终止。重启后能保证读到这条事件吗？
+
+   <details><summary>参考答案</summary>
+
+   不能。进入内存队列只代表等待写入，尚未持久化的事件可能丢失。
+
+   </details>
+
+2. `buffer_interval_ms = 100`。策略在某一刻提交了一张单，随即进程被 `kill -9`。重启后缓存里有这张单吗？
 
    <details><summary>参考答案</summary>
 
@@ -217,7 +227,7 @@ first entry: topic=data.quotes.BINANCE.ETHUSDT-PERP, type=QuoteTick, payload=<16
 
    </details>
 
-2. 你想用一个采集节点把 10 个品种的成交和 K 线发布出去，供 3 个策略节点使用，但不想发布报价。应该怎样配置采集节点？
+3. 你想用一个采集节点把 10 个品种的成交和 K 线发布出去，供 3 个策略节点使用，但不想发布报价。应该怎样配置采集节点？
 
    <details><summary>参考答案</summary>
 
@@ -225,7 +235,7 @@ first entry: topic=data.quotes.BINANCE.ETHUSDT-PERP, type=QuoteTick, payload=<16
 
    </details>
 
-3. 策略节点在 10:00 启动，采集节点从 9:00 起一直在往流里写 K 线。策略需要过去一小时的 K 线来预热指标，能从流里拿到吗？
+4. 策略节点在 10:00 启动，采集节点从 9:00 起一直在往流里写 K 线。策略需要过去一小时的 K 线来预热指标，能从流里拿到吗？
 
    <details><summary>参考答案</summary>
 

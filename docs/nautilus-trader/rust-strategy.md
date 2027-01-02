@@ -13,6 +13,8 @@ description: 用 Rust 写一个 NautilusTrader 策略需要写什么、框架替
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。策略框架在 `crates/trading/src/strategy/`，宏在 `crates/trading/src/macros.rs`，注册在 `crates/system/src/trader.rs`。
 
 **对应官方文档：** [Strategies](https://nautilustrader.io/docs/latest/concepts/strategies/) · [Actors](https://nautilustrader.io/docs/latest/concepts/actors/) · [Rust](https://nautilustrader.io/docs/latest/concepts/rust/)
+
+**前置：** [第 1 章 · 运行全景](./architecture.md)、[第 5 章 · 订单：类型、有效期、状态机与条件单](./orders.md)。
 :::
 
 前面几章从平台的角度看策略：第 1 章看一笔订单从策略出发走到交易所，第 0 章看 `StrategyCore` 的字段。这一章换到写策略的人的角度：我要写什么，框架会在什么时候调用我，我能调用框架的什么。回调的具体派发过程放在下一章。
@@ -242,7 +244,15 @@ node.run().await?;
 
 ## 检查理解
 
-1. 为什么 `EmaCross` 的 `on_quote` 写在 `impl DataActor` 里，而 `on_order_filled` 要写进宏的花括号？
+1. 在 Rust 策略中，订阅报价通常写在 `on_start` 还是 `on_quote` 里？
+
+   <details><summary>参考答案</summary>
+
+   写在 `on_start` 里。先建立订阅，之后的报价才会触发 `on_quote`。
+
+   </details>
+
+2. 为什么 `EmaCross` 的 `on_quote` 写在 `impl DataActor` 里，而 `on_order_filled` 要写进宏的花括号？
 
    <details><summary>参考答案</summary>
 
@@ -250,7 +260,7 @@ node.run().await?;
 
    </details>
 
-2. 回测引擎 `reset()` 后再跑一轮，为什么必须在 `on_reset` 里清掉指标？
+3. 回测引擎 `reset()` 后再跑一轮，为什么必须在 `on_reset` 里清掉指标？
 
    <details><summary>参考答案</summary>
 
@@ -258,7 +268,7 @@ node.run().await?;
 
    </details>
 
-3. 打开 `manage_stop` 后调用 `stop()`，策略会立刻进入 `STOPPED` 吗？
+4. 打开 `manage_stop` 后调用 `stop()`，策略会立刻进入 `STOPPED` 吗？
 
    <details><summary>参考答案</summary>
 

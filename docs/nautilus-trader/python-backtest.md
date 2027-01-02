@@ -13,11 +13,17 @@ description: 从 Python 跑回测的两条路：低层的 BacktestEngine 自己�
 **源码版本：** `develop` 分支，提交 `364254f`（2026-11-18）。回测引擎和节点的 Python 绑定在 `crates/backtest/src/python/`（`engine.rs`、`node.rs`、`config.rs`），业绩报告在 `python/nautilus_trader/analysis/tearsheet.py`，报表在 `analysis/reporter.py`。
 
 **对应官方文档：** [Backtesting · APIs and runs](https://nautilustrader.io/docs/latest/concepts/backtesting/apis-and-runs/) · [Reports](https://nautilustrader.io/docs/latest/concepts/reports/) · [Visualization](https://nautilustrader.io/docs/latest/concepts/visualization/)
+
+**前置：** [第 24 章 · BacktestEngine 与 BacktestNode](./backtest-engine.md)、[第 39 章 · Python 策略：Rust 策略框架的绑定](./python-strategy.md)。
 :::
 
 第四部分从 Rust 一侧讲了回测引擎的主循环（第 24 章）、数据目录（第 25 章）和统计（第 28 章）。这一章换到 Python 用户的位置：同样的 Rust 引擎，在 Python 里有两种用法，各适合什么场景，结果怎样拿出来。
 
 主线例子：一个双均线策略，在 ETHUSDT 的 69,806 笔成交上、以每 250 笔一根的 K 线运行（第 11、12 章用过的数据）。我们用四种方式跑它：一次性用 `BacktestEngine`、`reset` 之后重跑、分批流式运行、用 `BacktestNode` 从数据目录读，看结果是否一致。
+
+::: tip 动手验证
+可以先在[量化实验室](./lab.md)下载行情和标准库 Python 脚本，复现一次日线回测。实验室只做逐日演算，接下来用原生引擎时，先核对信号发出和订单成交的时刻，再比较收益。
+:::
 
 ## 1. 两条路 {#paths}
 
@@ -188,7 +194,15 @@ Python 里跑回测有两条路，最后都落到同一个 Rust 回测引擎。`
 
 ## 检查理解
 
-1. 你要在同一份 3 个月的分钟 K 线上测试 50 组均线参数，数据能放进内存。应该怎样组织代码？
+1. 要保留已加载的回测数据，清空运行状态后换参数重跑，应该调用 `reset()` 还是 `dispose()`？
+
+   <details><summary>参考答案</summary>
+
+   调用 `reset()`。复用组件时还要在 `on_reset` 中重置策略自己的状态。
+
+   </details>
+
+2. 你要在同一份 3 个月的分钟 K 线上测试 50 组均线参数，数据能放进内存。应该怎样组织代码？
 
    <details><summary>参考答案</summary>
 
@@ -196,7 +210,7 @@ Python 里跑回测有两条路，最后都落到同一个 Rust 回测引擎。`
 
    </details>
 
-2. 一次回测跑完了，订单数是 0。在怀疑策略逻辑之前，应该先检查什么？
+3. 一次回测跑完了，订单数是 0。在怀疑策略逻辑之前，应该先检查什么？
 
    <details><summary>参考答案</summary>
 
@@ -204,7 +218,7 @@ Python 里跑回测有两条路，最后都落到同一个 Rust 回测引擎。`
 
    </details>
 
-3. `BacktestNode` 的运行配置设了 `chunk_size=5000`。和不设相比，结果会不同吗？什么情况下可能不同？
+4. `BacktestNode` 的运行配置设了 `chunk_size=5000`。和不设相比，结果会不同吗？什么情况下可能不同？
 
    <details><summary>参考答案</summary>
 

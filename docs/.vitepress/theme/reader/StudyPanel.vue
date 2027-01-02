@@ -7,7 +7,8 @@ import { emptyStudy, parseStudy, mergeStudy, record, type Card, type Review, typ
 import type { Entry as SearchEntry } from './readerSearch'
 import BookSource from '../components/BookSource.vue'
 import QuizGrader from './QuizGrader.vue'
-import { concepts, type LearningEntry } from '../learning/concepts'
+import { trackFor } from '../learning/tracks'
+import { type LearningEntry } from '../learning/concepts'
 import { emptyProgress } from '../learning/mastery'
 import { stats } from '../learning/path'
 type Entry = Omit<SearchEntry, 'headings' | 'keywords' | 'links'> & LearningEntry
@@ -21,6 +22,8 @@ const ReaderAssistant = defineAsyncComponent(() => import('./ReaderAssistant.vue
 const emit = defineEmits<{ close: [] }>()
 const scope = studyScope(useData().page.value.relativePath)
 const { slug } = scope
+const track = trackFor(slug)
+const { concepts } = track
 const modal = ref<HTMLDialogElement>()
 const entries = ref<Entry[]>([])
 const bySlug = computed(() => new Map(entries.value.map(c => [c.slug, c])))
@@ -36,7 +39,7 @@ const rememberPath = ref(false)
 const fromLesson = ref(false)
 const temporary = ref<Study>(emptyStudy())
 const progress = computed(() => data.value?.progress ?? temporary.value.progress ?? emptyProgress())
-const counts = computed(() => stats(progress.value, now.value))
+const counts = computed(() => stats(progress.value, now.value, concepts))
 const chapterConcepts = computed(() => concepts.filter(c => here.value?.conceptIds?.includes(c.id)))
 function updateProgress(updates: Partial<Study>) {
   if (data.value) write({ ...data.value, ...updates })
@@ -280,7 +283,7 @@ function reveal() {
     <div class="ai-panel">
       <header class="ai-head">
         <button v-if="view !== 'home'" type="button" :aria-label="rememberPath ? '返回专题' : fromLesson ? '返回本章导学' : '返回学习中心'" @click="view === 'privacy' ? leaveSettings() : home()">‹</button>
-        <h2 id="study-title">{{ view === 'lesson' ? '本章导学' : view === 'path' ? 'Attention 专题' : view === 'privacy' ? '学习记录设置' : view === 'quiz' ? '章节自测' : '学习中心' }}</h2>
+        <h2 id="study-title">{{ view === 'lesson' ? '本章导学' : view === 'path' ? track.title : view === 'privacy' ? '学习记录设置' : view === 'quiz' ? '章节自测' : '学习中心' }}</h2>
         <button type="button" aria-label="关闭学习中心" @click="emit('close')">×</button>
       </header>
       <div class="ai-scroll">
@@ -288,9 +291,9 @@ function reveal() {
         <p v-if="busy" class="ai-muted" role="status">正在读取课程…</p>
         <LessonPanel v-if="view==='lesson' && here" :chapter="here" :catalog="entries" :study="data" @quiz="chapter(here)"
           @mark="markRead(slug)" @select="openPath" @privacy="privacy" />
-        <LearningPath v-if="view==='path' || rememberPath" v-show="view==='path'" :progress="progress" :start="start"
-          :saved="!!data" :completed="!!(data?.projectAt || temporary.projectAt)" @update="updateProgress({ progress:$event })"
-          @project="updateProgress({ projectAt:Date.now() })" @privacy="privacy" @top="top" />
+        <LearningPath v-if="view==='path' || rememberPath" v-show="view==='path'" :track="track" :progress="progress" :start="start"
+          :saved="!!data" :completed="!!(data?.[track.projectKey] || temporary[track.projectKey])" @update="updateProgress({ progress:$event })"
+          @project="updateProgress({ [track.projectKey]:Date.now() })" @privacy="privacy" @top="top" />
         <template v-if="view === 'home'">
           <section v-if="overview" class="course-overview">
             <div class="ai-chapter">{{ bookCount > 1 ? bookCount + ' 门课程' : '课程总览' }} · {{ entries.length }} 篇<template v-if="exerciseCount"> · {{ exerciseCount }} 道练习</template></div>
@@ -304,15 +307,16 @@ function reveal() {
               {{ startLesson.title }} →
             </a>
           </section>
-          <div v-if="scope.home || chapterConcepts.length" class="topic-link">
+          <div v-if="scope.home || chapterConcepts.length || (overview && track.projectKey === 'replayAt')" class="topic-link">
             <button class="study-row" @click="openPath()">
-              <span><strong>Attention 专题</strong><small>数学底座 × TinyLLM · {{ concepts.length }} 个知识点</small></span>
+              <span><strong>{{ track.title }}</strong><small>{{ track.source }} · {{ concepts.length }} 个知识点</small></span>
               <span>{{ counts.due ? counts.due + ' 项待复习' : counts.mastered + ' 已掌握' }} ›</span>
             </button>
             <div v-if="chapterConcepts.length" class="topic-chips">
               <button v-for="c of chapterConcepts" :key="c.id" @click="openPath(c.id)">{{ c.name }}</button>
             </div>
           </div>
+          <a v-if="track.projectKey === 'replayAt'" class="study-row" href="/nautilus-trader/lab.html"><strong>量化实验室</strong><span>打开策略回测 →</span></a>
           <div v-if="data" class="study-stats">
             <div><b>{{ due.length }}</b>今日复习</div>
             <div><b>{{ weak.length }}</b>待加强</div>
