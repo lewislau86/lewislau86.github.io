@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "docs:check-reader": "node --test scripts/reader.test.mjs workers/reader-ai/service.test.mjs workers/reader-private/*.test.mjs",
-    "docs:rag": "node scripts/build-reader-rag.mjs",
+    "docs:check-reader": "node --test scripts/reader.test.mjs scripts/learning-*.test.mjs workers/reader-ai/*.test.mjs workers/reader-private/*.test.mjs",
+    "docs:rag": "node scripts/build-reader-rag.mjs && node scripts/build-learning-data.mjs",
     "predocs:dev": "npm run docs:rag",
     "docs:dev": "vitepress dev docs",
     "docs:check-snippets": "node scripts/check-doc-snippets.mjs",
     "predocs:build": "npm run docs:check-snippets && npm run docs:rag",
     "docs:build": "node --max-old-space-size=8192 node_modules/vitepress/bin/vitepress.js build docs",
-    "postdocs:build": "node scripts/check-doc-build.mjs && node scripts/build-reader-rag.mjs --check && npm run docs:check-reader",
+    "postdocs:build": "node scripts/check-doc-build.mjs && node scripts/build-reader-rag.mjs --check && node scripts/build-learning-data.mjs --check && npm run docs:check-reader",
     "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {

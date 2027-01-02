@@ -1,4 +1,5 @@
 import { loadSources, validIds } from './sources.mjs'
+import { validTutor, tutorPolicy, tutorMaterial } from './tutor.mjs'
 
 const MODEL = '@cf/google/gemma-4-26b-a4b-it'
 const SITEVERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify'
@@ -37,7 +38,7 @@ const grounded = '你是中文技术知识库的阅读助教。以最后一条�
 
 export function validBody(b) {
   const lookup = b?.sourceIds !== undefined
-  if (!b || (lookup && !validIds(b.sourceIds))
+  if (!b || !validTutor(b) || (lookup && !validIds(b.sourceIds))
       || !field(b.quote, 2000, !lookup) || !field(b.question, 600, true)
       || !field(b.title, 160) || !field(b.book, 90) || !field(b.before, 280) || !field(b.after, 280)
       || !Array.isArray(b.history) || b.history.length > 4) return false
@@ -49,8 +50,8 @@ export function messagesFor(b, sources = []) {
   const lookup = b.sourceIds !== undefined
   if (lookup && b.sourceIds.length !== sources.length) return null
   const material = { 书名: b.book, 章节: b.title, 上文: b.before, 选文: b.quote, 下文: b.after }
-  const messages = [{ role: 'system', content: lookup ? grounded : system },
-    { role: 'user', content: '以下是教材摘录。' + JSON.stringify(material) }]
+  const messages = [{ role: 'system', content: (lookup ? grounded : system) + tutorPolicy(b) },
+    { role: 'user', content: '以下是教材摘录。' + JSON.stringify(material) + tutorMaterial(b) }]
   for (const pair of b.history) {
     messages.push({ role: 'user', content: pair.question }, { role: 'assistant', content: pair.answer })
   }

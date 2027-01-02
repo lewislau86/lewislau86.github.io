@@ -1,3 +1,4 @@
+import { parseProgress, mergeProgress, emptyProgress, type Progress } from '../learning/mastery.ts'
 export interface Card {
   id: string
   question: string
@@ -18,6 +19,8 @@ export interface Review {
 }
 export interface Study {
   version: 1
+  progress?: Progress
+  projectAt?: number
   read: Record<string, number>
   reviews: Record<string, Review>
 }
@@ -33,6 +36,8 @@ export function parseStudy(json: string): Study {
   if (data?.version !== 1 || !data.read || !data.reviews || Array.isArray(data.read) ||
       Array.isArray(data.reviews) || typeof data.read !== 'object' || typeof data.reviews !== 'object') throw Error()
   const clean = emptyStudy()
+  if (data.progress) clean.progress = parseProgress(data.progress)
+  if (time(data.projectAt)) clean.projectAt = data.projectAt
   for (const [slug, value] of Object.entries<number>(data.read)) {
     if (!validSlug(slug) || !time(value)) throw Error()
     clean.read[slug] = value
@@ -65,4 +70,15 @@ export function record(data: Study, slug: string, card: string, result: Review['
   const due = result === 'good' && old?.streak && old.due > now ? old.due : next.getTime()
   data.reviews[id] = { slug, card, result, attempts: (old?.attempts ?? 0) + 1, streak, due, last: now }
   return data.reviews[id]
+}
+
+export function mergeStudy(a: Study, b: Study): Study {
+  const merged: Study = { version: 1, read: { ...a.read }, reviews: { ...a.reviews } }
+  for (const [slug, t] of Object.entries(b.read)) merged.read[slug] = Math.max(merged.read[slug] ?? 0, t)
+  for (const [id, review] of Object.entries(b.reviews)) {
+    if ((merged.reviews[id]?.last ?? 0) < review.last) merged.reviews[id] = review
+  }
+  if (a.progress || b.progress) merged.progress = mergeProgress(a.progress ?? emptyProgress(), b.progress ?? emptyProgress())
+  if (a.projectAt || b.projectAt) merged.projectAt = Math.max(a.projectAt ?? 0, b.projectAt ?? 0)
+  return merged
 }

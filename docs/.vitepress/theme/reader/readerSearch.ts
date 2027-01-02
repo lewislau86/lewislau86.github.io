@@ -5,7 +5,7 @@ export interface Entry extends Omit<Chapter, 'parts'> {
   headings: string; keywords: string; links: string[]; prerequisites: string[]; count: number; cardIds: string[]
 }
 export interface Source { id: string; book: string; title: string; section: string; url: string; text: string }
-export interface Query { question: string; quote: string; path: string; previous?: string }
+export interface Query { question: string; quote: string; path: string; previous?: string; lessons?: string[] }
 
 function normalize(s: string) {
   return s.toLowerCase().normalize('NFKC')
@@ -40,8 +40,9 @@ export function candidates(entries: Entry[], query: Query) {
   const catalog = entries.map(e => ({ ...e,
     parts: [{ section: e.headings, text: e.keywords, links: e.links, anchor: '' }] }))
   const ids = createSearch(catalog, true)(query)
-  if (!ids.length) return []
-  return entries.filter(e => ids.includes(e.hash + ':0') || e.slug === slug)
+  const preferred = (query.lessons ?? []).slice(0, 3).map(url => url.split('#')[0])
+  if (!ids.length && !preferred.length) return []
+  return entries.filter(e => ids.includes(e.hash + ':0') || e.slug === slug || preferred.includes('/' + e.slug + '.html'))
 }
 
 export function createSearch(chapters: Chapter[], catalog = false) {
@@ -108,4 +109,36 @@ export function createSearch(chapters: Chapter[], catalog = false) {
     }
     return result
   }
+}
+
+// Course presets have reviewed links. Resolve them against the same verified
+// chapters, never fetching a URL from a prompt. Free text keeps normal ranking.
+export function lessonSources(chapters: Chapter[], query: Query) {
+  const ranked = createSearch(chapters)(query)
+  if (!query.lessons?.length) return ranked
+  const selected = new Map<string,string>()
+  function add(c: Chapter, i: number) {
+    const key = c.slug+'#'+c.parts[i].anchor
+    if (!selected.has(key)) selected.set(key,c.hash+':'+i)
+  }
+  for (const url of query.lessons.slice(0,3)) {
+    const [path, anchor] = url.split('#')
+    const c = chapters.find(ch => '/' + ch.slug + '.html' === path)
+    if (!c) continue
+    if (anchor) {
+      const i = c.parts.findIndex(p => encodeURIComponent(p.anchor) === anchor)
+      if (i >= 0) add(c,i)
+    } else {
+      for (const [i,p] of c.parts.entries()) {
+        if (p.text && p.text.length >= 40) add(c,i)
+        if (selected.size >= 2) break
+      }
+      if (!selected.size && c.parts.length) add(c,0)
+    }
+  }
+  for (const id of ranked) {
+    const [hash,index] = id.split(':')
+    add(chapters.find(c => c.hash === hash)!,Number(index))
+  }
+  return [...selected.values()].slice(0,3)
 }

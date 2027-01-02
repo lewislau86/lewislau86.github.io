@@ -8,6 +8,15 @@ export interface SelectionContext {
   before: string
   after: string
 }
+export type TutorMode = 'explain' | 'guide' | 'socratic' | 'exam' | 'lab'
+export interface TutorOptions { mode: TutorMode; learningHint?: string; shareLearningHint?: boolean }
+export function tutorPayload(options?: TutorOptions) {
+  if (!options) return {}
+  const modes: TutorMode[] = ['explain', 'guide', 'socratic', 'exam', 'lab']
+  if (!modes.includes(options.mode)) throw new Error('请选择有效的教学方式。')
+  const hint = options.shareLearningHint === true ? options.learningHint?.slice(0, 600) : undefined
+  return { tutorMode: options.mode, ...(hint ? { shareLearningHint: true, learningHint: hint } : {}) }
+}
 export interface Turn { question: string; answer: string }
 
 const endpoint = 'https://lewis-reader-ai.lewislau86.workers.dev/ask'
@@ -70,9 +79,10 @@ export async function verify(target: HTMLElement, signal: AbortSignal) {
 }
 
 export async function chat(context: SelectionContext, question: string, history: Turn[], access: string | PrivateSession,
-  signal: AbortSignal, append: (s: string) => void, sourceIds?: string[]) {
+  signal: AbortSignal, append: (s: string) => void, sourceIds?: string[], tutor?: TutorOptions) {
+  if (tutor && typeof access !== 'string') throw new Error('教学模式使用免费模型，请切回免费模型。')
   const { title, book, quote, before, after } = context
-  const body = JSON.stringify({ title, book, quote, before, after, question, sourceIds,
+  const body = JSON.stringify({ ...tutorPayload(tutor), title, book, quote, before, after, question, sourceIds,
     token: typeof access === 'string' ? access : undefined,
     history: history.slice(-4).map(t => ({ question: t.question, answer: t.answer.slice(0, 1200) })) })
   const response = typeof access !== 'string' ? await access.ask(body, signal) : await fetch(endpoint, {

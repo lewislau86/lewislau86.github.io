@@ -6,7 +6,7 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 
 在仓库根目录使用项目指定的 Node 版本。Worker 与 GitHub Pages 独立部署，提交网站代码不会自动更新 Worker。
 
-1. 运行 `node --test workers/reader-ai/service.test.mjs`。测试使用模拟的验证结果、配额存储与 AI 响应，不访问外部服务。
+1. 运行 `node --test workers/reader-ai/*.test.mjs`。测试使用模拟的验证结果、配额存储与 AI 响应，不访问外部服务。
 2. 运行 `npx wrangler@4.177.0 login` 授权有权管理该 Worker 的账户。已登录时通过 `npx wrangler@4.177.0 whoami` 核对。
 3. 站点来源在 `wrangler.jsonc` 的 `SITE_ORIGIN`。对应 Turnstile 组件的域名必须与该来源的主机名一致，动作名为 `reader_ask`。公钥和 Worker 地址在 `docs/.vitepress/theme/reader/readerAi.ts`。
 4. 运行 `npx wrangler@4.177.0 deploy -c workers/reader-ai/wrangler.jsonc --dry-run` 检查打包。确认目标后去掉 `--dry-run` 发布。现有 Worker 保留原有 secret。新建或轮换时通过 `npx wrangler@4.177.0 secret put TURNSTILE_SECRET -c workers/reader-ai/wrangler.jsonc` 在交互式提示中输入密钥，缺少密钥时服务拒绝回答。不要把密钥写入 Vite 环境变量、仓库或日志。
@@ -24,10 +24,10 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 
 首页和阅读工具条都有「跨书问答」。在正文选字后点「问 AI」也可以切换到跨书模式。点击「查原文」只在本机检索，页面按需向本站获取索引和候选章节，不向模型提交问题。模型不可用、验证失败或额度耗尽时，仍可展开原文和打开出处。点击「问 AI」、选文快捷提示或按回车才请求验证和推理。
 
-- 在项目指定的 Node 24 下，`npm run docs:dev` 和 `npm run docs:build` 都会先运行 `npm run docs:rag`。修改文章后，开发服务器运行期间可以手动重跑此命令并重新打开面板。生成物在 `docs/public/reader-rag/`，随 Pages 部署，由 Git 忽略。搜索按需下载 `manifest.json`，学习中心使用更小的 `study.json`。
+- 在项目指定的 Node 24 下，`npm run docs:dev` 和 `npm run docs:build` 都会先运行 `npm run docs:rag`。修改文章后，开发服务器运行期间可以手动重跑此命令并重新打开面板。生成物在 `docs/public/reader-rag/`，随 Pages 部署，由 Git 忽略。搜索按需下载 `manifest.json`，学习中心按需加载 `learning.json`，新旧站点切换时可回退到原有 `study.json`。
 - `scripts/build-reader-rag.mjs` 按 `books.ts` 登记的课程处理站内公开 Markdown，跳过目录、跳转、规划页、关闭搜索的页面与 Notebook 镜像。用 VitePress 的解析器提取标题、静态段落、行内代码和 TeX。两个嵌入 HTML 的课程单独提取静态正文。不会执行示例或抓取远程 PDF。代码块、复杂表格、交互图和超长段落不作为回答依据。
 - 引用展示的是正文摘录，保留公式，省去排版、链接目标和插图。转载课程显示原有署名和许可。《理解深度学习》只索引小节标题、定位原文，服务端拒绝用这本书的片段做检索增强。
-- 浏览器在 Web Worker 里按术语别名、中文字组、标题、选文和跨章链接粗排，读取至多九个候选章节及当前章，按小节去重后返回至多三段。当前采用词法检索。模糊提问可以加上书名、概念或选文再试。
+- 浏览器在 Web Worker 里按术语别名、中文字组、标题、选文和跨章链接粗排，读取至多九个词法候选章节、当前章及预设导学关联的教材，按小节去重后返回至多三段。当前采用词法检索。模糊提问可以加上书名、概念或选文再试。
 - 跨书请求可以没有选文，必须有 1–3 个唯一的 `sourceIds`，格式为章节内容摘要和片段序号。Worker 在验证通过后只从配置的站点读取对应 JSON，拒绝跳转，校验内容摘要、索引范围和长度。拼入本轮材料后再计算额度。模型只能引用本轮编号，客户端按原文地址生成链接，标出缺失或错误的编号。编号正确不能证明论述得到原文支持，仍需对照原文。
 - 更新请求协议时先部署兼容原始划词请求的 Worker，再推送站点。新旧缓存不一致时先刷新页面。找不到相同版本原文时停止生成，不用模型猜出处。
 
@@ -37,8 +37,34 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 - 题目来自章节已有折叠答案、Burn 行内自测和 Strata 选择题。缺少题目时，部分章节提供标明「回忆」的原文对照练习。章节顺序来自侧栏，前置关系只取正文明确标出的链接。练习内容变化后旧题号不再参加复习。
 - 客观题按选项判分，开放题自行核对参考答案。当天重练、隔天复习或依次间隔 3、7、14、30 天。已读标记不计入掌握度。「请 AI 讲解」仅打开公开题面和参考材料，使用者再次点击发送才调用 AI，草稿、学习记录和笔记不参与请求。
 
+## 在线课程
+
+### 阅读与练习
+
+- 已收录的章节在上方工具栏提供「本章导学」。可以查看前置、下一章、整本书的路线和进度，选择自测、原文回忆或手动复述。原有章节和阅读导航不依赖 AI。
+- 首页、数学底座的[注意力机制](https://lewislau86.github.io/math-for-llms/attention.html)和 TinyLLM 的[自注意力](https://lewislau86.github.io/tinyllm/self-attention.html)提供「Attention 专题」。进入后可先做十题测评，也可点图谱中的任一知识点，按需打开两本教材、练习与实验。知识点按前置关系排序，到期和上次做错的题优先复习。
+- L1、L2 用客观题检查概念，L3 本地核对数值，L4、L5 给出实现任务和迁移问题的自评标准。错题可降级、换题或回到前置知识。每个知识点的实验都能调整参数、核对结果并挑战变式。缩放实验里的熵用自然对数，梯度是 Softmax 对输入分数的对角导数均值。小实验使用合成输入，无法推断实际模型的训练收益或硬件速度。
+- 结课项目只用 Python 标准库，复用现有 Pyodide Worker，点击运行才载入，单次上限 90 秒。只运行可信代码。六组样例和参考实现均在 `docs/public/learning/attention.py`，本地可执行 `python3 docs/public/learning/attention.py`。样例用于自检，无法证明任意输入都正确。
+- 普通阅读不加载题库、图谱或 Python。单次专题练习默认在面板内暂存，启用「本机记录」后，浏览器将保留当前学习结果。每个知识点最多记录最近 200 次题号、等级、时间、对错、提示和自评标志，以及实验和项目通过时间。合并导入时专题按记录去重，项目保留较新的通过时间。已读、提示和自评均不能产生独立答题证据。掌握需独立通过 L1–L3、完成实验挑战且独立证据至少相隔 24 小时。使用提示后 24 小时内同级重答不计独立证据。
+- 导师支持讲解、导学、引导、考官、实验五种模式，使用原免费 Worker。预设问题只填入草稿，原文搜索不调用 AI，模式切换后对话相互隔离。教学入口不提供付费登录。学习摘要要另行勾选，随本次提问提交。Notebook 的代码与输出各自默认关闭，可单独选择最后一次运行的文本摘录，每项最多 240 字。预览后仍需主动发送。发出的问题和答案可作为本模式最近四轮上下文，关闭后清除会话。
+
+### 接入课程
+
+1. 继续在站内课程目录写 Markdown，按侧栏指定顺序登记。新课程同时更新 `theme/reader/books.ts` 中的路径与书名。不要手改生成的 JSON。
+2. `npm run docs:rag` 在生成原文索引后调用 `scripts/build-learning-data.mjs`。通用导学保留指向同书较早章节的明确前置，其余链接仍可从原文和检索访问。VitePress 只向收录的页面写入入口标记，课程索引按需获取。仅提供链接的教材继续遵守原有约束。
+3. 深度专题另行编写 `theme/learning/concepts.ts` 的依赖与真实锚点，以及 `questions.ts`、`mastery.ts` 和 `experiments.ts` 中对应的题目、记录和可核算实验。预设导学优先使用这些教材小节，修改问题后恢复自由检索。服务端仍通过摘要验证章节和片段。自动接入章节不会自动生成已审校的知识点或题目。
+4. 使用 `.nvmrc` 指定的 Node 和 Python 3 执行 `npm run docs:build`。构建后会验证索引一致性、所有课程页、专题锚点、题目与实验、旧记录兼容、Worker 权限和配额。新增锚点或 Notebook 后要重新执行。
+
 ## 回归
 
 `npm run docs:rag && npm run docs:check-reader` 在本地运行检索样例、题库、学习记录、引用校验和模拟 Worker 测试。全站构建还会逐条核实章节内容摘要和 HTML 锚点。测试不访问外部模型，不证明线上推理或 Turnstile 成功。线上检查时从 TinyLLM 自注意力一章提问「根号 d 是干嘛的」，核对数学底座的缩放原文，随后由真实读者完成人机验证、追问、保存和自测。
+
+可选的浏览器验收使用独立的 Chrome 临时环境。在仓库根目录执行以下命令，另一个终端运行最后一行。脚本逐门检查课程入口，实际运行 Python 和 Notebook，核对手机暗色布局与导入、撤销授权。浏览器只允许访问本站资源，断言没有尝试调用验证服务或模型。截图放在 `.cache/learning-browser/`。
+
+```sh
+npm install --prefix .cache/learning-browser --no-save playwright-core@1.66.1
+npm run docs:preview -- --host 127.0.0.1 --port 4173
+NODE_PATH="$PWD/.cache/learning-browser/node_modules" node scripts/check-learning-browser.mjs
+```
 
 专属邮箱登录与 Whitzard 的独立部署见[专属阅读助教](../reader-private/README.md)。

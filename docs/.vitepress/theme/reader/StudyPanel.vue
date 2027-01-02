@@ -1,13 +1,19 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch, nextTick } from 'vue'
 import { useRoute } from 'vitepress'
 import { loadChapter } from '../../../../workers/reader-ai/sources.mjs'
-import { emptyStudy, parseStudy, record, type Card, type Review, type Study } from './study'
+import { emptyStudy, parseStudy, mergeStudy, record, type Card, type Review, type Study } from './study'
 import type { Entry as SearchEntry } from './readerSearch'
 import BookSource from '../components/BookSource.vue'
-type Entry = Omit<SearchEntry, 'headings' | 'keywords' | 'links'>
+import { concepts, type LearningEntry } from '../learning/concepts'
+import { emptyProgress } from '../learning/mastery'
+import { stats } from '../learning/path'
+type Entry = Omit<SearchEntry, 'headings' | 'keywords' | 'links'> & LearningEntry
 import './assistant.css'
 
+const props = defineProps<{ initial?: 'home' | 'path' | 'lesson' }>()
+const LessonPanel = defineAsyncComponent(() => import('../learning/LessonPanel.vue'))
+const LearningPath = defineAsyncComponent(() => import('../learning/LearningPath.vue'))
 const ReaderAnswer = defineAsyncComponent(() => import('./ReaderAnswer.vue'))
 const ReaderAssistant = defineAsyncComponent(() => import('./ReaderAssistant.vue'))
 const emit = defineEmits<{ close: [] }>()
@@ -17,7 +23,49 @@ const modal = ref<HTMLDialogElement>()
 const entries = ref<Entry[]>([])
 const bySlug = computed(() => new Map(entries.value.map(c => [c.slug, c])))
 const here = computed(() => bySlug.value.get(slug))
-const view = ref<'home' | 'quiz' | 'privacy'>('home')
+const view = ref<'home' | 'quiz' | 'privacy' | 'path' | 'lesson'>(props.initial ?? 'home')
+const start = ref('')
+const rememberPath = ref(false)
+const fromLesson = ref(false)
+const temporary = ref<Study>(emptyStudy())
+const progress = computed(() => data.value?.progress ?? temporary.value.progress ?? emptyProgress())
+const counts = computed(() => stats(progress.value, now.value))
+const chapterConcepts = computed(() => concepts.filter(c => here.value?.conceptIds?.includes(c.id)))
+function updateProgress(updates: Partial<Study>) {
+  if (data.value) write({ ...data.value, ...updates })
+  else temporary.value = { ...temporary.value, ...updates }
+  now.value = Date.now()
+}
+function top() {
+  nextTick(() => modal.value?.querySelector('.ai-scroll')?.scrollTo(0,0))
+}
+watch(view,top)
+function openPath(id = '') {
+  start.value = id
+  view.value = 'path'
+}
+function privacy() {
+  fromLesson.value = view.value === 'lesson'
+  rememberPath.value = view.value === 'path'
+  view.value = 'privacy'
+}
+function leaveSettings() {
+  if (rememberPath.value) {
+    rememberPath.value = false
+    status.value = ''
+    confirmDelete.value = false
+    view.value = 'path'
+  } else if (fromLesson.value) {
+    fromLesson.value = false
+    view.value = 'lesson'
+  } else home()
+}
+function enable() {
+  if (write(temporary.value)) {
+    temporary.value = emptyStudy()
+    leaveSettings()
+  }
+}
 const busy = ref(false)
 const error = ref('')
 const status = ref('')
@@ -81,7 +129,14 @@ function restore() {
   }
 }
 function sync(event: StorageEvent) {
-  if (event.key === key || !event.key) restore()
+  if (event.key === key || !event.key) {
+    const wasEnabled = !!data.value
+    restore()
+    if (wasEnabled && !data.value) {
+      temporary.value = emptyStudy()
+      home()
+    }
+  }
 }
 function write(next: Study | undefined) {
   try {
@@ -118,14 +173,12 @@ async function merge(ev: Event) {
     if (file.size > 2 * 1024 * 1024) throw Error()
     const imported = parseStudy(await file.text())
     if (!data.value) return
-    for (const [s, t] of Object.entries(imported.read)) data.value.read[s] = Math.max(data.value.read[s] ?? 0, t)
-    for (const [id, r] of Object.entries(imported.reviews)) {
-      if ((data.value.reviews[id]?.last ?? 0) < r.last) data.value.reviews[id] = r
-    }
-    if (write(data.value)) status.value = '已合并本机记录，同一题保留较新一次。'
+    if (write(mergeStudy(data.value, imported))) status.value = '已合并本机记录，章节自测保留较新一次，专题练习按时间去重。'
   } catch { error.value = '无法导入，请选择学习中心导出的 JSON 文件。' }
 }
 function home() {
+  fromLesson.value = false
+  rememberPath.value = false
   view.value = 'home'
   now.value = Date.now()
   confirmDelete.value = false
@@ -139,9 +192,20 @@ onMounted(async () => {
   window.addEventListener('storage', sync)
   busy.value = true
   try {
-    const response = await fetch('/reader-rag/study.json', { cache: 'no-cache', signal: abort.signal })
-    if (!response.ok) throw Error()
-    entries.value = await response.json()
+    // The legacy index remains usable during a rolling Pages update.
+    for (const file of ['learning', 'study']) {
+      try {
+        const response = await fetch('/reader-rag/' + file + '.json', { cache: 'no-cache', signal: abort.signal })
+        if (!response.ok) throw Error()
+        const list = await response.json()
+        if (!Array.isArray(list) || !list.length || !list.every(e => Array.isArray(e.cardIds))) throw Error()
+        entries.value = list
+        if (view.value === 'lesson' && !here.value) home()
+        break
+      } catch (cause) {
+        if (abort.signal.aborted || file === 'study') throw cause
+      }
+    }
   } catch { error.value = '未能加载课程目录，请关闭后重试。' }
   finally { busy.value = false }
 })
@@ -205,17 +269,31 @@ function reveal() {
 </script>
 
 <template>
-  <dialog ref="modal" class="reader-ai reader-ignore study" aria-labelledby="study-title" @close="emit('close')" @click.self="emit('close')">
+  <dialog ref="modal" class="reader-ai reader-ignore study" :class="{'learn-wide':view==='path'}" aria-labelledby="study-title" @close="emit('close')" @click.self="emit('close')">
     <div class="ai-panel">
       <header class="ai-head">
-        <button v-if="view !== 'home'" type="button" aria-label="返回学习中心" @click="home">‹</button>
-        <h2 id="study-title">{{ view === 'privacy' ? '学习记录设置' : view === 'quiz' ? '章节自测' : '学习中心' }}</h2>
+        <button v-if="view !== 'home'" type="button" :aria-label="rememberPath ? '返回专题' : fromLesson ? '返回本章导学' : '返回学习中心'" @click="view === 'privacy' ? leaveSettings() : home()">‹</button>
+        <h2 id="study-title">{{ view === 'lesson' ? '本章导学' : view === 'path' ? 'Attention 专题' : view === 'privacy' ? '学习记录设置' : view === 'quiz' ? '章节自测' : '学习中心' }}</h2>
         <button type="button" aria-label="关闭学习中心" @click="emit('close')">×</button>
       </header>
       <div class="ai-scroll">
         <p v-if="error" role="alert" class="ai-error">{{ error }}</p>
         <p v-if="busy" class="ai-muted" role="status">正在读取课程…</p>
+        <LessonPanel v-if="view==='lesson' && here" :chapter="here" :catalog="entries" :study="data" @quiz="chapter(here)"
+          @mark="markRead(slug)" @select="openPath" @privacy="privacy" />
+        <LearningPath v-if="view==='path' || rememberPath" v-show="view==='path'" :progress="progress" :start="start"
+          :saved="!!data" :completed="!!(data?.projectAt || temporary.projectAt)" @update="updateProgress({ progress:$event })"
+          @project="updateProgress({ projectAt:Date.now() })" @privacy="privacy" @top="top" />
         <template v-if="view === 'home'">
+          <div v-if="!here || chapterConcepts.length || Object.keys(progress.concepts).length" class="topic-link">
+            <button class="study-row" @click="openPath()">
+              <span><strong>Attention 专题</strong><small>数学底座 × TinyLLM · {{ concepts.length }} 个知识点</small></span>
+              <span>{{ counts.due ? counts.due + ' 项待复习' : counts.mastered + ' 已掌握' }} ›</span>
+            </button>
+            <div v-if="chapterConcepts.length" class="topic-chips">
+              <button v-for="c of chapterConcepts" :key="c.id" @click="openPath(c.id)">{{ c.name }}</button>
+            </div>
+          </div>
           <div v-if="data" class="study-stats">
             <div><b>{{ due.length }}</b>今日复习</div>
             <div><b>{{ weak.length }}</b>待加强</div>
@@ -224,12 +302,12 @@ function reveal() {
           <div v-if="data" class="study-row">
             <button v-if="due.length" class="primary" :disabled="busy" @click="begin(due)">开始复习</button>
             <span v-else>{{ reviews.length ? '下次复习 · ' + date(reviews[0].due) : '自测后可安排复习' }}</span>
-            <button class="plain" @click="view = 'privacy'">记录设置</button>
+            <button class="plain" @click="privacy">记录设置</button>
           </div>
           <div v-else class="ai-scope">
             <strong>先试一题，或开启复习计划</strong>
             <p>默认不记录。开启后，已读标记和自测结果只保存在这个浏览器里。</p>
-            <button class="plain" @click="view = 'privacy'">了解并设置学习记录 →</button>
+            <button class="plain" @click="privacy">了解并设置学习记录 →</button>
           </div>
           <template v-if="here">
             <h3>{{ here.title }}</h3>
@@ -237,6 +315,7 @@ function reveal() {
               <button v-if="here.cardIds.length" class="primary" :disabled="busy" @click="chapter(here)">
                 {{ here.count ? '本章自测' : '回忆本章' }} · {{ here.cardIds.length }} 题
               </button>
+              <button class="plain" @click="view='lesson'">本章导学</button>
               <button v-if="data" class="plain" @click="markRead(slug)">{{ data.read[slug] ? '已读 · 撤销' : '标记已读' }}</button>
             </div>
             <template v-if="prerequisites.length">
@@ -267,10 +346,14 @@ function reveal() {
         </template>
         <template v-if="view === 'privacy'">
           <h3>在本机安排复习</h3>
-          <p>只记录你标记已读的章节、题号、自测结果、次数和时间。作答草稿、私人笔记和学习记录不会发给 AI，也不会自动跨设备同步。</p>
+          <p>开启后，本浏览器会保存已读标记、题号、对错、提示使用情况、自评、时间和通过的实验与项目。包含本次专题练习的结果。不会保存预测、代码、作答草稿或对话，也不会自动跨设备同步。</p>
+          <p>私人笔记不会交给导师。只有你主动勾选时，才会把预览的学习摘要随问题发给免费 AI。</p>
+          <h3>专题掌握度</h3>
+          <p>需独立通过 L1 至 L3、完成实验挑战，并有相隔至少 24 小时的独立答题。使用提示后 24 小时内的同级重试和开放题自评不计独立证据。按表现安排 1、3、7、14 或 30 天后复习。</p>
+          <h3>章节自测</h3>
           <p>答错或选「再练」的题当天复习，「模糊」隔一天。选「理解」后间隔 3、7、14、30 天。按期连续答对或自评理解 3 次，标记为已掌握。提前重复练习不增加连续次数。</p>
           <p>开放题按自评记录，掌握度仅供参考。清理浏览器数据会删除记录，可先导出备份。</p>
-          <button v-if="!data" class="primary" @click="write(emptyStudy()) && home()">同意并开启本机记录</button>
+          <button v-if="!data" class="primary" @click="enable()">同意并开启本机记录</button>
           <template v-else>
             <div class="study-row">
               <button class="plain" @click="download">导出记录</button>
@@ -278,7 +361,7 @@ function reveal() {
             </div>
             <button v-if="!confirmDelete" class="plain danger" @click="confirmDelete = true">撤回授权并清除学习记录</button>
             <div v-else>
-              <p>将删除本机自测和已读记录，保留原有书签、阅读位置和笔记。</p>
+              <p>将删除本机自测、已读、专题练习与实验记录，保留原有书签、阅读位置和笔记。</p>
               <div class="study-row">
                 <button class="plain danger" @click="write(undefined) && home()">确认清除</button>
                 <button class="plain" @click="confirmDelete = false">取消</button>
@@ -330,6 +413,12 @@ function reveal() {
 </template>
 
 <style scoped>
+.topic-link { background:var(--vp-c-bg-soft); padding:4px 14px; margin-bottom:16px; border-radius:12px; }
+.topic-link .study-row {border:0; color:var(--vp-c-brand-1);}
+.topic-link strong {font-weight:650;font-size:16px;}
+.topic-chips {display:flex; flex-wrap:wrap; gap:6px; padding-bottom:10px;}
+.topic-chips button {font-size:12px; border:1px solid var(--vp-c-divider); border-radius:8px; padding:4px 8px;}
+.topic-chips button:hover {color:var(--vp-c-brand-1);border-color:currentColor;}
 .study .ai-head button:first-child { margin: 0; font-size: 26px; }
 .study h3 { margin: 22px 0 9px; }
 .study p { margin: 10px 0; }

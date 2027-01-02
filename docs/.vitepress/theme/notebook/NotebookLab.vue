@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { withBase } from 'vitepress'
 import { canRunInBrowser } from './runtime'
+import { bookOf } from '../reader/books'
+import { excerpt, notebookQuestion, outputExcerpt } from './notebookTutor'
 import { Notebook, type CellHandle, type Ipynb, type OutputType, type Plugin } from '@jupyter-kit/vue'
 import { createEditorPlugin } from '@jupyter-kit/editor-codemirror'
 import { python } from '@codemirror/lang-python'
@@ -10,6 +12,35 @@ import { EditorView } from '@codemirror/view'
 const props = defineProps<{ course: string; slug: string; notebook: Ipynb }>()
 const emit = defineEmits<{ close: [] }>()
 const dialog = ref<HTMLDialogElement>()
+const ReaderAssistant = defineAsyncComponent(() => import('../reader/ReaderAssistant.vue'))
+const prepareTutor = ref(false)
+const tutorQuestion = ref<string>()
+const includeCode = ref(false)
+const includeOutput = ref(false)
+const lastRun = shallowRef<{ source: string; output: string }>()
+const courseName = bookOf('/' + props.course + '/')
+const notebookTitle = props.notebook.cells.filter(cell => cell.cell_type === 'markdown')
+  .map(cell => (Array.isArray(cell.source) ? cell.source.join('') : cell.source ?? '').match(/^#\s+(.+)$/m)?.[1])
+  .find(Boolean) ?? props.slug
+const tutorSelection = { title: notebookTitle.slice(0, 160), book: courseName.slice(0, 90), quote: '', before: '', after: '' }
+const previewQuestion = computed(() => notebookQuestion(courseName, notebookTitle,
+  includeCode.value ? lastRun.value?.source : '', includeOutput.value ? lastRun.value?.output : ''))
+function openTutor() {
+  tutorQuestion.value = previewQuestion.value
+  prepareTutor.value = false
+  includeCode.value = false
+  includeOutput.value = false
+}
+function toggleTutor() {
+  prepareTutor.value = !prepareTutor.value
+  resetSharing()
+  if (prepareTutor.value) dialog.value?.scrollTo(0, 0)
+}
+function resetSharing() {
+  includeCode.value = false
+  includeOutput.value = false
+}
+
 const canRun = canRunInBrowser(props.course, props.slug)
 const busy = ref(false)
 const dirty = ref(false)
@@ -52,6 +83,8 @@ function execute(source: string): Promise<OutputType[]> {
       clearTimeout(timeout)
       cancel = undefined
       failed = outputs.some(o => o.output_type === 'error')
+      lastRun.value = { source: excerpt(source), output: outputExcerpt(outputs) }
+      resetSharing()
       resolve(outputs)
     }
     cancel = () => finish([{ output_type: 'error', ename: 'Interrupted', evalue: '运行已中止',
@@ -155,6 +188,7 @@ function shortcut(event: KeyboardEvent) {
   }
 }
 function edited() {
+  resetSharing()
   dirty.value = codeCells().some(c => original.get(c.index) !== asText(c.cell.source))
   status.value = canRun ? '代码已修改，已有输出可能过期。建议重新运行全部。' : '代码已修改。输出仍为原实验记录，请下载后重新运行。'
 }
@@ -196,15 +230,31 @@ onBeforeUnmount(() => {
           <button v-if="canRun && busy" @click="stop">停止并重置</button>
           <button v-else-if="canRun" class="primary" @click="run()">运行全部</button>
           <button :disabled="busy" @click="save">下载副本</button>
+          <button :disabled="busy" @click="toggleTutor">AI 实验指导</button>
           <button @click="close">关闭</button>
         </div>
         <p role="status">{{ status }}</p>
       </header>
+      <div v-if="prepareTutor" class="lab-tutor">
+        <strong>准备实验问题 · 免费 AI</strong>
+        <p>默认只带入公开课程名与标题。不会自动发送。下一步仍可编辑提问。</p>
+        <template v-if="lastRun">
+          <label><input v-model="includeCode" type="checkbox" /> 带入最后运行单元格的代码短摘录</label>
+          <label><input v-model="includeOutput" type="checkbox" :disabled="!lastRun.output" /> 带入该次运行的输出或报错短摘录</label>
+        </template>
+        <p v-else>浏览器运行单元格后，可选择分享代码或输出摘录。</p>
+        <p>发送前请检查密码、API Key、个人信息与本地路径。仅摘录文本，不发送整个 Notebook，摘录可能不完整。</p>
+        <pre aria-label="将带入 AI 助教的提问预览">{{ previewQuestion }}</pre>
+        <button :disabled="busy" @click="openTutor">预览无误，进入助教编辑</button>
+        <button @click="prepareTutor = false; resetSharing()">取消</button>
+      </div>
       <section @keydown.capture="shortcut" :inert="busy">
         <p v-if="canRun" class="lab-help">首次请运行全部。Shift + Enter 可运行当前格，运行全部会重置变量。每格限时 90 秒。</p>
         <Notebook :ipynb="notebook" :plugins="plugins" :executor="canRun ? executor : undefined" :filename="file" />
       </section>
     </dialog>
+    <ReaderAssistant v-if="tutorQuestion !== undefined" :selection="tutorSelection" lookup no-save
+      initial-mode="lab" :initial-question="tutorQuestion" @close="tutorQuestion = undefined" />
   </Teleport>
 </template>
 
@@ -222,6 +272,12 @@ html:has(.nb-lab[open]) { overflow: hidden; }
 .nb-lab header p { margin:5px 0 0; font-size:13px; color:var(--vp-c-text-2); }
 .nb-lab section { padding: 10px 24px 38px; overflow-wrap:anywhere; }
 .nb-lab .lab-help { font-size:13px; line-height:1.7; color:var(--vp-c-text-2); }
+.nb-lab .lab-tutor { margin: 14px 24px; padding: 14px; border: 1px solid var(--vp-c-divider); border-radius: 10px; background: var(--vp-c-bg-soft); }
+.nb-lab .lab-tutor p { margin: 8px 0; font-size: 13px; line-height: 1.7; color: var(--vp-c-text-2); }
+.nb-lab .lab-tutor label { display: block; margin: 9px 0; font-size: 13px; cursor: pointer; }
+.nb-lab .lab-tutor input { appearance: auto; accent-color: var(--vp-c-brand-1); }
+.nb-lab .lab-tutor pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--vp-c-bg); border-radius: 8px; }
+.nb-lab .lab-tutor button { margin: 4px 8px 0 0; }
 .nb-lab .jknb-root { max-width:none; width:100%; margin:0; }
 .nb-lab .text_cell_render { line-height:1.75; }
 .nb-lab .text_cell_render :is(p,ul,ol) { margin:8px 0; }
@@ -247,6 +303,7 @@ html:has(.nb-lab[open]) { overflow: hidden; }
   .nb-lab { width:100vw; max-height:100dvh; height:100dvh; border:none; border-radius:0; }
   .nb-lab header, .nb-lab section { padding-inline:14px; }
   .nb-lab .lab-actions strong { flex-basis:100%; font-size:14px; }
+  .nb-lab .lab-tutor { margin-inline:14px; }
   .nb-lab button { padding:5px 9px; font-size:13px; }
 }
 </style>

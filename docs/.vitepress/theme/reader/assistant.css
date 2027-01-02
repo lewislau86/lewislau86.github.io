@@ -194,3 +194,12 @@ html:has(.reader-ai[open]) { overflow: hidden; }
 
 .reader-ai .book-source { margin: 12px 0; padding: 9px 11px; font-size: 12px; line-height: 1.65; }
 .ai-footer .ai-disclosure { margin: 0 0 8px; }
+
+.ai-tutor { margin: 14px 0; padding: 10px; border: 1px solid var(--vp-c-divider); border-radius: 10px; }
+.ai-tutor-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.ai-tutor-tabs button { flex: 1; min-width: 48px; padding: 7px 5px; border-radius: 7px; color: var(--vp-c-text-2); }
+.ai-tutor-tabs button[aria-pressed=true] { background: var(--vp-c-brand-soft); color: var(--vp-c-brand-1); font-weight: 650; }
+.ai-tutor-tabs button:disabled { opacity: .6; }
+.ai-tutor p { margin-top: 7px; font-size: 12px; color: var(--vp-c-text-2); }
+.ai-learning-consent { padding: 10px; border: 1px solid var(--vp-c-divider); border-radius: 9px; }
+.ai-learning-consent p { white-space: pre-wrap; overflow-wrap: anywhere; }

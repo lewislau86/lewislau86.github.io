@@ -1,12 +1,18 @@
 <script setup lang="ts">
-import { defineAsyncComponent, ref } from 'vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
+import { useData } from 'vitepress'
 const StudyPanel = defineAsyncComponent(() => import('./StudyPanel.vue'))
-const open = ref(false)
+const { page } = useData()
+const open = ref<'home' | 'path' | 'lesson'>()
+const pilot = computed(() => ['index.md','tinyllm/self-attention.md','math-for-llms/attention.md',
+  'tinyllm/notebooks/self-attention.md','math-for-llms/notebooks/attention.md'].includes(page.value.relativePath))
 </script>
 
 <template>
-  <button class="reader-chip reader-ignore" type="button" @click="open = true">学习中心</button>
+  <button class="reader-chip reader-ignore" type="button" @click="open = 'home'">学习中心</button>
+  <button v-if="page.frontmatter.studyChapter" class="reader-chip reader-ignore" type="button" @click="open = 'lesson'">本章导学</button>
+  <button v-if="pilot" class="reader-chip active reader-ignore" type="button" @click="open = 'path'">Attention 专题</button>
   <Teleport to="body">
-    <StudyPanel v-if="open" @close="open = false" />
+    <StudyPanel v-if="open" :initial="open" @close="open = undefined" />
   </Teleport>
 </template>

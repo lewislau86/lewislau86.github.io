@@ -1,4 +1,4 @@
-import { candidates, createSearch, type Chapter, type Entry, type Query } from './readerSearch'
+import { candidates, lessonSources, type Chapter, type Entry, type Query } from './readerSearch'
 import { loadChapter, reference } from '../../../../workers/reader-ai/sources.mjs'
 
 let entries: Entry[] | undefined
@@ -15,7 +15,7 @@ self.onmessage = async ({ data }: MessageEvent<Query>) => {
     const chapters: Chapter[] = await Promise.all(selected.map(async ({ hash }) => ({
       ...await loadChapter(location.origin, hash), hash,
     })))
-    const ids = createSearch(chapters)(data)
+    const ids = lessonSources(chapters, data)
     const sources = ids.map(id => reference(id, chapters.find(c => c.hash === id.split(':')[0])))
     // Keep reference numbers contiguous for AI. Link-only works never enter prompts.
     sources.sort((a, b) => Number(!!b.text) - Number(!!a.text))

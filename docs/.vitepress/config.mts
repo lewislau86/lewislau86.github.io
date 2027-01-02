@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs'
 import { defineConfig } from 'vitepress'
 import * as sfc from 'vue/compiler-sfc'
 import { servePython, copyPython } from './notebook-runtime.ts'
@@ -29,7 +30,15 @@ import strataInferenceSidebar from './strata-inference-sidebar.json' with { type
 // Markdown 页编译期间保留模板语法树，下一轮 SSR 会重新解析页面。
 const templates = new Map<string, NonNullable<sfc.SFCDescriptor['template']>>()
 
+// Embed a single flag. The full learning index is fetched only when the reader opens the panel.
+const learningFile = new URL('../public/reader-rag/learning.json', import.meta.url)
+const chapters = new Set<string>(existsSync(learningFile)
+  ? JSON.parse(readFileSync(learningFile, 'utf8')).map((e: { slug: string }) => e.slug + '.md') : [])
+
 export default defineConfig({
+  transformPageData(page) {
+    if (chapters.has(page.relativePath)) page.frontmatter.studyChapter = true
+  },
   lang: 'zh-CN',
   title: 'Lewis 的知识库',
   description: '按主题整理技术研究、项目文档与学习笔记。',
