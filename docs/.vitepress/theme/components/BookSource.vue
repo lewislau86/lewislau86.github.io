@@ -3,19 +3,21 @@
 import { computed } from 'vue'
 import { useRoute } from 'vitepress'
 
+const props = defineProps<{ path?: string }>()
 const route = useRoute()
 const book = computed(() => {
-  if (route.path.startsWith('/math-for-llms/')) return 'math'
-  if (route.path.startsWith('/opencode-source/')) return 'opencode'
-  if (route.path.startsWith('/understanding-deep-learning/book/')) return 'udl'
-  if (route.path.startsWith('/moe-handbook-zh/')) return 'moe'
-  if (route.path.startsWith('/strata-inference/')) return 'strata'
-  if (route.path.startsWith('/gguf-quant-internals/')) return 'gguf'
-  if (route.path.startsWith('/ontology/')) return 'ontology'
-  if (route.path.startsWith('/deep-rl/')) return 'deep-rl'
-  if (/^\/post-training\/(datawhale|notebooks)\//.test(route.path)) return 'datawhale'
-  if (route.path.startsWith('/post-training/rlhf/')) return 'rlhf'
-  if (route.path.startsWith('/post-training/alignment/')) return 'alignment'
+  const path = props.path ?? route.path
+  if (path.startsWith('/math-for-llms/')) return 'math'
+  if (path.startsWith('/opencode-source/')) return 'opencode'
+  if (path.startsWith('/understanding-deep-learning/book/')) return 'udl'
+  if (path.startsWith('/moe-handbook-zh/')) return 'moe'
+  if (path.startsWith('/strata-inference/')) return 'strata'
+  if (path.startsWith('/gguf-quant-internals/')) return 'gguf'
+  if (path.startsWith('/ontology/')) return 'ontology'
+  if (path.startsWith('/deep-rl/')) return 'deep-rl'
+  if (/^\/post-training\/(datawhale|notebooks)\//.test(path)) return 'datawhale'
+  if (path.startsWith('/post-training/rlhf/')) return 'rlhf'
+  if (path.startsWith('/post-training/alignment/')) return 'alignment'
   return null
 })
 </script>

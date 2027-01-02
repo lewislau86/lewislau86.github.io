@@ -4,8 +4,9 @@ import { Marked } from 'marked'
 import DOMPurify from 'dompurify'
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
+import type { Source } from './readerSearch'
 
-const props = defineProps<{ text: string }>()
+const props = defineProps<{ text: string; sources?: Source[] }>()
 const target = ref<HTMLElement>()
 
 onMounted(() => {
@@ -40,6 +41,27 @@ onMounted(() => {
         'blockquote', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'h1', 'h2', 'h3', 'h4', 'hr', 'span'],
       ALLOWED_ATTR: ['data-math'], ALLOW_DATA_ATTR: false,
     }))
+    // Only link to URLs from resolved local references, never a model URL.
+    if (props.sources?.length) {
+      const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)
+      const nodes: Text[] = []
+      while (walker.nextNode()) nodes.push(walker.currentNode as Text)
+      for (const text of nodes) {
+        if (text.parentElement?.closest('code,pre') || !/\[\d+\]/.test(text.data)) continue
+        text.replaceWith(...text.data.split(/(\[\d+\])/).map(piece => {
+          const match = /^\[(\d+)\]$/.exec(piece)
+          const source = match && props.sources?.[Number(match[1]) - 1]
+          if (!source) return piece
+          const a = document.createElement('a')
+          a.textContent = piece
+          a.title = source.book + ' · ' + source.section
+          a.href = source.url
+          a.target = '_blank'
+          a.rel = 'noopener noreferrer'
+          return a
+        }))
+      }
+    }
     for (const el of node.querySelectorAll<HTMLElement>('[data-math]')) {
       const math = formulas[Number(el.dataset.math)]
       katex.render(math.tex, el, { displayMode: math.display, trust: false, throwOnError: false,

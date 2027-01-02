@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute } from 'vitepress'
-import { chat, verify, type SelectionContext, type Turn } from './readerAi'
+import ReaderSources from './ReaderSources.vue'
+import type { Source } from './readerSearch'
+import { chat, checkCitations, createLookup, verify, type SelectionContext, type Turn } from './readerAi'
 import { page, persist } from './store'
 import './assistant.css'
 
 const ReaderAnswer = defineAsyncComponent(() => import('./ReaderAnswer.vue'))
-const props = defineProps<{ selection: SelectionContext }>()
+const props = defineProps<{ selection: SelectionContext; lookup?: boolean; noSave?: boolean }>()
 const emit = defineEmits<{ close: [] }>()
 const route = useRoute()
 const modal = ref<HTMLDialogElement>()
@@ -15,10 +17,17 @@ const widget = ref<HTMLElement>()
 const input = ref<HTMLTextAreaElement>()
 const question = ref('')
 const context = ref(true)
+const across = ref(!!props.lookup)
+const search = createLookup()
+const examples = [
+  '注意力为什么要除以根号 d？',
+  'KV Cache 缓存了什么？',
+  'Agentgateway 如何审核工具调用？',
+]
 const status = ref('')
 const error = ref('')
 const remaining = ref<string | null>(null)
-const turns = ref<(Turn & { saved?: boolean; complete?: boolean; truncated?: boolean })[]>([])
+const turns = ref<(Turn & { saved?: boolean; complete?: boolean; truncated?: boolean; sources?: Source[]; warning?: string })[]>([])
 let controller: AbortController | undefined
 const actions = [
   ['通俗解释', '请用初学者能听懂的话解释选文。'],
@@ -27,7 +36,7 @@ const actions = [
   ['代码演示', '请给出最小的 Python 示例并解释预期结果。'],
   ['前置知识', '理解这段话需要哪些前置知识？请按顺序简要讲解。'],
 ]
-const valid = props.selection.quote.length > 0 && props.selection.quote.length <= 2000
+const valid = props.lookup || (props.selection.quote.length > 0 && props.selection.quote.length <= 2000)
 
 // On mobile the on-screen keyboard changes the visible area, not the layout viewport.
 function fitViewport() {
@@ -48,6 +57,7 @@ onBeforeUnmount(() => {
   window.visualViewport?.removeEventListener('resize', fitViewport)
   window.visualViewport?.removeEventListener('scroll', fitViewport)
   controller?.abort()
+  search.close()
   modal.value?.close()
 })
 
@@ -57,7 +67,7 @@ function follow(force = false) {
   nextTick(() => { el.scrollTop = el.scrollHeight })
 }
 
-async function send(value: string) {
+async function send(value: string, local = false) {
   const q = value.trim()
   if (!q || status.value || !valid || q.length > 600) return
   const request = controller = new AbortController()
@@ -65,26 +75,43 @@ async function send(value: string) {
   const timer = setTimeout(() => { timeout = true; request.abort() }, 90000)
   const history = turns.value.filter(t => t.complete)
   error.value = ''
-  question.value = ''
+  if (!local) question.value = ''
+  const last = turns.value[turns.value.length - 1]
+  if (!last?.complete && !last?.answer && last?.question === q) turns.value.pop()
   turns.value.push({ question: q, answer: '' })
   const turn = turns.value[turns.value.length - 1]
-  status.value = '正在验证访问…'
+  status.value = across.value ? '正在检索原文…' : '正在验证访问…'
   follow(true)
   try {
+    if (across.value) {
+      turn.sources = await search.retrieve({
+        question: actions.some(a => a[1] === q) ? '' : q, path: route.path, quote: props.selection.quote,
+        previous: history.slice(-2).map(t => t.question).join(' '),
+      }, request.signal)
+      request.signal.throwIfAborted()
+      if (!turn.sources.length) {
+        question.value = q
+        return
+      }
+      if (local || !turn.sources.some(s => s.text)) return
+      status.value = '正在验证访问…'
+    }
     const token = await verify(widget.value!, request.signal)
     request.signal.throwIfAborted()
-    status.value = '正在阅读选文…'
+    status.value = across.value ? '正在核对原文…' : '正在阅读选文…'
     const material = context.value ? props.selection : { ...props.selection, before: '', after: '' }
     const result = await chat(material, q, history, token, request.signal, s => {
       status.value = '正在回答…'
       turn.answer += s
       follow()
-    })
+    }, turn.sources?.filter(s => s.text).map(source => source.id))
+    if (turn.sources) Object.assign(turn, checkCitations(turn.answer, turn.sources.filter(s => s.text).length))
     turn.complete = true
     turn.truncated = result.truncated
     remaining.value = result.remaining
   } catch (err) {
-    if (!turn.answer) turns.value.pop()
+    if (!turn.answer && !turn.sources) turns.value.pop()
+    if (turn.answer && turn.sources) Object.assign(turn, checkCitations(turn.answer, turn.sources.filter(s => s.text).length))
     question.value = q
     error.value = timeout ? '等待超时，请重试。' : request.signal.aborted ? '已停止回答。'
       : err instanceof TypeError ? '无法连接助教，请检查网络后重试。'
@@ -101,7 +128,9 @@ function save(index: number) {
   const turn = turns.value[index]
   if (!turn.complete || turn.saved) return
   const entry = page(route.path, props.selection.title)
-  const note = ['选文：' + props.selection.quote, '提问：' + turn.question, 'AI 助教：' + turn.answer].join('\n')
+  const refs = turn.sources?.map((s, i) => '[' + (i + 1) + '] ' + s.book + ' · ' + s.section + ' ' + location.origin + s.url)
+  const note = [props.selection.quote && '选文：' + props.selection.quote, '提问：' + turn.question,
+    'AI 助教：' + turn.answer, turn.warning, ...(refs ?? [])].filter(Boolean).join('\n')
   const old = entry.note
   const updated = entry.noteUpdated
   entry.note = [old, note].filter(Boolean).join('\n\n')
@@ -136,30 +165,44 @@ function keydown(e: KeyboardEvent) {
       </header>
 
       <div ref="scroll" class="ai-scroll">
-        <div class="ai-chapter">{{ selection.title }}</div>
+        <div v-if="!props.lookup" class="ai-chapter">{{ selection.title }}</div>
         <blockquote v-if="selection.quote">{{ selection.quote }}</blockquote>
         <p v-if="!valid" class="ai-error">
           {{ selection.quote ? '选文超过 2,000 字，请重新选择短一些的段落。' : '请选取正文文字，公式图片和交互图暂不支持。' }}
         </p>
         <template v-else>
-          <details class="ai-context">
+          <details v-if="!props.lookup" class="ai-context">
             <summary>{{ context ? '包含附近正文' : '仅发送选文和标题' }} · 查看范围</summary>
             <label><input v-model="context" type="checkbox" :disabled="!!status || !!turns.length" /> 附带前后各最多 280 字</label>
             <p v-if="context"><span>{{ selection.before }}</span><mark>{{ selection.quote }}</mark><span>{{ selection.after }}</span></p>
           </details>
+          <div v-if="!props.lookup" class="ai-modes" aria-label="回答方式">
+            <button type="button" :aria-pressed="!across" :disabled="!!status" @click="across = false">解释选文</button>
+            <button type="button" :aria-pressed="across" :disabled="!!status" @click="across = true">跨书问答</button>
+          </div>
+          <div v-if="across" class="ai-scope">
+            <strong>跨书问答</strong>
+            <p>从全站课程中查找相关小节。点「查原文」只在本机搜索，不消耗 AI 额度。</p>
+          </div>
           <template v-if="!turns.length">
-            <h3>想怎么理解这段话？</h3>
-            <div class="ai-actions">
+            <h3>{{ props.lookup ? '想了解什么？' : '想怎么理解这段话？' }}</h3>
+            <div v-if="props.lookup" class="ai-actions ai-examples">
+              <button v-for="example in examples" :key="example" type="button"
+                @click="question = example; input?.focus()">{{ example }}</button>
+            </div>
+            <div v-else class="ai-actions">
               <button v-for="[label, prompt] in actions" :key="label" type="button" @click="send(prompt)">{{ label }}</button>
             </div>
-            <p class="ai-muted">点击上方选项或发送问题后，Cloudflare 会验证访问并处理选文、书名、章节、所选上下文和最近 4 轮对话。不会读取私人笔记。关闭即清除本次对话，手动保存的回答留在本机。</p>
           </template>
           <article v-for="(turn, index) in turns" :key="index" class="ai-turn">
             <p class="ai-question">{{ turn.question }}</p>
-            <ReaderAnswer v-if="turn.complete" :text="turn.answer" />
-            <div v-else class="ai-stream">{{ turn.answer }}</div>
+            <ReaderAnswer v-if="turn.complete" :text="turn.answer" :sources="turn.sources?.filter(s => s.text)" />
+            <div v-else-if="turn.answer" class="ai-stream">{{ turn.answer }}</div>
+            <p v-if="turn.warning" class="ai-muted">{{ turn.warning }}</p>
+            <ReaderSources v-if="turn.sources?.length" :sources="turn.sources" />
+            <p v-else-if="turn.sources" class="ai-muted">没找到相关原文，试试补充具体术语或章节名。本次未调用 AI。</p>
             <p v-if="turn.truncated" class="ai-muted">已到单次回答长度上限，可追问「请继续」。</p>
-            <button v-if="turn.complete" type="button" class="ai-save" :disabled="turn.saved"
+            <button v-if="turn.complete && !noSave && route.path !== '/'" type="button" class="ai-save" :disabled="turn.saved"
               @click="save(index)">{{ turn.saved ? '已保存到本章笔记' : '存入本章笔记' }}</button>
           </article>
         </template>
@@ -167,13 +210,20 @@ function keydown(e: KeyboardEvent) {
       </div>
 
       <footer v-if="valid" class="ai-footer">
+        <details class="ai-context ai-disclosure">
+          <summary>AI 请求由 Cloudflare 处理 · 查看发送范围</summary>
+          <p>点击快捷问题、「问 AI」、「发送」或按回车后，Cloudflare 会验证访问，处理问题、书名、章节、选文及所选上下文、检索原文和最近 4 轮对话。不会读取私人笔记。关闭即清除本次对话。</p>
+        </details>
         <div ref="widget" class="ai-verify"></div>
         <p v-if="error" role="alert" class="ai-error">{{ error }}</p>
         <form @submit.prevent="send(question)">
           <textarea ref="input" v-model="question" maxlength="600" rows="2" aria-label="向 AI 助教提问"
             :disabled="!!status" :placeholder="turns.length ? '继续追问…' : '输入你的问题…'" @keydown="keydown" />
           <button v-if="status" type="button" @click="controller?.abort()">停止</button>
-          <button v-else type="submit" :disabled="!question.trim()">发送</button>
+          <template v-else>
+            <button v-if="across" type="button" class="ai-local" :disabled="!question.trim()" @click="send(question, true)">查原文</button>
+            <button type="submit" :disabled="!question.trim()">{{ across ? '问 AI' : '发送' }}</button>
+          </template>
         </form>
         <div class="ai-footnote"><span>回答由 AI 生成，请核对关键结论。</span><span v-if="remaining !== null">此网络今日剩 {{ remaining }} 次</span></div>
       </footer>

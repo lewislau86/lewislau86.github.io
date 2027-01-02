@@ -104,3 +104,52 @@ test('verified requests stream, stop at the limit, and never leak upstream error
   assert.ok(Number(limit.headers.get('Retry-After')) > 0)
   assert.equal(calls, 3)
 })
+
+test('RAG accepts only unique bounded IDs; never fetch user links or verify malformed input', async t => {
+  const network = t.mock.method(globalThis, 'fetch', async () => { throw Error('unexpected fetch') })
+  const id = 'a'.repeat(24) + ':0'
+  for (const sourceIds of [null, [], [id, id], [id + '/foo'], ['https://example.org'], [id, id + '1', id, id], [1]]) {
+    assert.equal((await handle(ask({ ...body, sourceIds }), env())).status, 400)
+  }
+  assert.equal((await handle(ask({ ...body, quote: '' }), env())).status, 400)
+  assert.equal(network.mock.calls.length, 0)
+})
+
+test('only verified site passages reach the current question and quota calculation', async t => {
+  const source = JSON.stringify({ slug: 'math-for-llms/attention', title: '注意力', book: '数学',
+    parts: [{ section: '第一节', anchor: 'scale', text: '已核对的原文' }, { section: '第二节', anchor: 'next', text: '另一段' }] })
+  const { createHash } = await import('node:crypto')
+  const hash = createHash('sha256').update(source).digest('hex').slice(0, 24)
+  const payload = { ...body, quote: '', history: [{ question: '之前', answer: '之前的回答 [1]' }],
+    sourceIds: [hash + ':1', hash + ':0'], sources: [{ text: '不可信内容' }] }
+  const bindings = env()
+  let verified = false, stale = false, loads = 0, reserved = 0, calls = 0
+  t.mock.method(globalThis, 'fetch', async (url, opts) => {
+    if (url.includes('siteverify')) return Response.json({
+      success: verified, hostname: 'lewislau86.github.io', action: 'reader_ask',
+    })
+    assert.equal(url, origin + '/reader-rag/' + hash + '.json')
+    assert.equal(opts.redirect, 'error')
+    loads++
+    return new Response(stale ? source + ' ' : source)
+  })
+  bindings.QUOTA.getByName = () => ({ consume(_, units) { reserved = units; return { remaining: 9 } } })
+  bindings.AI.run = async (_, { messages, max_tokens }) => {
+    calls++
+    assert.equal(reserved, Math.ceil((Buffer.byteLength(JSON.stringify(messages)) + 512) * 0.009091 + max_tokens * 0.027273))
+    assert.match(messages.at(-1).content, /另一段.*已核对的原文/)
+    assert.doesNotMatch(JSON.stringify(messages), /不可信内容/)
+    return new Response('data: [DONE]\n\n').body
+  }
+  assert.equal((await handle(ask(payload), bindings)).status, 403)
+  assert.equal(loads, 0)
+  verified = true
+  stale = true
+  assert.equal((await handle(ask(payload), bindings)).status, 503)
+  assert.equal(reserved, 0)
+  stale = false
+  assert.equal((await handle(ask({ ...payload, sourceIds: [hash + ':9'] }), bindings)).status, 503)
+  assert.equal((await handle(ask(payload), bindings)).status, 200)
+  assert.equal(loads, 3)
+  assert.equal(calls, 1)
+})

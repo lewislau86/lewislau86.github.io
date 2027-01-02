@@ -309,3 +309,11 @@ button.link.danger:hover {
     background: none;
   }
 }
+.reader-chip.reader-lookup {
+  gap: 5px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  border-color: transparent;
+  font-weight: 600;
+}
+.reader-chip.reader-lookup:hover { border-color: var(--vp-c-brand-1); }

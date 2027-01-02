@@ -3,14 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "docs:check-reader": "node --test scripts/reader.test.mjs workers/reader-ai/service.test.mjs",
+    "docs:rag": "node scripts/build-reader-rag.mjs",
+    "predocs:dev": "npm run docs:rag",
     "docs:dev": "vitepress dev docs",
     "docs:check-snippets": "node scripts/check-doc-snippets.mjs",
-    "predocs:build": "npm run docs:check-snippets",
+    "predocs:build": "npm run docs:check-snippets && npm run docs:rag",
     "docs:build": "node --max-old-space-size=8192 node_modules/vitepress/bin/vitepress.js build docs",
-    "postdocs:build": "node scripts/check-doc-build.mjs",
+    "postdocs:build": "node scripts/check-doc-build.mjs && node scripts/build-reader-rag.mjs --check && npm run docs:check-reader",
     "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
+    "cheerio": "1.0.0-rc.10",
     "esbuild": "0.28.2",
     "markdown-it-mathjax3": "^4.3.2",
     "vitepress": "1.6.4"

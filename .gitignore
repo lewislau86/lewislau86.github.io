@@ -6,3 +6,6 @@ docs/.vitepress/cache/
 /data/
 __pycache__/
 docs/.vitepress/.temp/
+
+# Generated search and study data for VitePress.
+docs/public/reader-rag/

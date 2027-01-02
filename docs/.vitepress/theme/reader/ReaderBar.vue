@@ -3,6 +3,8 @@
 // 同时记录阅读进度：滚动时把视口上方最近的二、三级标题存为“读到这里”。
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useData, useRoute, withBase } from 'vitepress'
+import StudyLauncher from './StudyLauncher.vue'
+import ReaderLookup from './ReaderLookup.vue'
 import { db, normPath, page, persist } from './store'
 
 const route = useRoute()
@@ -110,6 +112,8 @@ onBeforeUnmount(() => {
     <a class="reader-chip link" :href="withBase('/notes')">
       我的笔记<template v-if="noteCount">（本章 {{ noteCount }} 条）</template>
     </a>
+    <ReaderLookup />
+    <StudyLauncher />
     <span v-if="!resume" class="reader-hint">选中正文可高亮、写批注或问 AI</span>
   </div>
 </template>

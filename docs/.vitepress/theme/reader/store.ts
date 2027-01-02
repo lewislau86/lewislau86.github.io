@@ -1,6 +1,8 @@
 // 阅读工具（书签、划词高亮与批注、每章笔记、阅读进度）的本地存储。
 // 全部数据只存在当前浏览器的 localStorage 里，不上传；换设备请用“我的笔记”页的导出与导入。
+import { bookOf } from './books'
 import { reactive } from 'vue'
+export { bookOf, BOOKS } from './books'
 
 export interface Highlight {
   id: string
@@ -28,37 +30,6 @@ export interface ReaderDB {
 }
 
 const KEY = 'lewis-reader-v1'
-
-export const BOOKS: [string, string][] = [
-  ['/math-for-llms/', '大模型的数学底座'],
-  ['/qwen3guard/', '智能体内容安全审核技术研究'],
-  ['/tinyllm/', 'TinyLLM 教程'],
-  ['/thinking-and-acting/', '思考与行动之间'],
-  ['/learn-agent-rust/', 'Learn Agent by Rust'],
-  ['/opencode-source/', 'OpenCode 源码中文详解'],
-  ['/representation-learning/', '表征学习'],
-  ['/understanding-deep-learning/', '理解深度学习'],
-  ['/moe-handbook-zh/', '终极 MoE 训练手册'],
-  ['/ontology/', '本体工程'],
-  ['/gguf-quant-internals/', 'GGUF 量化内幕'],
-  ['/strata-inference/', '从 Strata 学推理系统'],
-  ['/deep-rl/', 'Hugging Face 深度强化学习'],
-  ['/tinyzero/', 'TinyZero · 五子棋实战'],
-  ['/nautilus-trader/', '深入理解 NautilusTrader'],
-  ['/mini-redis/', 'mini-redis 源码分析'],
-  ['/burn/', 'Burn · 深度学习框架'],
-  ['/guide/', '使用指南'],
-  ['/post-training/datawhale/', '大语言模型后训练 · Datawhale'],
-  ['/post-training/notebooks/', '大语言模型后训练 · Datawhale'],
-  ['/post-training/rlhf/', 'RLHF 中文手册'],
-  ['/post-training/alignment/', '大模型后训练：对齐、推理与智能体'],
-  ['/post-training/', '后训练'],
-]
-
-export function bookOf(path: string): string {
-  for (const [prefix, name] of BOOKS) if (path.startsWith(prefix)) return name
-  return '其他'
-}
 
 /** 统一页面路径：去掉 .html 和结尾的 index，让 /a/b 与 /a/b.html、/a/ 与 /a/index.html 指向同一条记录。
  *  目录页保留结尾的斜杠，这样记录的路径本身就是可以点开的链接。 */

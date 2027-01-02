@@ -4,6 +4,8 @@ import { computed, defineAsyncComponent } from 'vue'
 import { useData, useRoute } from 'vitepress'
 import VisitCounter from './VisitCounter.vue'
 import WalineComments from './components/WalineComments.vue'
+import StudyLauncher from './reader/StudyLauncher.vue'
+import ReaderLookup from './reader/ReaderLookup.vue'
 import ReaderBar from './reader/ReaderBar.vue'
 import NotebookLauncher from './notebook/NotebookLauncher.vue'
 import ReaderHighlighter from './reader/ReaderHighlighter.vue'
@@ -48,6 +50,11 @@ const showComments = computed(() =>
     <template #doc-before>
       <KnowledgeHomeButton v-if="showHomeButton && !hasSidebar" class="doc-home-link" />
       <ClientOnly>
+        <div v-if="page.relativePath === 'index.md'" class="reader-bar">
+          <ReaderLookup />
+          <StudyLauncher />
+          <span>查原文、问 AI，或复习学过的章节</span>
+        </div>
         <ReaderBar v-if="showReader" :key="route.path" />
         <NotebookLauncher v-if="notebook" :key="page.relativePath" :course="notebook[1]" :slug="notebook[2]" />
       </ClientOnly>

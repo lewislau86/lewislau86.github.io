@@ -1,3 +1,5 @@
+import type { Query, Source } from './readerSearch'
+
 export interface SelectionContext {
   title: string
   book: string
@@ -67,11 +69,11 @@ export async function verify(target: HTMLElement, signal: AbortSignal) {
 }
 
 export async function chat(context: SelectionContext, question: string, history: Turn[], token: string,
-  signal: AbortSignal, append: (s: string) => void) {
+  signal: AbortSignal, append: (s: string) => void, sourceIds?: string[]) {
   const response = await fetch(endpoint, {
     method: 'POST', signal, credentials: 'omit', referrerPolicy: 'no-referrer',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...context, question, token,
+    body: JSON.stringify({ ...context, question, token, sourceIds,
       history: history.slice(-4).map(t => ({ question: t.question, answer: t.answer.slice(0, 1200) })) }),
   })
   if (!response.ok) {
@@ -114,4 +116,50 @@ export async function chat(context: SelectionContext, question: string, history:
   }
   if (!complete || !hasText) throw new Error('回答未完整返回，请重试。')
   return { truncated, remaining: response.headers.get('X-Questions-Remaining') }
+}
+
+// A panel allows only one request at a time. Drop the index on close or abort.
+export function createLookup() {
+  let worker: Worker | undefined
+  function close() {
+    worker?.terminate()
+    worker = undefined
+  }
+  function retrieve(query: Query, signal: AbortSignal) {
+    return new Promise<Source[]>((resolve, reject) => {
+      signal.throwIfAborted()
+      worker ??= new Worker(new URL('./readerSearch.worker.ts', import.meta.url), { type: 'module' })
+      const cancel = () => { close(); reject(signal.reason) }
+      signal.addEventListener('abort', cancel, { once: true })
+      worker.onmessage = ({ data }) => {
+        signal.removeEventListener('abort', cancel)
+        if (data.error) reject(new Error(data.error))
+        else resolve(data.sources)
+      }
+      worker.onerror = () => {
+        signal.removeEventListener('abort', cancel)
+        close()
+        reject(new Error('无法启动本地检索，请刷新页面重试。'))
+      }
+      worker.postMessage(query)
+    })
+  }
+  return { retrieve, close }
+}
+
+export function checkCitations(text: string, count: number) {
+  let invalid = false
+  let cited = false
+  // Keep code samples and TeX (including matrix indices) intact.
+  const answer = text.replace(/```[\s\S]*?```|`[^`\n]*`|\$\$[\s\S]*?\$\$|\$[^$\n]+\$|\[(\d+(?:\s*[,，]\s*\d+)*)\]/g,
+    (raw, group) => {
+      if (!group) return raw
+      return group.split(/[,，]/).map((n: string) => {
+        if (+n < 1 || +n > count) { invalid = true; return '' }
+        cited = true
+        return '[' + Number(n) + ']'
+      }).join('')
+    })
+  return { answer, warning: invalid ? '已移除无法核对的引用编号，请对照原文。'
+    : cited ? '' : '这条回答没有标明出处，请对照检索原文。' }
 }
