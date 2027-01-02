@@ -35,7 +35,15 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 
 - 无需登录，可以直接自测。开启记录后，本机 `lewis-study-v1` 单独保存手动标记已读的章节、题目标识、自评或判分、复习时间和次数。原有笔记和最近阅读位置继续独立存储。关闭并清除学习记录不会删除笔记。导出和合并导入仅操作本机 JSON，同一道题保留最近一次结果。
 - 题目来自章节已有折叠答案、Burn 行内自测和 Strata 选择题。缺少题目时，部分章节提供标明「回忆」的原文对照练习。章节顺序来自侧栏，前置关系只取正文明确标出的链接。练习内容变化后旧题号不再参加复习。
-- 客观题按选项判分，开放题自行核对参考答案。当天重练、隔天复习或依次间隔 3、7、14、30 天。已读标记不计入掌握度。「请 AI 讲解」仅打开公开题面和参考材料，使用者再次点击发送才调用 AI，草稿、学习记录和笔记不参与请求。
+- 客观题按选项判分，开放题按自评安排复习。当天重练、隔天复习或依次间隔 3、7、14、30 天。已读标记不计入掌握度。「请 AI 讲解」仅打开公开题面和参考材料，使用者再次点击发送才调用 AI，草稿、学习记录和笔记不参与讲解请求。
+
+### 章节自测评分
+
+在 [TinyLLM 快速体验](https://lewislau86.github.io/tinyllm/quickstart.html)打开「学习中心」，进入「本章自测」。写下回答后可直接点「AI 评分」，也可以先查看教材答案、自评，再请求评分。修改作答会清除旧分数，重新点击才会再次提交。章节回忆题按原文摘录核对，客观题仍在本地判分。
+
+- 只有点「AI 评分」才会向免费 Worker 的 `POST /grade` 发送章节摘要标识、题号、本题作答和一次性验证令牌。作答上限为 1,600 个 UTF-16 单元。请求与问答共用 Turnstile、调用次数和预算，不携带学习摘要、笔记、聊天历史或其他答案。
+- Worker 校验章节文件的内容摘要，从对应题号取出题目与参考答案或回忆题原文。仅提供链接的课程、找不到的题号和客观题均不交给模型。模型按语义给出核心判断（60 分）和依据与完整性（40 分），Worker 校验两项整数和评语后相加。结果缺失、截断或越界时保留本地自评。
+- 分数和评语仅供参考，不修改复习计划或掌握度。取消、修改或切题会丢弃未返回的结果，已经发出的请求可能仍消耗额度。作答和反馈不写入学习记录或 Worker 存储。
 
 ## 在线课程
 
@@ -65,6 +73,9 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 npm install --prefix .cache/learning-browser --no-save playwright-core@1.66.1
 npm run docs:preview -- --host 127.0.0.1 --port 4173
 NODE_PATH="$PWD/.cache/learning-browser/node_modules" node scripts/check-learning-browser.mjs
+NODE_PATH="$PWD/.cache/learning-browser/node_modules" node workers/reader-ai/check-grading-browser.mjs
 ```
+
+第二个浏览器脚本只接受本机预览地址，用模拟的验证组件与评分响应检查主动发送、改答、取消、切题、额度耗尽及手机暗色布局。它不会向外发送测试答案。真实评分需在发布站点完成访问验证后核对分项、评语和教材原文。
 
 专属邮箱登录与 Whitzard 的独立部署见[专属阅读助教](../reader-private/README.md)。

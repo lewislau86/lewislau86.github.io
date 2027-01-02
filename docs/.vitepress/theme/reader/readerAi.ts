@@ -1,5 +1,6 @@
 import type { Query, Source } from './readerSearch'
 import type { PrivateSession } from './privateReader'
+import { checkedGrade, answerLimit } from '../../../../workers/reader-ai/grading.mjs'
 
 export interface SelectionContext {
   title: string
@@ -19,7 +20,7 @@ export function tutorPayload(options?: TutorOptions) {
 }
 export interface Turn { question: string; answer: string }
 
-const endpoint = 'https://lewis-reader-ai.lewislau86.workers.dev/ask'
+const endpoint = 'https://lewis-reader-ai.lewislau86.workers.dev'
 // Public Turnstile site key. The corresponding secret only exists on the Worker.
 const sitekey = '0x4AAAAAAHNQEn4h_jTmpTTT'
 interface Turnstile {
@@ -67,7 +68,7 @@ export async function verify(target: HTMLElement, signal: AbortSignal) {
   signal.addEventListener('abort', cancel, { once: true })
   try {
     id = api.render(target, {
-      sitekey, action: 'reader_ask', appearance: 'interaction-only', size: 'flexible',
+      sitekey, action: 'reader_ask', appearance: 'interaction-only', size: target.clientWidth < 300 ? 'compact' : 'flexible',
       theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
       callback: resolve, 'error-callback': fail, 'expired-callback': fail, 'timeout-callback': fail,
     })
@@ -78,6 +79,21 @@ export async function verify(target: HTMLElement, signal: AbortSignal) {
   }
 }
 
+// Separate from chat: no selection, learning profile, conversation, or private provider.
+export async function gradeAnswer(hash: string, cardId: string, draft: string, token: string, signal: AbortSignal) {
+  const answer = draft.trim()
+  if (!answer || answer.length > answerLimit) throw new Error('请检查作答长度。')
+  const response = await fetch(endpoint + '/grade', {
+    method: 'POST', signal, credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hash, cardId, answer, token }),
+  })
+  const data = await response.json().catch(() => null)
+  if (!response.ok) throw new Error(data?.error || '评分暂时不可用，请稍后重试。')
+  const grade = checkedGrade(data)
+  if (!grade || data.total !== grade.total) throw new Error('评分不完整，请稍后重试。')
+  return { ...grade, remaining: response.headers.get('X-Questions-Remaining') }
+}
+
 export async function chat(context: SelectionContext, question: string, history: Turn[], access: string | PrivateSession,
   signal: AbortSignal, append: (s: string) => void, sourceIds?: string[], tutor?: TutorOptions) {
   if (tutor && typeof access !== 'string') throw new Error('教学模式使用免费模型，请切回免费模型。')
@@ -85,7 +101,7 @@ export async function chat(context: SelectionContext, question: string, history:
   const body = JSON.stringify({ ...tutorPayload(tutor), title, book, quote, before, after, question, sourceIds,
     token: typeof access === 'string' ? access : undefined,
     history: history.slice(-4).map(t => ({ question: t.question, answer: t.answer.slice(0, 1200) })) })
-  const response = typeof access !== 'string' ? await access.ask(body, signal) : await fetch(endpoint, {
+  const response = typeof access !== 'string' ? await access.ask(body, signal) : await fetch(endpoint + '/ask', {
     method: 'POST', signal, credentials: 'omit', referrerPolicy: 'no-referrer',
     headers: { 'Content-Type': 'application/json' }, body,
   })

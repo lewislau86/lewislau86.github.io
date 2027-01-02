@@ -5,6 +5,7 @@ import { loadChapter } from '../../../../workers/reader-ai/sources.mjs'
 import { emptyStudy, parseStudy, mergeStudy, record, type Card, type Review, type Study } from './study'
 import type { Entry as SearchEntry } from './readerSearch'
 import BookSource from '../components/BookSource.vue'
+import QuizGrader from './QuizGrader.vue'
 import { concepts, type LearningEntry } from '../learning/concepts'
 import { emptyProgress } from '../learning/mastery'
 import { stats } from '../learning/path'
@@ -352,7 +353,7 @@ function reveal() {
           <p>需独立通过 L1 至 L3、完成实验挑战，并有相隔至少 24 小时的独立答题。使用提示后 24 小时内的同级重试和开放题自评不计独立证据。按表现安排 1、3、7、14 或 30 天后复习。</p>
           <h3>章节自测</h3>
           <p>答错或选「再练」的题当天复习，「模糊」隔一天。选「理解」后间隔 3、7、14、30 天。按期连续答对或自评理解 3 次，标记为已掌握。提前重复练习不增加连续次数。</p>
-          <p>开放题按自评记录，掌握度仅供参考。清理浏览器数据会删除记录，可先导出备份。</p>
+          <p>开放题按自评记录。点击「AI 评分」才会将本题标识和作答发给 Cloudflare，分数和评语不会写入学习记录。清理浏览器数据会删除记录，可先导出备份。</p>
           <button v-if="!data" class="primary" @click="enable()">同意并开启本机记录</button>
           <template v-else>
             <div class="study-row">
@@ -379,11 +380,16 @@ function reveal() {
                 <input v-model="draft" type="radio" :value="option[0]" :disabled="revealed" /> {{ option }}
               </label>
             </template>
-            <textarea v-else v-model="draft" placeholder="先写下你的理解，也可以在心里作答" rows="3" aria-label="我的作答" :readonly="revealed" />
-            <button v-if="!revealed" class="primary" :disabled="!!card.key && !draft" @click="reveal">
-              {{ card.key ? '提交答案' : card.recall ? '对照原文' : '查看参考答案' }}
-            </button>
             <template v-else>
+              <textarea v-model="draft" placeholder="先写下你的理解，也可以在心里作答" rows="3" aria-label="我的作答" />
+              <QuizGrader v-if="!entry.slug.startsWith('understanding-deep-learning/')" :hash="entry.hash"
+                :card-id="card.id" :answer="draft" @graded="reveal">
+                <button v-if="!revealed" class="plain" @click="reveal">{{ card.recall ? '对照原文' : '查看参考答案' }}</button>
+              </QuizGrader>
+              <button v-else-if="!revealed" class="primary" @click="reveal">{{ card.recall ? '对照原文' : '查看参考答案' }}</button>
+            </template>
+            <button v-if="card.key && !revealed" class="primary" :disabled="!draft" @click="reveal">提交答案</button>
+            <template v-if="revealed">
               <div class="ai-scope">
                 <strong>{{ card.key ? (draft === card.key ? '答对了' : '再看一下') : card.recall ? '原文摘录' : '参考答案' }}</strong>
                 <ReaderAnswer :text="card.answer" />

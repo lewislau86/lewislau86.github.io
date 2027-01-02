@@ -1,4 +1,5 @@
-import { loadSources, validIds } from './sources.mjs'
+import { loadChapter, loadSources, validIds } from './sources.mjs'
+import { gradingMessages, gradingOptions, modelGrade, validSubmission } from './grading.mjs'
 import { validTutor, tutorPolicy, tutorMaterial } from './tutor.mjs'
 
 const MODEL = '@cf/google/gemma-4-26b-a4b-it'
@@ -98,7 +99,8 @@ async function verify(secret, token, ip, host) {
 
 export async function handle(request, env) {
   const url = new URL(request.url)
-  if (url.pathname !== '/ask') return new Response(null, { status: 404 })
+  const grading = url.pathname === '/grade'
+  if (!grading && url.pathname !== '/ask') return new Response(null, { status: 404 })
   const origin = request.headers.get('Origin')
   if (!origin || origin !== env.SITE_ORIGIN) return new Response(null, { status: 403 })
   const headers = new Headers({
@@ -117,21 +119,29 @@ export async function handle(request, env) {
   if (!ip || !env.TURNSTILE_SECRET || !env.AI || !env.QUOTA) return fail(503, '助教尚未配置完成。')
   const body = await readBody(request).catch(() => null)
   const lookup = body?.sourceIds !== undefined
-  if (!validBody(body) || !field(body.token, 2048, true)) return fail(400, '请缩短选文或问题，再试一次。')
+  if (grading) {
+    if (!validSubmission(body)) return fail(400, '请检查题目和作答长度，再试一次。')
+  } else if (!validBody(body) || !field(body.token, 2048, true)) {
+    return fail(400, '请缩短选文或问题，再试一次。')
+  }
   try {
     if (!await verify(env.TURNSTILE_SECRET, body.token, ip, new URL(origin).hostname)) {
       return fail(403, '人机验证未通过，请重新发送。')
     }
-    let sources = []
-    if (lookup) {
-      try {
-        sources = await loadSources(body.sourceIds, env.SITE_ORIGIN, AbortSignal.timeout(8000))
-      } catch {
-        return fail(503, '无法核对知识库原文，请刷新页面后重试。')
+    let messages
+    try {
+      if (grading) {
+        const chapter = await loadChapter(env.SITE_ORIGIN, body.hash, AbortSignal.timeout(8000))
+        messages = gradingMessages(chapter, body)
+        if (!messages) return fail(400, '未找到可评分的开放题，请刷新页面。')
+      } else {
+        const sources = lookup ? await loadSources(body.sourceIds, env.SITE_ORIGIN, AbortSignal.timeout(8000)) : []
+        messages = messagesFor(body, sources)
+        if (!messages) return fail(400, '请缩短选文或问题，再试一次。')
       }
+    } catch {
+      return fail(503, '无法核对知识库原文，请刷新页面后重试。')
     }
-    const messages = messagesFor(body, sources)
-    if (!messages) return fail(400, '请缩短选文或问题，再试一次。')
     const day = Math.floor(Date.now() / DAY)
     const digest = await crypto.subtle.digest('SHA-256', encoder.encode(env.TURNSTILE_SECRET + ':' + day + ':' + ip))
     const key = Array.from(new Uint8Array(digest, 0, 16), b => b.toString(16).padStart(2, '0')).join('')
@@ -144,13 +154,18 @@ export async function handle(request, env) {
       return fail(429, quota.error)
     }
     headers.set('X-Questions-Remaining', String(quota.remaining))
-    const stream = await env.AI.run(MODEL, {
-      messages, max_tokens: MAX_TOKENS, stream: true,
+    const result = await env.AI.run(MODEL, {
+      messages, max_tokens: MAX_TOKENS, ...(grading ? gradingOptions : { stream: true }),
       chat_template_kwargs: { enable_thinking: false },
     })
-    if (!(stream instanceof ReadableStream)) return fail(502, '未收到有效回答，请稍后重试。')
+    if (grading) {
+      const grade = modelGrade(result)
+      if (!grade) return fail(502, 'AI 没有给出完整有效的评分，请稍后重试。')
+      return Response.json(grade, { headers })
+    }
+    if (!(result instanceof ReadableStream)) return fail(502, '未收到有效回答，请稍后重试。')
     headers.set('Content-Type', 'text/event-stream; charset=utf-8')
-    return new Response(stream, { headers })
+    return new Response(result, { headers })
   } catch (err) {
     if (err?.status === 429 || err?.code === 3036 || /quota|capacity|neurons|rate limit/i.test(err?.message ?? '')) {
       return fail(429, '模型繁忙或免费额度不足，请稍后再试。')
