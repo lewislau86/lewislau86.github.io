@@ -1,12 +1,17 @@
 <script setup lang="ts">
 // 划词高亮与批注：选中正文 → 浮出工具条；点已有高亮 → 编辑批注或删除。
 // 高亮按“原文 + 前后文”存进 localStorage，每次进入页面时重新定位并标出。
-import { nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import { onContentUpdated, useData, useRoute } from 'vitepress'
 import { describe, locate, setNoteFlag, unwrap, wrap } from './anchor'
-import { newId, orphans, page, persist, type Highlight } from './store'
+import { bookOf, newId, orphans, page, persist, type Highlight } from './store'
+import type { SelectionContext } from './readerAi'
+
+const ReaderAssistant = defineAsyncComponent(() => import('./ReaderAssistant.vue'))
+const selection = ref<SelectionContext>()
 
 const route = useRoute()
+watch(() => route.path, () => { selection.value = undefined })
 const { page: pageData } = useData()
 
 const toolbar = reactive({ show: false, x: 0, y: 0 })
@@ -77,9 +82,28 @@ function onSelectionDone() {
   const rect = range.getBoundingClientRect()
   pendingRange = range.cloneRange()
   pop.show = false
-  toolbar.x = rect.left + rect.width / 2 + window.scrollX
-  toolbar.y = rect.top + window.scrollY - 8
+  toolbar.x = Math.max(0, Math.min(innerWidth, rect.left + rect.width / 2)) + window.scrollX
+  toolbar.y = (rect.top > 120 ? rect.top - 8 : Math.min(innerHeight - 8, rect.bottom + 52)) + window.scrollY
   toolbar.show = true
+  nextTick(() => {
+    const half = (document.querySelector('.reader-toolbar')?.clientWidth ?? 0) / 2 + 8
+    toolbar.x = Math.max(window.scrollX + half, Math.min(toolbar.x, window.scrollX + innerWidth - half))
+  })
+}
+
+function ask() {
+  const root = contentRoot()
+  if (!root || !pendingRange) return
+  const q = describe(root, pendingRange, 280)
+  selection.value = {
+    title: pageData.value.title.slice(0, 160),
+    book: bookOf(route.path).slice(0, 90),
+    quote: q?.text.trim() ?? '',
+    before: q?.prefix ?? '',
+    after: q?.suffix ?? '',
+  }
+  hideAll()
+  window.getSelection()?.removeAllRanges()
 }
 
 let timer: ReturnType<typeof setTimeout> | undefined
@@ -213,7 +237,9 @@ onBeforeUnmount(() => {
     >
       <button type="button" @click="create(false)">高亮</button>
       <button type="button" @click="create(true)">高亮并写批注</button>
+      <button type="button" class="reader-ask" @click="ask">问 AI</button>
     </div>
+    <ReaderAssistant v-if="selection" :selection="selection" @close="selection = undefined" />
     <div
       v-if="pop.show"
       class="reader-float reader-popover"

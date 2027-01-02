@@ -110,6 +110,6 @@ onBeforeUnmount(() => {
     <a class="reader-chip link" :href="withBase('/notes')">
       我的笔记<template v-if="noteCount">（本章 {{ noteCount }} 条）</template>
     </a>
-    <span v-if="!resume" class="reader-hint">选中正文可高亮、写批注</span>
+    <span v-if="!resume" class="reader-hint">选中正文可高亮、写批注或问 AI</span>
   </div>
 </template>

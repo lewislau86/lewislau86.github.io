@@ -98,6 +98,11 @@ mark.reader-hl.reader-flash {
   background: var(--vp-c-default-soft);
   color: var(--vp-c-brand-1);
 }
+.reader-toolbar .reader-ask {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  font-weight: 600;
+}
 .reader-popover {
   width: 320px;
   max-width: calc(100vw - 16px);

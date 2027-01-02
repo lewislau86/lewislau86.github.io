@@ -107,12 +107,13 @@ function isEmpty(e: PageEntry): boolean {
   return !e.bookmarked && !e.note && e.highlights.length === 0 && !e.lastHeading && !e.lastRead
 }
 
-export function persist(): void {
+export function persist(): boolean {
   for (const [k, e] of Object.entries(db.pages)) if (isEmpty(e)) delete db.pages[k]
   try {
     localStorage.setItem(KEY, JSON.stringify(db))
+    return true
   } catch {
-    // 存储满了或被禁用：静默失败，页面照常可读
+    return false
   }
 }
 
