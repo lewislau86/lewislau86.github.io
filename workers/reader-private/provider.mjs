@@ -1,6 +1,6 @@
 // The browser never chooses a destination, model, role, or token ceiling.
 export const base = 'https://api.whitzard.net/v1'
-export const isModel = id => typeof id === 'string' && /^(?:openai\/)?gpt[-_. ]?6[.-]3$/i.test(id)
+export const isModel = id => typeof id === 'string' && /^(?:openai\/)?gpt-6\.3(?:-astra)?$/i.test(id)
 
 export function configuration(secret) {
   try {

@@ -4,11 +4,21 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { reserve } from '../reader-ai/service.mjs'
 import { handle, privateOrigin } from './service.mjs'
+import { configuration, isModel } from './provider.mjs'
 
 const page = readFileSync(new URL('./connect.html', import.meta.url), 'utf8')
 const owner = 'owner@example.org'
 const access = (email = owner) => ({ access: { getIdentity: async () => ({ email }) } })
-const config = { key: 'test-only-key', model: 'gpt-6.3', api: 'chat' }
+const config = { key: 'test-only-key', model: 'gpt-6.3-astra', api: 'chat' }
+test('accept the listed GPT 6.3 Astra ID without allowing arbitrary model variants', () => {
+  for (const model of ['gpt-6.3-astra', 'gpt-6.3', 'openai/gpt-6.3-astra']) {
+    assert.ok(isModel(model))
+    assert.equal(configuration(JSON.stringify({ ...config, model })).model, model)
+  }
+  for (const model of ['gpt-6.3-astra-extra', 'gpt-6.30', 'unknown/gpt-6.3', 'gpt-6.3\n', null]) {
+    assert.equal(isModel(model), false)
+  }
+})
 function bindings(extra = {}) {
   return {
     ALLOWED_EMAILS: owner, WHITZARD: JSON.stringify(config),

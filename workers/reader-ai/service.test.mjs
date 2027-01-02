@@ -1,6 +1,18 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { handle, messagesFor, reserve } from './service.mjs'
+
+// Node supports redirect: 'error' by default. Older workerd dates throw
+// before making a request, even if the destination never redirects.
+test('both Workers can reject redirects on chapter and model requests', () => {
+  for (const name of ['reader-ai', 'reader-private']) {
+    const config = JSON.parse(readFileSync(new URL('../' + name + '/wrangler.jsonc', import.meta.url)))
+    const flags = config.compatibility_flags ?? []
+    assert.ok(!flags.includes('no_fetch_redirect_error') &&
+      (config.compatibility_date >= '2026-12-22' || flags.includes('fetch_redirect_error')), name)
+  }
+})
 
 class TestStorage extends Map {
   put(k, value) { this.set(k, structuredClone(value)) }
