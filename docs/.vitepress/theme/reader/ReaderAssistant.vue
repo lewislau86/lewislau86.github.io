@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { useRoute } from 'vitepress'
 import ReaderSources from './ReaderSources.vue'
 import type { Source } from './readerSearch'
 import { chat, checkCitations, createLookup, verify, type SelectionContext, type Turn } from './readerAi'
+import { connectPrivate, type PrivateSession } from './privateReader'
 import { page, persist } from './store'
 import './assistant.css'
 
@@ -15,7 +16,16 @@ const modal = ref<HTMLDialogElement>()
 const scroll = ref<HTMLElement>()
 const widget = ref<HTMLElement>()
 const input = ref<HTMLTextAreaElement>()
-const question = ref('')
+const showLogin = ref(false)
+const session = shallowRef<PrivateSession>()
+const privateMode = ref(false)
+const signingIn = ref(false)
+const drafts = ref({ free: '', private: '' })
+const mode = computed(() => privateMode.value ? 'private' : 'free')
+const question = computed({
+  get: () => drafts.value[mode.value],
+  set: value => { drafts.value[mode.value] = value },
+})
 const context = ref(true)
 const across = ref(!!props.lookup)
 const search = createLookup()
@@ -27,7 +37,9 @@ const examples = [
 const status = ref('')
 const error = ref('')
 const remaining = ref<string | null>(null)
-const turns = ref<(Turn & { saved?: boolean; complete?: boolean; truncated?: boolean; sources?: Source[]; warning?: string })[]>([])
+type Answer = Turn & { saved?: boolean; complete?: boolean; truncated?: boolean; sources?: Source[]; warning?: string }
+const conversations = ref<Record<'free' | 'private', Answer[]>>({ free: [], private: [] })
+const turns = computed(() => conversations.value[mode.value])
 let controller: AbortController | undefined
 const actions = [
   ['通俗解释', '请用初学者能听懂的话解释选文。'],
@@ -47,6 +59,8 @@ function fitViewport() {
 }
 
 onMounted(() => {
+  showLogin.value = new URLSearchParams(location.search).get('assistant') === 'private'
+  try { showLogin.value ||= sessionStorage.getItem('reader-show-login') === '1' } catch {}
   fitViewport()
   window.visualViewport?.addEventListener('resize', fitViewport)
   window.visualViewport?.addEventListener('scroll', fitViewport)
@@ -57,9 +71,42 @@ onBeforeUnmount(() => {
   window.visualViewport?.removeEventListener('resize', fitViewport)
   window.visualViewport?.removeEventListener('scroll', fitViewport)
   controller?.abort()
+  session.value?.close()
   search.close()
   modal.value?.close()
 })
+
+async function login() {
+  if (status.value || session.value) return
+  controller = new AbortController()
+  signingIn.value = true
+  status.value = '请在新窗口完成邮箱验证，登录后保留该窗口。'
+  error.value = ''
+  try {
+    session.value = await connectPrivate(controller.signal, () => {
+      session.value = undefined
+      error.value = '专属连接已断开，请重新登录或切换到免费模型。'
+    })
+    privateMode.value = true
+    remaining.value = null
+    follow(true)
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : '无法登录，请重试。'
+  } finally {
+    status.value = ''
+    signingIn.value = false
+    controller = undefined
+  }
+}
+
+function useFree() {
+  if (status.value) return
+  session.value?.close()
+  privateMode.value = false
+  remaining.value = null
+  error.value = ''
+  follow(true)
+}
 
 function follow(force = false) {
   const el = scroll.value
@@ -70,6 +117,10 @@ function follow(force = false) {
 async function send(value: string, local = false) {
   const q = value.trim()
   if (!q || status.value || !valid || q.length > 600) return
+  if (privateMode.value && !session.value && !local) {
+    error.value = '请先重新登录，或切换到免费模型。'
+    return
+  }
   const request = controller = new AbortController()
   let timeout = false
   const timer = setTimeout(() => { timeout = true; request.abort() }, 90000)
@@ -96,11 +147,12 @@ async function send(value: string, local = false) {
       if (local || !turn.sources.some(s => s.text)) return
       status.value = '正在验证访问…'
     }
-    const token = await verify(widget.value!, request.signal)
+    const access = privateMode.value ? session.value : await verify(widget.value!, request.signal)
+    if (!access) throw new Error('请重新登录后再提问。')
     request.signal.throwIfAborted()
     status.value = across.value ? '正在核对原文…' : '正在阅读选文…'
     const material = context.value ? props.selection : { ...props.selection, before: '', after: '' }
-    const result = await chat(material, q, history, token, request.signal, s => {
+    const result = await chat(material, q, history, access, request.signal, s => {
       status.value = '正在回答…'
       turn.answer += s
       follow()
@@ -164,6 +216,14 @@ function keydown(e: KeyboardEvent) {
         <button type="button" aria-label="关闭 AI 助教" @click="emit('close')">×</button>
       </header>
 
+      <div v-if="showLogin && valid" class="ai-provider">
+        <span>{{ privateMode ? (session ? 'GPT 6.3 · 已连接' : 'GPT 6.3 · 连接已断开') : 'Cloudflare · 免费' }}</span>
+        <button v-if="!session" type="button" :disabled="!!status" @click="login">
+          {{ privateMode ? '重新登录' : '登录 GPT 6.3' }}
+        </button>
+        <button v-if="privateMode" type="button" :disabled="!!status" @click="useFree">切回免费模型</button>
+      </div>
+
       <div ref="scroll" class="ai-scroll">
         <div v-if="!props.lookup" class="ai-chapter">{{ selection.title }}</div>
         <blockquote v-if="selection.quote">{{ selection.quote }}</blockquote>
@@ -211,21 +271,22 @@ function keydown(e: KeyboardEvent) {
 
       <footer v-if="valid" class="ai-footer">
         <details class="ai-context ai-disclosure">
-          <summary>AI 请求由 Cloudflare 处理 · 查看发送范围</summary>
-          <p>点击快捷问题、「问 AI」、「发送」或按回车后，Cloudflare 会验证访问，处理问题、书名、章节、选文及所选上下文、检索原文和最近 4 轮对话。不会读取私人笔记。关闭即清除本次对话。</p>
+          <summary>{{ privateMode ? 'GPT 6.3 由 Whitzard 提供' : 'AI 请求由 Cloudflare 处理' }} · 查看发送范围</summary>
+          <p>点击快捷问题、「问 AI」、「发送」或按回车后，Cloudflare 会验证访问，{{ privateMode ? '并向 Whitzard 发送' : '处理' }}问题、书名、章节、选文及所选上下文、检索原文和当前模型最近 4 轮对话。不会读取私人笔记。关闭即清除本次对话。</p>
+          <p v-if="privateMode">请保留登录窗口。切回免费模型只会断开连接。如需退出账号，请在登录窗口退出 Cloudflare Access。</p>
         </details>
         <div ref="widget" class="ai-verify"></div>
         <p v-if="error" role="alert" class="ai-error">{{ error }}</p>
         <form @submit.prevent="send(question)">
           <textarea ref="input" v-model="question" maxlength="600" rows="2" aria-label="向 AI 助教提问"
             :disabled="!!status" :placeholder="turns.length ? '继续追问…' : '输入你的问题…'" @keydown="keydown" />
-          <button v-if="status" type="button" @click="controller?.abort()">停止</button>
+          <button v-if="status" type="button" @click="controller?.abort()">{{ signingIn ? '取消登录' : '停止' }}</button>
           <template v-else>
             <button v-if="across" type="button" class="ai-local" :disabled="!question.trim()" @click="send(question, true)">查原文</button>
             <button type="submit" :disabled="!question.trim()">{{ across ? '问 AI' : '发送' }}</button>
           </template>
         </form>
-        <div class="ai-footnote"><span>回答由 AI 生成，请核对关键结论。</span><span v-if="remaining !== null">此网络今日剩 {{ remaining }} 次</span></div>
+        <div class="ai-footnote"><span>回答由 AI 生成，请核对关键结论。</span><span v-if="remaining !== null">{{ privateMode ? '此账号' : '此网络' }}今日剩 {{ remaining }} 次</span></div>
       </footer>
     </div>
   </dialog>

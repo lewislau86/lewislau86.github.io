@@ -40,3 +40,5 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 ## 回归
 
 `npm run docs:rag && npm run docs:check-reader` 在本地运行检索样例、题库、学习记录、引用校验和模拟 Worker 测试。全站构建还会逐条核实章节内容摘要和 HTML 锚点。测试不访问外部模型，不证明线上推理或 Turnstile 成功。线上检查时从 TinyLLM 自注意力一章提问「根号 d 是干嘛的」，核对数学底座的缩放原文，随后由真实读者完成人机验证、追问、保存和自测。
+
+专属邮箱登录与 Whitzard 的独立部署见[专属阅读助教](../reader-private/README.md)。

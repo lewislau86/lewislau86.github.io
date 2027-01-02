@@ -43,6 +43,20 @@ html:has(.reader-ai[open]) { overflow: hidden; }
   color: var(--vp-c-text-2);
 }
 .ai-head button:hover { background: var(--vp-c-bg-soft); }
+.ai-provider {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  padding: 9px 18px;
+  background: var(--vp-c-bg-soft);
+  font-size: 13px;
+  color: var(--vp-c-text-2);
+}
+.ai-provider span { margin-right: auto; }
+.ai-provider button { color: var(--vp-c-brand-1); font-weight: 600; }
+.ai-provider button:hover { text-decoration: underline; }
+.ai-provider button:disabled { opacity: .55; }
 .ai-scroll {
   flex: 1;
   min-height: 0;

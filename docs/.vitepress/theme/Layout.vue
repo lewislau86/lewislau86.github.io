@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DefaultTheme, { useSidebar } from 'vitepress/theme'
-import { computed, defineAsyncComponent } from 'vue'
+import { computed, defineAsyncComponent, onMounted } from 'vue'
 import { useData, useRoute } from 'vitepress'
 import VisitCounter from './VisitCounter.vue'
 import WalineComments from './components/WalineComments.vue'
@@ -20,6 +20,14 @@ const route = useRoute()
 const { frontmatter, page } = useData()
 const notebook = computed(() => /^([\w-]+)\/notebooks\/([\w-]+)\.md$/.exec(page.value.relativePath))
 const { hasSidebar } = useSidebar()
+// Show an optional sign-in button for this tab only. This flag grants no access.
+onMounted(() => {
+  const mode = new URLSearchParams(location.search).get('assistant')
+  try {
+    if (mode === 'private') sessionStorage.setItem('reader-show-login', '1')
+    if (mode === 'free') sessionStorage.removeItem('reader-show-login')
+  } catch {}
+})
 const showHomeButton = computed(() => !page.value.isNotFound && page.value.relativePath !== 'index.md')
 const isMoeHandbook = computed(() => route.path.startsWith('/moe-handbook-zh/'))
 const isStrata = computed(() => route.path.startsWith('/strata-inference/'))

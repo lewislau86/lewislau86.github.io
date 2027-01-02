@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>专属助教 · Lewis 的知识库</title>
+<style nonce="__NONCE__">
+  :root { color-scheme: light dark; font: 15px/1.75 system-ui,sans-serif; --accent: light-dark(#16705d, #83d6bb); }
+  body { max-width: 26rem; margin: 10vh auto; padding: 0 1.5rem; }
+  h1 { font-size: 1.35rem; margin: .35rem 0; }
+  p { margin: .5rem 0 1.25rem; }
+  strong, a { color: var(--accent); }
+  a { display: inline-block; margin-right: 1rem; }
+  [hidden] { display: none; }
+  button { padding: .55rem 1rem; border: 0; border-radius: .6rem; background: var(--accent); color: Canvas; font: inherit; cursor: pointer; }
+</style>
+<main>
+  <strong>Lewis 的知识库 · GPT 6.3</strong>
+  <h1>邮箱验证通过</h1>
+  <p id="message">请从知识库的「AI 助教」中选择「登录 GPT 6.3」。</p>
+  <p><a id="home" href="__SITE__/?assistant=private" rel="noopener">打开知识库</a>
+    <button id="back" hidden>返回知识库</button></p>
+  <a href="/cdn-cgi/access/logout">退出 Cloudflare Access</a>
+</main>
+<script nonce="__NONCE__">
+  const site = '__SITE__'
+  const parentWindow = window.opener
+  if (parentWindow) {
+    window.addEventListener('message', event => {
+      if (event.origin !== site || event.source !== parentWindow || event.data !== 'reader:connect' || event.ports.length !== 1) return
+      const channel = event.ports[0]
+      window.addEventListener('pagehide', () => channel.postMessage('reader:disconnected'), { once: true })
+      channel.onmessage = ({ data, ports }) => {
+        if (ports.length === 1 && typeof data === 'string') ask(data, ports[0])
+      }
+      channel.postMessage('reader:connected')
+      document.getElementById('message').textContent = '请保留此窗口，回到知识库提问。关闭窗口会断开连接，退出登录请点下方链接。'
+      document.getElementById('home').hidden = true
+      const back = document.getElementById('back')
+      back.hidden = false
+      back.onclick = () => parentWindow.focus()
+    })
+    parentWindow.postMessage('reader:ready', site)
+  }
+
+  async function ask(body, port) {
+    const controller = new AbortController()
+    port.onmessage = () => controller.abort()
+    try {
+      const response = await fetch('/ask', {
+        method: 'POST', credentials: 'same-origin', mode: 'same-origin', redirect: 'error',
+        headers: { 'Content-Type': 'application/json' }, body, signal: controller.signal,
+      })
+      const type = response.headers.get('content-type') || ''
+      if (!response.ok && type.startsWith('application/json')) {
+        const { error } = await response.json()
+        port.postMessage({ error })
+        return
+      }
+      if (!response.ok || !type.startsWith('text/event-stream') || !response.body) throw Error()
+      port.postMessage({ remaining: response.headers.get('x-questions-remaining') })
+      const reader = response.body.getReader()
+      for (;;) {
+        const { value, done } = await reader.read()
+        if (done) break
+        port.postMessage({ chunk: value })
+      }
+      port.postMessage({ done: true })
+    } catch {
+      port.postMessage({ error: '专属连接已中断，请重新登录。' })
+    } finally {
+      port.close()
+    }
+  }
+</script>
+</html>

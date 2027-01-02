@@ -1,4 +1,5 @@
 import type { Query, Source } from './readerSearch'
+import type { PrivateSession } from './privateReader'
 
 export interface SelectionContext {
   title: string
@@ -68,13 +69,15 @@ export async function verify(target: HTMLElement, signal: AbortSignal) {
   }
 }
 
-export async function chat(context: SelectionContext, question: string, history: Turn[], token: string,
+export async function chat(context: SelectionContext, question: string, history: Turn[], access: string | PrivateSession,
   signal: AbortSignal, append: (s: string) => void, sourceIds?: string[]) {
-  const response = await fetch(endpoint, {
+  const { title, book, quote, before, after } = context
+  const body = JSON.stringify({ title, book, quote, before, after, question, sourceIds,
+    token: typeof access === 'string' ? access : undefined,
+    history: history.slice(-4).map(t => ({ question: t.question, answer: t.answer.slice(0, 1200) })) })
+  const response = typeof access !== 'string' ? await access.ask(body, signal) : await fetch(endpoint, {
     method: 'POST', signal, credentials: 'omit', referrerPolicy: 'no-referrer',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ ...context, question, token, sourceIds,
-      history: history.slice(-4).map(t => ({ question: t.question, answer: t.answer.slice(0, 1200) })) }),
+    headers: { 'Content-Type': 'application/json' }, body,
   })
   if (!response.ok) {
     const error = await response.json().catch(() => null)
