@@ -104,7 +104,7 @@ function ask(mode: TutorMode, prompt?: string) {
         current.value.name +
         '。请结合教材，' +
         (mode === 'exam'
-          ? '给我一道能检验理解的新题，先等我作答。'
+          ? '给出具体条件，只考一个判断或一步计算，先等我作答。'
           : '用小例子带我完成以下目标：' + current.value.skills.join('、') + '。'),
   }
 }

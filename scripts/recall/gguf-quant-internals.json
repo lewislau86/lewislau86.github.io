@@ -1,0 +1,37 @@
+{
+  "gguf-quant-internals/formulas": [
+    {"question": "量化格式的 bpw 为什么可能高于量化码本身的位宽？", "match": "最小值和打包等元数据开销"},
+    {"question": "K-quants 解码时，6-bit 子块尺度需要再除以 63 或 64 吗？", "match": "不除以 63 或 64"}
+  ],
+  "gguf-quant-internals/byte-layouts": [
+    {"question": "Q4_0 中 qs[j] 的高 nibble 对应块内哪个权重位置？", "match": "`qs[j]>>4` = 第 `j+16` 值"},
+    {"question": "Q2_K 的 d 与 dmin 存在结构体头部还是尾部？", "match": "`d` 与 `dmin` 在结构体尾部（与 Q4_K 的前置布局不同）"},
+    {"question": "按本书演示布局，PTQ1_0 还原磁盘三值权重后，推理还必须包含什么变换？", "match": "而且 Hadamard 折叠是必需变换"}
+  ],
+  "gguf-quant-internals/reference": [
+    {"question": "GGUF tensor_infos 的 offset 是相对文件起点还是数据段起点？", "match": "`tensor_infos[i].offset` 是相对数据段起点的偏移"},
+    {"question": "自研解码器与官方反量化结果不同时，应先检查哪一侧的实现？", "match": "先怀疑自研解码器（位序/打包）"},
+    {"question": "附录中的 IQ1_S 只列出少量演示码本项，真实使用前还需补什么？", "match": "真实使用时需完整导入该表"}
+  ],
+  "gguf-quant-internals/gguf-py": [
+    {"question": "gguf.dequantize 会覆盖传入张量的原始量化字节吗？", "match": "反量化分配新内存"},
+    {"question": "自写 GGUF 解析器遇到 general.alignment=64 时，还能把数据段对齐固定为 32 吗？", "match": "读取端必须尊重该字段（`GGUFReader` 会自动做）"},
+    {"question": "为什么不能在 GGUF 文件中直接原地把字符串改成长字符串？", "match": "任何长度变化都会让后续偏移全部失效（第 3.3.5 节）"}
+  ],
+  "gguf-quant-internals/function-index": [
+    {"question": "函数名 ggml_vec_dot_q4_0_q8_0 中的两种格式分别对应哪个操作数？", "match": "第一个操作数 vx 是 Q4_0"},
+    {"question": "反量化函数的总元素个数 k 必须满足什么整除条件？", "match": "必须是该格式块大小 `QK` 的整数倍"}
+  ],
+  "gguf-quant-internals/experiments": [
+    {"question": "llama-quantize 的策略名 Q4_K_M 是否代表文件里所有张量都用同一种 ggml_type？", "match": "不是单一 `ggml_type`"},
+    {"question": "端侧推理除了平均 tok/s，还应重点检查哪两个延迟指标？", "match": "真正决定\"可不可用\"的是 TTFT（首 token 延迟）和 P95 延迟"},
+    {"question": "量化完成后，应该用 gguf-py 检查文件内的哪项内容？", "match": "量化后用 gguf-py 确认类型分布"}
+  ],
+  "gguf-quant-internals/glossary": [
+    {"question": "术语表里涉及 bpw 和字节数的数字，依据哪一类实现核实？", "match": "字节数）都已按主线源码核实"}
+  ],
+  "gguf-quant-internals/references": [
+    {"question": "遇到模型中的底层 type id 为 140+ 时，部署前应先确认构建的什么信息？", "match": "先确认你的构建来自哪个 fork"},
+    {"question": "仅凭一个 PPL 数字，是否足以断言 IQ 或三值量化格式可用？", "match": "单一 PPL 数字不足以断言可用性"}
+  ]
+}

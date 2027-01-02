@@ -1,0 +1,213 @@
+{
+  "deep-rl/setup-introduction": [
+    {"question": "课程的动手实践部分主要让学习者完成什么任务？", "match": "你将学习使用著名的深度 RL 库来训练你的智能体"},
+    {"question": "本课程用 Hugging Face 账号对模型完成哪两种操作？", "match": "以此来上传和加载模型"}
+  ],
+  "deep-rl/setup": [
+    {"question": "课程社区中的学习小组为学习者提供什么学习方式？", "match": "创建和加入学习小组以相互成长等等"}
+  ],
+  "deep-rl/setup-discord": [
+    {"question": "在多人长时间讨论时，怎样围绕一个特定主题另开讨论？", "match": "你可以根据你想要讨论的主题创建一个分支进行讨论"}
+  ],
+  "deep-rl/basics-what-is-rl": [
+    {"question": "强化学习中，智能体从环境获得的反馈是什么？", "match": "唯一的反馈（正面或负面奖励）"}
+  ],
+  "deep-rl/basics-rl-framework": [
+    {"question": "满足马尔可夫性质时，智能体选择动作需要依据什么信息？", "match": "马尔可夫性质意味着我们的智能体需要只根据当前状态来决定采取什么动作"},
+    {"question": "强化学习中的状态与观测，哪一个包含世界的完整信息？", "match": "是对世界状态的完整描述（没有隐藏信息）"},
+    {"question": "折扣率 gamma 增大时，智能体更重视近期奖励还是长期奖励？", "match": "gamma 越大"}
+  ],
+  "deep-rl/basics-tasks": [
+    {"question": "回合制任务如何判断一个回合的边界？", "match": "我们有一个起点和一个终点 （终止状态）"},
+    {"question": "持续任务与回合制任务在终止状态上有什么区别？", "match": "这些是永远持续的任务（没有终止状态）"}
+  ],
+  "deep-rl/basics-two-methods": [
+    {"question": "给定同一状态，确定型策略会返回什么样的动作？", "match": "策略返回同样的动作"},
+    {"question": "随机型策略返回单个固定动作，还是动作的概率分布？", "match": "结果是一个动作的概率分布"},
+    {"question": "状态价值衡量的是从该状态出发的什么量？", "match": "并根据策略行动所能得到的期望折扣回报"}
+  ],
+  "deep-rl/basics-glossary": [
+    {"question": "强化学习中的探索主要通过什么方式获取新信息？", "match": "就是通过尝试随机行动并从环境中接收反馈/回报/奖励来探索环境"},
+    {"question": "策略函数根据给定状态决定什么？", "match": "它告诉我们在给定状态下采取什么行动"}
+  ],
+  "deep-rl/basics-hands-on": [
+    {"question": "Gymnasium 中，哪个方法用于执行智能体选定的动作？", "match": "`env.step(action)`"},
+    {"question": "本章用 Stable-Baselines3 的哪一种算法训练月球着陆器？", "match": "我们将使用 SB3 PPO"}
+  ],
+  "deep-rl/basics-quiz": [
+    {"question": "RL 循环中，智能体执行动作后，环境返回哪两类信息？", "match": "环境返回新状态和这一步的奖励"},
+    {"question": "利用与探索相比，利用依据什么信息选择行为？", "match": "利用是利用已知信息来最大化回报"}
+  ],
+  "deep-rl/huggy-how-huggy-works": [
+    {"question": "Huggy 通过控制身体的什么部件来移动？", "match": "Huggy 需要学会正确地旋转每条腿的关节马达"},
+    {"question": "Huggy 的奖励设计为什么包含每步时间惩罚？", "match": "以迫使他尽快到达棍子"}
+  ],
+  "deep-rl/huggy-train": [
+    {"question": "Huggy 的输入直接包含环境图像吗？", "match": "Huggy 不会“看到”他的环境"},
+    {"question": "Huggy 旋转过多、过快时，奖励函数如何处理？", "match": "如果 Huggy 旋转太多并且转得太快"},
+    {"question": "ML-Agents 训练中断后，用哪个标志继续训练？", "match": "训练模型并使用 `--resume` 标志在中断的情况下继续训练"}
+  ],
+  "deep-rl/tabular-two-types-value-based-methods": [
+    {"question": "状态价值函数对每个状态输出什么？", "match": "按照给定策略从当前状态开始行动所能获得的预期回报"},
+    {"question": "动作价值函数的输入比状态价值函数多了什么？", "match": "我们计算状态-动作对（$S_t, A_t$）的价值"}
+  ],
+  "deep-rl/tabular-mc-vs-td": [
+    {"question": "蒙特卡洛更新价值函数前，必须等到什么时候？", "match": "它需要一个完整的交互过程"},
+    {"question": "时序差分方法为什么被称为自举？", "match": "更新部分是基于现有估值"}
+  ],
+  "deep-rl/tabular-mid-way-quiz": [
+    {"question": "贝尔曼关系把状态价值分成哪两部分？", "match": "即时奖励 + 之后状态的折扣价值"},
+    {"question": "基于价值的方法直接训练的是策略，还是价值函数？", "match": "我们训练一个价值函数来学习哪些状态更有价值"}
+  ],
+  "deep-rl/tabular-q-learning": [
+    {"question": "epsilon-greedy 策略以多大概率随机探索？", "match": "智能体进行探索（尝试随机动作）"},
+    {"question": "Q-learning 的动作选择策略与更新策略是否相同？", "match": "在行动（推断）和更新（训练）部分中使用不同的策略"}
+  ],
+  "deep-rl/tabular-q-learning-example": [
+    {"question": "小老鼠迷宫例子中，吃到毒药得到什么奖励？", "match": "-10: 去一个有毒药的状态"},
+    {"question": "开始第二个训练时间步时，是否需要重新初始化 Q 表格？", "match": "第二次训练（不需要再对 Q 表格进行初始化）"}
+  ],
+  "deep-rl/tabular-glossary": [
+    {"question": "随着训练推进，通常怎样调整 epsilon 来增加利用？", "match": "Epsilon 通常随着时间减少"},
+    {"question": "纯贪心策略是否包含探索？", "match": "不包括任何探索。"}
+  ],
+  "deep-rl/tabular-hands-on": [
+    {"question": "FrozenLake 设置 is_slippery=True 时，动作结果有什么不确定性？", "match": "智能体可能不会总是沿着预期的方向移动（随机性）"},
+    {"question": "Q 表格的行和列分别对应什么？", "match": "为了知道要使用多少行（状态）和列（动作）"}
+  ],
+  "deep-rl/tabular-quiz": [
+    {"question": "知道最优 Q 函数后，为什么能确定最优策略？", "match": "我们就知道了在每个状态下应该采取的最优动作"},
+    {"question": "epsilon-greedy 策略在利用阶段怎样选动作？", "match": "让智能体进行利用（即智能体选择一个具有最高状态动作对价值的动作）"}
+  ],
+  "deep-rl/dqn-deep-q-network": [
+    {"question": "DQN 对给定状态输出的是一个动作，还是每个动作的 Q 值？", "match": "并且输出一个该状态下每个可能动作的 Q 值向量"},
+    {"question": "DQN 为什么要把多帧画面堆叠为输入？", "match": "因为一个帧没有足够的运动信息"}
+  ],
+  "deep-rl/dqn-deep-q-algorithm": [
+    {"question": "经验回放如何提高已收集经验的利用效率？", "match": "⇒ 这使得智能体多次从同样的经验中学习"},
+    {"question": "固定目标网络的参数是怎样更新的？", "match": "通过在深度　Q 网络中每　C　步复制参数去更新目标网络"},
+    {"question": "Double DQN 主要针对 Q 值估计的什么问题？", "match": "这个方法主要用来解决　Q 值的高估问题"}
+  ],
+  "deep-rl/dqn-hands-on": [
+    {"question": "雅达利图像输入在该 DQN 实验中采用什么策略网络？", "match": "使用 `CnnPolicy`, 用卷积层加载帧"},
+    {"question": "RL-Baselines3-Zoo 用哪个脚本评估训练后的智能体？", "match": "`enjoy.py` 文件, 一个评估智能体的"}
+  ],
+  "deep-rl/dqn-quiz": [
+    {"question": "雅达利环境为什么不适合直接构建经典 Q 表格？", "match": "B. 雅达利环境拥有巨大的观测空间"},
+    {"question": "仅凭 Pong 的单帧图像，智能体缺少球的哪项运动信息？", "match": "我们的智能体在一帧中无法判断球的方向"}
+  ],
+  "deep-rl/policy-what-are-policy-based-methods": [
+    {"question": "策略梯度方法与基于策略方法是什么包含关系？", "match": "是一种基于策略方法的子类"},
+    {"question": "策略梯度方法通过哪种梯度方向优化目标函数？", "match": "执行梯度上升直接优化参数"}
+  ],
+  "deep-rl/policy-advantages-disadvantages": [
+    {"question": "本章所说的感知混淆指什么情形？", "match": "感知混淆是指两个状态看起来（或确实）相同但需要不同的动作"},
+    {"question": "策略梯度通常保证收敛到全局最优值吗？", "match": "策略梯度收敛于局部最大值而不是全局最优值"}
+  ],
+  "deep-rl/policy-policy-gradient": [
+    {"question": "优化期望回报时，为什么使用梯度上升？", "match": "因为它给出了 $J(\\theta)$ 最陡增加的方向"},
+    {"question": "REINFORCE 使用多长范围的经验回报来更新策略？", "match": "它使用来自整个回合的估计回报来更新策略参数 $\\theta$"}
+  ],
+  "deep-rl/policy-hands-on": [
+    {"question": "从头实现强化学习算法时，为什么先在简单环境中验证？", "match": "因为在简单环境中发现错误将更容易"},
+    {"question": "CartPole-v1 中，杆保持平衡的每个时间步获得多少奖励？", "match": "则我们获得 +1 的奖励💰"}
+  ],
+  "deep-rl/policy-quiz": [
+    {"question": "策略梯度定理重构目标函数时，避免了对什么求微分？", "match": "不涉及状态分布的微分"},
+    {"question": "策略梯度优化 J(θ) 的目标是最大化还是最小化？", "match": "B. 我们希望最大化 J(θ)"}
+  ],
+  "deep-rl/unity-how-mlagents-works": [
+    {"question": "ML-Agents 的 External Communicator 连接哪两个部分？", "match": "这部分连接了学习环境(用 C# 编写的) 和低等级 Python API"},
+    {"question": "ML-Agents 的学院组件在智能体决策中负责什么？", "match": "该组件协调智能体及其决策过程"}
+  ],
+  "deep-rl/unity-snowball-target": [
+    {"question": "SnowballTarget 中设置雪球冷却机制是为了避免什么行为？", "match": "为了避免 “滥发雪球” (也认为每一个时间戳都发射雪球)"},
+    {"question": "SnowballTarget 中，雪球击中目标时获得什么奖励？", "match": "环境就会给一个 +1 的奖励"}
+  ],
+  "deep-rl/unity-pyramids": [
+    {"question": "Pyramids 为什么在外在奖励之外加入好奇心机制？", "match": "这将会帮助你更好探索环境"},
+    {"question": "Pyramids 用什么观测值表示开关的开闭状态？", "match": "一个布尔变量来指示开关状态"}
+  ],
+  "deep-rl/unity-curiosity": [
+    {"question": "好奇心内在奖励倾向于鼓励智能体探索什么样的状态？", "match": "因为这种奖励会促使智能体探索新奇/不熟悉的状态"},
+    {"question": "用下一状态预测计算好奇心时，以什么量作为奖励依据？", "match": "预测下一个状态时的误差"}
+  ],
+  "deep-rl/unity-hands-on": [
+    {"question": "PyramidsRND 名称中的 RND 指哪种好奇心奖励方法？", "match": "RND 代表随机网络蒸馏"}
+  ],
+  "deep-rl/unity-bonus": [
+    {"question": "完成第一个简单 Unity 强化学习环境后，课程建议先迭代环境，还是直接停在最简示例？", "match": "在更复杂的环境中进行迭代"}
+  ],
+  "deep-rl/actor-critic-advantage-actor-critic": [
+    {"question": "演员—评论员方法中，演员近似的是策略函数还是价值函数？", "match": "一个参数化的策略函数 theta: $\\pi_{\\theta}(s,a)$"},
+    {"question": "优势函数用动作价值与什么基准进行比较？", "match": "与状态的平均值相比"}
+  ],
+  "deep-rl/actor-critic-hands-on": [
+    {"question": "归一化观测时，wrapper 维护输入特征的哪两个统计量？", "match": "wrapper可以计算输入特征的运行平均值和标准差"},
+    {"question": "PandaReach 使用字典观测时，应选用哪种 SB3 策略类型？", "match": "我们将需要使用 MultiInputPolicy 而不是 MlpPolicy"},
+    {"question": "PandaReachDense 的密集奖励在什么时候提供？", "match": "将在每个时间步提供奖励（智能体越接近完成任务"}
+  ],
+  "deep-rl/marl-introduction-to-marl": [
+    {"question": "多智能体强化学习中的多个智能体是否共享同一个环境？", "match": "有多个智能体共享并相互作用于一个共同的环境"},
+    {"question": "合作型多智能体环境要求智能体最大化谁的利益？", "match": "你的智能体需要最大化共同的利益"}
+  ],
+  "deep-rl/marl-multi-agent-setting": [
+    {"question": "独立训练时，为什么其他智能体会造成环境非稳态？", "match": "底层的马尔可夫决策过程会随时间改变"},
+    {"question": "集中式多智能体训练把共同经验用于学习什么？", "match": "我们将利用这些经验来学习一个共同的策略"}
+  ],
+  "deep-rl/marl-self-play": [
+    {"question": "自我对弈最初用什么作为训练对手？", "match": "我们以我们的智能体副本作为对手开始"},
+    {"question": "ML-Agents 自我对弈中，window 参数控制什么？", "match": "通过 `window` 参数控制保存的对手数量"},
+    {"question": "ELO 衡量的是玩家的绝对实力，还是给定群体中的相对实力？", "match": "它可以计算在零和游戏中给定人群中两个玩家之间的相对技能水平"}
+  ],
+  "deep-rl/marl-hands-on": [
+    {"question": "SoccerTwos 中，球队怎样实现比赛目标？", "match": "同时防止球进入自己的球门"},
+    {"question": "MA-POCA 的集中式评论员接收哪些智能体的状态？", "match": "一个集中化的评论员处理团队中所有智能体程序的状态"}
+  ],
+  "deep-rl/ppo-clipped-surrogate-objective": [
+    {"question": "PPO 的概率比率用当前策略概率除以什么？", "match": "先前策略在相同状态下选择动作的概率"},
+    {"question": "PPO 最终采用裁剪目标和未裁剪目标中的哪一个？", "match": "我们取裁剪和非裁剪目标的最小值"}
+  ],
+  "deep-rl/ppo-visualize": [
+    {"question": "PPO 比率在裁剪区间内且优势为正时，应怎样调整该动作概率？", "match": "我们应该鼓励当前策略增加在该状态下采取该动作的概率"},
+    {"question": "PPO 比率低于下界且优势为负时，裁剪目标的梯度是多少？", "match": "梯度 = 0（因为我们处于平直的线上）"},
+    {"question": "PPO 比率高于上界且优势为负时，希望怎样调整动作概率？", "match": "我们想要减少在该状态下采取该行动的概率"}
+  ],
+  "deep-rl/ppo-hands-on-cleanrl": [
+    {"question": "本章选用的 CleanRL 实现以什么代码组织方式便于研究？", "match": "提供高质量的单文件实现和研究友好的功能"},
+    {"question": "本章用哪个环境测试从头实现的 PPO 智能体？", "match": "LunarLander-v2 🚀"}
+  ],
+  "deep-rl/doom-hands-on-sf": [
+    {"question": "Sample Factory 的不同 worker 用什么机制降低进程通信成本？", "match": "Workers 通过共享内存进行通信"},
+    {"question": "Sample Factory 中，learner worker 收到经验轨迹后做什么？", "match": "它使用该轨迹来更新智能体的策略网络"},
+    {"question": "Health Gathering Supreme 中，智能体需要捡什么来恢复健康？", "match": "医疗包可以恢复玩家的一些健康值- 为了生存"}
+  ],
+  "deep-rl/advanced-model-based": [
+    {"question": "基于模型的强化学习中，动力学模型如何帮助选择动作？", "match": "智能体通过预测未来决定如何行动"},
+    {"question": "智能体执行动作收集的新数据，会怎样用于动力学模型？", "match": "智能体收集更多数据"}
+  ],
+  "deep-rl/advanced-offline-online": [
+    {"question": "离线强化学习在训练时是否继续与环境交互收集数据？", "match": "它不与环境进行交互"},
+    {"question": "离线数据中没有某个动作的轨迹时，会遇到什么查询问题？", "match": "这种方法有一个缺点：反事实查询问题"}
+  ],
+  "deep-rl/advanced-rlhf": [
+    {"question": "RLHF 将哪种来源的数据标签融入强化学习优化？", "match": "RLHF)是一种将人类数据标签融入基于强化学习的优化过程的方法论"},
+    {"question": "TAMER 中，人类通过给什么评分来帮助学习奖励模型？", "match": "其中人类迭代地为采取的行动提供评分以学习奖励模型"}
+  ],
+  "deep-rl/advanced-decision-transformers": [
+    {"question": "Decision Transformer 把强化学习改写成什么建模问题？", "match": "它将强化学习抽象为一个条件序列建模问题"},
+    {"question": "Decision Transformer 生成动作时，除了历史状态与动作，还要以什么为条件？", "match": "过去的状态和行动为条件"}
+  ],
+  "deep-rl/advanced-language-models": [
+    {"question": "强化学习通过什么途径调整和纠正语言模型提供的世界知识？", "match": "而强化学习可以通过与环境的交互来调整和纠正这些知识"},
+    {"question": "冻结语言模型的研究路线用其知识引导智能体的哪个学习环节？", "match": "但利用其知识来指导强化学习智能体的探索"}
+  ],
+  "deep-rl/advanced-envs-to-try": [
+    {"question": "MineRL 除了 Minecraft 的 Gym 接口，还提供什么训练数据？", "match": "并附带了人类游戏数据集"},
+    {"question": "DonkeyCar 模拟器连接 Python 进程的目的是什么？", "match": "以使用我们训练的模型来控制模拟的 Donkey（汽车）"}
+  ],
+  "deep-rl/advanced-godotrl": [
+    {"question": "Ring Pong 示例给智能体定义了哪两类球的观测信息？", "match": "即球在其本地坐标空间中的位置和速度"},
+    {"question": "Godot RL Agents 的 Sync 节点通过什么协议与 Python 通信？", "match": "这个节点负责在 TCP 上处理 Python 和 Godot 之间的通信"}
+  ]
+}

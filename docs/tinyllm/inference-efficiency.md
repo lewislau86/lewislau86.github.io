@@ -241,11 +241,11 @@ TinyLLM 的推理分两段看：**prefill** 和 **decode**。逐 token 生成时
 
 ## 检查理解
 
-1. 一条请求的提示词有 500 个 token，生成 20 个字。TTFT 主要由哪一段决定？如果想把 TTFT 减半，可以动哪些东西？
+1. 忽略排队和网络耗时。输入 500 个 token，输出 20 个 token。首个 token 的等待时间主要花在 prefill 还是后续 decode？
 
    <details><summary>参考答案</summary>
 
-   TTFT 由 prefill 决定，也就是那 500 个 token 的一次前向。可以缩短提示词、把小批量提示词分块并与其他请求拼批（chunked prefill 主要改善别人的 ITL，对这条请求自己的 TTFT 往往是增加）、换更强的算力或用更高效的内核。生成 20 个字只影响 TPOT 和 E2EL，不影响 TTFT，因为第一个字出来之后的 decode 都算在 TPOT 里。
+   主要花在 prefill。处理完输入就能得到首个 token 的分布，后续 decode 发生在首个 token 产生之后。
 
    </details>
 

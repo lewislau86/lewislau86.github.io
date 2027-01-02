@@ -5,6 +5,7 @@ import { useData, useRoute } from 'vitepress'
 import VisitCounter from './VisitCounter.vue'
 import WalineComments from './components/WalineComments.vue'
 import StudyLauncher from './reader/StudyLauncher.vue'
+import { BOOKS } from './reader/books'
 import ReaderLookup from './reader/ReaderLookup.vue'
 import ReaderBar from './reader/ReaderBar.vue'
 import NotebookLauncher from './notebook/NotebookLauncher.vue'
@@ -39,6 +40,9 @@ const showReader = computed(() =>
   frontmatter.value.readerTools !== false &&
   !/^\/(?:index|about|discuss)?(?:\.html)?$/.test(route.path),
 )
+// Some imported book covers disable annotations. Offer the course entry alone.
+const studyOnly = computed(() => !showReader.value && !page.value.isNotFound &&
+  BOOKS.some(([prefix]) => prefix.slice(1) + 'index.md' === page.value.relativePath))
 const showComments = computed(() =>
   frontmatter.value.search !== false &&
   (/^\/(tinyllm|mini-redis|burn)\//.test(route.path) || /^\/discuss(?:\.html)?$/.test(route.path)),
@@ -64,6 +68,7 @@ const showComments = computed(() =>
           <span>查原文、问 AI，或复习学过的章节</span>
         </div>
         <ReaderBar v-if="showReader" :key="route.path" />
+        <div v-else-if="studyOnly" class="reader-bar"><StudyLauncher :key="route.path" /></div>
         <NotebookLauncher v-if="notebook" :key="page.relativePath" :course="notebook[1]" :slug="notebook[2]" />
       </ClientOnly>
     </template>

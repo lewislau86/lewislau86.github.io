@@ -9,6 +9,7 @@ import { load } from 'cheerio'
 import { bookOf, BOOKS } from '../docs/.vitepress/theme/reader/books.ts'
 import { terms } from '../docs/.vitepress/theme/reader/readerSearch.ts'
 import { exercises, prerequisites } from './reader-exercises.mjs'
+import { recallCards } from './reader-recall.mjs'
 
 const docs = fileURLToPath(new URL('../docs/', import.meta.url))
 const dist = resolve(docs, '.vitepress/dist')
@@ -110,13 +111,7 @@ function extract(md, slug) {
   // Chapters without exercises can still be reviewed. Keep these prompts
   // separate from the author's questions and label the comparison as prose.
   if (!cards.length && !onlyLinks) {
-    const seen = new Set()
-    for (const p of parts) {
-      if (seen.has(p.anchor) || p.text.length < 60 || /^(开篇|参考|动手实验|本章实验|图$)/.test(p.section)) continue
-      seen.add(p.anchor)
-      cards.push({ recall: true, anchor: p.anchor, question: '请用自己的话概括「' + p.section + '」，并举一个例子。', answer: p.text })
-      if (cards.length === 3) break
-    }
+    cards.push(...recallCards(slug, parts))
   }
   const quiz = cards.map(c => ({ ...c, id: digest(JSON.stringify(c)) }))
   return { slug, title, book: bookOf('/' + slug), parts, quiz, prerequisites: prerequisites(content, slug) }

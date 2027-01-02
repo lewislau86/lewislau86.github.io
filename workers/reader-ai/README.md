@@ -33,8 +33,9 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 
 ## 学习中心
 
+- 在[课程总览](https://lewislau86.github.io/tinyllm/)打开学习中心，按本书目录查看阅读进度、搜索章节或直接自测。推荐、错题和到期复习也按书筛选。「后训练」总览汇集其下三门课程。知识库首页保留跨书检索和复习，Attention 专题仅在首页和相关章节展示。
 - 无需登录，可以直接自测。开启记录后，本机 `lewis-study-v1` 单独保存手动标记已读的章节、题目标识、自评或判分、复习时间和次数。原有笔记和最近阅读位置继续独立存储。关闭并清除学习记录不会删除笔记。导出和合并导入仅操作本机 JSON，同一道题保留最近一次结果。
-- 题目来自章节已有折叠答案、Burn 行内自测和 Strata 选择题。缺少题目时，部分章节提供标明「回忆」的原文对照练习。章节顺序来自侧栏，前置关系只取正文明确标出的链接。练习内容变化后旧题号不再参加复习。
+- 题目来自章节已有折叠答案、Burn 行内自测和 Strata 选择题。缺少题目时，部分章节提供标明「回忆」的原文对照练习。章节顺序来自侧栏，前置关系只取正文明确标出的链接。改写后的题目使用新题号，本机保留的旧题号不再参加复习。已读记录不受影响。
 - 客观题按选项判分，开放题按自评安排复习。当天重练、隔天复习或依次间隔 3、7、14、30 天。已读标记不计入掌握度。「请 AI 讲解」仅打开公开题面和参考材料，使用者再次点击发送才调用 AI，草稿、学习记录和笔记不参与讲解请求。
 
 ### 章节自测评分
@@ -59,7 +60,8 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 ### 接入课程
 
 1. 继续在站内课程目录写 Markdown，按侧栏指定顺序登记。新课程同时更新 `theme/reader/books.ts` 中的路径与书名。不要手改生成的 JSON。
-2. `npm run docs:rag` 在生成原文索引后调用 `scripts/build-learning-data.mjs`。通用导学保留指向同书较早章节的明确前置，其余链接仍可从原文和检索访问。VitePress 只向收录的页面写入入口标记，课程索引按需获取。仅提供链接的教材继续遵守原有约束。
+2. 每道自测写清已知条件，只问一个判断、原因、计算或操作。没有现成自测的章节，可在 `scripts/recall/<课程>.json` 中以章节路径为键，编写 1 至 3 条回忆题。每条包含题干 `question` 与能唯一定位到一个原文段落的短语 `match`。构建时自动提取段落和跳转锚点。匹配缺失或不唯一会报错。未编题的页面保留导学和阅读，不从标题拼题。
+   `npm run docs:rag` 在生成原文索引后调用 `scripts/build-learning-data.mjs`。通用导学保留指向同书较早章节的明确前置，其余链接仍可从原文和检索访问。VitePress 只向收录的页面写入入口标记，课程索引按需获取。仅提供链接的教材继续遵守原有约束。
 3. 深度专题另行编写 `theme/learning/concepts.ts` 的依赖与真实锚点，以及 `questions.ts`、`mastery.ts` 和 `experiments.ts` 中对应的题目、记录和可核算实验。预设导学优先使用这些教材小节，修改问题后恢复自由检索。服务端仍通过摘要验证章节和片段。自动接入章节不会自动生成已审校的知识点或题目。
 4. 使用 `.nvmrc` 指定的 Node 和 Python 3 执行 `npm run docs:build`。构建后会验证索引一致性、所有课程页、专题锚点、题目与实验、旧记录兼容、Worker 权限和配额。新增锚点或 Notebook 后要重新执行。
 
@@ -74,8 +76,11 @@ npm install --prefix .cache/learning-browser --no-save playwright-core@1.66.1
 npm run docs:preview -- --host 127.0.0.1 --port 4173
 NODE_PATH="$PWD/.cache/learning-browser/node_modules" node scripts/check-learning-browser.mjs
 NODE_PATH="$PWD/.cache/learning-browser/node_modules" node workers/reader-ai/check-grading-browser.mjs
+NODE_PATH="$PWD/.cache/learning-browser/node_modules" node scripts/check-course-overview.mjs
 ```
 
 第二个浏览器脚本只接受本机预览地址，用模拟的验证组件与评分响应检查主动发送、改答、取消、切题、额度耗尽及手机暗色布局。它不会向外发送测试答案。真实评分需在发布站点完成访问验证后核对分项、评语和教材原文。
+
+第三个脚本逐个打开总览，对照目录和题目数量，模拟两本书的学习记录，检查课程隔离、章节搜索、继续学习及 TinyLLM 实验环境的四道题。
 
 专属邮箱登录与 Whitzard 的独立部署见[专属阅读助教](../reader-private/README.md)。

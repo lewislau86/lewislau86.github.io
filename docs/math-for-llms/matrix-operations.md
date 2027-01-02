@@ -184,19 +184,19 @@ $$
 
 ## 检查理解
 
-<details><summary>1 · 把输入换成 (−2, 5)，哪一个输出最大？</summary>
+<details><summary>1 · 映射 (x,y) → (x,y,x+y) 的输入是 (−2,5)，三个输出中哪一项最大？</summary>
 
 三个输出是 $(-2,5,3)$，第二项最大。第三项是和，有负数参与时不一定比两项都大。
 
 </details>
 
-<details><summary>2 · 只把第一个输入增加 0.1，输出改变多少？</summary>
+<details><summary>2 · 在映射 (x,y) → (x,y,x+y) 中，只把 x 增加 0.1，三个输出各改变多少？</summary>
 
 改变量是第一列乘 0.1，即 $(0.1,0,0.1)^\top$。这与原来的输入值无关。
 
 </details>
 
-<details><summary>3 · 把 7 个样本按行存储，为什么不能写成 XA？</summary>
+<details><summary>3 · 输入 X 有 7 行、每行 2 个特征，权重 A 的形状是 3×2。应计算 XA 还是 XAᵀ？</summary>
 
 $X$ 的形状为 $7\times2$，$A$ 为 $3\times2$，内部维度不同。$XA^\top$ 的形状为 $7\times3$。
 
@@ -208,13 +208,13 @@ $(AB)_{ji}=\sum_k A_{jk}B_{ki}=\sum_k (B^\top)_{ik}(A^\top)_{kj}$。这正是 $(
 
 </details>
 
-<details><summary>5 · A 的所有元素平方和与 G 的迹有什么关系？</summary>
+<details><summary>5 · 设 G = AᵀA，为什么 G 的迹等于 A 中所有元素的平方和？</summary>
 
 $G=A^\top A$ 的对角线是每一列的平方和，相加恰好覆盖每个元素一次。本例是 $2+2=4$，也是 $A$ 的弗罗贝尼乌斯范数的平方。
 
 </details>
 
-<details><summary>6 · 能再构造一个不同的左逆吗？</summary>
+<details><summary>6 · 映射 (x,y) → (x,y,x+y) 的输出为 (s,t,w)。只用 s 和 w，怎么还原 (x,y)？</summary>
 
 取输出 $(s,t,w)$，返回 $(s,w-s)$。它对应的两行是 $(1,0,0)$ 和 $(-1,0,1)$。对合法记录总能恢复原输入，对冲突记录则可能与 $L$ 不同。
 
@@ -226,7 +226,7 @@ $G=A^\top A$ 的对角线是每一列的平方和，相加恰好覆盖每个元�
 
 </details>
 
-<details><summary>8 · 伪逆和直接取前两项，在冲突记录上各产生多大平方误差？</summary>
+<details><summary>8 · 原记录是 (3,1,7)。直接取前两项后写回 (3,1,4)，用伪逆则写回 (4,2,6)。两种结果与原记录的平方误差之和各是多少？</summary>
 
 直接取前两项后写回 $(3,1,4)$，平方误差为 9。伪逆写回 $(4,2,6)$，平方误差是 $1+1+1=3$。
 

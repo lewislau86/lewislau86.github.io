@@ -1,0 +1,18 @@
+{
+  "representation-learning/reading-guide": [
+    {"question": "向量 (1, 2) 与 (3, 4) 的内积是多少？", "match": "内积是 `1×3+2×4=11`"},
+    {"question": "做完入门手算后，每次只改几个参数来核对预测？", "match": "每个 notebook 先运行“入门手算”，写下预期，再只改一个参数"}
+  ],
+  "representation-learning/experiment-protocol": [
+    {"question": "对照训练已共用同一组预生成的 batch。更换模型种子时，应该只改变什么？", "match": "模型种子只决定初始化"},
+    {"question": "在按时间切分的实验中，计算训练数据的归一化统计量时可以使用未来的测试样本吗？", "match": "归一化等统计量只使用允许的训练数据"}
+  ],
+  "representation-learning/references": [
+    {"question": "句向量和领域实验训练线性投影时，底层特征是否一起更新？", "match": "句向量和领域实验在冻结特征上训练线性投影"},
+    {"question": "第 18～21 章的小型实验用的是本地合成快照还是 LOBSTER 实盘数据？", "match": "没有下载 LOBSTER"}
+  ],
+  "representation-learning/setup": [
+    {"question": "环境激活后，终端里的 python 应来自系统环境还是项目的 .venv？", "match": "下列 `python` 应指向 `.venv`"},
+    {"question": "在 Jupyter 中选中一个代码格后，用哪个快捷键执行并移到下一格？", "match": "再选中代码格按 Shift+Enter 执行"}
+  ]
+}

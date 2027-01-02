@@ -63,6 +63,7 @@ try {
   assert.equal(await result.count(), 0)
   await click('理解')
   await click('下一题')
+  await page.locator('.study .ai-chapter').filter({ hasText: '2 / 6' }).waitFor()
   await page.setViewportSize({ width: 360, height: 800 })
   await page.evaluate(() => document.documentElement.classList.add('dark'))
   await answer.fill('第二题草稿')

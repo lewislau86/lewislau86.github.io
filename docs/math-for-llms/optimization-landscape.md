@@ -156,49 +156,49 @@ $$
 
 ## 检查理解
 
-<details><summary>1 · 这个模型有哪些驻点？</summary>
+<details><summary>1 · 损失 f(u,v) = (uv − 2)² / 2 的梯度在哪些点为零？</summary>
 
 所有 $uv=2$ 的点以及原点。若残差非零，两项偏导同时为零只可能是 $u=v=0$。
 
 </details>
 
-<details><summary>2 · 两个坐标轴上的函数值都不变，为什么还会有负曲率？</summary>
+<details><summary>2 · f(u,v) = (uv − 2)² / 2 沿两条坐标轴都不变。原点的 Hessian 中，哪一项使同向移动时损失下降？</summary>
 
 混合偏导为 $-2$，同时改变两个因子会出现单独改变一项时不存在的交叉项。
 
 </details>
 
-<details><summary>3 · 怎样用两个最优点直接否定凸性？</summary>
+<details><summary>3 · 对 f(u,v) = (uv − 2)² / 2，用 (1,2) 和 (−1,−2) 的中点检验凸性，结论是什么？</summary>
 
 取 $(1,2)$ 和 $(-1,-2)$，两端损失为零，中点损失为 2，违反弦上界。
 
 </details>
 
-<details><summary>4 · 同向扰动在原点附近每步约放大多少？</summary>
+<details><summary>4 · 梯度下降一步后，a 变成 a[1 + 0.2(2 − a²)]。当 a 接近零但不为零时，约放大几倍？</summary>
 
 将 $a^2$ 忽略，更新因子约为 $1+0.2\times2=1.4$。
 
 </details>
 
-<details><summary>5 · 为什么同一条解曲线上会有零特征值？</summary>
+<details><summary>5 · 在 f(u,v) = (uv − 2)² / 2 的最优解曲线 uv = 2 上，为什么 Hessian 沿切向有零特征值？</summary>
 
 沿切向的一阶乘积变化为零，残差也为零，所以损失的二阶方向导数为零。
 
 </details>
 
-<details><summary>6 · 最大特征值在何时最小？</summary>
+<details><summary>6 · 约束 uv = 2 时，Hessian 的最大特征值为 u² + v²。它最小是多少，何时取到？</summary>
 
 固定 $uv=2$，由 $u^2+v^2\ge2\lvert uv\rvert=4$，两项绝对值相等时取等。
 
 </details>
 
-<details><summary>7 · 直线中点的损失如何算？</summary>
+<details><summary>7 · 计算 (1,2) 和 (2,1) 的直线中点处的损失 f(u,v) = (uv − 2)² / 2。</summary>
 
 两项都为 1.5，乘积为 2.25，损失为 $0.25^2/2=0.03125$。
 
 </details>
 
-<details><summary>8 · 两组因子同时换号后，还能沿零损失路径连接吗？</summary>
+<details><summary>8 · 零损失要求 uv = 2。能否从 (1,2) 沿连续的零损失路径走到 (−1,−2)？</summary>
 
 不能。任一连续连接都要让第一项经过零，此处乘积必为零。
 

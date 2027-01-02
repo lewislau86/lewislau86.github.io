@@ -45,7 +45,7 @@ const prompt = computed(() => {
     title +
     '」。' +
     (tutor.value === 'exam'
-      ? '请依据教材出一道检查核心概念的题，等我作答后再说明评分依据。'
+      ? '请根据教材给出一个具体场景和必要条件，只问一个能用一句话回答的问题。等我作答后再说明评分依据。'
       : '请依据原文说明本章解决的问题、必要的前置知识和一项可以自己验证的小任务。')
   )
 })
@@ -83,7 +83,7 @@ const prompt = computed(() => {
     </template>
     <h4>检验理解</h4>
     <p v-if="!chapter.cardIds.length">
-      合上原文，试着复述本章的主要观点，并给出一个例子。再打开原文，核对遗漏的条件。
+      从本章选一个术语，合上原文，用一句话写下它的含义，再与原文定义核对。
     </p>
     <p v-else-if="study">本章已练 {{ count(chapter) }} / {{ chapter.cardIds.length }} 题。</p>
     <div class="ai-actions">

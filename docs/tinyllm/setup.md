@@ -171,4 +171,38 @@ PyTorch 2.14.1+cpu
 - **运行带 Plotly 图表的章节时弹出了浏览器。** 这是 Plotly 在命令行里显示图表的方式，看完关掉即可；在 notebook 里图表会直接显示在单元格下面。
 - **我的输出和正文差了最后几位。** 不同的 CPU、PyTorch 版本在浮点计算上可能有细微差别，固定随机种子也不能完全消除（[PyTorch 可复现性说明](https://docs.pytorch.org/docs/2.14/notes/randomness.html)）。趋势和结论应当一致；差得很多的话，先核对 PyTorch 版本。
 
+## 检查理解
+
+1. 运行 `python --version`，终端显示 `Python 3.9.18`。按本课程要求，至少要把它升级到哪个版本？
+
+   <details><summary>参考答案</summary>
+
+   最低是 Python 3.10。3.9.18 仍属于 3.9 系列，低于课程要求。
+
+   </details>
+
+2. 昨天在 `.venv` 里装好了 PyTorch，今天打开新终端却提示找不到 `torch`。你会先检查哪一步？
+
+   <details><summary>参考答案</summary>
+
+   先检查当前终端有没有激活昨天的虚拟环境。进入项目目录，重新激活 `.venv`，再试一次。
+
+   </details>
+
+3. 电脑只有 CPU，没有 NVIDIA 显卡。跑第 1 章的训练脚本需要先装 CUDA 吗？
+
+   <details><summary>参考答案</summary>
+
+   不需要。第 1 章用 CPU 就能训练，安装支持 CPU 的 PyTorch 即可。
+
+   </details>
+
+4. 整包解压后，你已经进入 `tinyllm-code` 目录。要在终端运行第 1 章，应该选 `code/first-run.py` 还是 `notebooks/first-run.ipynb`？
+
+   <details><summary>参考答案</summary>
+
+   选 `code/first-run.py`，用 Python 直接运行。另一个文件适合在 Jupyter 中逐格执行。
+
+   </details>
+
 环境准备好了。只想先看个大概，去[30 分钟快速体验](./quickstart.md)；想系统地学，从[第 1 章：先跑通一个最小 TinyLLM](./first-run.md) 开始。

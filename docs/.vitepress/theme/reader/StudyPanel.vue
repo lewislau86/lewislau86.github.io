@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch, nextTick } from 'vue'
-import { useRoute } from 'vitepress'
+import { useData } from 'vitepress'
+import { studyScope } from './studyScope'
 import { loadChapter } from '../../../../workers/reader-ai/sources.mjs'
 import { emptyStudy, parseStudy, mergeStudy, record, type Card, type Review, type Study } from './study'
 import type { Entry as SearchEntry } from './readerSearch'
@@ -18,12 +19,17 @@ const LearningPath = defineAsyncComponent(() => import('../learning/LearningPath
 const ReaderAnswer = defineAsyncComponent(() => import('./ReaderAnswer.vue'))
 const ReaderAssistant = defineAsyncComponent(() => import('./ReaderAssistant.vue'))
 const emit = defineEmits<{ close: [] }>()
-const route = useRoute()
-const slug = route.path.replace(/^\//, '').replace(/\.html$/, '').replace('/notebooks/', '/')
+const scope = studyScope(useData().page.value.relativePath)
+const { slug } = scope
 const modal = ref<HTMLDialogElement>()
 const entries = ref<Entry[]>([])
 const bySlug = computed(() => new Map(entries.value.map(c => [c.slug, c])))
 const here = computed(() => bySlug.value.get(slug))
+const overview = computed(() => scope.name && !here.value && entries.value.length > 0)
+const bookCount = computed(() => new Set(entries.value.map(e => e.book)).size)
+const exerciseCount = computed(() => entries.value.reduce((n, e) => n + e.cardIds.length, 0))
+const readCount = computed(() => entries.value.filter(e => data.value?.read[e.slug]).length)
+const startLesson = computed(() => entries.value.find(e => !data.value?.read[e.slug]) ?? entries.value[0])
 const view = ref<'home' | 'quiz' | 'privacy' | 'path' | 'lesson'>(props.initial ?? 'home')
 const start = ref('')
 const rememberPath = ref(false)
@@ -113,9 +119,9 @@ const nextStep = computed(() => {
 const filter = ref('')
 const choices = computed(() => {
   const term = filter.value.trim().toLowerCase()
-  return entries.value.filter(e => e.cardIds.length && (term
-    ? (e.book + e.title).toLowerCase().includes(term)
-    : here.value ? e.book === here.value.book : e.count > 0)).slice(0, 6)
+  const matches = entries.value.filter(e => (e.book + e.title).toLowerCase().includes(term))
+  if (overview.value) return matches
+  return matches.filter(e => e.cardIds.length && (term || scope.name || e.count > 0)).slice(0, 6)
 })
 const url = (s: string) => '/' + s + '.html'
 const date = (t: number) => new Date(t).toLocaleDateString('zh-CN', { month: 'long', day: 'numeric' })
@@ -200,7 +206,7 @@ onMounted(async () => {
         if (!response.ok) throw Error()
         const list = await response.json()
         if (!Array.isArray(list) || !list.length || !list.every(e => Array.isArray(e.cardIds))) throw Error()
-        entries.value = list
+        entries.value = list.filter(scope.includes)
         if (view.value === 'lesson' && !here.value) home()
         break
       } catch (cause) {
@@ -286,7 +292,19 @@ function reveal() {
           :saved="!!data" :completed="!!(data?.projectAt || temporary.projectAt)" @update="updateProgress({ progress:$event })"
           @project="updateProgress({ projectAt:Date.now() })" @privacy="privacy" @top="top" />
         <template v-if="view === 'home'">
-          <div v-if="!here || chapterConcepts.length || Object.keys(progress.concepts).length" class="topic-link">
+          <section v-if="overview" class="course-overview">
+            <div class="ai-chapter">{{ bookCount > 1 ? bookCount + ' 门课程' : '课程总览' }} · {{ entries.length }} 篇<template v-if="exerciseCount"> · {{ exerciseCount }} 道练习</template></div>
+            <h3>{{ scope.name }}</h3>
+            <div v-if="data" class="course-meter">
+              <progress :value="readCount" :max="entries.length" aria-label="课程阅读进度"></progress>
+              <span>已读 {{ readCount }} / {{ entries.length }}</span>
+            </div>
+            <a v-if="!nextStep" class="course-start" :href="url(startLesson.slug)">
+              <small>{{ readCount === entries.length ? '从头回顾' : readCount ? '继续学习' : '从这里开始' }}</small>
+              {{ startLesson.title }} →
+            </a>
+          </section>
+          <div v-if="scope.home || chapterConcepts.length" class="topic-link">
             <button class="study-row" @click="openPath()">
               <span><strong>Attention 专题</strong><small>数学底座 × TinyLLM · {{ concepts.length }} 个知识点</small></span>
               <span>{{ counts.due ? counts.due + ' 项待复习' : counts.mastered + ' 已掌握' }} ›</span>
@@ -306,7 +324,7 @@ function reveal() {
             <button class="plain" @click="privacy">记录设置</button>
           </div>
           <div v-else class="ai-scope">
-            <strong>先试一题，或开启复习计划</strong>
+            <strong>{{ overview && !exerciseCount ? '按目录阅读，或开启本机记录' : '先试一题，或开启复习计划' }}</strong>
             <p>默认不记录。开启后，已读标记和自测结果只保存在这个浏览器里。</p>
             <button class="plain" @click="privacy">了解并设置学习记录 →</button>
           </div>
@@ -338,12 +356,22 @@ function reveal() {
               {{ bySlug.get(s)?.title }}<small>{{ data.read[s] ? '已读 · ' : '' }}已练 {{ reviews.filter(r => r.slug === s).length }} 题</small>
             </a>
           </template>
-          <h3>找一章练习</h3>
-          <input v-model="filter" type="search" placeholder="搜索书名或章节名" aria-label="搜索自测章节" />
-          <button v-for="e in choices" :key="e.slug" class="study-row lesson" :disabled="busy" @click="chapter(e)">
-            <span><small>{{ e.book }}</small>{{ e.title }}</span><small>{{ e.count ? e.count + ' 题' : '回忆' }} ›</small>
-          </button>
-          <p v-if="!busy && !choices.length" class="ai-muted">没有匹配的练习，请换一个关键词。</p>
+          <h3>{{ overview ? '学习路线' : '找一章练习' }}</h3>
+          <input v-model="filter" type="search" :placeholder="scope.name ? '搜索本课程章节' : '搜索书名或章节名'" :aria-label="overview ? '搜索课程章节' : '搜索自测章节'" />
+          <template v-if="overview">
+            <div v-for="e in choices" :key="e.slug" class="study-row course-lesson">
+              <a :href="url(e.slug)"><small v-if="bookCount > 1">{{ e.book }}</small>{{ e.title }}<small v-if="data?.read[e.slug]">已读</small></a>
+              <button v-if="e.cardIds.length" class="plain" :disabled="busy" :aria-label="e.title + (e.count ? ' 自测' : ' 回忆')" @click="chapter(e)">
+                {{ e.count ? '自测' : '回忆' }} · {{ e.cardIds.length }} 题
+              </button>
+            </div>
+          </template>
+          <template v-else>
+            <button v-for="e in choices" :key="e.slug" class="study-row lesson" :disabled="busy" @click="chapter(e)">
+              <span><small>{{ e.book }}</small>{{ e.title }}</span><small>{{ e.count ? e.count + ' 题' : '回忆' }} ›</small>
+            </button>
+          </template>
+          <p v-if="!busy && !choices.length" class="ai-muted">{{ overview ? '没有匹配的章节，请换一个关键词。' : '没有匹配的练习，请换一个关键词。' }}</p>
         </template>
         <template v-if="view === 'privacy'">
           <h3>在本机安排复习</h3>
@@ -362,7 +390,7 @@ function reveal() {
             </div>
             <button v-if="!confirmDelete" class="plain danger" @click="confirmDelete = true">撤回授权并清除学习记录</button>
             <div v-else>
-              <p>将删除本机自测、已读、专题练习与实验记录，保留原有书签、阅读位置和笔记。</p>
+              <p>将删除本机所有课程的自测、已读、专题练习与实验记录，保留原有书签、阅读位置和笔记。</p>
               <div class="study-row">
                 <button class="plain danger" @click="write(undefined) && home()">确认清除</button>
                 <button class="plain" @click="confirmDelete = false">取消</button>
@@ -381,7 +409,7 @@ function reveal() {
               </label>
             </template>
             <template v-else>
-              <textarea v-model="draft" placeholder="先写下你的理解，也可以在心里作答" rows="3" aria-label="我的作答" />
+              <textarea v-model="draft" placeholder="直接回答题目，问到原因时再写理由" rows="3" aria-label="我的作答" />
               <QuizGrader v-if="!entry.slug.startsWith('understanding-deep-learning/')" :hash="entry.hash"
                 :card-id="card.id" :answer="draft" @graded="reveal">
                 <button v-if="!revealed" class="plain" @click="reveal">{{ card.recall ? '对照原文' : '查看参考答案' }}</button>
@@ -419,6 +447,15 @@ function reveal() {
 </template>
 
 <style scoped>
+.course-overview { margin-bottom: 16px; }
+.study .course-overview h3 { font-size: 21px; font-weight: 650; line-height: 1.4; margin: 0 0 12px; }
+.course-start { display: block; padding: 11px 14px; border-radius: 10px; background: var(--vp-c-bg-soft); }
+.course-start small { display: block; color: var(--vp-c-text-2); font-size: 12px; margin-bottom: 3px; }
+.course-meter { display: flex; align-items: center; gap: 12px; font-size: 12px; margin-bottom: 10px; }
+.course-meter progress { flex: 1; min-width: 0; height: 8px; accent-color: var(--vp-c-brand-1); }
+.study .course-lesson a { color: var(--vp-c-text-1); font-weight: 500; }
+.study .course-lesson a:hover { color: var(--vp-c-brand-1); }
+.course-lesson button { flex-shrink: 0; font-size: 12px; padding: 7px 10px; background: var(--vp-c-brand-soft); border-radius: 8px; }
 .topic-link { background:var(--vp-c-bg-soft); padding:4px 14px; margin-bottom:16px; border-radius:12px; }
 .topic-link .study-row {border:0; color:var(--vp-c-brand-1);}
 .topic-link strong {font-weight:650;font-size:16px;}

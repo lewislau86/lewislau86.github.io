@@ -175,19 +175,19 @@ $$
 
 ## 检查理解
 
-<details><summary>1 · 把狗的向量改为 (1, 1)，对整个二维实数空间是双射吗？</summary>
+<details><summary>1 · 只把三个词元映射到三个互不相同的二维向量，这个映射是到整个二维实数空间的双射吗？</summary>
 
 现在三个向量互异，所以是单射。陪域 $\mathbb R^2$ 里仍有无穷多个点无法到达，因而不是满射。把陪域限制到新的像集才是双射。
 
 </details>
 
-<details><summary>2 · 原表里，零向量的原像与空集的原像分别是什么？</summary>
+<details><summary>2 · 嵌入表 E 的每一行都是非零向量。零向量的原像是什么？</summary>
 
 $E^{-1}(\{(0,0)\})=\varnothing$，因为表里没有零向量。$E^{-1}(\varnothing)=\varnothing$ 对任何函数都成立。
 
 </details>
 
-<details><summary>3 · 求 h 输出为 0 的全部输入，为什么比 Notebook 列出的多？</summary>
+<details><summary>3 · 实数 x 满足 h(x) = max(0, 2x − 1) = 0，x 的取值范围是什么？</summary>
 
 解 $2x-1\le0$，得 $(-\infty,1/2]$。实验只列了步长 0.5 的有限采样点。
 
@@ -205,7 +205,7 @@ $E^{-1}(\{(0,0)\})=\varnothing$，因为表里没有零向量。$E^{-1}(\varnoth
 
 </details>
 
-<details><summary>6 · 输出为 5 时，残差映射 r 的输入是多少？</summary>
+<details><summary>6 · 残差映射 r(x) = x + max(0, 2x − 1)。已知 r(x) = 5，求 x。</summary>
 
 $5>1/2$，取第二段，$x=(5+1)/3=2$。代回 $2+\max(0,4-1)=5$。
 

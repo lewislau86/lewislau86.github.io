@@ -1,0 +1,48 @@
+{
+  "moe-handbook-zh/2-setup-and-first-run": [
+    {"question": "手册中的 Slurm 启动命令假设每台 GPU 节点有几块 GPU？", "match": "其 GPU 节点各有八块 GPU"},
+    {"question": "手册中哪两个组件让 srun 能在容器镜像内启动任务？", "match": "容器通过 Enroot 和 Pyxis 启动"}
+  ],
+  "moe-handbook-zh/3-anatomy-of-moe-training": [
+    {"question": "手册第 2.5 节的 MoE 路由器为每个 token 选几个专家？", "match": "一个为每个 token 挑选八个专家的路由器"},
+    {"question": "要定位是哪一层的路由器损失异常，应打开哪个 Megatron 日志选项？", "match": ".5 的运行已经按层记录路由器损失（--"}
+  ],
+  "moe-handbook-zh/3-1-router-scoring": [
+    {"question": "对同一组 logits，softmax 换成 sigmoid 会改变专家的排序吗？", "match": "sigmoid 与 sqrt(softplus) 对专家的排序方式相同"},
+    {"question": "对两个正 logits，按相同比例放大后，sqrt(softplus) 给出的权重之比趋近于什么？", "match": "两个权重之比趋于它们 logits 之比的平方根"}
+  ],
+  "moe-handbook-zh/3-2-routing-strategy": [
+    {"question": "expert choice 中，决定一个专家接收哪些 token 的是哪一方？", "match": "每个专家取走自己最中意的 token"},
+    {"question": "在 Megatron 的 token choice 路由中，哪个参数决定每个 token 选几个专家？", "match": "并用 --moe-router-topk 设置 k"}
+  ],
+  "moe-handbook-zh/3-3-load-balancing": [
+    {"question": "要衡量负载不均造成的速度损失，应选哪种路由的吞吐量作为对照？", "match": "因为下文每个均衡器都应以强制均衡路由的吞吐量为基准来评判"}
+  ],
+  "moe-handbook-zh/3-4-experts": [
+    {"question": "在本节的等预算设计中，专家数量翻倍、宽度减半，top-k 应如何调整？", "match": "得更细：专家数量翻倍、宽度减半，同时 t"},
+    {"question": "在 LongCat 的 280M 激活参数对比中，专家参数已有约 12 倍激活参数时，新增参数投给专家还是 n-gram 表更能降低损失？", "match": "情况下，n-gram 表比把同样的参数用"}
+  ],
+  "moe-handbook-zh/3-5-block-layout": [
+    {"question": "为什么稠密前馈层不需要做专家路由的全对全通信？", "match": "因此不产生全对全通信"},
+    {"question": "Solar Open 在每层都用 MoE，它用什么方法缓解早期层的负载不均？", "match": "并用序列级辅助损失修正其早层的不均衡168"}
+  ],
+  "moe-handbook-zh/3-6-training-and-stability": [
+    {"question": "从稠密模型启动 MoE 时，和原 MLP 同宽的专家怎样初始化？", "match": "把它的 MLP 复制进专家"},
+    {"question": "比较 upcycling 与从零训练的成本时，为什么不能只统计 MoE 阶段的算力？", "match": "它就是稠密训练已经花掉的计算量"}
+  ],
+  "moe-handbook-zh/3-7-systems": [
+    {"question": "已经启用 --profile，还要加哪个参数才能改用 PyTorch Profiler？", "match": "er 则切换为 torch profil"},
+    {"question": "计算 MaxVio 需要记录每个专家接收到的哪项数据？", "match": "写出的各专家 token 计数算出，显"}
+  ],
+  "moe-handbook-zh/4-from-training-to-serving": [
+    {"question": "在 MoE 推理中，top-k 里的 k 表示什么？", "match": "即路由器为一个 token 选出的专家集合的大小"},
+    {"question": "推理时减少每个 token 激活的路由专家数量，直接节省的是计算量还是模型参数量？", "match": "从某个 token 的 top k 中去掉的每个路由专家都节省了计算"}
+  ],
+  "moe-handbook-zh/5-conclusion": [
+    {"question": "为什么仅凭最终模型的技术报告，很难知道某个 MoE 设计胜过了哪些备选方案？", "match": "很少展示它尝试过又放弃的东西"}
+  ],
+  "moe-handbook-zh/appendix": [
+    {"question": "按 MaxVio 的定义，专家接收计数为 [2, 2, 4, 0] 时，MaxVio 是多少？", "match": "MaxVio 度量最繁忙专家的负载相对均值超出多少52"},
+    {"question": "拼接不同 rank 保存的专家计数文件时，router_watch.py 要先知道哪种映射？", "match": "nk 到全局专家 id 的映射来拼接计数"}
+  ]
+}

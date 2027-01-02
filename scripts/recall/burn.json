@@ -1,0 +1,61 @@
+{
+  "burn/math-foundations": [
+    {"question": "数学公式 X 的第 1 行第 2 列，对应 Rust 二维数组的哪个下标？", "match": "因此数学的 $X_{1,2}$ 对应二维数组的 `[0,1]`"},
+    {"question": "Burn 的 Tensor<2> 中，2 表示什么？", "match": "具体行列长度仍在运行时确定"}
+  ],
+  "burn/references": [
+    {"question": "learn-cuda 的 FP6 主题缺少哪两项使其不能直接作为完整程序验收？", "match": "FP6 没有独立主程序与完整 schema"},
+    {"question": "learn-cuda Attention v6 的主程序是否提供独立数值断言？", "match": "Attention v6 在主程序中没有单独数值断言"}
+  ],
+  "burn/environment": [
+    {"question": "Burn 0.22.1 声明的最低 Rust 版本是多少？", "match": "Burn 0.22.1 声明最低 Rust 1.95"}
+  ],
+  "burn/model-and-framework": [
+    {"question": "神经网络训练与推理在参数使用上有什么区别？", "match": "训练是在数据上寻找合适的参数"},
+    {"question": "ReLU 怎样处理输入中的负数？", "match": "ReLU 对每个数应用 `max(0, x)`，即把负数变成零，保留非负数"}
+  ],
+  "burn/tensors-and-memory": [
+    {"question": "形状为 [2,3] 的张量含有多少个元素？", "match": "例如 `[2, 3]` 有 `2 × 3 = 6` 个元素"},
+    {"question": "形状 [2,3] 的连续行主序张量，跨一行的步长是多少个元素？", "match": "走到下一行要跳过 3 个元素"}
+  ],
+  "burn/rust-basics": [
+    {"question": "Rust 函数末尾的表达式不带分号时表示什么？", "match": "表示把它作为函数结果返回"},
+    {"question": "Rust 中 Grid<2> 与 Grid<3> 是同一个类型吗？", "match": "`Grid<2>` 和 `Grid<3>` 是不同类型"}
+  ],
+  "burn/gpu-programming": [
+    {"question": "只有几个数字的小计算放到 GPU 上，为何可能更慢？", "match": "这些开销可能超过计算本身"},
+    {"question": "连续张量操作通常怎样安排才能减少反复上传和读回？", "match": "常见做法是让连续的张量操作留在同一设备"}
+  ],
+  "burn/rust-gpu": [
+    {"question": "Rust GPU 的 SIMT 模型首先让程序员决定什么工作单位？", "match": "SIMT 的第一步是“我这个线程做什么”"},
+    {"question": "Rust GPU 向量加法中，host 必须保证三个缓冲区长度满足什么关系？", "match": "a.len() == b.len()"}
+  ],
+  "burn/backends-and-dispatch": [
+    {"question": "Burn 为什么不让所有模型代码直接操作 GPU 缓冲区？", "match": "会把模型与某种设备绑在一起"},
+    {"question": "仅凭 Burn 的 Tensor<2> 能判断张量位于 CPU 还是 CUDA 吗？", "match": "不能仅凭类型判断它在 CPU 还是 CUDA"}
+  ],
+  "burn/fusion-and-performance": [
+    {"question": "串行预测的预处理、上传、计算、读回分别为 4、3、2、1 ms，计算耗时降为零后总耗时是多少？", "match": "总时间仍有 8 ms"},
+    {"question": "在加偏置与 ReLU 的教学模型中，融合后每 n 个元素需要多少次元素访问？", "match": "这时是 `3n` 次元素访问"}
+  ],
+  "burn/import-and-deploy": [
+    {"question": "训练时像素除以 255，部署时直接输入原始像素会改变什么？", "match": "就改变了模型看到的数据"},
+    {"question": "SafeTensors 权重能直接还原 Python 的 forward 函数吗？", "match": "不会凭空还原 Python 的 `forward`"}
+  ],
+  "burn/custom-operators": [
+    {"question": "逐元素计算 y=x²+x 后，输出形状与输入形状有什么关系？", "match": "所以输出与输入形状相同"},
+    {"question": "Burn 扩展中的 into_dispatch 是否意味着把 GPU 数据下载到 CPU？", "match": "不表示把 GPU 数据下载到 CPU 再上传"}
+  ],
+  "burn/pytorch-comparison": [
+    {"question": "PyTorch 的 @ 在本章对应 Burn 的哪一种张量操作？", "match": "`*` 表示逐元素乘法"},
+    {"question": "Burn 用 Tensor<2> 排除阶数错误后，矩乘的具体尺寸还需检查吗？", "match": "形状 `[2,3] × [4,2]` 这样的尺寸错误仍需要算子检查"}
+  ],
+  "burn/source-reading": [
+    {"question": "Burn 的 burn-dispatch crate 负责什么？", "match": "`burn-dispatch` 转发操作"},
+    {"question": "Burn 0.22.1 的 Dispatch 没有单独转发 linear 时，公共路径怎样执行线性运算？", "match": "所以公共路径走默认体"}
+  ],
+  "burn/learning-labs": [
+    {"question": "Burn CPU 学习包在开发构建模式执行的目的是什么？", "match": "目的是核对基础正确性"},
+    {"question": "Burn 学习包实验 G 为什么不能精确恢复中断的训练？", "match": "但不保存优化器状态"}
+  ]
+}

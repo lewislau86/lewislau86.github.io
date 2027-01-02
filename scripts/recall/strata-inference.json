@@ -1,0 +1,93 @@
+{
+  "strata-inference/deepinfer/overview": [
+    {"question": "DeepInfer 集群把哪三个推理环节分配到不同的机器上？", "match": "理引擎：预填充、解码、视觉编码分到不同的"}
+  ],
+  "strata-inference/deepinfer/wide-ep": [
+    {"question": "DeepInfer 解码时，注意力层采用哪种并行方式？", "match": "注意力按数据并行（DP）"},
+    {"question": "DeepInfer 解码时，把路由专家分散在多张卡上的并行方式叫什么？", "match": "路由专家按专家并行（EP）"}
+  ],
+  "strata-inference/deepinfer/pd-kv": [
+    {"question": "解码和预填充两个阶段中，哪一个更容易受访存带宽限制？", "match": "解码（decode）吃带宽"},
+    {"question": "在 DeepInfer 中，哪个引擎角色既做预填充又做解码？", "match": "NORMAL 两段都做"}
+  ],
+  "strata-inference/deepinfer/spec-sched": [
+    {"question": "变长验证的名额有限时，DeepInfer 优先验证哪些草稿？", "match": "调度器把验证名额先给把握最大的草稿"},
+    {"question": "将 DEEPINFER_USE_NEXTN_DECODE 设为什么值可以关闭投机解码？", "match": "设成 0 就关掉投机解码"}
+  ],
+  "strata-inference/deepinfer/determinism": [
+    {"question": "批大小变化时，GPU 内核里哪一个计算细节会使浮点求和结果的末位变化？", "match": "内核里求和的分组方式就可能变"},
+    {"question": "同一个请求换一批同伴后输出仍相同，这种可复现性叫什么？", "match": "nt）：不管和谁同批、批有多大，同一个请"}
+  ],
+  "strata-inference/deepseek/overview": [
+    {"question": "strata-dsv41 的一条管道一次能处理几个请求？", "match": "一条管道一次处理一个请求"},
+    {"question": "在 strata-dsv41 的 UD 权重配置中，Engram 表主要存放在哪种设备上？", "match": "UD 集的 Engram 表放 SSD"}
+  ],
+  "strata-inference/deepseek/experts": [
+    {"question": "启动时显存容不下全部专家，Strata 优先把高频专家还是低频专家放入显存？", "match": "算预算、从热到冷填充，内存里的槽位缓存（"},
+    {"question": "这个有 40 层的 DeepSeek 模型，每层有多少个专家？", "match": "每层 384 个专家"}
+  ],
+  "strata-inference/deepseek/attention": [
+    {"question": "窗口环只保留最近多少行记录？", "match": "最近 128 行（窗口环"},
+    {"question": "索引器每次最多从压缩记录里选出多少行？", "match": "索引器从压缩行里挑出的最多 512 行（只追加）"}
+  ],
+  "strata-inference/deepseek/engram": [
+    {"question": "Engram 每层查 24 行，启用两层后每个字共查几行？", "match": "每个字用哈希算出 48 个行号（第 1 层和第 14 层各 24 个）"},
+    {"question": "在启用 Engram 的层中，查表在注意力之前还是之后执行？", "match": "先于注意力和专家"}
+  ],
+  "strata-inference/deepseek/draft": [
+    {"question": "除单个草稿的置信度下限外，DSpark 还用什么量裁短验证窗口？", "match": "引擎用两道门槛（每个草稿的下限"},
+    {"question": "投机解码时，第二个草稿验证失败，即使第三个猜对了，第三个还能在本轮保留吗？", "match": "只留下连续正确的前缀"}
+  ],
+  "strata-inference/sources": [
+    {"question": "教材是否独立复测了 Strata 的 DETAILS.md 性能表？", "match": "草稿层与输出确定性"},
+    {"question": "这份 Strata 几何配置中，48 层里有多少层是 GDN？", "match": "36 GDN / 12 QSA"}
+  ],
+  "strata-inference/glossary": [
+    {"question": "模型读写文本的最小单位叫什么？", "match": "token · 模型读写文字的最小单位"},
+    {"question": "自回归模型生成下一个 token 时，会怎样使用前面已经生成的内容？", "match": "e · 每一步都把已生成的内容当作输入再"},
+    {"question": "为什么预填充阶段能同时计算多个输入 token？", "match": "已知的 token 可以一起算"}
+  ],
+  "strata-inference/teacher": [
+    {"question": "教学演示中故意删掉一个必要条件后，下一步应设计什么来检验这个条件是否关键？", "match": "最后设计区分对错的测试"},
+    {"question": "把 12×32768×2×256×2×2 字节换算成 MiB，结果是多少？", "match": "明确最终单位是 768 MiB"}
+  ],
+  "strata-inference/labs/cache": [
+    {"question": "缓存按行号 mod 2 分组，9 个不同的奇数行号会落入几个组？", "match": "按「行号 mod 2」分成 2 组"}
+  ],
+  "strata-inference/labs/commit": [
+    {"question": "投机解码实验为解释回退，区分了哪两种状态？", "match": "展示候选状态与已提交状态为何不同"}
+  ],
+  "strata-inference/labs/gdn": [
+    {"question": "做 GDN 边界测试时，除了 α 和 β，还可以单独把哪个参数设为零？", "match": "β=0 或 k=0"}
+  ],
+  "strata-inference/labs/hetero": [
+    {"question": "GPU 未命中专家时，如果仍让 GPU 计算，专家数据经过哪条总线传输？", "match": "也可以经 PCIe 给 GPU 算"}
+  ],
+  "strata-inference/labs/kv": [
+    {"question": "在 KV 容量实验中，除主 KV 和驻留窗口外，还要单独计算哪种状态的大小？", "match": "驻留窗口和 GDN 主状态"}
+  ],
+  "strata-inference/labs/matrix": [
+    {"question": "要判断一个输入分量影响哪些输出，实验中一次应改变几个输入元素？", "match": "再改变一个输入元素看哪些输出变化"}
+  ],
+  "strata-inference/labs/prefill": [
+    {"question": "最快的预填充块超出了预算，选择可行方案时应先排除哪类候选？", "match": "先找最快的块，再排除超预算者，比较可行最优与绝对最优"}
+  ],
+  "strata-inference/labs/quant": [
+    {"question": "量化实验里，16 个权重组成一块，共用几个缩放系数？", "match": "16 个权重共用一个缩放系数 s"}
+  ],
+  "strata-inference/labs/roofline": [
+    {"question": "只优化一个计算阶段时，实验用哪条定律估算端到端加速比？", "match": "理论下界与 Amdahl 总体加速一起计算"}
+  ],
+  "strata-inference/labs/sampling": [
+    {"question": "单独研究温度对采样分布的影响时，应固定哪个随机量？", "match": "再固定温度改 u"}
+  ],
+  "strata-inference/labs/scheduler": [
+    {"question": "轮转调度提升公平性时，实验还要求观察哪一项整体性能指标？", "match": "观察公平性改善和总吞吐之间的取舍"}
+  ],
+  "strata-inference/labs/spec": [
+    {"question": "当草稿开销太高时，推测执行实验要确认系统能退回哪种解码方式？", "match": "设置 p=0/1，再增大草稿成本，确认能退回无草稿"}
+  ],
+  "strata-inference/labs/sse": [
+    {"question": "网络分块从 1 字节改成 32 字节，正确的增量解码器输出的中文应该变化吗？", "match": "从 1 字节到 32 字节逐个尝试"}
+  ]
+}

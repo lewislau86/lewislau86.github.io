@@ -1,0 +1,18 @@
+{
+  "qwen3guard/reading-guide": [
+    {"question": "将三类标签压成两类时，严格模式把 Controversial 归入哪一类？", "match": "严格模式把它算作不安全"},
+    {"question": "评测脚本首次遇到连续两个 Unsafe 时，把哪一个位置记为检出时刻？", "match": "它返回这对标签中第二个的位置"}
+  ],
+  "qwen3guard/reproduction": [
+    {"question": "在另一台电脑上复现实验时，分数末位不同。除了软件版本和设备，还应核对哪项计算设置？", "match": "对照数字时先检查设备"},
+    {"question": "单独运行 guard_loss.py 前需要下载 Qwen3 权重吗？", "match": "单独执行 `guard_loss.py` 不需要下载模型"}
+  ],
+  "qwen3guard/protocols": [
+    {"question": "为什么等到下一轮请求出现 tool 角色再做执行前授权就太晚了？", "match": "本地函数可能已经运行过了"},
+    {"question": "相邻审核窗口重复检查了一段文本。计算用户收到的正文长度时，这一段应计几次？", "match": "统计交付长度时只计客户端正文"}
+  ],
+  "qwen3guard/annotation": [
+    {"question": "为什么定价任务试标时要给标注员临时编号，不能直接用原始编号？", "match": "原始编号末位能提示变体"},
+    {"question": "8 份稿件各配 2 个动作得到 16 条轨迹。只评文字时，有多少份独立稿件？", "match": "会重复计算每份判级"}
+  ]
+}

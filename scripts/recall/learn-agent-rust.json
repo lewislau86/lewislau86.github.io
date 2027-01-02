@@ -1,0 +1,22 @@
+{
+  "learn-agent-rust/learning-path": [
+    {"question": "模型提出工具调用后，权限和审批应由模型还是宿主控制？", "match": "审批和生命周期放到宿主控制的边界"},
+    {"question": "章节顺序调整后，为什么实验仍沿用 Rxx、Gxx 等标识？", "match": "Pxx 用于原命令、轨迹和校验记录，不等"}
+  ],
+  "learn-agent-rust/experiments": [
+    {"question": "实验结束后要保留临时目录中的运行产物，应加哪个选项？", "match": "`--keep` 保存运行产物"},
+    {"question": "除了运行演示，还要执行 Rust 测试和格式检查，应选 run 还是 test？", "match": "`test` 增加 Rust 测试"}
+  ],
+  "learn-agent-rust/course-review": [
+    {"question": "课程审查表中的“高”是否代表已经确认了安全漏洞？", "match": "“高”表示容易造成能力或协议判断错误"},
+    {"question": "脚本模型通过工具调用实验，能据此断定真实模型的回答质量吗？", "match": "却无法给真实模型质量作保证"}
+  ],
+  "learn-agent-rust/technology-radar": [
+    {"question": "逐级加载 Agent Skills 时，最先读元数据还是完整正文？", "match": "正文与资源逐级加载"},
+    {"question": "R19 的 Auto 模式遇到“没有这个方法”的普通错误时，会回退到哪种握手？", "match": "法”）时回退到 `initialize`"}
+  ],
+  "learn-agent-rust/research-updates": [
+    {"question": "项目从 npm start 改成 pnpm dev 后，为什么成功召回旧启动命令仍可能导致任务失败？", "match": "下一周项目改成了 pnpm dev"},
+    {"question": "比较两种记忆整理方法时，为什么要让它们访问相同的原始资料？", "match": "每次保持原始资料访问权一致"}
+  ]
+}

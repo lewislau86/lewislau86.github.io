@@ -1,0 +1,6 @@
+{
+  "nautilus-trader/core-topics": [
+    {"question": "NautilusTrader 在定点数 Price 中用整数还是浮点数保存 raw 值？", "match": "内部存一个放大过的整数 `raw`"},
+    {"question": "两个同类型的定点数数值相同，显示精度不同，会被判为相等吗？", "match": "两个值相等看的是数值，精度只影响显示"}
+  ]
+}

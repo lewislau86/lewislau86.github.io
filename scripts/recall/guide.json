@@ -1,0 +1,13 @@
+{
+  "guide/course-conventions": [
+    {"question": "课程中的可下载 Notebook 应放在仓库的哪个公共资源目录下？", "match": "配套代码（notebook"}
+  ],
+  "guide/markdown": [
+    {"question": "Markdown 文档通常应有几个一级标题？", "match": "每篇文档建议只有一个一级标题"},
+    {"question": "有先后顺序的安装步骤应使用有序列表还是无序列表？", "match": "用有序列表描述操作步骤"}
+  ],
+  "guide/writing": [
+    {"question": "哪两级标题会出现在页面右侧的页内目录？", "match": "二级和三级标题会出现在右侧页内目录中"},
+    {"question": "侧栏中相对 docs 目录的链接需要写 .md 后缀吗？", "match": "不需要写 `.md` 后缀"}
+  ]
+}
