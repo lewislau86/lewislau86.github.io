@@ -56,6 +56,8 @@ test('citation checking preserves code and formulas, rejects unknown IDs', () =>
 
 test('quiz extraction, prerequisites, metadata-only and fallback review', () => {
   const get = slug => load(entries.find(e => e.slug === slug).hash)
+  assert.ok(get('moe-handbook-zh/1-introduction').parts.some(p => p.anchor === 's-1' && p.text.includes('专家')))
+  assert.ok(get('strata-inference/glossary').parts.some(p => p.anchor === 'term-tokenizer' && p.text.includes('分词器')))
   assert.equal(get('tinyllm/self-attention').quiz.length, 5)
   assert.equal(get('math-for-llms/attention').quiz.length, 10)
   assert.equal(get('strata-inference/chapters/02-tokens-and-sampling').quiz[0].key, 'B')

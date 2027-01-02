@@ -39,7 +39,7 @@ function extract(md, slug) {
   const parts = []
   let title, section, anchor, text = '', links = new Set()
   function flush() {
-    if (text.length >= 20) parts.push({ section, anchor, text, links: [...links] })
+    if (text.length >= 20 || (anchor?.startsWith('term-') && text)) parts.push({ section, anchor, text, links: [...links] })
     text = ''
     links = new Set()
   }
@@ -89,13 +89,19 @@ function extract(md, slug) {
       }
     })
     $('.header-anchor,figure,details,.strata-card,.strata-quiz,script,style,svg,.katex-html').remove()
-    anchor = null
-    $('h2[id],h3[id],p').each((_, el) => {
+    // HTML-only introductions can have paragraphs before the first H2.
+    anchor = tokens.find(t => t.type === 'heading_open' && t.tag === 'h1')?.attrGet('id')
+    section = '开篇'
+    $('.strata-terms dd a').remove()
+    $('h2[id],h3[id],p,.strata-terms dt[id]').each((_, el) => {
       if (el.name !== 'p') {
         flush()
         anchor = $(el).attr('id')
         section = $(el).text().trim()
-        if (/检查理解|参考资料/.test(section)) anchor = null
+        if (el.name === 'dt') {
+          const definition = $(el).next('dd').text().trim()
+          if (definition) add(section + ' · ' + definition)
+        } else if (/检查理解|参考资料/.test(section)) anchor = null
       } else if (anchor) add($(el).text().trim())
     })
     flush()
@@ -176,7 +182,7 @@ function check() {
     const json = read(resolve(dir, chapter.hash + '.json'))
     if (digest(json) !== chapter.hash) throw Error('Stale chapter ' + chapter.slug)
     const html = read(resolve(dist, chapter.slug + '.html'))
-    const ids = new Set([...html.matchAll(/<h[123] [^>]*?\bid="([^"]+)"/g)].map(m => m[1]))
+    const ids = new Set([...html.matchAll(/<(?:h[123]|dt) [^>]*?\bid="([^"]+)"/g)].map(m => m[1]))
     for (const part of JSON.parse(json).parts) {
       if (!ids.has(part.anchor)) throw Error('Missing heading ' + chapter.slug + '#' + part.anchor)
       count++
