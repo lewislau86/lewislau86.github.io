@@ -188,6 +188,16 @@ Linux（aarch64，4 核）上的 Python 3.14，nautilus_trader 2.0 的扩展模�
 - **省略 `fee_model`，以为默认没有手续费。** 费用要在交易所配置里显式给出，零费率也要显式写。
 :::
 
+## 7. 让网页策略交给原生引擎核对 {#strategy-lab}
+
+在[量化实验室](./lab.md)选择「Python 策略」。这里使用两个教学函数。`indicator(close, fast, slow)` 返回一个数值，窗口没满时返回 `None`。`signal(close, fast, slow, value)` 读取这个指标值，返回整数 1 开多、−1 平多、0 保持，预热期返回 0。`close` 是截至本日的收盘价元组，`fast` 和 `slow` 是两个窗口。可以使用局部赋值、切片、四则运算、if、return 和 abs、min、max、sum、len、round、sqrt，不支持导入和循环。取最后 `fast` 个收盘价做平均可以写 `sum(close[-fast:]) / fast`。信号在收盘后生成，下一日开盘才可能成交。
+
+动量模板用短均价除以长均价，减 1 再乘 100。先预测两条均线相等时的信号，再把入场阈值从 1 改为 2，比较成交笔数。使用「请 AI 写策略」时，只在其中填写公开需求，检查生成的两个函数后再运行。
+
+在「原生核对」中下载[本地 Skill](/nautilus-trader/lab-assets/nautilus-lab.zip)，也可以从 [GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/tree/master/skills/nautilus-lab) 获取。将解压后的 `nautilus-lab` 放进本地 AI 的技能目录，Codex 默认使用 `~/.codex/skills/`。在新会话中说「用 $nautilus-lab 读取我的 job.json，用原生引擎重放并保存 report.json」。如不使用 AI，可在解压目录运行实验室给出的命令。
+
+网页导出的任务含日线、收盘信号、手续费、滑点和仓位。原生端使用独立的 Python 3.12 环境和 PyPI 版 `nautilus_trader==1.231.0`，与本章前面的开发版接口分开。BacktestEngine 在 LAB.SIM 现金账户中，每日开盘收到带滑点的买卖报价，根据前一日信号报单，按真实的模拟成交回报更新持仓。收盘再用一次报价核对账户权益。导入报告后先检查任务摘要，再对照成交量、成交价、手续费和每天的收盘权益。原生核对能检查执行和记账，两边共享同一条信号序列，信号本身还需独立检验。
+
 ## 本章结论
 
 Python 里跑回测有两条路，最后都落到同一个 Rust 回测引擎。`BacktestEngine` 适合数据在内存里、需要直接控制的场景：每次 `add_data` 是一条独立的流，`reset` 保留数据和组件、只清交易状态，适合参数扫描；数据太大时按批 `run(streaming=True)`，最后 `end()`。`BacktestNode` 适合数据在 Parquet 目录里的场景：一个 `BacktestRunConfig` 描述交易所、数据和引擎，策略用可导入配置加入，`chunk_size` 打开分块读取，`dispose_on_completion=False` 才能在运行后取报表。结果有 `BacktestResult`、DataFrame 报表和 HTML 业绩报告三种形态。实验里四种跑法结果完全一致。`shutdown_on_error` 让 Rust 日志器的第一条 ERROR 提前结束回测；不开它时，数据回调里的异常只会悄悄地让策略少做事。

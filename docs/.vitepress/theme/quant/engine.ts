@@ -1,6 +1,7 @@
 // Prices, cash and commissions are in cents. The chart alone converts to display units.
 export type Bar = { date: string; open: number; high: number; low: number; close: number }
-export type Strategy = 'ma' | 'breakout' | 'hold'
+export type Strategy = 'ma' | 'breakout' | 'hold' | 'python'
+export type Series = [-1 | 0 | 1, number | null][]
 export type Settings = {
   strategy: Strategy
   fast: number
@@ -10,7 +11,7 @@ export type Settings = {
   exposure: number
 }
 export const defaults: Settings = { strategy: 'ma', fast: 5, slow: 20, fee: 5, slip: 3, exposure: 90 }
-export const strategies = { ma: '双均线', breakout: '通道突破', hold: '买入持有' }
+export const strategies = { ma: '双均线', breakout: '通道突破', hold: '买入持有', python: 'Python 自定义' }
 export const capital = 10_000_000
 export const money = (v: number) =>
   (v / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
@@ -97,10 +98,16 @@ export function validate(s: Settings, length: number) {
 function charge(cents: number, bp: number) {
   return Math.floor((cents * bp + 5000) / 10000)
 }
-export function simulate(bars: Bar[], settings: Settings) {
+export function simulate(bars: Bar[], settings: Settings, series?: Series) {
   const error = validate(settings, bars.length)
   if (error) throw Error(error)
   const { strategy, fast, slow, fee, slip, exposure } = settings
+  if (
+    strategy === 'python' &&
+    (series?.length !== bars.length ||
+      series.some(([s, v]) => ![-1, 0, 1].includes(s) || (v !== null && !Number.isFinite(v))))
+  )
+    throw Error('自定义信号缺失或格式错误。')
   const orders: Order[] = []
   const sums = [0]
   let cash = capital,
@@ -145,7 +152,11 @@ export function simulate(bars: Bar[], settings: Settings) {
     worst = Math.min(drawdown, worst)
     sums.push(sums[i] + bar.close)
     let upper: number | undefined, lower: number | undefined
-    if (strategy === 'hold') {
+    if (strategy === 'python') {
+      const action = series![i][0]
+      if (!qty && action === 1) pending = { side: 'buy', reason: '自定义入场信号' }
+      if (qty && action === -1) pending = { side: 'sell', reason: '自定义离场信号' }
+    } else if (strategy === 'hold') {
       if (i === 0) pending = { side: 'buy', reason: '首日收盘后建立持有计划' }
     } else if (strategy === 'ma') {
       if (i + 1 >= fast) upper = (sums[i + 1] - sums[i + 1 - fast]) / fast
@@ -169,6 +180,7 @@ export function simulate(bars: Bar[], settings: Settings) {
   return {
     settings: { ...settings },
     points,
+    series,
     orders,
     worst,
     fees,

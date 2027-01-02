@@ -52,17 +52,17 @@ def load_csv(path):
     return rows
 
 
-def simulate(bars, strategy="ma", fast=5, slow=20, fee=5, slip=3, exposure=90):
+def simulate(bars, strategy="ma", fast=5, slow=20, fee=5, slip=3, exposure=90, series=None):
     """信号收盘后确定，次日开盘模拟成交。仅做多，最多一个仓位。"""
     if not (3 <= len(bars) <= 3000 and (strategy == "hold" or 1 <= fast < slow < len(bars))
             and 1 <= exposure <= 100 and
-            0 <= fee <= 100 and 0 <= slip <= 100 and strategy in ("ma", "breakout", "hold")):
+            0 <= fee <= 100 and 0 <= slip <= 100 and strategy in ("ma", "breakout", "hold", "python")):
         raise ValueError("检查窗口、策略、样本长度或费率")
     def cost(n, rate):
         return (n * rate + 5000) // 10000
 
     cash, qty, peak, worst, paid = 10000000, 0, 10000000, 0, 0
-    orders, equity = [], []
+    orders, equity, signals = [], [], []
     pending = None
     for i, bar in enumerate(bars):
         if pending:
@@ -78,10 +78,18 @@ def simulate(bars, strategy="ma", fast=5, slow=20, fee=5, slip=3, exposure=90):
                 orders.append([i, pending, size, price, commission, cash])
             pending = None
         value = cash + qty * bar["close"]
+        if value > 8 * 10**11 or cash < 0:
+            raise ValueError("数据超出精确记账范围")
         peak = max(peak, value)
         worst = max(worst, 1 - value / peak)
         equity.append(value)
-        if strategy == "hold":
+        if strategy == "python":
+            action = series[i][0]
+            if not qty and action == 1:
+                pending = "buy"
+            if qty and action == -1:
+                pending = "sell"
+        elif strategy == "hold":
             if i == 0:
                 pending = "buy"
         elif strategy == "ma" and i + 1 >= slow:
@@ -96,7 +104,8 @@ def simulate(bars, strategy="ma", fast=5, slow=20, fee=5, slip=3, exposure=90):
                 pending = "buy"
             elif qty and bar["close"] < min(x["low"] for x in bars[i-fast:i]):
                 pending = "sell"
-    return dict(equity=equity, orders=orders, cash=cash, qty=qty, fee=paid,
+        signals.append(1 if pending == "buy" else -1 if pending == "sell" else 0)
+    return dict(signals=signals, equity=equity, orders=orders, cash=cash, qty=qty, fee=paid,
                 drawdown=worst, pending=pending)
 
 

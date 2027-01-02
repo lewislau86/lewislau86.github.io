@@ -25,7 +25,7 @@ test('quant lab matches standalone Python for each fill and close, including cos
       '-c',
       `
 import json,runpy,sys
-m=runpy.run_path("docs/public/nautilus-trader/code/quant_lab.py")
+m=runpy.run_path("skills/nautilus-lab/scripts/quant_lab.py")
 data=m["samples"]()
 print(json.dumps([data,[m["simulate"](data[i]["bars"], **s) for i,s in json.load(sys.stdin)]]))
 `,

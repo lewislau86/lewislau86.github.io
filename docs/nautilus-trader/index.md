@@ -7,7 +7,9 @@ description: 从源码读开源量化交易平台 NautilusTrader：先从零编�
 
 **从源码读一个量化交易平台**　[打开量化实验室 →](./lab.md)
 
-先用同一段行情做两次回测。把第一组结果固定为 A，只改变手续费或滑点，再看 B 的净收益和最大回撤。点一笔成交，对照信号日和执行日的价格。可以用内置合成行情，也可以选取本机 CSV。
+先用同一段行情做两次回测。把第一组结果固定为 A，只改变手续费或滑点，再看 B 的净收益和最大回撤。点一笔成交，对照信号日和执行日的价格。可以用合成行情、2023–2025 年 ETH/USDT 历史日线或本机 CSV。
+
+还可以[自己写 Python 策略](./python-backtest.md#strategy-lab)，先用前段行情扫描参数，再[验证留出段并检查过拟合](./reports-and-statistics.md#validation)。[下载本地 AI Skill](/nautilus-trader/lab-assets/nautilus-lab.zip) 后，可在自己的电脑上运行 NautilusTrader 并把成交报告导回网页核对。
 
 [NautilusTrader](https://github.com/nautechsystems/nautilus_trader) 是一个开源的事件驱动交易平台：同一套策略代码既能回测，也能接实盘。它的核心已经全部用 Rust 实现，Python 层通过 PyO3 调用 Rust。官方文档是一份使用手册，讲每个概念是什么、怎样用；本书从源码讲它们怎样实现、为什么这样设计、扩展时会踩什么坑。全书的结构和官方文档的概念划分对齐，文末有一张[官方文档对照表](#official-docs)。
 

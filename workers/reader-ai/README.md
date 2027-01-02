@@ -53,7 +53,7 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 - 已收录的章节在上方工具栏提供「本章导学」。可以查看前置、下一章、整本书的路线和进度，选择自测、原文回忆或手动复述。原有章节和阅读导航不依赖 AI。
 - 首页、数学底座的[注意力机制](https://lewislau86.github.io/math-for-llms/attention.html)和 TinyLLM 的[自注意力](https://lewislau86.github.io/tinyllm/self-attention.html)提供「Attention 专题」。进入后可先做十题测评，也可点图谱中的任一知识点，按需打开两本教材、练习与实验。知识点按前置关系排序，到期和上次做错的题优先复习。
 - [深入理解 NautilusTrader](https://lewislau86.github.io/nautilus-trader/) 有独立的「订单回放专题」，包括十个知识点和十个实验，结课题可用 `python3 docs/public/learning/order_replay.py` 自测。两个专题的掌握度与结课状态分别保存。
-- [量化实验室](https://lewislau86.github.io/nautilus-trader/lab.html) 用独立的教学模拟器按日线回测，不调用 NautilusTrader 原生引擎或接入交易账户。内置行情用 `python3 docs/public/nautilus-trader/code/quant_lab.py --write scripts/data/nautilus-quotes.json` 生成。导入 CSV 后，导师只预填教材中的公开问题，不会附带文件名、行情或回测结果。选择合成行情时可预览实验摘要，确认发送后才调用免费模型。
+- [量化实验室](https://lewislau86.github.io/nautilus-trader/lab.html) 在浏览器用教学模拟器回测，用本地 Skill 的 NautilusTrader 1.231.0 报告逐笔核对。浏览器只导出日线与信号，不向本机服务发送代码。没有交易账户接入。内置行情用 `python3 skills/nautilus-lab/scripts/quant_lab.py --write scripts/data/nautilus-quotes.json` 生成。导入 CSV 后，导师只预填教材中的公开问题，不会附带文件名、行情或回测结果。选择内置历史或合成行情时可预览实验摘要，确认发送后才调用免费模型。
 - L1、L2 用客观题检查概念，L3 本地核对数值，L4、L5 给出实现任务和迁移问题的自评标准。错题可降级、换题或回到前置知识。每个知识点的实验都能调整参数、核对结果并挑战变式。缩放实验里的熵用自然对数，梯度是 Softmax 对输入分数的对角导数均值。小实验使用合成输入，无法推断实际模型的训练收益或硬件速度。
 - 结课项目只用 Python 标准库，复用现有 Pyodide Worker，点击运行才载入，单次上限 90 秒。只运行可信代码。Attention 的六组样例和参考实现均在 `docs/public/learning/attention.py`，本地可执行 `python3 docs/public/learning/attention.py`。样例用于自检，无法证明任意输入都正确。
 - 普通阅读不加载题库、图谱或 Python。单次专题练习默认在面板内暂存，启用「本机记录」后，浏览器将保留当前学习结果。每个知识点最多记录最近 200 次题号、等级、时间、对错、提示和自评标志，以及实验和项目通过时间。合并导入时专题按记录去重，项目保留较新的通过时间。已读、提示和自评均不能产生独立答题证据。掌握需独立通过 L1–L3、完成实验挑战且独立证据至少相隔 24 小时。使用提示后 24 小时内同级重答不计独立证据。
@@ -87,5 +87,11 @@ NODE_PATH="$PWD/.cache/learning-browser/node_modules" node scripts/check-nautilu
 第三个脚本逐个打开总览，对照目录和题目数量，模拟两本书的学习记录，检查课程隔离、章节搜索、继续学习及 TinyLLM 实验环境的四道题。
 
 第四个脚本从 NautilusTrader 总览进入量化实验室，检查策略、A/B 对照、成交定位、导入导出与提问预览，再完成专题练习、十个实验、Python 结课测试和跨专题记录隔离。
+
+### 量化实验室与本地 Skill
+
+源码在 `skills/nautilus-lab/`。`npm run docs:rag` 用 Python 标准库生成站点 ZIP、历史数据、原生参考结果与兼容的 quant_lab.py 下载地址。在线策略和扫描通过 Pyodide 在独立 Worker 中运行包内的同一份 Python。免费 AI 只在读者发送公开需求时编写代码，放入编辑器和执行分开操作。诊断只预填公开样本的指标摘要。模型输出须审核。
+
+维护行情用 `python3 scripts/nautilus-history.py --check` 对照 Binance 36 个月度包，首次执行需联网。显式重建时去掉 `--check`。在安装 `nautilus_trader==1.231.0` 的 Python 3.12 独立环境用 `python scripts/package-nautilus-lab.py --check-native` 重放 12 组对照，更新参考记录用 `--generate`。默认站点构建只比对已保存的记录，不安装原生库。浏览器与本机原生往返测试用 `NATIVE_PYTHON=/path/to/venv/bin/python NODE_PATH="$PWD/.cache/learning-browser/node_modules" node scripts/check-quant-research.mjs`。仅 localhost 下模拟验证组件和模型回答，公开站点只测试预填和检索。样本外验证报告在参数扫描面板内导入，全段报告在原生核对页导入。
 
 专属邮箱登录与 Whitzard 的独立部署见[专属阅读助教](../reader-private/README.md)。

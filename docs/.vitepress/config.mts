@@ -92,7 +92,7 @@ export default defineConfig({
       },
     ],
     optimizeDeps: {
-      include: ['@waline/client', '@jupyter-kit/vue', '@jupyter-kit/editor-codemirror', '@codemirror/lang-python', '@codemirror/view'],
+      include: ['@waline/client', '@jupyter-kit/vue', '@jupyter-kit/editor-codemirror', '@codemirror/lang-python', '@codemirror/view', '@codemirror/commands', '@codemirror/language', 'dompurify', 'katex', 'marked'],
     },
   },
   buildEnd: ({ outDir }) => copyPython(outDir),

@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "docs:check-reader": "node --test scripts/reader.test.mjs scripts/learning-*.test.mjs workers/reader-ai/*.test.mjs workers/reader-private/*.test.mjs",
-    "docs:rag": "node scripts/build-reader-rag.mjs && node scripts/build-learning-data.mjs",
+    "docs:rag": "python3 scripts/package-nautilus-lab.py && node scripts/build-reader-rag.mjs && node scripts/build-learning-data.mjs",
     "predocs:dev": "npm run docs:rag",
     "docs:dev": "vitepress dev docs",
     "docs:check-snippets": "node scripts/check-doc-snippets.mjs",
@@ -24,7 +24,9 @@
     "@vitejs/plugin-vue": "6.1.2"
   },
   "dependencies": {
+    "@codemirror/commands": "6.11.2",
     "@codemirror/lang-python": "6.2.1",
+    "@codemirror/language": "6.13.1",
     "@codemirror/view": "6.44.3",
     "@jupyter-kit/core": "3.0.2",
     "@jupyter-kit/editor-codemirror": "3.0.2",

@@ -9,8 +9,12 @@ import { page, persist } from './store'
 import './assistant.css'
 
 const ReaderAnswer = defineAsyncComponent(() => import('./ReaderAnswer.vue'))
-const props = defineProps<{ selection: SelectionContext; lookup?: boolean; noSave?: boolean; initialMode?: TutorMode; initialQuestion?: string; learningHint?: string; lessons?: string[] }>()
-const emit = defineEmits<{ close: [] }>()
+const props = defineProps<{ selection: SelectionContext; lookup?: boolean; noSave?: boolean; initialMode?: TutorMode; initialQuestion?: string; learningHint?: string; lessons?: string[]; allowStrategy?: boolean }>()
+const emit = defineEmits<{ close: []; strategy: [code: string] }>()
+function strategyDraft(answer:string) {
+  const block=answer.match(/\x60{3}(?:python|py)\s*\n([\s\S]*?)\x60{3}/i)?.[1]?.trim()
+  return block && block.length<=4096 && block.includes('def indicator(') && block.includes('def signal(') ? block : ''
+}
 const route = useRoute()
 const modal = ref<HTMLDialogElement>()
 const scroll = ref<HTMLElement>()
@@ -39,7 +43,9 @@ const question = computed({
 const context = ref(true)
 const across = ref(!!props.lookup)
 const search = createLookup()
-const examples = [
+const examples = props.selection.title === '量化实验室' ? [
+  '为什么信号要等到次日开盘执行？','用时间切分怎样检查过拟合？','手续费为什么会影响持仓数量？'
+] : [
   '注意力为什么要除以根号 d？',
   'KV Cache 缓存了什么？',
   'Agentgateway 如何审核工具调用？',
@@ -299,6 +305,8 @@ function keydown(e: KeyboardEvent) {
             <ReaderSources v-if="turn.sources?.length" :sources="turn.sources" />
             <p v-else-if="turn.sources" class="ai-muted">没找到相关原文，试试补充具体术语或章节名。本次未调用 AI。</p>
             <p v-if="turn.truncated" class="ai-muted">已到单次回答长度上限，可追问「请继续」。</p>
+            <button v-if="allowStrategy && turn.complete && !turn.truncated && strategyDraft(turn.answer)"
+              class="ai-save" type="button" @click="emit('strategy',strategyDraft(turn.answer))">放入策略编辑器，暂不运行</button>
             <button v-if="turn.complete && !noSave && route.path !== '/'" type="button" class="ai-save" :disabled="turn.saved"
               @click="save(index)">{{ turn.saved ? '已保存到本章笔记' : '存入本章笔记' }}</button>
           </article>
