@@ -4,6 +4,12 @@ import quant_lab from '../../../../skills/nautilus-lab/scripts/quant_lab.py?raw'
 import research from '../../../../skills/nautilus-lab/scripts/research.py?raw'
 import lab from '../../../../skills/nautilus-lab/scripts/lab.py?raw'
 
+import performance from '../../../../skills/nautilus-lab/scripts/performance.py?raw'
+import study from '../../../../skills/nautilus-lab/scripts/study.py?raw'
+import paper from '../../../../skills/nautilus-lab/scripts/paper.py?raw'
+import allocation from '../../../../skills/nautilus-lab/scripts/allocation.py?raw'
+import { templates } from './catalog'
+
 type Metric = { net: number; worst: number; trades: number; fees: number; equity: number }
 export type ScanRow = Metric & { fast: number; slow: number }
 export type Grid = {
@@ -30,8 +36,10 @@ export function usePython() {
   onBeforeUnmount(stop)
   function request<T>(payload: unknown) {
     if (busy.value) throw Error('请等待当前任务结束。')
-    const modules = worker ? undefined : { quant_lab, research, lab }
-    const w = (worker ??= new Worker('/nautilus-trader/lab-worker.js', { type: 'module' }))
+    const modules = worker
+      ? undefined
+      : { quant_lab, research, lab, study, performance, allocation, paper, templates }
+    const w = (worker ??= new Worker('/nautilus-trader/lab-worker.js?v=3', { type: 'module' }))
     busy.value = true
     return new Promise<T>((resolve, reject) => {
       const timer = setTimeout(stop, 90000)
@@ -61,6 +69,7 @@ export function usePython() {
   return {
     busy,
     stop,
+    request,
     execute: (x: Inputs) => request<Series>({ ...x, op: 'strategy' }),
     scan: (x: ScanInputs, reveal: boolean) => request<Grid>({ ...x, op: reveal ? 'validate' : 'scan' }),
   }

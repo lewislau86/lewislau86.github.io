@@ -1,4 +1,5 @@
-"""Rebuild the fixed ETH/USDT spot teaching dataset from public daily archives."""
+"""Rebuild the fixed ETH/USDT and BTC/USDT spot teaching dataset from public daily archives."""
+
 import argparse
 import calendar
 import csv
@@ -13,17 +14,28 @@ from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "skills/nautilus-lab/assets/eth-usdt.json"
-BASE = "https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/1d/"
+ASSETS = ROOT / "skills/nautilus-lab/assets"
+BASE = "https://data.binance.vision/data/spot/monthly/klines/{symbol}/1d/"
 CACHE = ROOT / ".cache/quant/history"
 
 
-def monthly(key):
-    name = f"ETHUSDT-1d-{key}.zip"
+def monthly(symbol, key):
+    name = f"{symbol}-1d-{key}.zip"
     for f in [name, name + ".CHECKSUM"]:
         target = CACHE / f
         if not target.exists() or not target.stat().st_size:
-            raw = subprocess.check_output(["curl", "-fsS", "--retry", "3", "--retry-all-errors", "--max-time", "40", BASE + f])
+            raw = subprocess.check_output(
+                [
+                    "curl",
+                    "-fsS",
+                    "--retry",
+                    "3",
+                    "--retry-all-errors",
+                    "--max-time",
+                    "40",
+                    BASE.format(symbol=symbol) + f,
+                ]
+            )
             if not raw:
                 raise ValueError("Empty archive response: " + f)
             target.write_bytes(raw)
@@ -54,15 +66,34 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     CACHE.mkdir(parents=True, exist_ok=True)
-    data = dict(source=BASE, symbol="ETHUSDT", interval="1d", timezone="UTC", sha256={}, rows=[])
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        for name, digest, rows in pool.map(monthly, (f"{y}-{m:02}" for y in range(2023, 2026) for m in range(1, 13))):
-            data["sha256"][name] = digest
-            data["rows"].extend(rows)
-    body = json.dumps(data, separators=(",", ":")) + "\n"
-    if args.check:
-        if OUT.read_text() != body:
-            raise SystemExit("History differs from source")
-    else:
-        OUT.write_text(body)
-    print(len(data["sha256"]), "archives,", len(data["rows"]), "bars", data["rows"][0], data["rows"][-1])
+    for symbol in ("ETHUSDT", "BTCUSDT"):
+        OUT = ASSETS / (symbol[:3].lower() + "-usdt.json")
+        data = {
+            "source": BASE.format(symbol=symbol),
+            "symbol": symbol,
+            "interval": "1d",
+            "timezone": "UTC",
+            "sha256": {},
+            "rows": [],
+        }
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            for name, digest, rows in pool.map(
+                lambda month, symbol=symbol: monthly(symbol, month),
+                (f"{y}-{m:02}" for y in range(2023, 2026) for m in range(1, 13)),
+            ):
+                data["sha256"][name] = digest
+                data["rows"].extend(rows)
+        body = json.dumps(data, separators=(",", ":")) + "\n"
+        if args.check:
+            if OUT.read_text() != body:
+                raise SystemExit("History differs from source")
+        else:
+            OUT.write_text(body)
+        print(
+            len(data["sha256"]),
+            "archives,",
+            len(data["rows"]),
+            "bars",
+            data["rows"][0],
+            data["rows"][-1],
+        )

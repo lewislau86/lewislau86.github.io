@@ -35,12 +35,15 @@ onMounted(() => {
   })
   try {
     const html = parser.parse(props.text, { async: false })
-    node.replaceChildren(DOMPurify.sanitize(html, {
+    const fragment = DOMPurify.sanitize(html, {
       RETURN_DOM_FRAGMENT: true,
       ALLOWED_TAGS: ['p', 'br', 'b', 'i', 'strong', 'em', 'del', 'pre', 'code', 'ul', 'ol', 'li',
         'blockquote', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'h1', 'h2', 'h3', 'h4', 'hr', 'span'],
       ALLOWED_ATTR: ['data-math'], ALLOW_DATA_ATTR: false,
-    }))
+    })
+    // Keep Vue's initial plain text if the sanitizer cannot return a fragment.
+    if (!fragment) return
+    node.replaceChildren(fragment)
     // Only link to URLs from resolved local references, never a model URL.
     if (props.sources?.length) {
       const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT)

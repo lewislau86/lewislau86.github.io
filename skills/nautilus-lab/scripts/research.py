@@ -2,7 +2,14 @@
 import ast
 import math
 
-FUNCTIONS = dict(abs=abs, min=min, max=max, sum=sum, len=len, round=round, sqrt=math.sqrt)
+
+def sumsq(values):
+    if not isinstance(values, tuple):
+        raise ValueError("sumsq 需要价格切片")
+    return sum(v * v for v in values)
+
+
+FUNCTIONS = dict(sumsq=sumsq, abs=abs, min=min, max=max, sum=sum, len=len, round=round, sqrt=math.sqrt)
 ALLOWED = (
     ast.Module, ast.FunctionDef, ast.arguments, ast.arg, ast.Return, ast.If, ast.IfExp,
     ast.Assign, ast.Name, ast.Load, ast.Store, ast.Subscript, ast.Slice, ast.Constant,
@@ -74,3 +81,14 @@ def evaluate(source, prices, fast, slow):
         except Exception as error:
             raise ValueError(f"第 {i} 根日线，{error}") from error
     return series
+
+
+def challenge(source):
+    """Grade a causal one-day difference strategy against rising, flat and falling examples."""
+    indicators, actions = True, True
+    for prices in [(10, 12, 12, 8, 10), (25, 22, 24, 23, 23), (3.5, 3.25, 4, 4, 4.75)]:
+        for i, (action, value) in enumerate(evaluate(source, prices, 1, 2)):
+            delta = prices[i] - prices[i - 1] if i else None
+            indicators &= value == delta
+            actions &= action == (0 if delta is None else (delta > 0) - (delta < 0))
+    return [indicators, actions]

@@ -8,13 +8,36 @@ self.onmessage = async ({ data }) => {
   try {
     const py = await ready
     if (!loaded) {
-      for (const name of ['quant_lab', 'research', 'lab']) {
+      for (const name of ['quant_lab', 'research', 'lab', 'performance', 'study', 'allocation', 'paper']) {
         py.FS.writeFile(name + '.py', data.modules[name])
       }
+      py.FS.mkdirTree('/home/assets')
+      for (const [key, source] of Object.entries(data.modules.templates)) {
+        py.FS.writeFile('/home/assets/' + key + '.py', source)
+      }
       py.runPython(`
-import json, lab
+import json, lab, study, allocation, paper
+# Resolve bundled templates independently of the virtual working directory.
+study.ROOT=allocation.ROOT=lab.Path("/home")
 def request(text):
     x = json.loads(text)
+    if x["op"] == "challenge":
+        import research
+        return json.dumps(research.challenge(x["code"]))
+    if x["op"] == "paper":
+        return json.dumps(paper.daily(x["tape"]),allow_nan=False)
+    if x["op"] == "portfolio":
+        return json.dumps(allocation.portfolio(**x["args"]),allow_nan=False)
+    if x["op"] in ("preview","study","verify"):
+        source=x.get("code","")
+        if x["op"]=="verify":
+            report=study.verify(x["report"],source)
+        else:
+            job=study.new_job(**x["args"],code=source)
+            if x["op"]=="preview":
+                return json.dumps(dict(job=job,train=study.analyse(job,source,True)), allow_nan=False)
+            report=study.analyse(job,source)
+        return json.dumps(dict(report=report,markdown=study.markdown(report)),allow_nan=False)
     bars = x["bars"]
     lab.check_bars(bars)
     cfg, code = x["settings"], x["code"]

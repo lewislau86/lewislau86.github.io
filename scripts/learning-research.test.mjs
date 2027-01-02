@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
+import btc from '../skills/nautilus-lab/assets/btc-usdt.json' with { type: 'json' }
 import history from '../skills/nautilus-lab/assets/eth-usdt.json' with { type: 'json' }
 import examples from './data/nautilus-quotes.json' with { type: 'json' }
 import reports from './data/nautilus-native.json' with { type: 'json' }
@@ -24,8 +25,12 @@ test('ETH contains all UTC dates in the three years and 36 source checksums', ()
 })
 test('all native reference runs match by fingerprint, executions and daily NAV', async () => {
   const ids = new Set(reports.map((r) => r.input))
-  assert.equal(ids.size, 12)
-  for (const bars of [...examples.map((s) => s.bars), eth]) {
+  assert.equal(ids.size, 15)
+  for (const bars of [
+    ...examples.map((s) => s.bars),
+    eth,
+    btc.rows.map(([date, open, high, low, close]) => ({ date, open, high, low, close })),
+  ]) {
     for (const strategy of ['ma', 'breakout', 'hold']) {
       const r = simulate(bars, { ...defaults, strategy })
       const id = await digest(jobFor(bars, r))
@@ -123,6 +128,14 @@ with tempfile.TemporaryDirectory() as tmp:
     job=json.loads((root/'job.json').read_text())
     assert len(job['rows'])==329 and result['holdoutStart']==job['rows'][0][0]
     assert set(job)=={'schema','rows','signals','fee','slip','exposure'}
+    (root/'notes.txt').write_text('public note')
+    def study(*args):
+        subprocess.check_output([sys.executable, 'scripts/study.py', *args], cwd=root)
+    study('--sample','btc','--strategy','bollinger','--output','trial')
+    study('--verify','trial/report.json','--notes','notes.txt','--output','final')
+    data=json.loads((root/'final/report.json').read_text())
+    assert data['commentary']=='public note' and data['job']['label']=='btc'
+    assert 'public note' in (root/'final/report.md').read_text()
     print(json.dumps(result))
 `),
   )
@@ -133,6 +146,7 @@ with tempfile.TemporaryDirectory() as tmp:
   for (const [pub, source] of [
     ['code/quant_lab.py', 'skills/nautilus-lab/scripts/quant_lab.py'],
     ['lab-assets/native.json', 'scripts/data/nautilus-native.json'],
+    ['lab-assets/btc-usdt.json', 'skills/nautilus-lab/assets/btc-usdt.json'],
     ['lab-assets/eth-usdt.json', 'skills/nautilus-lab/assets/eth-usdt.json'],
   ])
     assert.deepEqual(readFileSync('docs/public/nautilus-trader/' + pub), readFileSync(source))

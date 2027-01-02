@@ -14,8 +14,10 @@ REF = ROOT / "scripts/data/nautilus-native.json"
 def generate():
     sys.path.insert(0, str(SKILL / "scripts"))
     from lab import DEFAULTS, backtest, historical, run_native, samples, tape
+    from study import market
+
     reports = []
-    for data in [s["bars"] for s in samples()] + [historical()]:
+    for data in [s["bars"] for s in samples()] + [historical(), market("btc")]:
         for strategy in ("ma", "breakout", "hold"):
             settings = {**DEFAULTS, "strategy": strategy}
             result, _ = backtest(data, settings)
@@ -32,6 +34,8 @@ def package():
     dest.mkdir(exist_ok=True)
     entries = ["SKILL.md", "agents/openai.yaml", "assets/eth-usdt.json", "assets/momentum.py",
                "assets/reversion.py", "scripts/quant_lab.py", "scripts/lab.py", "scripts/research.py", "scripts/native.py"]
+    entries += ["assets/btc-usdt.json", "assets/roc.py", "assets/bollinger.py",
+                "scripts/performance.py", "scripts/study.py", "scripts/allocation.py", "scripts/paper.py"]
     with zipfile.ZipFile(dest / "nautilus-lab.zip", "w") as archive:
         for path in entries:
             meta = zipfile.ZipInfo("nautilus-lab/" + path, (2026, 1, 1, 0, 0, 0))
@@ -39,6 +43,7 @@ def package():
             archive.writestr(meta, (SKILL / path).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
     (PUBLIC / "code/quant_lab.py").write_bytes((SKILL / "scripts/quant_lab.py").read_bytes())
     (dest / "native.json").write_bytes(REF.read_bytes())
+    (dest / "btc-usdt.json").write_bytes((SKILL / "assets/btc-usdt.json").read_bytes())
     (dest / "eth-usdt.json").write_bytes((SKILL / "assets/eth-usdt.json").read_bytes())
 
 

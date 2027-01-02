@@ -52,6 +52,24 @@ def load_csv(path):
     return rows
 
 
+def action_for(bars, i, strategy, fast, slow, series=None):
+    """Raw close decision before position and budget checks."""
+    if strategy == "python":
+        return series[i][0]
+    if strategy == "hold":
+        return int(i == 0)
+    if strategy == "ma" and i + 1 >= slow:
+        spread = (sum(x["close"] for x in bars[i+1-fast:i+1]) * slow
+                  - sum(x["close"] for x in bars[i+1-slow:i+1]) * fast)
+        return (spread > 0) - (spread < 0)
+    if strategy == "breakout" and i >= slow:
+        if bars[i]["close"] > max(x["high"] for x in bars[i-slow:i]):
+            return 1
+        if bars[i]["close"] < min(x["low"] for x in bars[i-fast:i]):
+            return -1
+    return 0
+
+
 def simulate(bars, strategy="ma", fast=5, slow=20, fee=5, slip=3, exposure=90, series=None):
     """信号收盘后确定，次日开盘模拟成交。仅做多，最多一个仓位。"""
     if not (3 <= len(bars) <= 3000 and (strategy == "hold" or 1 <= fast < slow < len(bars))
@@ -83,27 +101,11 @@ def simulate(bars, strategy="ma", fast=5, slow=20, fee=5, slip=3, exposure=90, s
         peak = max(peak, value)
         worst = max(worst, 1 - value / peak)
         equity.append(value)
-        if strategy == "python":
-            action = series[i][0]
-            if not qty and action == 1:
-                pending = "buy"
-            if qty and action == -1:
-                pending = "sell"
-        elif strategy == "hold":
-            if i == 0:
-                pending = "buy"
-        elif strategy == "ma" and i + 1 >= slow:
-            spread = (sum(x["close"] for x in bars[i+1-fast:i+1]) * slow
-                      - sum(x["close"] for x in bars[i+1-slow:i+1]) * fast)
-            if not qty and spread > 0:
-                pending = "buy"
-            elif qty and spread < 0:
-                pending = "sell"
-        elif strategy == "breakout" and i >= slow:
-            if not qty and bar["close"] > max(x["high"] for x in bars[i-slow:i]):
-                pending = "buy"
-            elif qty and bar["close"] < min(x["low"] for x in bars[i-fast:i]):
-                pending = "sell"
+        action = action_for(bars, i, strategy, fast, slow, series)
+        if not qty and action == 1:
+            pending = "buy"
+        elif qty and action == -1:
+            pending = "sell"
         signals.append(1 if pending == "buy" else -1 if pending == "sell" else 0)
     return dict(signals=signals, equity=equity, orders=orders, cash=cash, qty=qty, fee=paid,
                 drawdown=worst, pending=pending)

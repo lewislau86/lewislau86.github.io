@@ -190,13 +190,32 @@ Linux（aarch64，4 核）上的 Python 3.14，nautilus_trader 2.0 的扩展模�
 
 ## 7. 让网页策略交给原生引擎核对 {#strategy-lab}
 
-在[量化实验室](./lab.md)选择「Python 策略」。这里使用两个教学函数。`indicator(close, fast, slow)` 返回一个数值，窗口没满时返回 `None`。`signal(close, fast, slow, value)` 读取这个指标值，返回整数 1 开多、−1 平多、0 保持，预热期返回 0。`close` 是截至本日的收盘价元组，`fast` 和 `slow` 是两个窗口。可以使用局部赋值、切片、四则运算、if、return 和 abs、min、max、sum、len、round、sqrt，不支持导入和循环。取最后 `fast` 个收盘价做平均可以写 `sum(close[-fast:]) / fast`。信号在收盘后生成，下一日开盘才可能成交。
+在[量化实验室](./lab.md)选择「Python 策略」。这里使用两个教学函数。`indicator(close, fast, slow)` 返回一个数值，窗口没满时返回 `None`。`signal(close, fast, slow, value)` 读取这个指标值，返回整数 1 开多、−1 平多、0 保持，预热期返回 0。`close` 是截至本日的收盘价元组，`fast` 和 `slow` 是两个窗口。可以使用局部赋值、切片、四则运算、if、return 和 abs、min、max、sum、sumsq、len、round、sqrt，不支持导入和循环。取最后 `fast` 个收盘价做平均可以写 `sum(close[-fast:]) / fast`。信号在收盘后生成，下一日开盘才可能成交。
 
 动量模板用短均价除以长均价，减 1 再乘 100。先预测两条均线相等时的信号，再把入场阈值从 1 改为 2，比较成交笔数。使用「请 AI 写策略」时，只在其中填写公开需求，检查生成的两个函数后再运行。
 
 在「原生核对」中下载[本地 Skill](/nautilus-trader/lab-assets/nautilus-lab.zip)，也可以从 [GitHub 源码](https://github.com/lewislau86/lewislau86.github.io/tree/master/skills/nautilus-lab) 获取。将解压后的 `nautilus-lab` 放进本地 AI 的技能目录，Codex 默认使用 `~/.codex/skills/`。在新会话中说「用 $nautilus-lab 读取我的 job.json，用原生引擎重放并保存 report.json」。如不使用 AI，可在解压目录运行实验室给出的命令。
 
 网页导出的任务含日线、收盘信号、手续费、滑点和仓位。原生端使用独立的 Python 3.12 环境和 PyPI 版 `nautilus_trader==1.231.0`，与本章前面的开发版接口分开。BacktestEngine 在 LAB.SIM 现金账户中，每日开盘收到带滑点的买卖报价，根据前一日信号报单，按真实的模拟成交回报更新持仓。收盘再用一次报价核对账户权益。导入报告后先检查任务摘要，再对照成交量、成交价、手续费和每天的收盘权益。原生核对能检查执行和记账，两边共享同一条信号序列，信号本身还需独立检验。
+
+## 8. 把本地研究报告导回网页 {#research-report}
+
+如果只想复核原生引擎的一次成交，用上一节的任务。想检验策略换一段行情是否仍有效，从[策略体检](./lab.md?desk=study)开始。两种任务的文件含义不同。
+
+| 从哪里导出 | 给本地 Skill 的文件 | 对应的网页入口 |
+| --- | --- | --- |
+| 单策略的原生核对 | `job.json`，包含行情和逐日信号 | 将原生执行报告导回「原生核对」 |
+| 策略体检 | `study.json`，包含完整行情、费用、候选网格和轮数 | 将研究目录里的 `report.json` 导回「导入研究报告」 |
+
+1. 先写下假设，例如「三轮里至少两轮跑赢买入持有」。选好参数，点击「只看首轮训练」，再点「导出研究任务」。页面暂时隐藏的后段也在任务中。不要提前翻看它来改规则。
+2. 将任务保存在空的工作目录。若用了自定义策略，另存同一份可信的 Python 源码。可以这样请本地 AI 协助。
+
+   > 用 $nautilus-lab 读取当前目录的 study.json。按原条件运行，列出三轮胜负、手续费 20 bp 的超额收益以及一个反例。用 NautilusTrader 核对全段与每轮验证段。把你的评语附到最终报告，交付 Markdown 和可导回网页的 JSON。
+
+3. 查看 `report.md`，核对区间、费用和基准。要求原生核对时，在安装了 NautilusTrader 1.231.0 的环境中运行，分别检查 `full-native.json` 和各个 `fold-*-native.json` 的 `matched`。没有这些文件时只能确认研究计算。详细命令见 [Skill 操作手册](https://github.com/lewislau86/lewislau86.github.io/blob/master/skills/nautilus-lab/SKILL.md)。
+4. 回到「策略体检」，自定义策略先附加匹配的源码，再导入 `report.json`。浏览器用相同的 Python 逻辑逐项复算，数值不符会拒绝展示。附加评语只按文本显示，需要自己审阅。复算能检查一致性，无法鉴定来源或证明策略以后有效。
+
+研究报告包含完整日线和参数，不包含自定义源码。导入文件在浏览器内处理。使用远程 AI 客户端时，先确认允许它读取哪些内容。私有数据可只在本机运行脚本。
 
 ## 本章结论
 
