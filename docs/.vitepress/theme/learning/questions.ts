@@ -1,4 +1,5 @@
 import { replayQuestions } from './replayQuestions.ts'
+import { mathQuestions } from './mathQuestions.ts'
 import { ATTENTION_IDS } from './mastery.ts'
 import { concepts } from './concepts.ts'
 export interface Question {
@@ -15,6 +16,7 @@ export interface Question {
   explanation: string
   prerequisite: string
   rubric?: string[]
+  reference?: string
   variant: number
 }
 const learningHints: Record<string, [string, string]> = {
@@ -75,7 +77,12 @@ const bank: Record<
     name: '点积',
     prerequisite: 'matrix-multiply',
     items: [
-      ['[1,2] 与 [3,4] 的点积是多少？', ['7', '11', '21'], 1, '逐元素相乘再求和：1×3+2×4=11。'],
+      [
+        '[1,2] 与 [3,4] 的点积是多少？',
+        ['7', '11', '21'],
+        1,
+        '逐元素相乘再求和：1×3+2×4=11。',
+      ],
       [
         '两个单位向量的点积为 0，表示什么？',
         ['正交', '方向相同', '长度都为零'],
@@ -91,14 +98,28 @@ const bank: Record<
     ],
     lab: '在现有 Notebook 用逐元素乘加和向量 API 两种方法计算点积，再对照结果。',
     transfer: '解释为什么仅比较未归一化点积时，向量长度可能影响相似度排序。',
-    rubric: ['给出可复算的小向量', '区分方向与模长', '说明归一化改变了比较口径'],
+    rubric: [
+      '给出可复算的小向量',
+      '区分方向与模长',
+      '说明归一化改变了比较口径',
+    ],
   },
   'matrix-multiply': {
     name: '矩阵乘法',
     prerequisite: 'dot-product',
     items: [
-      ['A 为 2×3，B 为 3×4，AB 的形状是？', ['2×4', '3×3', '4×2'], 0, '中间维度匹配，保留外侧维度。'],
-      ['Q 为 T×d，K 为 T×d，QKᵀ 的形状是？', ['T×d', 'T×T', 'd×d'], 1, 'K 转置后是 d×T。'],
+      [
+        'A 为 2×3，B 为 3×4，AB 的形状是？',
+        ['2×4', '3×3', '4×2'],
+        0,
+        '中间维度匹配，保留外侧维度。',
+      ],
+      [
+        'Q 为 T×d，K 为 T×d，QKᵀ 的形状是？',
+        ['T×d', 'T×T', 'd×d'],
+        1,
+        'K 转置后是 d×T。',
+      ],
       [
         '矩阵乘法通常满足哪条关系？',
         ['AB=BA', 'AB 的每个元素是 A 的行与 B 的列的点积', 'A 和 B 必须是方阵'],
@@ -107,15 +128,30 @@ const bank: Record<
       ],
     ],
     lab: '在 Notebook 为小矩阵手算一个输出元素，再与矩阵 API 对照，记录输入输出形状。',
-    transfer: '解释 Attention 为什么转置 K，以及省略转置在什么形状下可能静默得到错误语义。',
-    rubric: ['写出 Q/K 形状', '区分 token 与特征轴', '说明形状能运行不代表语义正确'],
+    transfer:
+      '解释 Attention 为什么转置 K，以及省略转置在什么形状下可能静默得到错误语义。',
+    rubric: [
+      '写出 Q/K 形状',
+      '区分 token 与特征轴',
+      '说明形状能运行不代表语义正确',
+    ],
   },
   variance: {
     name: '方差',
     prerequisite: 'dot-product',
     items: [
-      ['X 均值为 0、方差为 1，则 2X 的方差为？', ['2', '4', '1'], 1, 'Var(aX)=a²Var(X)。'],
-      ['独立且各自方差为 1 的 d 项之和，方差是？', ['d', '√d', '1'], 0, '独立项的协方差为零，方差可以相加。'],
+      [
+        'X 均值为 0、方差为 1，则 2X 的方差为？',
+        ['2', '4', '1'],
+        1,
+        'Var(aX)=a²Var(X)。',
+      ],
+      [
+        '独立且各自方差为 1 的 d 项之和，方差是？',
+        ['d', '√d', '1'],
+        0,
+        '独立项的协方差为零，方差可以相加。',
+      ],
       [
         '独立零均值单位方差的 qᵢ、kᵢ，其乘积方差为？',
         ['0', '1', '2'],
@@ -131,7 +167,12 @@ const bank: Record<
     name: 'Softmax',
     prerequisite: 'variance',
     items: [
-      ['softmax([0,0]) 是？', ['[0,0]', '[0.5,0.5]', '[1,1]'], 1, '相同 logits 产生相同权重，权重和为 1。'],
+      [
+        'softmax([0,0]) 是？',
+        ['[0,0]', '[0.5,0.5]', '[1,1]'],
+        1,
+        '相同 logits 产生相同权重，权重和为 1。',
+      ],
       [
         '为全部 logits 减去最大值会怎样？',
         ['改变概率排序', '使概率和变为 0', '概率不变且更稳定'],
@@ -146,14 +187,20 @@ const bank: Record<
       ],
     ],
     lab: '实现减最大值的稳定 softmax，对照框架结果，并测试 [1000,1001]。',
-    transfer: '解释全被屏蔽的一行为什么需要单独定义处理，不能盲目使用普通 softmax。',
+    transfer:
+      '解释全被屏蔽的一行为什么需要单独定义处理，不能盲目使用普通 softmax。',
     rubric: ['说明 -∞ 减 -∞ 的问题', '检查非有限值', '给出明确边界处理策略'],
   },
   qkv: {
     name: 'Q/K/V',
     prerequisite: 'matrix-multiply',
     items: [
-      ['Attention 中用于最终加权求和的是？', ['Q', 'K', 'V'], 2, 'Q 和 K 决定权重，V 提供聚合内容。'],
+      [
+        'Attention 中用于最终加权求和的是？',
+        ['Q', 'K', 'V'],
+        2,
+        'Q 和 K 决定权重，V 提供聚合内容。',
+      ],
       [
         '自注意力中 Q/K/V 通常来自哪里？',
         ['同一输入的不同投影', '三个互不相关的语料库', 'softmax 的三个输出'],
@@ -168,19 +215,40 @@ const bank: Record<
       ],
     ],
     lab: '在现有 Attention Notebook 固定 Q/K、替换 V，核对权重与输出变化。',
-    transfer: '用检索类比解释交叉注意力的 Q 与 K/V 来源，但指出类比不能替代张量计算。',
-    rubric: ['区分查询与被检索序列', '指出 K/V 的 token 对齐', '明确输出仍是加权和'],
+    transfer:
+      '用检索类比解释交叉注意力的 Q 与 K/V 来源，但指出类比不能替代张量计算。',
+    rubric: [
+      '区分查询与被检索序列',
+      '指出 K/V 的 token 对齐',
+      '明确输出仍是加权和',
+    ],
   },
   'attention-scaling': {
     name: 'Attention 缩放',
     prerequisite: 'variance',
     items: [
-      ['标准缩放点积注意力除以什么？', ['dₖ', '√dₖ', 'token 数'], 1, '除以键/查询每个头的维度平方根。'],
-      ['独立零均值单位方差假设下，qᵀk 的标准差是？', ['dₖ', '1', '√dₖ'], 2, '方差为 dₖ，因此标准差为 √dₖ。'],
-      ['dₖ=64，未缩放分数为 16，缩放后是多少？', ['2', '4', '8'], 0, '16/√64=2。'],
+      [
+        '标准缩放点积注意力除以什么？',
+        ['dₖ', '√dₖ', 'token 数'],
+        1,
+        '除以键/查询每个头的维度平方根。',
+      ],
+      [
+        '独立零均值单位方差假设下，qᵀk 的标准差是？',
+        ['dₖ', '1', '√dₖ'],
+        2,
+        '方差为 dₖ，因此标准差为 √dₖ。',
+      ],
+      [
+        'dₖ=64，未缩放分数为 16，缩放后是多少？',
+        ['2', '4', '8'],
+        0,
+        '16/√64=2。',
+      ],
     ],
     lab: '固定同一组 Q/K，比较缩放前后权重熵；注明初始化和维度条件。',
-    transfer: '解释为什么除以 √dₖ 是常见初始化假设下的稳定化方法，而不是对所有训练后分布的保证。',
+    transfer:
+      '解释为什么除以 √dₖ 是常见初始化假设下的稳定化方法，而不是对所有训练后分布的保证。',
     rubric: ['明确方差假设', '联系 softmax 饱和', '不宣称训练后方差恒为 1'],
   },
   'causal-mask': {
@@ -211,8 +279,13 @@ const bank: Record<
       ],
     ],
     lab: '在 Notebook 打印三位置权重矩阵，检查严格上三角为零且每行和为 1。',
-    transfer: '解释增量解码中只有一个新 query 时，mask 与缓存长度及位置对齐的关系。',
-    rubric: ['列出 query/key 位置', '不把矩形 mask 当成普通方形 mask', '检查缓存历史可见性'],
+    transfer:
+      '解释增量解码中只有一个新 query 时，mask 与缓存长度及位置对齐的关系。',
+    rubric: [
+      '列出 query/key 位置',
+      '不把矩形 mask 当成普通方形 mask',
+      '检查缓存历史可见性',
+    ],
   },
   'multi-head': {
     name: '多头注意力',
@@ -234,7 +307,11 @@ const bank: Record<
     ],
     lab: '在 Notebook 打印 reshape/transpose 每一步形状，并核对拼接恢复原维度。',
     transfer: '为什么多头不保证每个头都有可解释且互不重复的语言功能？',
-    rubric: ['区分结构容量与实测功能', '避免头功能固定化', '提出可检验的注意力或消融证据'],
+    rubric: [
+      '区分结构容量与实测功能',
+      '避免头功能固定化',
+      '提出可检验的注意力或消融证据',
+    ],
   },
   'kv-cache': {
     name: 'KV Cache',
@@ -260,8 +337,13 @@ const bank: Record<
       ],
     ],
     lab: '用同一模型与输入比较缓存/无缓存逐 token logits，记录误差与缓存形状。',
-    transfer: '解释共享多用户缓存为什么必须隔离会话，且不能只按 token 位置复用。',
-    rubric: ['包含会话和模型上下文边界', '说明历史前缀必须一致', '区分正确性与性能收益'],
+    transfer:
+      '解释共享多用户缓存为什么必须隔离会话，且不能只按 token 位置复用。',
+    rubric: [
+      '包含会话和模型上下文边界',
+      '说明历史前缀必须一致',
+      '区分正确性与性能收益',
+    ],
   },
   'flash-attention': {
     name: 'FlashAttention',
@@ -288,7 +370,11 @@ const bank: Record<
     ],
     lab: '在现有实验比较参考 Attention 与可用的 SDPA 后端输出，记录设备、精度与实际后端。',
     transfer: '解释小张量或 CPU 上没加速为何不能反驳 GPU IO 优化的设计目标。',
-    rubric: ['记录实际后端与硬件', '控制 dtype/形状/预热', '不把 API 名称当作内核执行证据'],
+    rubric: [
+      '记录实际后端与硬件',
+      '控制 dtype/形状/预热',
+      '不把 API 名称当作内核执行证据',
+    ],
   },
 }
 const reviewChecks: Record<string, [string, boolean][]> = {
@@ -339,8 +425,16 @@ const calculations: Record<string, [string, number, string][]> = {
     ['计算 [1,-2]·[3,4]。', -5, '1×3-2×4=-5。'],
   ],
   'matrix-multiply': [
-    ['A=[[1,2],[3,4]]，B=[[2,0],[1,3]]，计算 AB 的第一行第二列。', 6, '[1,2]·[0,3]=6。'],
-    ['A=[[2,1],[0,3]]，B=[[1,4],[2,1]]，计算 AB 的第一行第二列。', 9, '[2,1]·[4,1]=9。'],
+    [
+      'A=[[1,2],[3,4]]，B=[[2,0],[1,3]]，计算 AB 的第一行第二列。',
+      6,
+      '[1,2]·[0,3]=6。',
+    ],
+    [
+      'A=[[2,1],[0,3]]，B=[[1,4],[2,1]]，计算 AB 的第一行第二列。',
+      9,
+      '[2,1]·[4,1]=9。',
+    ],
   ],
   variance: [
     ['独立变量 X/Y 的方差分别是 2 和 3，计算 Var(2X+Y)。', 11, '4×2+3=11。'],
@@ -351,7 +445,11 @@ const calculations: Record<string, [string, number, string][]> = {
     ['softmax([ln(2),ln(3)]) 中第一项概率是多少？', 0.4, '2/(2+3)=0.4。'],
   ],
   qkv: [
-    ['固定注意力权重 [0.25,0.75]，标量 V=[2,6]，输出是多少？', 5, '0.25×2+0.75×6=5。'],
+    [
+      '固定注意力权重 [0.25,0.75]，标量 V=[2,6]，输出是多少？',
+      5,
+      '0.25×2+0.75×6=5。',
+    ],
     ['固定权重 [0.6,0.4]，标量 V=[3,8]，输出是多少？', 5, '0.6×3+0.4×8=5。'],
   ],
   'attention-scaling': [
@@ -375,12 +473,28 @@ const calculations: Record<string, [string, number, string][]> = {
     ['模型宽度 D=120，均分为 6 个头，每头维度是多少？', 20, '120/6=20。'],
   ],
   'kv-cache': [
-    ['单层单 batch MHA，T=10、2 头、每头维度 4，K/V 合计缓存多少个标量？', 160, '2(K/V)×10×2×4=160。'],
-    ['单层单 batch MHA，T=12、3 头、每头维度 2，K/V 合计缓存多少个标量？', 144, '2×12×3×2=144。'],
+    [
+      '单层单 batch MHA，T=10、2 头、每头维度 4，K/V 合计缓存多少个标量？',
+      160,
+      '2(K/V)×10×2×4=160。',
+    ],
+    [
+      '单层单 batch MHA，T=12、3 头、每头维度 2，K/V 合计缓存多少个标量？',
+      144,
+      '2×12×3×2=144。',
+    ],
   ],
   'flash-attention': [
-    ['密集注意力长度从 1000 增加到 4000，完整分数矩阵元素数变成原来的多少倍？', 16, '(4000/1000)²=16。'],
-    ['密集注意力长度从 2000 增加到 6000，完整分数矩阵元素数变成原来的多少倍？', 9, '(6000/2000)²=9。'],
+    [
+      '密集注意力长度从 1000 增加到 4000，完整分数矩阵元素数变成原来的多少倍？',
+      16,
+      '(4000/1000)²=16。',
+    ],
+    [
+      '密集注意力长度从 2000 增加到 6000，完整分数矩阵元素数变成原来的多少倍？',
+      9,
+      '(6000/2000)²=9。',
+    ],
   ],
 }
 const authoredQuestions: Question[] = ATTENTION_IDS.flatMap((id) => {
@@ -456,7 +570,9 @@ const authoredQuestions: Question[] = ATTENTION_IDS.flatMap((id) => {
   ]
 })
 const attentionQuestions: Question[] = authoredQuestions.map((question) => {
-  const prerequisites = concepts.find((concept) => concept.id === question.conceptId)?.prerequisites || []
+  const prerequisites =
+    concepts.find((concept) => concept.id === question.conceptId)
+      ?.prerequisites || []
   const hints = learningHints[question.conceptId]
   return {
     ...question,
@@ -465,14 +581,30 @@ const attentionQuestions: Question[] = authoredQuestions.map((question) => {
     hints,
   }
 })
-export const questions = [...attentionQuestions,...replayQuestions]
-export function questionFor(conceptId: string, level: number, variant = 0): Question | undefined {
+export const questions = [
+  ...attentionQuestions,
+  ...replayQuestions,
+  ...mathQuestions,
+]
+export function questionFor(
+  conceptId: string,
+  level: number,
+  variant = 0,
+): Question | undefined {
   return questions.find(
-    (q) => q.conceptId === conceptId && q.level === level && q.variant === (level <= 3 ? variant % 2 : 0),
+    (q) =>
+      q.conceptId === conceptId &&
+      q.level === level &&
+      q.variant === (level <= 3 ? variant % 2 : 0),
   )
 }
 export function grade(q: Question, response: unknown): boolean | null {
-  if (q.options) return typeof response === 'number' && Number.isInteger(response) && response === q.answer
+  if (q.options)
+    return (
+      typeof response === 'number' &&
+      Number.isInteger(response) &&
+      response === q.answer
+    )
   if (q.numeric !== undefined)
     return (
       typeof response === 'number' &&

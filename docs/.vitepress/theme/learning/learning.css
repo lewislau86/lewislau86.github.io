@@ -91,7 +91,11 @@
   padding: 20px 22px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 16px;
-  background: linear-gradient(115deg, var(--vp-c-brand-soft), var(--vp-c-bg-soft));
+  background: linear-gradient(
+    115deg,
+    var(--vp-c-brand-soft),
+    var(--vp-c-bg-soft)
+  );
 }
 .learn-cover .learn-actions {
   margin-bottom: 0;
@@ -238,4 +242,25 @@
   .learn-actions {
     gap: 8px;
   }
+}
+.math-route {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  margin: 18px 0;
+  color: var(--vp-c-text-1);
+}
+.math-route select {
+  padding: 9px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  max-width: 100%;
+  width: 100%;
+  font: inherit;
+}
+.math-route small {
+  font-size: 13px;
+  color: var(--vp-c-text-2);
 }

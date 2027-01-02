@@ -217,6 +217,7 @@ def generate():
     sidebar = [{'text': '大模型的数学底座', 'items': [
         {'text': '全书目录与学习路线', 'link': home},
         {'text': '术语、符号与译例', 'link': home + 'glossary'},
+        {'text': '智能学习指南', 'link': home + 'ai-learning'},
     ]}]
     ids = []
     lines = []

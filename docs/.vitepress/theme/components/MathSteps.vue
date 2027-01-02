@@ -3,6 +3,7 @@ import { computed, reactive } from 'vue'
 import { withBase } from 'vitepress'
 import { usePlayer } from './usePlayer'
 import PlayerControls from './PlayerControls.vue'
+import MathFrameTutor from './MathFrameTutor.vue'
 import mask from '../../../../scripts/data/math-sets-and-logic.json'
 import maps from '../../../../scripts/data/math-functions-and-mappings.json'
 import sums from '../../../../scripts/data/math-sums-and-products.json'
@@ -161,33 +162,33 @@ const experiments = {
   'fourier-transform': fourier_transform,
   'dft-and-fft': dft_and_fft,
   'convolution-theorem': convolution_theorem,
-  'wavelets': wavelets,
+  wavelets: wavelets,
   'sets-and-logic': mask,
   'functions-and-mappings': maps,
   'sums-and-products': sums,
   'index-notation': dot,
   'proof-techniques': proof,
-  'vectors': vectors,
+  vectors: vectors,
   'matrix-operations': matrices,
   'linear-systems': systems,
-  'determinants': areas,
+  determinants: areas,
   'matrix-rank': ranks,
-  'subspaces': spaces,
-  'eigenvalues': eigenvalues,
-  'svd': svd,
-  'pca': pca,
+  subspaces: spaces,
+  eigenvalues: eigenvalues,
+  svd: svd,
+  pca: pca,
   'linear-transformations': linear_transformations,
-  'orthogonality': orthogonality,
+  orthogonality: orthogonality,
   'matrix-norms': matrix_norms,
   'positive-definite': positive_definite,
   'matrix-decompositions': matrix_decompositions,
   'limits-and-continuity': limits_and_continuity,
-  'derivatives': derivatives,
-  'integration': integration,
+  derivatives: derivatives,
+  integration: integration,
   'series-and-sequences': series_and_sequences,
   'partial-derivatives': partial_derivatives,
   'jacobian-and-hessian': jacobian_and_hessian,
-  'backpropagation': backpropagation,
+  backpropagation: backpropagation,
   'optimality-conditions': optimality_conditions,
   'automatic-differentiation': automatic_differentiation,
   'random-variables': random_variables,
@@ -210,10 +211,10 @@ const experiments = {
   'stochastic-optimization': stochastic_optimization,
   'optimization-landscape': optimization_landscape,
   'adaptive-learning-rates': adaptive_learning_rates,
-  'regularization': regularization,
+  regularization: regularization,
   'hyperparameter-optimization': hyperparameter_optimization,
   'learning-rate-schedules': learning_rate_schedules,
-  'entropy': entropy,
+  entropy: entropy,
   'kl-divergence': kl_divergence,
   'mutual-information': mutual_information,
   'cross-entropy': cross_entropy,
@@ -232,7 +233,7 @@ const experiments = {
   'activation-functions': activation_functions,
   'normalization-techniques': normalization_techniques,
   'sampling-methods': sampling_methods,
-  'tokenization': tokenization,
+  tokenization: tokenization,
   'embedding-space': embedding_space,
   'positional-encoding': positional_encoding,
   'language-model-probability': language_model_probability,
@@ -255,29 +256,32 @@ const experiments = {
   'calibration-and-uncertainty': calibration_and_uncertainty,
   'robustness-and-distribution-shift': robustness_and_distribution_shift,
   'error-analysis-and-ablations': error_analysis_and_ablations,
-  'online-experimentation-and-ab-testing': online_experimentation_and_ab_testing,
+  'online-experimentation-and-ab-testing':
+    online_experimentation_and_ab_testing,
   'instruction-tuning': instruction_tuning,
   'preference-optimization': preference_optimization,
   'safety-evaluations': safety_evaluations,
   'policy-and-guardrails': policy_and_guardrails,
   'human-review-and-monitoring': human_review_and_monitoring,
   'data-versioning-and-lineage': data_versioning_and_lineage,
-  'experiment-tracking-and-reproducibility': experiment_tracking_and_reproducibility,
+  'experiment-tracking-and-reproducibility':
+    experiment_tracking_and_reproducibility,
   'feature-stores-and-data-contracts': feature_stores_and_data_contracts,
-  'model-serving-and-inference-optimization': model_serving_and_inference_optimization,
+  'model-serving-and-inference-optimization':
+    model_serving_and_inference_optimization,
   'monitoring-drift-and-retraining': monitoring_drift_and_retraining,
   'llm-evaluation-and-observability': llm_evaluation_and_observability,
   'structural-causal-models': structural_causal_models,
   'do-calculus': do_calculus,
-  'counterfactuals': counterfactuals,
+  counterfactuals: counterfactuals,
   'causal-discovery': causal_discovery,
   'nash-equilibria': nash_equilibria,
   'minimax-theorem': minimax_theorem,
   'multi-agent-systems': multi_agent_systems,
   'adversarial-game-theory': adversarial_game_theory,
-  'manifolds': manifolds,
+  manifolds: manifolds,
   'riemannian-geometry': riemannian_geometry,
-  'geodesics': geodesics,
+  geodesics: geodesics,
   'optimization-on-manifolds': optimization_on_manifolds,
   'linear-models': linear_models,
   'neural-networks': neural_networks,
@@ -290,11 +294,13 @@ const experiments = {
   'normed-spaces': normed_spaces,
   'hilbert-spaces': hilbert_spaces,
   'kernel-methods': kernel_methods,
-  'random-graphs': random_graphs
+  'random-graphs': random_graphs,
 }
 const props = defineProps<{ lesson: keyof typeof experiments; title: string }>()
 const frames = computed(() => experiments[props.lesson])
-const p = reactive(usePlayer(() => frames.value.length, { start: 'last', interval: 1600 }))
+const p = reactive(
+  usePlayer(() => frames.value.length, { start: 'last', interval: 1600 }),
+)
 const step = computed(() => frames.value[p.frame])
 
 type SignalPlot = {
@@ -305,19 +311,24 @@ type SignalPlot = {
   right: string
   bars?: boolean
 }
-const plot = computed<SignalPlot | undefined>(() => 'plot' in step.value ? step.value.plot : undefined)
+const plot = computed<SignalPlot | undefined>(() =>
+  'plot' in step.value ? step.value.plot : undefined,
+)
 const trace = computed(() => {
   const data = plot.value
   if (!data) return
   const { values, low, high, bars } = data
   const dx = 480 / (bars ? values.length : Math.max(1, values.length - 1))
-  const y = (v: number) => 106 - (v - low) * 100 / (high - low)
+  const y = (v: number) => 106 - ((v - low) * 100) / (high - low)
   const points = values.map((v, i) => ({
-    x: 10 + dx * (bars ? i + 0.5 : i), y: y(v)
+    x: 10 + dx * (bars ? i + 0.5 : i),
+    y: y(v),
   }))
   return {
-    zero: y(0), points, width: dx * 0.66,
-    line: bars ? '' : points.map(pt => pt.x + ',' + pt.y).join(' ')
+    zero: y(0),
+    points,
+    width: dx * 0.66,
+    line: bars ? '' : points.map((pt) => pt.x + ',' + pt.y).join(' '),
   }
 })
 </script>
@@ -327,42 +338,120 @@ const trace = computed(() => {
     <strong>{{ title }}</strong>
     <div v-if="plot && trace" class="signal">
       <svg viewBox="0 0 500 112" role="img" :aria-label="step.caption">
-        <line x1="10" x2="490" :y1="trace.zero" :y2="trace.zero" stroke="var(--vp-c-text-2)" />
+        <line
+          x1="10"
+          x2="490"
+          :y1="trace.zero"
+          :y2="trace.zero"
+          stroke="var(--vp-c-text-2)"
+        />
         <template v-if="plot.bars">
-          <line v-for="(pt, i) in trace.points" :key="i" :x1="pt.x" :x2="pt.x"
-                :y1="trace.zero" :y2="pt.y" stroke="currentColor" :stroke-width="trace.width" />
+          <line
+            v-for="(pt, i) in trace.points"
+            :key="i"
+            :x1="pt.x"
+            :x2="pt.x"
+            :y1="trace.zero"
+            :y2="pt.y"
+            stroke="currentColor"
+            :stroke-width="trace.width"
+          />
         </template>
-        <polyline v-else :points="trace.line" fill="none" stroke="currentColor" stroke-width="2.5" />
+        <polyline
+          v-else
+          :points="trace.line"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+        />
       </svg>
-      <div><span>{{ plot.left }}</span><span>{{ plot.right }}</span></div>
+      <div>
+        <span>{{ plot.left }}</span
+        ><span>{{ plot.right }}</span>
+      </div>
     </div>
     <div class="grid" :class="{ mask: lesson === 'sets-and-logic' }">
-      <div v-for="[name, value] in step.cells" :key="name" :class="{ blocked: value === '屏蔽' }">
+      <div
+        v-for="[name, value] in step.cells"
+        :key="name"
+        :class="{ blocked: value === '屏蔽' }"
+      >
         <small>{{ name }}</small>
         <b>{{ value }}</b>
       </div>
     </div>
     <div class="anim-caption">{{ step.caption }}</div>
     <PlayerControls :p="p" />
+    <MathFrameTutor
+      :lesson="lesson"
+      :title="title"
+      :context="
+        step.cells.map(([k, v]) => k + '=' + v).join('，') + '。' + step.caption
+      "
+      @open="p.stop()"
+    />
+
     <figcaption>
       <slot />
-      <a :href="withBase('/math-for-llms/figures/' + lesson + '.svg')" target="_blank" rel="noopener">打开静态图</a>
+      <a
+        :href="withBase('/math-for-llms/figures/' + lesson + '.svg')"
+        target="_blank"
+        rel="noopener"
+        >打开静态图</a
+      >
     </figcaption>
   </figure>
 </template>
 
 <style scoped>
-.signal { margin-top: .75rem; color: var(--vp-c-brand-1); }
-.signal svg { display: block; width: 100%; }
-.signal div { display: flex; justify-content: space-between; color: var(--vp-c-text-2); font-size: .8rem; }
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin: 1rem 0; }
-.grid.mask { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.grid > div { text-align: center; padding: .4rem .1rem; background: var(--vp-c-brand-soft); border-radius: 6px; }
-.grid small { display: block; color: var(--vp-c-text-2); }
-.grid b { font-size: .94rem; font-variant-numeric: tabular-nums; color: var(--vp-c-brand-1); }
-.grid .blocked { background: var(--vp-c-bg-soft); }
-.grid .blocked b { color: var(--vp-c-text-2); font-weight: 400; }
+.signal {
+  margin-top: 0.75rem;
+  color: var(--vp-c-brand-1);
+}
+.signal svg {
+  display: block;
+  width: 100%;
+}
+.signal div {
+  display: flex;
+  justify-content: space-between;
+  color: var(--vp-c-text-2);
+  font-size: 0.8rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 1rem 0;
+}
+.grid.mask {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.grid > div {
+  text-align: center;
+  padding: 0.4rem 0.1rem;
+  background: var(--vp-c-brand-soft);
+  border-radius: 6px;
+}
+.grid small {
+  display: block;
+  color: var(--vp-c-text-2);
+}
+.grid b {
+  font-size: 0.94rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--vp-c-brand-1);
+}
+.grid .blocked {
+  background: var(--vp-c-bg-soft);
+}
+.grid .blocked b {
+  color: var(--vp-c-text-2);
+  font-weight: 400;
+}
 @media (max-width: 540px) {
-  .grid.mask { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid.mask {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 </style>

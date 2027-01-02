@@ -1,4 +1,5 @@
 import { concepts, type Concept } from './concepts.ts'
+import { mathConcepts } from './mathConcepts.ts'
 const source = (title: string, chapter: string, anchor: string) => ({
   title,
   url: '/nautilus-trader/' + chapter + '.html#' + encodeURIComponent(anchor),
@@ -37,7 +38,11 @@ export const replayConcepts: Concept[] = [
     difficulty: 1,
     lessons: [
       source('第 18 章 · 按持有者计数', 'data-engine', '_2-3-按持有者计数'),
-      source('第 10 章 · 报价回调', 'callbacks', '_3-一条报价怎样走到-on-quote'),
+      source(
+        '第 10 章 · 报价回调',
+        'callbacks',
+        '_3-一条报价怎样走到-on-quote',
+      ),
     ],
   },
   {
@@ -67,7 +72,8 @@ export const replayConcepts: Concept[] = [
   {
     id: 'nt-match',
     name: '限价撮合',
-    summary: '一张买单进入两档卖盘，按价格从低到高吃单，遇到超出限价的报价就停。',
+    summary:
+      '一张买单进入两档卖盘，按价格从低到高吃单，遇到超出限价的报价就停。',
     skills: ['算出每档可成交量', '区分成交均价和限价'],
     prerequisites: ['nt-book', 'nt-risk', 'nt-bars'],
     difficulty: 2,
@@ -79,7 +85,8 @@ export const replayConcepts: Concept[] = [
   {
     id: 'nt-fill',
     name: '成交去重',
-    summary: '按订单核对成交编号、方向、价格和数量，区分重复回报、价格更正和新成交。',
+    summary:
+      '按订单核对成交编号、方向、价格和数量，区分重复回报、价格更正和新成交。',
     skills: ['从回报重建成交量', '区分剩余量和累计量'],
     prerequisites: ['nt-match'],
     difficulty: 2,
@@ -125,7 +132,7 @@ export const replayConcepts: Concept[] = [
     ],
   },
 ]
-export const allConcepts = [...concepts, ...replayConcepts]
+export const allConcepts = [...concepts, ...replayConcepts, ...mathConcepts]
 export const attentionTrack = {
   concepts,
   title: 'Attention 专题',
@@ -150,8 +157,34 @@ export const replayTrack = {
     '5 手买单先成交 2 手，重连后又收到了同一笔回报。为什么不能再加 2 手？沿着订单逐步核对，最后用 Python 重放整张单。',
   task: '重放成交回报',
   quote: '订单成交去重、剩余量与事件重放',
-  lessons: replayConcepts.find((c) => c.id === 'nt-fill')!.lessons.map((l) => l.url),
+  lessons: replayConcepts
+    .find((c) => c.id === 'nt-fill')!
+    .lessons.map((l) => l.url),
   projectKey: 'replayAt' as const,
 }
-export type Track = typeof attentionTrack | typeof replayTrack
-export const trackFor = (slug: string) => (slug.startsWith('nautilus-trader/') ? replayTrack : attentionTrack)
+export const mathTrack = {
+  concepts: mathConcepts,
+  title: '数学推导与验证',
+  area: '大模型的数学基础',
+  book: '大模型的数学底座',
+  source: '大模型的数学底座 · 25 章',
+  heading: '从一个数值，走到完整推导',
+  intro:
+    '先诊断前置知识，再手算、检查条件、用 Python 核对。一次只推进一个判断或一步计算，错在哪里就从哪里补起。',
+  task: '完成三项数学验证',
+  quote: '点积、梯度和注意力的数值核验',
+  lessons: [
+    '/math-for-llms/vectors.html',
+    '/math-for-llms/backpropagation.html',
+    '/math-for-llms/attention.html',
+  ],
+  projectKey: 'mathAt' as const,
+}
+export type Track =
+  typeof attentionTrack | typeof replayTrack | typeof mathTrack
+export const trackFor = (slug: string) =>
+  slug.startsWith('nautilus-trader/')
+    ? replayTrack
+    : slug.startsWith('math-for-llms/')
+      ? mathTrack
+      : attentionTrack

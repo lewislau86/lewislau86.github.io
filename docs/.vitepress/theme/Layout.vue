@@ -16,10 +16,17 @@ import KnowledgeHomeButton from './components/KnowledgeHomeButton.vue'
 import MoeHandbook from './moe/MoeHandbook.vue'
 import StrataBook from './strata/StrataBook.vue'
 
-const TinyZeroFigureViewer = defineAsyncComponent(() => import('./components/TinyZeroFigureViewer.vue'))
+const MathStudyEntry = defineAsyncComponent(
+  () => import('./components/MathStudyEntry.vue'),
+)
+const TinyZeroFigureViewer = defineAsyncComponent(
+  () => import('./components/TinyZeroFigureViewer.vue'),
+)
 const route = useRoute()
 const { frontmatter, page } = useData()
-const notebook = computed(() => /^([\w-]+)\/notebooks\/([\w-]+)\.md$/.exec(page.value.relativePath))
+const notebook = computed(() =>
+  /^([\w-]+)\/notebooks\/([\w-]+)\.md$/.exec(page.value.relativePath),
+)
 const { hasSidebar } = useSidebar()
 // Show an optional sign-in button for this tab only. This flag grants no access.
 onMounted(() => {
@@ -29,23 +36,34 @@ onMounted(() => {
     if (mode === 'free') sessionStorage.removeItem('reader-show-login')
   } catch {}
 })
-const showHomeButton = computed(() => !page.value.isNotFound && page.value.relativePath !== 'index.md')
+const showHomeButton = computed(
+  () => !page.value.isNotFound && page.value.relativePath !== 'index.md',
+)
 const isMoeHandbook = computed(() => route.path.startsWith('/moe-handbook-zh/'))
 const isStrata = computed(() => route.path.startsWith('/strata-inference/'))
 // 阅读工具（书签、高亮批注、本章笔记）：文档页默认开启；站点首页、关于、讨论和 frontmatter 写了 readerTools: false 的页面（如“我的笔记”）关闭
-const showReader = computed(() =>
-  !page.value.isNotFound &&
-  frontmatter.value.layout !== 'home' &&
-  frontmatter.value.layout !== 'page' &&
-  frontmatter.value.readerTools !== false &&
-  !/^\/(?:index|about|discuss)?(?:\.html)?$/.test(route.path),
+const showReader = computed(
+  () =>
+    !page.value.isNotFound &&
+    frontmatter.value.layout !== 'home' &&
+    frontmatter.value.layout !== 'page' &&
+    frontmatter.value.readerTools !== false &&
+    !/^\/(?:index|about|discuss)?(?:\.html)?$/.test(route.path),
 )
 // Some imported book covers disable annotations. Offer the course entry alone.
-const studyOnly = computed(() => !showReader.value && !page.value.isNotFound &&
-  BOOKS.some(([prefix]) => prefix.slice(1) + 'index.md' === page.value.relativePath))
-const showComments = computed(() =>
-  frontmatter.value.search !== false &&
-  (/^\/(tinyllm|mini-redis|burn)\//.test(route.path) || /^\/discuss(?:\.html)?$/.test(route.path)),
+const studyOnly = computed(
+  () =>
+    !showReader.value &&
+    !page.value.isNotFound &&
+    BOOKS.some(
+      ([prefix]) => prefix.slice(1) + 'index.md' === page.value.relativePath,
+    ),
+)
+const showComments = computed(
+  () =>
+    frontmatter.value.search !== false &&
+    (/^\/(tinyllm|mini-redis|burn)\//.test(route.path) ||
+      /^\/discuss(?:\.html)?$/.test(route.path)),
 )
 </script>
 
@@ -60,7 +78,10 @@ const showComments = computed(() =>
       </div>
     </template>
     <template #doc-before>
-      <KnowledgeHomeButton v-if="showHomeButton && !hasSidebar" class="doc-home-link" />
+      <KnowledgeHomeButton
+        v-if="showHomeButton && !hasSidebar"
+        class="doc-home-link"
+      />
       <ClientOnly>
         <div v-if="page.relativePath === 'index.md'" class="reader-bar">
           <ReaderLookup />
@@ -68,8 +89,19 @@ const showComments = computed(() =>
           <span>查原文、问 AI，或复习学过的章节</span>
         </div>
         <ReaderBar v-if="showReader" :key="route.path" />
-        <div v-else-if="studyOnly" class="reader-bar"><StudyLauncher :key="route.path" /></div>
-        <NotebookLauncher v-if="notebook" :key="page.relativePath" :course="notebook[1]" :slug="notebook[2]" />
+        <div v-else-if="studyOnly" class="reader-bar">
+          <StudyLauncher :key="route.path" />
+        </div>
+        <MathStudyEntry
+          v-if="page.relativePath.startsWith('math-for-llms/')"
+          :key="page.relativePath"
+        />
+        <NotebookLauncher
+          v-if="notebook"
+          :key="page.relativePath"
+          :course="notebook[1]"
+          :slug="notebook[2]"
+        />
       </ClientOnly>
     </template>
     <template #doc-footer-before>
@@ -84,7 +116,17 @@ const showComments = computed(() =>
     <template #layout-bottom>
       <ClientOnly>
         <ReaderHighlighter v-if="showReader" />
-        <TinyZeroFigureViewer v-if="['tinyzero-course', 'tinyllm-course', 'math-book', 'qwen3guard-course'].includes(frontmatter.pageClass) && !notebook" :key="page.relativePath" />
+        <TinyZeroFigureViewer
+          v-if="
+            [
+              'tinyzero-course',
+              'tinyllm-course',
+              'math-book',
+              'qwen3guard-course',
+            ].includes(frontmatter.pageClass) && !notebook
+          "
+          :key="page.relativePath"
+        />
         <MoeHandbook v-if="isMoeHandbook" />
         <StrataBook v-if="isStrata" />
       </ClientOnly>

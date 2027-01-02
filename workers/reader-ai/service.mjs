@@ -1,5 +1,6 @@
 import { loadChapter, loadSources, validIds } from './sources.mjs'
 import { gradingMessages, gradingOptions, modelGrade, validSubmission } from './grading.mjs'
+import { validMathSubmission, mathGradingMessages, mathGradingOptions } from './math-grading.mjs'
 import { validTutor, tutorPolicy, tutorMaterial } from './tutor.mjs'
 import { validQuantBody, quantMessages, quantOptions, quantResult } from './quant.mjs'
 
@@ -123,11 +124,12 @@ export async function handle(request, env) {
   const ip = request.headers.get('CF-Connecting-IP')
   if (!ip || !env.TURNSTILE_SECRET || !env.AI || !env.QUOTA) return fail(503, '助教尚未配置完成。')
   const body = await readBody(request).catch(() => null)
+  const mathGrading = grading && validMathSubmission(body)
   const lookup = body?.sourceIds !== undefined
   if (quant) {
     if (!validQuantBody(body)) return fail(400, '请检查教学任务格式和授权材料。')
   } else if (grading) {
-    if (!validSubmission(body)) return fail(400, '请检查题目和作答长度，再试一次。')
+    if (!validSubmission(body) && !validMathSubmission(body)) return fail(400, '请检查题目和作答长度，再试一次。')
   } else if (!validBody(body) || !field(body.token, 2048, true)) {
     return fail(400, '请缩短选文或问题，再试一次。')
   }
@@ -141,8 +143,11 @@ export async function handle(request, env) {
         messages = quantMessages(body.task)
         if (!messages) return fail(400, '教学任务无效。')
       } else if (grading) {
-        const chapter = await loadChapter(env.SITE_ORIGIN, body.hash, AbortSignal.timeout(8000))
-        messages = gradingMessages(chapter, body)
+        if (validMathSubmission(body)) messages = mathGradingMessages(body)
+        else {
+          const chapter = await loadChapter(env.SITE_ORIGIN, body.hash, AbortSignal.timeout(8000))
+          messages = gradingMessages(chapter, body)
+        }
         if (!messages) return fail(400, '未找到可评分的开放题，请刷新页面。')
       } else {
         const sources = lookup ? await loadSources(body.sourceIds, env.SITE_ORIGIN, AbortSignal.timeout(8000)) : []
@@ -165,7 +170,7 @@ export async function handle(request, env) {
     }
     headers.set('X-Questions-Remaining', String(quota.remaining))
     const result = await env.AI.run(MODEL, {
-      messages, max_tokens: MAX_TOKENS, ...(quant ? quantOptions(body.task) : grading ? gradingOptions : { stream: true }),
+      messages, max_tokens: MAX_TOKENS, ...(quant ? quantOptions(body.task) : mathGrading ? mathGradingOptions : grading ? gradingOptions : { stream: true }),
       ...(!grading && !quant && body.tutorMode === 'exam' && body.history.length ? { temperature: 0 } : {}),
       chat_template_kwargs: { enable_thinking: false },
     })

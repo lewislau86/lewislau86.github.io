@@ -1,0 +1,1235 @@
+{
+  "schema": "math-tutor-labs/1",
+  "source": "docs/public/math-for-llms/code/tutor-lab.py",
+  "sha256": "f0e66f7a163c1fa778eb58c6c782f3bed58d05620ca1402e250a46307ef7127b",
+  "labs": [
+    {
+      "id": "dot-product",
+      "title": "逐项计算点积",
+      "parameter": "键的第二个分量 t",
+      "conceptIds": [
+        "mf-vectors"
+      ],
+      "notebook": "/math-for-llms/notebooks/vectors.html",
+      "lessons": [
+        {
+          "title": "逐项计算点积",
+          "url": "/math-for-llms/vectors.html#projection"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "t = -2",
+          "input": "q = [2, −1]，k = [1, -2]。",
+          "steps": [
+            {
+              "label": "对应分量相乘",
+              "value": "[2 × 1, (−1) × (-2)] = [2, 2]"
+            },
+            {
+              "label": "把乘积相加",
+              "value": "2 + (2) = 4"
+            }
+          ],
+          "result": "4",
+          "prediction": "q 与 k 的点积是多少？",
+          "answer": 4,
+          "tolerance": 1e-06,
+          "explanation": "点积逐项相乘后求和。t 增加 1，结果减少 1。",
+          "assumption": "实数列向量，两个向量均有两个分量，结果是一个标量。"
+        },
+        {
+          "id": "1",
+          "label": "t = 0",
+          "input": "q = [2, −1]，k = [1, 0]。",
+          "steps": [
+            {
+              "label": "对应分量相乘",
+              "value": "[2 × 1, (−1) × (0)] = [2, 0]"
+            },
+            {
+              "label": "把乘积相加",
+              "value": "2 + (0) = 2"
+            }
+          ],
+          "result": "2",
+          "prediction": "q 与 k 的点积是多少？",
+          "answer": 2,
+          "tolerance": 1e-06,
+          "explanation": "点积逐项相乘后求和。t 增加 1，结果减少 1。",
+          "assumption": "实数列向量，两个向量均有两个分量，结果是一个标量。"
+        },
+        {
+          "id": "2",
+          "label": "t = 2",
+          "input": "q = [2, −1]，k = [1, 2]。",
+          "steps": [
+            {
+              "label": "对应分量相乘",
+              "value": "[2 × 1, (−1) × (2)] = [2, -2]"
+            },
+            {
+              "label": "把乘积相加",
+              "value": "2 + (-2) = 0"
+            }
+          ],
+          "result": "0",
+          "prediction": "q 与 k 的点积是多少？",
+          "answer": 0,
+          "tolerance": 1e-06,
+          "explanation": "点积逐项相乘后求和。t 增加 1，结果减少 1。",
+          "assumption": "实数列向量，两个向量均有两个分量，结果是一个标量。"
+        }
+      ]
+    },
+    {
+      "id": "matrix-rank",
+      "title": "一列变化怎样改变秩",
+      "parameter": "右下角元素 t",
+      "conceptIds": [
+        "mf-vectors",
+        "mf-svd"
+      ],
+      "notebook": "/math-for-llms/notebooks/matrix-rank.html",
+      "lessons": [
+        {
+          "title": "一列变化怎样改变秩",
+          "url": "/math-for-llms/matrix-rank.html#factor"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "t = 1",
+          "input": "A = [[1, 1], [1, 1]]。",
+          "steps": [
+            {
+              "label": "检查两列",
+              "value": "第一列为 [1, 1]，第二列为 [1, 1]"
+            },
+            {
+              "label": "计算行列式",
+              "value": "det(A) = 1 × 1 − 1 × 1 = 0"
+            },
+            {
+              "label": "确定独立列数",
+              "value": "两列相同，保留一个方向。"
+            }
+          ],
+          "result": "1",
+          "prediction": "A 的秩是多少？",
+          "answer": 1,
+          "tolerance": 1e-06,
+          "explanation": "这里两个整数列在 t = 1 时完全相同，其余两种条件下可逆。",
+          "assumption": "按精确实数定义求秩。本例整数小，不涉及数值秩的容差选择。"
+        },
+        {
+          "id": "1",
+          "label": "t = 2",
+          "input": "A = [[1, 1], [1, 2]]。",
+          "steps": [
+            {
+              "label": "检查两列",
+              "value": "第一列为 [1, 1]，第二列为 [1, 2]"
+            },
+            {
+              "label": "计算行列式",
+              "value": "det(A) = 1 × 2 − 1 × 1 = 1"
+            },
+            {
+              "label": "确定独立列数",
+              "value": "行列式非零，两列独立。"
+            }
+          ],
+          "result": "2",
+          "prediction": "A 的秩是多少？",
+          "answer": 2,
+          "tolerance": 1e-06,
+          "explanation": "这里两个整数列在 t = 1 时完全相同，其余两种条件下可逆。",
+          "assumption": "按精确实数定义求秩。本例整数小，不涉及数值秩的容差选择。"
+        },
+        {
+          "id": "2",
+          "label": "t = 3",
+          "input": "A = [[1, 1], [1, 3]]。",
+          "steps": [
+            {
+              "label": "检查两列",
+              "value": "第一列为 [1, 1]，第二列为 [1, 3]"
+            },
+            {
+              "label": "计算行列式",
+              "value": "det(A) = 1 × 3 − 1 × 1 = 2"
+            },
+            {
+              "label": "确定独立列数",
+              "value": "行列式非零，两列独立。"
+            }
+          ],
+          "result": "2",
+          "prediction": "A 的秩是多少？",
+          "answer": 2,
+          "tolerance": 1e-06,
+          "explanation": "这里两个整数列在 t = 1 时完全相同，其余两种条件下可逆。",
+          "assumption": "按精确实数定义求秩。本例整数小，不涉及数值秩的容差选择。"
+        }
+      ]
+    },
+    {
+      "id": "svd",
+      "title": "低秩近似丢掉多少",
+      "parameter": "第二个奇异值 s",
+      "conceptIds": [
+        "mf-svd"
+      ],
+      "notebook": "/math-for-llms/notebooks/svd.html",
+      "lessons": [
+        {
+          "title": "低秩近似丢掉多少",
+          "url": "/math-for-llms/svd.html#truncate"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "s = 0.5",
+          "input": "A = diag(3, 0.5)，只保留最大奇异值及其方向。",
+          "steps": [
+            {
+              "label": "奇异值",
+              "value": "3 和 0.5，最大值为 3"
+            },
+            {
+              "label": "秩一重建",
+              "value": "A₁ = diag(3, 0)"
+            },
+            {
+              "label": "残差矩阵",
+              "value": "A − A₁ = diag(0, 0.5)"
+            },
+            {
+              "label": "Frobenius 范数",
+              "value": "√(0² + 0.5²) = 0.5"
+            },
+            {
+              "label": "保留平方能量比例",
+              "value": "9 / (9 + 0.5²) = 0.97297297"
+            }
+          ],
+          "result": "0.5",
+          "prediction": "秩一重建的 Frobenius 误差是多少？",
+          "answer": 0.5,
+          "tolerance": 1e-06,
+          "explanation": "被舍弃的奇异值是 s，残差的 Frobenius 范数等于 s。高能量保留比例仍可能丢掉整个方向。",
+          "assumption": "对角矩阵的两个对角元均为正，s 小于 3；平方能量按奇异值平方之和计算。"
+        },
+        {
+          "id": "1",
+          "label": "s = 1",
+          "input": "A = diag(3, 1)，只保留最大奇异值及其方向。",
+          "steps": [
+            {
+              "label": "奇异值",
+              "value": "3 和 1，最大值为 3"
+            },
+            {
+              "label": "秩一重建",
+              "value": "A₁ = diag(3, 0)"
+            },
+            {
+              "label": "残差矩阵",
+              "value": "A − A₁ = diag(0, 1)"
+            },
+            {
+              "label": "Frobenius 范数",
+              "value": "√(0² + 1²) = 1"
+            },
+            {
+              "label": "保留平方能量比例",
+              "value": "9 / (9 + 1²) = 0.9"
+            }
+          ],
+          "result": "1",
+          "prediction": "秩一重建的 Frobenius 误差是多少？",
+          "answer": 1.0,
+          "tolerance": 1e-06,
+          "explanation": "被舍弃的奇异值是 s，残差的 Frobenius 范数等于 s。高能量保留比例仍可能丢掉整个方向。",
+          "assumption": "对角矩阵的两个对角元均为正，s 小于 3；平方能量按奇异值平方之和计算。"
+        },
+        {
+          "id": "2",
+          "label": "s = 2",
+          "input": "A = diag(3, 2)，只保留最大奇异值及其方向。",
+          "steps": [
+            {
+              "label": "奇异值",
+              "value": "3 和 2，最大值为 3"
+            },
+            {
+              "label": "秩一重建",
+              "value": "A₁ = diag(3, 0)"
+            },
+            {
+              "label": "残差矩阵",
+              "value": "A − A₁ = diag(0, 2)"
+            },
+            {
+              "label": "Frobenius 范数",
+              "value": "√(0² + 2²) = 2"
+            },
+            {
+              "label": "保留平方能量比例",
+              "value": "9 / (9 + 2²) = 0.69230769"
+            }
+          ],
+          "result": "2",
+          "prediction": "秩一重建的 Frobenius 误差是多少？",
+          "answer": 2.0,
+          "tolerance": 1e-06,
+          "explanation": "被舍弃的奇异值是 s，残差的 Frobenius 范数等于 s。高能量保留比例仍可能丢掉整个方向。",
+          "assumption": "对角矩阵的两个对角元均为正，s 小于 3；平方能量按奇异值平方之和计算。"
+        }
+      ]
+    },
+    {
+      "id": "backpropagation",
+      "title": "沿一条路径反向求导",
+      "parameter": "权重 w",
+      "conceptIds": [
+        "mf-backprop",
+        "mf-derivatives"
+      ],
+      "notebook": "/math-for-llms/notebooks/backpropagation.html",
+      "lessons": [
+        {
+          "title": "沿一条路径反向求导",
+          "url": "/math-for-llms/backpropagation.html#chain"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "w = -1",
+          "input": "u = 2w + 1，L = u²，在 w = -1 求导。",
+          "steps": [
+            {
+              "label": "前向中间值",
+              "value": "u = 2 × (-1) + 1 = -1"
+            },
+            {
+              "label": "外层局部导数",
+              "value": "dL/du = 2u = -2"
+            },
+            {
+              "label": "内层局部导数",
+              "value": "du/dw = 2"
+            },
+            {
+              "label": "沿路径相乘",
+              "value": "dL/dw = -2 × 2 = -4"
+            }
+          ],
+          "result": "-4",
+          "prediction": "dL/dw 的数值是多少？",
+          "answer": -4,
+          "tolerance": 1e-06,
+          "explanation": "链式法则将外层对中间值的导数与中间值对权重的导数相乘。",
+          "assumption": "一个标量、一条计算路径，无其他共享参数分支。"
+        },
+        {
+          "id": "1",
+          "label": "w = 0",
+          "input": "u = 2w + 1，L = u²，在 w = 0 求导。",
+          "steps": [
+            {
+              "label": "前向中间值",
+              "value": "u = 2 × (0) + 1 = 1"
+            },
+            {
+              "label": "外层局部导数",
+              "value": "dL/du = 2u = 2"
+            },
+            {
+              "label": "内层局部导数",
+              "value": "du/dw = 2"
+            },
+            {
+              "label": "沿路径相乘",
+              "value": "dL/dw = 2 × 2 = 4"
+            }
+          ],
+          "result": "4",
+          "prediction": "dL/dw 的数值是多少？",
+          "answer": 4,
+          "tolerance": 1e-06,
+          "explanation": "链式法则将外层对中间值的导数与中间值对权重的导数相乘。",
+          "assumption": "一个标量、一条计算路径，无其他共享参数分支。"
+        },
+        {
+          "id": "2",
+          "label": "w = 2",
+          "input": "u = 2w + 1，L = u²，在 w = 2 求导。",
+          "steps": [
+            {
+              "label": "前向中间值",
+              "value": "u = 2 × (2) + 1 = 5"
+            },
+            {
+              "label": "外层局部导数",
+              "value": "dL/du = 2u = 10"
+            },
+            {
+              "label": "内层局部导数",
+              "value": "du/dw = 2"
+            },
+            {
+              "label": "沿路径相乘",
+              "value": "dL/dw = 10 × 2 = 20"
+            }
+          ],
+          "result": "20",
+          "prediction": "dL/dw 的数值是多少？",
+          "answer": 20,
+          "tolerance": 1e-06,
+          "explanation": "链式法则将外层对中间值的导数与中间值对权重的导数相乘。",
+          "assumption": "一个标量、一条计算路径，无其他共享参数分支。"
+        }
+      ]
+    },
+    {
+      "id": "bayesian-inference",
+      "title": "先验怎样改变后验",
+      "parameter": "先验概率 P(A)",
+      "conceptIds": [
+        "mf-probability"
+      ],
+      "notebook": "/math-for-llms/notebooks/bayesian-inference.html",
+      "lessons": [
+        {
+          "title": "先验怎样改变后验",
+          "url": "/math-for-llms/bayesian-inference.html#posterior"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "P(A) = 0.1",
+          "input": "P(A) = 0.1，P(B|A) = 0.8，P(B|非 A) = 0.2。观测到了 B。",
+          "steps": [
+            {
+              "label": "A 与 B 同时发生",
+              "value": "P(A∩B) = 0.8 × 0.1 = 0.08"
+            },
+            {
+              "label": "非 A 与 B 同时发生",
+              "value": "0.2 × (1 − 0.1) = 0.18"
+            },
+            {
+              "label": "全概率分母",
+              "value": "P(B) = 0.08 + 0.18 = 0.26"
+            },
+            {
+              "label": "后验概率",
+              "value": "P(A|B) = 0.08 / 0.26 = 0.30769231"
+            }
+          ],
+          "result": "0.30769231",
+          "prediction": "P(A|B) 是多少？请填写 0 到 1 之间的小数。",
+          "answer": 0.30769230769230776,
+          "tolerance": 1e-06,
+          "explanation": "似然相同而先验改变，后验也会改变。分母须包含 A 与非 A 两种来源。",
+          "assumption": "A 与非 A 构成划分，P(B) 非零，已给出全部所需条件概率。"
+        },
+        {
+          "id": "1",
+          "label": "P(A) = 0.2",
+          "input": "P(A) = 0.2，P(B|A) = 0.8，P(B|非 A) = 0.2。观测到了 B。",
+          "steps": [
+            {
+              "label": "A 与 B 同时发生",
+              "value": "P(A∩B) = 0.8 × 0.2 = 0.16"
+            },
+            {
+              "label": "非 A 与 B 同时发生",
+              "value": "0.2 × (1 − 0.2) = 0.16"
+            },
+            {
+              "label": "全概率分母",
+              "value": "P(B) = 0.16 + 0.16 = 0.32"
+            },
+            {
+              "label": "后验概率",
+              "value": "P(A|B) = 0.16 / 0.32 = 0.5"
+            }
+          ],
+          "result": "0.5",
+          "prediction": "P(A|B) 是多少？请填写 0 到 1 之间的小数。",
+          "answer": 0.5,
+          "tolerance": 1e-06,
+          "explanation": "似然相同而先验改变，后验也会改变。分母须包含 A 与非 A 两种来源。",
+          "assumption": "A 与非 A 构成划分，P(B) 非零，已给出全部所需条件概率。"
+        },
+        {
+          "id": "2",
+          "label": "P(A) = 0.5",
+          "input": "P(A) = 0.5，P(B|A) = 0.8，P(B|非 A) = 0.2。观测到了 B。",
+          "steps": [
+            {
+              "label": "A 与 B 同时发生",
+              "value": "P(A∩B) = 0.8 × 0.5 = 0.4"
+            },
+            {
+              "label": "非 A 与 B 同时发生",
+              "value": "0.2 × (1 − 0.5) = 0.1"
+            },
+            {
+              "label": "全概率分母",
+              "value": "P(B) = 0.4 + 0.1 = 0.5"
+            },
+            {
+              "label": "后验概率",
+              "value": "P(A|B) = 0.4 / 0.5 = 0.8"
+            }
+          ],
+          "result": "0.8",
+          "prediction": "P(A|B) 是多少？请填写 0 到 1 之间的小数。",
+          "answer": 0.8,
+          "tolerance": 1e-06,
+          "explanation": "似然相同而先验改变，后验也会改变。分母须包含 A 与非 A 两种来源。",
+          "assumption": "A 与非 A 构成划分，P(B) 非零，已给出全部所需条件概率。"
+        }
+      ]
+    },
+    {
+      "id": "expectation-and-moments",
+      "title": "独立求和后的波动",
+      "parameter": "独立项数 n",
+      "conceptIds": [
+        "mf-probability"
+      ],
+      "notebook": "/math-for-llms/notebooks/expectation-and-moments.html",
+      "lessons": [
+        {
+          "title": "独立求和后的波动",
+          "url": "/math-for-llms/expectation-and-moments.html#variance"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "n = 2",
+          "input": "X₁ 到 X2 相互独立，每项等概率取 −1 或 1，S 为它们的和。",
+          "steps": [
+            {
+              "label": "枚举等概率结果",
+              "value": "共 2^2 = 4 个联合结果"
+            },
+            {
+              "label": "S 的枚举均值",
+              "value": "0"
+            },
+            {
+              "label": "S 的总体方差",
+              "value": "对所有结果平均 (S − 均值)² = 2"
+            },
+            {
+              "label": "S 的标准差",
+              "value": "√2 = 1.4142136"
+            }
+          ],
+          "result": "2",
+          "prediction": "S 的方差是多少？",
+          "answer": 2.0,
+          "tolerance": 1e-06,
+          "explanation": "每项方差为 1，相互独立使协方差为零，所以和的方差为 n。这里枚举了全部结果。",
+          "assumption": "独立且等概率，不是从少量随机样本估计方差；分母为联合结果总数。"
+        },
+        {
+          "id": "1",
+          "label": "n = 4",
+          "input": "X₁ 到 X4 相互独立，每项等概率取 −1 或 1，S 为它们的和。",
+          "steps": [
+            {
+              "label": "枚举等概率结果",
+              "value": "共 2^4 = 16 个联合结果"
+            },
+            {
+              "label": "S 的枚举均值",
+              "value": "0"
+            },
+            {
+              "label": "S 的总体方差",
+              "value": "对所有结果平均 (S − 均值)² = 4"
+            },
+            {
+              "label": "S 的标准差",
+              "value": "√4 = 2"
+            }
+          ],
+          "result": "4",
+          "prediction": "S 的方差是多少？",
+          "answer": 4.0,
+          "tolerance": 1e-06,
+          "explanation": "每项方差为 1，相互独立使协方差为零，所以和的方差为 n。这里枚举了全部结果。",
+          "assumption": "独立且等概率，不是从少量随机样本估计方差；分母为联合结果总数。"
+        },
+        {
+          "id": "2",
+          "label": "n = 8",
+          "input": "X₁ 到 X8 相互独立，每项等概率取 −1 或 1，S 为它们的和。",
+          "steps": [
+            {
+              "label": "枚举等概率结果",
+              "value": "共 2^8 = 256 个联合结果"
+            },
+            {
+              "label": "S 的枚举均值",
+              "value": "0"
+            },
+            {
+              "label": "S 的总体方差",
+              "value": "对所有结果平均 (S − 均值)² = 8"
+            },
+            {
+              "label": "S 的标准差",
+              "value": "√8 = 2.8284271"
+            }
+          ],
+          "result": "8",
+          "prediction": "S 的方差是多少？",
+          "answer": 8.0,
+          "tolerance": 1e-06,
+          "explanation": "每项方差为 1，相互独立使协方差为零，所以和的方差为 n。这里枚举了全部结果。",
+          "assumption": "独立且等概率，不是从少量随机样本估计方差；分母为联合结果总数。"
+        }
+      ]
+    },
+    {
+      "id": "gradient-descent",
+      "title": "步长会让损失下降吗",
+      "parameter": "学习率 η",
+      "conceptIds": [
+        "mf-descent"
+      ],
+      "notebook": "/math-for-llms/notebooks/gradient-descent.html",
+      "lessons": [
+        {
+          "title": "步长会让损失下降吗",
+          "url": "/math-for-llms/gradient-descent.html#stability"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "η = 0.25",
+          "input": "L(w) = w²/2，起点 w₀ = 2，学习率 η = 0.25。只更新一步。",
+          "steps": [
+            {
+              "label": "起点损失",
+              "value": "L(2) = 2"
+            },
+            {
+              "label": "起点梯度",
+              "value": "dL/dw = w，所以梯度为 2"
+            },
+            {
+              "label": "更新后权重",
+              "value": "w₁ = 2 − 0.25 × 2 = 1.5"
+            },
+            {
+              "label": "更新后损失",
+              "value": "L(w₁) = (1.5)² / 2 = 1.125"
+            }
+          ],
+          "result": "1.125",
+          "prediction": "一步更新后的损失 L(w₁) 是多少？",
+          "answer": 1.125,
+          "tolerance": 1e-06,
+          "explanation": "这个二次函数上 w 每步乘以 1 − η。步长过大可使离最优点的距离和损失同时增加。",
+          "assumption": "固定一维二次函数、精确梯度、不加动量，也不对神经网络训练作保证。"
+        },
+        {
+          "id": "1",
+          "label": "η = 1",
+          "input": "L(w) = w²/2，起点 w₀ = 2，学习率 η = 1。只更新一步。",
+          "steps": [
+            {
+              "label": "起点损失",
+              "value": "L(2) = 2"
+            },
+            {
+              "label": "起点梯度",
+              "value": "dL/dw = w，所以梯度为 2"
+            },
+            {
+              "label": "更新后权重",
+              "value": "w₁ = 2 − 1 × 2 = 0"
+            },
+            {
+              "label": "更新后损失",
+              "value": "L(w₁) = (0)² / 2 = 0"
+            }
+          ],
+          "result": "0",
+          "prediction": "一步更新后的损失 L(w₁) 是多少？",
+          "answer": 0.0,
+          "tolerance": 1e-06,
+          "explanation": "这个二次函数上 w 每步乘以 1 − η。步长过大可使离最优点的距离和损失同时增加。",
+          "assumption": "固定一维二次函数、精确梯度、不加动量，也不对神经网络训练作保证。"
+        },
+        {
+          "id": "2",
+          "label": "η = 2.5",
+          "input": "L(w) = w²/2，起点 w₀ = 2，学习率 η = 2.5。只更新一步。",
+          "steps": [
+            {
+              "label": "起点损失",
+              "value": "L(2) = 2"
+            },
+            {
+              "label": "起点梯度",
+              "value": "dL/dw = w，所以梯度为 2"
+            },
+            {
+              "label": "更新后权重",
+              "value": "w₁ = 2 − 2.5 × 2 = -3"
+            },
+            {
+              "label": "更新后损失",
+              "value": "L(w₁) = (-3)² / 2 = 4.5"
+            }
+          ],
+          "result": "4.5",
+          "prediction": "一步更新后的损失 L(w₁) 是多少？",
+          "answer": 4.5,
+          "tolerance": 1e-06,
+          "explanation": "这个二次函数上 w 每步乘以 1 − η。步长过大可使离最优点的距离和损失同时增加。",
+          "assumption": "固定一维二次函数、精确梯度、不加动量，也不对神经网络训练作保证。"
+        }
+      ]
+    },
+    {
+      "id": "cross-entropy",
+      "title": "一个词元的负对数概率",
+      "parameter": "真实标签概率 p",
+      "conceptIds": [
+        "mf-entropy",
+        "mf-losses"
+      ],
+      "notebook": "/math-for-llms/notebooks/cross-entropy.html",
+      "lessons": [
+        {
+          "title": "一个词元的负对数概率",
+          "url": "/math-for-llms/cross-entropy.html#risk"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "p = 0.25",
+          "input": "真实标签是甲，模型给甲的概率 p = 0.25，乙的概率为 1 − p。",
+          "steps": [
+            {
+              "label": "真实标签的权重",
+              "value": "甲为 1，乙为 0"
+            },
+            {
+              "label": "交叉熵",
+              "value": "−1 × ln(0.25) − 0 × ln(0.75)"
+            },
+            {
+              "label": "该词元损失",
+              "value": "−ln(0.25) = 1.3862944 奈特"
+            }
+          ],
+          "result": "1.3862944",
+          "prediction": "这个词元的交叉熵是多少奈特？使用自然对数。",
+          "answer": 1.3862943611198906,
+          "tolerance": 1e-06,
+          "explanation": "硬标签交叉熵只取真实标签处的负对数概率。分给真实标签的概率越低，损失越大。",
+          "assumption": "两个类别、单个词元、硬标签、自然对数，不做 batch 或长度平均。"
+        },
+        {
+          "id": "1",
+          "label": "p = 0.5",
+          "input": "真实标签是甲，模型给甲的概率 p = 0.5，乙的概率为 1 − p。",
+          "steps": [
+            {
+              "label": "真实标签的权重",
+              "value": "甲为 1，乙为 0"
+            },
+            {
+              "label": "交叉熵",
+              "value": "−1 × ln(0.5) − 0 × ln(0.5)"
+            },
+            {
+              "label": "该词元损失",
+              "value": "−ln(0.5) = 0.69314718 奈特"
+            }
+          ],
+          "result": "0.69314718",
+          "prediction": "这个词元的交叉熵是多少奈特？使用自然对数。",
+          "answer": 0.6931471805599453,
+          "tolerance": 1e-06,
+          "explanation": "硬标签交叉熵只取真实标签处的负对数概率。分给真实标签的概率越低，损失越大。",
+          "assumption": "两个类别、单个词元、硬标签、自然对数，不做 batch 或长度平均。"
+        },
+        {
+          "id": "2",
+          "label": "p = 0.75",
+          "input": "真实标签是甲，模型给甲的概率 p = 0.75，乙的概率为 1 − p。",
+          "steps": [
+            {
+              "label": "真实标签的权重",
+              "value": "甲为 1，乙为 0"
+            },
+            {
+              "label": "交叉熵",
+              "value": "−1 × ln(0.75) − 0 × ln(0.25)"
+            },
+            {
+              "label": "该词元损失",
+              "value": "−ln(0.75) = 0.28768207 奈特"
+            }
+          ],
+          "result": "0.28768207",
+          "prediction": "这个词元的交叉熵是多少奈特？使用自然对数。",
+          "answer": 0.2876820724517809,
+          "tolerance": 1e-06,
+          "explanation": "硬标签交叉熵只取真实标签处的负对数概率。分给真实标签的概率越低，损失越大。",
+          "assumption": "两个类别、单个词元、硬标签、自然对数，不做 batch 或长度平均。"
+        }
+      ]
+    },
+    {
+      "id": "attention-temperature",
+      "title": "温度怎样改变注意力",
+      "parameter": "正温度 T",
+      "conceptIds": [
+        "mf-attention"
+      ],
+      "notebook": "/math-for-llms/notebooks/attention.html",
+      "lessons": [
+        {
+          "title": "温度怎样改变注意力",
+          "url": "/math-for-llms/attention.html#_4-调整温度-观察熵"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "T = 0.5",
+          "input": "两项打分为 [0, 1]，先除以正温度 T = 0.5，再作 softmax。",
+          "steps": [
+            {
+              "label": "温度缩放",
+              "value": "[0, 2]"
+            },
+            {
+              "label": "减去共同最大值后取指数",
+              "value": "[0.13533528, 1]"
+            },
+            {
+              "label": "归一化权重",
+              "value": "[0.11920292, 0.88079708]"
+            },
+            {
+              "label": "分布熵",
+              "value": "0.36533386 奈特"
+            }
+          ],
+          "result": "0.88079708",
+          "prediction": "第二项的 softmax 权重是多少？",
+          "answer": 0.8807970779778823,
+          "tolerance": 1e-06,
+          "explanation": "调高正温度会缩小分差，使本例两个概率更接近。共同减最大值保持概率不变。",
+          "assumption": "两个有限实数打分、温度严格大于零，无掩码。"
+        },
+        {
+          "id": "1",
+          "label": "T = 1",
+          "input": "两项打分为 [0, 1]，先除以正温度 T = 1，再作 softmax。",
+          "steps": [
+            {
+              "label": "温度缩放",
+              "value": "[0, 1]"
+            },
+            {
+              "label": "减去共同最大值后取指数",
+              "value": "[0.36787944, 1]"
+            },
+            {
+              "label": "归一化权重",
+              "value": "[0.26894142, 0.73105858]"
+            },
+            {
+              "label": "分布熵",
+              "value": "0.58220311 奈特"
+            }
+          ],
+          "result": "0.73105858",
+          "prediction": "第二项的 softmax 权重是多少？",
+          "answer": 0.7310585786300049,
+          "tolerance": 1e-06,
+          "explanation": "调高正温度会缩小分差，使本例两个概率更接近。共同减最大值保持概率不变。",
+          "assumption": "两个有限实数打分、温度严格大于零，无掩码。"
+        },
+        {
+          "id": "2",
+          "label": "T = 2",
+          "input": "两项打分为 [0, 1]，先除以正温度 T = 2，再作 softmax。",
+          "steps": [
+            {
+              "label": "温度缩放",
+              "value": "[0, 0.5]"
+            },
+            {
+              "label": "减去共同最大值后取指数",
+              "value": "[0.60653066, 1]"
+            },
+            {
+              "label": "归一化权重",
+              "value": "[0.37754067, 0.62245933]"
+            },
+            {
+              "label": "分布熵",
+              "value": "0.66284732 奈特"
+            }
+          ],
+          "result": "0.62245933",
+          "prediction": "第二项的 softmax 权重是多少？",
+          "answer": 0.6224593312018546,
+          "tolerance": 1e-06,
+          "explanation": "调高正温度会缩小分差，使本例两个概率更接近。共同减最大值保持概率不变。",
+          "assumption": "两个有限实数打分、温度严格大于零，无掩码。"
+        }
+      ]
+    },
+    {
+      "id": "causal-mask",
+      "title": "屏蔽未来后再聚合",
+      "parameter": "未来位置的值 v₂",
+      "conceptIds": [
+        "mf-attention"
+      ],
+      "notebook": "/math-for-llms/notebooks/attention.html",
+      "lessons": [
+        {
+          "title": "屏蔽未来后再聚合",
+          "url": "/math-for-llms/attention.html#_3-遮住未来-再做-softmax"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "v₂ = -20",
+          "input": "位置从 0 起计。查询位置为 1，三个键的原始分数为 [0, 1, 2]，值为 [2, 4, -20]。使用因果掩码。",
+          "steps": [
+            {
+              "label": "判断可见位置",
+              "value": "查询 1 只能读键 0 和键 1"
+            },
+            {
+              "label": "softmax 前屏蔽未来",
+              "value": "掩码后的分数为 [0, 1, −∞]"
+            },
+            {
+              "label": "归一化权重",
+              "value": "[0.26894142, 0.73105858, 0]"
+            },
+            {
+              "label": "加权求和",
+              "value": "2 × 0.26894142 + 4 × 0.73105858 + (-20) × 0 = 3.4621172"
+            }
+          ],
+          "result": "3.4621172",
+          "prediction": "查询位置 1 的注意力输出是多少？",
+          "answer": 3.4621171572600096,
+          "tolerance": 1e-06,
+          "explanation": "未来键的权重严格为零，因此只改未来的值不会改变当前位置输出。先掩码再归一化。",
+          "assumption": "单头、单行、所有打分已给定，至少一个键可见；没有再除维度缩放。"
+        },
+        {
+          "id": "1",
+          "label": "v₂ = 0",
+          "input": "位置从 0 起计。查询位置为 1，三个键的原始分数为 [0, 1, 2]，值为 [2, 4, 0]。使用因果掩码。",
+          "steps": [
+            {
+              "label": "判断可见位置",
+              "value": "查询 1 只能读键 0 和键 1"
+            },
+            {
+              "label": "softmax 前屏蔽未来",
+              "value": "掩码后的分数为 [0, 1, −∞]"
+            },
+            {
+              "label": "归一化权重",
+              "value": "[0.26894142, 0.73105858, 0]"
+            },
+            {
+              "label": "加权求和",
+              "value": "2 × 0.26894142 + 4 × 0.73105858 + (0) × 0 = 3.4621172"
+            }
+          ],
+          "result": "3.4621172",
+          "prediction": "查询位置 1 的注意力输出是多少？",
+          "answer": 3.4621171572600096,
+          "tolerance": 1e-06,
+          "explanation": "未来键的权重严格为零，因此只改未来的值不会改变当前位置输出。先掩码再归一化。",
+          "assumption": "单头、单行、所有打分已给定，至少一个键可见；没有再除维度缩放。"
+        },
+        {
+          "id": "2",
+          "label": "v₂ = 100",
+          "input": "位置从 0 起计。查询位置为 1，三个键的原始分数为 [0, 1, 2]，值为 [2, 4, 100]。使用因果掩码。",
+          "steps": [
+            {
+              "label": "判断可见位置",
+              "value": "查询 1 只能读键 0 和键 1"
+            },
+            {
+              "label": "softmax 前屏蔽未来",
+              "value": "掩码后的分数为 [0, 1, −∞]"
+            },
+            {
+              "label": "归一化权重",
+              "value": "[0.26894142, 0.73105858, 0]"
+            },
+            {
+              "label": "加权求和",
+              "value": "2 × 0.26894142 + 4 × 0.73105858 + (100) × 0 = 3.4621172"
+            }
+          ],
+          "result": "3.4621172",
+          "prediction": "查询位置 1 的注意力输出是多少？",
+          "answer": 3.4621171572600096,
+          "tolerance": 1e-06,
+          "explanation": "未来键的权重严格为零，因此只改未来的值不会改变当前位置输出。先掩码再归一化。",
+          "assumption": "单头、单行、所有打分已给定，至少一个键可见；没有再除维度缩放。"
+        }
+      ]
+    },
+    {
+      "id": "normalization-techniques",
+      "title": "归一化的分母从哪来",
+      "parameter": "稳定项 ε",
+      "conceptIds": [
+        "mf-networks"
+      ],
+      "notebook": "/math-for-llms/notebooks/normalization-techniques.html",
+      "lessons": [
+        {
+          "title": "归一化的分母从哪来",
+          "url": "/math-for-llms/normalization-techniques.html#epsilon"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "ε = 0",
+          "input": "对同一个 token 的 x = [1, 3] 作 LayerNorm，ε = 0，γ = 1，β = 0。",
+          "steps": [
+            {
+              "label": "特征均值",
+              "value": "2"
+            },
+            {
+              "label": "总体方差",
+              "value": "[(-1.0)² + (1.0)²] / 2 = 1"
+            },
+            {
+              "label": "归一化分母",
+              "value": "√(1 + 0) = 1"
+            },
+            {
+              "label": "输出",
+              "value": "[-1, 1]"
+            }
+          ],
+          "result": "-1",
+          "prediction": "归一化后第一个分量是多少？",
+          "answer": -1.0,
+          "tolerance": 1e-06,
+          "explanation": "ε 加在方差上再开平方。ε 增大时，本例输出的绝对值变小。",
+          "assumption": "沿两个特征计算总体方差，未用样本方差；本例方差为正，ε = 0 也有定义。"
+        },
+        {
+          "id": "1",
+          "label": "ε = 1e-05",
+          "input": "对同一个 token 的 x = [1, 3] 作 LayerNorm，ε = 1e-05，γ = 1，β = 0。",
+          "steps": [
+            {
+              "label": "特征均值",
+              "value": "2"
+            },
+            {
+              "label": "总体方差",
+              "value": "[(-1.0)² + (1.0)²] / 2 = 1"
+            },
+            {
+              "label": "归一化分母",
+              "value": "√(1 + 1e-05) = 1.000005"
+            },
+            {
+              "label": "输出",
+              "value": "[-0.999995, 0.999995]"
+            }
+          ],
+          "result": "-0.999995",
+          "prediction": "归一化后第一个分量是多少？",
+          "answer": -0.9999950000374997,
+          "tolerance": 1e-06,
+          "explanation": "ε 加在方差上再开平方。ε 增大时，本例输出的绝对值变小。",
+          "assumption": "沿两个特征计算总体方差，未用样本方差；本例方差为正，ε = 0 也有定义。"
+        },
+        {
+          "id": "2",
+          "label": "ε = 1",
+          "input": "对同一个 token 的 x = [1, 3] 作 LayerNorm，ε = 1，γ = 1，β = 0。",
+          "steps": [
+            {
+              "label": "特征均值",
+              "value": "2"
+            },
+            {
+              "label": "总体方差",
+              "value": "[(-1.0)² + (1.0)²] / 2 = 1"
+            },
+            {
+              "label": "归一化分母",
+              "value": "√(1 + 1) = 1.4142136"
+            },
+            {
+              "label": "输出",
+              "value": "[-0.70710678, 0.70710678]"
+            }
+          ],
+          "result": "-0.70710678",
+          "prediction": "归一化后第一个分量是多少？",
+          "answer": -0.7071067811865475,
+          "tolerance": 1e-06,
+          "explanation": "ε 加在方差上再开平方。ε 增大时，本例输出的绝对值变小。",
+          "assumption": "沿两个特征计算总体方差，未用样本方差；本例方差为正，ε = 0 也有定义。"
+        }
+      ]
+    },
+    {
+      "id": "floating-point-arithmetic",
+      "title": "逐步写回会吞掉更新吗",
+      "parameter": "每次加数 Δ",
+      "conceptIds": [
+        "mf-numbers",
+        "mf-numerics"
+      ],
+      "notebook": "/math-for-llms/notebooks/floating-point-arithmetic.html",
+      "lessons": [
+        {
+          "title": "逐步写回会吞掉更新吗",
+          "url": "/math-for-llms/floating-point-arithmetic.html#carry"
+        }
+      ],
+      "cases": [
+        {
+          "id": "0",
+          "label": "Δ = 0.0001",
+          "input": "从 1 开始重复加 Δ = 0.0001 共 100 次。每次加法后立即四舍六入五成双地存为 IEEE 754 binary16，再读回。",
+          "steps": [
+            {
+              "label": "1 附近的 binary16 间隔",
+              "value": "2⁻¹⁰ = 0.0009765625"
+            },
+            {
+              "label": "第一次写回后",
+              "value": "1"
+            },
+            {
+              "label": "100 次理想实数累加",
+              "value": "1.01"
+            },
+            {
+              "label": "100 次逐次写回后",
+              "value": "1"
+            },
+            {
+              "label": "与理想和的差",
+              "value": "-0.01"
+            }
+          ],
+          "result": "1",
+          "prediction": "第 100 次写回后，保存的数是多少？",
+          "answer": 1.0,
+          "tolerance": 1e-06,
+          "explanation": "写回会改变下一次加法的起点。小于半个相邻刻度的更新可能每次都被舍掉。",
+          "assumption": "只把每步结果转为 binary16；加数仍按 Python 二进制浮点参与加法。本例数值远离溢出区间。"
+        },
+        {
+          "id": "1",
+          "label": "Δ = 0.0005",
+          "input": "从 1 开始重复加 Δ = 0.0005 共 100 次。每次加法后立即四舍六入五成双地存为 IEEE 754 binary16，再读回。",
+          "steps": [
+            {
+              "label": "1 附近的 binary16 间隔",
+              "value": "2⁻¹⁰ = 0.0009765625"
+            },
+            {
+              "label": "第一次写回后",
+              "value": "1.0009766"
+            },
+            {
+              "label": "100 次理想实数累加",
+              "value": "1.05"
+            },
+            {
+              "label": "100 次逐次写回后",
+              "value": "1.0976562"
+            },
+            {
+              "label": "与理想和的差",
+              "value": "0.04765625"
+            }
+          ],
+          "result": "1.0976562",
+          "prediction": "第 100 次写回后，保存的数是多少？",
+          "answer": 1.09765625,
+          "tolerance": 1e-06,
+          "explanation": "写回会改变下一次加法的起点。小于半个相邻刻度的更新可能每次都被舍掉。",
+          "assumption": "只把每步结果转为 binary16；加数仍按 Python 二进制浮点参与加法。本例数值远离溢出区间。"
+        },
+        {
+          "id": "2",
+          "label": "Δ = 0.001",
+          "input": "从 1 开始重复加 Δ = 0.001 共 100 次。每次加法后立即四舍六入五成双地存为 IEEE 754 binary16，再读回。",
+          "steps": [
+            {
+              "label": "1 附近的 binary16 间隔",
+              "value": "2⁻¹⁰ = 0.0009765625"
+            },
+            {
+              "label": "第一次写回后",
+              "value": "1.0009766"
+            },
+            {
+              "label": "100 次理想实数累加",
+              "value": "1.1"
+            },
+            {
+              "label": "100 次逐次写回后",
+              "value": "1.0976562"
+            },
+            {
+              "label": "与理想和的差",
+              "value": "-0.00234375"
+            }
+          ],
+          "result": "1.0976562",
+          "prediction": "第 100 次写回后，保存的数是多少？",
+          "answer": 1.09765625,
+          "tolerance": 1e-06,
+          "explanation": "写回会改变下一次加法的起点。小于半个相邻刻度的更新可能每次都被舍掉。",
+          "assumption": "只把每步结果转为 binary16；加数仍按 Python 二进制浮点参与加法。本例数值远离溢出区间。"
+        }
+      ]
+    }
+  ]
+}

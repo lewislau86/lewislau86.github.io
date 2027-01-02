@@ -1,4 +1,5 @@
 import { replayConcepts } from './tracks.ts'
+import { mathConcepts } from './mathConcepts.ts'
 export const ATTENTION_IDS = [
   'dot-product',
   'matrix-multiply',
@@ -11,7 +12,11 @@ export const ATTENTION_IDS = [
   'kv-cache',
   'flash-attention',
 ] as const
-export const CONCEPT_IDS = [...ATTENTION_IDS, ...replayConcepts.map(c => c.id)]
+export const CONCEPT_IDS = [
+  ...ATTENTION_IDS,
+  ...replayConcepts.map((c) => c.id),
+  ...mathConcepts.map((c) => c.id),
+]
 export interface Attempt {
   conceptId: string
   questionId: string
@@ -44,7 +49,9 @@ function cleanAttempt(v: any): Attempt | null {
     v.level < 1 ||
     v.level > 5 ||
     !(v.level <= 3
-      ? [0, 1].some((i) => v.questionId === v.conceptId + '-l' + v.level + '-v' + i)
+      ? [0, 1].some(
+          (i) => v.questionId === v.conceptId + '-l' + v.level + '-v' + i,
+        )
       : v.questionId === v.conceptId + '-l' + v.level) ||
     typeof v.correct !== 'boolean' ||
     typeof v.hinted !== 'boolean' ||
@@ -64,7 +71,8 @@ function cleanAttempt(v: any): Attempt | null {
 export function parseProgress(value: unknown): Progress {
   const p = emptyProgress(),
     v = value as any
-  if (!v || v.version !== 1 || !v.concepts || typeof v.concepts !== 'object') return p
+  if (!v || v.version !== 1 || !v.concepts || typeof v.concepts !== 'object')
+    return p
   for (const id of CONCEPT_IDS) {
     const r = v.concepts[id]
     if (!r || !Array.isArray(r.attempts)) continue
@@ -79,7 +87,11 @@ export function parseProgress(value: unknown): Progress {
   }
   return p
 }
-export function recordAttempt(p: Progress, event: Attempt, now = Date.now()): Progress {
+export function recordAttempt(
+  p: Progress,
+  event: Attempt,
+  now = Date.now(),
+): Progress {
   const result = parseProgress(p),
     a = cleanAttempt({ ...event, at: now })
   if (!a) return result
@@ -89,7 +101,8 @@ export function recordAttempt(p: Progress, event: Attempt, now = Date.now()): Pr
 }
 export function recordLab(p: Progress, id: string, now = Date.now()): Progress {
   const result = parseProgress(p)
-  if (validId(id) && validTime(now)) (result.concepts[id] ||= { attempts: [] }).labAt = now
+  if (validId(id) && validTime(now))
+    (result.concepts[id] ||= { attempts: [] }).labAt = now
   return result
 }
 export function hasLab(p: Progress, id: string): boolean {
@@ -105,7 +118,10 @@ function independent(p: Progress, id: string) {
       a.level <= 3 &&
       !attempts.some(
         (prior) =>
-          prior.hinted && prior.level === a.level && prior.at! <= a.at! && a.at! - prior.at! < 86400000,
+          prior.hinted &&
+          prior.level === a.level &&
+          prior.at! <= a.at! &&
+          a.at! - prior.at! < 86400000,
       ),
   )
 }
@@ -116,12 +132,17 @@ export function levelOf(p: Progress, id: string): number {
   if (level === 4 && hasLab(p, id)) level = 5
   return level
 }
-export function stateOf(p: Progress, id: string): 'new' | 'learning' | 'weak' | 'mastered' {
+export function stateOf(
+  p: Progress,
+  id: string,
+): 'new' | 'learning' | 'weak' | 'mastered' {
   const a = p.concepts[id]?.attempts || []
   if (!a.length && !hasLab(p, id)) return 'new'
   if (a.length && !a[a.length - 1].correct) return 'weak'
   const evidence = independent(p, id).map((v) => v.at!)
-  const spaced = evidence.length > 0 && Math.max(...evidence) - Math.min(...evidence) >= 86400000
+  const spaced =
+    evidence.length > 0 &&
+    Math.max(...evidence) - Math.min(...evidence) >= 86400000
   if (levelOf(p, id) >= 5 && spaced) return 'mastered'
   return 'learning'
 }
