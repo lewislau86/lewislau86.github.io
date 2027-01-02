@@ -151,7 +151,7 @@ try {
   }
   assert(Object.values((await read()).progress.concepts).every((e) => e.labAt))
   await click('关闭学习中心')
-  await goto('/math-for-llms/attention.html')
+  await goto('/tinyllm/notebooks/self-attention.html')
   await click('学习中心')
   await click('注意力缩放')
   await click('分级练习')
@@ -173,8 +173,12 @@ try {
   assert(Object.values((await read()).progress.concepts).every((e) => e.labAt))
   await click('关闭学习中心')
   await goto('/')
-  await click('Attention 专题')
-  await wait('知识点档案')
+  assert.equal(await btn('Attention 专题').count(), 0)
+  await click('学习中心')
+  await loc('.study .study-row.lesson').first().waitFor()
+  assert.equal(await loc('.topic-link').count(), 0)
+  assert((await read()).projectAt)
+  await width()
   assert.deepEqual(sent, [])
   assert.deepEqual(errors, [])
   console.log(

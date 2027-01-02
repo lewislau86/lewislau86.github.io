@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from 'vue'
 import { useData } from 'vitepress'
+import { studyScope } from './studyScope'
 const StudyPanel = defineAsyncComponent(() => import('./StudyPanel.vue'))
 const { page } = useData()
 const open = ref<'home' | 'path' | 'lesson'>()
@@ -10,14 +11,8 @@ const math = computed(() =>
 const replay = computed(() =>
   page.value.relativePath.startsWith('nautilus-trader/'),
 )
-const pilot = computed(() =>
-  [
-    'index.md',
-    'tinyllm/self-attention.md',
-    'math-for-llms/attention.md',
-    'tinyllm/notebooks/self-attention.md',
-    'math-for-llms/notebooks/attention.md',
-  ].includes(page.value.relativePath),
+const attention = computed(
+  () => studyScope(page.value.relativePath).slug === 'tinyllm/self-attention',
 )
 </script>
 
@@ -38,7 +33,7 @@ const pilot = computed(() =>
     本章导学
   </button>
   <button
-    v-if="pilot && !math"
+    v-if="attention"
     class="reader-chip active reader-ignore"
     type="button"
     @click="open = 'path'"

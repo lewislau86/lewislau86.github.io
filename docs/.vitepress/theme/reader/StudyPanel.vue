@@ -50,7 +50,7 @@ const emit = defineEmits<{ close: [] }>()
 const scope = studyScope(useData().page.value.relativePath)
 const { slug } = scope
 const track = trackFor(slug)
-const { concepts } = track
+const concepts = track?.concepts ?? []
 const modal = ref<HTMLDialogElement>()
 const entries = ref<Entry[]>([])
 const bySlug = computed(() => new Map(entries.value.map((c) => [c.slug, c])))
@@ -70,7 +70,7 @@ const startLesson = computed(
     entries.value.find((e) => !data.value?.read[e.slug]) ?? entries.value[0],
 )
 const view = ref<'home' | 'quiz' | 'privacy' | 'path' | 'lesson'>(
-  props.initial ?? 'home',
+  props.initial === 'path' && !track ? 'home' : (props.initial ?? 'home'),
 )
 const start = ref(props.concept ?? '')
 const rememberPath = ref(false)
@@ -93,6 +93,7 @@ function top() {
 }
 watch(view, top)
 function openPath(id = '') {
+  if (!track) return
   start.value = id
   view.value = 'path'
 }
@@ -198,9 +199,19 @@ const choices = computed(() => {
     (e.book + e.title).toLowerCase().includes(term),
   )
   if (overview.value) return matches
-  return matches
-    .filter((e) => e.cardIds.length && (term || scope.name || e.count > 0))
-    .slice(0, 6)
+  const exercises = matches.filter(
+    (e) => e.cardIds.length && (term || scope.name || e.count > 0),
+  )
+  if (scope.home && !term) {
+    // Keep the homepage preview cross-book even when the index is sorted by course.
+    const preview: Entry[] = []
+    for (const entry of exercises) {
+      if (!preview.some((e) => e.book === entry.book)) preview.push(entry)
+      if (preview.length === 6) break
+    }
+    return preview
+  }
+  return exercises.slice(0, 6)
 })
 const url = (s: string) => '/' + s + '.html'
 const date = (t: number) =>
@@ -418,7 +429,7 @@ function reveal() {
           {{
             view === 'lesson'
               ? '本章导学'
-              : view === 'path'
+              : view === 'path' && track
                 ? track.title
                 : view === 'privacy'
                   ? '学习记录设置'
@@ -445,7 +456,7 @@ function reveal() {
           @privacy="privacy"
         />
         <LearningPath
-          v-if="view === 'path' || rememberPath"
+          v-if="track && (view === 'path' || rememberPath)"
           v-show="view === 'path'"
           :track="track"
           :progress="progress"
@@ -461,6 +472,9 @@ function reveal() {
           @top="top"
         />
         <template v-if="view === 'home'">
+          <div v-if="scope.home && entries.length" class="ai-chapter">
+            全站学习 · {{ bookCount }} 门课程 · {{ entries.length }} 篇
+          </div>
           <section v-if="overview" class="course-overview">
             <div class="ai-chapter">
               {{ bookCount > 1 ? bookCount + ' 门课程' : '课程总览' }} ·
@@ -494,10 +508,9 @@ function reveal() {
           </section>
           <div
             v-if="
-              scope.home ||
-              chapterConcepts.length ||
-              (scope.name && track.projectKey === 'mathAt') ||
-              (overview && track.projectKey === 'replayAt')
+              track && (chapterConcepts.length ||
+                (scope.name && track.projectKey === 'mathAt') ||
+                (overview && track.projectKey === 'replayAt'))
             "
             class="topic-link"
           >
@@ -528,7 +541,7 @@ function reveal() {
             </div>
           </div>
           <a
-            v-if="track.projectKey === 'replayAt'"
+            v-if="track?.projectKey === 'replayAt'"
             class="study-row"
             href="/nautilus-trader/lab.html"
             ><strong>量化实验室</strong><span>打开策略回测 →</span></a

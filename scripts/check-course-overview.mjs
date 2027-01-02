@@ -83,8 +83,9 @@ try {
     await page.evaluate(() => document.documentElement.classList.add('dark'))
     const course = entries.filter(e => e.slug.startsWith(path.slice(1)))
     assert.equal(await heading.innerText(), name)
-    assert.equal(await loc('.topic-link').count(), path === '/nautilus-trader/' ? 1 : 0)
-    if (path === '/nautilus-trader/') assert.equal(await loc('.topic-link strong').innerText(), '订单回放专题')
+    const topic = { '/nautilus-trader/': '订单回放专题', '/math-for-llms/': '数学推导与验证' }[path]
+    assert.deepEqual(await loc('.topic-link strong').allInnerTexts(), topic ? [topic] : [], path)
+    assert.equal(await loc('.reader-bar').getByText('Attention 专题', { exact: true }).count(), 0, path)
     assert.deepEqual(await loc('.course-lesson a').evaluateAll(list => list.map(a => a.getAttribute('href'))),
       course.map(e => '/' + e.slug + '.html'))
     assert.equal(await loc('.course-lesson button').count(), course.filter(e => e.cardIds.length).length)
@@ -98,9 +99,27 @@ try {
     }
     console.log('PASS', name, course.length)
   }
-  for (const path of ['/', '/tinyllm/self-attention.html', '/math-for-llms/attention.html']) {
+  // Saved attention history may drive a review suggestion, never a site-wide topic.
+  for (const path of ['/', '/index.html']) {
     await open(path)
-    await loc('.topic-link').waitFor()
+    assert.deepEqual(await loc('.reader-bar button').allInnerTexts(), ['跨书问答', '学习中心'])
+    assert.equal(await loc('.topic-link').count(), 0)
+    assert.match(await loc('.study .ai-chapter').first().innerText(), /全站学习/)
+    const books = await loc('.study .lesson span small').allInnerTexts()
+    assert.equal(new Set(books).size, 6)
+    await page.getByLabel('搜索自测章节').fill('TinyLLM')
+    await loc('.study .lesson').filter({ hasText: 'TinyLLM' }).first().waitFor()
+    await fit()
+  }
+  for (const [path, title] of [
+    ['/tinyllm/self-attention.html', 'Attention 专题'],
+    ['/tinyllm/notebooks/self-attention.html', 'Attention 专题'],
+    ['/math-for-llms/attention.html', '数学推导与验证'],
+    ['/math-for-llms/notebooks/attention.html', '数学推导与验证'],
+  ]) {
+    await open(path)
+    assert.equal(await loc('.topic-link strong').innerText(), title)
+    assert.equal(await loc('.reader-bar .reader-chip.active').filter({ hasText: title }).count(), 1)
   }
   await open('/tinyllm/setup.html')
   assert.equal(await loc('.topic-link').count(), 0)

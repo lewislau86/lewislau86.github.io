@@ -182,9 +182,9 @@ export const mathTrack = {
 }
 export type Track =
   typeof attentionTrack | typeof replayTrack | typeof mathTrack
-export const trackFor = (slug: string) =>
-  slug.startsWith('nautilus-trader/')
-    ? replayTrack
-    : slug.startsWith('math-for-llms/')
-      ? mathTrack
-      : attentionTrack
+// A site-wide or unrelated page has no default learning track.
+export function trackFor(slug: string): Track | undefined {
+  if (slug.startsWith('nautilus-trader/')) return replayTrack
+  if (slug.startsWith('math-for-llms/')) return mathTrack
+  if (slug.startsWith('tinyllm/')) return attentionTrack
+}

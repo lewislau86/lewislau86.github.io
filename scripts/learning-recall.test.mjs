@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs'
 import { prompts, recallCards } from './reader-recall.mjs'
 import { gradingMessages } from '../workers/reader-ai/grading.mjs'
 import { BOOKS } from '../docs/.vitepress/theme/reader/books.ts'
+import { trackFor } from '../docs/.vitepress/theme/learning/tracks.ts'
 import { studyScope } from '../docs/.vitepress/theme/reader/studyScope.ts'
 
 const read = name => JSON.parse(readFileSync(new URL('../docs/public/reader-rag/' + name + '.json', import.meta.url)))
@@ -93,4 +94,16 @@ test('book indexes, lessons and notebooks stay in their own course including ali
   assert.equal(home.home, true)
   assert.equal(entries.filter(home.includes).length, entries.length)
   assert.equal(new Set(entries.filter(studyScope('post-training/index.md').includes).map(e => e.book)).size, 3)
+})
+
+test('home and unrelated books never inherit a default learning track', () => {
+  for (const path of ['/', 'index.md', '/index.html', 'about.md', 'burn/index.md']) {
+    assert.equal(trackFor(studyScope(path).slug), undefined, path)
+  }
+  for (const [path, title] of [
+    ['tinyllm/self-attention.md', 'Attention 专题'],
+    ['tinyllm/notebooks/self-attention.md', 'Attention 专题'],
+    ['math-for-llms/attention.md', '数学推导与验证'],
+    ['nautilus-trader/index.md', '订单回放专题'],
+  ]) assert.equal(trackFor(studyScope(path).slug)?.title, title)
 })

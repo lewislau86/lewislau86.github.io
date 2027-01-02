@@ -40,7 +40,7 @@ const next = computed(() =>
 const track = computed(() => trackFor(current.value.slug))
 const math = computed(() => current.value.slug.startsWith('math-for-llms/'))
 const reviewed = computed(() =>
-  track.value.concepts.filter((c) => current.value.conceptIds?.includes(c.id)),
+  (track.value?.concepts ?? []).filter((c) => current.value.conceptIds?.includes(c.id)),
 )
 const linkOnly = computed(() =>
   current.value.slug.startsWith('understanding-deep-learning/'),
@@ -127,7 +127,7 @@ const prompt = computed(() => {
         <small>{{ study?.read[item.slug] ? '已读' : '→' }}</small>
       </a>
     </template>
-    <template v-if="reviewed.length">
+    <template v-if="track && reviewed.length">
       <h4>相关知识点 · {{ track.title }}</h4>
       <div class="ai-actions">
         <button v-for="c in reviewed" :key="c.id" @click="emit('select', c.id)">

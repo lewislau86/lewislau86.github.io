@@ -33,7 +33,7 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 
 ## 学习中心
 
-- 在[课程总览](https://lewislau86.github.io/tinyllm/)打开学习中心，按本书目录查看阅读进度、搜索章节或直接自测。推荐、错题和到期复习也按书筛选。「后训练」总览汇集其下三门课程。知识库首页保留跨书检索和复习，Attention 专题仅在首页和相关章节展示。
+- 在[课程总览](https://lewislau86.github.io/tinyllm/)打开学习中心，按本书目录查看阅读进度、搜索章节或直接自测。推荐、错题和到期复习也按书筛选。「后训练」总览汇集其下三门课程。知识库首页保留跨书问答和全站学习中心，按课程展示练习示例，不指定默认专题。
 - 无需登录，可以直接自测。开启记录后，本机 `lewis-study-v1` 单独保存手动标记已读的章节、题目标识、自评或判分、复习时间和次数。原有笔记和最近阅读位置继续独立存储。关闭并清除学习记录不会删除笔记。导出和合并导入仅操作本机 JSON，同一道题保留最近一次结果。
 - 题目来自章节已有折叠答案、Burn 行内自测和 Strata 选择题。缺少题目时，部分章节提供标明「回忆」的原文对照练习。章节顺序来自侧栏，前置关系只取正文明确标出的链接。改写后的题目使用新题号，本机保留的旧题号不再参加复习。已读记录不受影响。
 - 客观题按选项判分，开放题按自评安排复习。当天重练、隔天复习或依次间隔 3、7、14、30 天。已读标记不计入掌握度。「请 AI 讲解」仅打开公开题面和参考材料，使用者再次点击发送才调用 AI，草稿、学习记录和笔记不参与讲解请求。
@@ -51,7 +51,7 @@ VitePress 的 `docs/.vitepress/theme/reader/ReaderHighlighter.vue` 负责取选�
 ### 阅读与练习
 
 - 已收录的章节在上方工具栏提供「本章导学」。可以查看前置、下一章、整本书的路线和进度，选择自测、原文回忆或手动复述。原有章节和阅读导航不依赖 AI。
-- 首页、数学底座的[注意力机制](https://lewislau86.github.io/math-for-llms/attention.html)和 TinyLLM 的[自注意力](https://lewislau86.github.io/tinyllm/self-attention.html)提供「Attention 专题」。进入后可先做十题测评，也可点图谱中的任一知识点，按需打开两本教材、练习与实验。知识点按前置关系排序，到期和上次做错的题优先复习。
+- TinyLLM 的[自注意力](https://lewislau86.github.io/tinyllm/self-attention.html)与对应 Notebook 提供「Attention 专题」快捷入口。数学底座使用「数学推导与验证」，NautilusTrader 使用「订单回放专题」。进入后可先做十题测评，也可点图谱中的任一知识点，按需打开两本教材、练习与实验。知识点按前置关系排序，到期和上次做错的题优先复习。
 - [深入理解 NautilusTrader](https://lewislau86.github.io/nautilus-trader/) 有独立的「订单回放专题」，包括十个知识点和十个实验，结课题可用 `python3 docs/public/learning/order_replay.py` 自测。两个专题的掌握度与结课状态分别保存。
 - [量化实验室](https://lewislau86.github.io/nautilus-trader/lab.html) 在浏览器用教学模拟器回测，用本地 Skill 的 NautilusTrader 1.231.0 报告逐笔核对。原生执行任务只导出日线、设置与信号，不向本机服务发送代码。没有交易账户接入。内置行情用 `python3 skills/nautilus-lab/scripts/quant_lab.py --write scripts/data/nautilus-quotes.json` 生成。导入 CSV 后，导师只预填教材中的公开问题，不会附带文件名、行情或回测结果。选择内置历史或合成行情时可预览实验摘要，确认发送后才调用免费模型。
 - L1、L2 用客观题检查概念，L3 本地核对数值，L4、L5 给出实现任务和迁移问题的自评标准。错题可降级、换题或回到前置知识。每个知识点的实验都能调整参数、核对结果并挑战变式。缩放实验里的熵用自然对数，梯度是 Softmax 对输入分数的对角导数均值。小实验使用合成输入，无法推断实际模型的训练收益或硬件速度。
